@@ -1,0 +1,155 @@
+﻿xj_tide_1 = {
+ set_global_variable = { name = xj_tidings_1 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_chi = yes xj_port_li = yes xj_port_shan = yes xj_port_nan = yes } } add_character_modifier = { modifier = xj_muster days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0001 days = 4 }  }
+}
+
+xj_tide_2 = {
+ set_global_variable = { name = xj_tidings_2 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_chi = yes xj_port_li = yes xj_port_xiuyue = yes xj_port_jin = yes } } add_character_modifier = { modifier = xj_turnover days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0002 days = 4 }  }
+}
+
+xj_tide_3 = {
+ set_global_variable = { name = xj_tidings_3 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_jian = yes xj_port_kui = yes xj_port_hai = yes xj_port_zi = yes xj_port_north = yes } } add_character_modifier = { modifier = xj_passage days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0003 days = 4 }  }
+}
+
+xj_tide_4 = {
+ set_global_variable = { name = xj_tidings_4 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_zhao = yes xj_port_chi = yes xj_port_xu = yes xj_port_xuan = yes xj_port_xiuyue = yes xj_port_jin = yes xj_port_abbey = yes } } add_character_modifier = { modifier = xj_muster days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0004 days = 4 }  }
+}
+
+xj_tide_5 = {
+ set_global_variable = { name = xj_tidings_5 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_zhao = yes xj_port_chi = yes xj_port_xu = yes xj_port_xuan = yes xj_port_xiuyue = yes xj_port_jin = yes xj_port_abbey = yes } } add_character_modifier = { modifier = xj_disperse days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0005 days = 4 }  }
+}
+
+xj_tide_6 = {
+ set_global_variable = { name = xj_tidings_6 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_chi = yes xj_port_li = yes xj_port_zi = yes xj_port_chang = yes xj_port_heng = yes xj_port_wu = yes xj_port_xuan = yes } } add_character_modifier = { modifier = xj_inspect days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0006 days = 4 }  }
+}
+
+xj_tide_7 = {
+ set_global_variable = { name = xj_tidings_7 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_chen = yes xj_port_xu = yes xj_port_zhao = yes xj_port_xiuyue = yes xj_port_north = yes xj_port_jin = yes xj_port_abbey = yes } } add_character_modifier = { modifier = xj_muster days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0007 days = 4 }  }
+}
+
+xj_tide_8 = {
+ set_global_variable = { name = xj_tidings_8 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_yu = yes xj_port_wu = yes xj_port_jin = yes xj_port_chen = yes xj_port_chenyu = yes } } add_character_modifier = { modifier = xj_disperse days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0008 days = 4 }  }
+}
+
+xj_tide_9 = {
+ set_global_variable = { name = xj_tidings_9 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_xu = yes xj_port_xuan = yes xj_port_zi = yes xj_port_xiuyue = yes xj_port_north = yes xj_port_jin = yes } } add_character_modifier = { modifier = xj_turnover days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0009 days = 4 }  }
+}
+
+xj_tide_10 = {
+ set_global_variable = { name = xj_tidings_10 value = yes } every_ruler = { limit = { is_landed = yes OR = { xj_port_luo = yes xj_port_zhao = yes xj_port_north = yes xj_port_chen = yes xj_port_abbey = yes } } add_character_modifier = { modifier = xj_silk days = 790 }  } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0010 days = 4 }  }
+}
+
+xj_qing_letter = {
+ if = { limit = { xj_qing_receives = yes }
+      set_global_variable = { name = xj_qing_letter value = yes }
+      character:xj_1201 = { xj_channel = yes }
+      if = { limit = { has_variable = xj_qi } change_variable = { name = xj_clue add = 2 } }
+      if = { limit = { has_title = title:k_xj_chi } character:xj_1205 = { add_character_flag = xj_sui_ledger } }
+    }
+}
+
+xj_qing_path = {
+ if = { limit = { xj_qing_receives = yes }
+      set_global_variable = { name = xj_qing_letter value = yes }
+      character:xj_1201 = { xj_fan = yes }
+      character:xj_1205 = { add_character_flag = xj_sui_reed }
+      if = { limit = { character:xj_1057 ?= { is_alive = yes has_trait = xj_path_water xj_rank = 4 } }
+        character:xj_1057 = { xj_init = yes change_variable = { name = xj_qi add = 8 } }
+      }
+    }
+}
+
+xj_sui_comes = {
+ if = { limit = { xj_sui_time = yes } set_global_variable = { name = xj_sui_arrived value = yes } character:xj_1205 = { trigger_event = { id = xjnews.0063 }  } }
+}
+
+xj_sui_go = {
+ if = { limit = { this = character:xj_1205 xj_qing_connected = yes NOT = { has_character_flag = xj_sui_answered } } add_character_flag = xj_sui_answered add_character_flag = xj_sui_entered  xj_defend_veil = yes title:k_xj_chi.holder = { trigger_event = { id = xjnews.0064 }  } }
+}
+
+xj_frontier_1 = {
+ set_global_variable = { name = xj_frontier_1 value = yes } title:c_xj_newaz = { add_county_modifier = { modifier = xj_ferry_tax years = 2 } } title:c_xj_newba = { add_county_modifier = { modifier = xj_ferry_tax years = 2 } } title:c_xj_funan = { add_county_modifier = { modifier = xj_ferry_tax years = 2 } } title:c_xj_newax = { add_county_modifier = { modifier = xj_ferry_tax years = 2 } } every_player = { limit = { is_landed = yes xj_xu_road = yes } xj_food_init = yes trigger_event = { id = xjnews.0011 days = 5 }  }
+}
+
+xj_frontier_2 = {
+ set_global_variable = { name = xj_frontier_2 value = yes } title:c_xj_tangdao = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_zim = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_luo = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_feitang = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_baiku = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_jiang = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_chengyun = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_baijiang = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_xiaoshi = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_funan = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_daohe = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_duxian = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_longting = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_pinglu = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_jiangdong = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_baiyuan = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_kou = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newax = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newba = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newbb = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newbc = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newbf = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newbw = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newbx = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_newbd = { add_county_modifier = { modifier = xj_water_pact years = 20 } } title:c_xj_bulling = { add_county_modifier = { modifier = xj_water_pact years = 20 } } every_player = { limit = { is_landed = yes xj_xu_road = yes } xj_food_init = yes trigger_event = { id = xjnews.0012 days = 5 }  }
+}
+
+xj_frontier_3 = {
+ set_global_variable = { name = xj_frontier_3 value = yes } title:c_xj_tangdao = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_zim = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_luo = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_feitang = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_baiku = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_jiang = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_chengyun = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_baijiang = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_xiaoshi = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_funan = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_daohe = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_duxian = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_longting = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_pinglu = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_jiangdong = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_baiyuan = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_kou = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newax = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newba = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newbb = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newbc = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newbf = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newbw = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newbx = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_newbd = { add_county_modifier = { modifier = xj_lostroad years = 5 } } title:c_xj_bulling = { add_county_modifier = { modifier = xj_lostroad years = 5 } } every_player = { limit = { is_landed = yes xj_xu_road = yes } xj_food_init = yes trigger_event = { id = xjnews.0013 days = 5 }  }
+}
+
+xj_frontier_4 = {
+ set_global_variable = { name = xj_frontier_4 value = yes } title:c_xj_chengyun = { add_county_modifier = { modifier = xj_flood years = 4 } } title:c_xj_longting = { add_county_modifier = { modifier = xj_flood years = 4 } } title:c_xj_chengyun = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_chengze } } title:b_xj_chengyun_1 = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_chengze } } every_player = { limit = { is_landed = yes xj_xu_road = yes } xj_food_init = yes trigger_event = { id = xjnews.0014 days = 5 }  }
+}
+
+xj_mifan_invite = {
+ set_global_variable = { name = xj_mifan_oath value = yes } title:d_xj_fudong = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_mifan } }
+}
+
+xj_open_cave_fu = {
+ set_global_variable = { name = xj_cave_fu value = yes } title:b_xj_funan_1 = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_cave_fu } } title:c_xj_funan = { change_county_control = 3 }
+}
+
+xj_patron_fu = {
+ if = { limit = { xj_may_cave_fu = yes xj_backing_fu = yes } xj_open_cave_fu = yes set_global_variable = { name = xj_cave_sponsor_fu value = yes } title:c_xj_funan = { add_county_modifier = { modifier = xj_cave_fu years = 8 } } add_character_modifier = { modifier = xj_riverwatch days = 1095 } add_stress = 8 }
+}
+
+xj_open_cave_mi = {
+ set_global_variable = { name = xj_cave_mi value = yes } title:b_xj_baijiang_1 = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_cave_mi } } title:c_xj_baijiang = { change_county_control = 3 }
+}
+
+xj_patron_mi = {
+ if = { limit = { xj_may_cave_mi = yes xj_backing_mi = yes } xj_open_cave_mi = yes set_global_variable = { name = xj_cave_sponsor_mi value = yes } title:c_xj_baijiang = { add_county_modifier = { modifier = xj_cave_mi years = 8 } } add_character_modifier = { modifier = xj_ward days = 1095 } add_stress = 8 }
+}
+
+xj_open_cave_fan = {
+ set_global_variable = { name = xj_cave_fan value = yes } title:b_xj_newbc_1 = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_cave_fan } } title:c_xj_newbc = { change_county_control = 3 }
+}
+
+xj_patron_fan = {
+ if = { limit = { xj_may_cave_fan = yes xj_backing_fan = yes } xj_open_cave_fan = yes set_global_variable = { name = xj_cave_sponsor_fan value = yes } title:c_xj_newbc = { add_county_modifier = { modifier = xj_cave_fan years = 8 } } add_character_modifier = { modifier = xj_credit days = 1095 } add_stress = 8 }
+}
+
+xj_bai_open = {
+ if = { limit = { xj_can_unite_caves = yes current_date >= 976.1.1 has_global_variable = xj_cave_fu has_global_variable = xj_cave_mi NOT = { has_global_variable = xj_bai_office } } set_global_variable = { name = xj_bai_office value = yes } set_global_variable = { name = xj_bai_joined value = yes } title:c_xj_funan = { add_county_modifier = { modifier = xj_bai_court years = 12 } } title:c_xj_baijiang = { add_county_modifier = { modifier = xj_bai_court years = 12 } } remove_short_term_gold = 12 add_stress = 12  }
+}
+
+xj_bai_clans = {
+ if = { limit = { xj_can_unite_caves = yes current_date >= 976.1.1 has_global_variable = xj_cave_fu has_global_variable = xj_cave_mi NOT = { has_global_variable = xj_bai_office } } set_global_variable = { name = xj_bai_office value = yes } title:c_xj_funan = { add_county_modifier = { modifier = xj_bai_clan years = 12 } } title:c_xj_baijiang = { add_county_modifier = { modifier = xj_bai_clan years = 12 } } add_piety = 15  }
+}
+
+xj_huai_sign_cheng = {
+ set_global_variable = { name = xj_huai_signed_cheng value = yes } title:c_xj_chengyun = { add_county_modifier = { modifier = xj_huai_way years = 10 } } add_character_modifier = { modifier = xj_credit days = 1460 } add_stress = 6
+}
+
+xj_huai_fealty_cheng = {
+ if = { limit = { xj_huai_answer_cheng = yes xj_huai_terms_cheng = yes } xj_huai_sign_cheng = yes title:k_xj_zhao = { holder = { save_scope_as = xj_new_lord } } create_title_and_vassal_change = { type = swear_fealty save_scope_as = xj_fealty } change_liege = { liege = scope:xj_new_lord change = scope:xj_fealty } resolve_title_and_vassal_change = scope:xj_fealty  }
+}
+
+xj_huai_sign_du = {
+ set_global_variable = { name = xj_huai_signed_du value = yes } title:c_xj_duxian = { add_county_modifier = { modifier = xj_huai_way years = 10 } } add_character_modifier = { modifier = xj_credit days = 1460 } add_stress = 6
+}
+
+xj_huai_fealty_du = {
+ if = { limit = { xj_huai_answer_du = yes xj_huai_terms_du = yes } xj_huai_sign_du = yes title:k_xj_zhao = { holder = { save_scope_as = xj_new_lord } } create_title_and_vassal_change = { type = swear_fealty save_scope_as = xj_fealty } change_liege = { liege = scope:xj_new_lord change = scope:xj_fealty } resolve_title_and_vassal_change = scope:xj_fealty  }
+}
+
+xj_huai_sign_hai = {
+ set_global_variable = { name = xj_huai_signed_hai value = yes } title:c_xj_bulling = { add_county_modifier = { modifier = xj_huai_way years = 10 } } add_character_modifier = { modifier = xj_credit days = 1460 } add_stress = 6
+}
+
+xj_huai_fealty_hai = {
+ if = { limit = { xj_huai_answer_hai = yes xj_huai_terms_hai = yes } xj_huai_sign_hai = yes title:k_xj_zhao = { holder = { save_scope_as = xj_new_lord } } create_title_and_vassal_change = { type = swear_fealty save_scope_as = xj_fealty } change_liege = { liege = scope:xj_new_lord change = scope:xj_fealty } resolve_title_and_vassal_change = scope:xj_fealty  }
+}
+
+xj_sanxi_register = {
+ if = { limit = { NOT = { has_global_variable = xj_sanxi_census } } set_global_variable = { name = xj_sanxi_census value = yes } if = { limit = { title:k_xj_zhao = { holder ?= { is_independent_ruler = yes xj_sanxi_lord = yes } } } set_global_variable = { name = xj_sanxi_zhao value = yes }  } else_if = { limit = { any_independent_ruler = { xj_sanxi_lord = yes } } set_global_variable = { name = xj_sanxi_joined value = yes }  } else_if = { limit = { exists = title:c_xj_baijiang.holder exists = title:c_xj_duxian.holder exists = title:c_xj_bulling.holder } set_global_variable = { name = xj_sanxi_divided value = yes }  }  }
+}
+
+xj_sanxi_ferry = {
+ change_variable = { name = xj_rice add = -6 } capital_county = { add_county_modifier = { modifier = xj_sanxi_boats years = 5 } }
+}
+
+xj_sanxi_berth = {
+ remove_short_term_gold = 8 title:c_xj_bulling = { add_county_modifier = { modifier = xj_sanxi_moor years = 6 } }
+}

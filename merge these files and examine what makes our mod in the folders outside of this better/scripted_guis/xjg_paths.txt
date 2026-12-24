@@ -1,0 +1,13 @@
+﻿xjg_page = {
+ scope = character
+ is_shown = { is_ai = no OR = { xjg_cultivator = yes has_trait = xjg_shendan } }
+}
+xjg_agent_page = { scope = character is_shown = { has_trait = xjg_shendan } }
+
+xjg_open_recall = { scope = character is_valid = { is_ai = no xjg_cultivator = yes } effect = { if = { limit = { is_ai = no xjg_cultivator = yes } trigger_event = { id = xjg.0001 } } } }
+
+xjg_open_unite = { scope = character is_valid = { is_ai = no xjg_cultivator = yes } effect = { if = { limit = { is_ai = no xjg_cultivator = yes } trigger_event = { id = xjg.0002 } } } }
+
+xjg_open_light = { scope = character is_valid = { is_ai = no xjg_cultivator = yes } effect = { if = { limit = { is_ai = no xjg_cultivator = yes } trigger_event = { id = xjg.0010 } } } }
+
+xjg_open_ask = { scope = character is_valid = { is_ai = no OR = { xjg_cultivator = yes has_trait = xjg_shendan } } effect = { if = { limit = { is_ai = no OR = { xjg_cultivator = yes has_trait = xjg_shendan } } xjg_consult = yes } } }

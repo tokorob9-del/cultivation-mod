@@ -1,0 +1,160 @@
+﻿xj_cache_east = {
+ if = { limit = { NOR = { has_global_variable = xj_found_east exists = global_var:xj_cache_east } } save_scope_as = xj_finder
+ create_artifact = {
+  type = xj_jade name = xj_jewel_east description = xj_jewel_east_desc visuals = xj_jewel_east template = xj_unrepeatable
+  modifier = xj_keepsake wealth = 60 quality = 98
+  decaying = no
+  history = { type = created actor = scope:xj_finder recipient = scope:xj_finder location = scope:xj_finder.location }
+  save_scope_as = xj_recovered_east
+ }
+ scope:xj_recovered_east = { set_variable = xj_obj_east } set_global_variable = { name = xj_found_east value = yes  } set_global_variable = { name = xj_cache_east value = scope:xj_recovered_east }  }
+}
+
+xj_cache_hill = {
+ if = { limit = { NOR = { has_global_variable = xj_found_hill exists = global_var:xj_cache_hill } } save_scope_as = xj_finder
+ create_artifact = {
+  type = xj_jade name = xj_jewel_hill description = xj_jewel_hill_desc visuals = xj_jewel_hill template = xj_unrepeatable
+  modifier = xj_keepsake wealth = 60 quality = 98
+  decaying = no
+  history = { type = created actor = scope:xj_finder recipient = scope:xj_finder location = scope:xj_finder.location }
+  save_scope_as = xj_recovered_hill
+ }
+ scope:xj_recovered_hill = { set_variable = xj_obj_hill } set_global_variable = { name = xj_found_hill value = yes  } set_global_variable = { name = xj_cache_hill value = scope:xj_recovered_hill }  }
+}
+
+xj_cache_dew = {
+ if = { limit = { NOR = { has_global_variable = xj_found_dew exists = global_var:xj_cache_dew } } save_scope_as = xj_finder
+ create_artifact = {
+  type = xj_jade name = xj_jewel_dew description = xj_jewel_dew_desc visuals = xj_jewel_dew template = xj_unrepeatable
+  modifier = xj_keepsake wealth = 60 quality = 98
+  decaying = no
+  history = { type = created actor = scope:xj_finder recipient = scope:xj_finder location = scope:xj_finder.location }
+  save_scope_as = xj_recovered_dew
+ }
+ scope:xj_recovered_dew = { set_variable = xj_obj_dew } set_global_variable = { name = xj_found_dew value = yes days = 21900 } set_global_variable = { name = xj_cache_dew value = scope:xj_recovered_dew }  }
+}
+
+xj_cache_tide = {
+ if = { limit = { NOR = { has_global_variable = xj_found_tide exists = global_var:xj_cache_tide } } save_scope_as = xj_finder
+ create_artifact = {
+  type = xj_jade name = xj_jewel_tide description = xj_jewel_tide_desc visuals = xj_jewel_tide template = xj_unrepeatable
+  modifier = xj_keepsake wealth = 60 quality = 98
+  decaying = no
+  history = { type = created actor = scope:xj_finder recipient = scope:xj_finder location = scope:xj_finder.location }
+  save_scope_as = xj_recovered_tide
+ }
+ scope:xj_recovered_tide = { set_variable = xj_obj_tide } set_global_variable = { name = xj_found_tide value = yes  } set_global_variable = { name = xj_cache_tide value = scope:xj_recovered_tide }  }
+}
+
+xj_cache_booklet = {
+ if = { limit = { NOR = { has_global_variable = xj_found_booklet exists = global_var:xj_cache_booklet } } save_scope_as = xj_finder
+ create_artifact = {
+  type = xj_tome name = xj_jewel_booklet description = xj_jewel_booklet_desc visuals = xj_jewel_booklet template = xj_unrepeatable
+  modifier = xj_keepsake wealth = 60 quality = 98
+  decaying = no
+  history = { type = created actor = scope:xj_finder recipient = scope:xj_finder location = scope:xj_finder.location }
+  save_scope_as = xj_recovered_booklet
+ }
+ scope:xj_recovered_booklet = { set_variable = xj_obj_booklet } set_global_variable = { name = xj_found_booklet value = yes  } set_global_variable = { name = xj_cache_booklet value = scope:xj_recovered_booklet }  }
+}
+
+xj_cache_elixir = {
+ save_scope_as = xj_finder
+ create_artifact = {
+  type = xj_bottle name = xj_jewel_elixir description = xj_jewel_elixir_desc visuals = xj_jewel_elixir template = xj_study_template
+  modifier = xj_keepsake wealth = 36 quality = 70
+  decaying = no
+  history = { type = created actor = scope:xj_finder recipient = scope:xj_finder location = scope:xj_finder.location }
+  save_scope_as = xj_recovered_elixir
+ }
+ scope:xj_recovered_elixir = { set_variable = xj_obj_elixir }
+}
+
+xj_burn_yuan = {
+ if = { limit = { xj_keeps_dew = yes } random_character_artifact = { limit = { has_variable = xj_obj_dew } destroy_artifact = this } remove_global_variable = xj_cache_dew  } else_if = { limit = { xj_keeps_east = yes } random_character_artifact = { limit = { has_variable = xj_obj_east } destroy_artifact = this } remove_global_variable = xj_cache_east  } else_if = { limit = { xj_keeps_hill = yes } random_character_artifact = { limit = { has_variable = xj_obj_hill } destroy_artifact = this } remove_global_variable = xj_cache_hill  }
+}
+
+xj_depart = {
+ xj_food_init = yes xj_sweep_trail = yes change_variable = { name = xj_rice add = -24 } change_variable = { name = xj_clue add = -4 } set_variable = { name = xj_leg value = 1 } set_variable = { name = xj_packet value = 0 } set_variable = { name = xj_mist value = 0 } set_variable = { name = xj_dock value = 0 } add_character_flag = { flag = xj_seeking days = 3650 }
+}
+
+xj_sweep_trail = {
+ if = { limit = { has_variable = xj_leg } remove_variable = xj_leg  } if = { limit = { has_variable = xj_dock } remove_variable = xj_dock  } if = { limit = { has_variable = xj_packet } remove_variable = xj_packet  } if = { limit = { has_variable = xj_mist } remove_variable = xj_mist  } remove_character_flag = xj_seeking remove_character_flag = xj_taken remove_character_flag = xj_watched remove_character_flag = xj_ask_tide remove_character_flag = xj_ask_booklet remove_character_flag = xj_ask_elixir remove_character_flag = xj_empty_jar remove_character_flag = xj_owed
+}
+
+xj_take_1 = {
+ if = { limit = { xj_on_quay = yes var:xj_dock = 1 } set_variable = { name = xj_packet value = 1 } add_character_flag = xj_taken  }
+}
+
+xj_take_2 = {
+ if = { limit = { xj_on_quay = yes var:xj_dock = 2 } set_variable = { name = xj_packet value = 2 } add_character_flag = xj_taken  }
+}
+
+xj_take_3 = {
+ if = { limit = { xj_on_quay = yes var:xj_dock = 3 } set_variable = { name = xj_packet value = 3 } add_character_flag = xj_taken  }
+}
+
+xj_homeward = {
+ if = { limit = { has_character_flag = xj_seeking var:xj_leg = 3 xj_in_dust = yes } if = { limit = { var:xj_packet = 1 } if = { limit = { NOR = { has_global_variable = xj_found_east exists = global_var:xj_cache_east } } xj_cache_east = yes  } else = { add_gold = 30 add_character_flag = { flag = xj_outbid days = 65 }  }  } if = { limit = { var:xj_packet = 2 } if = { limit = { NOR = { has_global_variable = xj_found_hill exists = global_var:xj_cache_hill } } xj_cache_hill = yes  } else = { add_gold = 30 add_character_flag = { flag = xj_outbid days = 65 }  }  } if = { limit = { var:xj_packet = 3 } if = { limit = { NOR = { has_global_variable = xj_found_dew exists = global_var:xj_cache_dew } } xj_cache_dew = yes  } else = { add_gold = 30 add_character_flag = { flag = xj_outbid days = 65 }  }  } if = { limit = { has_character_flag = xj_ask_booklet } if = { limit = { NOR = { has_global_variable = xj_found_booklet exists = global_var:xj_cache_booklet } } xj_cache_booklet = yes  } else = { add_gold = 30 add_character_flag = { flag = xj_outbid days = 65 }  }  } if = { limit = { has_character_flag = xj_ask_elixir } xj_cache_elixir = yes  } if = { limit = { has_character_flag = xj_ask_tide } if = { limit = { NOR = { has_global_variable = xj_found_tide exists = global_var:xj_cache_tide } } xj_cache_tide = yes  } else = { change_variable = { name = xj_clue add = 8 } add_character_flag = { flag = xj_outbid days = 65 }  }  } if = { limit = { has_character_flag = xj_owed } add_character_modifier = { modifier = xj_storm_debt days = 1825 }  } if = { limit = { var:xj_mist >= 1 } if = { limit = { has_character_modifier = xj_lake_mist } remove_character_modifier = xj_lake_mist  } if = { limit = { xj_keeps_tide = yes } add_character_modifier = { modifier = xj_lake_mist days = 4380 }  } else_if = { limit = { var:xj_mist = 2 } add_character_modifier = { modifier = xj_lake_mist days = 2190 }  } else = { add_character_modifier = { modifier = xj_lake_mist days = 1095 }  } } if = { limit = { is_ai = no } trigger_event = { id = xjseek.0006 days = 2 }  }  }  xj_sweep_trail = yes
+}
+
+xj_nest = {
+ save_scope_as = xj_expectant
+ set_variable = { name = xj_child_father value = primary_spouse } add_character_flag = xj_cradle add_character_modifier = { modifier = xj_nursed days = 283 } if = { limit = { matrilinear_marriage = yes } add_character_flag = xj_mother_house  } if = { limit = { scope:xj_petitioner = { has_character_flag = xj_force_yin } } add_character_flag = xj_risk_yin  } add_character_flag = xj_heir_done add_character_modifier = xj_one_child primary_spouse = { add_character_flag = xj_heir_done add_character_modifier = xj_one_child } trigger_event = { id = xjseek.0090 days = 280 }
+}
+
+xj_fulfil = {
+ if = { limit = { is_female = yes } xj_nest = yes } else = { primary_spouse = { xj_nest = yes } } if = { limit = { is_ai = no } trigger_event = { id = xjseek.0014 }  } if = { limit = { primary_spouse = { is_ai = no } } primary_spouse = { trigger_event = { id = xjseek.0014 }  } }
+}
+
+xj_fail_cradle = {
+ add_character_modifier = { modifier = xj_spent_pact days = 4380 } primary_spouse = { add_character_modifier = { modifier = xj_spent_pact days = 4380 }  } if = { limit = { is_ai = no } trigger_event = { id = xjseek.0015 }  }
+}
+
+xj_kindling = {
+ if = { limit = { xj_may_conceive = yes } save_scope_as = xj_petitioner
+ xj_burn_yuan = yes
+ remove_character_modifier = xj_lake_mist change_variable = { name = xj_power add = -6 } add_character_flag = { flag = xj_resting days = 4380 } primary_spouse = { add_character_flag = { flag = xj_resting days = 4380 }  } if = { limit = { xj_heir_chance = 55 } random_list = { 55 = { xj_fulfil = yes } 45 = { xj_fail_cradle = yes } }  } else_if = { limit = { xj_heir_chance = 75 } random_list = { 75 = { xj_fulfil = yes } 25 = { xj_fail_cradle = yes } }  } else_if = { limit = { xj_heir_chance = 95 } random_list = { 95 = { xj_fulfil = yes } 5 = { xj_fail_cradle = yes } }  }  } remove_character_flag = xj_force_yin
+}
+
+xj_heal_womb = {
+ if = { limit = { xj_keeps_elixir = yes has_character_modifier = xj_spent_body } random_character_artifact = { limit = { has_variable = xj_obj_elixir } destroy_artifact = this } remove_character_modifier = xj_spent_body  }
+}
+
+xj_put_to_bed = {
+ if = { limit = { is_alive = yes is_female = yes has_character_flag = xj_cradle exists = var:xj_child_father } remove_character_flag = xj_cradle remove_character_modifier = xj_nursed if = { limit = { is_pregnant = no } save_scope_as = xj_dam var:xj_child_father = { save_scope_as = xj_sire } if = { limit = { is_landed = yes has_character_flag = xj_mother_house } save_scope_as = xj_home } else_if = { limit = { scope:xj_sire = { is_alive = yes is_landed = yes } } scope:xj_sire = { save_scope_as = xj_home } } else_if = { limit = { is_landed = yes } save_scope_as = xj_home } else_if = { limit = { exists = court_owner } court_owner = { save_scope_as = xj_home } } else = { save_scope_as = xj_home } if = { limit = { has_character_flag = xj_mother_house exists = house } create_character = {
+    age = 0 random_traits = no gender_female_chance = 50
+    dynasty_house = scope:xj_dam.house
+    employer = scope:xj_home
+    father = scope:xj_sire mother = scope:xj_dam
+    faith = scope:xj_dam.faith rite = scope:xj_dam.rite culture = scope:xj_dam.culture
+    save_scope_as = xj_little
+   }  } else_if = { limit = { exists = scope:xj_sire.house } create_character = {
+    age = 0 random_traits = no gender_female_chance = 50
+    dynasty_house = scope:xj_sire.house
+    employer = scope:xj_home
+    father = scope:xj_sire mother = scope:xj_dam
+    faith = scope:xj_sire.faith rite = scope:xj_sire.rite culture = scope:xj_sire.culture
+    save_scope_as = xj_little
+   }  } else_if = { limit = { exists = house } create_character = {
+    age = 0 random_traits = no gender_female_chance = 50
+    dynasty_house = scope:xj_dam.house
+    employer = scope:xj_home
+    father = scope:xj_sire mother = scope:xj_dam
+    faith = scope:xj_dam.faith rite = scope:xj_dam.rite culture = scope:xj_dam.culture
+    save_scope_as = xj_little
+   }  } else = { create_character = {
+    age = 0 random_traits = no gender_female_chance = 50
+    
+    employer = scope:xj_home
+    father = scope:xj_sire mother = scope:xj_dam
+    faith = scope:xj_dam.faith rite = scope:xj_dam.rite culture = scope:xj_dam.culture
+    save_scope_as = xj_little
+   }  } 
+   scope:xj_little = {
+    # 【推演补写】紫府以上合契，孩子平安降生便有灵窍。先定灵窍，再照常认血脉、判资质。
+    if = { limit = { NOT = { has_trait = xj_root } } add_trait = xj_root }
+    xjq_born = yes
+    if = { limit = { scope:xj_dam = { has_character_flag = xj_risk_yin } } random = { chance = 40 add_character_modifier = { modifier = xj_unquiet days = 5840 }  } } 
+   } add_character_modifier = { modifier = xj_spent_body days = 1460 } if = { limit = { is_ai = no } trigger_event = { id = xjseek.0016 }  }  scope:xj_sire = { if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = xjseek.0017 }  }  }  } else = { if = { limit = { is_ai = no } trigger_event = { id = xjseek.0018 }  }  } remove_variable = xj_child_father remove_character_flag = xj_mother_house remove_character_flag = xj_risk_yin  }
+}

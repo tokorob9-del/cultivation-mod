@@ -1,0 +1,94 @@
+﻿xjmt_seat = {
+ if = { limit = { is_alive = yes xjgs_proven = yes }
+  save_scope_as = xjmt_self
+  if = { limit = { NOT = { any_held_title = { xjmt_dignity = yes } } }
+   xjq_note_home = yes
+   create_dynamic_title = {
+    type = title_type_xjq_spirit tier = empire holder = scope:xjmt_self name = xjgs_gold_name adj = xjgs_gold_name
+    suppress_law_messages = yes save_scope_as = xjmt_recovered
+   }
+   scope:xjmt_recovered ?= {
+    set_destroy_on_succession = yes set_variable = { name = xjq_spirit value = 1 }
+   }
+  }
+  if = { limit = { primary_title ?= { xjmt_dignity = yes } }
+   primary_title = { save_scope_as = xjmt_fief }
+  }
+  else_if = { limit = { any_held_title = { xjmt_dignity = yes } }
+   random_held_title = { limit = { xjmt_dignity = yes } save_scope_as = xjmt_fief }
+   set_primary_title_to = scope:xjmt_fief
+  }
+  if = { limit = { scope:xjmt_fief.holder ?= this }
+   set_variable = { name = xjmt_ground value = scope:xjmt_fief }
+   if = { limit = { NOT = { has_character_flag = xjmt_in_seat } } add_character_flag = xjmt_in_seat }
+   if = { limit = { has_trait = xjfs_form NOT = { has_character_flag = xjmp_independent } }
+    faith = { set_variable = { name = xjfs_occupant value = scope:xjmt_self } }
+    xjfs_master = yes
+   }
+   if = { limit = { scope:xjmt_fief = { NOT = { has_variable = xjmt_named } } NOT = { has_trait = xj_zhibei_faxiang } }
+    if = { limit = { has_character_flag = xjmp_independent } scope:xjmt_fief = { set_title_name = xjmp_own_title } }
+    else_if = { limit = { faith = faith:xj_line_lotus } scope:xjmt_fief = { set_title_name = xjmt_land_lotus } }
+    else_if = { limit = { faith = faith:xj_line_precept } scope:xjmt_fief = { set_title_name = xjmt_land_precept } }
+    else_if = { limit = { faith = faith:xj_line_wrath } scope:xjmt_fief = { set_title_name = xjmt_land_wrath } }
+    else_if = { limit = { faith = faith:xj_line_desire } scope:xjmt_fief = { set_title_name = xjmt_land_desire } }
+    else_if = { limit = { faith = faith:xj_line_void } scope:xjmt_fief = { set_title_name = xjmt_land_void } }
+    else_if = { limit = { faith = faith:xj_line_mercy } scope:xjmt_fief = { set_title_name = xjmt_land_mercy } }
+    else_if = { limit = { faith = faith:xj_line_mu } scope:xjmt_fief = { set_title_name = xjmt_land_mu } }
+    else_if = { limit = { faith = faith:xj_line_konghai } scope:xjmt_fief = { set_title_name = xjmt_land_konghai } }
+    else_if = { limit = { faith = faith:xj_line_liao } scope:xjmt_fief = { set_title_name = xjmt_land_liao } }
+    scope:xjmt_fief = { set_variable = { name = xjmt_named value = 1 } }
+   }
+  }
+  if = { limit = { xjq_needs_handover = yes } xjq_after_seal = yes }
+ }
+}
+xjmt_prefer_monk = {
+ if = { limit = { NOT = { exists = scope:xjq_deputy } }
+  ordered_courtier = {
+   limit = { xjmt_disciple = yes OR = { var:xjmt_teacher ?= scope:xjq_elder scope:xjq_elder = { var:xjgs_student ?= prev } var:xjfs_lord ?= scope:xjq_elder var:xj_master ?= scope:xjq_elder } }
+   order_by = xjq_merit check_range_bounds = no max = 1 save_scope_as = xjq_deputy
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjq_deputy } }
+  ordered_vassal = {
+   limit = { xjmt_disciple = yes OR = { var:xjmt_teacher ?= scope:xjq_elder scope:xjq_elder = { var:xjgs_student ?= prev } var:xjfs_lord ?= scope:xjq_elder var:xj_master ?= scope:xjq_elder } }
+   order_by = xjq_merit check_range_bounds = no max = 1 save_scope_as = xjq_deputy
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjq_deputy } }
+  ordered_courtier = {
+   limit = { xjmt_disciple = yes  }
+   order_by = xjq_merit check_range_bounds = no max = 1 save_scope_as = xjq_deputy
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjq_deputy } }
+  ordered_vassal = {
+   limit = { xjmt_disciple = yes  }
+   order_by = xjq_merit check_range_bounds = no max = 1 save_scope_as = xjq_deputy
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjq_deputy } }
+  create_character = {
+   gender_female_chance = 50 age = 40 employer = scope:xjq_elder dynasty = generate
+   faith = scope:xjq_elder.faith culture = scope:xjq_elder.culture
+   random_traits = yes save_scope_as = xjq_deputy
+  }
+  scope:xjq_deputy ?= {
+   add_trait = xj_b2 set_variable = { name = xjmt_teacher value = scope:xjq_elder }
+   xjmt_align = yes xj_honor = yes xjq_set_face = yes
+  }
+ }
+}
+xjmt_sky_year = {
+ if = { limit = { xjmt_seated = no } xjmt_seat = yes }
+ change_variable = { name = xj_mercy add = 3 }
+ if = { limit = { has_perk = xj_vow_perk } change_variable = { name = xj_mercy add = 2 } }
+ if = { limit = { has_perk = xj_heart_perk } change_variable = { name = xj_mercy add = 3 } }
+ if = { limit = { is_ai = yes xjmt_allowed = yes var:xj_mercy >= 30 }
+  xjmt_pick = yes
+  if = { limit = { scope:xjmt_envoy ?= { xjmt_under = yes } }
+   if = { limit = { xjmt_can_teach = yes } xjmt_pass = yes }
+   else_if = { limit = { xjmt_can_guard = yes } xjmt_guard = yes }
+  }
+ }
+}

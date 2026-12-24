@@ -1,0 +1,30 @@
+﻿# 【推演补写】无地家门、洞天没有可走到的首府，此时照常归廷，不启空行程。
+return_ward_travel_effect = {
+ if = {
+  limit = { is_foreign_court_guest = yes exists = liege exists = host host != liege }
+  show_as_tooltip = { return_to_court = yes }
+  if = {
+   limit = { exists = scope:educator }
+   set_variable = { name = guardian_educated value = scope:educator years = 3 }
+   if = { limit = { exists = host.primary_title }
+    set_variable = { name = guardian_educated_realm value = host.primary_title years = 3 }
+   }
+  }
+  hidden_effect = {
+   if = {
+    limit = { exists = location exists = liege.capital_province }
+    location = { save_scope_as = starting_location }
+    set_location = scope:starting_location
+    start_travel_plan = {
+     destination = liege.capital_province
+     on_start_on_action = on_ward_depart_for_home
+     on_travel_planner_cancel_on_action = on_ward_depart_travel_planner_exit
+     on_arrival_on_action = on_ward_arrive_at_home
+     on_arrival_destinations = last
+     return_trip = no
+    }
+   }
+   else = { return_to_court = yes }
+  }
+ }
+}

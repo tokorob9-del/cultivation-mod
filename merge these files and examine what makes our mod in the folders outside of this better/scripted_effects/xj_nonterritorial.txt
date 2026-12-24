@@ -1,0 +1,23 @@
+﻿xj_cancel_sacred_claim = {
+ if = {
+  limit = { scope:title ?= { xj_sacred_title = yes } has_claim_on = scope:title }
+  remove_claim = scope:title
+ }
+}
+xj_close_illegal_war = {
+ if = { limit = { xj_forbidden_war = yes } end_war = invalidated }
+}
+xj_guard_titles = {
+ every_character_war = { xjw_queue_review = yes }
+}
+
+xjw_queue_review = {
+ if = { limit = { xj_forbidden_war = yes NOT = { has_variable = xjw_review_pending } }
+    set_variable = { name = xjw_review_pending value = 1 days = 2 }
+    save_scope_as = xjw_war_to_review
+    if = { limit = { exists = primary_defender }
+     primary_defender = { trigger_event = { id = xjward.0001 days = 1 } }
+    }
+    else = { primary_attacker ?= { trigger_event = { id = xjward.0001 days = 1 } } }
+   }
+}

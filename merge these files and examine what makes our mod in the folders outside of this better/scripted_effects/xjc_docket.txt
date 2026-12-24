@@ -1,0 +1,29 @@
+﻿xjc_extend_stores = {
+ if = {
+  limit = { has_character_flag = xjc_roll OR = { has_government = xj_court_government has_government = xj_n_celestial_government } }
+  every_held_title = {
+   limit = { tier = tier_county is_landless_type_title = no is_noble_family_title = no NOT = { this = prev.capital_county } }
+   change_county_control = 5
+  }
+  if = {
+   limit = {
+    xj_n_sovereign = yes employs_court_position = xj_n_xianyi_court_position
+    title:e_xj_zhao = { has_variable = xj_n_restored }
+   }
+   ordered_vassal = {
+    limit = { xjp_landed = yes OR = { xjp_peak = yes xjp_monk = yes } }
+    order_by = { value = capital_county.county_control multiply = -1 }
+    max = 3
+    check_range_bounds = no
+    capital_county = { change_county_control = 3 }
+   }
+  }
+  if = {
+   limit = { has_character_flag = xjc_bureau }
+   every_vassal = {
+    limit = { xjp_landed = yes xjp_court = yes }
+    capital_county = { change_county_control = 3 }
+   }
+  }
+ }
+}

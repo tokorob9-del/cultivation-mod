@@ -1,0 +1,35 @@
+﻿xj_jb_all = {
+ scope = character is_shown = { is_alive = yes } is_valid = { is_alive = yes is_ai = no } effect = { xj_jb_all = yes }
+}
+
+xj_jb_live = {
+ scope = character is_shown = { is_alive = yes } is_valid = { is_alive = yes is_ai = no } effect = { xj_jb_live = yes }
+}
+
+xj_jb_left = {
+ scope = character is_shown = { is_alive = yes } is_valid = { is_alive = yes is_ai = no } effect = { xj_jb_left = yes }
+}
+
+xj_jb_dim = {
+ scope = character is_shown = { is_alive = yes } is_valid = { is_alive = yes is_ai = no } effect = { xj_jb_dim = yes }
+}
+
+xj_jb_see_known = {
+ scope = character is_shown = { xj_white_hidden = no }
+}
+
+xj_jb_see_live = {
+ scope = character is_shown = { xj_jian_lit = yes }
+}
+
+xj_jb_shut = {
+ scope = character is_shown = { is_alive = yes } is_valid = { is_alive = yes is_ai = no } effect = { xj_jb_shut = yes }
+}
+
+xj_jb_renew = {
+ scope = character is_shown = { is_alive = yes } is_valid = { is_alive = yes is_ai = no } effect = { xj_jb_renew = yes }
+}
+
+xj_jb_text = {
+ scope = character is_shown = { is_alive = yes } is_valid = { is_alive = yes is_ai = no } effect = { xj_jb_text = yes }
+}

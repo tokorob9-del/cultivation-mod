@@ -1,0 +1,22 @@
+﻿xj8_roll_call = {
+ scope = character
+ is_valid = { is_ai = no is_alive = yes }
+ effect = { xj8_roll_call = yes }
+}
+xj8_seek = {
+ scope = character
+ is_valid = { is_ai = no is_alive = yes xj_practices = yes xj_is_monk = no }
+ effect = { xj8_seek = yes }
+}
+xj8_page = {
+ scope = character
+ is_shown = { is_alive = yes xj_practices = yes xj_is_monk = no xj_upper_body = no }
+}
+xj8_roll_exists = { scope = character is_shown = { has_variable_list = xj8_roll variable_list_size = { name = xj8_roll value > 0 } } }
+xj8_visitors_exists = { scope = character is_shown = { has_variable_list = xj8_visitors variable_list_size = { name = xj8_visitors value > 0 } } }
+xj8_rules = {
+ scope = character
+ is_valid = { is_ai = no is_alive = yes xj_practices = yes xj_is_monk = no }
+ effect = { xj8_first_records = yes trigger_event = { id = xjsheng.0003 } }
+}
+

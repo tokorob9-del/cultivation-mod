@@ -1,0 +1,306 @@
+﻿xjp_change_bin = {
+ if = { limit = { NOT = { has_variable = $KEY$ } } set_variable = { name = $KEY$ value = 0 } }
+ change_variable = { name = $KEY$ add = $AMOUNT$ }
+}
+
+xjp_bank = {
+ if = { limit = { OR = { primary_title ?= title:d_xj_li AND = { xjp_branch = yes OR = { primary_title ?= title:c_xj_jingyang primary_title ?= title:c_xj_lidao primary_title ?= title:c_xj_lichuan } } } } house = { xjp_change_bin = { KEY = xjp_rice_1 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_jia } house = { xjp_change_bin = { KEY = xjp_rice_7 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_ren } house = { xjp_change_bin = { KEY = xjp_rice_8 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_wan AND = { xjp_branch = yes OR = { primary_title ?= title:c_xj_dongli primary_title ?= title:c_xj_wantian } } } } house = { xjp_change_bin = { KEY = xjp_rice_101 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_xia AND = { xjp_branch = yes OR = { primary_title ?= title:d_xj_mei primary_title ?= title:c_xj_fang } } } } house = { xjp_change_bin = { KEY = xjp_rice_501 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_meichi } house = { xjp_change_bin = { KEY = xjp_rice_414 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_taoyun } house = { xjp_change_bin = { KEY = xjp_rice_511 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_feitang } house = { xjp_change_bin = { KEY = xjp_rice_613 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_hua AND = { xjp_branch = yes primary_title ?= title:c_xj_guli } } } house = { xjp_change_bin = { KEY = xjp_rice_201 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_fenyang } house = { xjp_change_bin = { KEY = xjp_rice_211 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:d_xj_bei } house = { xjp_change_bin = { KEY = xjp_rice_701 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_jiang } house = { xjp_change_bin = { KEY = xjp_rice_711 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:d_xj_xi } house = { xjp_change_bin = { KEY = xjp_rice_801 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_long } house = { xjp_change_bin = { KEY = xjp_rice_811 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_wang } house = { xjp_change_bin = { KEY = xjp_rice_802 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { OR = { primary_title ?= title:k_xj_chenyu AND = { xjp_branch = yes OR = { primary_title ?= title:c_xj_yuyang primary_title ?= title:c_xj_chengang } } } } house = { xjp_change_bin = { KEY = xjp_rice_1046 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_lin AND = { xjp_branch = yes primary_title ?= title:c_xj_juntai } } } house = { xjp_change_bin = { KEY = xjp_rice_1053 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_fengshan } house = { xjp_change_bin = { KEY = xjp_rice_1055 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_yuan } house = { xjp_change_bin = { KEY = xjp_rice_1098 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:d_xj_chong } house = { xjp_change_bin = { KEY = xjp_rice_1100 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:d_xj_hanisle } house = { xjp_change_bin = { KEY = xjp_rice_1102 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:d_xj_south } house = { xjp_change_bin = { KEY = xjp_rice_1103 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_newbz } house = { xjp_change_bin = { KEY = xjp_rice_1352 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_newca } house = { xjp_change_bin = { KEY = xjp_rice_1353 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_newcb } house = { xjp_change_bin = { KEY = xjp_rice_1354 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_jingyang } house = { xjp_change_bin = { KEY = xjp_split_xj_2 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_lidao } house = { xjp_change_bin = { KEY = xjp_split_xj_3 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_lichuan } house = { xjp_change_bin = { KEY = xjp_split_xj_4 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_dongli } house = { xjp_change_bin = { KEY = xjp_split_xj_102 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_wantian } house = { xjp_change_bin = { KEY = xjp_split_xj_103 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:d_xj_mei } house = { xjp_change_bin = { KEY = xjp_split_xj_413 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_fang } house = { xjp_change_bin = { KEY = xjp_split_xj_502 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_guli } house = { xjp_change_bin = { KEY = xjp_split_xj_202 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_yuyang } house = { xjp_change_bin = { KEY = xjp_split_xj_1047 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_chengang } house = { xjp_change_bin = { KEY = xjp_split_xj_1048 AMOUNT = $DELTA$ } } }
+ else_if = { limit = { primary_title ?= title:c_xj_juntai } house = { xjp_change_bin = { KEY = xjp_split_xj_1054 AMOUNT = $DELTA$ } } }
+ else = { house = { xjp_change_bin = { KEY = xjp_rice_new AMOUNT = $DELTA$ } } }
+}
+
+xjp_transfer = {
+ xj_init = yes
+ if = {
+  limit = { xjp_due > 0 }
+  if = {
+   limit = { var:xj_rice >= xjp_due }
+   save_scope_as = xjp_payer
+   change_variable = { name = xj_rice subtract = xjp_due }
+   liege = {
+    xj_init = yes
+    change_variable = { name = xj_rice add = scope:xjp_payer.xjp_due }
+   }
+   add_prestige = 30
+  }
+  else_if = { limit = { xjp_tribe = yes } remove_variable = xjp_sworn_to add_prestige = -15 }
+  else = { add_character_modifier = { modifier = xj_debt years = 5 } add_stress = 15 }
+ }
+}
+
+xjp_collect = {
+ if = { limit = { xjp_landed = yes } xjp_transfer = yes }
+ else_if = { limit = { xjp_enrolled = no } xj_tribute = yes }
+}
+
+xjp_enroll = {
+ if = { limit = { xjp_keeper = yes }
+  liege = { save_scope_as = xjp_old_liege }
+  give_noble_family_title = { name = noble_family_name tier = county article = DEFAULT_TITLE_NAME_ARTICLE government = xj_clans_government liege = scope:xjp_old_liege save_scope_as = xjp_family }
+  if = { limit = { exists = scope:xjp_family }
+   scope:xjp_family = { set_coa = prev.house if = { limit = { NOT = { has_title_law = noble_family_succession_law } } add_title_law = noble_family_succession_law } }
+  }
+ }
+}
+
+xjp_deposit = {
+ change_variable = { name = xj_rice add = -4 } xjp_bank = { DELTA = 4 }  add_character_flag = { flag = xjp_deposited years = 1 }
+}
+
+xjp_school = {
+ xjp_bank = { DELTA = -6 } add_character_flag = { flag = xjp_taught years = 2 }
+ random_child = {
+  limit = { xjp_child = yes }
+  xj_init = yes
+  if = { limit = { prev.house.house_head.domicile ?= { has_domicile_building_or_higher = xjp_field_01 } }
+   add_character_modifier = { modifier = xjp_pupil years = 4 }
+  }
+  else = { add_character_modifier = { modifier = xjp_pupil years = 3 } }
+  if = { limit = { prev = { xjp_kin = yes has_variable = xj_rice var:xj_rice >= 6 capital_province ?= { has_building_or_higher = xjc_kin_hall_01 } } } change_variable = { name = xj_qi add = 1 } } change_variable = { name = xj_qi add = 2 }
+  if = { limit = { prev.house.house_head.domicile ?= { has_domicile_building_or_higher = xjp_school_01 } } change_variable = { name = xj_qi add = 2 } }
+ }
+}
+
+xjp_convoy = {
+ if = {
+  limit = { NOT = { has_character_flag = xjp_convoy } var:xj_rice >= 4 title:c_xj_huaqian.holder ?= { liege ?= title:k_xj_chi.holder xj_upper_body = no } }
+  change_variable = { name = xj_rice add = -4 } add_character_flag = { flag = xjp_convoy years = 5 }
+  title:c_xj_huaqian.holder = { xj_init = yes change_variable = { name = xj_rice add = 4 } }
+  add_prestige = 35
+  custom_tooltip = xjp_escort }
+}
+
+xjp_watch = {
+ change_variable = { name = xj_rice add = -4 } add_character_modifier = { modifier = xjp_watch years = 3 } add_character_flag = { flag = xjp_burden years = 3 }
+}
+
+xjp_leave = {
+ add_character_modifier = { modifier = xjp_leave years = 3 } change_variable = { name = xj_qi add = 2 } add_character_flag = { flag = xjp_burden years = 3 }
+}
+
+xjp_stores = {
+ change_variable = { name = xj_rice add = -4 } add_character_modifier = { modifier = xjp_supply years = 3 } add_character_flag = { flag = xjp_burden years = 3 } capital_county = { change_county_control = 5 } xjc_extend_stores = yes
+}
+
+xjp_relief = {
+ change_variable = { name = xj_rice add = -4 } add_character_modifier = { modifier = xjp_shelter years = 3 } add_character_flag = { flag = xjp_burden years = 3 } capital_county = { change_county_control = 7 }
+}
+
+xjp_scripture = {
+ change_variable = { name = xj_rice add = -2 } add_character_modifier = { modifier = xjp_sutra years = 3 } add_character_flag = { flag = xjp_burden years = 3 } add_piety = 30
+}
+
+xjp_join = {
+ set_variable = { name = xjp_sworn_to value = liege }
+}
+
+xjp_recount = {
+ if = { limit = { xjp_quorum = no has_character_modifier = xjp_host } remove_character_modifier = xjp_host }
+}
+
+xjp_break = {
+ remove_variable = xjp_sworn_to add_character_flag = { flag = xjp_broken years = 3 } add_character_modifier = { modifier = xjp_own years = 3 } liege = { xjp_recount = yes }
+}
+
+xjp_gather = {
+ if = { limit = { xjp_quorum = yes var:xj_rice >= 6 }
+  change_variable = { name = xj_rice add = -6 }
+  ordered_vassal = { limit = { xjp_sworn = yes is_imprisoned = no NOT = { is_at_war_with = liege } } order_by = age max = 2 xj_init = yes change_variable = { name = xj_rice add = 3 } }
+  add_character_modifier = { modifier = xjp_host years = 3 } add_character_flag = { flag = xjp_burden years = 3 }
+  if = { limit = { has_title = title:k_xj_shan }
+   if = { limit = { has_character_flag = xjp_north_seen } add_character_modifier = { modifier = xjp_altar years = 4 } }
+   add_character_flag = { flag = xjp_north_seen years = 8 } }
+ }
+}
+
+xjp_disperse = {
+ every_vassal = { limit = { xjp_sworn = yes } xjp_break = yes } xjp_recount = yes if = { limit = { has_character_modifier = xjp_altar } remove_character_modifier = xjp_altar }
+}
+
+xjp_send_peak = {
+ change_variable = { name = xj_rice add = -4 } save_scope_as = xjp_issuer add_character_flag = { flag = xjp_sent years = 3 }
+  scope:xjp_chosen = {
+   xj_init = yes change_variable = { name = xj_rice add = 4 }
+   trigger_event = { id = xjpol.0006 }
+  }
+}
+
+xjp_send_court = {
+ change_variable = { name = xj_rice add = -4 } save_scope_as = xjp_issuer add_character_flag = { flag = xjp_sent years = 3 }
+  scope:xjp_chosen = {
+   xj_init = yes change_variable = { name = xj_rice add = 4 }
+   trigger_event = { id = xjpol.0007 }
+  }
+}
+
+xjp_ai_care = {
+ if = { limit = { is_ai = yes is_imprisoned = no }
+  if = { limit = { xjp_kin = yes exists = house }
+   if = { limit = { xjp_school = yes } xjp_school = yes }
+   else_if = { limit = { xjp_deposit = yes var:xj_rice >= 18 xjp_store < 20 } xjp_deposit = yes }
+  }
+  else_if = { limit = { xjp_tribe = yes }
+   if = { limit = { xjp_can_swear = yes var:xj_rice >= 8 } random = { chance = 68 xjp_join = yes } }
+   else_if = { limit = { xjp_sworn = yes var:xj_rice < 5 } xjp_break = yes }
+   else_if = { limit = { xjp_quorum = yes xjp_ready = yes var:xj_rice >= 16 NOT = { has_character_modifier = xjp_altar } } xjp_gather = yes }
+  }
+  else_if = { limit = { xjp_ready = yes var:xj_rice >= 16 }
+   if = { limit = { xjp_monk = yes } random_list = { 60 = { xjp_relief = yes } 40 = { xjp_scripture = yes } } }
+   else_if = { limit = { xjp_court = yes } xjp_stores = yes }
+   else_if = { limit = { xjp_peak = yes } random_list = { 55 = { xjp_watch = yes } 45 = { xjp_leave = yes } } }
+  }
+ }
+}
+
+xjp_check_tribe = {
+ if = { limit = { has_variable = xjp_sworn_to xjp_sworn = no } remove_variable = xjp_sworn_to }
+ if = { limit = { has_character_modifier = xjp_host } xjp_recount = yes }
+}
+
+xjp_seek = {
+ if = { limit = {
+  xjp_may_ask = yes
+  scope:xjp_foe = { xjp_can_face = { ARM = scope:xjp_arm } }
+  xjp_has_judge = { ARM = scope:xjp_arm FOE = scope:xjp_foe }
+  }
+  scope:xjp_foe = {
+   random_held_title = { limit = { xjp_border = { ARM = scope:xjp_arm } NOT = { has_variable = xjp_reserved } } save_scope_as = xjp_field }
+  }
+  if = { limit = { liege ?= { xjp_can_sign = { ARM = scope:xjp_arm FOE = scope:xjp_foe } } }
+   liege = { save_scope_as = xjp_judge }
+  }
+  else_if = { limit = { top_liege = { xjp_can_sign = { ARM = scope:xjp_arm FOE = scope:xjp_foe } } }
+   top_liege = { save_scope_as = xjp_judge }
+  }
+  else_if = {
+   limit = { has_title = title:k_xj_shan title:d_xj_wush.holder ?= { xjp_can_sign = { ARM = scope:xjp_arm FOE = scope:xjp_foe } } }
+   title:d_xj_wush.holder = { save_scope_as = xjp_judge }
+  }
+  else_if = { limit = { is_independent_ruler = yes any_vassal = { xjp_can_sign = { ARM = scope:xjp_arm FOE = scope:xjp_foe } } }
+   random_vassal = { limit = { xjp_can_sign = { ARM = scope:xjp_arm FOE = scope:xjp_foe } } save_scope_as = xjp_judge }
+  }
+  else_if = { limit = { title:d_xj_jinyu.holder ?= { xjp_can_sign = { ARM = scope:xjp_arm FOE = scope:xjp_foe } } }
+   title:d_xj_jinyu.holder = { save_scope_as = xjp_judge }
+  }
+  else_if = { limit = { xjp_island_lord = yes scope:xjp_foe = { xjp_island_lord = yes } }
+   random_county_in_region = {
+    region = world_xjc_isles
+    limit = { xjp_island_seat = { ARM = scope:xjp_arm FOE = scope:xjp_foe } }
+    holder = { save_scope_as = xjp_judge }
+   }
+  }
+  if = { limit = { exists = scope:xjp_judge exists = scope:xjp_field }
+   set_variable = { name = xjp_queue value = scope:xjp_field days = 60 }
+   add_character_flag = { flag = xjp_refile years = 3 }
+   scope:xjp_judge = { trigger_event = { id = xjpol.0010 days = 3 } }
+  }
+ }
+}
+
+xjp_sign = {
+ if = { limit = { xjp_hearing = yes }
+  scope:xjp_field = { set_variable = { name = xjp_reserved value = scope:xjp_arm years = 1 } }
+  scope:xjp_arm = {
+   remove_variable = xjp_queue
+   set_variable = { name = xjp_county value = scope:xjp_field years = 1 }
+   set_variable = { name = xjp_rival value = scope:xjp_foe years = 1 }
+   set_variable = { name = xjp_author value = scope:xjp_judge years = 1 }
+   set_variable = { name = xjp_patron value = top_liege years = 1 }
+   set_variable = { name = xjp_other value = scope:xjp_foe.top_liege years = 1 }
+   if = { limit = { is_ai = no } trigger_event = { id = xjpol.0011 } }
+  }
+ }
+}
+
+xjp_forget = {
+ if = { limit = { var:xjp_county ?= { var:xjp_reserved ?= prev } } var:xjp_county = { remove_variable = xjp_reserved } }
+ if = { limit = { has_variable = xjp_county } remove_variable = xjp_county }
+ if = { limit = { has_variable = xjp_author } remove_variable = xjp_author }
+ if = { limit = { has_variable = xjp_rival } remove_variable = xjp_rival }
+ if = { limit = { has_variable = xjp_used } remove_variable = xjp_used }
+ if = { limit = { has_variable = xjp_patron } remove_variable = xjp_patron }
+ if = { limit = { has_variable = xjp_other } remove_variable = xjp_other }
+}
+
+xjp_expire = {
+ if = { limit = { has_variable = xjp_county OR = { xjp_binding = no AND = { has_variable = xjp_used is_at_war = no } } } xjp_forget = yes }
+}
+
+xjp_spend = {
+ set_variable = { name = xjp_used value = 1 }
+ set_variable = { name = xjp_county value = var:xjp_county }
+ set_variable = { name = xjp_rival value = var:xjp_rival }
+ set_variable = { name = xjp_author value = var:xjp_author }
+ set_variable = { name = xjp_patron value = var:xjp_patron }
+ set_variable = { name = xjp_other value = var:xjp_other }
+ var:xjp_county = { set_variable = { name = xjp_reserved value = prev } }
+}
+
+xjp_plan = {
+ if = { limit = { is_ai = yes xjp_may_ask = yes xj_rank >= 2 }
+  random = { chance = 8
+   save_scope_as = xjp_arm
+   if = { limit = { exists = liege }
+    liege = { random_vassal = { limit = { xjp_can_face = { ARM = scope:xjp_arm } } save_scope_as = xjp_foe } }
+   }
+   else = { random_neighboring_top_liege_realm_owner = { limit = { xjp_can_face = { ARM = scope:xjp_arm } } save_scope_as = xjp_foe } }
+   # 海上没有相邻陆境时，仍按原来每年抽取一次的机会选一户，不额外加掷。
+   if = { limit = { NOT = { exists = scope:xjp_foe } xjp_island_lord = yes }
+    random_county_in_region = {
+     region = world_xjc_isles
+     limit = {
+      holder ?= { capital_county ?= prev xjp_island_lord = yes xjp_can_face = { ARM = scope:xjp_arm } }
+     }
+     holder = { save_scope_as = xjp_foe }
+    }
+   }
+   if = { limit = { exists = scope:xjp_foe } xjp_seek = yes }
+  }
+ }
+}
+
+xjp_law_peak = {
+ primary_title = { add_title_law = xjp_peak_elective_succession_law }
+}
+
+xjp_law_monk = {
+ primary_title = { add_title_law = xjp_monk_elective_succession_law }
+}
+
+xjp_law_tribe = {
+ primary_title = { add_title_law = xjp_tribe_elective_succession_law }
+}

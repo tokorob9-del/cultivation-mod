@@ -1,0 +1,155 @@
+﻿xj_proof_reckon = {
+ set_variable = { name = xj_gpass value = xj_proof_thunder } set_variable = { name = xj_gchance value = xj_proof_fire } set_variable = { name = xj_gseat value = xj_proof_seat } xj_star_odds = yes if = { limit = { xjg_intent = yes } set_variable = { name = xj_gseat value = 0 } }
+}
+
+xj_proof_show = {
+ xj_proof_reckon = yes set_variable = { name = xj_gshowpass value = var:xj_gpass } set_variable = { name = xj_gshown value = var:xj_gchance } set_variable = { name = xj_gshowseat value = var:xj_gseat }
+}
+
+xj_clear_gold = { xjb_finish_guard = yes
+ if = { limit = { has_character_flag = xjg_by_light } remove_character_flag = xjg_by_light remove_character_flag = xjg_depart } 
+ if = { limit = { has_variable = xj_gphase } remove_variable = xj_gphase  } if = { limit = { has_variable = xj_gtarget } remove_variable = xj_gtarget  } if = { limit = { has_variable = xj_gsite } remove_variable = xj_gsite  } if = { limit = { has_variable = xj_gfirst } remove_variable = xj_gfirst  } if = { limit = { has_variable = xj_gbridle } remove_variable = xj_gbridle  } if = { limit = { has_variable = xj_gdrum } remove_variable = xj_gdrum  } if = { limit = { has_variable = xj_gdecision } remove_variable = xj_gdecision  } if = { limit = { has_variable = xj_gformed } remove_variable = xj_gformed  } if = { limit = { has_variable = xj_gattained } remove_variable = xj_gattained  } if = { limit = { has_variable = xj_gchance } remove_variable = xj_gchance  } if = { limit = { has_variable = xj_gpass } remove_variable = xj_gpass  } if = { limit = { has_variable = xj_gseat } remove_variable = xj_gseat  } if = { limit = { has_variable = xj_gaudience } remove_variable = xj_gaudience  } if = { limit = { has_variable = xj_gshown } remove_variable = xj_gshown  } if = { limit = { has_variable = xj_gshowpass } remove_variable = xj_gshowpass  } if = { limit = { has_variable = xj_gshowseat } remove_variable = xj_gshowseat  } if = { limit = { has_variable = xj_gmode } remove_variable = xj_gmode  } if = { limit = { has_variable = xj_gborrow } remove_variable = xj_gborrow  } if = { limit = { has_character_flag = xj_gathering } remove_character_flag = xj_gathering  } if = { limit = { has_character_flag = xj_sealing } remove_character_flag = xj_sealing  } if = { limit = { has_character_flag = xj_invested } remove_character_flag = xj_invested  } if = { limit = { has_character_flag = xj_gwithdraw } remove_character_flag = xj_gwithdraw  } if = { limit = { has_character_flag = xj_follow_star } remove_character_flag = xj_follow_star  } xj_flush_kan = yes
+}
+
+xj_summon_gold = {
+ if = { limit = { xj_prove_visible = yes xj_provisions = yes OR = { xj_kan_dais = no has_character_flag = xj_kan_open } } add_character_flag = { flag = xj_gathering days = 7300 } xjb_ask_guard = yes  set_variable = { name = xj_gphase value = 0 } set_variable = { name = xj_gsite value = 0 } set_variable = { name = xj_gfirst value = 0 } set_variable = { name = xj_gbridle value = 0 } set_variable = { name = xj_gdrum value = 0 } set_variable = { name = xj_gdecision value = 0 } set_variable = { name = xj_gformed value = 0 } set_variable = { name = xj_gattained value = 0 } set_variable = { name = xj_gchance value = 0 } set_variable = { name = xj_gpass value = 0 } set_variable = { name = xj_gseat value = 0 } set_variable = { name = xj_gaudience value = 0 } set_variable = { name = xj_gshown value = 0 } set_variable = { name = xj_gshowpass value = 0 } set_variable = { name = xj_gshowseat value = 0 } if = {
+  limit = { has_character_flag = xj_follow_star }
+  set_variable = { name = xj_gtarget value = xjq_line_key }
+  set_variable = { name = xj_gmode value = 5 }
+  set_variable = { name = xj_gborrow value = 0 }
+ } else_if = {
+  limit = { xjg_intent = yes }
+  add_character_flag = xjg_by_light
+  set_variable = { name = xj_gtarget value = xjq_line_key }
+  set_variable = { name = xj_gmode value = 4 }
+  set_variable = { name = xj_gborrow value = 0 }
+ } else = { set_variable = { name = xj_gtarget value = xj_goal_id } set_variable = { name = xj_gmode value = var:xj_route } set_variable = { name = xj_gborrow value = var:xj_borrow } } xj_cost = yes change_variable = { name = xj_clue add = -5 } change_variable = { name = xj_power add = -8 }  }
+}
+
+xj_sign_in = {
+ if = { limit = { xj_rank >= 3 xj_rank < 5 scope:host = { has_character_flag = xj_gathering var:xj_gaudience < 3 } NOT = { has_character_flag = xj_saw_dais } } add_character_flag = { flag = xj_saw_dais days = 366 } scope:host = { change_variable = { name = xj_gaudience add = 1 }  } }
+}
+
+xj_decline_altar = {
+ if = { limit = { has_character_flag = xj_gathering var:xj_gdecision = 0 } add_character_flag = { flag = xj_gwithdraw days = 3650 }  }
+}
+
+xj_present_1_1 = {
+ if = { limit = { xj_offer_1_1 = yes } change_variable = { name = xj_witness add = -4 } set_variable = { name = xj_gfirst value = 1 }  }
+}
+
+xj_present_1_2 = {
+ if = { limit = { xj_offer_1_2 = yes } change_variable = { name = xj_merits add = -6 } set_variable = { name = xj_gfirst value = 2 }  }
+}
+
+xj_present_1_3 = {
+ if = { limit = { xj_offer_1_3 = yes } set_variable = { name = xj_gfirst value = 3 }  }
+}
+
+xj_present_1_4 = {
+ if = { limit = { xj_offer_1_4 = yes } set_variable = { name = xj_gfirst value = 4 }  }
+}
+
+xj_present_2_1 = {
+ if = { limit = { xj_offer_2_1 = yes } change_variable = { name = xj_tuition add = -4 } set_variable = { name = xj_gbridle value = 1 }  }
+}
+
+xj_present_2_2 = {
+ if = { limit = { xj_offer_2_2 = yes } change_variable = { name = xj_leaf add = -5 } set_variable = { name = xj_gbridle value = 2 }  }
+}
+
+xj_present_2_3 = {
+ if = { limit = { xj_offer_2_3 = yes } change_variable = { name = xj_clue add = -4 } set_variable = { name = xj_gbridle value = 3 }  }
+}
+
+xj_present_2_4 = {
+ if = { limit = { xj_offer_2_4 = yes } set_variable = { name = xj_gbridle value = 4 }  }
+}
+
+xj_present_3_1 = {
+ if = { limit = { xj_offer_3_1 = yes } set_variable = { name = xj_gdrum value = 1 }  }
+}
+
+xj_present_3_2 = {
+ if = { limit = { xj_offer_3_2 = yes } random_character_artifact = { limit = { has_variable = xj_obj_jade } destroy_artifact = this } set_variable = { name = xj_gdrum value = 2 }  }
+}
+
+xj_present_3_3 = {
+ if = { limit = { xj_offer_3_3 = yes } set_variable = { name = xj_gdrum value = 3 }  }
+}
+
+xj_present_3_4 = {
+ if = { limit = { xj_offer_3_4 = yes } set_variable = { name = xj_gdrum value = 4 }  }
+}
+
+xj_present_3_5 = {
+ if = { limit = { xj_offer_3_5 = yes } set_variable = { name = xj_gdrum value = 5 }  }
+}
+
+xj_present_4_1 = {
+ if = { limit = { xj_offer_4_1 = yes } set_variable = { name = xj_gdecision value = 1 }  }
+}
+
+xj_no_ink = {
+ if = { limit = { xj_phase_2 = yes NOT = { has_character_flag = xj_kan_live } var:xj_gbridle = 0 } set_variable = { name = xj_gbridle value = -1 }  }
+}
+
+xj_no_place = {
+ if = { limit = { xjq_other_way = yes xj_gold_release = yes NOT = { has_character_flag = xj_kan_live } has_character_flag = xj_sealing var:xj_gformed = 1 var:xj_gattained = 0 } xjq_note_home = yes set_variable = { name = xj_route value = 4 } xj_advance = yes if = { limit = { has_trait = xj_r22 } add_character_flag = xj_unplaced
+ if = { limit = { has_character_flag = xj_follow_star } add_trait = xjg_changgeng add_character_flag = xjg_starman }
+ else_if = { limit = { xjg_sun_known = yes } add_trait = xjg_yuyi add_character_flag = xjg_sunman }
+ else = { add_trait = xj_jielin }
+ xj_honor = yes xj_refresh = yes if = { limit = { has_character_flag = xj_follow_star } xj_star_return = yes  } else = { if = { limit = { is_ai = no } if = { limit = { has_trait = xjg_yuyi } trigger_event = { id = xjg.0033 days = 1 } } else = { trigger_event = { id = xjlake.0429 days = 1 } }  }  } }  }
+}
+
+xj_gold_won = {
+ if = { limit = { xj_gold_commit = yes } xjq_note_home = yes xj_seat_signed = yes if = { limit = { has_character_flag = xj_invested } xj_advance = yes if = { limit = { has_trait = xj_r22 } xjq_first_kin = yes if = {  limit = { this ?= character:xj_1057 has_character_flag = xj_cbz_vow var:xj_cbz_step ?= 304 has_trait = xj_path_water has_title = title:e_xj_yu_water }  set_variable = { name = xj_cbz_step value = 303 }  add_character_flag = { flag = xj_cbz_dialog days = 344 }  trigger_event = { id = xj_cbz.0303 days = 4 } }  if = { limit = { this = character:xj_1501 has_title = title:e_xj_guo_jade has_trait = xj_path_jade NOT = { has_global_variable = xj_yuan_gold } } xj_jade_heavens = yes } else = { if = { limit = { is_ai = no NOT = { has_character_flag = xj_kan_live } } trigger_event = { id = xjlake.0428 days = 1 }  }  } }  } else = { if = { limit = { is_ai = no } trigger_event = { id = xjgold.0049 days = 1 }  }  } }
+}
+
+xj_cold_ashes = {
+ if = { limit = { has_character_flag = xj_sealing has_trait = xj_r21 } add_character_flag = xjg_missed set_variable = { name = xj_qi value = 0 } add_character_modifier = { modifier = xj_golden_scar days = 5475 } add_stress = 25 change_variable = { name = xj_life add = -12 } xj_refresh = yes if = {  limit = { this ?= character:xj_1057 has_character_flag = xj_cbz_vow var:xj_cbz_step ?= 304 has_trait = xj_path_water var:xj_route ?= 2 }  set_variable = { name = xj_cbz_step value = 303 }  add_character_flag = { flag = xj_cbz_dialog days = 344 }  trigger_event = { id = xj_cbz.0303 days = 4 } }  else_if = { limit = { is_ai = no } if = { limit = { var:xj_gformed = 1 } trigger_event = { id = xjq.0004 days = 1 } } else = { trigger_event = { id = xjgold.0043 days = 1 } }  }  }
+}
+
+xj_weigh_gold = {
+ if = { limit = { xj_gold_release = yes NOT = { has_character_flag = xj_kan_live } has_character_flag = xj_sealing } if = { limit = { var:xj_gformed = 1 var:xj_gattained = 1 } xj_gold_won = yes } else_if = { limit = { var:xj_gformed = 1 xjq_other_way = yes } xjq_seek_refuge = yes } else = { xj_cold_ashes = yes } }
+}
+
+xj_break_thunder = {
+ if = { limit = { xj_gold_release = yes NOT = { has_character_flag = xj_kan_live } has_character_flag = xj_sealing } if = { limit = { var:xj_gpass < 100 has_character_flag = xj_shield } remove_character_flag = xj_shield  } random = { chance = var:xj_gpass add_character_flag = { flag = xj_drum_past days = 2 }  } if = { limit = { has_character_flag = xj_drum_past } remove_character_flag = xj_drum_past xjg_condense = yes if = { limit = { var:xj_gformed = 1 } random = { chance = var:xj_gseat set_variable = { name = xj_gattained value = 1 }  } }  xj_weigh_gold = yes } else = { xj_clear_gold = yes death = { death_reason = death_xj_thunder } } }
+}
+
+xj_complete_gold = {
+ if = { limit = { has_character_flag = xj_gathering NOT = { has_character_flag = xj_kan_live } } if = { limit = { xj_gold_release = yes } xj_proof_reckon = yes if = { limit = { xj_approved_odds = yes } add_character_flag = { flag = xj_sealing days = 1 } xj_break_thunder = yes } else = { if = { limit = { is_ai = no } trigger_event = { id = xjgold.0049 days = 1 }  }  } } else_if = { limit = { has_character_flag = xj_gwithdraw } if = { limit = { is_ai = no } trigger_event = { id = xjgold.0044 days = 1 }  }  } else = { if = { limit = { is_ai = no } trigger_event = { id = xjgold.0049 days = 1 }  }  } if = { limit = { is_alive = yes } xj_clear_gold = yes }  }
+}
+
+xj_witness_gold = {
+ if = { limit = { xj_rank < 5 has_character_flag = xj_saw_dais } xj_init = yes change_variable = { name = xj_witness add = 1 } change_variable = { name = xj_qi add = 3 } if = { limit = { scope:host = character:xj_1501 has_global_variable = xj_yuan_gold } add_character_flag = xj_yuan_witness  } add_stress = -8 remove_character_flag = xj_saw_dais  }
+}
+
+xj_north_chance = {
+ if = { limit = { this = character:xj_1501 has_trait = xj_r21 has_trait = xj_path_jade NOT = { has_character_flag = xj_jade_supplies } } add_character_flag = xj_jade_supplies set_variable = { name = xj_route value = 1 } set_variable = { name = xj_qi value = 125 } change_variable = { name = xj_rice add = 92 } change_variable = { name = xj_clue add = 6 } change_variable = { name = xj_witness add = 3 } add_gold = 110 if = { limit = { xj_has_gold = no } xj_forge_gold = yes } if = { limit = { is_ai = no } trigger_event = { id = xjgold.0051 days = 9 }  }  }
+}
+
+xj_jade_heavens = {
+ if = { limit = { has_title = title:e_xj_guo_jade NOT = { has_global_variable = xj_yuan_gold } } set_global_variable = { name = xj_yuan_gold value = this } xj_relay = yes if = { limit = { is_ai = no } trigger_event = { id = xjgold.0052 days = 2 }  } every_ruler = { limit = { is_landed = yes has_variable = xj_qi NOT = { this = character:xj_1501 } xj_rank >= 1 } if = { limit = { OR = { has_trait = xj_path_jade has_trait = xj_path_metal has_trait = xj_path_earth } } add_character_modifier = { modifier = xj_jade_rain days = 3650 }  } if = { limit = { is_ai = no } trigger_event = { id = xjgold.0053 days = 3 }  }  } if = { limit = { xj_three_sides = yes } trigger_event = { id = xjgold.0054 days = 15 }  }  }
+}
+
+xj_mark_place = {
+ if = { limit = { location = title:b_xj_heaven_1.title_province } set_variable = { name = xj_gsite value = 1 }  } else_if = { limit = { location = title:b_xj_ting_1.title_province } set_variable = { name = xj_gsite value = 2 }  } else_if = { limit = { location = title:b_xj_guanhua_1.title_province } set_variable = { name = xj_gsite value = 3 }  } else_if = { limit = { location = title:b_xj_newbp_1.title_province } set_variable = { name = xj_gsite value = 4 }  }
+}
+
+xj_begin_altar_1 = {
+ if = { limit = { has_character_flag = xj_gathering NOT = { has_character_flag = xj_kan_live } var:xj_gphase = 0 } set_variable = { name = xj_gphase value = 1 } if = { limit = { xj_phase_1 = yes  } xj_mark_place = yes if = { limit = { xj_learned_schedule = yes } trigger_event = { id = xjgold.0011 }  } else = { trigger_event = { id = xjgold.0010 }  } }  }
+}
+
+xj_begin_altar_2 = {
+ if = { limit = { has_character_flag = xj_gathering NOT = { has_character_flag = xj_kan_live } var:xj_gphase = 1 } set_variable = { name = xj_gphase value = 2 } if = { limit = { xj_phase_2 = yes  } if = { limit = { has_character_flag = xj_follow_star } trigger_event = { id = xjs.0003 } } else_if = { limit = { xjg_intent = yes } trigger_event = { id = xjg.0030 } } else_if = { limit = { xj_learned_schedule = yes var:xj_gfirst = 4 } trigger_event = { id = xjgold.0021 }  } else_if = { limit = { var:xj_route = 1 } trigger_event = { id = xjgold.0020 }  } else_if = { limit = { var:xj_route = 2 } trigger_event = { id = xjgold.0022 }  } else_if = { limit = { var:xj_route = 3 } trigger_event = { id = xjgold.0023 }  }  }  }
+}
+
+xj_begin_altar_3 = {
+ if = { limit = { has_character_flag = xj_gathering NOT = { has_character_flag = xj_kan_live } var:xj_gphase = 2 } set_variable = { name = xj_gphase value = 3 } if = { limit = { xj_phase_3 = yes  } if = { limit = { xj_learned_schedule = yes var:xj_gbridle = 4 } trigger_event = { id = xjgold.0031 }  } else = { trigger_event = { id = xjgold.0030 }  } }  }
+}
+
+xj_begin_altar_4 = {
+ if = { limit = { has_character_flag = xj_gathering NOT = { has_character_flag = xj_kan_live } var:xj_gphase = 3 } set_variable = { name = xj_gphase value = 4 } if = { limit = { xj_phase_4 = yes  } xj_proof_show = yes if = { limit = { xj_yuan_moment = yes } trigger_event = { id = xjgold.0041 }  } else = { trigger_event = { id = xjgold.0040 }  } }  }
+}

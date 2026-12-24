@@ -1,0 +1,136 @@
+﻿# CK3 1.21.2. 先保留原案、原决斗双方及回调。凡人、约定胜负与练习用原流程。
+configure_start_single_combat_effect = {
+	$SC_INITIATOR$ ?= { save_scope_as = sc_initiator }
+	$SC_ATTACKER$ ?= { save_scope_as = sc_attacker }
+	$SC_DEFENDER$ ?= { save_scope_as = sc_defender }
+	if = {
+		limit = { exists = scope:sc_finished }
+		save_scope_value_as = {
+			name = sc_finished
+			value = no
+		}
+	}
+	save_scope_value_as = {
+		name = follow_up_event
+		value = event_id:$OUTPUT_EVENT$
+	}
+	save_scope_value_as = {
+		name = invalidation_event
+		value = event_id:$INVALIDATION_EVENT$
+	}
+	if = {
+		limit = {
+			scope:sc_attacker != scope:sc_defender
+		}
+		save_scope_value_as = { name = xjs_fatal value = flag:$FATALITY$ }
+        save_scope_value_as = { name = xjs_fixed value = flag:$FIXED$ }
+        if = { limit = { xjs_dao_pair = yes }
+            save_scope_value_as = { name = fatality value = flag:$FATALITY$ }
+            save_scope_value_as = { name = fixed value = flag:$FIXED$ }
+            save_scope_value_as = { name = locale value = flag:$LOCALE$ }
+            xjs_open_bout = yes
+        }
+        else = {
+		hidden_effect = { remove_single_combat_info_effect = yes }
+		scope:sc_attacker = {
+			set_variable = {
+				name = engaged_in_single_combat
+				value = yes
+			}
+		}
+		scope:sc_defender = {
+			set_variable = {
+				name = engaged_in_single_combat
+				value = yes
+			}
+		}
+		single_combat_apply_default_shirtlessness_effect = {
+			ATTACKER = scope:sc_attacker
+			DEFENDER = scope:sc_defender
+		}
+		save_scope_value_as = {
+			name = fatality
+			value = flag:$FATALITY$
+		}
+		save_scope_value_as = {
+			name = fixed
+			value = flag:$FIXED$
+		}
+		save_scope_value_as = {
+			name = locale
+			value = flag:$LOCALE$
+		}
+		if = {
+			limit = { scope:locale = flag:terrain_scope }
+			scope:sc_defender.location = { save_scope_as = background_terrain_scope }
+		}
+		scope:sc_attacker = {
+			set_variable = {
+				name = sc_attacker_injury_bonus
+				value = starting_injury_bonus
+			}
+		}
+		scope:sc_defender = {
+			set_variable = {
+				name = sc_defender_injury_bonus
+				value = starting_injury_bonus
+			}
+			set_variable = {
+				name = success_threshold
+				value = starting_success_threshold
+			}
+		}
+		scope:sc_attacker = {
+			set_variable = {
+				name = sc_attacker_injury_risk_score
+				value = 0
+			}
+			set_variable = {
+				name = sc_attacker_duel_success_score
+				value = 0
+			}
+			set_local_variable = {
+				name = current_duel_edge_buff
+				value = 0
+			}
+			set_local_variable = {
+				name = current_duel_edge_debuff
+				value = 0
+			}
+			set_signature_weapon_effect = yes
+		}
+		scope:sc_defender = {
+			set_variable = {
+				name = sc_defender_injury_risk_score
+				value = 0
+			}
+			set_variable = {
+				name = sc_defender_duel_success_score
+				value = 0
+			}
+			set_local_variable = {
+				name = current_duel_edge_buff
+				value = 0
+			}
+			set_local_variable = {
+				name = current_duel_edge_debuff
+				value = 0
+			}
+			set_variable = {
+				name = current_round
+				value = 1
+			}
+			set_signature_weapon_effect = yes
+		}
+		scope:sc_defender = { trigger_event = single_combat.0001 }
+        }
+	}
+	else = {
+		scope:sc_initiator = {
+			trigger_event = { saved_event_id = scope:invalidation_event }
+		}
+		error_log = debug_log.single_combat_setup.attacker_and_defender_same_person
+		debug_log = debug_log.single_combat_setup.attacker_and_defender_same_person.notice
+		debug_log_scopes = yes
+	}
+}

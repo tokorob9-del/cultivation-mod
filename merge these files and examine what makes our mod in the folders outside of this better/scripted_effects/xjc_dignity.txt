@@ -1,0 +1,26 @@
+﻿xjc_found = {
+ if = {
+  limit = { OR = { xjc_can_name_empire = yes xjc_can_name_hegemony = yes xjq_proclaim_empire = yes xjq_proclaim_hegemony = yes } }
+  if = { limit = { xjq_in_heaven = yes }
+   var:xjq_home.holder = { save_scope_as = xjc_founder }
+  }
+  else = { save_scope_as = xjc_founder }
+  scope:xjc_founder.capital_county = { save_scope_as = xjc_county }
+  if = {
+   limit = { OR = { xjc_can_name_hegemony = yes xjq_proclaim_hegemony = yes } }
+   create_dynamic_title = { tier = hegemony name = xjc_realm_h }
+  }
+  else = { create_dynamic_title = { tier = empire name = xjc_realm_e } }
+  create_title_and_vassal_change = { type = created save_scope_as = xjc add_claim_on_loss = no }
+  scope:new_title = {
+   set_destroy_on_succession = yes
+   set_color_from_title = scope:xjc_county
+   change_title_holder = { holder = scope:xjc_founder change = scope:xjc }
+  }
+  resolve_title_and_vassal_change = scope:xjc
+  if = { limit = { xjq_in_heaven = yes scope:new_title.holder ?= scope:xjc_founder }
+   if = { limit = { has_trait = xj_r23 } add_character_flag = xjq_issued_hegemony }
+   else = { add_character_flag = xjq_issued_empire }
+  }
+ }
+}

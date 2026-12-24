@@ -1,0 +1,640 @@
+﻿xjf_rehome = {
+ if = { limit = { faith ?= { xjf_local = no } }
+  if = { limit = { father.faith ?= { xjf_local = yes } } set_character_faith = father.faith }
+  else_if = { limit = { mother.faith ?= { xjf_local = yes } } set_character_faith = mother.faith }
+  else_if = { limit = { liege.faith ?= { xjf_local = yes } } set_character_faith = liege.faith }
+  else_if = { limit = { capital_county.faith ?= { xjf_local = yes } } set_character_faith = capital_county.faith }
+  else_if = { limit = { location.county.faith ?= { xjf_local = yes } } set_character_faith = location.county.faith }
+  else = { set_character_faith = faith:xj_line_loose }
+ }
+}
+xjf_reconcile = {
+ if = { limit = { NOT = { has_global_variable = xjf_repaired_1 } }
+  set_global_variable = { name = xjf_repaired_1 value = 1 }
+  title:c_xj_lijing ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_moon } }
+  title:c_xj_jingyang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_moon } }
+  title:c_xj_lidao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_moon } }
+  title:c_xj_lichuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_moon } }
+  title:c_xj_jia ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_moon } }
+  title:c_xj_ren ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_moon } }
+  title:c_xj_xuetang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_huaqian ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_dongli ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_wantian ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_dalishan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_qingsui ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_qingpeak ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_yuehu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_meichi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_lixia ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_taoyun ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_fang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_tangdao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_zim ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_luo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_feitang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_huazhong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_guli ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xja_xicha ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_fenyang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_baiku ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_jiang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_xiping ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_long ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_wang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_shanyue ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_daxi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_nangu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_luoxia ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_gugu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_raoshan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_luoxia } }
+  title:c_xj_ping ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wrath } }
+  title:c_xj_lianhua ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lotus } }
+  title:c_xj_baima ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lotus } }
+  title:c_xj_bishui ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_chenjiang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_guanhua ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_yubei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_guoji ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_xiyuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_yan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mu } }
+  title:c_xj_shen ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_beiyan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_liao } }
+  title:c_xj_yuebei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_xiaoling ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_tingtao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_chengyun ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lei } }
+  title:c_xj_baijiang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mi } }
+  title:c_xj_xiaoshi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mi } }
+  title:c_xj_ya ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_funan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mi } }
+  title:c_xj_jingdao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_daohe ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mi } }
+  title:c_xj_duxian ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_longting ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lei } }
+  title:c_xj_pinglu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_bulling ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_jiangdong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_baiyuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_kou ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_hualao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_huabei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_huanan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_hanjia ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_tanshan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_wuchuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_chuanling ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_mingya ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_yiling ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_miaozhou ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_qibei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_shubei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_shudu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_shudong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_tujun ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_shuxi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_yuechi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_gang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_shang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_liulihai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_sha ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_duchuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lingbao } }
+  title:c_xj_guangye ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_feisha ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_huanyan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_jinfeng ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_guyan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_mo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_tongmo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_yuyang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_chengang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_helin ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_helinshan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_cangwu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_shuang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_xunlin ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_weir } }
+  title:c_xj_juntai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_weir } }
+  title:c_xj_fengshan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_weir } }
+  title:c_xj_simin ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_qingchi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_quang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_shui ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_linghai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_yishan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_lingqiu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_songbo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_shanji ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xuanyue } }
+  title:c_xj_yuexi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xuanyue } }
+  title:c_xj_maiji ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xuanyue } }
+  title:c_xj_huai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xuanyue } }
+  title:c_xj_yufu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_ziyan } }
+  title:c_xj_ziyan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_ziyan } }
+  title:c_xj_taqing ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_ziyan } }
+  title:c_xj_zhonggao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_ziyan } }
+  title:c_xj_jingchuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wanyu } }
+  title:c_xj_yuchuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wanyu } }
+  title:c_xj_guzhou ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wanyu } }
+  title:c_xj_shijian ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wanyu } }
+  title:c_xj_linhai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_kui } }
+  title:c_xj_huyi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_kui } }
+  title:c_xj_huaijia ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_kui } }
+  title:c_xj_qiaojun ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_kui } }
+  title:c_xj_xueji ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_jiyu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_baiya ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_hengdong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hengzhu } }
+  title:c_xj_kuiyang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hengzhu } }
+  title:c_xj_hengxi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hengzhu } }
+  title:c_xj_lian ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hengzhu } }
+  title:c_xj_wuguo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_wushan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_dahe ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_yuwo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_xiatai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_sulu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_lingdi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_zhuluo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lieyang } }
+  title:c_xj_baijia ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lieyang } }
+  title:c_xj_nanj ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lieyang } }
+  title:c_xj_chijiao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_reef } }
+  title:c_xj_yuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_chunyi } }
+  title:c_xj_jiaoshi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_chunyi } }
+  title:c_xj_chongzhou ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_ming } }
+  title:c_xj_shiqi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_folk ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_ting ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_thundersea } }
+  title:c_xj_song ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_nanshun } }
+  title:c_xj_lvfang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_xizhu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tide } }
+  title:c_xj_xuann ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_heaven ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_penglai } }
+  title:c_xj_xiaobei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_qianwan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_li ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_yinzhou ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_demonsea } }
+  title:c_xj_yintai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_dongfu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_jiuqiu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jiuqiu } }
+  title:c_xj_bilu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_shangqing ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_hanbei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newaa ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newab ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newac ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newad ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newae ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mu } }
+  title:c_xj_n_bazhou ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_daimo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_shengle } }
+  title:c_xj_n_dainan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_shengle } }
+  title:c_xj_n_dongping ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_desire } }
+  title:c_xj_n_dunku ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wrath } }
+  title:c_xj_n_feishu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_feiyan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_hedong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_helian } }
+  title:c_xj_n_hetao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_helian } }
+  title:c_xj_n_hexi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_helian } }
+  title:c_xj_n_jiaoshan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_jin ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mu } }
+  title:c_xj_n_jinbei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_jingsouth ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_precept } }
+  title:c_xj_n_jinnan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mu } }
+  title:c_xj_n_jizhong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_n_juancheng ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_jushe ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_void } }
+  title:c_xj_n_kunlong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_n_liangbei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wrath } }
+  title:c_xj_n_liao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_liao } }
+  title:c_xj_n_liaobei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_liaocheng ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_liaodong ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_longkou ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_helian } }
+  title:c_xj_n_mianchi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_moxi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_helian } }
+  title:c_xj_n_payang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_qiang ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_n_qibei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_desire } }
+  title:c_xj_n_qihai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_desire } }
+  title:c_xj_n_shamo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_shenfu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_shengle ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_shengle } }
+  title:c_xj_n_weijun ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_xiaoshan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_yanbei ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_yandu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mercy } }
+  title:c_xj_n_yanmen ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mu } }
+  title:c_xj_n_yanqi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_desire } }
+  title:c_xj_n_yinwall ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_n_you ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_shengle } }
+  title:c_xj_n_yunpu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_desire } }
+  title:c_xj_newaf ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newag ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lotus } }
+  title:c_xj_newah ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lotus } }
+  title:c_xj_newai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lotus } }
+  title:c_xj_newaj ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newak ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_newal ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_newam ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_newan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_newao ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_newap ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_newaq ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_observe } }
+  title:c_xj_newar ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newas ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newat ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newau ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newav ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newaw ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newax ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_neway ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newaz ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lotus } }
+  title:c_xj_newba ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_newbb ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_void } }
+  title:c_xj_newbc ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_mi } }
+  title:c_xj_newbd ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newbe ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_newbf ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newbg ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wanyu } }
+  title:c_xj_newbh ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_newbi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lingbao } }
+  title:c_xj_newbj ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_zhen } }
+  title:c_xj_newbk ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lingbao } }
+  title:c_xj_newbl ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newbm ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newbn ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newbo ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newbp ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_newbq ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_newbr ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_newbs ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_newbt ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_newbu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newbv ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_changhuai } }
+  title:c_xj_newbw ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_newbx ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tang } }
+  title:c_xj_newby ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_newbz ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_weir } }
+  title:c_xj_newca ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_weir } }
+  title:c_xj_newcb ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_weir } }
+  title:c_xj_newcc ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_newcd ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_newce ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_newcf ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_newcg ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_newch ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xuanyue } }
+  title:c_xj_newci ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_kui } }
+  title:c_xj_newcj ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_ziyan } }
+  title:c_xj_newck ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newcl ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  title:c_xj_newcm ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hengzhu } }
+  title:c_xj_newcn ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hengzhu } }
+  title:c_xj_newco ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hengzhu } }
+  title:c_xj_newcp ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newcq ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newcr ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newcs ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newct ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newcu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newcv ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newcw ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_hill } }
+  title:c_xj_newcx ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_liao } }
+  title:c_xj_newcy ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lieyang } }
+  title:c_xj_newcz ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lieyang } }
+  title:c_xj_newda ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lieyang } }
+  title:c_xj_newdb ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_lieyang } }
+  title:c_xj_tianxia ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_luoxia } }
+  title:c_xj_qingcen ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_xiuyue } }
+  title:c_xj_eastreef ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jin } }
+  title:c_xj_konghai ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_konghai } }
+  title:c_xj_fenshi ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_qingchi } }
+  title:c_xj_longpu ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tide } }
+  title:c_xj_foxcape ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_tide } }
+  title:c_xj_gaoxuan ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_jiuqiu } }
+  title:c_xj_chenghua ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_wanyu } }
+  title:c_xj_loufeng ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_kui } }
+  title:c_xj_duoling ?= { if = { limit = { faith ?= { xjf_local = no } } set_county_faith = faith:xj_line_loose } }
+  character:xj_1 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_2 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_3 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_4 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_5 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_6 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_7 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_8 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_101 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_102 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_103 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_201 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_202 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_211 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_401 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_411 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_412 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_413 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_414 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_501 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_502 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_511 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_601 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_611 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_612 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_613 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_701 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_711 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_801 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_811 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_802 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_901 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_902 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_911 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1001 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1002 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_desire } }
+  character:xj_1003 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_luoxia } }
+  character:xj_1004 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wrath } }
+  character:xj_1005 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lotus } }
+  character:xj_1006 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_precept } }
+  character:xj_1801 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wrath } }
+  character:xj_1802 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_helian } }
+  character:xj_1803 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_shengle } }
+  character:xj_1804 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_shengle } }
+  character:xj_1805 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1806 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1807 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_liao } }
+  character:xj_1808 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1809 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wrath } }
+  character:xj_1810 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_helian } }
+  character:xj_1811 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_helian } }
+  character:xj_1812 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_shengle } }
+  character:xj_1813 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mu } }
+  character:xj_1814 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1815 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1816 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1817 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1818 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1819 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_helian } }
+  character:xj_1820 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_helian } }
+  character:xj_1821 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1822 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mu } }
+  character:xj_1823 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1824 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_shengle } }
+  character:xj_1825 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_void } }
+  character:xj_1826 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1827 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mu } }
+  character:xj_1828 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1829 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1830 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_desire } }
+  character:xj_1831 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_desire } }
+  character:xj_1832 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_desire } }
+  character:xj_1833 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_desire } }
+  character:xj_1841 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1842 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1843 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1844 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1845 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1847 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1848 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mu } }
+  character:xj_1849 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1850 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1851 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1852 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1853 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1854 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1855 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1856 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1857 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1007 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1008 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1009 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1010 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1011 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1012 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1013 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mu } }
+  character:xj_1014 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mercy } }
+  character:xj_1015 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_liao } }
+  character:xj_1016 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1017 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1018 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1019 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1020 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mi } }
+  character:xj_1021 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_void } }
+  character:xj_1022 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1023 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mi } }
+  character:xj_1024 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1025 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mi } }
+  character:xj_1026 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1027 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lei } }
+  character:xj_1028 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1029 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1030 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1031 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1032 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_1033 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1701 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1702 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1703 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1704 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1705 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1706 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1707 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1708 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1709 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1710 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1711 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1712 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1713 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1714 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1034 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1035 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1036 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1037 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lingbao } }
+  character:xj_1038 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1039 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1040 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1041 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1042 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1043 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1044 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1045 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1046 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1047 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1048 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1049 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1050 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1051 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1052 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1053 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_weir } }
+  character:xj_1054 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_weir } }
+  character:xj_1055 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_weir } }
+  character:xj_1056 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1057 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1058 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1059 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1060 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1061 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1062 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1063 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1064 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xuanyue } }
+  character:xj_1065 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xuanyue } }
+  character:xj_1066 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xuanyue } }
+  character:xj_1067 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xuanyue } }
+  character:xj_1068 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ziyan } }
+  character:xj_1069 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ziyan } }
+  character:xj_1070 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ziyan } }
+  character:xj_1071 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ziyan } }
+  character:xj_1072 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wanyu } }
+  character:xj_1073 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wanyu } }
+  character:xj_1074 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wanyu } }
+  character:xj_1075 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wanyu } }
+  character:xj_1076 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_kui } }
+  character:xj_1077 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_kui } }
+  character:xj_1078 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_kui } }
+  character:xj_1079 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_kui } }
+  character:xj_1080 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1081 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1082 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1083 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1084 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1085 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1086 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1087 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1088 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1089 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1090 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1091 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1092 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1093 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1094 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1095 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1096 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1097 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_reef } }
+  character:xj_1098 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_chunyi } }
+  character:xj_1099 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tide } }
+  character:xj_1100 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ming } }
+  character:xj_1101 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1102 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1103 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_thundersea } }
+  character:xj_1104 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_nanshun } }
+  character:xj_1105 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1106 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tide } }
+  character:xj_1107 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1108 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_penglai } }
+  character:xj_1109 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1110 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1111 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1112 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_demonsea } }
+  character:xj_1113 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1114 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1115 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tide } }
+  character:xj_1201 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1205 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1202 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1203 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1301 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1302 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1303 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1304 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1305 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lotus } }
+  character:xj_1306 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1307 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lotus } }
+  character:xj_1308 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lotus } }
+  character:xj_1309 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lotus } }
+  character:xj_1310 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1311 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1312 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1313 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1314 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1315 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1316 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1317 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1318 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1319 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1320 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1321 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1322 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1323 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1324 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_1325 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1326 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lotus } }
+  character:xj_1327 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_1328 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mi } }
+  character:xj_1329 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_mi } }
+  character:xj_1330 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1331 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1332 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1333 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wanyu } }
+  character:xj_1334 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1335 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lingbao } }
+  character:xj_1336 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_zhen } }
+  character:xj_1337 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lingbao } }
+  character:xj_1338 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1339 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1340 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1341 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1342 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1343 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1344 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1345 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lei } }
+  character:xj_1346 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1347 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1348 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1349 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_1350 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tang } }
+  character:xj_1351 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1352 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_weir } }
+  character:xj_1353 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_weir } }
+  character:xj_1354 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_weir } }
+  character:xj_1355 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1356 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1357 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1358 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1359 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1360 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xuanyue } }
+  character:xj_1361 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_kui } }
+  character:xj_1362 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ziyan } }
+  character:xj_1363 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1364 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1365 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1366 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1367 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1368 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1369 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1370 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1371 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1372 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1373 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1374 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1375 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hill } }
+  character:xj_1376 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_liao } }
+  character:xj_1377 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1378 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1379 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1380 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1204 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_luoxia } }
+  character:xj_1501 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_xiuyue } }
+  character:xj_1502 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_konghai } }
+  character:xj_1503 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jiuqiu } }
+  character:xj_1504 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_chunyi } }
+  character:xj_1505 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_qingchi } }
+  character:xj_1506 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jiuqiu } }
+  character:xj_1507 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1510 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_wanyu } }
+  character:xj_1511 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_kui } }
+  character:xj_1512 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_loose } }
+  character:xj_1601 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tide } }
+  character:xj_1602 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tide } }
+  character:xj_1603 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_jin } }
+  character:xj_1604 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_hengzhu } }
+  character:xj_1605 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_changhuai } }
+  character:xj_1606 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_observe } }
+  character:xj_1607 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ming } }
+  character:xj_1608 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tide } }
+  character:xj_1609 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_shaoyang } }
+  character:xj_1610 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_shaoyang } }
+  character:xj_1611 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_luoxia } }
+  character:xj_1612 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_lieyang } }
+  character:xj_1613 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_tide } }
+  character:xj_1614 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_moon } }
+  character:xj_1615 ?= { if = { limit = { is_alive = yes faith ?= { xjf_local = no } } set_character_faith = faith:xj_line_ming } }
+  every_living_character = { limit = { faith ?= { xjf_local = no } } xjf_rehome = yes }
+  every_religion_global = { every_faith = { limit = { xjf_local = no } every_faith_rite = { limit = { is_rite_enabled = yes } set_rite_enabled = no } } }
+ }
+}

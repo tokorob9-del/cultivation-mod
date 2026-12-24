@@ -1,0 +1,90 @@
+﻿xj_caves_start = {
+ if = { limit = { exists = character:xj_1601 character:xj_1601 = { is_alive = yes has_title = title:e_xj_guo_hidden } } character:xj_1601 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 1 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } set_global_variable = { name = xj_seat_hidden value = this }  } } 
+ if = { limit = { exists = character:xj_1602 character:xj_1602 = { is_alive = yes has_title = title:e_xj_guo_merge } } character:xj_1602 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 1 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } set_global_variable = { name = xj_seat_merge value = this }  } } 
+ if = { limit = { exists = character:xj_1603 character:xj_1603 = { is_alive = yes has_title = title:e_xj_guo_freegold } } character:xj_1603 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 1 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } set_global_variable = { name = xj_seat_freegold value = this }  } } 
+ if = { limit = { exists = character:xj_1604 character:xj_1604 = { is_alive = yes has_title = title:e_xj_guo_flame } } character:xj_1604 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 1 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } add_character_flag = xj_dormant add_character_modifier = { modifier = xj_silent_palace days = 365000 } set_global_variable = { name = xj_seat_flame value = this }  } } 
+ if = { limit = { exists = character:xj_1605 character:xj_1605 = { is_alive = yes has_title = title:e_xj_cave_taiyi } } character:xj_1605 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes if = { limit = { has_title = title:e_xj_run_return }
+   set_variable = { name = xj_route value = 3 }
+   set_global_variable = { name = xj_leap_return value = this }
+   set_global_variable = { name = xj_opened_leap_return value = 1 }
+  } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }  } } 
+ if = { limit = { exists = character:xj_1606 character:xj_1606 = { is_alive = yes has_title = title:e_xj_cave_zhencui } } character:xj_1606 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 0 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }  } } 
+ if = { limit = { exists = character:xj_1607 character:xj_1607 = { is_alive = yes has_title = title:e_xj_cave_yangmi } } character:xj_1607 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 0 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }  } } 
+ if = { limit = { exists = character:xj_1608 character:xj_1608 = { is_alive = yes has_title = title:e_xj_run_dawn } } character:xj_1608 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 3 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } set_global_variable = { name = xj_leap_dawn value = this } set_global_variable = { name = xj_opened_leap_dawn value = 1 }  } } 
+ if = { limit = { exists = character:xj_1609 character:xj_1609 = { is_alive = yes has_title = title:e_xj_cave_beiyao } } character:xj_1609 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 0 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }  } } 
+ if = { limit = { exists = character:xj_1610 character:xj_1610 = { is_alive = yes has_title = title:e_xj_cave_xiyan } } character:xj_1610 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 0 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } add_character_flag = xj_dormant add_character_modifier = { modifier = xj_silent_palace days = 365000 }  } } 
+ if = { limit = { exists = character:xj_1611 character:xj_1611 = { is_alive = yes has_title = title:h_xj_cave_nether } } character:xj_1611 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 0 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }  } } 
+ if = { limit = { exists = character:xj_1612 character:xj_1612 = { is_alive = yes has_title = title:e_xj_yu_wutu } } character:xj_1612 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 2 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } add_character_flag = xj_dormant add_character_modifier = { modifier = xj_silent_palace days = 365000 } set_global_variable = { name = xj_rem_wutu value = this } set_global_variable = { name = xj_opened_rem_wutu value = 1 }  } } 
+ if = { limit = { exists = character:xj_1613 character:xj_1613 = { is_alive = yes has_title = title:e_xj_run_waterkan } } character:xj_1613 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 3 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } add_character_flag = xj_dormant add_character_modifier = { modifier = xj_silent_palace days = 365000 } set_global_variable = { name = xj_leap_waterkan value = this } set_global_variable = { name = xj_opened_leap_waterkan value = 1 }  } } 
+ if = { limit = { exists = character:xj_1614 character:xj_1614 = { is_alive = yes has_title = title:e_xj_cave_xuanan } } character:xj_1614 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 0 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } add_character_flag = xj_dormant add_character_modifier = { modifier = xj_silent_palace days = 365000 }  } } 
+ if = { limit = { exists = character:xj_1615 character:xj_1615 = { is_alive = yes has_title = title:h_xj_cave_weidi } } character:xj_1615 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 0 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } add_character_flag = xj_dormant add_character_modifier = { modifier = xj_silent_palace days = 365000 }  } } 
+ if = { limit = { character:xj_1201 ?= { is_alive = yes has_title = title:e_xj_guo_water } } character:xj_1201 = { add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes set_variable = { name = xj_route value = 1 } set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 } set_global_variable = { name = xj_seat_water value = this }  } } 
+ if = { limit = { character:xj_1202 ?= { is_alive = yes has_title = title:e_xj_guo_gold } }
+  character:xj_1202 = {
+   add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes
+   set_variable = { name = xjq_home value = title:k_xj_yu }
+   set_variable = { name = xjq_successor value = character:xj_1043 }
+   set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }
+   set_variable = { name = xj_route value = 1 } xj_take_seat = yes
+  }
+ }
+ if = { limit = { character:xj_1203 ?= { is_alive = yes has_title = title:e_xj_guo_paradox } }
+  character:xj_1203 = {
+   add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes
+   set_variable = { name = xjq_home value = title:k_xj_xiuyue }
+   set_variable = { name = xjq_successor value = character:xj_1901 }
+   set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }
+   set_variable = { name = xj_route value = 1 } xj_take_seat = yes
+  }
+ }
+ if = { limit = { character:xj_1204 ?= { is_alive = yes has_title = title:h_xj_tai_rainbow } }
+  character:xj_1204 = {
+   add_character_flag = xj_hidden_court xj_init = yes xj_foundation = yes xj_restore_arts = yes xj_honor = yes
+   set_variable = { name = xjq_home value = title:c_xj_tianxia }
+   set_variable = { name = xjq_successor value = character:xj_1902 }
+   set_variable = { name = xj_power value = xj_capacity } set_variable = { name = xj_rice value = 36 }
+   xj_tai_start = yes
+  }
+ }
+ set_global_variable = { name = xj_opened_leap_dawn2 value = 1 }
+}
+
+xj_oracle_breath = {
+ random_list = { 70 = { } 10 = { trigger = { xj_oracle_1601 = yes } character:xj_1601 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1601 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1602 = yes } character:xj_1602 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1602 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1603 = yes } character:xj_1603 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1603 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1605 = yes } character:xj_1605 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1605 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1606 = yes } character:xj_1606 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1606 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1607 = yes } character:xj_1607 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1607 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1608 = yes } character:xj_1608 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1608 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1609 = yes } character:xj_1609 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1609 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } if = { limit = { xj_aid_eligible = yes } xj_entrust = yes } else_if = { limit = { has_trait = xj_r21 xj_five_arts = yes } xj_defend_veil = yes } else = { xj_planted = yes }  } 10 = { trigger = { xj_oracle_1611 = yes } character:xj_1611 = { save_scope_as = xj_sender save_scope_as = xjb_giver add_character_flag = { flag = xj_spoke days = 2190 }  } set_variable = { name = xj_inspiration value = character:xj_1611 days = 2920 } add_character_flag = { flag = xj_noted days = 2920 } xj_defend_veil = yes  } }
+}
+
+xj_heard_1608 = {
+ if = { limit = { xj_hear_1608 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1608 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1608 days = 3650 } add_character_modifier = { modifier = xj_sounding days = 3650 }  }
+}
+
+xj_heard_1602 = {
+ if = { limit = { xj_hear_1602 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1602 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1602 days = 3650 } add_character_modifier = { modifier = xj_sounding days = 3650 }  }
+}
+
+xj_heard_1601 = {
+ if = { limit = { xj_hear_1601 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1601 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1601 days = 3650 } add_character_modifier = { modifier = xj_sounding days = 3650 }  }
+}
+
+xj_heard_1609 = {
+ if = { limit = { xj_hear_1609 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1609 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1609 days = 3650 } add_character_modifier = { modifier = xj_thread days = 3650 }  }
+}
+
+xj_heard_1607 = {
+ if = { limit = { xj_hear_1607 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1607 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1607 days = 3650 } add_character_modifier = { modifier = xj_thread days = 3650 }  }
+}
+
+xj_heard_1603 = {
+ if = { limit = { xj_hear_1603 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1603 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1603 days = 3650 } add_character_modifier = { modifier = xj_thread days = 3650 }  }
+}
+
+xj_heard_1605 = {
+ if = { limit = { xj_hear_1605 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1605 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1605 days = 3650 } add_character_modifier = { modifier = xj_thread days = 3650 }  }
+}
+
+xj_heard_1606 = {
+ if = { limit = { xj_hear_1606 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1606 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1606 days = 3650 } add_character_modifier = { modifier = xj_thread days = 3650 }  }
+}
+
+xj_heard_1611 = {
+ if = { limit = { xj_hear_1611 = yes } remove_short_term_gold = 18 change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_clue add = -1 } add_character_flag = xj_heard_1611 add_character_modifier = { modifier = xj_faded_reply days = 3650 } set_variable = { name = xj_inspiration value = character:xj_1611 days = 3650 } add_character_modifier = { modifier = xj_escort days = 2920 }  }
+}

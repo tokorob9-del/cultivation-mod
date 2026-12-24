@@ -1,0 +1,268 @@
+﻿xjg_unite = {
+ if = {
+  limit = { xjg_can_unite = yes }
+  change_variable = { name = xj_qi add = -20 }
+  change_variable = { name = xj_tuition add = -3 }
+  change_variable = { name = xj_witness add = -2 }
+  add_character_flag = xjg_allied_five
+ }
+}
+
+xjg_condense = {
+ random_list = {
+  50 = { random = { chance = xjg_lower set_variable = { name = xj_gformed value = 1 } } }
+  50 = { random = { chance = xjg_upper set_variable = { name = xj_gformed value = 1 } } }
+ }
+}
+
+xjg_study_sun = {
+ if = { limit = { xjg_can_study_sun = yes }
+  change_variable = { name = xj_qi add = -20 }
+  change_variable = { name = xj_tuition add = -3 }
+  change_variable = { name = xj_leaf add = -2 }
+  change_variable = { name = xj_witness add = -3 }
+  add_character_flag = xjg_read_sun
+  add_character_modifier = xjg_sun_method
+ }
+}
+xjg_study_blade = {
+ if = { limit = { xjg_can_study_sword = yes }
+  change_variable = { name = xj_qi add = -20 }
+  change_variable = { name = xj_tuition add = -3 }
+  change_variable = { name = xj_leaf add = -2 }
+  add_character_flag = xjg_read_blade
+  add_character_modifier = xjg_blade_method
+ }
+}
+xjg_plan_light = {
+ if = { limit = { xjg_prepare = yes } add_character_flag = xjg_depart }
+}
+xjg_return = {
+ if = {
+  limit = {
+   NOR = { has_character_flag = xj_gathering has_character_flag = xj_sealing exists = involved_activity }
+   has_character_flag = xjg_depart
+  }
+  remove_character_flag = xjg_depart
+ }
+}
+
+xjg_consult = {
+ save_scope_as = xjg_petitioner
+ if = { limit = { exists = scope:xjg_guide } clear_saved_scope = xjg_guide }
+ if = { limit = { xjg_can_ask = yes }
+ if = { limit = { scope:xjg_petitioner.var:xj_master ?= { xjg_willing = yes } }
+  var:xj_master = { save_scope_as = xjg_guide }
+ }
+ else = {
+  random_ruler = {
+   limit = { xjg_willing = yes }
+   weight = {
+    base = 1
+    modifier = { factor = 6 var:xjq_home.holder ?= scope:xjg_petitioner }
+    modifier = { factor = 5 exists = dynasty dynasty ?= scope:xjg_petitioner.dynasty }
+   }
+   save_scope_as = xjg_guide
+  }
+ }
+ }
+ trigger_event = { id = xjg.0020 }
+}
+xjg_shed_load = {
+ if = { limit = { has_variable = xjg_client } remove_variable = xjg_client }
+ if = { limit = { has_character_modifier = xjg_load } remove_character_modifier = xjg_load xj_refresh = yes }
+}
+xjg_unbind = {
+ if = { limit = { var:xjg_anchor ?= { var:xjg_client ?= prev } }
+  var:xjg_anchor = { xjg_shed_load = yes }
+ }
+ if = { limit = { has_character_flag = xjg_waiting }
+  remove_character_flag = xjg_waiting
+  if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = xjg.0023 } }
+ }
+ if = { limit = { has_character_modifier = xjg_vigil } remove_character_modifier = xjg_vigil }
+ if = { limit = { has_variable = xjg_anchor } remove_variable = xjg_anchor }
+ if = { limit = { is_alive = yes has_trait = xjg_shendan NOT = { has_character_modifier = xjg_abandoned } }
+  add_character_modifier = xjg_abandoned
+  if = { limit = { is_ai = no } trigger_event = { id = xjg.0024 days = 1 } }
+ }
+}
+xjg_check_bonds = {
+ if = {
+  limit = { has_variable = xjg_client }
+  if = { limit = { var:xjg_client ?= { var:xjg_anchor ?= prev } }
+   if = { limit = { OR = { xjg_pillar = no var:xjg_client = { is_alive = no } } }
+    var:xjg_client = { xjg_unbind = yes }
+   }
+  }
+  else = { xjg_shed_load = yes }
+ }
+ if = {
+  limit = {
+   OR = { has_variable = xjg_anchor has_character_flag = xjg_waiting AND = { has_trait = xjg_shendan NOT = { has_character_modifier = xjg_abandoned } } }
+   OR = { is_alive = no xjg_sheltered = no }
+  }
+  xjg_unbind = yes
+ }
+}
+xjg_begin = {
+ if = {
+  limit = { this = scope:xjg_petitioner xjg_can_ask = yes scope:xjg_guide ?= { xjg_willing = yes } }
+  xjg_unbind = yes
+  set_variable = { name = xjg_anchor value = scope:xjg_guide }
+  add_character_flag = xjg_waiting
+  if = { limit = { NOT = { has_variable = xjg_round } } set_variable = { name = xjg_round value = 0 } }
+  change_variable = { name = xjg_round add = 1 }
+  save_scope_value_as = { name = xjg_term value = var:xjg_round }
+  scope:xjg_guide = {
+   set_variable = { name = xjg_client value = scope:xjg_petitioner }
+   add_character_modifier = xjg_load
+   xj_refresh = yes
+   if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity } }
+  }
+  add_character_modifier = { modifier = xjg_vigil days = 71 }
+  trigger_event = { id = xjg.0021 days = 71 }
+ }
+}
+xjg_settle = {
+ if = {
+  limit = { has_character_flag = xjg_waiting var:xjg_round ?= scope:xjg_term }
+  save_scope_as = xjg_petitioner
+  if = {
+   limit = {
+    xjg_sheltered = yes xjg_wants_shelter = yes
+    exists = scope:xjg_guide var:xjg_anchor ?= scope:xjg_guide
+    var:xjg_anchor = { xjg_can_patronize = yes }
+   }
+   if = { limit = { has_trait = xjg_shendan }
+    change_variable = { name = xj_tuition add = -3 }
+    change_variable = { name = xj_clue add = -5 }
+    remove_character_modifier = xjg_abandoned
+    remove_character_flag = xjg_waiting
+    trigger_event = { id = xjg.0025 }
+   }
+   else = {
+    xjq_note_home = yes
+    save_scope_value_as = { name = xjg_reserve value = var:xj_power }
+    add_character_flag = xjg_inducting
+    xj_advance = yes
+    remove_character_flag = xjg_inducting
+    if = { limit = { has_trait = xj_r22 }
+     change_variable = { name = xj_rice add = -90 }
+     change_variable = { name = xj_tuition add = -3 }
+     change_variable = { name = xj_witness add = -4 }
+     set_variable = { name = xj_power value = scope:xjg_reserve }
+     change_variable = { name = xj_power add = -8 }
+     set_variable = { name = xj_route value = 4 }
+     add_character_flag = xj_unplaced add_character_flag = xjg_agent
+     add_trait = xjg_shendan remove_character_flag = xjg_waiting
+     xj_honor = yes xj_refresh = yes
+     trigger_event = { id = xjg.0022 }
+    }
+    else = { xjg_unbind = yes }
+   }
+  }
+  else = { xjg_unbind = yes }
+ }
+}
+
+xjg_mark_line = {
+ if = {
+  limit = { NOT = { has_variable = xjg_line_$WAY$ } }
+  set_variable = { name = xjg_line_$WAY$ value = 1 }
+  if = { limit = { NOT = { has_variable = xjg_count } } set_variable = { name = xjg_count value = 0 } }
+  change_variable = { name = xjg_count add = 1 }
+  if = { limit = { is_ai = no }
+   send_interface_toast = { type = event_toast_effect_good title = xjg_note_$WAY$ desc = xjg_note_desc }
+  }
+ }
+}
+
+xjg_take_notes = {
+ if = { limit = { scope:$OTHER$ = { has_trait_with_flag = xjmt_stage_4 } }
+  if = { limit = { scope:$OTHER$ = { xjgs_path = yes } } xjg_mark_line = { WAY = shi_liao } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_lotus } } xjg_mark_line = { WAY = shi_lotus } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_precept } } xjg_mark_line = { WAY = shi_precept } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_wrath } } xjg_mark_line = { WAY = shi_wrath } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_desire } } xjg_mark_line = { WAY = shi_desire } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_void } } xjg_mark_line = { WAY = shi_void } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_mercy } } xjg_mark_line = { WAY = shi_mercy } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_mu } } xjg_mark_line = { WAY = shi_mu } }
+  else_if = { limit = { scope:$OTHER$ = { faith = faith:xj_line_konghai } } xjg_mark_line = { WAY = shi_konghai } }
+ } else = {
+  if = { limit = { scope:$OTHER$ = { has_trait = xj_path_moon } } xjg_mark_line = { WAY = moon } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_frost } } xjg_mark_line = { WAY = frost } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_dark } } xjg_mark_line = { WAY = dark } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_solar } } xjg_mark_line = { WAY = solar } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_change } } xjg_mark_line = { WAY = change } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_sun } } xjg_mark_line = { WAY = sun } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_upper } } xjg_mark_line = { WAY = upper } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_cold } } xjg_mark_line = { WAY = cold } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_purple } } xjg_mark_line = { WAY = purple } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_gold } } xjg_mark_line = { WAY = gold } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_metal } } xjg_mark_line = { WAY = metal } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_cinnabar } } xjg_mark_line = { WAY = cinnabar } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_wood } } xjg_mark_line = { WAY = wood } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_branch } } xjg_mark_line = { WAY = branch } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_sprout } } xjg_mark_line = { WAY = sprout } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_mountain } } xjg_mark_line = { WAY = mountain } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_earth } } xjg_mark_line = { WAY = earth } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_wutu } } xjg_mark_line = { WAY = wutu } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_water } } xjg_mark_line = { WAY = water } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_weak } } xjg_mark_line = { WAY = weak } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_merge } } xjg_mark_line = { WAY = merge } }
+  else_if = { limit = { scope:$OTHER$ = { xj_kan_school = yes } } xjg_mark_line = { WAY = river } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_verdant } } xjg_mark_line = { WAY = verdant } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_fire } } xjg_mark_line = { WAY = fire } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_truefire } } xjg_mark_line = { WAY = truefire } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_flame } } xjg_mark_line = { WAY = flame } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_mystic } } xjg_mark_line = { WAY = mystic } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_flash } } xjg_mark_line = { WAY = flash } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_thunder } } xjg_mark_line = { WAY = thunder } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_witch } } xjg_mark_line = { WAY = witch } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_shadow } } xjg_mark_line = { WAY = shadow } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_jade } } xjg_mark_line = { WAY = jade } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_paradox } } xjg_mark_line = { WAY = paradox } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_sky } } xjg_mark_line = { WAY = sky } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_rainbow } } xjg_mark_line = { WAY = rainbow } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_vault } } xjg_mark_line = { WAY = vault } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_collect } } xjg_mark_line = { WAY = collect } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_freegold } } xjg_mark_line = { WAY = freegold } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_keep } } xjg_mark_line = { WAY = keep } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_reform } } xjg_mark_line = { WAY = reform } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_hidden } } xjg_mark_line = { WAY = hidden } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_twin } } xjg_mark_line = { WAY = twin } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_embers } } xjg_mark_line = { WAY = embers } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_return } } xjg_mark_line = { WAY = return } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_soil } } xjg_mark_line = { WAY = soil } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_clear } } xjg_mark_line = { WAY = clear } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_real } } xjg_mark_line = { WAY = real } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_dawn } } xjg_mark_line = { WAY = dawn } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_omen } } xjg_mark_line = { WAY = omen } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_flower } } xjg_mark_line = { WAY = flower } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_deep } } xjg_mark_line = { WAY = deep } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_lower } } xjg_mark_line = { WAY = lower } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_wrath } } xjg_mark_line = { WAY = wrath } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_exile } } xjg_mark_line = { WAY = exile } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_warden } } xjg_mark_line = { WAY = warden } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_blade } } xjg_mark_line = { WAY = blade } }
+  else_if = { limit = { scope:$OTHER$ = { has_trait = xj_path_vitalfire } } xjg_mark_line = { WAY = vitalfire } }
+ }
+}
+xjg_record = {
+ if = {
+  limit = { xjg_risk = yes }
+  save_scope_as = xjg_front
+  if = { limit = { xj_duel_up = yes xjg_cultivator = yes } xjg_take_notes = { OTHER = xj_enemy } }
+  else_if = { limit = { xj_duel_down = yes scope:xj_enemy = { xjg_cultivator = yes } }
+   scope:xj_enemy = { xjg_take_notes = { OTHER = xjg_front } }
+  }
+ }
+}
+
+xjg_harness = {
+ if = { limit = { xjg_at_second = yes var:xj_tuition >= 4 }
+  change_variable = { name = xj_tuition add = -4 }
+  set_variable = { name = xj_gbridle value = 1 }
+ }
+}

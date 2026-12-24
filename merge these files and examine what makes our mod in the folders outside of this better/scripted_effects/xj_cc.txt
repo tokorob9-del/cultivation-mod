@@ -1,0 +1,590 @@
+﻿xj_cc_close = {
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 }  if = { limit = { has_variable = xj_cc_n_kin } remove_variable = xj_cc_n_kin }
+ if = { limit = { has_variable = xj_cc_n_guest } remove_variable = xj_cc_n_guest }
+ if = { limit = { has_variable = xj_cc_n_people } remove_variable = xj_cc_n_people }
+ if = { limit = { has_variable = xj_cc_chosen } remove_variable = xj_cc_chosen }
+}
+xj_cc_select_moon = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 1 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_moon = yes xj_cc_to_moon = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_moon = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_moon = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_frost = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 2 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_frost = yes xj_cc_to_frost = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_frost = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_frost = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_dark = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 3 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_dark = yes xj_cc_to_dark = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_dark = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_dark = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_solar = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 4 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_solar = yes xj_cc_to_solar = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_solar = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_solar = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_change = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 5 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_change = yes xj_cc_to_change = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_change = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_change = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_sun = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 6 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_sun = yes xj_cc_to_sun = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_sun = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_sun = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_gold = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 7 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_gold = yes xj_cc_to_gold = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_gold = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_gold = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_freegold = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 8 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_freegold = yes xj_cc_to_freegold = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_freegold = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_freegold = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_vault = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 9 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_vault = yes xj_cc_to_vault = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_vault = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_vault = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_collect = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 10 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_collect = yes xj_cc_to_collect = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_collect = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_collect = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_metal = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 11 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_metal = yes xj_cc_to_metal = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_metal = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_metal = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_wood = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 12 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_wood = yes xj_cc_to_wood = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_wood = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_wood = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_keep = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 13 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_keep = yes xj_cc_to_keep = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_keep = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_keep = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_sprout = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 14 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_sprout = yes xj_cc_to_sprout = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_sprout = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_sprout = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_branch = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 15 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_branch = yes xj_cc_to_branch = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_branch = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_branch = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_reform = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 16 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_reform = yes xj_cc_to_reform = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_reform = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_reform = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_waterkan = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 17 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_waterkan = yes xj_cc_to_waterkan = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_waterkan = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_waterkan = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_weak = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 18 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_weak = yes xj_cc_to_weak = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_weak = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_weak = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_hidden = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 19 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_hidden = yes xj_cc_to_hidden = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_hidden = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_hidden = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_merge = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 20 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_merge = yes xj_cc_to_merge = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_merge = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_merge = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_water = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 21 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_water = yes xj_cc_to_water = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_water = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_water = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_fire = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 22 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_fire = yes xj_cc_to_fire = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_fire = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_fire = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_truefire = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 23 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_truefire = yes xj_cc_to_truefire = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_truefire = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_truefire = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_vitalfire = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 24 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_vitalfire = yes xj_cc_to_vitalfire = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_vitalfire = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_vitalfire = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_twin = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 25 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_twin = yes xj_cc_to_twin = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_twin = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_twin = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_embers = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 26 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_embers = yes xj_cc_to_embers = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_embers = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_embers = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_mountain = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 27 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_mountain = yes xj_cc_to_mountain = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_mountain = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_mountain = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_wutu = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 28 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_wutu = yes xj_cc_to_wutu = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_wutu = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_wutu = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_earth = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 29 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_earth = yes xj_cc_to_earth = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_earth = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_earth = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_return = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 30 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_return = yes xj_cc_to_return = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_return = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_return = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_soil = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 31 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_soil = yes xj_cc_to_soil = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_soil = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_soil = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_clear = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 32 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_clear = yes xj_cc_to_clear = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_clear = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_clear = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_deep = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 33 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_deep = yes xj_cc_to_deep = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_deep = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_deep = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_omen = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 34 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_omen = yes xj_cc_to_omen = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_omen = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_omen = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_wrath = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 35 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_wrath = yes xj_cc_to_wrath = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_wrath = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_wrath = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_cold = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 36 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_cold = yes xj_cc_to_cold = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_cold = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_cold = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_dawn = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 37 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_dawn = yes xj_cc_to_dawn = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_dawn = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_dawn = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_real = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 38 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_real = yes xj_cc_to_real = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_real = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_real = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_purple = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 39 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_purple = yes xj_cc_to_purple = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_purple = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_purple = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_upper = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 40 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_upper = yes xj_cc_to_upper = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_upper = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_upper = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_lower = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 41 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_lower = yes xj_cc_to_lower = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_lower = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_lower = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_exile = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 42 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_exile = yes xj_cc_to_exile = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_exile = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_exile = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_flower = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 43 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_flower = yes xj_cc_to_flower = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_flower = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_flower = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_mystic = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 44 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_mystic = yes xj_cc_to_mystic = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_mystic = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_mystic = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_flash = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 45 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_flash = yes xj_cc_to_flash = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_flash = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_flash = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_thunder = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 46 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_thunder = yes xj_cc_to_thunder = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_thunder = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_thunder = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_shadow = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 47 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_shadow = yes xj_cc_to_shadow = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_shadow = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_shadow = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_witch = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 48 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_witch = yes xj_cc_to_witch = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_witch = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_witch = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_jade = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 49 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_jade = yes xj_cc_to_jade = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_jade = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_jade = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_flame = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 50 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_flame = yes xj_cc_to_flame = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_flame = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_flame = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_warden = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 51 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_warden = yes xj_cc_to_warden = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_warden = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_warden = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_cinnabar = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 52 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_cinnabar = yes xj_cc_to_cinnabar = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_cinnabar = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_cinnabar = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_sky = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 53 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_sky = yes xj_cc_to_sky = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_sky = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_sky = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_paradox = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 54 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_paradox = yes xj_cc_to_paradox = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_paradox = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_paradox = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_verdant = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 55 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_verdant = yes xj_cc_to_verdant = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_verdant = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_verdant = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_rainbow = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 56 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_rainbow = yes xj_cc_to_rainbow = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_rainbow = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_rainbow = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_blade = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 57 } every_living_character = { limit = { OR = { has_trait = xj_r20 has_trait = xj_r21 } OR = { xj_cc_of_blade = yes xj_cc_to_blade = yes } xj_cc_known = yes }
+ if = { limit = { xj_cc_of_blade = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_kin target = prev } change_variable = { name = xj_cc_n_kin add = 1 }  } }  if = { limit = { xj_cc_to_blade = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_guest target = prev } change_variable = { name = xj_cc_n_guest add = 1 }  } }  }
+}
+xj_cc_select_lost = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 58 } 
+}
+xj_cc_see_all = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 101 } every_living_character = { limit = { xj_cc_upper = yes always = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_people target = prev } change_variable = { name = xj_cc_n_people add = 1 }  } }
+}
+xj_cc_see_jing = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 102 } every_living_character = { limit = { xj_cc_upper = yes xj_cc_jun = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_people target = prev } change_variable = { name = xj_cc_n_people add = 1 }  } }
+}
+xj_cc_see_dai = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 103 } every_living_character = { limit = { xj_cc_upper = yes xj_cc_xian = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_people target = prev } change_variable = { name = xj_cc_n_people add = 1 }  } }
+}
+xj_cc_see_di = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 104 } every_living_character = { limit = { xj_cc_upper = yes xj_cc_di = yes } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_people target = prev } change_variable = { name = xj_cc_n_people add = 1 }  } }
+}
+xj_cc_see_fen = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 105 } every_living_character = { limit = { xj_cc_upper = yes has_character_modifier = xj_shade } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_people target = prev } change_variable = { name = xj_cc_n_people add = 1 }  } }
+}
+xj_cc_see_bi = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 106 } every_living_character = { limit = { xj_cc_upper = yes OR = { has_character_flag = xj_dormant has_character_modifier = xj_seclusion } } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_people target = prev } change_variable = { name = xj_cc_n_people add = 1 }  } }
+}
+xj_cc_see_lone = {
+ save_scope_as = xj_cc_owner
+ clear_variable_list = xj_cc_kin set_variable = { name = xj_cc_n_kin value = 0 } 
+ clear_variable_list = xj_cc_guest set_variable = { name = xj_cc_n_guest value = 0 } 
+ clear_variable_list = xj_cc_people set_variable = { name = xj_cc_n_people value = 0 } 
+ set_variable = { name = xj_cc_chosen value = 107 } every_living_character = { limit = { xj_cc_upper = yes has_character_flag = xj_unplaced } scope:xj_cc_owner = { add_to_variable_list = { name = xj_cc_people target = prev } change_variable = { name = xj_cc_n_people add = 1 }  } }
+}
+xj_cc_refresh = {
+ if = { limit = { var:xj_cc_chosen = 1 } xj_cc_select_moon = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 2 } xj_cc_select_frost = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 3 } xj_cc_select_dark = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 4 } xj_cc_select_solar = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 5 } xj_cc_select_change = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 6 } xj_cc_select_sun = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 7 } xj_cc_select_gold = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 8 } xj_cc_select_freegold = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 9 } xj_cc_select_vault = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 10 } xj_cc_select_collect = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 11 } xj_cc_select_metal = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 12 } xj_cc_select_wood = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 13 } xj_cc_select_keep = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 14 } xj_cc_select_sprout = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 15 } xj_cc_select_branch = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 16 } xj_cc_select_reform = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 17 } xj_cc_select_waterkan = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 18 } xj_cc_select_weak = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 19 } xj_cc_select_hidden = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 20 } xj_cc_select_merge = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 21 } xj_cc_select_water = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 22 } xj_cc_select_fire = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 23 } xj_cc_select_truefire = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 24 } xj_cc_select_vitalfire = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 25 } xj_cc_select_twin = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 26 } xj_cc_select_embers = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 27 } xj_cc_select_mountain = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 28 } xj_cc_select_wutu = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 29 } xj_cc_select_earth = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 30 } xj_cc_select_return = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 31 } xj_cc_select_soil = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 32 } xj_cc_select_clear = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 33 } xj_cc_select_deep = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 34 } xj_cc_select_omen = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 35 } xj_cc_select_wrath = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 36 } xj_cc_select_cold = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 37 } xj_cc_select_dawn = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 38 } xj_cc_select_real = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 39 } xj_cc_select_purple = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 40 } xj_cc_select_upper = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 41 } xj_cc_select_lower = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 42 } xj_cc_select_exile = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 43 } xj_cc_select_flower = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 44 } xj_cc_select_mystic = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 45 } xj_cc_select_flash = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 46 } xj_cc_select_thunder = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 47 } xj_cc_select_shadow = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 48 } xj_cc_select_witch = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 49 } xj_cc_select_jade = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 50 } xj_cc_select_flame = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 51 } xj_cc_select_warden = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 52 } xj_cc_select_cinnabar = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 53 } xj_cc_select_sky = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 54 } xj_cc_select_paradox = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 55 } xj_cc_select_verdant = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 56 } xj_cc_select_rainbow = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 57 } xj_cc_select_blade = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 58 } xj_cc_select_lost = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 101 } xj_cc_see_all = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 102 } xj_cc_see_jing = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 103 } xj_cc_see_dai = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 104 } xj_cc_see_di = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 105 } xj_cc_see_fen = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 106 } xj_cc_see_bi = yes } 
+ else_if = { limit = { var:xj_cc_chosen = 107 } xj_cc_see_lone = yes } 
+}
+xj_cc_open = {
+ xj_cc_select_waterkan = yes
+}

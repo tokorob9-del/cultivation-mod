@@ -1,0 +1,78 @@
+﻿# 【推演补写】每年仅结一次。原 xj_year 排除了洞天，不能重复取郡县粮、封臣供养、门中年例。
+xjq_high_year = {
+ if = { limit = { xjq_needs_handover = yes } xjq_retire = yes }
+ if = { limit = { xjq_in_heaven = yes }
+  xj_init = yes xjg_check_bonds = yes
+  if = { limit = { xjgs_proven = no xj_five_arts = no } xj_restore_arts = yes }
+  xj_sword_reconcile = yes xj_age_clock = yes
+  if = { limit = { is_alive = yes xjgs_proven = yes } xjmt_sky_year = yes }
+  if = { limit = { is_alive = yes xjgs_proven = no }
+   if = { limit = { var:xj_rice < 200 } change_variable = { name = xj_rice add = 2 } }
+   if = { limit = { var:xj_clue < 12 } change_variable = { name = xj_clue add = 1 } }
+   if = { limit = { var:xj_tuition < 8 } change_variable = { name = xj_tuition add = 1 } }
+   if = { limit = { has_trait = xj_r22 }
+    xj_training = yes
+    if = { limit = { is_ai = yes xj_open_sky = yes } xj_monastery = yes }
+   }
+   if = { limit = { is_ai = yes } xjq_choose_move = yes }
+   if = { limit = { is_ai = yes has_trait = xj_r22 xj_can_step = yes } xj_complete = yes }
+  }
+ }
+}
+xjq_choose_move = {
+ if = { limit = {
+   OR = { xj_can_transmit = yes AND = { has_character_flag = xj_unplaced NOT = { has_character_modifier = xjg_abandoned } var:xj_tuition >= 2 NOT = { has_character_flag = xj_court_busy } } }
+   NOR = { has_character_flag = xj_spoke has_character_flag = xj_dormant has_character_modifier = xj_seclusion }
+  }
+  save_scope_as = xjq_lord save_scope_as = xjb_giver
+  if = { limit = { exists = scope:xjq_choice } clear_saved_scope = xjq_choice }
+  if = { limit = { var:xjq_pawn ?= { xjb_safe_kin = yes xjq_recipient = yes var:xjq_watched ?= scope:xjq_lord } }
+   var:xjq_pawn = { save_scope_as = xjq_choice }
+  }
+  else_if = { limit = { var:xjq_home.holder ?= { xjq_still_bound = yes } }
+   var:xjq_home.holder = {
+    if = { limit = { xjq_recipient = yes } save_scope_as = xjq_choice }
+    else = { random_vassal = { limit = { xjq_recipient = yes xjq_still_bound = yes } save_scope_as = xjq_choice } }
+   }
+  }
+  else_if = { limit = { var:xjq_successor ?= { xjq_recipient = yes xjb_safe_kin = yes } }
+   var:xjq_successor = { save_scope_as = xjq_choice }
+  }
+  if = { limit = { exists = scope:xjq_choice }
+   scope:xjq_choice = { xj_init = yes }
+   if = { limit = { has_character_flag = xj_unplaced }
+    # 托梦只授一线见闻，不能以无位之身传旨、支援战事或代人护道。
+    change_variable = { name = xj_tuition add = -2 }
+    change_variable = { name = xj_merits add = 1 }
+    add_character_flag = { flag = xj_court_busy years = 4 }
+    scope:xjq_choice = {
+     add_character_modifier = { modifier = xj_clarity years = 3 }
+     change_variable = { name = xj_clue add = 2 }
+    }
+   }
+   else_if = { limit = { var:xj_rice >= 24 scope:xjq_choice = { xj_aid_eligible = yes } }
+    xj_finance = yes scope:xjq_choice = { xj_entrust = yes }
+   }
+   else_if = { limit = { scope:xjq_choice = { has_trait = xj_r21 xj_five_arts = yes } }
+    xj_channel = yes scope:xjq_choice = { xj_defend_veil = yes }
+   }
+   else = {
+    xj_channel = yes scope:xjq_choice = { xj_planted = yes }
+   }
+   scope:xjq_choice = {
+    set_variable = { name = xj_inspiration value = scope:xjq_lord years = 8 }
+    add_character_flag = { flag = xj_noted years = 8 }
+   }
+   add_character_flag = { flag = xj_spoke years = 6 }
+  }
+  else_if = { limit = { xj_can_transmit = yes }
+   # 无门人时，沿用原有布星、道胎定界。其余历史真君仍可由后辈原有的求问事件选中。
+   if = { limit = { has_trait = xj_r23 var:xj_power >= 8 NOT = { has_global_variable = xj_boundary } }
+    random = { chance = 4 xj_decree = yes }
+   }
+   else_if = { limit = { xj_seat_mine = yes xj_star_high = no }
+    random = { chance = 14 xj_fan = yes }
+   }
+  }
+ }
+}

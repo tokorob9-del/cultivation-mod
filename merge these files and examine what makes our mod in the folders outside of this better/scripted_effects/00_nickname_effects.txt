@@ -1,0 +1,13 @@
+﻿# 玄鉴不用人间绰号。只在同名旧存档落到入口时校勘名册。
+set_nickname_effect = {
+ if = { limit = { has_nickname = $NICKNAME$ } xjn_protect = yes }
+}
+chance_for_random_nickname_effect = { hidden_effect = { } }
+assign_random_nickname_effect = { hidden_effect = { } }
+set_random_negative_nickname_effect = { hidden_effect = { } }
+flag_random_nickname_as_taken_in_batch_effect = {
+	save_scope_value_as = {
+		name = had_$NICK$
+		value = yes
+	}
+}

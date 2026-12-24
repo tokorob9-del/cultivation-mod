@@ -1,0 +1,23 @@
+﻿xjq_read_classic = {
+ if = { limit = { xjq_can_read = yes }
+  change_variable = { name = xj_qi add = -20 }
+  change_variable = { name = xj_tuition add = -3 }
+  change_variable = { name = xj_leaf add = -2 }
+  add_character_flag = xjq_read_jielin
+  add_character_modifier = xjq_jielin_student
+ }
+}
+xjq_seek_refuge = {
+ if = { limit = { xjq_other_way = yes var:xj_gformed = 1 var:xj_gattained = 0 has_character_flag = xj_sealing }
+  # 长庚别传本身已在独立的凝性判定中舍位。常路失位须另求寄性。
+  if = { limit = { OR = { has_character_flag = xj_follow_star xjg_intent = yes } }
+   xj_no_place = yes
+  }
+  else = {
+   random_list = {
+    12 = { xj_no_place = yes }
+    88 = { xj_cold_ashes = yes }
+   }
+  }
+ }
+}

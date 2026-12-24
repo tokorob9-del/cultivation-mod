@@ -1,0 +1,55 @@
+﻿# 【推演补写】门下簿。名簿本身永不拨米、授法或授符。
+xju_sort_student = {
+ if = { limit = { is_alive = yes this != scope:xju_head }
+  if = { limit = { xj8_short = yes }
+   add_to_temporary_list = xju_want
+  }
+  else_if = { limit = { OR = { xjq_entry = yes AND = { age >= 6 age < 7 xj_beginner = yes } } }
+   add_to_temporary_list = xju_learn
+  }
+  else_if = { limit = { xj_practices = yes xj_ready = yes }
+   add_to_temporary_list = xju_rise
+  }
+  else = { add_to_temporary_list = xju_rest }
+ }
+}
+xju_copy_name = {
+ scope:xju_head = {
+  if = { limit = { NOT = { is_target_in_variable_list = { name = xju_housebook target = prev } } }
+   add_to_variable_list = { name = xju_housebook target = prev days = 30 }
+  }
+ }
+}
+xju_read_names = {
+ if = { limit = { is_alive = yes is_ruler = yes is_ai = no }
+  save_scope_as = xju_head
+  clear_variable_list = xju_housebook
+  if = { limit = { xjq_in_heaven = yes }
+   save_scope_as = xjq_lord
+   var:xjq_home.holder ?= { if = { limit = { xjb_old_line = yes } xju_copy_name = yes } }
+   var:xjq_successor ?= { if = { limit = { xjb_safe_kin = yes } xju_copy_name = yes } }
+   var:xjq_pawn ?= { if = { limit = { xjb_safe_kin = yes var:xjq_watched ?= scope:xjq_lord } xju_copy_name = yes } }
+   every_in_list = { variable = xjb_bound limit = { xjb_safe_kin = yes } xju_copy_name = yes }
+  }
+  else = {
+  every_relation = {
+   type = student
+   limit = { var:xj_master ?= scope:xju_head }
+   xju_sort_student = yes
+  }
+  every_child = { limit = { is_alive = yes } xju_sort_student = yes }
+  every_grandchild = { limit = { is_alive = yes } xju_sort_student = yes }
+  every_spouse = { limit = { is_alive = yes } xju_sort_student = yes }
+  if = { limit = { exists = house }
+   every_courtier = {
+    limit = { is_alive = yes house ?= scope:xju_head.house employer ?= scope:xju_head }
+    xju_sort_student = yes
+   }
+  }
+  every_in_list = { list = xju_want xju_copy_name = yes }
+  every_in_list = { list = xju_learn xju_copy_name = yes }
+  every_in_list = { list = xju_rise xju_copy_name = yes }
+  every_in_list = { list = xju_rest xju_copy_name = yes }
+  }
+ }
+}

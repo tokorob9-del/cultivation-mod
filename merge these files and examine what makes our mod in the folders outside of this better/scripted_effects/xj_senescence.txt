@@ -1,0 +1,21 @@
+﻿xj_clear_frail_age = {
+ if = {
+  limit = { xj_aged_in_error = yes }
+  if = { limit = { has_trait = infirm } remove_trait = infirm }
+  if = { limit = { has_trait = withering_mind } remove_trait = withering_mind }
+  if = { limit = { has_trait = clouded_eyes } remove_trait = clouded_eyes }
+  if = { limit = { has_trait = faltering_heart } remove_trait = faltering_heart }
+  if = { limit = { has_trait = fragile_bones } remove_trait = fragile_bones }
+ }
+}
+xj_reconcile_102 = {
+ if = {
+  limit = { NOT = { has_global_variable = xj_reconciled_102 } }
+  set_global_variable = { name = xj_reconciled_102 value = 1 }
+  every_living_character = {
+   xj_river_repair = yes
+   if = { limit = { xj_aged_in_error = yes } xj_clear_frail_age = yes }
+   if = { limit = { is_at_war = yes OR = { xj_war_untouchable = yes xj_upper_body = yes } } xj_guard_titles = yes }
+  }
+ }
+}

@@ -1,0 +1,410 @@
+﻿xjat_open = {
+ save_scope_as = xjat_owner
+ scope:activity = { set_variable = xjat_pending }
+ save_scope_value_as = { name = xjat_kind value = $MODE$ }
+ if = { limit = { is_ai = yes }
+  scope:activity = {
+   random_attending_character = {
+    limit = { is_ai = no xjb_fit = yes xj_rank = scope:xjat_owner.xj_rank
+     trigger_if = { limit = { scope:xjat_kind = 1 } xjat_free_hand = yes xj_field_rank = scope:xjat_owner.xj_field_rank } }
+    save_scope_as = xjat_main
+   }
+  }
+ }
+ if = { limit = { exists = scope:xjat_main } save_scope_as = xjat_vs }
+ else = { save_scope_as = xjat_main }
+ 
+ if = { limit = { NOT = { exists = scope:xjat_vs } }
+  scope:activity = {
+   random_attending_character = { limit = { xjat_pairable = yes } save_scope_as = xjat_vs }
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjat_vs } }
+  scope:xjat_owner = {
+   random_courtier = {
+    limit = { xjat_pairable = yes is_travelling = no location ?= scope:xjat_owner.location
+     NOT = { exists = involved_activity } }
+    save_scope_as = xjat_vs
+   }
+  }
+ }
+ if = { limit = { exists = scope:xjat_vs }
+
+ if = { limit = { NOT = { exists = scope:xjat_third } }
+  scope:activity = {
+   random_attending_character = { limit = { xjat_pairable = yes } save_scope_as = xjat_third }
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjat_third } }
+  scope:xjat_owner = {
+   random_courtier = {
+    limit = { xjat_pairable = yes is_travelling = no location ?= scope:xjat_owner.location
+     NOT = { exists = involved_activity } }
+    save_scope_as = xjat_third
+   }
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjat_fourth } }
+  scope:activity = {
+   random_attending_character = { limit = { xjat_pairable = yes } save_scope_as = xjat_fourth }
+  }
+ }
+ if = { limit = { NOT = { exists = scope:xjat_fourth } }
+  scope:xjat_owner = {
+   random_courtier = {
+    limit = { xjat_pairable = yes is_travelling = no location ?= scope:xjat_owner.location
+     NOT = { exists = involved_activity } }
+    save_scope_as = xjat_fourth
+   }
+  }
+ }
+  scope:xjat_main = {
+   xj_init = yes
+   if = { limit = { scope:xjat_kind = 1 } trigger_event = { id = xjat.0001 } }
+   else_if = { limit = { scope:xjat_kind = 2 } trigger_event = { id = xjat.0002 } }
+   else_if = { limit = { scope:xjat_kind = 3 } trigger_event = { id = xjat.0003 } }
+   else = { trigger_event = { id = xjat.0004 } }
+  }
+ }
+ else = { xjat_dismiss = yes }
+}
+xjat_dismiss = {
+ if = { limit = { exists = scope:activity scope:activity = { has_variable = xjat_pending NOT = { has_variable = xjat_ended } } }
+  scope:activity = {
+   set_variable = xjat_ended
+   if = { limit = { exists = var:xjat_in_ring }
+    if = { limit = { exists = var:xjat_rival }
+     var:xjat_rival = { save_scope_as = xj_enemy }
+     var:xjat_in_ring = { save_scope_as = xjat_pilot xjat_close_pair = yes }
+    }
+   }
+  }
+  scope:xjat_owner ?= { if = { limit = { is_alive = yes }
+   add_gold = 32
+   if = { limit = { is_ai = no } trigger_event = { id = xjat.0018 } }
+  } }
+ }
+}
+xjat_withdraw = {
+ # 客人只能辞去自己的名额。由主家与已到场的余人比试，撤场只退一次。
+ if = { limit = { xjat_active = yes }
+  if = { limit = { NOT = { this = scope:xjat_owner } scope:xjat_owner = { is_ai = yes } }
+   scope:xjat_owner = { save_scope_as = xjat_main }
+   clear_saved_scope = xjat_vs
+   if = { limit = { exists = scope:xjat_third scope:xjat_third = { xjat_contender = yes } }
+    scope:xjat_third = { save_scope_as = xjat_vs }
+   }
+   clear_saved_scope = xjat_third
+   if = { limit = { exists = scope:xjat_fourth scope:xjat_fourth = { xjat_contender = yes } }
+    if = { limit = { exists = scope:xjat_vs } scope:xjat_fourth = { save_scope_as = xjat_third } }
+    else = { scope:xjat_fourth = { save_scope_as = xjat_vs } }
+   }
+   clear_saved_scope = xjat_fourth
+   scope:xjat_owner = { xjat_tally = { BONUS = 0 } }
+  }
+  else = { xjat_dismiss = yes }
+ }
+}
+
+
+# 【推演补写】两人直接决胜，三人时一人轮空。四人另开一场。各人只用实有的法术与法力。
+xjat_bracket = {
+ # 进入原有试法前复核双方，不侵占尚未了结的另一场。
+ if = { limit = {
+   xjat_active = yes
+   scope:$A$ = { xjat_contender = yes xjat_free_hand = yes }
+   scope:$B$ = { xjat_contender = yes xjat_free_hand = yes NOT = { this = scope:$A$ } xj_field_rank = scope:$A$.xj_field_rank }
+  }
+  scope:$A$ = { save_scope_as = xjat_pilot }
+  scope:$B$ = { save_scope_as = xj_enemy }
+  save_scope_value_as = { name = xjat_step value = $STEP$ }
+  scope:activity = { set_variable = { name = xjat_in_ring value = scope:xjat_pilot } set_variable = { name = xjat_rival value = scope:xj_enemy } }
+  scope:xjat_pilot = {
+   xj_duel_init = yes
+   if = { limit = { scope:xjat_step = 1 scope:xjat_effort > 0 }
+    change_variable = { name = xj_score add = 1 }
+    change_variable = { name = xj_open_score add = 1 }
+   }
+   trigger_event = { id = xjfight.0001 }
+  }
+ }
+ else = { xjat_dismiss = yes }
+}
+xjat_close_pair = {
+ if = { limit = { has_variable = xj_foe var:xj_foe ?= scope:xj_enemy }
+  xj_duel_idle = yes
+  remove_variable = xj_round
+ }
+ if = { limit = { scope:activity ?= { var:xjat_in_ring ?= scope:xjat_pilot } }
+  scope:activity = { remove_variable = xjat_in_ring remove_variable = xjat_rival }
+ }
+}
+xjat_decide = {
+ # 参赛者退出，只认负。不退赛费，不再进入普通试法的奖惩。
+ if = { limit = {
+   exists = scope:xjat_step exists = scope:xjat_effort exists = scope:xjat_main exists = scope:xjat_kind exists = scope:xjat_vs
+   exists = scope:activity exists = scope:xjat_owner exists = scope:xjat_pilot
+   xj_duel_here = yes xjat_pair_live = yes
+  }
+  if = { limit = { always = $YIELD$ }
+   scope:xj_enemy = { save_scope_as = xjat_won }
+  }
+  else = {
+   if = { limit = { xj_duel_up = yes } save_scope_as = xjat_won }
+   else_if = { limit = { xj_duel_down = yes } scope:xj_enemy = { save_scope_as = xjat_won } }
+   else = {
+    random_list = {
+     1 = { save_scope_as = xjat_won }
+     1 = { scope:xj_enemy = { save_scope_as = xjat_won } }
+    }
+   }
+   if = { limit = { scope:xjat_kind = 1 }
+    xjg_record = yes
+    # 下重手只在首场结算，决赛不能改写首场出剑记录。
+    if = { limit = { scope:xjat_step = 1 this = scope:xjat_main var:xj_round = 4 var:xj_drawn = 1 xj_duel_up = yes xjs_swordsman = yes }
+     save_scope_as = xjs_ring_blade
+    }
+   }
+   xj_score_spar = yes
+  }
+  if = { limit = { this = scope:xjat_main }
+   if = { limit = { scope:xjat_step = 1 }
+    save_scope_value_as = { name = xjat_round1 value = var:xj_score }
+    if = { limit = { always = $YIELD$ } save_scope_as = xjat_conceded }
+   }
+   else = {
+    save_scope_value_as = { name = xjat_round2 value = var:xj_score }
+    if = { limit = { always = $YIELD$ } save_scope_as = xjat_final_conceded }
+   }
+  }
+  xjat_close_pair = yes
+  if = { limit = { scope:xjat_step = 1 }
+   scope:xjat_won = { save_scope_as = xjat_first }
+   if = { limit = { exists = scope:xjat_third exists = scope:xjat_fourth }
+    xjat_bracket = { A = xjat_third B = xjat_fourth STEP = 2 }
+   }
+   else_if = { limit = { exists = scope:xjat_third }
+    scope:xjat_third = { save_scope_as = xjat_second }
+    xjat_bracket = { A = xjat_first B = xjat_second STEP = 3 }
+   }
+   else = {
+    scope:xjat_first = { save_scope_as = xjat_best }
+    scope:xjat_main = { xjat_pay = yes }
+   }
+  }
+  else_if = { limit = { scope:xjat_step = 2 }
+   scope:xjat_won = { save_scope_as = xjat_second }
+   xjat_bracket = { A = xjat_first B = xjat_second STEP = 3 }
+  }
+  else = {
+   scope:xjat_won = { save_scope_as = xjat_best }
+   scope:xjat_main = { xjat_pay = yes }
+  }
+ }
+ else = {
+  xjat_close_pair = yes
+  xjat_dismiss = yes
+ }
+}
+
+xjat_high = {
+ scope:xjat_main = { save_scope_as = xjat_best }
+ save_scope_value_as = { name = xjat_top value = scope:xjat_main_roll }
+ save_scope_value_as = { name = xjat_ties value = 1 }
+ if = { limit = { exists = scope:xjat_vs }
+  if = { limit = { scope:xjat_vs_roll > scope:xjat_top }
+   scope:xjat_vs = { save_scope_as = xjat_best }
+   save_scope_value_as = { name = xjat_top value = scope:xjat_vs_roll }
+   save_scope_value_as = { name = xjat_ties value = 1 }
+  }
+  else_if = { limit = { scope:xjat_vs_roll = scope:xjat_top }
+   save_scope_value_as = { name = xjat_ties value = { value = scope:xjat_ties add = 1 } }
+   random = { chance = { value = 100 divide = scope:xjat_ties } scope:xjat_vs = { save_scope_as = xjat_best } }
+  }
+ }
+ if = { limit = { exists = scope:xjat_third }
+  if = { limit = { scope:xjat_third_roll > scope:xjat_top }
+   scope:xjat_third = { save_scope_as = xjat_best }
+   save_scope_value_as = { name = xjat_top value = scope:xjat_third_roll }
+   save_scope_value_as = { name = xjat_ties value = 1 }
+  }
+  else_if = { limit = { scope:xjat_third_roll = scope:xjat_top }
+   save_scope_value_as = { name = xjat_ties value = { value = scope:xjat_ties add = 1 } }
+   random = { chance = { value = 100 divide = scope:xjat_ties } scope:xjat_third = { save_scope_as = xjat_best } }
+  }
+ }
+ if = { limit = { exists = scope:xjat_fourth }
+  if = { limit = { scope:xjat_fourth_roll > scope:xjat_top }
+   scope:xjat_fourth = { save_scope_as = xjat_best }
+   save_scope_value_as = { name = xjat_top value = scope:xjat_fourth_roll }
+   save_scope_value_as = { name = xjat_ties value = 1 }
+  }
+  else_if = { limit = { scope:xjat_fourth_roll = scope:xjat_top }
+   save_scope_value_as = { name = xjat_ties value = { value = scope:xjat_ties add = 1 } }
+   random = { chance = { value = 100 divide = scope:xjat_ties } scope:xjat_fourth = { save_scope_as = xjat_best } }
+  }
+ }
+}
+xjat_shot = {
+ xjat_high = yes
+ scope:xjat_best = { save_scope_as = $TARGET$ }
+ scope:xjat_main ?= {
+  if = { limit = { this = scope:xjat_best }
+   save_scope_value_as = { name = xjat_main_coin value = { value = scope:xjat_main_coin add = 1 } }
+  }
+  save_scope_value_as = { name = xjat_main_roll value = { value = xjat_base add = xjat_die } }
+ }
+ scope:xjat_vs ?= {
+  if = { limit = { this = scope:xjat_best }
+   save_scope_value_as = { name = xjat_vs_coin value = { value = scope:xjat_vs_coin add = 1 } }
+  }
+  save_scope_value_as = { name = xjat_vs_roll value = { value = xjat_base add = xjat_die } }
+ }
+ scope:xjat_third ?= {
+  if = { limit = { this = scope:xjat_best }
+   save_scope_value_as = { name = xjat_third_coin value = { value = scope:xjat_third_coin add = 1 } }
+  }
+  save_scope_value_as = { name = xjat_third_roll value = { value = xjat_base add = xjat_die } }
+ }
+ scope:xjat_fourth ?= {
+  if = { limit = { this = scope:xjat_best }
+   save_scope_value_as = { name = xjat_fourth_coin value = { value = scope:xjat_fourth_coin add = 1 } }
+  }
+  save_scope_value_as = { name = xjat_fourth_roll value = { value = xjat_base add = xjat_die } }
+ }
+}
+xjat_three = {
+ xjat_shot = { TARGET = xjat_far }
+ xjat_shot = { TARGET = xjat_mid }
+ xjat_shot = { TARGET = xjat_close }
+ if = { limit = { exists = scope:xjat_main }
+  save_scope_value_as = { name = xjat_main_roll value = { value = scope:xjat_main_coin multiply = 2 } }
+  if = { limit = { scope:xjat_main = scope:xjat_close } save_scope_value_as = { name = xjat_main_roll value = { value = scope:xjat_main_roll add = 1 } } }
+ }
+ if = { limit = { exists = scope:xjat_vs }
+  save_scope_value_as = { name = xjat_vs_roll value = { value = scope:xjat_vs_coin multiply = 2 } }
+  if = { limit = { scope:xjat_vs = scope:xjat_close } save_scope_value_as = { name = xjat_vs_roll value = { value = scope:xjat_vs_roll add = 1 } } }
+ }
+ if = { limit = { exists = scope:xjat_third }
+  save_scope_value_as = { name = xjat_third_roll value = { value = scope:xjat_third_coin multiply = 2 } }
+  if = { limit = { scope:xjat_third = scope:xjat_close } save_scope_value_as = { name = xjat_third_roll value = { value = scope:xjat_third_roll add = 1 } } }
+ }
+ if = { limit = { exists = scope:xjat_fourth }
+  save_scope_value_as = { name = xjat_fourth_roll value = { value = scope:xjat_fourth_coin multiply = 2 } }
+  if = { limit = { scope:xjat_fourth = scope:xjat_close } save_scope_value_as = { name = xjat_fourth_roll value = { value = scope:xjat_fourth_roll add = 1 } } }
+ }
+ xjat_high = yes
+}
+
+xjat_tally = {
+ if = { limit = { xjat_can_proceed = yes }
+  scope:activity = { set_variable = xjat_started }
+  save_scope_value_as = { name = xjat_effort value = $BONUS$ }
+  if = { limit = { scope:xjat_effort > 0 }
+   if = { limit = { has_variable = xj_power var:xj_power >= 2 } change_variable = { name = xj_power add = -2 } }
+   else = { save_scope_value_as = { name = xjat_effort value = 0 } }
+  }
+  if = { limit = { exists = scope:xjat_third scope:xjat_third = { xjat_contender = no } }
+   clear_saved_scope = xjat_third
+  }
+  if = { limit = { exists = scope:xjat_fourth scope:xjat_fourth = { xjat_contender = no } }
+   clear_saved_scope = xjat_fourth
+  }
+  if = { limit = { NOT = { exists = scope:xjat_third } exists = scope:xjat_fourth }
+   scope:xjat_fourth = { save_scope_as = xjat_third } clear_saved_scope = xjat_fourth
+  }
+  if = { limit = { scope:xjat_kind = 1 }
+   xjat_bracket = { A = xjat_main B = xjat_vs STEP = 1 }
+  }
+  else = {
+  scope:xjat_main = {
+  save_scope_as = xjat_lead
+  save_scope_value_as = { name = xjat_main_roll value = { value = xjat_base add = xjat_die } }
+  save_scope_value_as = { name = xjat_main_coin value = 0 }
+ }
+  scope:xjat_vs = {
+  save_scope_as = xjat_lead
+  save_scope_value_as = { name = xjat_vs_roll value = { value = xjat_base add = xjat_die } }
+  save_scope_value_as = { name = xjat_vs_coin value = 0 }
+ }
+  scope:xjat_third ?= {
+  save_scope_as = xjat_lead
+  save_scope_value_as = { name = xjat_third_roll value = { value = xjat_base add = xjat_die } }
+  save_scope_value_as = { name = xjat_third_coin value = 0 }
+ }
+  scope:xjat_fourth ?= {
+  save_scope_as = xjat_lead
+  save_scope_value_as = { name = xjat_fourth_roll value = { value = xjat_base add = xjat_die } }
+  save_scope_value_as = { name = xjat_fourth_coin value = 0 }
+ }
+   if = { limit = { scope:xjat_kind = 3 } xjat_three = yes }
+   else = { xjat_high = yes }
+   xjat_pay = yes
+  }
+ }
+ else = { xjat_dismiss = yes }
+}
+xjat_pay = {
+ if = { limit = { xjat_active = yes exists = scope:xjat_best scope:xjat_best = { is_alive = yes } }
+  scope:activity = { set_variable = xjat_ended }
+  scope:xjat_best = {
+   xj_init = yes
+   change_variable = { name = xj_rice add = 12 } add_prestige = 50
+   if = { limit = { scope:activity = { has_activity_option = { category = tournament_option_prizes option = tournament_prizes_good } } }
+    xj_forge_balm = yes
+   }
+  }
+  if = { limit = { scope:activity = { has_activity_option = { category = tournament_option_accommodations option = tournament_accommodations_good } } }
+   scope:xjat_owner = { add_prestige = 40 }
+   scope:activity = { every_attending_character = { limit = { is_alive = yes NOT = { this = scope:xjat_owner } } add_stress = -8 } }
+  }
+  else = { scope:xjat_owner = { add_prestige = 20 } }
+  if = { limit = { scope:xjat_kind = 1 scope:xjat_effort > 0 }
+   if = { limit = { NOR = { has_relation_rival = scope:xjat_vs has_relation_nemesis = scope:xjat_vs } }
+    set_relation_rival = scope:xjat_vs
+   }
+   if = { limit = { scope:xjat_first = scope:xjat_main }
+    scope:xjat_vs = {
+     random_list = {
+      6 = {
+        add_character_flag = { flag = xjs_resolved days = 2 }
+        if = { limit = { scope:xjs_ring_blade ?= scope:xjat_main }
+         scope:xjat_main = { xjs_cut = { FOE = xjat_vs } }
+        }
+        death = { death_reason = death_duel killer = scope:xjat_main }
+       }
+      34 = { xjat_wound = yes }
+      60 = { }
+     }
+    }
+   }
+   else = { random = { chance = 40 xjat_wound = yes } }
+  }
+  if = { limit = { scope:xjat_kind = 2 }
+   scope:xjat_vs = { xjat_scrum = yes }
+   scope:xjat_third ?= { xjat_scrum = yes }
+   scope:xjat_fourth ?= { xjat_scrum = yes }
+   xjat_scrum = yes
+  }
+  if = { limit = { is_alive = yes is_ai = no } trigger_event = { id = xjat.0010 } }
+ }
+ else = { xjat_dismiss = yes }
+}
+xjat_wound = {
+ if = { limit = { NOT = { has_trait = wounded_3 } }
+  xjb_cut_flesh = yes
+  if = { limit = { this = scope:xjat_main } save_scope_as = xjat_main_hurt }
+  else_if = { limit = { this = scope:xjat_vs } save_scope_as = xjat_vs_hurt }
+  else_if = { limit = { exists = scope:xjat_third this = scope:xjat_third } save_scope_as = xjat_third_hurt }
+  else = { save_scope_as = xjat_fourth_hurt }
+ }
+}
+xjat_scrum = {
+ if = { limit = { is_alive = yes NOT = { this = scope:xjat_best } }
+  random_list = {
+   3 = { add_character_flag = { flag = xjs_resolved days = 2 } death = { death_reason = death_duel killer = scope:xjat_best } }
+   32 = { xjat_wound = yes }
+   65 = { }
+  }
+ }
+}

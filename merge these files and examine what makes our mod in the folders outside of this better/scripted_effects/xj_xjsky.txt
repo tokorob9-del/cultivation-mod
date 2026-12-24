@@ -1,0 +1,79 @@
+﻿xj_take_trace_0 = {
+ if = { limit = { xj_trace_0 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_0 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_leaf add = 1 } change_variable = { name = xj_witness add = 2 }  }
+}
+
+xj_take_trace_1 = {
+ if = { limit = { xj_trace_1 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_1 add_character_modifier = { modifier = xj_sky_wait days = 2920 } add_character_modifier = { modifier = xj_sky_mail days = 1095 }  }
+}
+
+xj_take_trace_2 = {
+ if = { limit = { xj_trace_2 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_2 add_character_modifier = { modifier = xj_sky_wait days = 2920 } add_character_modifier = { modifier = xj_sky_screen days = 730 }  }
+}
+
+xj_take_trace_3 = {
+ if = { limit = { xj_trace_3 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_3 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_clue add = 3 }  }
+}
+
+xj_take_trace_4 = {
+ if = { limit = { xj_trace_4 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_4 add_character_modifier = { modifier = xj_sky_wait days = 2920 } add_character_modifier = { modifier = xj_sea_lantern days = 2190 }  }
+}
+
+xj_take_trace_5 = {
+ if = { limit = { xj_trace_5 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_5 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_merits add = 2 } change_variable = { name = xj_witness add = 1 }  }
+}
+
+xj_take_trace_6 = {
+ if = { limit = { xj_trace_6 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_6 add_character_modifier = { modifier = xj_sky_wait days = 2920 } xj_receipt = yes  }
+}
+
+xj_take_trace_7 = {
+ if = { limit = { xj_trace_7 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_7 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_tuition add = 2 } change_variable = { name = xj_leaf add = 1 }  }
+}
+
+xj_take_trace_8 = {
+ if = { limit = { xj_trace_8 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_8 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_clue add = 2 } change_variable = { name = xj_witness add = 1 }  }
+}
+
+xj_take_trace_9 = {
+ if = { limit = { xj_trace_9 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_9 add_character_modifier = { modifier = xj_sky_wait days = 2920 } add_character_modifier = { modifier = xj_sky_screen days = 1095 }  }
+}
+
+xj_take_trace_10 = {
+ if = { limit = { xj_trace_10 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_10 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_leaf add = 3 }  }
+}
+
+xj_take_trace_11 = {
+ if = { limit = { xj_trace_11 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_11 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_witness add = 3 } add_stress = -10  }
+}
+
+xj_take_trace_12 = {
+ if = { limit = { xj_trace_12 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_12 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_merits add = 3 } change_variable = { name = xj_rice add = 6 }  }
+}
+
+xj_take_trace_13 = {
+ if = { limit = { xj_trace_13 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_13 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_tuition add = 3 }  }
+}
+
+xj_take_trace_14 = {
+ if = { limit = { xj_trace_14 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_14 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_tuition add = 1 } change_variable = { name = xj_witness add = 2 }  }
+}
+
+xj_take_trace_15 = {
+ if = { limit = { xj_trace_15 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_15 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_clue add = 1 } change_variable = { name = xj_leaf add = 2 }  }
+}
+
+xj_take_trace_16 = {
+ if = { limit = { xj_trace_16 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_16 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_witness add = 2 } change_variable = { name = xj_clue add = 1 }  }
+}
+
+xj_take_trace_17 = {
+ if = { limit = { xj_trace_17 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_17 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_drug add = 3 }  }
+}
+
+xj_take_trace_18 = {
+ if = { limit = { xj_trace_18 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_18 add_character_modifier = { modifier = xj_sky_wait days = 2920 } change_variable = { name = xj_leaf add = 1 } add_stress = -20  }
+}
+
+xj_take_trace_19 = {
+ if = { limit = { xj_trace_19 = yes } remove_short_term_gold = 15 change_variable = { name = xj_rice add = -8 } add_character_flag = xj_traced_19 add_character_modifier = { modifier = xj_sky_wait days = 2920 } add_character_modifier = { modifier = xj_sky_spear days = 1095 }  }
+}

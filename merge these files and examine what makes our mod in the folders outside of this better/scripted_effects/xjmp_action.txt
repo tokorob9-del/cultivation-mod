@@ -1,0 +1,36 @@
+﻿xjmp_do_collate = {
+ if = { limit = { NOT = { has_character_flag = xjmp_step_a } }
+  add_character_flag = { flag = xjmp_step_a years = 4 }
+  if = { limit = { xjmp_vow_body = yes has_character_flag = xjmp_step_a xjmp_vow_type = yes } trigger_event = { id = xjmp.0011 } }
+ }
+}
+xjmp_do_preach = {
+ if = { limit = { NOT = { has_character_flag = xjmp_step_b } }
+  add_character_flag = { flag = xjmp_step_b years = 4 }
+  if = { limit = { xjmp_vow_body = yes has_character_flag = xjmp_step_b xjmp_vow_type = yes } trigger_event = { id = xjmp.0012 } }
+ }
+}
+xjmp_do_manifest = {
+ if = { limit = { NOT = { has_character_flag = xjmp_closing } }
+  add_character_flag = { flag = xjmp_closing years = 4 }
+  if = { limit = { xjmp_vow_body = yes has_character_flag = xjmp_closing xjmp_vow_type = yes } trigger_event = { id = xjmp.0013 } }
+ }
+}
+xjmp_do_summon = {
+ if = { limit = { NOT = { has_character_flag = xjmp_step_a } }
+  add_character_flag = { flag = xjmp_step_a years = 4 }
+  if = { limit = { xjmp_grove_body = yes has_character_flag = xjmp_step_a has_character_flag = xjmp_seven } trigger_event = { id = xjmp.0021 } }
+ }
+}
+xjmp_do_pledge = {
+ if = { limit = { NOT = { has_character_flag = xjmp_step_b } }
+  add_character_flag = { flag = xjmp_step_b years = 4 }
+  if = { limit = { xjmp_grove_body = yes has_character_flag = xjmp_step_b has_character_flag = xjmp_seven } trigger_event = { id = xjmp.0022 } }
+ }
+}
+xjmp_do_echo = {
+ if = { limit = { NOT = { has_character_flag = xjmp_closing } }
+  add_character_flag = { flag = xjmp_closing years = 4 }
+  if = { limit = { xjmp_grove_body = yes has_character_flag = xjmp_closing has_character_flag = xjmp_seven } trigger_event = { id = xjmp.0023 } }
+ }
+}

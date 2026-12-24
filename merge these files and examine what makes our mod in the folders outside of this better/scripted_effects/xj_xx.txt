@@ -1,0 +1,342 @@
+﻿xj_xx_seed = {
+ if = {
+  limit = { NOT = { has_trait = xj_seed } global_var:xj_seeds < xj_cj_cap }
+  add_trait = xj_seed
+  change_global_variable = { name = xj_seeds add = 1 }
+ }
+ if = {
+  limit = { has_trait = xj_seed xj_beginner = yes }
+  add_trait = xj_path_moon add_trait = xj_r1 xjq_talents = yes xj_codex_open = yes
+ }
+ change_variable = { name = xj_tuition add = 1 }
+}
+
+xj_xx_learn = {
+ if = {
+  limit = { xj_rank < 3 has_trait = xj_path_moon }
+  remove_trait = xj_path_moon add_trait = xj_path_water
+ }
+ if = {
+  limit = { has_trait = xj_path_water }
+  add_character_flag = xj_xx_pool
+  add_character_flag = xj_taught_water
+  if = {
+   limit = { NOT = { any_character_artifact = { has_variable = xj_manual_water } } }
+   save_scope_as = xj_family_host
+   create_artifact = {
+    type = xj_tome name = xj_artifact_dongquan description = xj_artifact_dongquan_desc visuals = xj_folio_water
+    template = xj_study_template modifier = xj_keepsake quality = 42 wealth = 22 decaying = no
+    save_scope_as = xj_family_piece
+    history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+   }
+   scope:xj_family_piece ?= {
+    set_variable = xj_manual_water
+   }
+  }
+  xj_cj_level_7 = yes
+ }
+}
+
+xj_xx_pill = {
+ add_character_modifier = { modifier = xj_xx_hengzhu_pellets_modifier }
+ change_variable = { name = xj_life add = 36 }
+ give_nickname = nick_xj_chiyin_patriarch
+ set_variable = { name = xj_xx_step value = 6 }
+}
+
+xj_xx_ask = {
+ remove_short_term_gold = 65
+ change_variable = { name = xj_rice add = -30 }
+ change_variable = { name = xj_drug add = -4 }
+ set_variable = { name = xj_xx_roll value = 0 }
+ random = {
+  chance = xj_xx_spring
+  set_variable = { name = xj_xx_roll value = 1 }
+ }
+ change_variable = { name = xj_clue add = -4 }
+ if = {
+  limit = { var:xj_xx_roll = 1 }
+  xj_cj_level_16 = yes
+  set_variable = { name = xj_xx_step value = 101 }
+  add_character_flag = { flag = xj_xx_dialog days = 344 }
+  trigger_event = { id = xj_xx.0101 days = 9 }
+ }
+ else = {
+  set_variable = { name = xj_xx_step value = 104 }
+  add_character_flag = { flag = xj_xx_dialog days = 344 }
+  trigger_event = { id = xj_xx.0104 days = 9 }
+ }
+}
+
+xj_xx_bless = {
+ every_child = {
+  limit = { is_alive = yes dynasty ?= dynasty:xj_house_1 }
+  xj_init = yes
+  change_variable = { name = xj_tuition add = 2 }
+  add_stress = -12
+ }
+}
+
+xj_xx_lots = {
+ set_variable = { name = xj_xx_step value = 0 }
+ dynasty ?= {
+  add_dynasty_modifier = { modifier = xj_xx_dynasty_chiying_blessing }
+ }
+ dynasty ?= {
+  add_dynasty_modifier = { modifier = xj_xx_dynasty_six_lots_omen years = 25 }
+ }
+ xj_xx_bless = yes
+ if = {
+  limit = { xj_xx_heir = yes }
+  set_global_variable = { name = xj_xx_lots value = yes }
+  player_heir = {
+   save_scope_as = xj_family_host
+   create_artifact = {
+    type = xj_jade name = xj_artifact_six_lots_bamboo description = xj_artifact_six_lots_bamboo_desc visuals = xj_vessel_jade
+    template = xj_study_template modifier = xj_keepsake quality = 36 wealth = 22 decaying = no
+    save_scope_as = xj_family_piece
+    history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+   }
+   scope:xj_family_piece ?= {
+    set_variable = xj_xx_lots
+   }
+   save_scope_as = xj_family_host
+   create_artifact = {
+    type = xj_jade name = xj_artifact_sacrifice_jade_knife description = xj_artifact_sacrifice_jade_knife_desc visuals = xj_vessel_jade
+    template = xj_study_template modifier = xj_keepsake quality = 36 wealth = 22 decaying = no
+    save_scope_as = xj_family_piece
+    history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+   }
+   scope:xj_family_piece ?= {
+    set_variable = xj_xx_knife
+   }
+  }
+  death = { death_reason = death_xj_qingxie_taiyin }
+ }
+ else = {
+  add_stress = -30
+ }
+}
+
+xj_xx_plunder = {
+ if = {
+  limit = { has_character_flag = xj_xx_iron }
+  change_variable = { name = xj_clue add = -1 }
+ }
+ else = {
+  change_variable = { name = xj_clue add = -2 }
+ }
+ random_list = {
+  40 = {
+   add_character_flag = xj_xx_blood
+   set_variable = { name = xj_xx_step value = 201 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0201 days = 1 }
+  }
+  60 = {
+   add_character_modifier = { modifier = xj_xx_broken years = 12 }
+   change_variable = { name = xj_life add = -8 }
+   set_variable = { name = xj_xx_step value = 204 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0204 days = 1 }
+  }
+ }
+}
+
+xj_xx_work = {
+ if = {
+  limit = { is_landed = yes xj_is_monk = no xj_rank >= 1 var:xj_power >= 1 var:xj_rice >= 4 NOT = { has_character_flag = xj_xx_rest } OR = { has_character_modifier = xj_xx_chiying_baotai_modifier any_character_artifact = { has_variable = xj_xx_notes } } }
+  change_variable = { name = xj_rice add = -4 }
+  change_variable = { name = xj_power add = -1 }
+  add_character_flag = { flag = xj_xx_rest days = 1090 }
+  random = {
+   chance = xj_xx_craft
+   add_gold = 4
+   change_variable = { name = xj_tuition add = 1 }
+   if = {
+    limit = { var:xj_drug >= 3 NOT = { xj_has_pill = yes } }
+    change_variable = { name = xj_drug add = -3 }
+    xj_forge_pill = yes
+   }
+  }
+ }
+}
+
+xj_xx_birth = {
+ character:xj_4 ?= {
+  if = { limit = {
+    is_alive = yes is_adult = yes is_ai = yes is_imprisoned = no dynasty ?= dynasty:xj_house_1
+    NOT = { any_child = { OR = { has_first_name = xj_xx_xiu is_male = yes } } }
+    OR = { is_landed = yes exists = court_owner }
+    primary_spouse ?= { is_alive = yes is_adult = yes is_female = yes is_pregnant = no age < 45 NOT = { any_child = { age < 1 } } is_imprisoned = no is_ai = yes }
+   }
+   save_scope_as = xj_xx_sire
+   primary_spouse = { save_scope_as = xj_xx_dam }
+   if = { limit = { is_landed = yes } save_scope_as = xj_xx_nest }
+   else = { court_owner = { save_scope_as = xj_xx_nest } }
+   set_global_variable = xj_xx_born
+   create_character = {
+    name = xj_xx_xiu age = 0 gender = male random_traits = no father = scope:xj_xx_sire mother = scope:xj_xx_dam
+    dynasty_house = scope:xj_xx_sire.house employer = scope:xj_xx_nest
+    faith = scope:xj_xx_sire.faith rite = scope:xj_xx_sire.rite culture = scope:xj_xx_sire.culture
+    trait = xj_qingshi
+    after_creation = { add_character_flag = xjq_birth_done  }
+   }
+  }
+ }
+}
+
+xj_xx_begin = {
+ if = {
+  limit = { is_alive = yes is_landed = yes xj_is_monk = no dynasty ?= dynasty:xj_house_1 NOT = { has_character_flag = xj_xx_story } }
+  add_character_flag = xj_xx_story
+  xj_init = yes
+  if = {
+   limit = { has_trait = xj_root }
+   remove_trait = xj_root
+  }
+  set_variable = { name = xj_xx_step value = 1 }
+ }
+}
+
+xj_xx_clock = {
+ if = {
+  limit = { xj_xx_hero = yes var:xj_xx_step > 0 NOT = { has_character_flag = xj_xx_dialog } }
+  if = {
+   limit = { xj_rank >= 4 }
+   set_variable = { name = xj_xx_step value = 0 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step <= 161 var:xj_xx_step > 0 xj_xx_on_road = no }
+   set_variable = { name = xj_xx_step value = 0 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 1 current_date >= 872.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0001 days = 338 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 2 current_date >= 892.1.1 OR = { current_date >= 895.1.1 NOT = { character:xj_1 ?= { xj_xp_waiting = yes } } } }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0002 days = 45 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 161 current_date >= 900.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0161 days = 90 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 3 current_date >= 922.1.1 }
+   xj_cj_level_10 = yes
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0003 days = 38 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 4 current_date >= 927.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0004 days = 9 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 5 current_date >= 939.1.1 }
+   xj_cj_level_15 = yes
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0005 days = 22 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 6 current_date >= 1041.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0006 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 7 current_date >= 1065.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0007 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 8 current_date >= 1065.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0008 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 101 current_date >= 939.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0101 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 102 current_date >= 940.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0102 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 103 current_date >= 1005.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0103 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 104 current_date >= 939.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0104 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 201 current_date >= 922.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0201 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 202 current_date >= 929.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0202 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 203 current_date >= 988.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0203 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 204 current_date >= 922.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0204 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 301 current_date >= 939.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0301 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 302 current_date >= 944.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0302 }
+  }
+  else_if = {
+   limit = { var:xj_xx_step ?= 303 current_date >= 963.1.1 }
+   add_character_flag = { flag = xj_xx_dialog days = 344 }
+   trigger_event = { id = xj_xx.0303 }
+  }
+ }
+}
+
+xj_xx_confide = {
+ if = {
+  limit = { xj_xx_readable = yes xj_xx_heir = yes }
+  remove_global_variable = xj_xx_lots
+  add_stress = 12
+  add_character_modifier = { modifier = xj_xx_vigil years = 12 }
+  player_heir = {
+   xj_init = yes
+   change_variable = { name = xj_witness add = 2 }
+   add_character_modifier = { modifier = xj_xx_vigil years = 12 }
+   add_opinion = { target = prev modifier = xjnw_op_gain20 years = 12 }
+  }
+ }
+}
+
+xj_xx_silence = {
+ if = {
+  limit = { xj_xx_readable = yes }
+  remove_global_variable = xj_xx_lots
+  add_stress = -15
+  dynasty ?= {
+   add_dynasty_modifier = { modifier = xj_xx_seal_lots years = 12 }
+  }
+ }
+}

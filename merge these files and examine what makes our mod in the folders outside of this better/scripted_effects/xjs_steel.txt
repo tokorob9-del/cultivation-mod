@@ -1,0 +1,223 @@
+﻿xjs_award = {
+ if = { limit = { NOT = { has_character_flag = xj_cut_zifu } }
+  add_character_flag = xj_cut_zifu
+  if = { limit = { is_ai = no }
+   send_interface_toast = { type = event_toast_effect_good title = xjs_cut_title desc = xjs_cut_desc }
+  }
+ }
+}
+xjs_cut = {
+ if = { limit = { xjs_swordsman = yes scope:$FOE$ ?= { this != prev xjs_purple = yes } }
+  xjs_award = yes
+ }
+}
+xjs_field_win = {
+ if = { limit = { xjs_swordsman = yes xjg_cultivator = yes xjg_peer = yes scope:$FOE$ ?= { xjs_other = yes } }
+  xjg_take_notes = { OTHER = $FOE$ }
+ }
+}
+
+xjs_open_bout = {
+ if = { limit = { scope:sc_attacker = { is_ai = yes } scope:sc_defender = { is_ai = no } }
+  scope:sc_defender = { save_scope_as = xjs_pilot }
+  scope:sc_attacker = { save_scope_as = xj_enemy }
+ }
+ else = {
+  scope:sc_attacker = { save_scope_as = xjs_pilot }
+  scope:sc_defender = { save_scope_as = xj_enemy }
+ }
+ scope:xj_enemy = { set_variable = { name = engaged_in_single_combat value = yes days = 31 } }
+ scope:xjs_pilot = {
+  set_variable = { name = engaged_in_single_combat value = yes days = 31 }
+  xj_duel_init = yes
+  add_character_flag = { flag = xj_red_duel days = 31 }
+  trigger_event = { id = xjfight.0001 }
+ }
+}
+xjs_release_pair = {
+ if = { limit = { var:xj_foe ?= scope:xj_enemy } xj_duel_idle = yes }
+ if = { limit = { has_variable = engaged_in_single_combat } remove_variable = engaged_in_single_combat }
+ scope:xj_enemy ?= { if = { limit = { is_alive = yes has_variable = engaged_in_single_combat } remove_variable = engaged_in_single_combat } }
+}
+xjs_void_bout = {
+ xjs_release_pair = yes
+ scope:sc_initiator ?= { if = { limit = { is_alive = yes } trigger_event = { saved_event_id = scope:invalidation_event } } }
+}
+xjs_resolve = {
+ if = { limit = { this = scope:xjs_pilot xj_duel_here = yes has_character_flag = xj_red_duel }
+  if = { limit = { always = $RETREAT$ }
+   scope:xj_enemy = { save_scope_as = sc_victor }
+  }
+  else_if = { limit = { xj_duel_up = yes } save_scope_as = sc_victor }
+  else_if = { limit = { xj_duel_down = yes } scope:xj_enemy = { save_scope_as = sc_victor } }
+  else = {
+   # 原案须判胜负。和局守擂者胜诉，无斗法参验、无斩绩。
+   scope:sc_defender = { save_scope_as = sc_victor }
+  }
+  if = { limit = { this = scope:sc_victor }
+   scope:xj_enemy = { save_scope_as = sc_loser }
+  }
+  else = { save_scope_as = sc_loser }
+  if = { limit = { always = $RETREAT$ }
+   if = { limit = { NOT = { exists = scope:xjs_terms } var:xj_salvage < 2 } xj_take_defeat = yes }
+  }
+  else_if = { limit = { always = $CHASE$ exists = scope:xjs_challenge xj_sword_finish = yes }
+   xj_finish_blade = yes
+  }
+  else_if = { limit = { exists = scope:xjs_terms }
+   if = { limit = { NOT = { scope:xjs_terms = flag:spar } } xj_score_live = yes }
+  }
+  else = { xj_decide_red = yes }
+  if = { limit = { xjs_mortal_bout = yes scope:sc_loser = { is_alive = yes } }
+   if = { limit = {
+    NOT = { always = $RETREAT$ } var:xj_round = 4
+    OR = {
+     AND = { xj_duel_up = yes var:xj_drawn = 1 }
+     AND = { xj_duel_down = yes var:xj_enemy_drawn = 1 }
+    }
+   }
+    scope:sc_victor = { xjs_cut = { FOE = sc_loser } }
+   }
+   scope:sc_victor = {
+    if = { limit = { this = scope:sc_attacker NOT = { has_execute_reason = scope:sc_loser } }
+     add_kinslayer_trait_or_nothing_effect = { VICTIM = scope:sc_loser }
+    }
+   }
+   scope:sc_loser = { add_character_flag = { flag = xjs_resolved days = 2 } }
+  }
+  xjs_release_pair = yes
+  if = { limit = { xjs_mortal_bout = yes scope:sc_loser = { is_alive = yes } }
+   scope:sc_loser = { death = { death_reason = death_duel killer = scope:sc_victor } }
+  }
+  else_if = { limit = { NOR = { exists = scope:xjs_challenge exists = scope:xjs_terms } scope:sc_loser = { is_alive = yes } }
+   scope:sc_loser = { increase_wounds_effect = { REASON = duel } }
+  }
+  save_scope_value_as = { name = sc_finished value = yes }
+  clear_saved_scope = xjs_pilot
+  clear_saved_scope = xj_enemy
+  if = { limit = { exists = scope:xjs_challenge scope:sc_loser = { is_alive = no } }
+   scope:sc_victor = { add_stress = major_stress_loss }
+  }
+  else_if = { limit = { scope:sc_initiator = { is_alive = yes } }
+   scope:sc_initiator = { trigger_event = { saved_event_id = scope:follow_up_event } }
+  }
+  else = { scope:sc_victor = { trigger_event = { saved_event_id = scope:follow_up_event } } }
+ }
+ else = { xjs_void_bout = yes }
+}
+
+xjs_inscribe_heaven = {
+ if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_1 target = this } } } set_title_name = xjs_sky_l0 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_2 target = this } } } set_title_name = xjs_sky_l1 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_3 target = this } } } set_title_name = xjs_sky_l2 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_4 target = this } } } set_title_name = xjs_sky_l3 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_5 target = this } } } set_title_name = xjs_sky_l4 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_6 target = this } } } set_title_name = xjs_sky_l5 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_7 target = this } } } set_title_name = xjs_sky_l6 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_8 target = this } } } set_title_name = xjs_sky_l7 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_9 target = this } } } set_title_name = xjs_sky_l8 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_10 target = this } } } set_title_name = xjs_sky_l9 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_11 target = this } } } set_title_name = xjs_sky_l10 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_12 target = this } } } set_title_name = xjs_sky_l11 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_13 target = this } } } set_title_name = xjs_sky_l12 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_14 target = this } } } set_title_name = xjs_sky_l13 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_15 target = this } } } set_title_name = xjs_sky_l14 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_16 target = this } } } set_title_name = xjs_sky_l15 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_17 target = this } } } set_title_name = xjs_sky_l16 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_18 target = this } } } set_title_name = xjs_sky_l17 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_19 target = this } } } set_title_name = xjs_sky_l18 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_20 target = this } } } set_title_name = xjs_sky_l19 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_21 target = this } } } set_title_name = xjs_sky_l20 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_22 target = this } } } set_title_name = xjs_sky_l21 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_23 target = this } } } set_title_name = xjs_sky_l22 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_24 target = this } } } set_title_name = xjs_sky_l23 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_25 target = this } } } set_title_name = xjs_sky_l24 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_26 target = this } } } set_title_name = xjs_sky_l25 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_27 target = this } } } set_title_name = xjs_sky_l26 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_28 target = this } } } set_title_name = xjs_sky_l27 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_29 target = this } } } set_title_name = xjs_sky_l28 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_30 target = this } } } set_title_name = xjs_sky_l29 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_31 target = this } } } set_title_name = xjs_sky_l30 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_32 target = this } } } set_title_name = xjs_sky_l31 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_33 target = this } } } set_title_name = xjs_sky_l32 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_34 target = this } } } set_title_name = xjs_sky_l33 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_35 target = this } } } set_title_name = xjs_sky_l34 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_36 target = this } } } set_title_name = xjs_sky_l35 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_37 target = this } } } set_title_name = xjs_sky_l36 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_38 target = this } } } set_title_name = xjs_sky_l37 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_39 target = this } } } set_title_name = xjs_sky_l38 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_40 target = this } } } set_title_name = xjs_sky_l39 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_41 target = this } } } set_title_name = xjs_sky_l40 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_42 target = this } } } set_title_name = xjs_sky_l41 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_43 target = this } } } set_title_name = xjs_sky_l42 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_44 target = this } } } set_title_name = xjs_sky_l43 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_45 target = this } } } set_title_name = xjs_sky_l44 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_46 target = this } } } set_title_name = xjs_sky_l45 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_47 target = this } } } set_title_name = xjs_sky_l46 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_48 target = this } } } set_title_name = xjs_sky_l47 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_49 target = this } } } set_title_name = xjs_sky_l48 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_50 target = this } } } set_title_name = xjs_sky_l49 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_51 target = this } } } set_title_name = xjs_sky_l50 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_52 target = this } } } set_title_name = xjs_sky_l51 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_53 target = this } } } set_title_name = xjs_sky_l52 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_54 target = this } } } set_title_name = xjs_sky_l53 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_55 target = this } } } set_title_name = xjs_sky_l54 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_56 target = this } } } set_title_name = xjs_sky_l55 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_57 target = this } } } set_title_name = xjs_sky_l56 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_58 target = this } } } set_title_name = xjs_sky_l57 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_59 target = this } } } set_title_name = xjs_sky_l58 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_60 target = this } } } set_title_name = xjs_sky_l59 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_61 target = this } } } set_title_name = xjs_sky_l60 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_62 target = this } } } set_title_name = xjs_sky_l61 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_63 target = this } } } set_title_name = xjs_sky_l62 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_64 target = this } } } set_title_name = xjs_sky_l63 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_main_65 target = this } } } set_title_name = xjs_sky_l64 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_0 target = this } } } set_title_name = xjs_sky_l68 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_1 target = this } } } set_title_name = xjs_sky_l69 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_2 target = this } } } set_title_name = xjs_sky_l70 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_3 target = this } } } set_title_name = xjs_sky_l71 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_4 target = this } } } set_title_name = xjs_sky_l72 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_5 target = this } } } set_title_name = xjs_sky_l73 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_6 target = this } } } set_title_name = xjs_sky_l74 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_7 target = this } } } set_title_name = xjs_sky_l75 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_8 target = this } } } set_title_name = xjs_sky_l76 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_9 target = this } } } set_title_name = xjs_sky_l77 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_10 target = this } } } set_title_name = xjs_sky_l78 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_11 target = this } } } set_title_name = xjs_sky_l79 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_12 target = this } } } set_title_name = xjs_sky_l80 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_13 target = this } } } set_title_name = xjs_sky_l81 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_14 target = this } } } set_title_name = xjs_sky_l82 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_15 target = this } } } set_title_name = xjs_sky_l83 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_16 target = this } } } set_title_name = xjs_sky_l84 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_17 target = this } } } set_title_name = xjs_sky_l85 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_18 target = this } } } set_title_name = xjs_sky_l86 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_19 target = this } } } set_title_name = xjs_sky_l87 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_20 target = this } } } set_title_name = xjs_sky_l88 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_21 target = this } } } set_title_name = xjs_sky_l89 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_22 target = this } } } set_title_name = xjs_sky_l90 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_23 target = this } } } set_title_name = xjs_sky_l91 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_24 target = this } } } set_title_name = xjs_sky_l92 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_25 target = this } } } set_title_name = xjs_sky_l93 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_26 target = this } } } set_title_name = xjs_sky_l94 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_27 target = this } } } set_title_name = xjs_sky_l95 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_28 target = this } } } set_title_name = xjs_sky_l96 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_29 target = this } } } set_title_name = xjs_sky_l97 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_30 target = this } } } set_title_name = xjs_sky_l98 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_31 target = this } } } set_title_name = xjs_sky_l99 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_32 target = this } } } set_title_name = xjs_sky_l100 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_33 target = this } } } set_title_name = xjs_sky_l101 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_34 target = this } } } set_title_name = xjs_sky_l102 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_35 target = this } } } set_title_name = xjs_sky_l103 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_36 target = this } } } set_title_name = xjs_sky_l104 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_37 target = this } } } set_title_name = xjs_sky_l105 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_38 target = this } } } set_title_name = xjs_sky_l106 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_39 target = this } } } set_title_name = xjs_sky_l107 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_40 target = this } } } set_title_name = xjs_sky_l108 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_41 target = this } } } set_title_name = xjs_sky_l109 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_42 target = this } } } set_title_name = xjs_sky_l110 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_head_43 target = this } } } set_title_name = xjs_sky_l111 }
+ else_if = { limit = { scope:xjq_elder = { is_target_in_global_variable_list = { name = xj_roll_reserve_0 target = this } } }
+  set_title_name_custom_text = xjs_changgeng_heaven
+ }
+ else = { set_title_name = xjs_sky_uncertain }
+}

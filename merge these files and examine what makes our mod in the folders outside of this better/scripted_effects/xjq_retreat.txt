@@ -1,0 +1,315 @@
+﻿# 在授金位前记下仍在人间的门庭，避免把原有的从属关系也一并抬到天上。
+xjq_note_home = {
+ if = { limit = { has_government = xj_clans_government exists = house NOT = { has_character_flag = xj_hidden_court } }
+  set_variable = { name = xjq_birthhouse value = house }
+  if = { limit = { house.house_head ?= { any_held_title = { is_noble_family_title = yes } } }
+   house.house_head = { random_held_title = { limit = { is_noble_family_title = yes } save_scope_as = xjq_mansion } }
+   set_variable = { name = xjq_estate value = scope:xjq_mansion }
+  }
+ }
+ if = { limit = { primary_title ?= { xjq_mortal_title = yes } }
+  set_variable = { name = xjq_home value = primary_title }
+ }
+ else_if = { limit = { any_held_title = { xjq_mortal_title = yes } }
+  ordered_held_title = {
+   limit = { xjq_mortal_title = yes }
+   order_by = xjq_mortal_order max = 1 check_range_bounds = no
+   save_scope_as = xjq_place
+  }
+  set_variable = { name = xjq_home value = scope:xjq_place }
+ }
+ if = { limit = { liege ?= { is_alive = yes xj_upper_body = no primary_title ?= { xjq_mortal_title = yes } } }
+  set_variable = { name = xjq_allegiance value = liege.primary_title }
+ }
+}
+xjq_make_spirit = {
+ if = {
+  limit = { has_character_flag = xj_unplaced NOT = { any_held_title = { xj_sacred_title = yes } } }
+  if = { limit = { has_trait = xjg_changgeng } xj_jian_name = yes }
+  create_dynamic_title = {
+   type = title_type_xjq_spirit tier = empire holder = scope:xjq_elder name = xjq_spirit adj = xjq_spirit
+   suppress_law_messages = yes save_scope_as = xjq_vessel
+  }
+  scope:xjq_vessel ?= {
+   if = { limit = { scope:xjq_elder = { has_trait = xjg_changgeng } }
+    xjs_inscribe_heaven = yes
+   }
+   set_destroy_on_succession = yes
+   set_variable = { name = xjq_spirit value = 1 }
+  }
+  if = { limit = { scope:xjq_vessel.holder ?= this } set_primary_title_to = scope:xjq_vessel }
+ }
+}
+xjq_mark_cave = {
+ if = {
+  limit = { xj_upper_body = yes any_held_title = { xj_sacred_title = yes is_landless_type_title = yes }
+   NOT = { any_held_title = { xjq_mortal_title = yes } }
+  }
+  if = { limit = { NOT = { has_character_flag = xj_hidden_court } } add_character_flag = xj_hidden_court }
+  if = { limit = { NOT = { has_government = xj_cave_government } } change_government = xj_cave_government }
+  xj_init = yes xjq_set_face = yes
+ }
+}
+xjq_after_seal = {
+ trigger_event = { on_action = xjq_seal_done days = 3 }
+}
+xjq_retire = {
+ if = { limit = { xjq_can_withdraw = yes xjq_needs_handover = yes }
+  add_character_flag = xjq_changing
+  save_scope_as = xjq_elder
+  if = { limit = { exists = scope:xjq_deputy } clear_saved_scope = xjq_deputy }
+  if = { limit = { exists = scope:xjq_origin } clear_saved_scope = xjq_origin }
+  # 退居洞天后偶因继承又得他郡，仍认原来的山门。只以新得实土择人，不重写人间旧属。
+  if = { limit = { has_character_flag = xj_hidden_court exists = var:xjq_home NOT = { var:xjq_home.holder ?= this } }
+   ordered_held_title = {
+    limit = { xjq_mortal_title = yes }
+    order_by = xjq_mortal_order max = 1 check_range_bounds = no
+    save_scope_as = xjq_origin
+   }
+  }
+  else_if = { limit = { NOT = { var:xjq_home.holder ?= this } } xjq_note_home = yes }
+  xjq_make_spirit = yes
+  # 保底要求：确有可续玩的无地天位，方可移交任何一郡。战争、牢狱、在途都延后。
+  if = { limit = { any_held_title = { xj_sacred_title = yes is_landless_type_title = yes } }
+   if = { limit = { exists = var:xjq_birthhouse NOT = { house ?= var:xjq_birthhouse } }
+    add_character_flag = xjq_split
+    set_house = var:xjq_birthhouse
+   }
+   if = { limit = { var:xjq_home.holder ?= this var:xjq_home ?= { xjq_mortal_title = yes } }
+    var:xjq_home = { save_scope_as = xjq_origin }
+   }
+   if = { limit = { exists = scope:xjq_origin }
+    xjq_choose_deputy = yes
+    if = { limit = { exists = scope:xjq_deputy }
+     xjq_convey = yes
+    }
+   }
+   xjq_mark_cave = yes
+  }
+  remove_character_flag = xjq_changing
+ }
+}
+xjq_begin_heavens = {
+ if = { limit = { NOT = { has_global_variable = xjq_heavens_104 } }
+  set_global_variable = { name = xjq_heavens_104 value = 1 }
+  every_ruler = { limit = { xjq_needs_handover = yes } xjq_retire = yes }
+  character:xj_1201 ?= {
+   if = { limit = { xjq_in_heaven = yes NOT = { exists = var:xjq_home } } set_variable = { name = xjq_home value = title:k_xj_chi } }
+  }
+  character:xj_1603 ?= {
+   if = { limit = { xjq_in_heaven = yes NOT = { exists = var:xjq_home } } set_variable = { name = xjq_home value = title:d_xj_yinghua } }
+  }
+  character:xj_1605 ?= {
+   if = { limit = { xjq_in_heaven = yes NOT = { exists = var:xjq_home } } set_variable = { name = xjq_home value = title:k_xj_changhuai } }
+  }
+ }
+}
+
+# 【推演补写】宗内先取实际主事者、亲传与本门修士。宗族优先本房，幼子可由人辅政。
+xjq_choose_deputy = {
+ if = { limit = { xjgs_proven = yes } xjmt_prefer_monk = yes }
+ if = { limit = { NOT = { exists = scope:xjq_deputy } this = character:xj_1202 has_title = title:k_xj_yu character:xj_1043 ?= { liege ?= scope:xjq_elder xjq_valid_deputy = yes } }
+  character:xj_1043 = { save_scope_as = xjq_deputy }
+ }
+ # 【推演补写】旧档没有年持素。修越壤土尚在太越手中时，取宗内原有的署事者，不能凭压阵之功便令上元接掌。
+ if = { limit = { this = character:xj_1203 has_title = title:k_xj_xiuyue NOT = { exists = scope:xjq_deputy } }
+  ordered_vassal = {
+   limit = { xjq_valid_deputy = yes is_adult = yes has_government = xj_three_government
+    this != character:xj_1501 faith = scope:xjq_elder.faith
+   }
+   order_by = xjq_merit check_range_bounds = no max = 1
+   save_scope_as = xjq_deputy
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   create_character = {
+    gender_female_chance = 50 age = 32 employer = scope:xjq_elder dynasty = generate
+    faith = scope:xjq_elder.faith culture = scope:xjq_elder.culture
+    random_traits = yes save_scope_as = xjq_deputy
+   }
+  }
+  scope:xjq_deputy ?= { add_character_flag = xjq_acting }
+ }
+ if = { limit = { OR = { exists = var:xjq_birthhouse has_government = xj_clans_government has_government = xj_court_government has_government = xj_n_celestial_government } exists = house }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_child = {
+    limit = { xjq_kin_deputy = yes is_adult = yes }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_courtier = {
+    limit = { xjq_kin_deputy = yes is_adult = yes }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_vassal = {
+    limit = { xjq_kin_deputy = yes is_adult = yes }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_child = {
+    limit = { xjq_kin_deputy = yes  }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_courtier = {
+    limit = { xjq_kin_deputy = yes  }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   create_character = {
+    gender_female_chance = 50 age = 28 dynasty_house = scope:xjq_elder.house employer = scope:xjq_elder
+    faith = scope:xjq_elder.faith culture = scope:xjq_elder.culture
+    random_traits = yes save_scope_as = xjq_deputy
+   }
+  }
+ }
+ else = {
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_courtier = {
+    limit = { xjq_valid_deputy = yes is_adult = yes var:xj_master ?= scope:xjq_elder }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_vassal = {
+    limit = { xjq_valid_deputy = yes is_adult = yes var:xj_master ?= scope:xjq_elder }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_vassal = {
+    limit = { xjq_valid_deputy = yes is_adult = yes faith = scope:xjq_elder.faith OR = { xj_practices = yes xj_is_monk = yes } }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_courtier = {
+    limit = { xjq_valid_deputy = yes is_adult = yes faith = scope:xjq_elder.faith OR = { xj_practices = yes xj_is_monk = yes } }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   ordered_courtier = {
+    limit = { xjq_valid_deputy = yes is_adult = yes faith = scope:xjq_elder.faith }
+    order_by = xjq_merit check_range_bounds = no max = 1
+    save_scope_as = xjq_deputy
+   }
+  }
+
+  if = { limit = { NOT = { exists = scope:xjq_deputy } }
+   create_character = {
+    gender_female_chance = 50 age = 32 employer = scope:xjq_elder dynasty = generate
+    faith = scope:xjq_elder.faith culture = scope:xjq_elder.culture
+    random_traits = yes save_scope_as = xjq_deputy
+   }
+  }
+ }
+}
+# 同批交割实土与属下，在旧有从属仍合法时归还本山。不会把属下变成果位的封臣。
+xjq_convey = {
+ if = { limit = { scope:xjq_deputy ?= { xjq_valid_deputy = yes } }
+  if = { limit = { var:xjq_birthhouse ?= scope:xjq_deputy.house var:xjq_estate.holder ?= this is_house_head = yes }
+   house = { set_house_head = scope:xjq_deputy }
+  }
+  create_title_and_vassal_change = { type = granted save_scope_as = xjq_grant add_claim_on_loss = no }
+  every_held_title = {
+   limit = {
+    xj_sacred_title = no
+    NOT = { tier = tier_barony is_capital_barony = yes }
+    OR = {
+     is_landless_type_title = no
+     AND = { is_noble_family_title = yes scope:xjq_deputy = { exists = house house = scope:xjq_elder.house } }
+    }
+   }
+   if = { limit = { tier = tier_county }
+    change_title_holder_include_vassals = { holder = scope:xjq_deputy change = scope:xjq_grant government_base = scope:xjq_elder }
+   }
+   else = { change_title_holder = { holder = scope:xjq_deputy change = scope:xjq_grant government_base = scope:xjq_elder } }
+  }
+  every_vassal = {
+   limit = { this != scope:xjq_deputy highest_held_title_tier >= tier_county }
+   if = { limit = { highest_held_title_tier < scope:xjq_origin.tier }
+    change_liege = { liege = scope:xjq_deputy change = scope:xjq_grant }
+   }
+   else = { becomes_independent = { change = scope:xjq_grant } }
+  }
+  if = { limit = { scope:xjq_origin ?= var:xjq_home var:xjq_allegiance.holder ?= { is_alive = yes xj_upper_body = no this != scope:xjq_deputy this != scope:xjq_elder highest_held_title_tier > scope:xjq_origin.tier NOT = { liege ?= scope:xjq_elder } } }
+   scope:xjq_deputy = { change_liege = { liege = scope:xjq_elder.var:xjq_allegiance.holder change = scope:xjq_grant } }
+  }
+  else = {
+   scope:xjq_deputy = { becomes_independent = { change = scope:xjq_grant } }
+  }
+  resolve_title_and_vassal_change = scope:xjq_grant
+  if = { limit = { scope:xjq_origin.holder ?= scope:xjq_deputy }
+   scope:xjq_deputy = {
+    if = { limit = { liege ?= scope:xjq_elder }
+     create_title_and_vassal_change = { type = granted save_scope_as = xjq_release add_claim_on_loss = no }
+     becomes_independent = { change = scope:xjq_release }
+     resolve_title_and_vassal_change = scope:xjq_release
+    }
+    if = { limit = { exists = scope:xjq_elder.var:xjq_birthhouse }
+     if = { limit = { NOT = { has_government = xj_clans_government } } change_government = xj_clans_government }
+     if = { limit = { NOT = { house ?= scope:xjq_elder.var:xjq_birthhouse } }
+      add_character_flag = xjq_split
+      set_house = scope:xjq_elder.var:xjq_birthhouse
+     }
+    }
+    xj_init = yes
+    if = { limit = { xjc_unassigned = yes } xjc_restore_order = yes }
+    if = { limit = { xjp_landed = yes } xjp_enroll = yes }
+    if = { limit = { scope:xjq_elder = { xjgs_proven = yes } xj_is_monk = yes }
+     if = { limit = { NOT = { has_government = xj_abbey_government } } change_government = xj_abbey_government }
+     set_variable = { name = xjmt_teacher value = scope:xjq_elder }
+    }
+   }
+   if = { limit = { exists = var:xjq_birthhouse }
+    if = { limit = { NOT = { house ?= var:xjq_birthhouse } } set_house = var:xjq_birthhouse }
+    xjq_remove_duplicate = yes
+    scope:xjq_deputy = { xjq_remove_duplicate = yes }
+    remove_variable = xjq_birthhouse
+    if = { limit = { has_variable = xjq_estate } remove_variable = xjq_estate }
+   }
+   if = { limit = { scope:xjq_origin ?= var:xjq_home } set_variable = { name = xjq_successor value = scope:xjq_deputy } }
+   if = { limit = { is_ai = no NOT = { has_character_flag = xj_hidden_court } }
+    send_interface_message = {
+     type = event_generic_good title = xjq_lay_down desc = xjq_lay_down_desc
+     left_icon = scope:xjq_deputy
+    }
+   }
+  }
+ }
+}
+
+# 只在引擎当次强制分家、现已归宗、原宅仍在原家门时消去同次生成的第二个空壳。
+xjq_remove_duplicate = {
+ if = { limit = { has_character_flag = xjq_split }
+  remove_character_flag = xjq_split
+  if = {
+   limit = {
+    house ?= scope:xjq_elder.var:xjq_birthhouse
+    scope:xjq_elder.var:xjq_estate.holder.house ?= house
+   }
+   save_scope_as = xjq_house_owner
+   every_held_title = {
+    limit = { is_noble_family_title = yes this != scope:xjq_elder.var:xjq_estate }
+    save_scope_as = xjq_copy
+    scope:xjq_house_owner = { destroy_title = scope:xjq_copy }
+   }
+  }
+ }
+}

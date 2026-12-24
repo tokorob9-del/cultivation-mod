@@ -1,0 +1,1456 @@
+﻿xjsy_menu = {
+ if = { limit = { has_trait = xj_path_moon } trigger_event = { id = xjsy.0101 } }
+ else_if = { limit = { has_trait = xj_path_frost } trigger_event = { id = xjsy.0102 } }
+ else_if = { limit = { has_trait = xj_path_dark } trigger_event = { id = xjsy.0103 } }
+ else_if = { limit = { has_trait = xj_path_solar } trigger_event = { id = xjsy.0104 } }
+ else_if = { limit = { has_trait = xj_path_change } trigger_event = { id = xjsy.0105 } }
+ else_if = { limit = { has_trait = xj_path_sun } trigger_event = { id = xjsy.0106 } }
+ else_if = { limit = { has_trait = xj_path_upper } trigger_event = { id = xjsy.0107 } }
+ else_if = { limit = { has_trait = xj_path_cold } trigger_event = { id = xjsy.0108 } }
+ else_if = { limit = { has_trait = xj_path_purple } trigger_event = { id = xjsy.0109 } }
+ else_if = { limit = { has_trait = xj_path_gold } trigger_event = { id = xjsy.0110 } }
+ else_if = { limit = { has_trait = xj_path_metal } trigger_event = { id = xjsy.0111 } }
+ else_if = { limit = { has_trait = xj_path_cinnabar } trigger_event = { id = xjsy.0112 } }
+ else_if = { limit = { has_trait = xj_path_wood } trigger_event = { id = xjsy.0113 } }
+ else_if = { limit = { has_trait = xj_path_branch } trigger_event = { id = xjsy.0114 } }
+ else_if = { limit = { has_trait = xj_path_sprout } trigger_event = { id = xjsy.0115 } }
+ else_if = { limit = { has_trait = xj_path_mountain } trigger_event = { id = xjsy.0116 } }
+ else_if = { limit = { has_trait = xj_path_earth } trigger_event = { id = xjsy.0117 } }
+ else_if = { limit = { has_trait = xj_path_wutu } trigger_event = { id = xjsy.0118 } }
+ else_if = { limit = { has_trait = xj_path_water } trigger_event = { id = xjsy.0119 } }
+ else_if = { limit = { has_trait = xj_path_weak } trigger_event = { id = xjsy.0120 } }
+ else_if = { limit = { has_trait = xj_path_merge } trigger_event = { id = xjsy.0121 } }
+ else_if = { limit = { has_trait = xj_path_creek } trigger_event = { id = xjsy.0122 } }
+ else_if = { limit = { has_trait = xj_path_cloud } trigger_event = { id = xjsy.0123 } }
+ else_if = { limit = { has_trait = xj_path_verdant } trigger_event = { id = xjsy.0124 } }
+ else_if = { limit = { has_trait = xj_path_fire } trigger_event = { id = xjsy.0125 } }
+ else_if = { limit = { has_trait = xj_path_truefire } trigger_event = { id = xjsy.0126 } }
+ else_if = { limit = { has_trait = xj_path_flame } trigger_event = { id = xjsy.0127 } }
+ else_if = { limit = { has_trait = xj_path_mystic } trigger_event = { id = xjsy.0128 } }
+ else_if = { limit = { has_trait = xj_path_flash } trigger_event = { id = xjsy.0129 } }
+ else_if = { limit = { has_trait = xj_path_thunder } trigger_event = { id = xjsy.0130 } }
+ else_if = { limit = { has_trait = xj_path_witch } trigger_event = { id = xjsy.0131 } }
+ else_if = { limit = { has_trait = xj_path_shadow } trigger_event = { id = xjsy.0132 } }
+ else_if = { limit = { has_trait = xj_path_jade } trigger_event = { id = xjsy.0133 } }
+ else_if = { limit = { has_trait = xj_path_paradox } trigger_event = { id = xjsy.0134 } }
+ else_if = { limit = { has_trait = xj_path_sky } trigger_event = { id = xjsy.0135 } }
+ else_if = { limit = { has_trait = xj_path_rainbow } trigger_event = { id = xjsy.0136 } }
+ else_if = { limit = { has_trait = xj_path_vault } trigger_event = { id = xjsy.0137 } }
+ else_if = { limit = { has_trait = xj_path_collect } trigger_event = { id = xjsy.0138 } }
+ else_if = { limit = { has_trait = xj_path_freegold } trigger_event = { id = xjsy.0139 } }
+ else_if = { limit = { has_trait = xj_path_keep } trigger_event = { id = xjsy.0140 } }
+ else_if = { limit = { has_trait = xj_path_reform } trigger_event = { id = xjsy.0141 } }
+ else_if = { limit = { has_trait = xj_path_hidden } trigger_event = { id = xjsy.0142 } }
+ else_if = { limit = { has_trait = xj_path_twin } trigger_event = { id = xjsy.0143 } }
+ else_if = { limit = { has_trait = xj_path_embers } trigger_event = { id = xjsy.0144 } }
+ else_if = { limit = { has_trait = xj_path_return } trigger_event = { id = xjsy.0145 } }
+ else_if = { limit = { has_trait = xj_path_soil } trigger_event = { id = xjsy.0146 } }
+ else_if = { limit = { has_trait = xj_path_clear } trigger_event = { id = xjsy.0147 } }
+ else_if = { limit = { has_trait = xj_path_real } trigger_event = { id = xjsy.0148 } }
+ else_if = { limit = { has_trait = xj_path_dawn } trigger_event = { id = xjsy.0149 } }
+ else_if = { limit = { has_trait = xj_path_omen } trigger_event = { id = xjsy.0150 } }
+ else_if = { limit = { has_trait = xj_path_flower } trigger_event = { id = xjsy.0151 } }
+ else_if = { limit = { has_trait = xj_path_deep } trigger_event = { id = xjsy.0152 } }
+ else_if = { limit = { has_trait = xj_path_lower } trigger_event = { id = xjsy.0153 } }
+ else_if = { limit = { has_trait = xj_path_wrath } trigger_event = { id = xjsy.0154 } }
+ else_if = { limit = { has_trait = xj_path_exile } trigger_event = { id = xjsy.0155 } }
+ else_if = { limit = { has_trait = xj_path_warden } trigger_event = { id = xjsy.0156 } }
+ else_if = { limit = { has_trait = xj_path_blade } trigger_event = { id = xjsy.0157 } }
+ else_if = { limit = { has_trait = xj_path_vitalfire } trigger_event = { id = xjsy.0158 } }
+ else_if = { limit = { has_trait = xj_path_river } trigger_event = { id = xjsy.0159 } }
+}
+
+xjsy_ai = {
+ set_variable = { name = xjsy_slot value = 0 } if = { limit = { has_trait = xj_path_moon } set_variable = { name = xjsy_owner value = 1 } if = { limit = { xjsy_can_moon_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_moon_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_moon_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_moon_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_moon_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_moon_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_frost } set_variable = { name = xjsy_owner value = 2 } if = { limit = { xjsy_can_frost_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_frost_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_frost_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_frost_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_frost_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_frost_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_dark } set_variable = { name = xjsy_owner value = 3 } if = { limit = { xjsy_can_dark_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_dark_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_dark_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_dark_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_dark_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_dark_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_solar } set_variable = { name = xjsy_owner value = 4 } if = { limit = { xjsy_can_solar_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_solar_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_solar_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_solar_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_solar_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_solar_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_change } set_variable = { name = xjsy_owner value = 5 } if = { limit = { xjsy_can_change_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_change_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_change_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_change_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_change_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_change_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_sun } set_variable = { name = xjsy_owner value = 6 } if = { limit = { xjsy_can_sun_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_sun_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_sun_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_sun_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_sun_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_sun_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_upper } set_variable = { name = xjsy_owner value = 7 } if = { limit = { xjsy_can_upper_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_upper_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_upper_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_upper_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_upper_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_upper_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_cold } set_variable = { name = xjsy_owner value = 8 } if = { limit = { xjsy_can_cold_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_cold_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_cold_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_cold_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_cold_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_cold_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_purple } set_variable = { name = xjsy_owner value = 9 } if = { limit = { xjsy_can_purple_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_purple_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_purple_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_purple_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_purple_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_purple_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_gold } set_variable = { name = xjsy_owner value = 10 } if = { limit = { xjsy_can_gold_6 = yes } set_variable = { name = xjsy_slot value = 7 }  }
+ else_if = { limit = { xjsy_can_gold_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_gold_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_gold_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_gold_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_gold_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_gold_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_metal } set_variable = { name = xjsy_owner value = 11 } if = { limit = { xjsy_can_metal_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_metal_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_metal_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_metal_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_metal_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_metal_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_cinnabar } set_variable = { name = xjsy_owner value = 12 } if = { limit = { xjsy_can_cinnabar_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_cinnabar_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_cinnabar_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_cinnabar_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_cinnabar_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_cinnabar_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_wood } set_variable = { name = xjsy_owner value = 13 } if = { limit = { xjsy_can_wood_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_wood_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_wood_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_wood_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_wood_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_wood_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_branch } set_variable = { name = xjsy_owner value = 14 } if = { limit = { xjsy_can_branch_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_branch_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_branch_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_branch_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_branch_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_branch_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_sprout } set_variable = { name = xjsy_owner value = 15 } if = { limit = { xjsy_can_sprout_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_sprout_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_sprout_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_sprout_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_sprout_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_sprout_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_mountain } set_variable = { name = xjsy_owner value = 16 } if = { limit = { xjsy_can_mountain_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_mountain_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_mountain_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_mountain_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_mountain_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_mountain_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_earth } set_variable = { name = xjsy_owner value = 17 } if = { limit = { xjsy_can_earth_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_earth_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_earth_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_earth_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_earth_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_earth_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_wutu } set_variable = { name = xjsy_owner value = 18 } if = { limit = { xjsy_can_wutu_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_wutu_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_wutu_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_wutu_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_wutu_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_wutu_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_water } set_variable = { name = xjsy_owner value = 19 } if = { limit = { xjsy_can_water_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_water_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_water_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_water_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_water_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_water_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_weak } set_variable = { name = xjsy_owner value = 20 } if = { limit = { xjsy_can_weak_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_weak_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_weak_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_weak_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_weak_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_weak_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_merge } set_variable = { name = xjsy_owner value = 21 } if = { limit = { xjsy_can_merge_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_merge_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_merge_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_merge_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_merge_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_merge_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_creek } set_variable = { name = xjsy_owner value = 22 } if = { limit = { xjsy_can_creek_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_creek_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_creek_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_creek_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_cloud } set_variable = { name = xjsy_owner value = 23 } if = { limit = { xjsy_can_cloud_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_cloud_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_cloud_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_cloud_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_verdant } set_variable = { name = xjsy_owner value = 24 } if = { limit = { xjsy_can_verdant_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_verdant_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_verdant_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_verdant_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_verdant_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_verdant_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_fire } set_variable = { name = xjsy_owner value = 25 } if = { limit = { xjsy_can_fire_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_fire_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_fire_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_fire_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_fire_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_fire_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_truefire } set_variable = { name = xjsy_owner value = 26 } if = { limit = { xjsy_can_truefire_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_truefire_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_truefire_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_truefire_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_truefire_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_truefire_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_flame } set_variable = { name = xjsy_owner value = 27 } if = { limit = { xjsy_can_flame_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_flame_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_flame_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_flame_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_flame_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_flame_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_mystic } set_variable = { name = xjsy_owner value = 28 } if = { limit = { xjsy_can_mystic_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_mystic_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_mystic_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_mystic_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_mystic_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_mystic_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_flash } set_variable = { name = xjsy_owner value = 29 } if = { limit = { xjsy_can_flash_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_flash_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_flash_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_flash_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_flash_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_flash_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_thunder } set_variable = { name = xjsy_owner value = 30 } if = { limit = { xjsy_can_thunder_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_thunder_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_thunder_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_thunder_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_thunder_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_thunder_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_witch } set_variable = { name = xjsy_owner value = 31 } if = { limit = { xjsy_can_witch_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_witch_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_witch_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_witch_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_witch_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_witch_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_shadow } set_variable = { name = xjsy_owner value = 32 } if = { limit = { xjsy_can_shadow_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_shadow_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_shadow_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_shadow_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_shadow_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_shadow_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_jade } set_variable = { name = xjsy_owner value = 33 } if = { limit = { xjsy_can_jade_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_jade_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_jade_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_jade_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_jade_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_jade_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_paradox } set_variable = { name = xjsy_owner value = 34 } if = { limit = { xjsy_can_paradox_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_paradox_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_paradox_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_paradox_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_paradox_6 = yes } set_variable = { name = xjsy_slot value = 7 }  }
+ else_if = { limit = { xjsy_can_paradox_7 = yes } set_variable = { name = xjsy_slot value = 8 }  }
+ else_if = { limit = { xjsy_can_paradox_8 = yes } set_variable = { name = xjsy_slot value = 9 }  }
+ else_if = { limit = { xjsy_can_paradox_9 = yes } set_variable = { name = xjsy_slot value = 10 }  }
+ else_if = { limit = { xjsy_can_paradox_10 = yes } set_variable = { name = xjsy_slot value = 11 }  }
+ else_if = { limit = { xjsy_can_paradox_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_paradox_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_sky } set_variable = { name = xjsy_owner value = 35 } if = { limit = { xjsy_can_sky_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_sky_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_sky_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_sky_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_sky_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_sky_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_rainbow } set_variable = { name = xjsy_owner value = 36 } if = { limit = { xjsy_can_rainbow_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_rainbow_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_rainbow_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_rainbow_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_rainbow_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_rainbow_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_vault } set_variable = { name = xjsy_owner value = 37 } if = { limit = { xjsy_can_vault_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_vault_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_vault_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_vault_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_vault_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_vault_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_collect } set_variable = { name = xjsy_owner value = 38 } if = { limit = { xjsy_can_collect_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_collect_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_collect_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_collect_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_collect_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_collect_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_freegold } set_variable = { name = xjsy_owner value = 39 } if = { limit = { xjsy_can_freegold_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_freegold_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_freegold_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_freegold_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_freegold_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_freegold_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_keep } set_variable = { name = xjsy_owner value = 40 } if = { limit = { xjsy_can_keep_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_keep_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_keep_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_keep_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_keep_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_keep_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_reform } set_variable = { name = xjsy_owner value = 41 } if = { limit = { xjsy_can_reform_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_reform_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_reform_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_reform_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_reform_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_reform_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_hidden } set_variable = { name = xjsy_owner value = 42 } if = { limit = { xjsy_can_hidden_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_hidden_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_hidden_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_hidden_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_hidden_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_hidden_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_twin } set_variable = { name = xjsy_owner value = 43 } if = { limit = { xjsy_can_twin_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_twin_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_twin_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_twin_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_twin_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_twin_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_embers } set_variable = { name = xjsy_owner value = 44 } if = { limit = { xjsy_can_embers_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_embers_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_embers_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_embers_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_embers_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_embers_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_return } set_variable = { name = xjsy_owner value = 45 } if = { limit = { xjsy_can_return_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_return_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_return_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_return_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_return_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_return_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_soil } set_variable = { name = xjsy_owner value = 46 } if = { limit = { xjsy_can_soil_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_soil_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_soil_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_soil_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_soil_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_soil_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_clear } set_variable = { name = xjsy_owner value = 47 } if = { limit = { xjsy_can_clear_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_clear_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_clear_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_clear_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_clear_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_clear_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_real } set_variable = { name = xjsy_owner value = 48 } if = { limit = { xjsy_can_real_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_real_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_real_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_real_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_real_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_real_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_dawn } set_variable = { name = xjsy_owner value = 49 } if = { limit = { xjsy_can_dawn_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_dawn_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_dawn_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_dawn_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_dawn_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_dawn_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_omen } set_variable = { name = xjsy_owner value = 50 } if = { limit = { xjsy_can_omen_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_omen_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_omen_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_omen_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_omen_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_omen_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_flower } set_variable = { name = xjsy_owner value = 51 } if = { limit = { xjsy_can_flower_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_flower_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_flower_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_flower_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_flower_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_flower_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_deep } set_variable = { name = xjsy_owner value = 52 } if = { limit = { xjsy_can_deep_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_deep_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_deep_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_deep_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_deep_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_deep_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_lower } set_variable = { name = xjsy_owner value = 53 } if = { limit = { xjsy_can_lower_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_lower_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_lower_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_lower_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_lower_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_lower_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_wrath } set_variable = { name = xjsy_owner value = 54 } if = { limit = { xjsy_can_wrath_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_wrath_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_wrath_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_wrath_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_wrath_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_wrath_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_exile } set_variable = { name = xjsy_owner value = 55 } if = { limit = { xjsy_can_exile_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_exile_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_exile_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_exile_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_exile_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_exile_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_warden } set_variable = { name = xjsy_owner value = 56 } if = { limit = { xjsy_can_warden_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_warden_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_warden_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_warden_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_warden_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_warden_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_blade } set_variable = { name = xjsy_owner value = 57 } if = { limit = { xjsy_can_blade_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_blade_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_blade_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_blade_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_blade_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_blade_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_vitalfire } set_variable = { name = xjsy_owner value = 58 } if = { limit = { xjsy_can_vitalfire_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_vitalfire_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_vitalfire_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_vitalfire_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+ else_if = { limit = { xjsy_can_vitalfire_4 = yes } set_variable = { name = xjsy_slot value = 5 }  }
+ else_if = { limit = { xjsy_can_vitalfire_5 = yes } set_variable = { name = xjsy_slot value = 6 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_river } set_variable = { name = xjsy_owner value = 59 } if = { limit = { xjsy_can_river_0 = yes } set_variable = { name = xjsy_slot value = 1 }  }
+ else_if = { limit = { xjsy_can_river_1 = yes } set_variable = { name = xjsy_slot value = 2 }  }
+ else_if = { limit = { xjsy_can_river_2 = yes } set_variable = { name = xjsy_slot value = 3 }  }
+ else_if = { limit = { xjsy_can_river_3 = yes } set_variable = { name = xjsy_slot value = 4 }  }
+  }
+}
+
+xjsy_inscribe = {
+ if = { limit = { var:xjsy_slot >= 7 xj_can_mix = no } change_variable = { name = xj_tuition add = -3 }  }
+ if = { limit = { has_trait = xj_path_moon } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_moon_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_moon_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_moon_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_moon_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_moon_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_moon_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_frost } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_frost_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_frost_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_frost_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_frost_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_frost_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_frost_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_dark } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_dark_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_dark_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_dark_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_dark_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_dark_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_dark_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_solar } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_solar_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_solar_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_solar_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_solar_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_solar_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_solar_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_change } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_change_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_change_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_change_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_change_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_change_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_change_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_sun } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_sun_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_sun_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_sun_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_sun_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_sun_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_sun_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_upper } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_upper_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_upper_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_upper_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_upper_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_upper_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_upper_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_cold } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_cold_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_cold_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_cold_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_cold_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_cold_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_cold_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_purple } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_purple_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_purple_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_purple_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_purple_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_purple_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_purple_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_gold } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_gold_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_gold_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_gold_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_gold_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_gold_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_gold_5 = yes }
+ else_if = { limit = { var:xjsy_slot = 7 } xj_guest_price = yes add_trait = xj_metal_art_3 }
+  }
+ else_if = { limit = { has_trait = xj_path_metal } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_metal_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_metal_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_metal_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_metal_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_metal_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_metal_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_cinnabar } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_cinnabar_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_cinnabar_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_cinnabar_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_cinnabar_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_cinnabar_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_cinnabar_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_wood } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_wood_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_wood_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_wood_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_wood_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_wood_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_wood_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_branch } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_branch_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_branch_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_branch_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_branch_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_branch_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_branch_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_sprout } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_sprout_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_sprout_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_sprout_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_sprout_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_sprout_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_sprout_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_mountain } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_mountain_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_mountain_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_mountain_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_mountain_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_mountain_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_mountain_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_earth } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_earth_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_earth_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_earth_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_earth_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_earth_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_earth_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_wutu } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_wutu_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_wutu_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_wutu_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_wutu_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_wutu_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_wutu_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_water } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_water_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_water_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_water_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_water_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_water_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_water_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_weak } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_weak_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_weak_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_weak_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_weak_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_weak_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_weak_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_merge } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_merge_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_merge_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_merge_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_merge_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_merge_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_merge_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_creek } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_creek_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_creek_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_creek_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_creek_3 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_cloud } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_cloud_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_cloud_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_cloud_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_cloud_3 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_verdant } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_verdant_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_verdant_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_verdant_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_verdant_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_verdant_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_verdant_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_fire } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_fire_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_fire_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_fire_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_fire_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_fire_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_fire_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_truefire } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_truefire_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_truefire_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_truefire_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_truefire_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_truefire_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_truefire_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_flame } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_flame_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_flame_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_flame_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_flame_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_flame_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_flame_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_mystic } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_mystic_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_mystic_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_mystic_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_mystic_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_mystic_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_mystic_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_flash } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_flash_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_flash_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_flash_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_flash_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_flash_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_flash_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_thunder } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_thunder_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_thunder_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_thunder_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_thunder_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_thunder_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_thunder_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_witch } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_witch_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_witch_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_witch_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_witch_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_witch_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_witch_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_shadow } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_shadow_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_shadow_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_shadow_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_shadow_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_shadow_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_shadow_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_jade } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_jade_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_jade_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_jade_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_jade_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_jade_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_jade_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_paradox } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_paradox_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_paradox_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_paradox_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_paradox_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_paradox_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_paradox_5 = yes }
+ else_if = { limit = { var:xjsy_slot = 7 } xj_guest_price = yes add_trait = xj_soil_art_0 }
+ else_if = { limit = { var:xjsy_slot = 8 } xj_guest_price = yes add_trait = xj_metal_art_3 }
+ else_if = { limit = { var:xjsy_slot = 9 } xj_guest_price = yes add_trait = xj_reform_art_0 }
+ else_if = { limit = { var:xjsy_slot = 10 } xj_guest_price = yes add_trait = xj_embers_art_0 }
+ else_if = { limit = { var:xjsy_slot = 11 } xj_guest_price = yes add_trait = xj_sun_art_4 }
+  }
+ else_if = { limit = { has_trait = xj_path_sky } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_sky_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_sky_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_sky_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_sky_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_sky_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_sky_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_rainbow } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_rainbow_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_rainbow_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_rainbow_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_rainbow_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_rainbow_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_rainbow_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_vault } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_vault_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_vault_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_vault_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_vault_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_vault_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_vault_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_collect } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_collect_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_collect_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_collect_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_collect_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_collect_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_collect_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_freegold } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_freegold_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_freegold_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_freegold_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_freegold_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_freegold_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_freegold_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_keep } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_keep_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_keep_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_keep_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_keep_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_keep_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_keep_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_reform } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_reform_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_reform_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_reform_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_reform_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_reform_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_reform_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_hidden } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_hidden_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_hidden_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_hidden_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_hidden_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_hidden_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_hidden_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_twin } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_twin_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_twin_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_twin_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_twin_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_twin_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_twin_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_embers } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_embers_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_embers_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_embers_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_embers_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_embers_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_embers_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_return } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_return_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_return_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_return_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_return_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_return_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_return_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_soil } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_soil_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_soil_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_soil_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_soil_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_soil_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_soil_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_clear } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_clear_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_clear_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_clear_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_clear_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_clear_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_clear_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_real } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_real_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_real_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_real_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_real_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_real_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_real_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_dawn } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_dawn_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_dawn_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_dawn_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_dawn_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_dawn_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_dawn_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_omen } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_omen_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_omen_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_omen_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_omen_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_omen_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_omen_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_flower } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_flower_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_flower_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_flower_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_flower_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_flower_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_flower_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_deep } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_deep_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_deep_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_deep_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_deep_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_deep_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_deep_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_lower } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_lower_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_lower_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_lower_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_lower_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_lower_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_lower_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_wrath } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_wrath_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_wrath_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_wrath_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_wrath_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_wrath_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_wrath_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_exile } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_exile_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_exile_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_exile_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_exile_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_exile_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_exile_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_warden } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_warden_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_warden_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_warden_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_warden_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_warden_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_warden_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_blade } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_blade_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_blade_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_blade_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_blade_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_blade_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_blade_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_vitalfire } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_vitalfire_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_vitalfire_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_vitalfire_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_vitalfire_3 = yes }
+ else_if = { limit = { var:xjsy_slot = 5 } xj_inscribe_vitalfire_4 = yes }
+ else_if = { limit = { var:xjsy_slot = 6 } xj_inscribe_vitalfire_5 = yes }
+  }
+ else_if = { limit = { has_trait = xj_path_river } if = { limit = { var:xjsy_slot = 1 } xj_inscribe_river_0 = yes }
+ else_if = { limit = { var:xjsy_slot = 2 } xj_inscribe_river_1 = yes }
+ else_if = { limit = { var:xjsy_slot = 3 } xj_inscribe_river_2 = yes }
+ else_if = { limit = { var:xjsy_slot = 4 } xj_inscribe_river_3 = yes }
+  }
+}
+
+xjsy_prepare = {
+ if = { limit = { xjsy_order = yes } if = { limit = { has_character_flag = xjsy_seeking } remove_character_flag = xjsy_seeking }
+ if = { limit = { has_trait = xj_path_moon } set_variable = { name = xjsy_flask value = 1 } add_character_flag = { flag = xjsy_seeking days = 1095 }  }
+ else_if = { limit = { has_trait = xj_path_frost } set_variable = { name = xjsy_flask value = 2 } add_character_flag = { flag = xjsy_seeking days = 548 }  }
+ else_if = { limit = { has_trait = xj_path_upper } set_variable = { name = xjsy_flask value = 7 } add_character_flag = { flag = xjsy_seeking days = 730 }  }
+ else_if = { limit = { has_trait = xj_path_cold NOT = { this ?= character:xjj_wan } } set_variable = { name = xjsy_flask value = 8 } add_character_flag = { flag = xjsy_seeking days = 912 }  }
+ else_if = { limit = { has_trait = xj_path_purple } set_variable = { name = xjsy_flask value = 9 } add_character_flag = { flag = xjsy_seeking days = 1095 }  }
+ else_if = { limit = { has_trait = xj_path_gold } set_variable = { name = xjsy_flask value = 10 } add_character_flag = { flag = xjsy_seeking days = 1825 }  }
+ else_if = { limit = { has_trait = xj_path_metal } set_variable = { name = xjsy_flask value = 11 } add_character_flag = { flag = xjsy_seeking days = 1095 }  }
+ else_if = { limit = { has_trait = xj_path_cinnabar } set_variable = { name = xjsy_flask value = 12 } add_character_flag = { flag = xjsy_seeking days = 1810 }  }
+ else_if = { limit = { has_trait = xj_path_fire } set_variable = { name = xjsy_flask value = 25 } add_character_flag = { flag = xjsy_seeking days = 1825 }  }
+ else_if = { limit = { has_trait = xj_path_truefire } set_variable = { name = xjsy_flask value = 26 } add_character_flag = { flag = xjsy_seeking days = 1460 }  }
+ else_if = { limit = { has_trait = xj_path_rainbow } set_variable = { name = xjsy_flask value = 36 } add_character_flag = { flag = xjsy_seeking days = 6570 }  }
+ else_if = { limit = { has_trait = xj_path_vault } set_variable = { name = xjsy_flask value = 37 } add_character_flag = { flag = xjsy_seeking days = 1460 }  }
+ else_if = { limit = { has_trait = xj_path_river } set_variable = { name = xjsy_flask value = 59 } add_character_flag = { flag = xjsy_seeking days = 1825 }  }
+ else_if = { limit = { has_trait = xj_path_cold this ?= character:xjj_wan } set_variable = { name = xjsy_flask value = 88 } add_character_flag = { flag = xjsy_seeking days = 1825 }  }
+  }
+xjwf_clean = yes if = { limit = { xjwf_ten = yes has_character_flag = xjsy_seeking } add_character_flag = { flag = xjwf_started days = 1826 }
+add_character_flag = { flag = xjwf_drop1 days = 182 }
+add_character_flag = { flag = xjwf_drop2 days = 365 }
+add_character_flag = { flag = xjwf_drop3 days = 548 }
+add_character_flag = { flag = xjwf_drop4 days = 730 }
+add_character_flag = { flag = xjwf_drop5 days = 912 }
+add_character_flag = { flag = xjwf_drop6 days = 1095 }
+add_character_flag = { flag = xjwf_drop7 days = 1278 }
+add_character_flag = { flag = xjwf_drop8 days = 1460 }
+add_character_flag = { flag = xjwf_drop9 days = 1642 }
+ }
+
+ xjl_autodraw = yes
+}
+
+xjsy_empty = {
+ xjwf_clean = yes
+ if = { limit = { has_variable = xjsy_flask } remove_variable = xjsy_flask }
+ if = { limit = { has_character_flag = xjsy_seeking } remove_character_flag = xjsy_seeking }
+}
+
+xjsy_swallow = {
+ if = { limit = { xjsy_first = yes xjsy_stored = yes } xj_cost = yes xj_advance = yes if = { limit = { has_trait = xj_r7 } xjwf_notice_3 = yes }
+ if = { limit = { xjwf_has_a = yes } change_variable = { name = xj_qi add = 3 }  }
+ }
+}
+
+xjsy_fetch = {
+ if = { limit = { xjsy_can_fetch = yes } change_variable = { name = xj_clue add = -1 } if = { limit = { has_trait = xj_path_sun var:xjsy_slot = 1 } set_variable = { name = xjsy_jar value = 1 } add_character_flag = { flag = xjsy_fetching days = 730 }  }
+ else_if = { limit = { has_trait = xj_path_sun var:xjsy_slot = 2 } set_variable = { name = xjsy_jar value = 2 } add_character_flag = { flag = xjsy_fetching days = 1825 }  }
+ else_if = { limit = { has_trait = xj_path_sun var:xjsy_slot = 3 } set_variable = { name = xjsy_jar value = 3 } add_character_flag = { flag = xjsy_fetching days = 1460 }  }
+ else_if = { limit = { has_trait = xj_path_fire var:xjsy_slot = 1 } set_variable = { name = xjsy_jar value = 4 } add_character_flag = { flag = xjsy_fetching days = 730 }  }
+ else_if = { limit = { has_trait = xj_path_fire var:xjsy_slot = 2 } set_variable = { name = xjsy_jar value = 5 } add_character_flag = { flag = xjsy_fetching days = 1825 }  }
+ else_if = { limit = { has_trait = xj_path_fire var:xjsy_slot = 3 } set_variable = { name = xjsy_jar value = 6 } add_character_flag = { flag = xjsy_fetching days = 730 }  }
+ else_if = { limit = { has_trait = xj_path_cinnabar var:xjsy_slot = 1 } set_variable = { name = xjsy_jar value = 7 } add_character_flag = { flag = xjsy_fetching days = 1095 }  }
+ else_if = { limit = { has_trait = xj_path_cold var:xjsy_slot = 1 NOT = { this ?= character:xjj_wan } } set_variable = { name = xjsy_jar value = 8 } add_character_flag = { flag = xjsy_fetching days = 1825 }  }
+ else_if = { limit = { has_trait = xj_path_water var:xjsy_slot = 2 } set_variable = { name = xjsy_jar value = 9 } add_character_flag = { flag = xjsy_fetching days = 730 }  }
+ else_if = { limit = { has_trait = xj_path_upper var:xjsy_slot = 1 } set_variable = { name = xjsy_jar value = 10 } add_character_flag = { flag = xjsy_fetching days = 1095 }  }
+ else_if = { limit = { has_trait = xj_path_jade var:xjsy_slot = 3 } set_variable = { name = xjsy_jar value = 11 } add_character_flag = { flag = xjsy_fetching days = 1095 }  }
+ else_if = { limit = { has_trait = xj_path_dark var:xjsy_slot = 2 } set_variable = { name = xjsy_jar value = 12 } add_character_flag = { flag = xjsy_fetching days = 3650 }  }
+  }
+
+ xjl_autodraw = yes
+}
+
+xjsy_open_jar = {
+ if = { limit = { has_variable = xjsy_jar } remove_variable = xjsy_jar }
+ if = { limit = { has_character_flag = xjsy_fetching } remove_character_flag = xjsy_fetching }
+}
+
+xjsy_sun_1 = {
+ if = { limit = { xj_read_sun_3 = yes  } xj_inscribe_sun_3 = yes if = { limit = { has_trait = xj_sun_art_4 } set_variable = { name = xjsy_sunbook value = 1 }  }
+  }
+}
+
+xjsy_sun_2 = {
+ if = { limit = { xj_read_sun_3 = yes var:xj_merits >= 2 } xj_inscribe_sun_3 = yes if = { limit = { has_trait = xj_sun_art_4 } change_variable = { name = xj_merits add = -2 } change_variable = { name = xj_qi add = 8 } set_variable = { name = xjsy_sunbook value = 2 }  }
+  }
+}
+
+xjsy_sun_3 = {
+ if = { limit = { xj_read_sun_3 = yes var:xj_witness >= 2 } xj_inscribe_sun_3 = yes if = { limit = { has_trait = xj_sun_art_4 } change_variable = { name = xj_witness add = -2 } change_variable = { name = xj_merits add = 1 } set_variable = { name = xjsy_sunbook value = 3 }  }
+  }
+}
+
+xjsy_sword_init = {
+ if = { limit = { NOT = { has_variable = xjsy_jianqi } } set_variable = { name = xjsy_jianqi value = 0 }  }
+ if = { limit = { NOT = { has_variable = xjsy_jianyi } } set_variable = { name = xjsy_jianyi value = 0 }  }
+}
+
+xjsy_collect_qi = {
+ if = { limit = { xjsy_blade = yes NOT = { has_character_flag = xjsy_sword_wait } xjsy_less_qi = yes var:xj_rice >= 2 } xjsy_sword_init = yes change_variable = { name = xj_rice add = -2 } change_variable = { name = xjsy_jianqi add = 16 } add_character_flag = { flag = xjsy_sword_wait months = 6 } }
+}
+
+xjsy_collect_yi = {
+ if = { limit = { xjsy_blade = yes NOT = { has_character_flag = xjsy_sword_wait } xjsy_less_yi = yes var:xj_witness >= 1 } xjsy_sword_init = yes change_variable = { name = xj_witness add = -1 } change_variable = { name = xjsy_jianyi add = 2 } add_character_flag = { flag = xjsy_sword_wait months = 6 } }
+}
+
+xjsy_meet = {
+ if = { limit = { xjsy_blade = yes scope:recipient = { is_alive = yes xj_sword_qi = yes } } xjsy_sword_init = yes
+ if = { limit = { xjsy_less_qi = yes } change_variable = { name = xjsy_jianqi add = 16 }  }
+ if = { limit = { xjsy_less_yi = yes scope:recipient = { xj_live_intent = yes } } change_variable = { name = xjsy_jianyi add = 2 }  }
+  }
+}
+
+xjwf_do_1 = {
+ set_variable = { name = xj_lock value = 1 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 1 }  }
+}
+
+xjwf_do_2 = {
+ change_variable = { name = xj_salvage add = 1 } if = { limit = { OR = { var:xj_intent = 1 var:xj_intent = 6 } } change_variable = { name = xj_delta add = 2 }  }
+}
+
+xjwf_do_3 = {
+ set_variable = { name = xj_block value = 1 } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_wardbreak value = 1 }  }
+}
+
+xjwf_do_4 = {
+ change_variable = { name = xj_salvage add = 2 } if = { limit = { OR = { var:xj_intent = 3 var:xj_intent = 6 } } change_variable = { name = xj_delta add = 2 }  }
+}
+
+xjwf_do_5 = {
+ change_variable = { name = xj_power add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity }  }
+ change_variable = { name = xj_qi add = 2 } if = { limit = { var:xj_score < 0 } change_variable = { name = xj_delta add = 1 }  }
+}
+
+xjwf_do_6 = {
+ set_variable = { name = xj_insight value = 1 } if = { limit = { var:xj_intent = 4 } change_variable = { name = xj_delta add = 2 }  }
+}
+
+xjwf_do_7 = {
+ if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0 }  }
+ if = { limit = { var:xj_intent = 2 } change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xj_block value = 1 }
+}
+
+xjwf_do_8 = {
+ if = { limit = { OR = { var:xj_round = 3 var:xj_intent = 3 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+}
+
+xjwf_do_9 = {
+ set_variable = { name = xj_insight value = 1 } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0 }  }
+ if = { limit = { var:xj_round = 1 } change_variable = { name = xj_delta add = 1 }  }
+}
+
+xjwf_do_10 = {
+ if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 var:xj_intent = 6 } } change_variable = { name = xj_delta add = 2 } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0 }  }
+  }
+}
+
+xjwf_do_11 = {
+ set_variable = { name = xj_insight value = 1 } set_variable = { name = xjwf_wind value = 1 }
+}
+
+xjwf_do_12 = {
+ change_variable = { name = xj_salvage add = 1 } set_variable = { name = xjwf_shell value = 1 }
+}
+
+xjwf_do_13 = {
+ if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0 }  }
+ if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_power add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity }  }
+ change_variable = { name = xj_delta add = 1 }  }
+}
+
+xjwf_do_14 = {
+ if = { limit = { OR = { var:xj_score > 0 var:xj_esupply < 2 } } change_variable = { name = xj_delta add = 2 }  }
+}
+
+xjwf_do_15 = {
+ if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0 }  }
+ set_variable = { name = xjwf_ember value = 1 }
+}
+
+xjwf_do_16 = {
+ set_variable = { name = xjwf_wind value = 1 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 1 }  }
+}
+
+xjwf_hit_c = {
+ change_variable = { name = xj_power add = -1 } set_variable = { name = xjwf_used value = 1 } change_variable = { name = xj_delta add = 1 } if = { limit = { has_trait = xj_path_moon has_perk = xjwf_moon_c_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 10 }  }
+ else_if = { limit = { has_trait = xj_path_frost has_perk = xjwf_frost_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 20 }  }
+ else_if = { limit = { has_trait = xj_path_dark has_perk = xjwf_dark_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 30 }  }
+ else_if = { limit = { has_trait = xj_path_solar has_perk = xjwf_solar_c_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 40 }  }
+ else_if = { limit = { has_trait = xj_path_change has_perk = xjwf_change_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 50 }  }
+ else_if = { limit = { has_trait = xj_path_sun has_perk = xjwf_sun_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 60 }  }
+ else_if = { limit = { has_trait = xj_path_upper has_perk = xjwf_upper_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 70 }  }
+ else_if = { limit = { has_trait = xj_path_cold has_perk = xjwf_cold_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 80 }  }
+ else_if = { limit = { has_trait = xj_path_purple has_perk = xjwf_purple_c_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 90 }  }
+ else_if = { limit = { has_trait = xj_path_gold has_perk = xjwf_gold_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 100 }  }
+ else_if = { limit = { has_trait = xj_path_metal has_perk = xjwf_metal_c_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 110 }  }
+ else_if = { limit = { has_trait = xj_path_cinnabar has_perk = xjwf_cinnabar_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 120 }  }
+ else_if = { limit = { has_trait = xj_path_wood has_perk = xjwf_wood_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 130 }  }
+ else_if = { limit = { has_trait = xj_path_branch has_perk = xjwf_branch_c_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 140 }  }
+ else_if = { limit = { has_trait = xj_path_sprout has_perk = xjwf_sprout_c_perk } xjwf_do_11 = yes set_variable = { name = xjwf_last value = 150 }  }
+ else_if = { limit = { has_trait = xj_path_mountain has_perk = xjwf_mountain_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 160 }  }
+ else_if = { limit = { has_trait = xj_path_earth has_perk = xjwf_earth_c_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 170 }  }
+ else_if = { limit = { has_trait = xj_path_wutu has_perk = xjwf_wutu_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 180 }  }
+ else_if = { limit = { has_trait = xj_path_water has_perk = xjwf_water_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 190 }  }
+ else_if = { limit = { has_trait = xj_path_weak has_perk = xjwf_weak_c_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 200 }  }
+ else_if = { limit = { has_trait = xj_path_merge has_perk = xjwf_merge_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 210 }  }
+ else_if = { limit = { has_trait = xj_path_creek has_perk = xjwf_creek_c_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 220 }  }
+ else_if = { limit = { has_trait = xj_path_cloud has_perk = xjwf_cloud_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 230 }  }
+ else_if = { limit = { has_trait = xj_path_verdant has_perk = xjwf_verdant_c_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 240 }  }
+ else_if = { limit = { has_trait = xj_path_fire has_perk = xjwf_fire_c_perk } xjwf_do_13 = yes set_variable = { name = xjwf_last value = 250 } if = { limit = { scope:xj_enemy = { has_trait = xj_merge_art_1 } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 250 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_truefire has_perk = xjwf_truefire_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 260 }  }
+ else_if = { limit = { has_trait = xj_path_flame has_perk = xjwf_flame_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 270 }  }
+ else_if = { limit = { has_trait = xj_path_mystic has_perk = xjwf_mystic_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 280 }  }
+ else_if = { limit = { has_trait = xj_path_flash has_perk = xjwf_flash_c_perk } xjwf_do_11 = yes set_variable = { name = xjwf_last value = 290 }  }
+ else_if = { limit = { has_trait = xj_path_thunder has_perk = xjwf_thunder_c_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 300 }  }
+ else_if = { limit = { has_trait = xj_path_witch has_perk = xjwf_witch_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 310 }  }
+ else_if = { limit = { has_trait = xj_path_shadow has_perk = xjwf_shadow_c_perk } xjwf_do_11 = yes set_variable = { name = xjwf_last value = 320 }  }
+ else_if = { limit = { has_trait = xj_path_jade has_perk = xjwf_jade_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 330 }  }
+ else_if = { limit = { has_trait = xj_path_paradox has_perk = xjwf_paradox_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 340 }  }
+ else_if = { limit = { has_trait = xj_path_sky has_perk = xjwf_sky_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 350 }  }
+ else_if = { limit = { has_trait = xj_path_rainbow has_perk = xjwf_rainbow_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 360 }  }
+ else_if = { limit = { has_trait = xj_path_vault has_perk = xjwf_vault_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 370 }  }
+ else_if = { limit = { has_trait = xj_path_collect has_perk = xjwf_collect_c_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 380 }  }
+ else_if = { limit = { has_trait = xj_path_freegold has_perk = xjwf_freegold_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 390 }  }
+ else_if = { limit = { has_trait = xj_path_keep has_perk = xjwf_keep_c_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 400 }  }
+ else_if = { limit = { has_trait = xj_path_reform has_perk = xjwf_reform_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 410 }  }
+ else_if = { limit = { has_trait = xj_path_hidden has_perk = xjwf_hidden_c_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 420 }  }
+ else_if = { limit = { has_trait = xj_path_twin has_perk = xjwf_twin_c_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 430 }  }
+ else_if = { limit = { has_trait = xj_path_embers has_perk = xjwf_embers_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 440 }  }
+ else_if = { limit = { has_trait = xj_path_return has_perk = xjwf_return_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 450 }  }
+ else_if = { limit = { has_trait = xj_path_soil has_perk = xjwf_soil_c_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 460 }  }
+ else_if = { limit = { has_trait = xj_path_clear has_perk = xjwf_clear_c_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 470 }  }
+ else_if = { limit = { has_trait = xj_path_real has_perk = xjwf_real_c_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 480 }  }
+ else_if = { limit = { has_trait = xj_path_dawn has_perk = xjwf_dawn_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 490 }  }
+ else_if = { limit = { has_trait = xj_path_omen has_perk = xjwf_omen_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 500 }  }
+ else_if = { limit = { has_trait = xj_path_flower has_perk = xjwf_flower_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 510 }  }
+ else_if = { limit = { has_trait = xj_path_deep has_perk = xjwf_deep_c_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 520 }  }
+ else_if = { limit = { has_trait = xj_path_lower has_perk = xjwf_lower_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 530 }  }
+ else_if = { limit = { has_trait = xj_path_wrath has_perk = xjwf_wrath_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 540 }  }
+ else_if = { limit = { has_trait = xj_path_exile has_perk = xjwf_exile_c_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 550 }  }
+ else_if = { limit = { has_trait = xj_path_warden has_perk = xjwf_warden_c_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 560 }  }
+ else_if = { limit = { has_trait = xj_path_blade has_perk = xjwf_blade_c_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 570 }  }
+ else_if = { limit = { has_trait = xj_path_vitalfire has_perk = xjwf_vitalfire_c_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 580 }  }
+ else_if = { limit = { has_trait = xj_path_river has_perk = xjwf_river_c_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 590 }  }
+}
+
+xjwf_hit_f = {
+ change_variable = { name = xj_power add = -2 } set_variable = { name = xjwf_used value = 1 } change_variable = { name = xj_delta add = 1 } if = { limit = { has_trait = xj_path_moon has_perk = xjwf_moon_f_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 11 }  }
+ else_if = { limit = { has_trait = xj_path_frost has_perk = xjwf_frost_f_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 21 }  }
+ else_if = { limit = { has_trait = xj_path_dark has_perk = xjwf_dark_f_perk } xjwf_do_13 = yes set_variable = { name = xjwf_last value = 31 }  }
+ else_if = { limit = { has_trait = xj_path_solar has_perk = xjwf_solar_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 41 }  }
+ else_if = { limit = { has_trait = xj_path_change has_perk = xjwf_change_f_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 51 }  }
+ else_if = { limit = { has_trait = xj_path_sun has_perk = xjwf_sun_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 61 }  }
+ else_if = { limit = { has_trait = xj_path_upper has_perk = xjwf_upper_f_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 71 }  }
+ else_if = { limit = { has_trait = xj_path_cold has_perk = xjwf_cold_f_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 81 }  }
+ else_if = { limit = { has_trait = xj_path_purple has_perk = xjwf_purple_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 91 }  }
+ else_if = { limit = { has_trait = xj_path_gold has_perk = xjwf_gold_f_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 101 }  }
+ else_if = { limit = { has_trait = xj_path_metal has_perk = xjwf_metal_f_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 111 } if = { limit = { scope:xj_enemy = { has_trait = xj_sun_art_2 } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 111 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_cinnabar has_perk = xjwf_cinnabar_f_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 121 }  }
+ else_if = { limit = { has_trait = xj_path_wood has_perk = xjwf_wood_f_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 131 }  }
+ else_if = { limit = { has_trait = xj_path_branch has_perk = xjwf_branch_f_perk } xjwf_do_14 = yes set_variable = { name = xjwf_last value = 141 }  }
+ else_if = { limit = { has_trait = xj_path_sprout has_perk = xjwf_sprout_f_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 151 }  }
+ else_if = { limit = { has_trait = xj_path_mountain has_perk = xjwf_mountain_f_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 161 }  }
+ else_if = { limit = { has_trait = xj_path_earth has_perk = xjwf_earth_f_perk } xjwf_do_13 = yes set_variable = { name = xjwf_last value = 171 }  }
+ else_if = { limit = { has_trait = xj_path_wutu has_perk = xjwf_wutu_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 181 }  }
+ else_if = { limit = { has_trait = xj_path_water has_perk = xjwf_water_f_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 191 }  }
+ else_if = { limit = { has_trait = xj_path_weak has_perk = xjwf_weak_f_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 201 }  }
+ else_if = { limit = { has_trait = xj_path_merge has_perk = xjwf_merge_f_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 211 }  }
+ else_if = { limit = { has_trait = xj_path_creek has_perk = xjwf_creek_f_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 221 }  }
+ else_if = { limit = { has_trait = xj_path_cloud has_perk = xjwf_cloud_f_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 231 }  }
+ else_if = { limit = { has_trait = xj_path_verdant has_perk = xjwf_verdant_f_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 241 }  }
+ else_if = { limit = { has_trait = xj_path_fire has_perk = xjwf_fire_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 251 }  }
+ else_if = { limit = { has_trait = xj_path_truefire has_perk = xjwf_truefire_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 261 }  }
+ else_if = { limit = { has_trait = xj_path_flame has_perk = xjwf_flame_f_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 271 }  }
+ else_if = { limit = { has_trait = xj_path_mystic has_perk = xjwf_mystic_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 281 }  }
+ else_if = { limit = { has_trait = xj_path_flash has_perk = xjwf_flash_f_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 291 }  }
+ else_if = { limit = { has_trait = xj_path_thunder has_perk = xjwf_thunder_f_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 301 }  }
+ else_if = { limit = { has_trait = xj_path_witch has_perk = xjwf_witch_f_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 311 }  }
+ else_if = { limit = { has_trait = xj_path_shadow has_perk = xjwf_shadow_f_perk } xjwf_do_2 = yes set_variable = { name = xjwf_last value = 321 }  }
+ else_if = { limit = { has_trait = xj_path_jade has_perk = xjwf_jade_f_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 331 }  }
+ else_if = { limit = { has_trait = xj_path_paradox has_perk = xjwf_paradox_f_perk } xjwf_do_9 = yes set_variable = { name = xjwf_last value = 341 }  }
+ else_if = { limit = { has_trait = xj_path_sky has_perk = xjwf_sky_f_perk } xjwf_do_11 = yes set_variable = { name = xjwf_last value = 351 }  }
+ else_if = { limit = { has_trait = xj_path_rainbow has_perk = xjwf_rainbow_f_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 361 }  }
+ else_if = { limit = { has_trait = xj_path_vault has_perk = xjwf_vault_f_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 371 }  }
+ else_if = { limit = { has_trait = xj_path_collect has_perk = xjwf_collect_f_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 381 }  }
+ else_if = { limit = { has_trait = xj_path_freegold has_perk = xjwf_freegold_f_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 391 }  }
+ else_if = { limit = { has_trait = xj_path_keep has_perk = xjwf_keep_f_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 401 }  }
+ else_if = { limit = { has_trait = xj_path_reform has_perk = xjwf_reform_f_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 411 }  }
+ else_if = { limit = { has_trait = xj_path_hidden has_perk = xjwf_hidden_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 421 }  }
+ else_if = { limit = { has_trait = xj_path_twin has_perk = xjwf_twin_f_perk } xjwf_do_13 = yes set_variable = { name = xjwf_last value = 431 }  }
+ else_if = { limit = { has_trait = xj_path_embers has_perk = xjwf_embers_f_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 441 }  }
+ else_if = { limit = { has_trait = xj_path_return has_perk = xjwf_return_f_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 451 }  }
+ else_if = { limit = { has_trait = xj_path_soil has_perk = xjwf_soil_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 461 } if = { limit = { scope:xj_enemy = { OR = { has_trait = xj_path_witch has_trait = xj_path_shadow } } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 461 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_clear has_perk = xjwf_clear_f_perk } xjwf_do_11 = yes set_variable = { name = xjwf_last value = 471 }  }
+ else_if = { limit = { has_trait = xj_path_real has_perk = xjwf_real_f_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 481 }  }
+ else_if = { limit = { has_trait = xj_path_dawn has_perk = xjwf_dawn_f_perk } xjwf_do_13 = yes set_variable = { name = xjwf_last value = 491 }  }
+ else_if = { limit = { has_trait = xj_path_omen has_perk = xjwf_omen_f_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 501 }  }
+ else_if = { limit = { has_trait = xj_path_flower has_perk = xjwf_flower_f_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 511 }  }
+ else_if = { limit = { has_trait = xj_path_deep has_perk = xjwf_deep_f_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 521 }  }
+ else_if = { limit = { has_trait = xj_path_lower has_perk = xjwf_lower_f_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 531 }  }
+ else_if = { limit = { has_trait = xj_path_wrath has_perk = xjwf_wrath_f_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 541 }  }
+ else_if = { limit = { has_trait = xj_path_exile has_perk = xjwf_exile_f_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 551 }  }
+ else_if = { limit = { has_trait = xj_path_warden has_perk = xjwf_warden_f_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 561 } if = { limit = { scope:xj_enemy = { has_trait = xj_wrath_art_1 } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 561 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_blade has_perk = xjwf_blade_f_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 571 }  }
+ else_if = { limit = { has_trait = xj_path_vitalfire has_perk = xjwf_vitalfire_f_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 581 }  }
+ else_if = { limit = { has_trait = xj_path_river has_perk = xjwf_river_f_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 591 }  }
+}
+
+xjwf_hit_j = {
+ change_variable = { name = xj_power add = -3 } set_variable = { name = xjwf_used value = 1 } change_variable = { name = xj_delta add = 2 } if = { limit = { has_trait = xj_path_moon has_perk = xjwf_moon_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 12 }  }
+ else_if = { limit = { has_trait = xj_path_frost has_perk = xjwf_frost_j_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 22 }  }
+ else_if = { limit = { has_trait = xj_path_dark has_perk = xjwf_dark_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 32 }  }
+ else_if = { limit = { has_trait = xj_path_solar has_perk = xjwf_solar_j_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 42 }  }
+ else_if = { limit = { has_trait = xj_path_change has_perk = xjwf_change_j_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 52 }  }
+ else_if = { limit = { has_trait = xj_path_sun has_perk = xjwf_sun_j_perk } xjwf_do_14 = yes set_variable = { name = xjwf_last value = 62 }  }
+ else_if = { limit = { has_trait = xj_path_upper has_perk = xjwf_upper_j_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 72 }  }
+ else_if = { limit = { has_trait = xj_path_cold has_perk = xjwf_cold_j_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 82 }  }
+ else_if = { limit = { has_trait = xj_path_purple has_perk = xjwf_purple_j_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 92 }  }
+ else_if = { limit = { has_trait = xj_path_gold has_perk = xjwf_gold_j_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 102 }  }
+ else_if = { limit = { has_trait = xj_path_metal has_perk = xjwf_metal_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 112 }  }
+ else_if = { limit = { has_trait = xj_path_cinnabar has_perk = xjwf_cinnabar_j_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 122 }  }
+ else_if = { limit = { has_trait = xj_path_wood has_perk = xjwf_wood_j_perk } xjwf_do_11 = yes set_variable = { name = xjwf_last value = 132 }  }
+ else_if = { limit = { has_trait = xj_path_branch has_perk = xjwf_branch_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 142 }  }
+ else_if = { limit = { has_trait = xj_path_sprout has_perk = xjwf_sprout_j_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 152 }  }
+ else_if = { limit = { has_trait = xj_path_mountain has_perk = xjwf_mountain_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 162 }  }
+ else_if = { limit = { has_trait = xj_path_earth has_perk = xjwf_earth_j_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 172 }  }
+ else_if = { limit = { has_trait = xj_path_wutu has_perk = xjwf_wutu_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 182 } if = { limit = { scope:xj_enemy = { has_trait = xj_gold_art_2 } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 182 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_water has_perk = xjwf_water_j_perk } xjwf_do_6 = yes set_variable = { name = xjwf_last value = 192 } if = { limit = { scope:xj_enemy = { has_trait = xj_path_frost } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 192 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_weak has_perk = xjwf_weak_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 202 } if = { limit = { scope:xj_enemy = { has_trait = xj_water_art_3 } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 202 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_merge has_perk = xjwf_merge_j_perk } xjwf_do_13 = yes set_variable = { name = xjwf_last value = 212 }  }
+ else_if = { limit = { has_trait = xj_path_creek has_perk = xjwf_creek_j_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 222 }  }
+ else_if = { limit = { has_trait = xj_path_cloud has_perk = xjwf_cloud_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 232 }  }
+ else_if = { limit = { has_trait = xj_path_verdant has_perk = xjwf_verdant_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 242 }  }
+ else_if = { limit = { has_trait = xj_path_fire has_perk = xjwf_fire_j_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 252 }  }
+ else_if = { limit = { has_trait = xj_path_truefire has_perk = xjwf_truefire_j_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 262 }  }
+ else_if = { limit = { has_trait = xj_path_flame has_perk = xjwf_flame_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 272 }  }
+ else_if = { limit = { has_trait = xj_path_mystic has_perk = xjwf_mystic_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 282 }  }
+ else_if = { limit = { has_trait = xj_path_flash has_perk = xjwf_flash_j_perk } xjwf_do_14 = yes set_variable = { name = xjwf_last value = 292 }  }
+ else_if = { limit = { has_trait = xj_path_thunder has_perk = xjwf_thunder_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 302 }  }
+ else_if = { limit = { has_trait = xj_path_witch has_perk = xjwf_witch_j_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 312 }  }
+ else_if = { limit = { has_trait = xj_path_shadow has_perk = xjwf_shadow_j_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 322 }  }
+ else_if = { limit = { has_trait = xj_path_jade has_perk = xjwf_jade_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 332 }  }
+ else_if = { limit = { has_trait = xj_path_paradox has_perk = xjwf_paradox_j_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 342 }  }
+ else_if = { limit = { has_trait = xj_path_sky has_perk = xjwf_sky_j_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 352 }  }
+ else_if = { limit = { has_trait = xj_path_rainbow has_perk = xjwf_rainbow_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 362 } if = { limit = { scope:xj_enemy = { OR = { has_trait = xj_sun_art_1 has_trait = xj_sun_art_2 has_trait = xj_sun_art_4 } } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 362 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_vault has_perk = xjwf_vault_j_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 372 }  }
+ else_if = { limit = { has_trait = xj_path_collect has_perk = xjwf_collect_j_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 382 }  }
+ else_if = { limit = { has_trait = xj_path_freegold has_perk = xjwf_freegold_j_perk } xjwf_do_14 = yes set_variable = { name = xjwf_last value = 392 }  }
+ else_if = { limit = { has_trait = xj_path_keep has_perk = xjwf_keep_j_perk } xjwf_do_4 = yes set_variable = { name = xjwf_last value = 402 }  }
+ else_if = { limit = { has_trait = xj_path_reform has_perk = xjwf_reform_j_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 412 }  }
+ else_if = { limit = { has_trait = xj_path_hidden has_perk = xjwf_hidden_j_perk } xjwf_do_5 = yes set_variable = { name = xjwf_last value = 422 }  }
+ else_if = { limit = { has_trait = xj_path_twin has_perk = xjwf_twin_j_perk } xjwf_do_14 = yes set_variable = { name = xjwf_last value = 432 } if = { limit = { scope:xj_enemy = { has_trait = xj_sun_art_1 } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xjwf_edge value = 432 }  }
+  }
+ else_if = { limit = { has_trait = xj_path_embers has_perk = xjwf_embers_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 442 }  }
+ else_if = { limit = { has_trait = xj_path_return has_perk = xjwf_return_j_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 452 }  }
+ else_if = { limit = { has_trait = xj_path_soil has_perk = xjwf_soil_j_perk } xjwf_do_3 = yes set_variable = { name = xjwf_last value = 462 }  }
+ else_if = { limit = { has_trait = xj_path_clear has_perk = xjwf_clear_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 472 }  }
+ else_if = { limit = { has_trait = xj_path_real has_perk = xjwf_real_j_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 482 }  }
+ else_if = { limit = { has_trait = xj_path_dawn has_perk = xjwf_dawn_j_perk } xjwf_do_1 = yes set_variable = { name = xjwf_last value = 492 }  }
+ else_if = { limit = { has_trait = xj_path_omen has_perk = xjwf_omen_j_perk } xjwf_do_12 = yes set_variable = { name = xjwf_last value = 502 }  }
+ else_if = { limit = { has_trait = xj_path_flower has_perk = xjwf_flower_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 512 }  }
+ else_if = { limit = { has_trait = xj_path_deep has_perk = xjwf_deep_j_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 522 }  }
+ else_if = { limit = { has_trait = xj_path_lower has_perk = xjwf_lower_j_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 532 }  }
+ else_if = { limit = { has_trait = xj_path_wrath has_perk = xjwf_wrath_j_perk } xjwf_do_16 = yes set_variable = { name = xjwf_last value = 542 }  }
+ else_if = { limit = { has_trait = xj_path_exile has_perk = xjwf_exile_j_perk } xjwf_do_10 = yes set_variable = { name = xjwf_last value = 552 }  }
+ else_if = { limit = { has_trait = xj_path_warden has_perk = xjwf_warden_j_perk } xjwf_do_7 = yes set_variable = { name = xjwf_last value = 562 }  }
+ else_if = { limit = { has_trait = xj_path_blade has_perk = xjwf_blade_j_perk } xjwf_do_8 = yes set_variable = { name = xjwf_last value = 572 }  }
+ else_if = { limit = { has_trait = xj_path_vitalfire has_perk = xjwf_vitalfire_j_perk } xjwf_do_15 = yes set_variable = { name = xjwf_last value = 582 }  }
+ else_if = { limit = { has_trait = xj_path_river has_perk = xjwf_river_j_perk } xjwf_do_13 = yes set_variable = { name = xjwf_last value = 592 }  }
+}
+
+xjwf_exchange = {
+ set_variable = { name = xjwf_tail value = 0 } set_variable = { name = xjwf_edge value = 0 } set_variable = { name = xjwf_last value = 0 } set_variable = { name = xjwf_reply value = 0 } if = { limit = { var:xjwf_wind ?= 1 } change_variable = { name = xj_delta add = 1 } set_variable = { name = xjwf_wind value = 0 } set_variable = { name = xjwf_tail value = 1 }  }
+ if = { limit = { var:xjwf_ember ?= 1 } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0 }  }
+ if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjwf_ember value = 0 } set_variable = { name = xjwf_tail value = 1 }  }
+ if = { limit = { var:xjwf_shell ?= 1 } if = { limit = { var:xj_delta < 0 } change_variable = { name = xj_delta add = 1 } if = { limit = { var:xj_delta < 0 } change_variable = { name = xj_delta add = 1 }  }
+  }
+ set_variable = { name = xjwf_shell value = 0 } set_variable = { name = xjwf_tail value = 1 }  }
+ if = { limit = { var:xjwf_eused ?= 0 var:xj_esupply >= 2 var:xj_round = 2 var:xj_stance < 7 scope:xj_enemy = { is_ai = yes xj_is_monk = no xjwf_has_f = yes } } change_variable = { name = xj_delta add = -1 } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0 }  }
+ set_variable = { name = xjwf_eused value = 1 } set_variable = { name = xjwf_reply value = 1 }  }
+ if = { limit = { var:xj_stance = 21 xjwf_cast_c = yes } xjwf_hit_c = yes }
+ else_if = { limit = { var:xj_stance = 22 xjwf_cast_f = yes } xjwf_hit_f = yes }
+ else_if = { limit = { var:xj_stance = 23 xjwf_cast_j = yes } xjwf_hit_j = yes }
+}
+
+xjwf_cycle = {
+ if = { limit = { xjwf_has_a = yes } change_variable = { name = xj_rice add = 2 }  }
+ if = { limit = { xjwf_has_e = yes } if = { limit = { var:xj_tuition < 5 } change_variable = { name = xj_tuition add = 1 }  }
+  }
+ if = { limit = { xjwf_has_g = yes } if = { limit = { var:xj_clue < 5 } change_variable = { name = xj_clue add = 1 }  }
+  }
+ if = { limit = { xjwf_has_k = yes } if = { limit = { xj_rank >= 3 var:xj_witness < 2 } change_variable = { name = xj_witness add = 1 }  }
+  }
+ if = { limit = { xjwf_has_n = yes } add_stress = -6 }
+ if = { limit = { xjwf_has_m = yes } every_child = { limit = { is_alive = yes is_landed = no is_courtier_of = prev xj_practices = yes xj_is_monk = no } xj_init = yes if = { limit = { var:xj_tuition < 5 } change_variable = { name = xj_tuition add = 1 }  }
+  } }
+}
+
+xjwf_welcome = {
+ if = { limit = { NOT = { has_character_flag = xjwf_opened } } add_character_flag = xjwf_opened if = { limit = { OR = { has_trait = xj_path_moon has_trait = xj_path_frost has_trait = xj_path_dark } } add_xj_volume_1_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_1_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_solar has_trait = xj_path_change has_trait = xj_path_sun } } add_xj_volume_2_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_2_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_upper has_trait = xj_path_cold has_trait = xj_path_purple } } add_xj_volume_3_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_3_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_gold has_trait = xj_path_metal has_trait = xj_path_cinnabar } } add_xj_volume_4_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_4_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_wood has_trait = xj_path_branch has_trait = xj_path_sprout } } add_xj_volume_5_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_5_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_mountain has_trait = xj_path_earth has_trait = xj_path_wutu } } add_xj_volume_6_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_6_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_water has_trait = xj_path_weak has_trait = xj_path_merge } } add_xj_volume_7_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_7_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_creek has_trait = xj_path_cloud has_trait = xj_path_verdant } } add_xj_volume_8_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_8_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_fire has_trait = xj_path_truefire has_trait = xj_path_flame } } add_xj_volume_9_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_9_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_mystic has_trait = xj_path_flash has_trait = xj_path_thunder } } add_xj_volume_10_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_10_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_witch has_trait = xj_path_shadow has_trait = xj_path_jade } } add_xj_volume_11_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_11_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_paradox has_trait = xj_path_sky has_trait = xj_path_rainbow } } add_xj_volume_12_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_12_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_vault has_trait = xj_path_collect has_trait = xj_path_freegold } } add_xj_volume_13_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_13_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_keep has_trait = xj_path_reform has_trait = xj_path_hidden } } add_xj_volume_14_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_14_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_twin has_trait = xj_path_embers has_trait = xj_path_return } } add_xj_volume_15_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_15_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_soil has_trait = xj_path_clear has_trait = xj_path_real } } add_xj_volume_16_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_16_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_dawn has_trait = xj_path_omen has_trait = xj_path_flower } } add_xj_volume_17_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_17_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_deep has_trait = xj_path_lower has_trait = xj_path_wrath } } add_xj_volume_18_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_18_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_exile has_trait = xj_path_warden has_trait = xj_path_blade } } add_xj_volume_19_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_19_lifestyle_perk_points = 2 }
+  }
+ else_if = { limit = { OR = { has_trait = xj_path_vitalfire has_trait = xj_path_river } } add_xj_volume_20_lifestyle_perk_points = 3 if = { limit = { xj_rank >= 3 } add_xj_volume_20_lifestyle_perk_points = 2 }
+  }
+  }
+}
+
+xjwf_letter_1 = {
+ if = { limit = { xjwf_junior = yes NOT = { has_character_flag = xjwf_wrote_young } } save_scope_as = xjwf_young add_character_flag = xjwf_wrote_young if = { limit = { father ?= { xjwf_parent = yes } } father = { trigger_event = { id = xjsy.0221 } } }
+ if = { limit = { mother ?= { xjwf_parent = yes } } mother = { trigger_event = { id = xjsy.0221 } } }
+  }
+}
+
+xjwf_letter_2 = {
+ if = { limit = { xjwf_junior = yes NOT = { has_character_flag = xjwf_wrote_late } } save_scope_as = xjwf_young add_character_flag = xjwf_wrote_late if = { limit = { father ?= { xjwf_parent = yes } } father = { trigger_event = { id = xjsy.0222 } } }
+ if = { limit = { mother ?= { xjwf_parent = yes } } mother = { trigger_event = { id = xjsy.0222 } } }
+  }
+}
+
+xjwf_notice_3 = {
+ if = { limit = { xjwf_junior = yes } save_scope_as = xjwf_young if = { limit = { father ?= { xjwf_parent = yes } } father = { send_interface_message = { type = event_generic_good title = xjwf_notice_3 left_icon = scope:xjwf_young } } }
+ if = { limit = { mother ?= { xjwf_parent = yes } } mother = { send_interface_message = { type = event_generic_good title = xjwf_notice_3 left_icon = scope:xjwf_young } } }
+  }
+}
+
+xjwf_notice_4 = {
+ if = { limit = { xjwf_junior = yes } save_scope_as = xjwf_young if = { limit = { father ?= { xjwf_parent = yes } } father = { send_interface_message = { type = event_generic_good title = xjwf_notice_4 left_icon = scope:xjwf_young } } }
+ if = { limit = { mother ?= { xjwf_parent = yes } } mother = { send_interface_message = { type = event_generic_good title = xjwf_notice_4 left_icon = scope:xjwf_young } } }
+  }
+}
+
+xjwf_notice_5 = {
+ if = { limit = { xjwf_junior = yes } save_scope_as = xjwf_young if = { limit = { father ?= { xjwf_parent = yes } } father = { send_interface_message = { type = event_generic_neutral title = xjwf_notice_5 left_icon = scope:xjwf_young } } }
+ if = { limit = { mother ?= { xjwf_parent = yes } } mother = { send_interface_message = { type = event_generic_neutral title = xjwf_notice_5 left_icon = scope:xjwf_young } } }
+  }
+}
+
+xjwf_send_0 = {
+ if = { limit = { xjwf_give_0 = yes } change_variable = { name = xj_rice add = -6 } scope:xjwf_young = { change_variable = { name = xj_rice add = 6 }  } }
+}
+
+xjwf_send_1 = {
+ if = { limit = { xjwf_give_1 = yes } change_variable = { name = xj_clue add = -1 } scope:xjwf_young = { change_variable = { name = xj_clue add = 1 }  } }
+}
+
+xjwf_send_2 = {
+ if = { limit = { xjwf_give_2 = yes } change_variable = { name = xj_tuition add = -2 } scope:xjwf_young = { change_variable = { name = xj_tuition add = 2 }  } }
+}
+
+xjwf_send_3 = {
+ if = { limit = { xjwf_give_3 = yes } change_variable = { name = xj_witness add = -2 } scope:xjwf_young = { change_variable = { name = xj_witness add = 2 }  } }
+}
+
+xjwf_plan = {
+ if = { limit = { is_ai = yes xjsy_door = yes } xjsy_ai = yes if = { limit = { xjsy_can_fetch = yes xjwf_can_wait = yes NOT = { has_character_flag = xjwf_spent } } xjsy_fetch = yes add_character_flag = { flag = xjwf_spent years = 15 } }
+ if = { limit = { xjsy_selected = yes } xjwf_letter_2 = yes }
+ if = { limit = { NOT = { AND = { xjsy_reserve = yes has_character_flag = xjsy_fetching xjwf_can_wait = yes } } } xj_triple = yes }
+  }
+}
+
+xjwf_clean = {
+ if = { limit = { has_character_flag = xjwf_drop1 } remove_character_flag = xjwf_drop1 }
+ if = { limit = { has_character_flag = xjwf_drop2 } remove_character_flag = xjwf_drop2 }
+ if = { limit = { has_character_flag = xjwf_drop3 } remove_character_flag = xjwf_drop3 }
+ if = { limit = { has_character_flag = xjwf_drop4 } remove_character_flag = xjwf_drop4 }
+ if = { limit = { has_character_flag = xjwf_drop5 } remove_character_flag = xjwf_drop5 }
+ if = { limit = { has_character_flag = xjwf_drop6 } remove_character_flag = xjwf_drop6 }
+ if = { limit = { has_character_flag = xjwf_drop7 } remove_character_flag = xjwf_drop7 }
+ if = { limit = { has_character_flag = xjwf_drop8 } remove_character_flag = xjwf_drop8 }
+ if = { limit = { has_character_flag = xjwf_drop9 } remove_character_flag = xjwf_drop9 }
+ if = { limit = { has_character_flag = xjwf_started } remove_character_flag = xjwf_started }
+}
+
+xjwf_finish = {
+ if = { limit = { xjwf_topup = yes } change_variable = { name = xj_clue add = -1 } change_variable = { name = xj_tuition add = -2 } remove_character_flag = xjsy_seeking xjwf_clean = yes }
+}
+
+xjwf_acquire = {
+ if = { limit = { xjwf_request = yes } change_variable = { name = xj_rice add = -24 } change_variable = { name = xj_merits add = -2 } change_variable = { name = xj_clue add = -2 } add_character_flag = xjwf_acquired
+  save_scope_as = xj_scribe
+  create_artifact = {
+   type = xj_jade name = xjwf_jar_name description = xjwf_jar_desc
+   visuals = xj_vessel_jade template = xj_study_template
+   modifier = xj_keepsake
+   wealth = 22 quality = 44
+   decaying = no
+   history = { type = created actor = scope:xj_scribe recipient = scope:xj_scribe location = scope:xj_scribe.location }
+   save_scope_as = xj_new_vessel
+  }
+  scope:xj_new_vessel = { set_variable = xjwf_vessel }
+  }
+}
+
+xjwf_fill = {
+ if = { limit = { xjwf_recipient = yes } xjsy_empty = yes set_variable = { name = xjsy_flask value = 7 }  }
+}
+
+xjwf_dip = {
+ random_character_artifact = { limit = { has_variable = xjwf_vessel NOT = { has_variable = xjwf_brewing } } set_variable = { name = xjwf_brewing value = 1 days = 730 } }
+}
+
+xjwf_share = {
+ if = { limit = { xjwf_offer = yes } ordered_child = { limit = { is_ai = yes xjwf_recipient = yes } order_by = age max = 1 save_scope_as = xjwf_rec } if = { limit = { exists = scope:xjwf_rec scope:xjwf_rec = { xjwf_recipient = yes } } xjwf_dip = yes scope:xjwf_rec = { xj_init = yes xjwf_fill = yes } if = { limit = { is_ai = no } send_interface_message = { type = event_generic_good title = xjwf_gift_sent left_icon = scope:xjwf_rec } }
+  }
+  }
+}
+
+xjwf_self = {
+ if = { limit = { xjwf_pour = yes xjwf_recipient = yes } xjwf_dip = yes xjwf_fill = yes }
+}
+
+xjwf_tend = {
+ if = { limit = { xjwf_topup = yes has_trait = xj_r6 xj_remaining < 12 } xjwf_finish = yes }
+ if = { limit = { is_adult = yes OR = { has_trait = xj_path_upper xj_rank >= 3 } } if = { limit = { xjwf_request = yes var:xj_rice >= 56 any_child = { xjwf_recipient = yes is_ai = yes } } xjwf_acquire = yes }
+ if = { limit = { xjwf_pour = yes } if = { limit = { xjwf_recipient = yes } xjwf_self = yes }
+ else = { xjwf_share = yes } }
+  }
+}
+

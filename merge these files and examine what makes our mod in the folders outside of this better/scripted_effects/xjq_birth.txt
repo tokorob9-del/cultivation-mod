@@ -1,0 +1,300 @@
+﻿# 亲缘只在出生时判。不得把当前家主、养父或门主当作生父。
+xjq_remember = {
+ if = { limit = { scope:xjq_source = { xjq_ascendant = yes } }
+  add_trait = xjq_blood
+  set_variable = { name = xjq_line value = scope:xjq_source.xjq_line_key }
+ }
+ else_if = { limit = { scope:xjq_source = { has_trait = xjq_blood } }
+  random = { chance = 40
+   add_trait = xjq_blood
+   set_variable = { name = xjq_line value = scope:xjq_source.xjq_ancestral_line }
+  }
+ }
+}
+# 【推演补写】真君登位时只认亲生的第一代。既往天资、灵窍、师门一概不动。
+xjq_first_kin = {
+ if = { limit = { xjq_ascendant = yes has_character_flag = xj_invested xjq_line_key > 0 }
+  save_scope_as = xjq_ancestor
+  every_child = {
+   limit = {
+    is_alive = yes NOT = { has_trait = xjq_blood }
+    OR = { real_father ?= scope:xjq_ancestor real_mother ?= scope:xjq_ancestor }
+   }
+   add_trait = xjq_blood
+   set_variable = { name = xjq_line value = scope:xjq_ancestor.xjq_line_key }
+  }
+ }
+}
+xjq_born = {
+ if = { limit = { NOT = { has_character_flag = xjq_birth_done } }
+  add_character_flag = xjq_birth_done
+  if = { limit = { exists = scope:xjq_sire } clear_saved_scope = xjq_sire }
+  if = { limit = { exists = scope:real_father } scope:real_father = { save_scope_as = xjq_sire } }
+  else_if = { limit = { exists = real_father } real_father = { save_scope_as = xjq_sire } }
+  else_if = { limit = { exists = father } father = { save_scope_as = xjq_sire } }
+  if = { limit = { scope:xjq_sire ?= { xjq_ascendant = yes } } scope:xjq_sire = { save_scope_as = xjq_source } xjq_remember = yes }
+  else_if = { limit = { mother ?= { xjq_ascendant = yes } } mother = { save_scope_as = xjq_source } xjq_remember = yes }
+  else_if = { limit = { scope:xjq_sire ?= { xjq_from_elder = yes } } scope:xjq_sire = { save_scope_as = xjq_source } xjq_remember = yes }
+  else_if = { limit = { mother ?= { xjq_from_elder = yes } } mother = { save_scope_as = xjq_source } xjq_remember = yes }
+  if = { limit = { NOT = { has_trait = xj_root } }
+   random = { chance = xjq_opening_chance add_trait = xj_root }
+  }
+  if = { limit = { OR = { has_trait = xj_root has_trait = xjq_blood scope:xjq_sire ?= { has_trait = xjq_red } mother ?= { has_trait = xjq_red } } }
+   xjq_talents = yes
+  }
+ }
+}
+xja_gifts = {
+ random = { chance = xjq_knack add_trait = xjq_quick }
+ random = { chance = xjq_knack add_trait = xjq_insight }
+ if = { limit = { has_trait = xj_root }
+  random = { chance = 1.2 add_trait = xjq_body }
+ }
+}
+xjq_talents = {
+ if = { limit = { NOT = { has_character_flag = xjq_talents_seen } }
+  add_character_flag = xjq_talents_seen
+  xja_gifts = yes
+  if = { limit = { has_trait = xj_root }
+   # 有窍不保证有大命。两事互斥，能自晦者不进入真君挑选名单。
+   random_list = {
+    994 = { }
+    4 = { add_character_flag = xjq_marked }
+    2 = { add_character_flag = xjq_veiled }
+   }
+  }
+ }
+}
+# 玄鉴七年。史有明文者只补所载。天资与血脉不能因投靠、更宗或换家主折算。
+xja_annals = {
+ character:xj_4 ?= {
+  if = { limit = { is_alive = yes NOT = { has_game_rule = xjj_annals } }
+   if = { limit = { NOT = { has_trait = xj_root } } add_trait = xj_root }
+  }
+ }
+ character:xj_5 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_insight } } add_trait = xjq_insight }
+  }
+ }
+ character:xj_501 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_insight } } add_trait = xjq_insight }
+  }
+ }
+ character:xj_801 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 10 } }
+  }
+ }
+ character:xj_1043 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 10 } }
+  }
+ }
+ character:xj_1045 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 10 } }
+  }
+ }
+ character:xj_1057 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_quick } } add_trait = xjq_quick }
+   if = { limit = { NOT = { has_trait = xjq_insight } } add_trait = xjq_insight }
+  }
+ }
+ character:xj_1058 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_insight } } add_trait = xjq_insight }
+  }
+ }
+ character:xj_1507 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 10 } }
+  }
+ }
+ character:xj_1701 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_insight } } add_trait = xjq_insight }
+  }
+ }
+ character:xj_1803 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 52 } }
+  }
+ }
+ character:xj_1847 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_quick } } add_trait = xjq_quick }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 44 } }
+  }
+ }
+ character:xj_1849 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 39 } }
+  }
+ }
+ character:xj_1852 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_blood } } add_trait = xjq_blood }
+   if = { limit = { NOT = { has_variable = xjq_line } } set_variable = { name = xjq_line value = 3 } }
+  }
+ }
+ character:xj_1856 ?= {
+  if = { limit = { is_alive = yes }
+   if = { limit = { NOT = { has_trait = xjq_insight } } add_trait = xjq_insight }
+  }
+ }
+}
+# 历史修士无出生回调。旧稿的 talents_seen 只记过场，不能当作投过天资。
+xja_check_endowments = {
+ if = { limit = { NOT = { has_global_variable = xja_birth_register } }
+  set_global_variable = { name = xja_birth_register value = 1 }
+  xja_annals = yes
+  every_living_character = {
+   limit = {
+    OR = { has_trait = xj_qingshi has_trait = xj_original }
+    NOT = { has_character_flag = xjq_birth_done }
+    xj_practices = yes xj_rank >= 1
+    xj_is_monk = no
+    NOR = {
+     has_trait = xj_seed has_trait = xj_dragon has_trait = xj_fox has_trait = xj_suishadow
+     has_trait = xj_wu_body has_character_flag = xj_unplaced
+    }
+   }
+   if = { limit = { NOT = { has_trait = xj_root } } add_trait = xj_root }
+   if = { limit = {
+     has_trait = xj_original xj_rank < 5
+     NOR = { has_trait = xjq_quick has_trait = xjq_body has_trait = xjq_insight }
+    }
+    xja_gifts = yes
+   }
+   if = { limit = { NOT = { has_character_flag = xjq_talents_seen } } add_character_flag = xjq_talents_seen }
+  }
+ }
+}
+
+xjq_sponsor = {
+ xj_init = yes
+ add_character_modifier = { modifier = xj_school years = 8 }
+ if = { limit = { is_ai = yes xjq_entry = yes } xjq_enter_house = yes }
+}
+
+xjq_familial_seal = {
+ if = { limit = {
+    is_ai = yes has_title = title:d_xj_li has_dynasty = yes dynasty = dynasty:xj_house_1
+    has_global_variable = xj_seeds global_var:xj_seeds < xj_xx_room xjjt_last_seed = no
+   }
+   if = { limit = {
+      character:xj_4 ?= { NOT = { has_character_flag = xj_xx_story } dynasty ?= dynasty:xj_house_1 is_alive = yes age >= 6 xj_beginner = yes NOT = { has_trait = xj_seed } }
+     }
+    character:xj_4 = { xj_init = yes add_trait = xj_seed }
+    change_global_variable = { name = xj_seeds add = 1 }
+   }
+   else_if = { limit = { any_courtier = { xjq_young_kin = yes OR = { has_character_flag = xjj_feng has_character_flag = xjj_ling } } }
+    random_courtier = { limit = { xjq_young_kin = yes OR = { has_character_flag = xjj_feng has_character_flag = xjj_ling } } xj_init = yes add_trait = xj_seed xjq_talents = yes }
+    change_global_variable = { name = xj_seeds add = 1 }
+   }
+   else_if = { limit = { any_courtier = { xjq_young_kin = yes } }
+    random_courtier = { limit = { xjq_young_kin = yes } xj_init = yes add_trait = xj_seed xjq_talents = yes }
+    change_global_variable = { name = xj_seeds add = 1 }
+   }
+ }
+}
+
+xjq_enter_house = {
+ if = { limit = { is_ai = yes xja_family = yes } xja_learn = yes }
+ else_if = { limit = { is_ai = yes xjq_entry = yes }
+  xj_init = yes
+  add_trait = xj_r1
+  if = { limit = { this = character:xj_4 has_trait = xj_seed } add_trait = xj_path_moon }
+  else_if = { limit = { has_character_flag = xjj_feng } add_trait = xj_path_metal }
+  else_if = { limit = { has_character_flag = xjj_ling } add_trait = xj_path_river }
+  else = {
+   if = { limit = { has_trait = xjq_blood has_variable = xjq_line } set_variable = { name = xjq_chosen value = var:xjq_line } }
+   else_if = { limit = { var:xj_master ?= { is_alive = yes xj_practices = yes } } set_variable = { name = xjq_chosen value = var:xj_master.xjq_line_key } }
+   else_if = { limit = { father ?= { is_alive = yes xj_practices = yes xj_has_manual = yes } } random = { chance = 65 set_variable = { name = xjq_chosen value = father.xjq_line_key } } }
+   else_if = { limit = { mother ?= { is_alive = yes xj_practices = yes xj_has_manual = yes } } random = { chance = 65 set_variable = { name = xjq_chosen value = mother.xjq_line_key } } }
+   if = { limit = { has_variable = xjq_chosen }
+   if = { limit = { var:xjq_chosen = 1 } add_trait = xj_path_moon }
+   else_if = { limit = { var:xjq_chosen = 2 } add_trait = xj_path_frost }
+   else_if = { limit = { var:xjq_chosen = 3 } add_trait = xj_path_dark }
+   else_if = { limit = { var:xjq_chosen = 4 } add_trait = xj_path_solar }
+   else_if = { limit = { var:xjq_chosen = 5 } add_trait = xj_path_change }
+   else_if = { limit = { var:xjq_chosen = 6 } add_trait = xj_path_sun }
+   else_if = { limit = { var:xjq_chosen = 7 } add_trait = xj_path_upper }
+   else_if = { limit = { var:xjq_chosen = 8 } add_trait = xj_path_cold }
+   else_if = { limit = { var:xjq_chosen = 9 } add_trait = xj_path_purple }
+   else_if = { limit = { var:xjq_chosen = 10 } add_trait = xj_path_gold }
+   else_if = { limit = { var:xjq_chosen = 11 } add_trait = xj_path_metal }
+   else_if = { limit = { var:xjq_chosen = 12 } add_trait = xj_path_cinnabar }
+   else_if = { limit = { var:xjq_chosen = 13 } add_trait = xj_path_wood }
+   else_if = { limit = { var:xjq_chosen = 14 } add_trait = xj_path_branch }
+   else_if = { limit = { var:xjq_chosen = 15 } add_trait = xj_path_sprout }
+   else_if = { limit = { var:xjq_chosen = 16 } add_trait = xj_path_mountain }
+   else_if = { limit = { var:xjq_chosen = 17 } add_trait = xj_path_earth }
+   else_if = { limit = { var:xjq_chosen = 18 } add_trait = xj_path_wutu }
+   else_if = { limit = { var:xjq_chosen = 19 } add_trait = xj_path_water }
+   else_if = { limit = { var:xjq_chosen = 20 } add_trait = xj_path_weak }
+   else_if = { limit = { var:xjq_chosen = 21 } add_trait = xj_path_merge }
+   else_if = { limit = { var:xjq_chosen = 22 } add_trait = xj_path_creek }
+   else_if = { limit = { var:xjq_chosen = 23 } add_trait = xj_path_cloud }
+   else_if = { limit = { var:xjq_chosen = 24 } add_trait = xj_path_verdant }
+   else_if = { limit = { var:xjq_chosen = 25 } add_trait = xj_path_fire }
+   else_if = { limit = { var:xjq_chosen = 26 } add_trait = xj_path_truefire }
+   else_if = { limit = { var:xjq_chosen = 27 } add_trait = xj_path_flame }
+   else_if = { limit = { var:xjq_chosen = 28 } add_trait = xj_path_mystic }
+   else_if = { limit = { var:xjq_chosen = 29 } add_trait = xj_path_flash }
+   else_if = { limit = { var:xjq_chosen = 30 } add_trait = xj_path_thunder }
+   else_if = { limit = { var:xjq_chosen = 31 } add_trait = xj_path_witch }
+   else_if = { limit = { var:xjq_chosen = 32 } add_trait = xj_path_shadow }
+   else_if = { limit = { var:xjq_chosen = 33 } add_trait = xj_path_jade }
+   else_if = { limit = { var:xjq_chosen = 34 } add_trait = xj_path_paradox }
+   else_if = { limit = { var:xjq_chosen = 35 } add_trait = xj_path_sky }
+   else_if = { limit = { var:xjq_chosen = 36 } add_trait = xj_path_rainbow }
+   else_if = { limit = { var:xjq_chosen = 39 } add_trait = xj_path_freegold }
+   else_if = { limit = { var:xjq_chosen = 40 } add_trait = xj_path_keep }
+   else_if = { limit = { var:xjq_chosen = 41 } add_trait = xj_path_reform }
+   else_if = { limit = { var:xjq_chosen = 42 } add_trait = xj_path_hidden }
+   else_if = { limit = { var:xjq_chosen = 43 } add_trait = xj_path_twin }
+   else_if = { limit = { var:xjq_chosen = 44 } add_trait = xj_path_embers }
+   else_if = { limit = { var:xjq_chosen = 45 } add_trait = xj_path_return }
+   else_if = { limit = { var:xjq_chosen = 46 } add_trait = xj_path_soil }
+   else_if = { limit = { var:xjq_chosen = 47 } add_trait = xj_path_clear }
+   else_if = { limit = { var:xjq_chosen = 48 } add_trait = xj_path_real }
+   else_if = { limit = { var:xjq_chosen = 49 } add_trait = xj_path_dawn }
+   else_if = { limit = { var:xjq_chosen = 50 } add_trait = xj_path_omen }
+   else_if = { limit = { var:xjq_chosen = 51 } add_trait = xj_path_flower }
+   else_if = { limit = { var:xjq_chosen = 52 } add_trait = xj_path_deep }
+   else_if = { limit = { var:xjq_chosen = 53 } add_trait = xj_path_lower }
+   else_if = { limit = { var:xjq_chosen = 54 } add_trait = xj_path_wrath }
+   else_if = { limit = { var:xjq_chosen = 55 } add_trait = xj_path_exile }
+   else_if = { limit = { var:xjq_chosen = 56 } add_trait = xj_path_warden }
+   else_if = { limit = { var:xjq_chosen = 58 } add_trait = xj_path_vitalfire }
+   else_if = { limit = { var:xjq_chosen = 59 } add_trait = xj_path_river }
+    remove_variable = xjq_chosen
+   }
+  }
+  if = { limit = { xj_practices = no } random_list = { 10 = { add_trait = xj_path_moon } 10 = { add_trait = xj_path_frost } 10 = { add_trait = xj_path_dark } 10 = { add_trait = xj_path_solar } 10 = { add_trait = xj_path_change } 10 = { add_trait = xj_path_sun } 10 = { add_trait = xj_path_upper } 10 = { add_trait = xj_path_cold } 10 = { add_trait = xj_path_purple } 10 = { add_trait = xj_path_gold } 10 = { add_trait = xj_path_metal } 10 = { add_trait = xj_path_cinnabar } 10 = { add_trait = xj_path_wood } 10 = { add_trait = xj_path_branch } 10 = { add_trait = xj_path_sprout } 10 = { add_trait = xj_path_mountain } 10 = { add_trait = xj_path_earth } 10 = { add_trait = xj_path_wutu } 10 = { add_trait = xj_path_water } 10 = { add_trait = xj_path_weak } 10 = { add_trait = xj_path_merge } 10 = { add_trait = xj_path_creek } 10 = { add_trait = xj_path_cloud } 10 = { add_trait = xj_path_verdant } 10 = { add_trait = xj_path_fire } 10 = { add_trait = xj_path_truefire } 10 = { add_trait = xj_path_flame } 10 = { add_trait = xj_path_mystic } 10 = { add_trait = xj_path_flash } 10 = { add_trait = xj_path_thunder } 10 = { add_trait = xj_path_witch } 10 = { add_trait = xj_path_shadow } 10 = { add_trait = xj_path_jade } 10 = { add_trait = xj_path_paradox } 10 = { add_trait = xj_path_sky } 10 = { add_trait = xj_path_rainbow } 10 = { add_trait = xj_path_freegold } 10 = { add_trait = xj_path_reform } 10 = { add_trait = xj_path_hidden } 10 = { add_trait = xj_path_twin } 10 = { add_trait = xj_path_embers } 10 = { add_trait = xj_path_return } 10 = { add_trait = xj_path_soil } 10 = { add_trait = xj_path_clear } 10 = { add_trait = xj_path_real } 10 = { add_trait = xj_path_dawn } 10 = { add_trait = xj_path_omen } 10 = { add_trait = xj_path_flower } 10 = { add_trait = xj_path_deep } 10 = { add_trait = xj_path_wrath } 10 = { add_trait = xj_path_exile } 10 = { add_trait = xj_path_vitalfire } 10 = { add_trait = xj_path_river } } }
+
+  xjq_set_face = yes
+  xj_codex_open = yes
+  xjn_queue = yes
+ }
+}
+
+xjq_recall_baoshu = {
+ character:xj_1057 ?= {
+  if = { limit = { is_alive = yes NOT = { has_trait = xjq_baoshu } }
+   add_trait = xjq_baoshu
+   if = { limit = { NOT = { has_character_flag = xjq_marked } } add_character_flag = xjq_marked }
+  }
+ }
+}

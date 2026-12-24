@@ -1,0 +1,65 @@
+﻿xj_n_first_officers = {
+ # 【推演补写】仅开局同台。人物亡故、离职或被逐后不刷回，不给韩王。
+ if = { limit = { character:xj_1852 ?= { is_alive = yes is_landed = no is_imprisoned = no } }
+  if = { limit = { NOT = { is_employer_of = character:xj_1852 } } add_courtier = character:xj_1852 }
+  if = { limit = { NOT = { employs_court_position = xj_n_guoshi_court_position } }
+   appoint_court_position = { court_position = xj_n_guoshi_court_position recipient = character:xj_1852 }
+  }
+ }
+ if = { limit = { character:xj_1853 ?= { is_alive = yes is_landed = no is_imprisoned = no } }
+  if = { limit = { NOT = { is_employer_of = character:xj_1853 } } add_courtier = character:xj_1853 }
+  if = { limit = { NOT = { employs_court_position = xj_n_neishi_court_position } }
+   appoint_court_position = { court_position = xj_n_neishi_court_position recipient = character:xj_1853 }
+  }
+ }
+}
+xj_n_next_session = {
+ if = { limit = { xj_n_needs_council = yes }
+  if = { limit = { has_active_diarchy = no }
+   try_start_diarchy = xj_n_guard
+   if = { limit = { has_diarchy_type = xj_n_guard }
+    set_diarchy_swing = 71
+   }
+  }
+  if = { limit = { has_diarchy_type = xj_n_guard NOT = { diarch ?= { xj_n_eligible = yes } } }
+   ordered_vassal = { limit = { xj_n_eligible = yes } order_by = xj_n_voice save_scope_as = xj_n_first }
+   if = { limit = { exists = scope:xj_n_first } set_diarch = scope:xj_n_first }
+  }
+ }
+ else_if = { limit = { has_diarchy_type = xj_n_guard } end_diarchy = yes }
+}
+xj_n_return_authority = {
+ change_influence = -100
+ title:e_xj_zhao = { set_variable = { name = xj_n_restored value = yes } }
+ if = { limit = { has_diarchy_type = xj_n_guard } end_diarchy = yes }
+}
+xj_n_send_writ = {
+ add_character_flag = { flag = xj_n_called years = 3 }
+ every_vassal = {
+  limit = { xj_n_eligible = yes NOT = { has_character_flag = xj_n_sent_grain } }
+  trigger_event = { id = xjn.0002 }
+ }
+}
+xj_n_assent = {
+ change_variable = { name = xj_rice add = -5 }
+ add_character_flag = { flag = xj_n_sent_grain years = 3 }
+ add_prestige = 40
+ liege = { change_variable = { name = xj_rice add = 5 } }
+}
+xj_n_abstain = {
+ add_character_flag = { flag = xj_n_sealed_gate years = 3 }
+ add_prestige = -25
+ liege = {
+  if = { limit = { has_diarchy_type = xj_n_guard diarch ?= prev }
+   xj_n_next_session = yes
+  }
+ }
+}
+xj_n_back_guoshi = {
+ change_influence = -36 change_diarchy_swing = -26
+ add_character_flag = { flag = xj_n_sat years = 3 }
+}
+xj_n_back_neishi = {
+ add_prestige = -90 change_influence = 40 change_diarchy_swing = 14
+ add_character_flag = { flag = xj_n_sat years = 3 }
+}

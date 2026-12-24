@@ -1,0 +1,444 @@
+﻿
+xjd_mode_off = {
+ if = { limit = { has_variable = xjd_mode } remove_variable = xjd_mode }
+}
+
+
+xjd_mode1 = {
+ if = { limit = { xjd_eligible = yes } if = { limit = { has_variable = xjd_prayer } remove_variable = xjd_prayer }
+set_variable = { name = xjd_mode value = 1  }  }
+}
+
+
+xjd_mode2 = {
+ if = { limit = { xjd_eligible = yes } if = { limit = { has_variable = xjd_prayer } remove_variable = xjd_prayer }
+set_variable = { name = xjd_mode value = 2  }  }
+}
+
+
+xjd_insight = {
+ if = { limit = { xjd_active = yes var:xjd_mode = 2 xjsy_door = yes } set_variable = { name = xj_method value = 0  } if = { limit = { NOT = { xjsy_selected = yes } } xjsy_ai = yes }
+ if = { limit = { xjsy_selected = yes } if = { limit = { xjsy_can_fetch = yes } xjsy_fetch = yes }
+ if = { limit = { NOT = { AND = { xjsy_reserve = yes has_character_flag = xjsy_fetching } } } if = { limit = { var:xj_witness >= 2 } set_variable = { name = xj_method value = 1  }  }
+ else_if = { limit = { var:xj_tuition >= 2 OR = { xjsy_copy = no var:xj_tuition >= 5 } } set_variable = { name = xj_method value = 2  }  }
+ xj_triple = yes }
+  }
+  }
+}
+
+
+xjd_tick = {
+ if = { limit = { xjd_active = yes NOT = { has_character_flag = xjd_lock } } set_variable = { name = xjd_oldstage value = xjd_stage  } set_variable = { name = xjd_oldcount value = xj_actual_arts  } if = { limit = { xjsy_order = yes } xjsy_prepare = yes }
+ if = { limit = { xjd_can_refine = yes } xj_ai_refine = yes }
+ else_if = { limit = { xj_can_step = yes } if = { limit = { xjsy_first = yes xjsy_stored = yes } xjsy_swallow = yes }
+ else_if = { limit = { xjsy_first = yes xjsy_own_stock = yes has_character_flag = xjsy_seeking } # Waiting for a started flask
+  }
+ else_if = { limit = { xj_covered = yes } xj_cover_step = yes }
+ else_if = { limit = { xj_small_step = yes OR = { xj_gate = no var:xjd_mode = 2 } } xj_plain_step = yes }
+ else_if = { limit = { var:xjd_mode = 2 has_trait = xj_r15 } set_variable = { name = xj_method value = 0  } if = { limit = { xj_has_pill = yes } set_variable = { name = xj_method value = 1  }  }
+ xj_sow = yes }
+ else_if = { limit = { var:xjd_mode = 2 has_trait = xj_r18 } set_variable = { name = xj_method value = 0  } if = { limit = { xj_has_mirror = yes } set_variable = { name = xj_method value = 1  }  }
+ else_if = { limit = { var:xj_merits >= 4 } set_variable = { name = xj_method value = 2  }  }
+ xj_rise = yes }
+ else_if = { limit = { var:xjd_mode = 2 xjsy_door = yes } xjd_insight = yes }
+ else_if = { limit = { var:xjd_mode = 2 has_trait = xj_r22 } xj_complete = yes }
+  }
+ if = { limit = { is_alive = yes } if = { limit = { xjd_stage > var:xjd_oldstage } add_character_flag = { flag = xjd_lock days = 31 } if = { limit = { NOT = { OR = { var:xjd_oldstage = 15 var:xjd_oldstage = 18 var:xjd_oldstage = 19 var:xjd_oldstage = 22 } } } send_interface_message = { type = event_generic_good title = xjd_rose left_icon = this }  }
+  }
+ else_if = { limit = { xj_actual_arts > var:xjd_oldcount } add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_learn left_icon = this }  }
+ else_if = { limit = { has_character_modifier = xj_burn } send_interface_message = { type = event_generic_neutral title = xjd_burn left_icon = this }  }
+ else_if = { limit = { has_trait = xj_r21 xj_can_step = yes NOT = { has_character_flag = xjd_report } } add_character_flag = { flag = xjd_report years = 2 } send_interface_message = { type = event_generic_neutral title = xjd_gold left_icon = this }  }
+ if = { limit = { has_variable = xjd_oldstage } remove_variable = xjd_oldstage }
+ if = { limit = { has_variable = xjd_oldcount } remove_variable = xjd_oldcount }
+  }
+  }
+}
+
+
+xjd_open = {
+ set_variable = { name = xjd_mine value = 12  } set_variable = { name = xjd_other value = 12  } set_variable = { name = xjd_mana value = xj_capacity  } set_variable = { name = xjd_pool value = scope:xj_enemy.xj_capacity  } if = { limit = { xj_is_monk = yes } set_variable = { name = xjd_mana value = var:xj_mercy  }  }
+ if = { limit = { var:xjd_mana < 1 } set_variable = { name = xjd_mana value = 1  }  }
+ if = { limit = { var:xjd_pool < var:xj_esupply } set_variable = { name = xjd_pool value = var:xj_esupply  }  }
+ if = { limit = { var:xjd_pool < 1 } set_variable = { name = xjd_pool value = 1  }  }
+if = { limit = { scope:xj_enemy = { xj_is_monk = yes } } set_variable = { name = xjd_pool value = var:xj_esupply  } if = { limit = { var:xjd_pool < 1 } set_variable = { name = xjd_pool value = 1  }  }
+ }
+ }
+
+
+xjd_injury = {
+ if = { limit = { has_variable = xjd_mine has_variable = xjd_other } if = { limit = { var:xj_delta < 0 var:xjd_mine > 0 } set_variable = { name = xjd_blow value = var:xj_delta  } change_variable = { name = xjd_mine add = var:xjd_blow } if = { limit = { var:xjd_mine <= 0 } set_variable = { name = xjd_mine value = 0  } change_variable = { name = xj_delta add = -1 } set_variable = { name = xjd_broken value = 1  }  }
+  }
+ if = { limit = { var:xj_delta > 0 var:xjd_other > 0 } set_variable = { name = xjd_blow value = var:xj_delta  } change_variable = { name = xjd_blow multiply = -1 } change_variable = { name = xjd_other add = var:xjd_blow } if = { limit = { var:xjd_other <= 0 } set_variable = { name = xjd_other value = 0  } change_variable = { name = xj_delta add = 1 } set_variable = { name = xjd_broken value = 2  }  }
+  }
+  }
+}
+
+
+xjd_index = {
+ clear_variable_list = xjd_cards clear_variable_list = xjd_goods if = { limit = { has_trait = xj_power_moon } add_to_variable_list = { name = xjd_cards target = trait:xj_power_moon }  }
+ if = { limit = { has_trait = xj_power_frost } add_to_variable_list = { name = xjd_cards target = trait:xj_power_frost }  }
+ if = { limit = { has_trait = xj_power_dark } add_to_variable_list = { name = xjd_cards target = trait:xj_power_dark }  }
+ if = { limit = { has_trait = xj_power_solar } add_to_variable_list = { name = xjd_cards target = trait:xj_power_solar }  }
+ if = { limit = { has_trait = xj_power_change } add_to_variable_list = { name = xjd_cards target = trait:xj_power_change }  }
+ if = { limit = { has_trait = xj_power_sun } add_to_variable_list = { name = xjd_cards target = trait:xj_power_sun }  }
+ if = { limit = { has_trait = xj_power_upper } add_to_variable_list = { name = xjd_cards target = trait:xj_power_upper }  }
+ if = { limit = { has_trait = xj_power_cold } add_to_variable_list = { name = xjd_cards target = trait:xj_power_cold }  }
+ if = { limit = { has_trait = xj_power_purple } add_to_variable_list = { name = xjd_cards target = trait:xj_power_purple }  }
+ if = { limit = { has_trait = xj_power_gold } add_to_variable_list = { name = xjd_cards target = trait:xj_power_gold }  }
+ if = { limit = { has_trait = xj_power_metal } add_to_variable_list = { name = xjd_cards target = trait:xj_power_metal }  }
+ if = { limit = { has_trait = xj_power_cinnabar } add_to_variable_list = { name = xjd_cards target = trait:xj_power_cinnabar }  }
+ if = { limit = { has_trait = xj_power_wood } add_to_variable_list = { name = xjd_cards target = trait:xj_power_wood }  }
+ if = { limit = { has_trait = xj_power_branch } add_to_variable_list = { name = xjd_cards target = trait:xj_power_branch }  }
+ if = { limit = { has_trait = xj_power_sprout } add_to_variable_list = { name = xjd_cards target = trait:xj_power_sprout }  }
+ if = { limit = { has_trait = xj_power_mountain } add_to_variable_list = { name = xjd_cards target = trait:xj_power_mountain }  }
+ if = { limit = { has_trait = xj_power_earth } add_to_variable_list = { name = xjd_cards target = trait:xj_power_earth }  }
+ if = { limit = { has_trait = xj_power_wutu } add_to_variable_list = { name = xjd_cards target = trait:xj_power_wutu }  }
+ if = { limit = { has_trait = xj_power_water } add_to_variable_list = { name = xjd_cards target = trait:xj_power_water }  }
+ if = { limit = { has_trait = xj_power_weak } add_to_variable_list = { name = xjd_cards target = trait:xj_power_weak }  }
+ if = { limit = { has_trait = xj_power_merge } add_to_variable_list = { name = xjd_cards target = trait:xj_power_merge }  }
+ if = { limit = { has_trait = xj_power_creek } add_to_variable_list = { name = xjd_cards target = trait:xj_power_creek }  }
+ if = { limit = { has_trait = xj_power_cloud } add_to_variable_list = { name = xjd_cards target = trait:xj_power_cloud }  }
+ if = { limit = { has_trait = xj_power_verdant } add_to_variable_list = { name = xjd_cards target = trait:xj_power_verdant }  }
+ if = { limit = { has_trait = xj_power_fire } add_to_variable_list = { name = xjd_cards target = trait:xj_power_fire }  }
+ if = { limit = { has_trait = xj_power_truefire } add_to_variable_list = { name = xjd_cards target = trait:xj_power_truefire }  }
+ if = { limit = { has_trait = xj_power_flame } add_to_variable_list = { name = xjd_cards target = trait:xj_power_flame }  }
+ if = { limit = { has_trait = xj_power_mystic } add_to_variable_list = { name = xjd_cards target = trait:xj_power_mystic }  }
+ if = { limit = { has_trait = xj_power_flash } add_to_variable_list = { name = xjd_cards target = trait:xj_power_flash }  }
+ if = { limit = { has_trait = xj_power_thunder } add_to_variable_list = { name = xjd_cards target = trait:xj_power_thunder }  }
+ if = { limit = { has_trait = xj_power_witch } add_to_variable_list = { name = xjd_cards target = trait:xj_power_witch }  }
+ if = { limit = { has_trait = xj_power_shadow } add_to_variable_list = { name = xjd_cards target = trait:xj_power_shadow }  }
+ if = { limit = { has_trait = xj_power_jade } add_to_variable_list = { name = xjd_cards target = trait:xj_power_jade }  }
+ if = { limit = { has_trait = xj_power_paradox } add_to_variable_list = { name = xjd_cards target = trait:xj_power_paradox }  }
+ if = { limit = { has_trait = xj_power_sky } add_to_variable_list = { name = xjd_cards target = trait:xj_power_sky }  }
+ if = { limit = { has_trait = xj_power_rainbow } add_to_variable_list = { name = xjd_cards target = trait:xj_power_rainbow }  }
+ if = { limit = { has_trait = xj_power_vault } add_to_variable_list = { name = xjd_cards target = trait:xj_power_vault }  }
+ if = { limit = { has_trait = xj_power_collect } add_to_variable_list = { name = xjd_cards target = trait:xj_power_collect }  }
+ if = { limit = { has_trait = xj_power_freegold } add_to_variable_list = { name = xjd_cards target = trait:xj_power_freegold }  }
+ if = { limit = { has_trait = xj_power_keep } add_to_variable_list = { name = xjd_cards target = trait:xj_power_keep }  }
+ if = { limit = { has_trait = xj_power_reform } add_to_variable_list = { name = xjd_cards target = trait:xj_power_reform }  }
+ if = { limit = { has_trait = xj_power_hidden } add_to_variable_list = { name = xjd_cards target = trait:xj_power_hidden }  }
+ if = { limit = { has_trait = xj_power_twin } add_to_variable_list = { name = xjd_cards target = trait:xj_power_twin }  }
+ if = { limit = { has_trait = xj_power_embers } add_to_variable_list = { name = xjd_cards target = trait:xj_power_embers }  }
+ if = { limit = { has_trait = xj_power_return } add_to_variable_list = { name = xjd_cards target = trait:xj_power_return }  }
+ if = { limit = { has_trait = xj_power_soil } add_to_variable_list = { name = xjd_cards target = trait:xj_power_soil }  }
+ if = { limit = { has_trait = xj_power_clear } add_to_variable_list = { name = xjd_cards target = trait:xj_power_clear }  }
+ if = { limit = { has_trait = xj_power_real } add_to_variable_list = { name = xjd_cards target = trait:xj_power_real }  }
+ if = { limit = { has_trait = xj_power_dawn } add_to_variable_list = { name = xjd_cards target = trait:xj_power_dawn }  }
+ if = { limit = { has_trait = xj_power_omen } add_to_variable_list = { name = xjd_cards target = trait:xj_power_omen }  }
+ if = { limit = { has_trait = xj_power_flower } add_to_variable_list = { name = xjd_cards target = trait:xj_power_flower }  }
+ if = { limit = { has_trait = xj_power_deep } add_to_variable_list = { name = xjd_cards target = trait:xj_power_deep }  }
+ if = { limit = { has_trait = xj_power_lower } add_to_variable_list = { name = xjd_cards target = trait:xj_power_lower }  }
+ if = { limit = { has_trait = xj_power_wrath } add_to_variable_list = { name = xjd_cards target = trait:xj_power_wrath }  }
+ if = { limit = { has_trait = xj_power_exile } add_to_variable_list = { name = xjd_cards target = trait:xj_power_exile }  }
+ if = { limit = { has_trait = xj_power_warden } add_to_variable_list = { name = xjd_cards target = trait:xj_power_warden }  }
+ if = { limit = { has_trait = xj_power_blade } add_to_variable_list = { name = xjd_cards target = trait:xj_power_blade }  }
+ if = { limit = { has_trait = xj_power_vitalfire } add_to_variable_list = { name = xjd_cards target = trait:xj_power_vitalfire }  }
+ if = { limit = { has_trait = xj_power_river } add_to_variable_list = { name = xjd_cards target = trait:xj_power_river }  }
+ if = { limit = { has_trait = xj_kan_vast } add_to_variable_list = { name = xjd_cards target = trait:xj_kan_vast }  }
+ if = { limit = { has_trait = xj_kan_peril } add_to_variable_list = { name = xjd_cards target = trait:xj_kan_peril }  }
+ if = { limit = { has_trait = xj_moon_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_moon_art_1 }  }
+ if = { limit = { has_trait = xj_moon_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_moon_art_2 }  }
+ if = { limit = { has_trait = xj_moon_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_moon_art_3 }  }
+ if = { limit = { has_trait = xj_moon_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_moon_art_4 }  }
+ if = { limit = { has_trait = xj_frost_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_frost_art_1 }  }
+ if = { limit = { has_trait = xj_frost_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_frost_art_2 }  }
+ if = { limit = { has_trait = xj_frost_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_frost_art_3 }  }
+ if = { limit = { has_trait = xj_frost_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_frost_art_4 }  }
+ if = { limit = { has_trait = xj_dark_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_dark_art_1 }  }
+ if = { limit = { has_trait = xj_dark_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_dark_art_2 }  }
+ if = { limit = { has_trait = xj_dark_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_dark_art_3 }  }
+ if = { limit = { has_trait = xj_dark_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_dark_art_4 }  }
+ if = { limit = { has_trait = xj_solar_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_solar_art_1 }  }
+ if = { limit = { has_trait = xj_solar_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_solar_art_2 }  }
+ if = { limit = { has_trait = xj_solar_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_solar_art_3 }  }
+ if = { limit = { has_trait = xj_solar_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_solar_art_4 }  }
+ if = { limit = { has_trait = xj_change_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_change_art_1 }  }
+ if = { limit = { has_trait = xj_change_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_change_art_2 }  }
+ if = { limit = { has_trait = xj_change_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_change_art_3 }  }
+ if = { limit = { has_trait = xj_change_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_change_art_4 }  }
+ if = { limit = { has_trait = xj_sun_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_sun_art_1 }  }
+ if = { limit = { has_trait = xj_sun_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_sun_art_2 }  }
+ if = { limit = { has_trait = xj_sun_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_sun_art_3 }  }
+ if = { limit = { has_trait = xj_sun_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_sun_art_4 }  }
+ if = { limit = { has_trait = xj_upper_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_upper_art_1 }  }
+ if = { limit = { has_trait = xj_upper_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_upper_art_2 }  }
+ if = { limit = { has_trait = xj_upper_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_upper_art_3 }  }
+ if = { limit = { has_trait = xj_upper_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_upper_art_4 }  }
+ if = { limit = { has_trait = xj_cold_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_cold_art_1 }  }
+ if = { limit = { has_trait = xj_cold_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_cold_art_2 }  }
+ if = { limit = { has_trait = xj_cold_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_cold_art_3 }  }
+ if = { limit = { has_trait = xj_cold_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_cold_art_4 }  }
+ if = { limit = { has_trait = xj_purple_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_purple_art_1 }  }
+ if = { limit = { has_trait = xj_purple_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_purple_art_2 }  }
+ if = { limit = { has_trait = xj_purple_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_purple_art_3 }  }
+ if = { limit = { has_trait = xj_purple_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_purple_art_4 }  }
+ if = { limit = { has_trait = xj_gold_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_gold_art_1 }  }
+ if = { limit = { has_trait = xj_gold_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_gold_art_2 }  }
+ if = { limit = { has_trait = xj_gold_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_gold_art_3 }  }
+ if = { limit = { has_trait = xj_gold_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_gold_art_4 }  }
+ if = { limit = { has_trait = xj_metal_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_metal_art_1 }  }
+ if = { limit = { has_trait = xj_metal_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_metal_art_2 }  }
+ if = { limit = { has_trait = xj_metal_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_metal_art_3 }  }
+ if = { limit = { has_trait = xj_metal_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_metal_art_4 }  }
+ if = { limit = { has_trait = xj_cinnabar_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_cinnabar_art_1 }  }
+ if = { limit = { has_trait = xj_cinnabar_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_cinnabar_art_2 }  }
+ if = { limit = { has_trait = xj_cinnabar_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_cinnabar_art_3 }  }
+ if = { limit = { has_trait = xj_cinnabar_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_cinnabar_art_4 }  }
+ if = { limit = { has_trait = xj_wood_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_wood_art_1 }  }
+ if = { limit = { has_trait = xj_wood_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_wood_art_2 }  }
+ if = { limit = { has_trait = xj_wood_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_wood_art_3 }  }
+ if = { limit = { has_trait = xj_wood_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_wood_art_4 }  }
+ if = { limit = { has_trait = xj_branch_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_branch_art_1 }  }
+ if = { limit = { has_trait = xj_branch_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_branch_art_2 }  }
+ if = { limit = { has_trait = xj_branch_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_branch_art_3 }  }
+ if = { limit = { has_trait = xj_branch_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_branch_art_4 }  }
+ if = { limit = { has_trait = xj_sprout_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_sprout_art_1 }  }
+ if = { limit = { has_trait = xj_sprout_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_sprout_art_2 }  }
+ if = { limit = { has_trait = xj_sprout_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_sprout_art_3 }  }
+ if = { limit = { has_trait = xj_sprout_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_sprout_art_4 }  }
+ if = { limit = { has_trait = xj_mountain_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_mountain_art_1 }  }
+ if = { limit = { has_trait = xj_mountain_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_mountain_art_2 }  }
+ if = { limit = { has_trait = xj_mountain_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_mountain_art_3 }  }
+ if = { limit = { has_trait = xj_mountain_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_mountain_art_4 }  }
+ if = { limit = { has_trait = xj_earth_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_earth_art_1 }  }
+ if = { limit = { has_trait = xj_earth_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_earth_art_2 }  }
+ if = { limit = { has_trait = xj_earth_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_earth_art_3 }  }
+ if = { limit = { has_trait = xj_earth_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_earth_art_4 }  }
+ if = { limit = { has_trait = xj_wutu_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_wutu_art_1 }  }
+ if = { limit = { has_trait = xj_wutu_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_wutu_art_2 }  }
+ if = { limit = { has_trait = xj_wutu_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_wutu_art_3 }  }
+ if = { limit = { has_trait = xj_wutu_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_wutu_art_4 }  }
+ if = { limit = { has_trait = xj_water_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_water_art_1 }  }
+ if = { limit = { has_trait = xj_water_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_water_art_2 }  }
+ if = { limit = { has_trait = xj_water_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_water_art_3 }  }
+ if = { limit = { has_trait = xj_water_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_water_art_4 }  }
+ if = { limit = { has_trait = xj_weak_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_weak_art_1 }  }
+ if = { limit = { has_trait = xj_weak_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_weak_art_2 }  }
+ if = { limit = { has_trait = xj_weak_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_weak_art_3 }  }
+ if = { limit = { has_trait = xj_weak_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_weak_art_4 }  }
+ if = { limit = { has_trait = xj_merge_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_merge_art_1 }  }
+ if = { limit = { has_trait = xj_merge_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_merge_art_2 }  }
+ if = { limit = { has_trait = xj_merge_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_merge_art_3 }  }
+ if = { limit = { has_trait = xj_merge_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_merge_art_4 }  }
+ if = { limit = { has_trait = xj_creek_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_creek_art_1 }  }
+ if = { limit = { has_trait = xj_creek_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_creek_art_2 }  }
+ if = { limit = { has_trait = xj_creek_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_creek_art_3 }  }
+ if = { limit = { has_trait = xj_creek_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_creek_art_4 }  }
+ if = { limit = { has_trait = xj_cloud_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_cloud_art_1 }  }
+ if = { limit = { has_trait = xj_cloud_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_cloud_art_2 }  }
+ if = { limit = { has_trait = xj_cloud_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_cloud_art_3 }  }
+ if = { limit = { has_trait = xj_cloud_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_cloud_art_4 }  }
+ if = { limit = { has_trait = xj_verdant_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_verdant_art_1 }  }
+ if = { limit = { has_trait = xj_verdant_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_verdant_art_2 }  }
+ if = { limit = { has_trait = xj_verdant_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_verdant_art_3 }  }
+ if = { limit = { has_trait = xj_verdant_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_verdant_art_4 }  }
+ if = { limit = { has_trait = xj_fire_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_fire_art_1 }  }
+ if = { limit = { has_trait = xj_fire_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_fire_art_2 }  }
+ if = { limit = { has_trait = xj_fire_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_fire_art_3 }  }
+ if = { limit = { has_trait = xj_fire_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_fire_art_4 }  }
+ if = { limit = { has_trait = xj_truefire_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_truefire_art_1 }  }
+ if = { limit = { has_trait = xj_truefire_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_truefire_art_2 }  }
+ if = { limit = { has_trait = xj_truefire_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_truefire_art_3 }  }
+ if = { limit = { has_trait = xj_truefire_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_truefire_art_4 }  }
+ if = { limit = { has_trait = xj_flame_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_flame_art_1 }  }
+ if = { limit = { has_trait = xj_flame_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_flame_art_2 }  }
+ if = { limit = { has_trait = xj_flame_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_flame_art_3 }  }
+ if = { limit = { has_trait = xj_flame_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_flame_art_4 }  }
+ if = { limit = { has_trait = xj_mystic_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_mystic_art_1 }  }
+ if = { limit = { has_trait = xj_mystic_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_mystic_art_2 }  }
+ if = { limit = { has_trait = xj_mystic_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_mystic_art_3 }  }
+ if = { limit = { has_trait = xj_mystic_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_mystic_art_4 }  }
+ if = { limit = { has_trait = xj_flash_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_flash_art_1 }  }
+ if = { limit = { has_trait = xj_flash_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_flash_art_2 }  }
+ if = { limit = { has_trait = xj_flash_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_flash_art_3 }  }
+ if = { limit = { has_trait = xj_flash_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_flash_art_4 }  }
+ if = { limit = { has_trait = xj_thunder_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_thunder_art_1 }  }
+ if = { limit = { has_trait = xj_thunder_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_thunder_art_2 }  }
+ if = { limit = { has_trait = xj_thunder_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_thunder_art_3 }  }
+ if = { limit = { has_trait = xj_thunder_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_thunder_art_4 }  }
+ if = { limit = { has_trait = xj_witch_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_witch_art_1 }  }
+ if = { limit = { has_trait = xj_witch_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_witch_art_2 }  }
+ if = { limit = { has_trait = xj_witch_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_witch_art_3 }  }
+ if = { limit = { has_trait = xj_witch_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_witch_art_4 }  }
+ if = { limit = { has_trait = xj_shadow_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_shadow_art_1 }  }
+ if = { limit = { has_trait = xj_shadow_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_shadow_art_2 }  }
+ if = { limit = { has_trait = xj_shadow_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_shadow_art_3 }  }
+ if = { limit = { has_trait = xj_shadow_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_shadow_art_4 }  }
+ if = { limit = { has_trait = xj_jade_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_jade_art_1 }  }
+ if = { limit = { has_trait = xj_jade_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_jade_art_2 }  }
+ if = { limit = { has_trait = xj_jade_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_jade_art_3 }  }
+ if = { limit = { has_trait = xj_jade_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_jade_art_4 }  }
+ if = { limit = { has_trait = xj_paradox_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_paradox_art_1 }  }
+ if = { limit = { has_trait = xj_paradox_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_paradox_art_2 }  }
+ if = { limit = { has_trait = xj_paradox_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_paradox_art_3 }  }
+ if = { limit = { has_trait = xj_paradox_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_paradox_art_4 }  }
+ if = { limit = { has_trait = xj_sky_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_sky_art_1 }  }
+ if = { limit = { has_trait = xj_sky_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_sky_art_2 }  }
+ if = { limit = { has_trait = xj_sky_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_sky_art_3 }  }
+ if = { limit = { has_trait = xj_sky_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_sky_art_4 }  }
+ if = { limit = { has_trait = xj_rainbow_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_rainbow_art_1 }  }
+ if = { limit = { has_trait = xj_rainbow_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_rainbow_art_2 }  }
+ if = { limit = { has_trait = xj_rainbow_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_rainbow_art_3 }  }
+ if = { limit = { has_trait = xj_rainbow_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_rainbow_art_4 }  }
+ if = { limit = { has_trait = xj_vault_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_vault_art_1 }  }
+ if = { limit = { has_trait = xj_vault_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_vault_art_2 }  }
+ if = { limit = { has_trait = xj_vault_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_vault_art_3 }  }
+ if = { limit = { has_trait = xj_vault_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_vault_art_4 }  }
+ if = { limit = { has_trait = xj_collect_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_collect_art_1 }  }
+ if = { limit = { has_trait = xj_collect_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_collect_art_2 }  }
+ if = { limit = { has_trait = xj_collect_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_collect_art_3 }  }
+ if = { limit = { has_trait = xj_collect_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_collect_art_4 }  }
+ if = { limit = { has_trait = xj_freegold_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_freegold_art_1 }  }
+ if = { limit = { has_trait = xj_freegold_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_freegold_art_2 }  }
+ if = { limit = { has_trait = xj_freegold_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_freegold_art_3 }  }
+ if = { limit = { has_trait = xj_freegold_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_freegold_art_4 }  }
+ if = { limit = { has_trait = xj_keep_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_keep_art_1 }  }
+ if = { limit = { has_trait = xj_keep_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_keep_art_2 }  }
+ if = { limit = { has_trait = xj_keep_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_keep_art_3 }  }
+ if = { limit = { has_trait = xj_keep_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_keep_art_4 }  }
+ if = { limit = { has_trait = xj_reform_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_reform_art_1 }  }
+ if = { limit = { has_trait = xj_reform_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_reform_art_2 }  }
+ if = { limit = { has_trait = xj_reform_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_reform_art_3 }  }
+ if = { limit = { has_trait = xj_reform_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_reform_art_4 }  }
+ if = { limit = { has_trait = xj_hidden_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_hidden_art_1 }  }
+ if = { limit = { has_trait = xj_hidden_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_hidden_art_2 }  }
+ if = { limit = { has_trait = xj_hidden_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_hidden_art_3 }  }
+ if = { limit = { has_trait = xj_hidden_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_hidden_art_4 }  }
+ if = { limit = { has_trait = xj_twin_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_twin_art_1 }  }
+ if = { limit = { has_trait = xj_twin_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_twin_art_2 }  }
+ if = { limit = { has_trait = xj_twin_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_twin_art_3 }  }
+ if = { limit = { has_trait = xj_twin_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_twin_art_4 }  }
+ if = { limit = { has_trait = xj_embers_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_embers_art_1 }  }
+ if = { limit = { has_trait = xj_embers_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_embers_art_2 }  }
+ if = { limit = { has_trait = xj_embers_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_embers_art_3 }  }
+ if = { limit = { has_trait = xj_embers_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_embers_art_4 }  }
+ if = { limit = { has_trait = xj_return_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_return_art_1 }  }
+ if = { limit = { has_trait = xj_return_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_return_art_2 }  }
+ if = { limit = { has_trait = xj_return_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_return_art_3 }  }
+ if = { limit = { has_trait = xj_return_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_return_art_4 }  }
+ if = { limit = { has_trait = xj_soil_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_soil_art_1 }  }
+ if = { limit = { has_trait = xj_soil_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_soil_art_2 }  }
+ if = { limit = { has_trait = xj_soil_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_soil_art_3 }  }
+ if = { limit = { has_trait = xj_soil_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_soil_art_4 }  }
+ if = { limit = { has_trait = xj_clear_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_clear_art_1 }  }
+ if = { limit = { has_trait = xj_clear_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_clear_art_2 }  }
+ if = { limit = { has_trait = xj_clear_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_clear_art_3 }  }
+ if = { limit = { has_trait = xj_clear_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_clear_art_4 }  }
+ if = { limit = { has_trait = xj_real_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_real_art_1 }  }
+ if = { limit = { has_trait = xj_real_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_real_art_2 }  }
+ if = { limit = { has_trait = xj_real_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_real_art_3 }  }
+ if = { limit = { has_trait = xj_real_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_real_art_4 }  }
+ if = { limit = { has_trait = xj_dawn_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_dawn_art_1 }  }
+ if = { limit = { has_trait = xj_dawn_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_dawn_art_2 }  }
+ if = { limit = { has_trait = xj_dawn_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_dawn_art_3 }  }
+ if = { limit = { has_trait = xj_dawn_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_dawn_art_4 }  }
+ if = { limit = { has_trait = xj_omen_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_omen_art_1 }  }
+ if = { limit = { has_trait = xj_omen_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_omen_art_2 }  }
+ if = { limit = { has_trait = xj_omen_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_omen_art_3 }  }
+ if = { limit = { has_trait = xj_omen_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_omen_art_4 }  }
+ if = { limit = { has_trait = xj_flower_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_flower_art_1 }  }
+ if = { limit = { has_trait = xj_flower_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_flower_art_2 }  }
+ if = { limit = { has_trait = xj_flower_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_flower_art_3 }  }
+ if = { limit = { has_trait = xj_flower_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_flower_art_4 }  }
+ if = { limit = { has_trait = xj_deep_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_deep_art_1 }  }
+ if = { limit = { has_trait = xj_deep_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_deep_art_2 }  }
+ if = { limit = { has_trait = xj_deep_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_deep_art_3 }  }
+ if = { limit = { has_trait = xj_deep_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_deep_art_4 }  }
+ if = { limit = { has_trait = xj_lower_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_lower_art_1 }  }
+ if = { limit = { has_trait = xj_lower_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_lower_art_2 }  }
+ if = { limit = { has_trait = xj_lower_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_lower_art_3 }  }
+ if = { limit = { has_trait = xj_lower_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_lower_art_4 }  }
+ if = { limit = { has_trait = xj_wrath_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_wrath_art_1 }  }
+ if = { limit = { has_trait = xj_wrath_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_wrath_art_2 }  }
+ if = { limit = { has_trait = xj_wrath_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_wrath_art_3 }  }
+ if = { limit = { has_trait = xj_wrath_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_wrath_art_4 }  }
+ if = { limit = { has_trait = xj_exile_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_exile_art_1 }  }
+ if = { limit = { has_trait = xj_exile_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_exile_art_2 }  }
+ if = { limit = { has_trait = xj_exile_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_exile_art_3 }  }
+ if = { limit = { has_trait = xj_exile_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_exile_art_4 }  }
+ if = { limit = { has_trait = xj_warden_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_warden_art_1 }  }
+ if = { limit = { has_trait = xj_warden_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_warden_art_2 }  }
+ if = { limit = { has_trait = xj_warden_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_warden_art_3 }  }
+ if = { limit = { has_trait = xj_warden_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_warden_art_4 }  }
+ if = { limit = { has_trait = xj_blade_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_blade_art_1 }  }
+ if = { limit = { has_trait = xj_blade_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_blade_art_2 }  }
+ if = { limit = { has_trait = xj_blade_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_blade_art_3 }  }
+ if = { limit = { has_trait = xj_blade_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_blade_art_4 }  }
+ if = { limit = { has_trait = xj_vitalfire_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_vitalfire_art_1 }  }
+ if = { limit = { has_trait = xj_vitalfire_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_vitalfire_art_2 }  }
+ if = { limit = { has_trait = xj_vitalfire_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_vitalfire_art_3 }  }
+ if = { limit = { has_trait = xj_vitalfire_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_vitalfire_art_4 }  }
+ if = { limit = { has_trait = xj_river_art_1 } add_to_variable_list = { name = xjd_cards target = trait:xj_river_art_1 }  }
+ if = { limit = { has_trait = xj_river_art_2 } add_to_variable_list = { name = xjd_cards target = trait:xj_river_art_2 }  }
+ if = { limit = { has_trait = xj_river_art_3 } add_to_variable_list = { name = xjd_cards target = trait:xj_river_art_3 }  }
+ if = { limit = { has_trait = xj_river_art_4 } add_to_variable_list = { name = xjd_cards target = trait:xj_river_art_4 }  }
+ if = { limit = { has_trait = xj_weak_art_0 } add_to_variable_list = { name = xjd_cards target = trait:xj_weak_art_0 }  }
+ save_scope_as = xjd_reader every_character_artifact = { save_scope_as = xjd_item scope:xjd_reader = { add_to_variable_list = { name = xjd_goods target = scope:xjd_item } } }
+}
+
+
+xjd_observe = {
+ if = { limit = { xjd_retreat = yes } xj_init = yes if = { limit = { xjgs_path = yes } xjgs_enter = yes }
+ else = { xjfs_check = yes }
+ if = { limit = { xjgs_first = yes } xjgs_teacher = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_old2 left_icon = this } add_stress = 10  }
+ else_if = { limit = { xjgs_second = yes } xjgs_mahasha = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_old4 left_icon = this } trigger_event = { id = xjgs.0004 }  }
+ else_if = { limit = { xj_monk_ready = yes } xj_monk_step = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_new2 left_icon = this }  }
+ else_if = { limit = { var:xjd_prayer ?= 2 xjfs_great = yes } xjfs_direct = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_up left_icon = this }  }
+ else_if = { limit = { xjfs_low = yes } xjfs_to_b3 = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_pity left_icon = this }  }
+ else_if = { limit = { xjfs_next = yes } xjfs_request = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_further left_icon = this }  }
+ else_if = { limit = { xjd_seat = yes } xjfs_to_b4 = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_crown left_icon = this }  }
+ else_if = { limit = { var:xjd_prayer ?= 2 xjd_salute = yes } xjfs_honor = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_honor left_icon = this }  }
+ else_if = { limit = { var:xjd_prayer ?= 2 xjd_relic = yes } xjfs_relic = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_good title = xjd_milestone_relic left_icon = this }  }
+ else_if = { limit = { var:xjd_prayer ?= 2  } if = { limit = { xjgs_meditate = yes has_trait_with_flag = xjmt_stage_2 NOT = { has_character_flag = xjgs_bond } } xjgs_roam = yes add_trait_xp = { trait = xjgs_sutra value = 3 } add_character_flag = xjgs_bond change_variable = { name = xj_mercy add = 4 } add_stress = -4 add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_neutral title = xjd_errand left_icon = this }  }
+ else_if = { limit = { xjgs_meditate = yes stress < 70 OR = { var:xj_karma >= 3 AND = { has_trait_with_flag = xjmt_stage_1 xjgs_known < 20 } AND = { has_trait_with_flag = xjmt_stage_2 xjgs_known < 60 } } } xjgs_reading = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_neutral title = xjd_sutra left_icon = this }  }
+ else_if = { limit = { xjfs_junior = yes var:xj_karma >= 3 var:xj_mercy >= 15 } change_variable = { name = xj_mercy add = -15 } xjgs_karma_less = yes add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_neutral title = xjd_purge left_icon = this }  }
+ else_if = { limit = { xjfs_junior = yes var:xj_lamp < 3 var:xj_mercy >= 20 NOT = { has_character_flag = xjfs_lampwait } } change_variable = { name = xj_mercy add = -8 } change_variable = { name = xj_lamp add = 1 } add_character_flag = { flag = xjfs_lampwait years = 5 } add_character_flag = { flag = xjd_lock days = 31 } send_interface_message = { type = event_generic_neutral title = xjd_lamp left_icon = this }  }
+  }
+ if = { limit = { has_trait_with_flag = xjmt_stage_4 } if = { limit = { has_variable = xjd_prayer } remove_variable = xjd_prayer }
+  }
+  }
+}
+
+
+xjd_resolve_mine = {
+ if = { limit = { has_variable = xjd_other NOT = { has_variable = xjd_mark_mine } xj_is_monk = yes var:xj_stance = 4 } if = { limit = { xjd_hand3 = yes var:xjd_mudra ?= 3 } set_variable = { name = xjd_mark_mine value = 3  }  }
+ else_if = { limit = { xjd_hand2 = yes var:xjd_mudra ?= 2 } set_variable = { name = xjd_mark_mine value = 2  }  }
+ else = { set_variable = { name = xjd_mark_mine value = 1  }  }
+ if = { limit = { var:xjd_mark_mine = 3 } change_variable = { name = xj_delta add = 1 } change_variable = { name = xj_esupply add = -2 } if = { limit = { var:xj_esupply < 0 } set_variable = { name = xj_esupply value = 0  }  }
+  }
+ else_if = { limit = { var:xjd_mark_mine = 2 } if = { limit = { var:xjl_side ?= -1 } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+  }
+ else = { if = { limit = { var:xjd_mine > 0 var:xjd_mine < 12 } change_variable = { name = xjd_mine add = 2 } if = { limit = { var:xjd_mine > 12 } set_variable = { name = xjd_mine value = 12  }  }
+  }
+ change_variable = { name = xj_salvage add = 1 }  }
+  }
+}
+
+
+xjd_resolve_other = {
+ if = { limit = { has_variable = xjd_other NOT = { has_variable = xjd_mark_other } scope:xj_enemy = { xj_is_monk = yes } var:xj_intent = 4 } scope:xj_enemy = { if = { limit = { is_ai = yes } if = { limit = { xjd_hand2 = yes prev.var:xjl_side ?= 1 } prev = { set_variable = { name = xjd_mark_other value = 2  }  } }
+ else_if = { limit = { xjd_hand3 = yes prev.var:xjd_other > 7 } prev = { set_variable = { name = xjd_mark_other value = 3  }  } }
+ else_if = { limit = { xjd_hand2 = yes prev.var:xjd_other > 7 } prev = { set_variable = { name = xjd_mark_other value = 2  }  } }
+ else = { prev = { set_variable = { name = xjd_mark_other value = 1  }  } }
+  }
+ else = { if = { limit = { xjd_hand3 = yes var:xjd_mudra ?= 3 } prev = { set_variable = { name = xjd_mark_other value = 3  }  } }
+ else_if = { limit = { xjd_hand2 = yes var:xjd_mudra ?= 2 } prev = { set_variable = { name = xjd_mark_other value = 2  }  } }
+ else = { prev = { set_variable = { name = xjd_mark_other value = 1  }  } }
+  }
+  }if = { limit = { var:xjd_mark_other = 3 } change_variable = { name = xj_delta add = -1 } if = { limit = { xj_is_monk = yes } if = { limit = { has_variable = xj_mercy } change_variable = { name = xj_mercy add = -2 } if = { limit = { var:xj_mercy < 0 } set_variable = { name = xj_mercy value = 0  }  }
+  }
+  }
+ else = { if = { limit = { has_variable = xj_power } change_variable = { name = xj_power add = -2 } if = { limit = { var:xj_power < 0 } set_variable = { name = xj_power value = 0  }  }
+  }
+  }
+  }
+ else_if = { limit = { var:xjd_mark_other = 2 } if = { limit = { var:xjl_side ?= 1 } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } change_variable = { name = xj_delta add = -2 }  }
+ else = { change_variable = { name = xj_delta add = -1 }  }
+  }
+ else = { if = { limit = { var:xjd_other > 0 var:xjd_other < 12 } change_variable = { name = xjd_other add = 2 } if = { limit = { var:xjd_other > 12 } set_variable = { name = xjd_other value = 12  }  }
+  }
+ change_variable = { name = xj_salvage add = 0 }  }
+  }
+}
+

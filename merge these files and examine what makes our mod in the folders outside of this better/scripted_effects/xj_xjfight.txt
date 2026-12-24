@@ -1,0 +1,317 @@
+﻿xj_opening_balance = {
+ set_variable = { name = xj_gap value = xj_depth } set_variable = { name = xj_prows value = xjfs_arm } set_variable = { name = xj_foe_prows value = scope:xj_enemy.xjfs_arm } set_variable = { name = xj_depth_diff value = xj_tactics_step } change_variable = { name = xj_depth_diff subtract = scope:xj_enemy.xj_tactics_step }
+ if = { limit = { this ?= character:xjj_wan has_trait = xj_cold_art_1 xj_rank >= 4 scope:xj_enemy = { NOT = { has_trait = xj_seed } } } change_variable = { name = xj_depth_diff add = 1 } }
+ if = { limit = { NOT = { has_trait = xj_seed } scope:xj_enemy = { this ?= character:xjj_wan has_trait = xj_cold_art_1 xj_rank >= 4 } } change_variable = { name = xj_depth_diff add = -1 } }
+  change_variable = { name = xj_score add = var:xj_gap } change_variable = { name = xj_score multiply = 6 } if = { limit = { xj_edge_enemy = yes } change_variable = { name = xj_score add = 2 }  } if = { limit = { xj_weak_enemy = yes } change_variable = { name = xj_score add = -2 }  } if = { limit = { var:xj_gap = 0 } if = { limit = { var:xj_depth_diff > 0 } change_variable = { name = xj_score add = 1 }  } if = { limit = { var:xj_depth_diff >= 3 } change_variable = { name = xj_score add = 1 }  } if = { limit = { var:xj_depth_diff < 0 } change_variable = { name = xj_score add = -1 }  } if = { limit = { var:xj_depth_diff <= -3 } change_variable = { name = xj_score add = -1 }  } if = { limit = { xj_battleweight >= scope:xj_enemy.xjfs_arm } change_variable = { name = xj_score add = 1 }  } if = { limit = { xjfs_arm <= scope:xj_enemy.xj_battleweight } change_variable = { name = xj_score add = -1 }  }  } if = { limit = { xj_field_rank >= 4 xj_field_rank = scope:xj_enemy.xj_field_rank var:xj_depth_diff > 0 } change_variable = { name = xj_score add = 1 }  } if = { limit = { xj_field_rank >= 4 xj_field_rank = scope:xj_enemy.xj_field_rank var:xj_depth_diff < 0 } change_variable = { name = xj_score add = -1 }  } if = { limit = { scope:xj_enemy = { xj_is_monk = yes } } set_variable = { name = xj_esupply value = scope:xj_enemy.var:xj_mercy }  } else = { set_variable = { name = xj_esupply value = scope:xj_enemy.var:xj_power }  } xj_judge_blades = yes set_variable = { name = xj_open_score value = var:xj_score }
+}
+
+xj_tell_move = {
+ if = { limit = { var:xj_lock = 1 } set_variable = { name = xj_intent value = 2 } set_variable = { name = xj_lock value = 0 }  } else = { if = { limit = { var:xj_round = 2 var:xj_hisedge >= 3 var:xj_enemy_drawn = 0 scope:xj_enemy = { OR = { NOT = { has_trait = sword_style_spell } prev.var:xj_esupply >= 2 } } } set_variable = { name = xj_intent value = 6 }  } else = { random_list = { 30 = { set_variable = { name = xj_intent value = 1 }  } 23 = { set_variable = { name = xj_intent value = 2 }  } 25 = { set_variable = { name = xj_intent value = 3 }  } 38 = { trigger = { xj_foeman_can = yes } set_variable = { name = xj_intent value = 4 }  } 35 = { trigger = { xj_foeman_aux = yes } set_variable = { name = xj_intent value = 5 }  } }  } } if = { limit = { var:xj_block = 1 xj_counterable = yes } set_variable = { name = xj_intent value = 2 } set_variable = { name = xj_wardbreak value = 1 }  } set_variable = { name = xj_block value = 0 }
+}
+
+xj_read_open = {
+ if = { limit = { OR = { var:xj_insight = 1 AND = { has_character_modifier = xj_watchsword var:xj_round = 1 } } } set_variable = { name = xj_read value = 1 } set_variable = { name = xj_insight value = 0 }  } else_if = { limit = { var:xj_gap >= 2 } set_variable = { name = xj_read value = 1 }  } else_if = { limit = { var:xj_gap <= -2 } random_list = { 20 = { set_variable = { name = xj_read value = 1 }  } 80 = { set_variable = { name = xj_read value = 0 }  } }  } else_if = { limit = { OR = { has_perk = xj_sign_perk xj_holds_power = yes has_trait_with_flag = xjmt_stage_4 } } random_list = { 75 = { set_variable = { name = xj_read value = 1 }  } 25 = { set_variable = { name = xj_read value = 0 }  } }  } else = { random_list = { 45 = { set_variable = { name = xj_read value = 1 }  } 55 = { set_variable = { name = xj_read value = 0 }  } }  }
+}
+
+xj_duel_init = {
+ if = { limit = { has_variable = xjl_dispute } remove_variable = xjl_dispute }
+
+ if = {
+  limit = { exists = scope:xj_enemy }
+  xj_init = yes xjys_bracer_check = yes scope:xj_enemy = { xj_init = yes xjys_bracer_check = yes } set_variable = { name = xj_foe value = scope:xj_enemy days = 31 } add_character_flag = { flag = xj_duel_rest days = 180 } set_variable = { name = xj_round value = 1 } set_variable = { name = xj_drawn value = 0 } set_variable = { name = xj_enemy_drawn value = 0 } set_variable = { name = xj_relicuse value = 0 } set_variable = { name = xj_myedge value = 0 } set_variable = { name = xj_hisedge value = 0 } set_variable = { name = xj_score value = 0 } set_variable = { name = xj_mark value = 0 } set_variable = { name = xj_intent value = 0 } set_variable = { name = xj_block value = 0 } set_variable = { name = xj_lock value = 0 } set_variable = { name = xj_espell value = 0 } set_variable = { name = xj_fired value = 0 } set_variable = { name = xj_ringaid value = 0 } set_variable = { name = xj_read value = 0 } set_variable = { name = xj_delta value = 0 } set_variable = { name = xj_aux value = 0 } set_variable = { name = xj_eart value = 0 } set_variable = { name = xj_peruse value = 0 } set_variable = { name = xj_salvage value = 0 } set_variable = { name = xj_insight value = 0 } set_variable = { name = xj_hard_cast value = 0 } set_variable = { name = xj_shadow_cast value = 0 } set_variable = { name = xj_ecasts value = 0 } set_variable = { name = xj_wardbreak value = 0 } set_variable = { name = xj_fold value = 0 } set_variable = { name = xj_past_aux value = 0 } set_variable = { name = xj_esupply value = 0 } set_variable = { name = xj_enemyart value = 0 } set_variable = { name = xj_shadow_now value = 0 } 
+   if = { limit = { has_variable = xj_round } set_variable = { name = xjwf_tail value = 0 } set_variable = { name = xjwf_edge value = 0 } set_variable = { name = xjwf_last value = 0 } set_variable = { name = xjwf_reply value = 0 } set_variable = { name = xjwf_used value = 0 } set_variable = { name = xjwf_eused value = 0 } set_variable = { name = xjwf_wind value = 0 } set_variable = { name = xjwf_ember value = 0 } set_variable = { name = xjwf_shell value = 0 } if = { limit = { xjwf_has_d = yes } set_variable = { name = xj_insight value = 1 }  }
+if = { limit = { xjwf_has_h = yes } change_variable = { name = xj_salvage add = 1 }  }
+ xj_opening_balance = yes xj_tell_move = yes xj_read_open = yes }
+ }
+
+ if = { limit = { has_variable = xj_round } xjl_prepare = yes }
+
+}
+
+xj_duel_idle = {
+ if = { limit = { has_variable = xj_drawn } remove_variable = xj_drawn } if = { limit = { has_variable = xj_enemy_drawn } remove_variable = xj_enemy_drawn } if = { limit = { has_variable = xj_relicuse } remove_variable = xj_relicuse } if = { limit = { has_variable = xj_myedge } remove_variable = xj_myedge } if = { limit = { has_variable = xj_hisedge } remove_variable = xj_hisedge } if = { limit = { has_variable = xj_score } remove_variable = xj_score } if = { limit = { has_variable = xj_mark } remove_variable = xj_mark } if = { limit = { has_variable = xj_intent } remove_variable = xj_intent } if = { limit = { has_variable = xj_block } remove_variable = xj_block } if = { limit = { has_variable = xj_lock } remove_variable = xj_lock } if = { limit = { has_variable = xj_espell } remove_variable = xj_espell } if = { limit = { has_variable = xj_fired } remove_variable = xj_fired } if = { limit = { has_variable = xj_ringaid } remove_variable = xj_ringaid } if = { limit = { has_variable = xj_read } remove_variable = xj_read } if = { limit = { has_variable = xj_delta } remove_variable = xj_delta } if = { limit = { has_variable = xj_aux } remove_variable = xj_aux } if = { limit = { has_variable = xj_eart } remove_variable = xj_eart } if = { limit = { has_variable = xj_peruse } remove_variable = xj_peruse } if = { limit = { has_variable = xj_salvage } remove_variable = xj_salvage } if = { limit = { has_variable = xj_insight } remove_variable = xj_insight } if = { limit = { has_variable = xj_hard_cast } remove_variable = xj_hard_cast } if = { limit = { has_variable = xj_shadow_cast } remove_variable = xj_shadow_cast } if = { limit = { has_variable = xj_ecasts } remove_variable = xj_ecasts } if = { limit = { has_variable = xj_wardbreak } remove_variable = xj_wardbreak } if = { limit = { has_variable = xj_fold } remove_variable = xj_fold } if = { limit = { has_variable = xj_past_aux } remove_variable = xj_past_aux } if = { limit = { has_variable = xj_esupply } remove_variable = xj_esupply } if = { limit = { has_variable = xj_enemyart } remove_variable = xj_enemyart } if = { limit = { has_variable = xj_shadow_now } remove_variable = xj_shadow_now } if = { limit = { has_variable = xj_foe } remove_variable = xj_foe } if = { limit = { has_variable = xj_gap } remove_variable = xj_gap } if = { limit = { has_variable = xj_prows } remove_variable = xj_prows } if = { limit = { has_variable = xj_foe_prows } remove_variable = xj_foe_prows } if = { limit = { has_variable = xj_depth_diff } remove_variable = xj_depth_diff } if = { limit = { has_variable = xj_open_score } remove_variable = xj_open_score } if = { limit = { has_variable = xj_stance } remove_variable = xj_stance } remove_character_flag = xj_red_duel
+
+ if = { limit = { has_variable = xjl_bond } remove_variable = xjl_bond }
+
+
+ xjl_clean = yes
+}
+
+xj_cross_art_1 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 1 var:xj_intent = 3 } } change_variable = { name = xj_delta add = 2 }  } change_variable = { name = xj_salvage add = 2 }
+}
+
+xj_cross_art_2 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 1 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_block value = 1 }
+}
+
+xj_cross_art_3 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_lock value = 1 }
+}
+
+xj_cross_art_4 = {
+ change_variable = { name = xj_delta add = 1 } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 2 }
+}
+
+xj_cross_art_5 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 3 }  } set_variable = { name = xj_block value = 1 }
+}
+
+xj_cross_art_6 = {
+ change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_insight value = 1 } if = { limit = { OR = { var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+}
+
+xj_cross_art_7 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 3 var:xj_intent = 4 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_block value = 1 } change_variable = { name = xj_salvage add = 2 }
+}
+
+xj_cross_art_8 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 1 var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 3 }  }
+}
+
+xj_cross_art_9 = {
+ change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_lock value = 1 }
+}
+
+xj_cross_art_10 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 3 } } change_variable = { name = xj_delta add = 2 }  } change_variable = { name = xj_salvage add = 2 } set_variable = { name = xj_insight value = 1 }
+}
+
+xj_cross_art_11 = {
+ change_variable = { name = xj_delta add = 2 } change_variable = { name = xj_power add = 1 } if = { limit = { OR = { var:xj_intent = 2 } } change_variable = { name = xj_delta add = 1 }  }
+}
+
+xj_cross_art_12 = {
+ change_variable = { name = xj_delta add = 1 } set_variable = { name = xj_block value = 1 } change_variable = { name = xj_salvage add = 2 } change_variable = { name = xj_power add = 1 }
+}
+
+xj_cross_art_13 = {
+ change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_insight value = 1 } change_variable = { name = xj_qi add = 1 }
+}
+
+xj_cross_art_14 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 1 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_lock value = 1 }
+}
+
+xj_cross_art_15 = {
+ change_variable = { name = xj_delta add = 2 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 1 }  } set_variable = { name = xj_block value = 1 }
+}
+
+xj_cross_art_16 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 2 } } change_variable = { name = xj_delta add = 3 }  } set_variable = { name = xj_wardbreak value = 1 }
+}
+
+xj_cross_art_17 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 3 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_block value = 1 } set_variable = { name = xj_insight value = 1 }
+}
+
+xj_cross_art_18 = {
+ change_variable = { name = xj_delta add = 2 } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 1 }  } set_variable = { name = xj_insight value = 1 }
+}
+
+xj_cross_art_19 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 3 } } change_variable = { name = xj_delta add = 1 }  } change_variable = { name = xj_salvage add = 2 } change_variable = { name = xj_power add = 1 }
+}
+
+xj_cross_art_20 = {
+ change_variable = { name = xj_delta add = 1 } set_variable = { name = xj_insight value = 1 } change_variable = { name = xj_power add = 1 } if = { limit = { OR = { var:xj_intent = 2 } } change_variable = { name = xj_delta add = 1 }  }
+}
+
+xj_cross_art_21 = {
+ change_variable = { name = xj_delta add = 2 } if = { limit = { OR = { var:xj_intent = 3 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_insight value = 1 }
+}
+
+xj_cross_art_22 = {
+ change_variable = { name = xj_delta add = 2 } change_variable = { name = xj_power add = 1 } set_variable = { name = xj_block value = 1 }
+}
+
+xj_cross_art_23 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 3 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_lock value = 1 }
+}
+
+xj_cross_art_24 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  } if = { limit = { scope:xj_enemy = { OR = { has_trait = xj_path_weak has_trait = xj_path_cold } } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_wardbreak value = 1 }  } set_variable = { name = xj_block value = 1 }
+}
+
+xj_cross_art_25 = {
+ change_variable = { name = xj_delta add = 1 } change_variable = { name = xj_salvage add = 2 } if = { limit = { OR = { var:xj_intent = 1 var:xj_intent = 3 } } change_variable = { name = xj_delta add = 3 }  } change_variable = { name = xj_power add = 1 }
+}
+
+xj_cross_art_26 = {
+ change_variable = { name = xj_delta add = 1 } set_variable = { name = xj_lock value = 1 } if = { limit = { scope:xj_enemy = { OR = { has_trait = xj_path_fire has_trait = xj_path_truefire } } } change_variable = { name = xj_delta add = 3 } set_variable = { name = xj_wardbreak value = 1 }  } if = { limit = { OR = { var:xj_intent = 1 } } change_variable = { name = xj_delta add = 1 }  }
+}
+
+xj_cross_art_27 = {
+ change_variable = { name = xj_delta add = 1 } change_variable = { name = xj_salvage add = 2 } set_variable = { name = xj_insight value = 1 } if = { limit = { OR = { var:xj_intent = 3 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+}
+
+xj_cross_art_28 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 3 }  } if = { limit = { xj_counterable = yes } set_variable = { name = xj_wardbreak value = 1 }  } set_variable = { name = xj_block value = 1 }
+}
+
+xj_cross_art_29 = {
+ change_variable = { name = xj_delta add = 2 } if = { limit = { OR = { var:xj_intent = 3 var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_insight value = 1 }
+}
+
+xj_cross_art_30 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 1 } } change_variable = { name = xj_delta add = 2 }  } if = { limit = { var:xj_score < 0 } change_variable = { name = xj_delta add = 2 }  }
+}
+
+xj_cross_art_31 = {
+ change_variable = { name = xj_delta add = 2 } if = { limit = { OR = { var:xj_intent = 2 } } change_variable = { name = xj_delta add = 3 }  } if = { limit = { var:xj_intent = 2 } set_variable = { name = xj_wardbreak value = 1 }  }
+}
+
+xj_cross_art_32 = {
+ change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 1 } } change_variable = { name = xj_delta add = 3 }  } change_variable = { name = xj_salvage add = 2 } set_variable = { name = xj_block value = 1 }
+}
+
+xj_cross_art_33 = {
+ change_variable = { name = xj_delta add = 3 } change_variable = { name = xj_power add = 2 } add_stress = 10
+}
+
+xj_cross_art_34 = {
+ change_variable = { name = xj_delta add = 1 } set_variable = { name = xj_lock value = 1 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_insight value = 1 }
+}
+
+xj_cross_art_35 = {
+ change_variable = { name = xj_delta add = 2 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  } set_variable = { name = xj_insight value = 1 }
+}
+
+xj_cross_art_36 = {
+ change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_block value = 1 } change_variable = { name = xj_power add = 2 }
+}
+
+xj_cross_art_37 = {
+ change_variable = { name = xj_delta add = 2 } if = { limit = { scope:xj_enemy = { OR = { has_trait = xj_path_shadow has_trait = xj_path_witch } } } change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_wardbreak value = 1 }  } set_variable = { name = xj_block value = 1 }
+}
+
+xj_open_hand = {
+ if = { limit = { has_trait_with_flag = xjmt_stage_4 } trigger_event = { id = xjfight.0099 }  } else_if = { limit = { has_trait = xj_path_moon } trigger_event = { id = xjfight.0101 }  } else_if = { limit = { has_trait = xj_path_frost } trigger_event = { id = xjfight.0102 }  } else_if = { limit = { has_trait = xj_path_dark } trigger_event = { id = xjfight.0103 }  } else_if = { limit = { has_trait = xj_path_solar } trigger_event = { id = xjfight.0104 }  } else_if = { limit = { has_trait = xj_path_change } trigger_event = { id = xjfight.0105 }  } else_if = { limit = { has_trait = xj_path_sun } trigger_event = { id = xjfight.0106 }  } else_if = { limit = { has_trait = xj_path_upper } trigger_event = { id = xjfight.0107 }  } else_if = { limit = { has_trait = xj_path_cold } trigger_event = { id = xjfight.0108 }  } else_if = { limit = { has_trait = xj_path_purple } trigger_event = { id = xjfight.0109 }  } else_if = { limit = { has_trait = xj_path_gold } trigger_event = { id = xjfight.0110 }  } else_if = { limit = { has_trait = xj_path_metal } trigger_event = { id = xjfight.0111 }  } else_if = { limit = { has_trait = xj_path_cinnabar } trigger_event = { id = xjfight.0112 }  } else_if = { limit = { has_trait = xj_path_wood } trigger_event = { id = xjfight.0113 }  } else_if = { limit = { has_trait = xj_path_branch } trigger_event = { id = xjfight.0114 }  } else_if = { limit = { has_trait = xj_path_sprout } trigger_event = { id = xjfight.0115 }  } else_if = { limit = { has_trait = xj_path_mountain } trigger_event = { id = xjfight.0116 }  } else_if = { limit = { has_trait = xj_path_earth } trigger_event = { id = xjfight.0117 }  } else_if = { limit = { has_trait = xj_path_wutu } trigger_event = { id = xjfight.0118 }  } else_if = { limit = { has_trait = xj_path_water } trigger_event = { id = xjfight.0119 }  } else_if = { limit = { has_trait = xj_path_weak } trigger_event = { id = xjfight.0120 }  } else_if = { limit = { has_trait = xj_path_merge } trigger_event = { id = xjfight.0121 }  } else_if = { limit = { has_trait = xj_path_creek } trigger_event = { id = xjfight.0122 }  } else_if = { limit = { has_trait = xj_path_cloud } trigger_event = { id = xjfight.0123 }  } else_if = { limit = { has_trait = xj_path_verdant } trigger_event = { id = xjfight.0124 }  } else_if = { limit = { has_trait = xj_path_fire } trigger_event = { id = xjfight.0125 }  } else_if = { limit = { has_trait = xj_path_truefire } trigger_event = { id = xjfight.0126 }  } else_if = { limit = { has_trait = xj_path_flame } trigger_event = { id = xjfight.0127 }  } else_if = { limit = { has_trait = xj_path_mystic } trigger_event = { id = xjfight.0128 }  } else_if = { limit = { has_trait = xj_path_flash } trigger_event = { id = xjfight.0129 }  } else_if = { limit = { has_trait = xj_path_thunder } trigger_event = { id = xjfight.0130 }  } else_if = { limit = { has_trait = xj_path_witch } trigger_event = { id = xjfight.0131 }  } else_if = { limit = { has_trait = xj_path_shadow } trigger_event = { id = xjfight.0132 }  } else_if = { limit = { has_trait = xj_path_jade } trigger_event = { id = xjfight.0133 }  } else_if = { limit = { has_trait = xj_path_paradox } trigger_event = { id = xjfight.0134 }  } else_if = { limit = { has_trait = xj_path_sky } trigger_event = { id = xjfight.0135 }  } else_if = { limit = { has_trait = xj_path_rainbow } trigger_event = { id = xjfight.0136 }  } else_if = { limit = { has_trait = xj_path_vault } trigger_event = { id = xjfight.0137 }  } else_if = { limit = { has_trait = xj_path_collect } trigger_event = { id = xjfight.0138 }  } else_if = { limit = { has_trait = xj_path_freegold } trigger_event = { id = xjfight.0139 }  } else_if = { limit = { has_trait = xj_path_keep } trigger_event = { id = xjfight.0140 }  } else_if = { limit = { has_trait = xj_path_reform } trigger_event = { id = xjfight.0141 }  } else_if = { limit = { has_trait = xj_path_hidden } trigger_event = { id = xjfight.0142 }  } else_if = { limit = { has_trait = xj_path_twin } trigger_event = { id = xjfight.0143 }  } else_if = { limit = { has_trait = xj_path_embers } trigger_event = { id = xjfight.0144 }  } else_if = { limit = { has_trait = xj_path_return } trigger_event = { id = xjfight.0145 }  } else_if = { limit = { has_trait = xj_path_soil } trigger_event = { id = xjfight.0146 }  } else_if = { limit = { has_trait = xj_path_clear } trigger_event = { id = xjfight.0147 }  } else_if = { limit = { has_trait = xj_path_real } trigger_event = { id = xjfight.0148 }  } else_if = { limit = { has_trait = xj_path_dawn } trigger_event = { id = xjfight.0149 }  } else_if = { limit = { has_trait = xj_path_omen } trigger_event = { id = xjfight.0150 }  } else_if = { limit = { has_trait = xj_path_flower } trigger_event = { id = xjfight.0151 }  } else_if = { limit = { has_trait = xj_path_deep } trigger_event = { id = xjfight.0152 }  } else_if = { limit = { has_trait = xj_path_lower } trigger_event = { id = xjfight.0153 }  } else_if = { limit = { has_trait = xj_path_wrath } trigger_event = { id = xjfight.0154 }  } else_if = { limit = { has_trait = xj_path_exile } trigger_event = { id = xjfight.0155 }  } else_if = { limit = { has_trait = xj_path_warden } trigger_event = { id = xjfight.0156 }  } else_if = { limit = { has_trait = xj_path_blade } trigger_event = { id = xjfight.0157 }  } else_if = { limit = { has_trait = xj_path_vitalfire } trigger_event = { id = xjfight.0158 }  } else_if = { limit = { has_trait = xj_path_river } trigger_event = { id = xjfight.0159 }  }
+}
+
+xj_use_hand = {
+ set_variable = { name = xj_aux value = 1 } if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = -4 }  } else = { change_variable = { name = xj_power add = -3 }  } if = { limit = { var:xj_peruse = 1 } xj_cross_art_1 = yes } else_if = { limit = { var:xj_peruse = 2 } xj_cross_art_2 = yes } else_if = { limit = { var:xj_peruse = 3 } xj_cross_art_3 = yes } else_if = { limit = { var:xj_peruse = 4 } xj_cross_art_4 = yes } else_if = { limit = { var:xj_peruse = 5 } xj_cross_art_5 = yes } else_if = { limit = { var:xj_peruse = 6 } xj_cross_art_6 = yes } else_if = { limit = { var:xj_peruse = 7 } xj_cross_art_7 = yes } else_if = { limit = { var:xj_peruse = 8 } xj_cross_art_8 = yes } else_if = { limit = { var:xj_peruse = 9 } xj_cross_art_9 = yes } else_if = { limit = { var:xj_peruse = 10 } xj_cross_art_10 = yes } else_if = { limit = { var:xj_peruse = 11 } xj_cross_art_11 = yes } else_if = { limit = { var:xj_peruse = 12 } xj_cross_art_12 = yes } else_if = { limit = { var:xj_peruse = 13 } xj_cross_art_13 = yes } else_if = { limit = { var:xj_peruse = 14 } xj_cross_art_14 = yes } else_if = { limit = { var:xj_peruse = 15 } xj_cross_art_15 = yes } else_if = { limit = { var:xj_peruse = 16 } xj_cross_art_16 = yes } else_if = { limit = { var:xj_peruse = 17 } xj_cross_art_17 = yes } else_if = { limit = { var:xj_peruse = 18 } xj_cross_art_18 = yes } else_if = { limit = { var:xj_peruse = 19 } xj_cross_art_19 = yes } else_if = { limit = { var:xj_peruse = 20 } xj_cross_art_20 = yes } else_if = { limit = { var:xj_peruse = 21 } xj_cross_art_21 = yes } else_if = { limit = { var:xj_peruse = 22 } xj_cross_art_22 = yes } else_if = { limit = { var:xj_peruse = 23 } xj_cross_art_23 = yes } else_if = { limit = { var:xj_peruse = 24 } xj_cross_art_24 = yes } else_if = { limit = { var:xj_peruse = 25 } xj_cross_art_25 = yes } else_if = { limit = { var:xj_peruse = 26 } xj_cross_art_26 = yes } else_if = { limit = { var:xj_peruse = 27 } xj_cross_art_27 = yes } else_if = { limit = { var:xj_peruse = 28 } xj_cross_art_28 = yes } else_if = { limit = { var:xj_peruse = 29 } xj_cross_art_29 = yes } else_if = { limit = { var:xj_peruse = 30 } xj_cross_art_30 = yes } else_if = { limit = { var:xj_peruse = 31 } xj_cross_art_31 = yes } else_if = { limit = { var:xj_peruse = 32 } xj_cross_art_32 = yes } else_if = { limit = { var:xj_peruse = 33 } xj_cross_art_33 = yes } else_if = { limit = { var:xj_peruse = 34 } xj_cross_art_34 = yes } else_if = { limit = { var:xj_peruse = 35 } xj_cross_art_35 = yes } else_if = { limit = { var:xj_peruse = 36 } xj_cross_art_36 = yes } else_if = { limit = { var:xj_peruse = 37 } xj_cross_art_37 = yes }
+}
+
+xj_take_defeat = {
+ add_character_modifier = { modifier = xj_torn_channels days = 1095 } add_stress = 19
+}
+
+xj_earn_victory = {
+ if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 3 }  } else = { change_variable = { name = xj_qi add = 3 }  } add_prestige = 18
+}
+
+xj_decide_red = {
+ xjl_account = yes
+
+ if = { limit = { xj_duel_here = yes has_character_flag = xj_red_duel } xj_score_live = yes if = { limit = { xj_duel_up = yes } scope:xj_enemy = { xj_take_defeat = yes } xj_earn_victory = yes } else_if = { limit = { xj_escaped = yes } add_character_modifier = { modifier = xj_kept_distance days = 365 } add_stress = 6 } else_if = { limit = { xj_duel_down = yes } xj_take_defeat = yes scope:xj_enemy = { xj_earn_victory = yes } } else = { add_stress = 5 scope:xj_enemy = { add_stress = 5 } }  }
+}
+
+xj_retire_duel = {
+ if = { limit = { has_variable = xjl_dispute } xjl_finish_site = yes }
+ else_if = { limit = { exists = scope:xjs_pilot exists = scope:sc_initiator exists = scope:sc_attacker exists = scope:sc_defender exists = scope:fatality exists = scope:follow_up_event exists = scope:invalidation_event } xjs_resolve = { RETREAT = yes CHASE = no } }
+ else_if = { limit = { exists = scope:xjdc_case } xjdc_back = yes }
+ else_if = { limit = { exists = scope:xjat_step exists = scope:xjat_effort exists = scope:xjat_main exists = scope:xjat_kind exists = scope:xjat_vs } xjat_decide = { YIELD = yes } }
+ else = {
+ if = { limit = { has_character_flag = xj_red_duel xj_duel_here = yes } if = { limit = { var:xj_salvage >= 2 } add_stress = 8 }  else = { xj_take_defeat = yes } } xj_duel_idle = yes
+ }
+}
+
+xj_strip_array = {
+ scope:xj_enemy = { if = { limit = { has_character_modifier = xj_ward } remove_character_modifier = xj_ward } if = { limit = { has_character_modifier = xj_aid } remove_character_modifier = xj_aid } if = { limit = { has_character_modifier = xj_lamps } remove_character_modifier = xj_lamps } if = { limit = { has_character_modifier = xj_fenced } remove_character_modifier = xj_fenced } if = { limit = { has_character_modifier = xj_canopy } remove_character_modifier = xj_canopy } if = { limit = { has_character_modifier = xj_sky_screen } remove_character_modifier = xj_sky_screen } add_character_modifier = { modifier = xj_array_down days = 365 }  }
+}
+
+xj_duel_cross = {
+ set_variable = { name = xj_delta value = 0 } if = { limit = { var:xj_stance = 1 var:xj_intent = 2 } change_variable = { name = xj_delta add = -1 }  } if = { limit = { var:xj_stance = 1 var:xj_intent = 3 } change_variable = { name = xj_delta add = 2 }  } if = { limit = { var:xj_stance = 1 var:xj_intent = 4 } change_variable = { name = xj_delta add = -2 }  } if = { limit = { var:xj_stance = 2 var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  } if = { limit = { var:xj_stance = 2 var:xj_intent = 3 } change_variable = { name = xj_delta add = -1 }  } if = { limit = { var:xj_stance = 2 var:xj_intent = 4 } change_variable = { name = xj_delta add = -1 }  } if = { limit = { var:xj_stance = 3 var:xj_intent = 1 } change_variable = { name = xj_delta add = -1 }  } if = { limit = { var:xj_stance = 3 var:xj_intent = 2 } change_variable = { name = xj_delta add = 2 }  } if = { limit = { var:xj_stance = 3 var:xj_intent = 4 } change_variable = { name = xj_delta add = 1 }  } if = { limit = { var:xj_stance = 5 var:xj_intent = 1 } change_variable = { name = xj_delta add = 1 }  } if = { limit = { var:xj_stance = 5 var:xj_intent = 3 } change_variable = { name = xj_delta add = 1 }  } if = { limit = { var:xj_stance = 5 var:xj_intent = 4 } change_variable = { name = xj_delta add = 2 }  } if = { limit = { var:xj_intent = 4 } set_variable = { name = xj_espell value = 1 } if = { limit = { scope:xj_enemy = { xj_holds_power = yes } var:xj_stance <= 2 } change_variable = { name = xj_delta add = -1 }  }  } if = { limit = { var:xj_stance = 1 var:xj_round = 1 has_character_modifier = xj_temper } change_variable = { name = xj_delta add = 1 } remove_character_modifier = xj_temper  } if = { limit = { var:xj_stance = 4 } set_variable = { name = xj_fired value = 1 } if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = -3 } set_variable = { name = xj_lock value = 1 } change_variable = { name = xj_delta add = 1 } if = { limit = { has_trait_with_flag = xjmt_stage_4 } change_variable = { name = xj_delta add = 1 }  }  } else_if = { limit = { has_trait = xj_wu_body } change_variable = { name = xj_power add = -2 } set_variable = { name = xj_block value = 1 } change_variable = { name = xj_delta add = 2 }  } else = { change_variable = { name = xj_power add = -2 } if = { limit = { xj_holds_power = yes } change_variable = { name = xj_delta add = 1 }  } if = { limit = { OR = { has_trait = xj_path_gold has_trait = xj_path_metal has_trait = xj_path_truefire has_trait = xj_path_fire has_trait = xj_path_mystic has_trait = xj_path_flash has_trait = xj_path_solar has_trait = xj_path_freegold has_trait = xj_path_wrath has_trait = xj_path_blade has_trait = xj_path_flower } } change_variable = { name = xj_delta add = 2 }  } else_if = { limit = { OR = { has_trait = xj_path_water has_trait = xj_path_creek has_trait = xj_path_weak has_trait = xj_path_witch has_trait = xj_path_thunder has_trait = xj_path_deep has_trait = xj_path_clear has_trait = xj_path_cold has_trait = xj_path_dark has_trait = xj_path_warden has_trait = xj_path_dawn has_trait = xj_path_lower } } set_variable = { name = xj_lock value = 1 } change_variable = { name = xj_delta add = 1 }  } else_if = { limit = { OR = { has_trait = xj_path_rainbow has_trait = xj_path_shadow has_trait = xj_path_jade has_trait = xj_path_change has_trait = xj_path_purple has_trait = xj_path_upper has_trait = xj_path_sky has_trait = xj_path_real has_trait = xj_path_paradox has_trait = xj_path_omen has_trait = xj_path_exile has_trait = xj_path_cloud } } change_variable = { name = xj_delta add = 1 } if = { limit = { OR = { var:xj_intent = 4 var:xj_intent = 1 } } change_variable = { name = xj_delta add = 2 }  }  } else_if = { limit = { OR = { has_trait = xj_path_earth has_trait = xj_path_mountain has_trait = xj_path_wutu has_trait = xj_path_sun has_trait = xj_path_verdant has_trait = xj_path_river has_trait = xj_path_flame has_trait = xj_path_soil has_trait = xj_path_vault has_trait = xj_path_return has_trait = xj_path_twin } } set_variable = { name = xj_block value = 1 } change_variable = { name = xj_delta add = 1 }  } else_if = { limit = { OR = { has_trait = xj_path_moon has_trait = xj_path_frost has_trait = xj_path_wood has_trait = xj_path_sprout has_trait = xj_path_branch has_trait = xj_path_keep has_trait = xj_path_reform has_trait = xj_path_hidden has_trait = xj_path_merge has_trait = xj_path_collect has_trait = xj_path_embers has_trait = xj_path_cinnabar has_trait = xj_path_vitalfire } } change_variable = { name = xj_delta add = 1 } change_variable = { name = xj_power add = 1 } change_variable = { name = xj_qi add = 1 }  }  }  } if = { limit = { var:xj_stance = 5 } set_variable = { name = xj_ringaid value = 1 }  } if = { limit = { var:xj_stance = 6 } xj_use_hand = yes  if = { limit = { xjgs_path = yes var:xjgs_hand ?= 1 } change_variable = { name = xj_delta add = 1 } } } if = { limit = { var:xj_intent = 4 } if = { limit = { scope:xj_enemy = { xj_is_monk = yes } } change_variable = { name = xj_esupply add = -3 }  } else = { change_variable = { name = xj_esupply add = -2 }  }  } if = { limit = { var:xj_intent = 5 } set_variable = { name = xj_eart value = 1 } change_variable = { name = xj_esupply add = -3 } if = { limit = { var:xj_stance = 3 } change_variable = { name = xj_delta add = 1 } set_variable = { name = xj_wardbreak value = 1 }  } else_if = { limit = { var:xj_stance = 5 } change_variable = { name = xj_delta add = 2 } set_variable = { name = xj_wardbreak value = 1 }  } else_if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -3 }  } else_if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -1 }  } else_if = { limit = { var:xj_stance = 4 } change_variable = { name = xj_delta add = -1 }  } else_if = { limit = { var:xj_stance = 6 } change_variable = { name = xj_delta add = -1 }  }  } if = { limit = { var:xj_stance = 3 xj_counterable = yes } set_variable = { name = xj_wardbreak value = 1 }  } if = { limit = { var:xj_stance = 2 var:xj_intent = 1 } change_variable = { name = xj_salvage add = 1 }  } if = { limit = { var:xj_stance = 5 } change_variable = { name = xj_salvage add = 2 }  } if = { limit = { var:xj_stance = 4 xj_edge_enemy = yes } change_variable = { name = xj_delta add = 1 }  } if = { limit = { var:xj_stance = 4 xj_weak_enemy = yes } change_variable = { name = xj_delta add = -1 }  } if = { limit = { var:xj_intent = 4 xj_weak_enemy = yes var:xj_stance <= 2 } change_variable = { name = xj_delta add = -1 }  } if = { limit = { var:xj_stance = 7 } set_variable = { name = xj_salvage value = 2 } set_variable = { name = xj_fold value = 1 } change_variable = { name = xj_delta add = -1 }  } xj_sword_turn = yes xjwf_exchange = yes xjd_resolve_mine = yes xjd_resolve_other = yes xjl_duel_domain = yes set_variable = { name = xj_mark value = var:xj_intent } xjd_injury = yes change_variable = { name = xj_score add = var:xj_delta } change_variable = { name = xj_round add = 1 }
+}
+
+xj_duel_turn = {
+ if = { limit = { exists = scope:xjdc_case xj_duel_here = no } xjdc_idle = yes }
+ else_if = { limit = { exists = scope:xjat_step OR = { xj_duel_here = no xjat_pair_live = no } } xjat_close_pair = yes xjat_dismiss = yes }
+ else_if = {
+  limit = { has_variable = xj_stance }
+  xj_duel_cross = yes if = { limit = { var:xj_round <= 3 } xj_tell_move = yes xj_read_open = yes trigger_event = { id = xjfight.0001 }  } 
+  else_if = { limit = { exists = scope:xjs_pilot exists = scope:sc_initiator exists = scope:sc_attacker exists = scope:sc_defender exists = scope:fatality exists = scope:follow_up_event exists = scope:invalidation_event } trigger_event = { id = xjs.0002 } }
+  else_if = { limit = { has_variable = xjl_dispute } xjl_resolve = yes }
+  else_if = { limit = { exists = scope:xjdc_case } xjdc_resolve = yes }
+  else_if = { limit = { exists = scope:xjat_step exists = scope:xjat_effort exists = scope:xjat_main exists = scope:xjat_kind exists = scope:xjat_vs } xjat_decide = { YIELD = no } }
+  else = { if = { limit = { has_character_flag = xj_red_duel } trigger_event = { id = xjfight.0008 }  } else = { trigger_event = { id = xjfight.0002 }  } }
+ }
+}
+
+xj_weigh_field = {
+ if = { limit = { has_character_modifier = xj_fieldedge } remove_character_modifier = xj_fieldedge } if = { limit = { has_character_modifier = xj_skyweight } remove_character_modifier = xj_skyweight } if = { limit = { has_character_modifier = xj_highbank } remove_character_modifier = xj_highbank } if = { limit = { has_character_modifier = xj_press_heaven } remove_character_modifier = xj_press_heaven } if = { limit = { has_character_modifier = xj_press_purple } remove_character_modifier = xj_press_purple } if = { limit = { has_character_modifier = xj_press_peak } remove_character_modifier = xj_press_peak } if = { limit = { has_character_modifier = xj_holdfield } remove_character_modifier = xj_holdfield } if = { limit = { has_character_modifier = xj_astral_guard } remove_character_modifier = xj_astral_guard } if = { limit = { xj_rank >= 5 } add_character_modifier = { modifier = xj_astral_guard days = 90 }  } else_if = { limit = { scope:xj_enemy = { xj_rank < 5 } } set_variable = { name = xj_lead_gap value = xj_field_rank days = 90 } change_variable = { name = xj_lead_gap subtract = scope:xj_enemy.xj_field_rank } if = { limit = { var:xj_lead_gap >= 3 } add_character_modifier = { modifier = xj_press_heaven days = 90 }  } else_if = { limit = { var:xj_lead_gap >= 2 } add_character_modifier = { modifier = xj_skyweight days = 90 }  } else_if = { limit = { var:xj_lead_gap = 1 xj_field_rank = 4 } add_character_modifier = { modifier = xj_press_purple days = 90 }  } else_if = { limit = { var:xj_lead_gap = 1 } add_character_modifier = { modifier = xj_highbank days = 90 }  } else_if = { limit = { var:xj_lead_gap = -1 xj_defense_help = yes } add_character_modifier = { modifier = xj_holdfield days = 90 }  } else_if = { limit = { var:xj_lead_gap = 0 xj_field_rank = 4 xj_tactics_step >= 5 scope:xj_enemy = { xj_tactics_step < 5 } } add_character_modifier = { modifier = xj_press_peak days = 90 }  } else_if = { limit = { var:xj_lead_gap = 0 xj_tactics_step > scope:xj_enemy.xj_tactics_step } add_character_modifier = { modifier = xj_fieldedge days = 90 }  }  }
+}
+
+xj_field_spells = {
+ if = { limit = { xj_field_pair = yes } if = { limit = { xj_is_counter = yes scope:xj_enemy = { NOT = { has_character_modifier = xj_curbed } } } scope:xj_enemy = { add_character_modifier = { modifier = xj_curbed days = 90 }  }  } if = { limit = { xj_field_spirit = yes } if = { limit = { xj_is_monk = yes } add_character_modifier = { modifier = xj_bell days = 90 }  } else_if = { limit = { OR = { has_trait = xj_path_gold has_trait = xj_path_metal has_trait = xj_path_truefire has_trait = xj_path_fire has_trait = xj_path_mystic has_trait = xj_path_flash has_trait = xj_path_solar has_trait = xj_path_freegold has_trait = xj_path_wrath has_trait = xj_path_blade has_trait = xj_path_flower } } add_character_modifier = { modifier = xj_cleave days = 90 }  } else_if = { limit = { OR = { has_trait = xj_path_water has_trait = xj_path_creek has_trait = xj_path_weak has_trait = xj_path_witch has_trait = xj_path_thunder has_trait = xj_path_deep has_trait = xj_path_clear has_trait = xj_path_cold has_trait = xj_path_dark has_trait = xj_path_warden has_trait = xj_path_dawn has_trait = xj_path_lower } } add_character_modifier = { modifier = xj_eddy days = 90 } if = { limit = { scope:xj_enemy = { xj_defense_help = no NOT = { has_character_modifier = xj_drum_loss } } } scope:xj_enemy = { add_character_modifier = { modifier = xj_drum_loss days = 90 }  }  }  } else_if = { limit = { OR = { has_trait = xj_path_rainbow has_trait = xj_path_shadow has_trait = xj_path_jade has_trait = xj_path_change has_trait = xj_path_purple has_trait = xj_path_upper has_trait = xj_path_sky has_trait = xj_path_real has_trait = xj_path_paradox has_trait = xj_path_omen has_trait = xj_path_exile has_trait = xj_path_cloud } } add_character_modifier = { modifier = xj_mirror days = 90 } if = { limit = { scope:xj_enemy = { OR = { has_character_modifier = xj_spear_line has_character_modifier = xj_spur_line has_character_modifier = xj_cover_line xj_field_cast = yes } } } add_character_modifier = { modifier = xj_rebound days = 90 }  }  } else_if = { limit = { OR = { has_trait = xj_path_earth has_trait = xj_path_mountain has_trait = xj_path_wutu has_trait = xj_path_sun has_trait = xj_path_verdant has_trait = xj_path_river has_trait = xj_path_flame has_trait = xj_path_soil has_trait = xj_path_vault has_trait = xj_path_return has_trait = xj_path_twin } } add_character_modifier = { modifier = xj_rampart days = 90 }  } else_if = { limit = { OR = { has_trait = xj_path_moon has_trait = xj_path_frost has_trait = xj_path_wood has_trait = xj_path_sprout has_trait = xj_path_branch has_trait = xj_path_keep has_trait = xj_path_reform has_trait = xj_path_hidden has_trait = xj_path_merge has_trait = xj_path_collect has_trait = xj_path_embers has_trait = xj_path_cinnabar has_trait = xj_path_vitalfire } } add_character_modifier = { modifier = xj_recover days = 90 } add_character_modifier = { modifier = xj_restore_line days = 90 } add_stress = -4  }  }  }
+}
+
+xj_arrange_host = {
+ if = { limit = { exists = side_commander exists = enemy_side.side_commander } enemy_side.side_commander = { save_scope_as = xj_enemy }
+ side_commander = {
+  xj_init = yes
+  xj_weigh_field = yes
+  if = { limit = { has_character_modifier = xj_support_adept } remove_character_modifier = xj_support_adept } if = { limit = { has_character_modifier = xj_support_real } remove_character_modifier = xj_support_real } 
+  if = {
+   limit = { xj_field_pair = yes }
+   if = { limit = { prev = { any_side_knight = { NOT = { this = prev.side_commander } xj_rank < 5 xj_field_rank >= 4 is_alive = yes } } } add_character_modifier = { modifier = xj_support_real days = 90 }  } else_if = { limit = { prev = { any_side_knight = { NOT = { this = prev.side_commander } xj_rank < 5 xj_field_rank >= 3 is_alive = yes } } } add_character_modifier = { modifier = xj_support_adept days = 90 }  } 
+   if = {
+    limit = { NOT = { has_character_flag = xj_seen_front } }
+    xj_at_field = yes
+   }
+  }
+ }if = {
+  limit = { side_commander = { OR = { has_character_modifier = xj_cover_line has_character_modifier = xj_canopy has_character_modifier = xj_rampart has_character_modifier = xj_bell } } }
+  every_side_knight = {
+   limit = { xj_rank < 5 NOT = { has_character_modifier = xj_bathed } }
+   add_character_modifier = { modifier = xj_bathed days = 90 } 
+  }
+ }
+ if = {
+  limit = { side_commander = { OR = { has_character_modifier = xj_spur_line has_character_modifier = xj_spear_line } } }
+  side_commander = { save_scope_as = xj_field_caster }
+  enemy_side = {
+   every_side_knight = {
+    limit = { xj_field_rank < scope:xj_field_caster.xj_field_rank xj_defense_help = no NOT = { has_character_modifier = xj_drowned } }
+    add_character_modifier = { modifier = xj_drowned days = 90 } 
+   }
+  }
+ } }
+}
+
+xj_copy_return = {
+ set_variable = { name = xj_last_side value = scope:xj_record.var:xj_last_side days = 3650 } set_variable = { name = xj_last_self value = scope:xj_record.var:xj_last_self days = 3650 } set_variable = { name = xj_last_foe value = scope:xj_record.var:xj_last_foe days = 3650 } set_variable = { name = xj_last_magic value = scope:xj_record.var:xj_last_magic days = 3650 } set_variable = { name = xj_last_help value = scope:xj_record.var:xj_last_help days = 3650 } set_variable = { name = xj_last_ward value = scope:xj_record.var:xj_last_ward days = 3650 } set_variable = { name = xj_last_edge value = scope:xj_record.var:xj_last_edge days = 3650 } set_variable = { name = xj_last_formation value = scope:xj_record.var:xj_last_formation days = 3650 } set_variable = { name = xj_last_blade value = scope:xj_record.var:xj_last_blade days = 3650 } set_variable = { name = xj_last_commander value = scope:xj_record days = 3650 } set_variable = { name = xj_last_opposite value = scope:xj_opp days = 3650 }
+}
+
+xj_save_return = {
+ set_variable = { name = xj_last_self value = xj_field_rank days = 3650 } set_variable = { name = xj_last_foe value = scope:xj_opp.xj_field_rank days = 3650 } set_variable = { name = xj_last_magic value = 0 days = 3650 } set_variable = { name = xj_last_help value = 0 days = 3650 } set_variable = { name = xj_last_ward value = 0 days = 3650 } set_variable = { name = xj_last_edge value = 0 days = 3650 } set_variable = { name = xj_last_formation value = 0 days = 3650 } set_variable = { name = xj_last_blade value = 0 days = 3650 } if = { limit = { has_character_modifier = xj_cleave } set_variable = { name = xj_last_magic value = 1 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_eddy } set_variable = { name = xj_last_magic value = 2 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_mirror } set_variable = { name = xj_last_magic value = 3 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_rampart } set_variable = { name = xj_last_magic value = 4 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_recover } set_variable = { name = xj_last_magic value = 5 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_bell } set_variable = { name = xj_last_magic value = 6 days = 3650 }  } if = { limit = { has_character_modifier = xj_support_real } set_variable = { name = xj_last_help value = 10 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_support_adept } set_variable = { name = xj_last_help value = 3 days = 3650 }  } if = { limit = { has_character_modifier = xj_curbed } set_variable = { name = xj_last_ward value = 1 days = 3650 }  } if = { limit = { scope:xj_opp = { has_character_modifier = xj_curbed } } set_variable = { name = xj_last_edge value = 1 days = 3650 }  } if = { limit = { has_character_modifier = xj_spear_line } set_variable = { name = xj_last_formation value = 1 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_cover_line } set_variable = { name = xj_last_formation value = 2 days = 3650 }  } else_if = { limit = { has_character_modifier = xj_spur_line } set_variable = { name = xj_last_formation value = 3 days = 3650 }  } set_variable = { name = xj_last_blade value = 0 days = 3650 } if = { limit = { has_character_modifier = xj_blade_point } change_variable = { name = xj_last_blade add = 2 }  } if = { limit = { has_character_modifier = xj_blade_sunder } change_variable = { name = xj_last_blade add = 6 }  } if = { limit = { has_character_modifier = xj_blade_rain } change_variable = { name = xj_last_blade add = 4 }  } if = { limit = { has_character_modifier = xj_blade_cleave } change_variable = { name = xj_last_blade add = 3 }  } set_variable = { name = xj_last_commander value = this days = 3650 } set_variable = { name = xj_last_opposite value = scope:xj_opp days = 3650 }
+}
+
+xj_war_record = {
+ if = { limit = { exists = side_commander exists = enemy_side.side_commander } enemy_side.side_commander = { save_scope_as = xj_opp } side_commander = { save_scope_as = xj_record set_variable = { name = xj_last_side value = $RESULT$ days = 3650 } xj_save_return = yes } side_primary_participant ?= { if = { limit = { is_ai = no NOT = { this = scope:xj_record } } xj_copy_return = yes }  }  }
+}
+
+xj_war_muster = {
+ xj_init = yes if = { limit = { xj_earthbound = yes NOT = { has_character_flag = xj_called_army } OR = { xj_can_break = yes xj_defense_help = yes } } add_character_flag = { flag = xj_called_army days = 365 } if = { limit = { is_ai = no } trigger_event = { id = xjfight.0005 }  } else = { if = { limit = { xj_defense_help = yes } add_character_modifier = { modifier = xj_fenced days = 154 }  }  } }
+}
+
+xj_ready_field = {
+ xj_init = yes xj_weigh_field = yes if = { limit = { xj_covered_arms = yes } add_character_modifier = { modifier = xj_canopy days = 90 }  }
+}
+
+xj_battle_cast = {
+ if = { limit = { xj_field_pair = yes xj_field_cast = yes } if = { limit = { var:xj_tactic ?= 1 } add_character_modifier = { modifier = xj_spear_line days = 90 }  } else_if = { limit = { var:xj_tactic ?= 2 } add_character_modifier = { modifier = xj_cover_line days = 90 }  } else_if = { limit = { var:xj_tactic ?= 3 xj_has_reaction = yes } add_character_modifier = { modifier = xj_spur_line days = 90 }  } else_if = { limit = { OR = { xj_outweighed = yes xj_defense_help = yes xj_is_monk = yes } } add_character_modifier = { modifier = xj_cover_line days = 90 }  } else_if = { limit = { xj_has_reaction = yes xj_is_counter = yes } add_character_modifier = { modifier = xj_spur_line days = 90 }  } else = { add_character_modifier = { modifier = xj_spear_line days = 90 }  } xj_field_spells = yes if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = -3 }  } else = { change_variable = { name = xj_power add = -2 }  } add_character_modifier = { modifier = xj_entered_field days = 182 }  }
+}
+
+xj_at_field = {
+ xj_ready_field = yes xj_command_swords = yes xj_battle_cast = yes add_character_flag = { flag = xj_seen_front days = 90 }
+}
+
+xj_leave_field = {
+ remove_character_flag = xj_seen_front if = { limit = { has_character_modifier = xj_fieldedge } remove_character_modifier = xj_fieldedge } if = { limit = { has_character_modifier = xj_skyweight } remove_character_modifier = xj_skyweight } if = { limit = { has_character_modifier = xj_highbank } remove_character_modifier = xj_highbank } if = { limit = { has_character_modifier = xj_press_heaven } remove_character_modifier = xj_press_heaven } if = { limit = { has_character_modifier = xj_press_purple } remove_character_modifier = xj_press_purple } if = { limit = { has_character_modifier = xj_press_peak } remove_character_modifier = xj_press_peak } if = { limit = { has_character_modifier = xj_holdfield } remove_character_modifier = xj_holdfield } if = { limit = { has_character_modifier = xj_astral_guard } remove_character_modifier = xj_astral_guard } if = { limit = { has_character_modifier = xj_cleave } remove_character_modifier = xj_cleave } if = { limit = { has_character_modifier = xj_eddy } remove_character_modifier = xj_eddy } if = { limit = { has_character_modifier = xj_mirror } remove_character_modifier = xj_mirror } if = { limit = { has_character_modifier = xj_rampart } remove_character_modifier = xj_rampart } if = { limit = { has_character_modifier = xj_recover } remove_character_modifier = xj_recover } if = { limit = { has_character_modifier = xj_bell } remove_character_modifier = xj_bell } if = { limit = { has_character_modifier = xj_rebound } remove_character_modifier = xj_rebound } if = { limit = { has_character_modifier = xj_restore_line } remove_character_modifier = xj_restore_line } if = { limit = { has_character_modifier = xj_curbed } remove_character_modifier = xj_curbed } if = { limit = { has_character_modifier = xj_drum_loss } remove_character_modifier = xj_drum_loss } if = { limit = { has_character_modifier = xj_blade_point } remove_character_modifier = xj_blade_point } if = { limit = { has_character_modifier = xj_blade_sunder } remove_character_modifier = xj_blade_sunder } if = { limit = { has_character_modifier = xj_blade_rain } remove_character_modifier = xj_blade_rain } if = { limit = { has_character_modifier = xj_blade_cleave } remove_character_modifier = xj_blade_cleave } if = { limit = { has_character_modifier = xj_blade_shock } remove_character_modifier = xj_blade_shock } if = { limit = { has_character_modifier = xj_support_real } remove_character_modifier = xj_support_real } if = { limit = { has_character_modifier = xj_support_adept } remove_character_modifier = xj_support_adept } if = { limit = { has_character_modifier = xj_spear_line } remove_character_modifier = xj_spear_line } if = { limit = { has_character_modifier = xj_cover_line } remove_character_modifier = xj_cover_line } if = { limit = { has_character_modifier = xj_spur_line } remove_character_modifier = xj_spur_line } if = { limit = { has_character_modifier = xj_canopy } remove_character_modifier = xj_canopy }
+}
+
+xj_fold_banners = {
+ if = { limit = { has_character_modifier = xj_bathed } remove_character_modifier = xj_bathed } if = { limit = { has_character_modifier = xj_drowned } remove_character_modifier = xj_drowned }
+}

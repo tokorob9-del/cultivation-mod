@@ -1,0 +1,94 @@
+﻿# 【推演补写】萧复开局自有旧符。仅新局置入，不在换代、战败或遗失时补发。
+xjw_heirloom = {
+ if = {
+  limit = {
+   this = character:xj_1715 xjw_blood = yes has_title = title:c_nf_xj_xiaofu
+   NOT = { has_global_variable = xjw_token }
+  }
+  save_scope_as = xjw_first
+  create_artifact = {
+   type = xj_jade name = xjw_token_name description = xjw_token_desc
+   visuals = xj_vessel_jade template = xj_study_template
+   modifier = xj_keepsake
+   wealth = 22 quality = 45 decaying = no
+   history = { type = created actor = scope:xjw_first recipient = scope:xjw_first location = scope:xjw_first.location }
+   save_scope_as = xjw_original_token
+  }
+  scope:xjw_original_token ?= {
+   set_variable = xjw_wu_token
+   set_global_variable = { name = xjw_token value = this }
+  }
+ }
+}
+xjw_duke = {
+ if = { limit = { NOT = { exists = title:d_xj_wufu.holder } }
+  save_scope_as = xjw_prefect
+  create_title_and_vassal_change = { type = created save_scope_as = xjw_patent add_claim_on_loss = no }
+  title:d_xj_wufu = { change_title_holder = { holder = scope:xjw_prefect change = scope:xjw_patent } }
+  resolve_title_and_vassal_change = scope:xjw_patent
+ }
+ if = { limit = { has_title = title:d_xj_wufu } set_primary_title_to = title:d_xj_wufu }
+}
+xjw_jurisdiction = {
+ if = { limit = { xjw_seal_open = yes }
+  xjw_duke = yes
+  if = { limit = { has_title = title:d_xj_wufu liege ?= { has_title = title:k_xj_changhuai } }
+   title:d_xj_wufu = {
+    set_title_name = xjw_vassal_name
+    set_variable = { name = xjw_extra_dues value = 1 years = 20 }
+   }
+   change_influence = -100
+   add_prestige = 250
+   set_global_variable = { name = xjw_rebuilt value = 1 }
+   add_character_modifier = { modifier = xjw_tribute years = 20 }
+  }
+ }
+}
+xjw_restore = {
+ if = { limit = {
+  is_independent_ruler = yes xjw_covets_return = yes
+  xjw_person = yes xjw_credential = yes xjw_in_shu = yes xjw_territory = yes
+  highest_held_title_tier < tier_kingdom
+ }
+ save_scope_as = xjw_king
+ create_title_and_vassal_change = { type = created save_scope_as = xjw_invest add_claim_on_loss = no }
+ title:k_xj_wu = { change_title_holder = { holder = scope:xjw_king change = scope:xjw_invest } }
+ resolve_title_and_vassal_change = scope:xjw_invest
+ if = { limit = { has_title = title:k_xj_wu }
+  set_primary_title_to = title:k_xj_wu
+  set_global_variable = { name = xjw_rebuilt value = 2 }
+  add_prestige = 500
+  remove_character_flag = xjw_war
+  remove_character_flag = xjw_banner
+ }
+ }
+}
+xjw_unfurl = {
+ if = { limit = { xjw_rise_open = yes }
+  if = { limit = { is_independent_ruler = yes }
+   xjw_restore = yes
+   if = { limit = { has_title = title:k_xj_wu } change_influence = -150 }
+  }
+  else = {
+   add_character_flag = { flag = xjw_banner days = 1 }
+   liege = { save_scope_as = xjw_peak }
+   start_war = { casus_belli = xjw_independence_cb target = scope:xjw_peak }
+   remove_character_flag = xjw_banner
+  }
+ }
+}
+xjw_lose = {
+ remove_character_flag = xjw_war
+ remove_character_flag = xjw_banner
+ add_character_flag = { flag = xjw_interdict years = 10 }
+ add_character_modifier = { modifier = xjw_censure years = 10 }
+}
+xjw_submit = {
+ create_title_and_vassal_change = { type = swear_fealty save_scope_as = xjw_submit_change }
+ scope:recipient = {
+  change_liege = { liege = scope:puppet_or_actor change = scope:xjw_submit_change }
+  add_opinion = { modifier = became_vassal target = scope:puppet_or_actor opinion = 10 }
+ }
+ resolve_title_and_vassal_change = scope:xjw_submit_change
+ custom_tooltip = xjw_offer_terms
+}

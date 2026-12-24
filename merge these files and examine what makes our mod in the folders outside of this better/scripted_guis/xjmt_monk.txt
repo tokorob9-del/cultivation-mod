@@ -1,0 +1,170 @@
+﻿xjmt_show = { scope = character is_shown = { is_ai = no xj_is_monk = yes } }
+xjmt_old = { scope = character is_shown = { xjgs_path = yes } }
+xjmt_now = { scope = character is_shown = { xjfs_current = yes } }
+xjmt_open = { scope = character is_shown = { xjgs_proven = no } }
+xjmt_form = { scope = character is_shown = { xjgs_proven = yes } }
+xjmt_lost = { scope = character is_shown = { xjmt_unassigned = yes } }
+xjmt_seven = { scope = character is_shown = { xjfs_seven = yes } }
+xjmt_south = { scope = character is_shown = { xjfs_south = yes } }
+xjmt_safe = { scope = character is_shown = { xjgs_safe = yes } }
+xjmt_s1 = { scope = character is_shown = { has_trait_with_flag = xjmt_stage_1 } }
+xjmt_s2 = { scope = character is_shown = { has_trait_with_flag = xjmt_stage_2 } }
+xjmt_s3 = { scope = character is_shown = { has_trait_with_flag = xjmt_stage_3 } }
+xjmt_s4 = { scope = character is_shown = { has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } }
+xjmt_s5 = { scope = character is_shown = { has_trait_with_flag = xjmt_form } }
+xjmt_l_lotus = { scope = character is_shown = { faith = faith:xj_line_lotus } }
+xjmt_l_precept = { scope = character is_shown = { faith = faith:xj_line_precept } }
+xjmt_l_wrath = { scope = character is_shown = { faith = faith:xj_line_wrath } }
+xjmt_l_desire = { scope = character is_shown = { faith = faith:xj_line_desire } }
+xjmt_l_void = { scope = character is_shown = { faith = faith:xj_line_void } }
+xjmt_l_mercy = { scope = character is_shown = { faith = faith:xj_line_mercy } }
+xjmt_l_mu = { scope = character is_shown = { faith = faith:xj_line_mu } }
+xjmt_l_konghai = { scope = character is_shown = { faith = faith:xj_line_konghai } }
+xjmt_l_liao = { scope = character is_shown = { faith = faith:xj_line_liao } }
+xjmt_alive = { scope = character is_shown = { is_alive = yes xj_is_monk = yes } }
+xjmt_bond = { scope = character is_shown = { has_character_flag = xjgs_bond } }
+xjmt_watch = { scope = character is_shown = { is_alive = yes xj_is_monk = yes NOT = { has_variable = xjmt_line } } }
+xjmt_group0 = { scope = character is_shown = { OR = { NOT = { has_variable = xjmt_group } var:xjmt_group ?= 0 } } }
+xjmt_group1 = { scope = character is_shown = { var:xjmt_group ?= 1 } }
+xjmt_group2 = { scope = character is_shown = { var:xjmt_group ?= 2 } }
+xjmt_facet0 = { scope = character is_shown = { OR = { NOT = { has_variable = xjmt_facet } var:xjmt_facet ?= 0 } } }
+xjmt_facet1 = { scope = character is_shown = { var:xjmt_facet ?= 1 } }
+xjmt_facet2 = { scope = character is_shown = { var:xjmt_facet ?= 2 } }
+xjmt_facet3 = { scope = character is_shown = { var:xjmt_facet ?= 3 } }
+xjmt_facet4 = { scope = character is_shown = { var:xjmt_facet ?= 4 } }
+xjmt_facet5 = { scope = character is_shown = { var:xjmt_facet ?= 5 } }
+xjmt_has_kin = { scope = character is_shown = { has_variable_list = xjmt_kin variable_list_size = { name = xjmt_kin value > 0 } } }
+xjmt_has_rows = { scope = character is_shown = { has_variable_list = xjmt_rows variable_list_size = { name = xjmt_rows value > 0 } } }
+xjmt_ready_first = { scope = character is_shown = { xj_is_monk = yes trigger_if = { limit = { xjgs_path = yes } xjgs_safe = yes } } }
+xjmt_ready_fix = { scope = character is_shown = { xj_is_monk = yes xjmt_unclear = yes } }
+xjmt_ready_pilgrimage = { scope = character is_shown = { xjgs_meditate = yes xjgs_proven = no } }
+xjmt_ready_elder = { scope = character is_shown = { xjfs_junior = yes } }
+xjmt_ready_moment = { scope = character is_shown = { xjfs_junior = yes } }
+xjmt_ready_vows = { scope = character is_shown = { xjfs_current = yes xjgs_proven = no } }
+xjmt_ready_image = { scope = character is_shown = { xjfs_seven = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } }
+xjmt_ready_southern = { scope = character is_shown = { xjfs_south = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } }
+xjmt_ready_life = { scope = character is_shown = { xjbt_current = yes } }
+xjmt_ready_decree = { scope = character is_shown = { xjmt_still = yes } }
+xjmt_ready_choose = { scope = character is_shown = { xjgs_focus = yes } }
+xjmt_ready_self = { scope = character is_shown = { xjgs_last = yes xjgs_special = no xjmp_vow_open = yes } }
+xjmt_ready_go2 = { scope = character is_shown = { xjgs_first = yes } }
+xjmt_ready_go4 = { scope = character is_shown = { xjgs_second = yes } }
+xjmt_handover = { scope = character is_shown = { xjgs_proven = yes xjmt_still = no } }
+xjmt_reach = { scope = character is_shown = { xjmt_still = yes } }
+xjmt_site = { scope = character is_shown = { age >= 12 xjgs_proven = no xjmt_unassigned = no } }
+xjmt_temple = { scope = character is_shown = { is_landed = yes has_government = xj_abbey_government } }
+xjmt_oldsite = { scope = character is_shown = { OR = { xjgd_manual = yes xjgd_owner = yes } } }
+xjmt_hall_lianhua = { scope = character is_shown = { is_landed = yes has_title = title:c_xj_lianhua } }
+xjmt_hall_helin = { scope = character is_shown = { is_landed = yes has_title = title:c_xj_helin } }
+xjmt_hall_newag = { scope = character is_shown = { is_landed = yes has_title = title:c_xj_newag } }
+xjmt_hall_konghai = { scope = character is_shown = { is_landed = yes has_title = title:c_xj_konghai } }
+xjmt_landed = { scope = character is_shown = { is_landed = yes } }
+xjmt_light = { scope = character is_shown = { xjfs_current = yes has_character_flag = xj_land } }
+xjmt_find = { scope = character is_shown = { xjfs_current = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no NOT = { has_character_flag = xj_land } } }
+xjmt_chosen = { scope = character is_shown = { has_variable = xjgs_hand } }
+xjmt_pedestal_vow = { scope = character is_shown = { xjmp_vow_open = yes } }
+xjmt_pedestal_grove = { scope = character is_shown = { xjmp_grove_open = yes } }
+xjmt_junior_lamp = { scope = character is_shown = { has_trait_with_flag = xjmt_stage_4 xjgs_proven = no xjfs_seven = yes xjgd_owner = yes } }
+xjmt_archive_old = { scope = character is_shown = { has_variable_list = xjmt_arc_old variable_list_size = { name = xjmt_arc_old value > 0 } } }
+xjmt_archive_new = { scope = character is_shown = { has_variable_list = xjmt_arc_new variable_list_size = { name = xjmt_arc_new value > 0 } } }
+xjmt_archive_ground = { scope = character is_shown = { has_variable_list = xjmt_arc_ground variable_list_size = { name = xjmt_arc_ground value > 0 } } }
+xjmt_archive_relay = { scope = character is_shown = { has_variable_list = xjmt_arc_relay variable_list_size = { name = xjmt_arc_relay value > 0 } } }
+xjmt_taken_lotus = { scope = character is_shown = { var:xjmt_lord_lotus ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_lotus } } }
+xjmt_taken_precept = { scope = character is_shown = { var:xjmt_lord_precept ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_precept } } }
+xjmt_taken_wrath = { scope = character is_shown = { var:xjmt_lord_wrath ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_wrath } } }
+xjmt_taken_desire = { scope = character is_shown = { var:xjmt_lord_desire ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_desire } } }
+xjmt_taken_void = { scope = character is_shown = { var:xjmt_lord_void ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_void } } }
+xjmt_taken_mercy = { scope = character is_shown = { var:xjmt_lord_mercy ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_mercy } } }
+xjmt_taken_mu = { scope = character is_shown = { var:xjmt_lord_mu ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_mu } } }
+xjmt_taken_konghai = { scope = character is_shown = { var:xjmt_lord_konghai ?= { is_alive = yes has_trait = xjfs_form faith = faith:xj_line_konghai } } }
+xjmt_record_old = { scope = character is_shown = { is_alive = yes xj_is_monk = yes xjgs_proven = yes xjgs_path = yes } }
+xjmt_record_new = { scope = character is_shown = { is_alive = yes xj_is_monk = yes xjgs_proven = yes xjgs_path = no } }
+xjmt_record_relay = { scope = character is_shown = { is_alive = yes xj_is_monk = yes xjgs_proven = no var:xjmt_teacher ?= { is_alive = yes xjgs_proven = yes } } }
+xjmt_read = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { xjmt_roll = yes }
+}
+xjmt_reset = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_group value = 0 } set_variable = { name = xjmt_facet value = 0 } xjmt_roll = yes }
+}
+xjmt_set_group0 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_group value = 0 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_group1 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_group value = 1 } if = { limit = { var:xjmt_facet ?= 3 } set_variable = { name = xjmt_facet value = 0 } } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_group2 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_group value = 2 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_facet0 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_facet value = 0 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_facet1 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_facet value = 1 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_facet2 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_facet value = 2 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_facet3 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_facet value = 3 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_facet4 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_facet value = 4 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_set_facet5 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { set_variable = { name = xjmt_facet value = 5 } if = { limit = { has_variable_list = xjmt_all } xjmt_resort = yes } else = { xjmt_roll = yes } }
+}
+xjmt_delegate = { scope = character saved_scopes = { xjmt_pick_one } is_valid = { is_ai = no is_alive = yes is_ruler = yes xjmt_still = yes
+  scope:xjmt_pick_one ?= { is_alive = yes is_imprisoned = no is_incapable = no xjgs_proven = no xj_is_monk = yes this != root faith = root.faith age >= 12 NOT = { is_at_war_with = root } } }
+ effect = { set_variable = { name = xjmt_focus value = scope:xjmt_pick_one } trigger_event = { id = xjmt.0010 } }
+}
+xjmt_act_first = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes trigger_if = { limit = { xjgs_path = yes } xjgs_safe = yes } }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0120 } }
+}
+xjmt_act_fix = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes xjmt_unclear = yes }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0120 } }
+}
+xjmt_act_pilgrimage = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjgs_meditate = yes xjgs_proven = no }
+ effect = { xj_init = yes trigger_event = { id = xjgs.0006 } }
+}
+xjmt_act_elder = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjfs_junior = yes }
+ effect = { xj_init = yes trigger_event = { id = xjfs.0002 } }
+}
+xjmt_act_moment = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjfs_junior = yes }
+ effect = { xj_init = yes trigger_event = { id = xjfs.0005 } }
+}
+xjmt_act_vows = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjfs_current = yes xjgs_proven = no }
+ effect = { xj_init = yes trigger_event = { id = xjfs.0003 } }
+}
+xjmt_act_image = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjfs_seven = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no }
+ effect = { xj_init = yes trigger_event = { id = xjfs.0004 } }
+}
+xjmt_act_southern = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjfs_south = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no }
+ effect = { xj_init = yes trigger_event = { id = xjmt.0011 } }
+}
+xjmt_act_life = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjbt_current = yes }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0122 } }
+}
+xjmt_act_decree = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjmt_still = yes }
+ effect = { xj_init = yes trigger_event = { id = xjmt.0010 } }
+}
+xjmt_act_choose = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjgs_focus = yes }
+ effect = { xj_init = yes trigger_event = { id = xjgs.0004 } }
+}
+xjmt_act_self = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjgs_last = yes xjgs_special = no xjmp_vow_open = yes }
+ effect = { xj_init = yes trigger_event = { id = xjgs.0005 } }
+}
+xjmt_act_go2 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjgs_first = yes }
+ effect = { xj_init = yes trigger_event = { id = xjgs.0002 } }
+}
+xjmt_act_go4 = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjgs_second = yes }
+ effect = { xj_init = yes trigger_event = { id = xjgs.0003 } }
+}
+xjmt_recall = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xjgs_proven = yes }
+ effect = { xjmt_align = yes if = { limit = { xjq_can_withdraw = yes xjq_needs_handover = yes } xjq_retire = yes } }
+}
+xjmt_resume = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes xj_is_monk = yes }
+ effect = { if = { limit = { xjmt_unclear = yes } xjmt_align = yes } }
+}
+xjmt_index = { scope = character is_valid = { is_ai = no is_alive = yes is_ruler = yes  }
+ effect = { xjmt_index = yes }
+}

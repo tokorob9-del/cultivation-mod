@@ -1,0 +1,152 @@
+﻿xjnw_winter = {
+ save_scope_as = xj_scribe
+ create_artifact = {
+  type = xj_tome name = xjnw_snow description = xjnw_snow_desc
+  visuals = xj_vessel_purple template = xj_study_template
+  modifier = xj_keepsake
+  wealth = 22 quality = 44
+  decaying = no
+  history = { type = created actor = scope:xj_scribe recipient = scope:xj_scribe location = scope:xj_scribe.location }
+  save_scope_as = xj_new_vessel
+ }
+ scope:xj_new_vessel = { set_variable = xj_obj_purple set_variable = xjnw_snow }
+}xjnw_scroll = {
+ save_scope_as = xj_scribe
+ create_artifact = {
+  type = xj_tome name = xjnw_book description = xjnw_book_desc
+  visuals = xj_folio_cold template = xj_study_template
+  modifier = xj_keepsake
+  wealth = 9 quality = 19
+  decaying = no
+  history = { type = created actor = scope:xj_scribe recipient = scope:xj_scribe location = scope:xj_scribe.location }
+  save_scope_as = xj_new_vessel
+ }
+ scope:xj_new_vessel = { set_variable = xj_manual_cold }
+}xjnw_on_rise = {
+ if = { limit = { xjnw_person = yes xj_rank = 4 has_trait = xj_cold_art_1 NOT = { has_character_flag = xjnw_0003_done } } xjj_stamp = yes if = { limit = { NOT = { has_character_modifier = xjnw_listening } } add_character_modifier = xjnw_listening } if = { limit = { has_game_rule = xjj_annals } trigger_event = { id = xj_nw.0901 days = 12 } } }
+}
+xjnw_levy = {
+ if = { limit = { xjnw_peak_owned = yes } title:c_xj_yuehu = { add_county_modifier = { modifier = xjnw_peak years = 10 } } } else = { capital_county = { add_county_modifier = { modifier = xjnw_peak years = 10 } } }
+}
+xjnw_pact = {
+ save_scope_as = xjnw_from title:d_xj_li.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_gain40 years = 15 } } } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjnw_op_gain40 years = 15 } } if = { limit = { xjnw_partner = yes is_ai = no } create_alliance = title:d_xj_li.holder } add_character_modifier = { modifier = xjnw_watch years = 10 } title:d_xj_li.holder = { add_character_modifier = { modifier = xjnw_watch years = 10 } }
+}
+xjnw_manual = {
+ if = { limit = { xj_has_manual = no } xjnw_scroll = yes }
+}
+xjnw_winter_gift = {
+ if = { limit = { xj_rank = 3 NOT = { has_character_flag = xjnw_received } } add_character_flag = xjnw_received xjnw_winter = yes change_variable = { name = xj_clue add = 3 } change_variable = { name = xj_rice add = 24 } send_interface_message = { type = event_generic_neutral title = xjnw_pu_t desc = xjnw_pu_d } }
+}
+xjnw_work = {
+ if = { limit = { is_ai = yes xj_rank < 4 } if = { limit = { xj_rank = 2 has_trait = xj_r15 xj_has_pill = no NOT = { has_character_flag = xjnw_pill } } xj_forge_pill = yes add_character_flag = xjnw_pill } if = { limit = { xj_rank = 2 } if = { limit = { var:xj_rice < 20 } set_variable = { name = xj_rice value = 20 } } } }
+}
+xjnw_0010_a = {
+ if = { limit = { xjnw_0010_can = yes } add_character_flag = xjnw_0010_done change_variable = { name = xj_merits add = 1 } add_diplomacy_skill = 2 save_scope_as = xjnw_from character:xj_5 ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_gain15 years = 10 } } } if = { limit = { title:d_xj_li.holder ?= { is_alive = yes is_imprisoned = no dynasty ?= dynasty:xj_house_1 } } save_scope_as = xjnw_from title:d_xj_li.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_gain15 years = 10 } } } } xjnw_manual = yes }
+}
+xjnw_0010_b = {
+ if = { limit = { xjnw_0010_can = yes } add_character_flag = xjnw_0010_done change_variable = { name = xj_tuition add = 2 } change_variable = { name = xj_qi add = 2 } xjnw_manual = yes }
+}
+xjnw_0011_a = {
+ if = { limit = { xjnw_0011_can = yes } add_character_flag = xjnw_0011_done change_variable = { name = xj_merits add = 2 } character:xjj_feng = { add_character_flag = xjxf_pass } }
+}
+xjnw_0011_b = {
+ if = { limit = { xjnw_0011_can = yes var:xj_power >= 2 } add_character_flag = xjnw_0011_done change_variable = { name = xj_power add = -2 } add_prestige = -20 character:xjj_feng = { add_character_flag = xjxf_open } }
+}
+xjnw_0001_a = {
+ if = { limit = { xjnw_0001_can = yes } add_character_flag = xjnw_0001_done xjnw_manual = yes xjnw_winter_gift = yes add_character_flag = xjnw_pure add_learning_skill = 2 add_diplomacy_skill = 2 add_piety = 40 if = { limit = { character:xj_1061 ?= { is_alive = yes xj_rank >= 4 } } save_scope_as = xjnw_from character:xj_1061 ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_gain15 years = 10 } } } } title:d_xj_qing.holder ?= { if = { limit = { is_alive = yes NOT = { this ?= character:xj_1061 } } add_opinion = { target = character:xjj_wan modifier = xjnw_op_gain15 years = 10 } } } }
+}
+xjnw_0001_b = {
+ if = { limit = { xjnw_0001_can = yes } add_character_flag = xjnw_0001_done xjnw_manual = yes xjnw_winter_gift = yes add_character_flag = xjnw_prepared add_stewardship_skill = 2 add_intrigue_skill = 2 }
+}
+xjnw_0001_c = {
+ if = { limit = { xjnw_0001_can = yes } add_character_flag = xjnw_0001_done xjnw_manual = yes xjnw_winter_gift = yes add_character_flag = xjnw_further change_variable = { name = xj_qi add = 2 } change_variable = { name = xj_clue add = 1 } add_stress = 12 }
+}
+xjnw_0002_a = {
+ if = { limit = { xjnw_0002_can = yes } add_character_flag = xjnw_0002_done save_scope_as = xjnw_from title:d_xj_li.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_gain25 years = 10 } } } change_variable = { name = xj_witness add = 1 } if = { limit = { exists = title:c_xj_yuehu.holder NOT = { title:c_xj_yuehu.holder ?= title:d_xj_li.holder } } save_scope_as = xjnw_from title:c_xj_yuehu.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_loss10 years = 10 } } } } add_character_modifier = { modifier = xjnw_friends years = 5 } }
+}
+xjnw_0002_b = {
+ if = { limit = { xjnw_0002_can = yes var:xj_power >= 2 } add_character_flag = xjnw_0002_done change_variable = { name = xj_power add = -2 } xjnw_pact = yes add_character_modifier = { modifier = xjnw_friends years = 5 } add_prestige = 25 add_diplomacy_skill = 1 }
+}
+xjnw_0002_c = {
+ if = { limit = { xjnw_0002_can = yes } add_character_flag = xjnw_0002_done capital_county ?= { change_county_control = 5 } add_character_modifier = { modifier = xjnw_escort years = 5 } save_scope_as = xjnw_from title:d_xj_li.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_loss5 years = 10 } } } }
+}
+xjnw_0003_a = {
+ if = { limit = { xjnw_0003_can = yes } add_character_flag = xjnw_0003_done xjj_stamp = yes add_character_flag = { flag = xjnw_new years = 2 } add_character_flag = { flag = xjnw_recent years = 5 } add_prestige = 100 add_character_modifier = { modifier = xjnw_kin years = 15 } }
+}
+xjnw_0003_b = {
+ if = { limit = { xjnw_0003_can = yes } add_character_flag = xjnw_0003_done xjj_stamp = yes add_character_flag = { flag = xjnw_new years = 2 } add_character_flag = { flag = xjnw_recent years = 5 } change_variable = { name = xj_witness add = 2 } change_variable = { name = xj_clue add = 2 } add_character_modifier = { modifier = xjnw_eyes years = 5 } }
+}
+xjnw_0101_a = {
+ if = { limit = { xjnw_0101_can = yes var:xj_witness >= 2 has_variable = xjb_rare var:xjb_rare >= 1 } add_character_flag = xjnw_0101_done change_variable = { name = xj_witness add = -2 } xjb_stock = yes change_variable = { name = xjb_rare add = -1 } change_variable = { name = xj_qi add = 5 } change_variable = { name = xj_clue add = 2 } add_character_flag = xjnw_method }
+}
+xjnw_0101_b = {
+ if = { limit = { xjnw_0101_can = yes var:xj_merits >= 3 exists = title:d_xj_qing.holder } add_character_flag = xjnw_0101_done change_variable = { name = xj_merits add = -3 } xjnw_manual = yes change_variable = { name = xj_tuition add = 3 } change_variable = { name = xj_leaf add = 2 } save_scope_as = xjnw_from title:d_xj_qing.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_gain15 years = 10 } } } }
+}
+xjnw_0013_a = {
+ if = { limit = { xjnw_0013_can = yes } add_character_flag = xjnw_0013_done add_character_flag = xjnw_crossed change_variable = { name = xj_witness add = 1 } add_character_flag = xjnw_double }
+}
+xjnw_0013_b = {
+ if = { limit = { xjnw_0013_can = yes var:xj_power >= 4 } add_character_flag = xjnw_0013_done add_character_flag = xjnw_crossed change_variable = { name = xj_power add = -4 } add_character_flag = xjnw_sailed }
+}
+xjnw_0004_a = {
+ if = { limit = { xjnw_0004_can = yes } add_character_flag = xjnw_0004_done if = { limit = { xjnw_pacts = yes } add_prestige = 80 xjb_stock = yes change_variable = { name = xjb_rare add = 1 } save_scope_as = xjnw_from title:d_xj_konghai.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_loss30 years = 15 } } } if = { limit = { has_character_flag = xjnw_double } add_character_flag = xjnw_routed send_interface_message = { type = event_generic_neutral title = xjnw_repel_t desc = xjnw_repel_d } } else = { add_character_flag = xjnw_felled send_interface_message = { type = event_generic_neutral title = xjnw_cut_t desc = xjnw_cut_d } } } else = { add_stress = 10 send_interface_message = { type = event_generic_neutral title = xjnw_gone_t desc = xjnw_gone_d } } }
+}
+xjnw_0004_b = {
+ if = { limit = { xjnw_0004_can = yes } add_character_flag = xjnw_0004_done add_character_modifier = { modifier = xjnw_walls years = 5 } capital_county ?= { change_county_control = 6 } every_neighboring_and_across_water_realm_owner = { limit = { is_alive = yes has_government = xj_clans_government NOT = { is_at_war_with = character:xjj_wan } } add_opinion = { target = character:xjj_wan modifier = xjnw_op_gain15 years = 5 } } }
+}
+xjnw_0004_c = {
+ if = { limit = { xjnw_0004_can = yes exists = title:d_xj_qing.holder } add_character_flag = xjnw_0004_done change_variable = { name = xj_merits add = 2 } add_prestige = 30 xjnw_levy = yes }
+}
+xjnw_0005_a = {
+ if = { limit = { xjnw_0005_can = yes } add_character_flag = xjnw_0005_done capital_county = { add_county_modifier = { modifier = xjnw_rule years = 10 } } add_character_modifier = { modifier = xjnw_name years = 10 } add_prestige = 40 }
+}
+xjnw_0005_b = {
+ if = { limit = { xjnw_0005_can = yes xjnw_friend = yes } add_character_flag = xjnw_0005_done change_variable = { name = xj_witness add = 2 } change_variable = { name = xj_clue add = 1 } save_scope_as = xjnw_from title:d_xj_li.holder ?= { if = { limit = { NOT = { this ?= scope:xjnw_from } is_alive = yes } add_opinion = { target = scope:xjnw_from modifier = xjnw_op_gain20 years = 10 } } } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjnw_op_gain20 years = 10 } } }
+}
+xjnw_receive = {
+ save_scope_as = xjnw_teacher
+ create_character = {
+  name = xjnw_zhao_name age = 15 gender = male random_traits = no
+  employer = scope:xjnw_teacher dynasty_house = house:house_xj8_zhao
+  culture = scope:xjnw_teacher.culture faith = scope:xjnw_teacher.faith rite = scope:xjnw_teacher.rite
+  trait = diligent trait = honest trait = xj_root trait = xj_r4 trait = xj_path_cold
+  after_creation = {
+   xj_init = yes xjq_talents = yes xjq_set_face = yes xj_codex_open = yes
+   set_variable = { name = xj_master value = scope:xjnw_teacher }
+   set_relation_mentor = scope:xjnw_teacher
+   xj8_new_disciple = yes set_variable = { name = xj8_order value = 1 }
+   add_character_flag = xj8_moon_first
+   set_global_variable = { name = xjnw_zhao value = this }
+  }
+ }
+}
+xjnw_0012_a = {
+ if = { limit = { xjnw_0012_can = yes var:xj_rice >= 6 } add_character_flag = xjnw_0012_done change_variable = { name = xj_rice add = -6 } xjnw_receive = yes change_variable = { name = xj_merits add = 1 } }
+}
+xjnw_0012_b = {
+ if = { limit = { xjnw_0012_can = yes } add_character_flag = xjnw_0012_done add_stress = -5 }
+}
+xjnw_boat_use = {
+ if = { limit = { xjnw_boat_allowed = yes } add_character_flag = { flag = xjnw_boat_lock years = 5 } change_variable = { name = xj_power add = -2 } capital_county ?= { change_county_control = 5 } add_character_modifier = { modifier = xjnw_escort years = 3 } random_list = { 50 = { change_variable = { name = xj_witness add = 1 } send_interface_message = { type = event_generic_neutral title = xjnw_chart_t desc = xjnw_chart_d } } 50 = { add_prestige = 20 send_interface_message = { type = event_generic_neutral title = xjnw_folk_t desc = xjnw_folk_d } } } }
+}
+xjnw_hunt_use = {
+ if = { limit = { xjnw_hunt_allowed = yes } add_character_flag = { flag = xjnw_hunt_lock years = 6 } change_variable = { name = xj_merits add = -2 } add_prestige = -60 add_character_modifier = { modifier = xjnw_band years = 3 } }
+}
+xjnw_teach_use = {
+ if = { limit = { xjnw_teach_allowed = yes } add_character_flag = { flag = xjnw_teach_lock years = 5 } change_variable = { name = xj_power add = -2 } add_stress = -10 every_courtier = { limit = { xjnw_junior = yes } xj_init = yes if = { limit = { NOT = { has_character_flag = xjnw_enlightened } } add_learning_skill = 1 add_character_flag = xjnw_enlightened } if = { limit = { xj_practices = yes } change_variable = { name = xj_qi add = 3 } change_variable = { name = xj_tuition add = 1 } if = { limit = { character:xjj_wan ?= { has_character_flag = xjnw_pure } } change_variable = { name = xj_tuition add = 1 } } } } }
+}
+xjnw_legacy_use = {
+ if = { limit = { xjnw_legacy_allowed = yes } add_character_flag = { flag = xjnw_legacy_lock years = 12 } if = { limit = { has_character_flag = xjnw_prepared } change_variable = { name = xj_merits add = -1 } } else = { change_variable = { name = xj_merits add = -2 } } xjnw_pact = yes title:d_xj_li.holder = { xj_init = yes change_variable = { name = xj_witness add = 2 } send_interface_message = { type = event_generic_neutral title = xjnw_li_help_t desc = xjnw_li_help_d } } }
+}
+xjnw_route = {
+ if = { limit = { xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no xjnw_ready = yes NOT = { has_character_flag = xjnw_wait } } if = { limit = { xjnw_0011_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0011 } }
+ else_if = { limit = { xjnw_0003_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0003 } }
+ else_if = { limit = { xjnw_0010_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0010 } }
+ else_if = { limit = { xjnw_0001_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0001 } }
+ else_if = { limit = { xjnw_0002_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0002 } }
+ else_if = { limit = { xjnw_0012_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0012 } }
+ else_if = { limit = { xjnw_0101_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0101 } }
+ else_if = { limit = { xjnw_0013_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0013 } }
+ else_if = { limit = { xjnw_0004_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0004 } }
+ else_if = { limit = { xjnw_0005_can = yes } add_character_flag = { flag = xjnw_wait years = 1 } trigger_event = { id = xj_nw.0005 } } }
+}

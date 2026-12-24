@@ -1,0 +1,59 @@
+﻿xjmp_reset = {
+ remove_character_flag = xjmp_ancient
+ remove_character_flag = xjmp_sea
+ remove_character_flag = xjmp_alone
+ remove_character_flag = xjmp_seven
+ remove_character_flag = xjmp_study
+ remove_character_flag = xjmp_teach
+ remove_character_flag = xjmp_witness
+ remove_character_flag = xjmp_won
+ remove_character_flag = xjmp_step_a
+ remove_character_flag = xjmp_step_b
+ remove_character_flag = xjmp_decision
+ remove_character_flag = xjmp_declined
+ remove_character_flag = xjmp_closing
+ remove_character_flag = xjmp_awaiting
+ remove_character_flag = xjmp_resolving
+}
+xjmp_start_vow = {
+ xjmp_reset = yes
+ if = { limit = { xjgs_path = yes } add_character_flag = { flag = xjmp_ancient years = 5 } }
+ else_if = { limit = { xjfs_south = yes } add_character_flag = { flag = xjmp_sea years = 5 } }
+ else_if = { limit = { xjmp_free_ready = yes } add_character_flag = { flag = xjmp_alone years = 5 } }
+}
+xjmp_start_grove = {
+ xjmp_reset = yes add_character_flag = { flag = xjmp_seven years = 5 }
+}
+xjmp_pay = {
+ if = { limit = { has_character_flag = xjmp_alone } change_variable = { name = xj_mercy add = -180 } }
+ else = { change_variable = { name = xj_mercy add = -150 } }
+}
+xjmp_abort = {
+ if = { limit = { is_alive = yes is_ai = no }
+  send_interface_message = { type = event_generic_neutral title = xjmp_stop_t desc = xjmp_stop_d }
+ }
+ xjmp_reset = yes
+}
+xjmp_leave = {
+ if = { limit = {
+  has_character_flag = xjmp_closing
+  has_character_flag = xjmp_decision NOT = { has_character_flag = xjmp_declined }
+ }
+  add_character_flag = { flag = xjmp_awaiting years = 3 }
+  trigger_event = { on_action = xjmp_dismiss days = 2 }
+ }
+ else = { xjmp_reset = yes }
+}
+xjmp_judge_now = {
+ if = { limit = { has_character_flag = xjmp_awaiting }
+  remove_character_flag = xjmp_awaiting
+  add_character_flag = xjmp_resolving
+  if = { limit = { has_character_flag = xjmp_ancient xjmp_license = yes xjgs_last = yes }
+   xjgs_try = yes xjmp_reset = yes
+  }
+  else_if = { limit = { xjmp_current_proof = yes }
+   xjfs_test = yes xjmp_reset = yes
+  }
+  else = { xjmp_abort = yes }
+ }
+}

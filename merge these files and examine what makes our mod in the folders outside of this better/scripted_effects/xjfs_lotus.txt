@@ -1,0 +1,218 @@
+﻿xjfs_master = {
+ if = { limit = { xjfs_leads = yes }
+  if = { limit = { NOT = { is_target_in_global_variable_list = { name = xjfs_masters target = this } } }
+   add_to_global_variable_list = { name = xjfs_masters target = this }
+  }
+ }
+}
+xjfs_check = {
+ if = { limit = { xjfs_current = yes }
+  xj_init = yes
+  if = { limit = { has_trait = xj_b3 NOT = { has_variable = xjfs_rank } } set_variable = { name = xjfs_rank value = 1 } }
+  if = { limit = { var:xj_turn < 1 } set_variable = { name = xj_turn value = 1 } }
+  else_if = { limit = { var:xj_turn > 9 } set_variable = { name = xj_turn value = 9 } }
+  xjmt_turn = yes
+  if = { limit = { has_trait_with_flag = xjmt_stage_4 } xjfs_master = yes }
+ }
+}
+xjfs_honor = {
+ if = { limit = { xjfs_call = yes var:xj_mercy >= 12 }
+  save_scope_as = xjfs_seeker
+  if = { limit = { exists = scope:xjfs_chosen } clear_saved_scope = xjfs_chosen }
+  if = { limit = { exists = scope:recipient scope:recipient ?= {
+     xjfs_speaker = yes this != scope:xjfs_seeker faith = scope:xjfs_seeker.faith
+     NOT = { is_at_war_with = scope:xjfs_seeker } opinion = { target = scope:xjfs_seeker value >= 0 }
+    } }
+   scope:recipient = { save_scope_as = xjfs_chosen }
+  }
+  else = {
+   random_in_global_list = {
+    variable = xjfs_masters
+    limit = { xjfs_speaker = yes this != scope:xjfs_seeker faith = scope:xjfs_seeker.faith
+     NOT = { is_at_war_with = scope:xjfs_seeker } opinion = { target = scope:xjfs_seeker value >= 0 } }
+    save_scope_as = xjfs_chosen
+   }
+  }
+  if = { limit = { exists = scope:xjfs_chosen }
+   set_variable = { name = xjfs_lord value = scope:xjfs_chosen }
+   remove_character_flag = xjfs_to_form
+   change_variable = { name = xj_mercy add = -12 }
+   add_character_flag = { flag = xjfs_changed years = 2 }
+  }
+ }
+}
+xjfs_relic = {
+ if = { limit = { xjfs_call = yes xjfs_has_elder = no xjfs_seven = yes var:xj_lamp >= 2 var:xj_mercy >= 20 NOT = { has_character_flag = xjfs_to_form } }
+  change_variable = { name = xj_mercy add = -20 }
+  add_character_flag = xjfs_to_form
+ }
+}
+xjfs_leave = {
+ if = { limit = { xjfs_junior = yes has_variable = xjfs_lord NOT = { has_character_flag = xjfs_changed } }
+  remove_variable = xjfs_lord
+  add_stress = 10
+ }
+}
+xjfs_to_b3 = {
+ if = { limit = { xjfs_low = yes }
+  change_variable = { name = xj_mercy add = -54 } remove_trait = xj_b2 add_trait = xj_b3
+  set_variable = { name = xjfs_rank value = 1 }
+  add_character_flag = { flag = xjfs_wait years = 4 }
+  xj_honor = yes xjq_set_face = yes xjn_queue = yes
+ }
+}
+xjfs_request = {
+ if = { limit = { xjfs_next = yes }
+  change_variable = { name = xj_mercy add = -24 }
+  change_variable = { name = xj_lamp add = -1 }
+  change_variable = { name = xjfs_rank add = 1 }
+  add_character_flag = { flag = xjfs_wait years = 4 }
+ }
+}
+xjfs_crown = {
+ if = { limit = { has_trait_with_flag = xjmt_stage_2 } remove_trait = xj_b2 }
+ if = { limit = { has_trait = xj_b3 } remove_trait = xj_b3 }
+ if = { limit = { has_variable = xjfs_rank } remove_variable = xjfs_rank }
+ if = { limit = { has_variable = xjfs_lord } remove_variable = xjfs_lord }
+ remove_character_flag = xjfs_to_form
+ add_trait = xj_b4 xjfs_master = yes xj_honor = yes xjq_set_face = yes xjn_queue = yes
+}
+xjfs_to_b4 = {
+ if = { limit = { xjfs_rise = yes }
+  if = { limit = { xjfs_sworn = yes xjfs_patron = no }
+   change_variable = { name = xj_mercy add = -150 }
+   change_variable = { name = xj_lamp add = -3 }
+  }
+  else = { change_variable = { name = xj_mercy add = -90 } }
+  xjfs_crown = yes
+ }
+}
+xjfs_direct = {
+ if = { limit = { xjfs_great = yes }
+  change_variable = { name = xj_mercy add = -156 }
+  change_variable = { name = xj_lamp add = -5 }
+  xjfs_crown = yes
+ }
+}
+xjfs_invoke = {
+ if = { limit = { xjfs_image_ok = yes }
+  change_variable = { name = xj_mercy add = -18 }
+  change_variable = { name = xj_karma add = 1 }
+  add_character_flag = { flag = xjfs_image years = 10 }
+ }
+}
+xjfs_take = {
+ if = { limit = { xjfs_current = yes xjgs_proven = no NOR = { has_character_flag = xj_homily has_character_modifier = xjmp_promise } }
+  change_variable = { name = xj_mercy add = 18 }
+  change_variable = { name = xj_karma add = 2 }
+  add_character_flag = { flag = xj_homily years = 2 }
+  add_stress = 8
+  if = { limit = { is_landed = yes exists = capital_county } capital_county = { change_county_control = -4 } }
+ }
+}
+xjfs_pray = {
+ if = { limit = { xjfs_current = yes NOT = { has_character_flag = xj_homily } }
+  change_variable = { name = xj_mercy add = 8 }
+  add_character_flag = { flag = xj_homily years = 2 }
+  if = { limit = { has_perk = xj_chant_perk } change_variable = { name = xj_mercy add = 5 } }
+ }
+}
+xjfs_relief = {
+ if = { limit = { xjfs_current = yes var:xj_karma > 0 var:xj_rice >= 10 is_landed = yes }
+  change_variable = { name = xj_rice add = -10 }
+  change_variable = { name = xj_karma add = -1 }
+  if = { limit = { has_perk = xj_offer_perk } xjgs_karma_less = yes }
+  if = { limit = { exists = capital_county } capital_county = { change_county_control = 6 } }
+ }
+}
+xjfs_year = {
+ xjfs_check = yes
+ xjbt_study = yes
+ xjbt_watch = yes
+ change_variable = { name = xj_mercy add = 3 }
+ if = { limit = { has_perk = xj_vow_perk } change_variable = { name = xj_mercy add = 2 } }
+ if = { limit = { has_perk = xj_heart_perk } change_variable = { name = xj_mercy add = 3 } }
+ if = { limit = { has_perk = xj_beg_perk } change_variable = { name = xj_rice add = 3 } }
+ if = { limit = { xjfs_active = yes xjfs_junior = yes xjfs_patron = yes }
+  if = { limit = { var:xj_mercy >= 2 }
+   change_variable = { name = xj_mercy add = -2 }
+   var:xjfs_lord = { xj_init = yes change_variable = { name = xj_mercy add = 2 } }
+  }
+ }
+ if = { limit = { xjfs_ruler = yes is_ai = yes xjgs_safe = yes }
+  if = { limit = { has_trait_with_flag = xjmt_stage_1 xj_monk_ready = yes } xj_monk_step = yes }
+  else_if = { limit = { xjfs_junior = yes }
+   if = { limit = { xjfs_call = yes var:xj_mercy >= 12 xjfs_has_candidate = yes } xjfs_honor = yes }
+   else_if = { limit = { xjfs_call = yes xjfs_has_elder = no } xjfs_relic = yes }
+   if = { limit = { xjfs_great = yes } xjfs_direct = yes }
+   else_if = { limit = { xjfs_low = yes } xjfs_to_b3 = yes }
+   else_if = { limit = { xjfs_next = yes } xjfs_request = yes }
+   else_if = { limit = { xjfs_rise = yes } xjfs_to_b4 = yes }
+  }
+  else_if = { limit = { xjfs_image_ok = yes var:xj_karma < 2 var:xj_mercy >= 40 } xjfs_invoke = yes }
+  if = { limit = { OR = { var:xj_karma >= 2 AND = { xjfs_seven = yes xjfs_leads = yes var:xj_turn >= 9 var:xj_karma >= 1 } } var:xj_mercy >= 15 } change_variable = { name = xj_mercy add = -15 } xjgs_karma_less = yes }
+  # The playable AI does not press human-only ritual decisions. A slow equivalent with a real cost replaces lost lamp opportunities.
+  if = { limit = { OR = {
+     var:xj_lamp < 6
+     AND = { xjfs_seven = yes xjfs_leads = yes var:xj_turn >= 9 var:xj_lamp < 9 }
+    } var:xj_mercy >= 20 NOT = { has_character_flag = xjfs_lampwait } }
+   change_variable = { name = xj_mercy add = -8 } change_variable = { name = xj_lamp add = 1 }
+   add_character_flag = { flag = xjfs_lampwait years = 5 }
+  }
+ }
+}
+xjfs_form_grant = {
+ if = { limit = { xjmp_current_proof = yes }
+  add_character_flag = { flag = xjmt_entering days = 5 }
+  xjq_note_home = yes save_scope_as = xjfs_greatone
+  create_dynamic_title = {
+   type = title_type_xjq_spirit tier = empire holder = scope:xjfs_greatone name = xjfs_lotus_name adj = xjfs_lotus_name
+   suppress_law_messages = yes save_scope_as = xjfs_holy
+  }
+  scope:xjfs_holy ?= {
+   set_destroy_on_succession = yes
+   set_variable = { name = xjq_spirit value = 1 }
+  }
+  if = { limit = { scope:xjfs_holy.holder ?= this }
+   set_primary_title_to = scope:xjfs_holy
+   if = { limit = { has_character_flag = xjmp_alone }
+    add_character_flag = xjmp_independent
+    var:xjmp_visited = { set_variable = { name = xjmp_holder value = scope:xjfs_greatone } }
+   }
+   add_trait = xjfs_form xjmt_shed = yes xjmt_seat = yes
+   xjmp_pay = yes
+   change_variable = { name = xj_life add = 440 }
+   remove_character_flag = xjfs_image
+   xjq_set_face = yes
+   xjq_after_seal = yes
+  }
+ }
+}
+xjfs_test = {
+ if = { limit = { xjmp_current_proof = yes }
+  random = { chance = xjmp_chance add_character_flag = xjmp_won }
+  if = { limit = { has_character_flag = xjmp_won }
+   xjfs_form_grant = yes
+   if = { limit = { NOT = { has_trait = xjfs_form } } send_interface_message = { type = event_generic_neutral title = xjgs_retry_t desc = xjfs_no_title } }
+   else_if = { limit = { has_character_flag = xjmp_independent } send_interface_message = { type = event_generic_good title = xjmp_free_title desc = xjmp_free_desc } }
+   else_if = { limit = { xjfs_south = yes } send_interface_message = { type = event_generic_good title = xjmt_south_t desc = xjmt_south_d } }
+   else = { send_interface_message = { type = event_generic_good title = xjfs_high desc = xjfs_high_desc } }
+  }
+  else = { xjmp_pay = yes change_variable = { name = xj_karma add = 2 }
+   add_character_modifier = { modifier = xjgs_veil years = 12 }
+   if = { limit = { has_character_flag = xjmp_seven } send_interface_message = { type = event_generic_bad title = xjfs_low_notice desc = xjfs_low_notice_desc } }
+   else = { send_interface_message = { type = event_generic_bad title = xjmt_south_miss desc = xjmt_south_miss_d } }
+  }
+ }
+}
+xjfs_bestow = {
+ if = { limit = { xjfs_lift_ok = yes }
+  scope:actor = { change_variable = { name = xj_mercy add = -30 } }
+  scope:recipient = {
+   xjfs_check = yes
+   change_variable = { name = xj_mercy add = 20 }
+   change_variable = { name = xj_lamp add = 1 }
+   xjgs_karma_less = yes
+  }
+ }
+}

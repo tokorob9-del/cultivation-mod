@@ -1,0 +1,55 @@
+﻿# 【推演补写】按原持有人道统择本图地望，仍生成普通行旅信物。
+generate_artifact_badge_effect = {
+	$OWNER$ = { save_scope_as = current_owner }
+	hidden_effect_new_object = {
+  if = { limit = { exists = scope:badge_location } clear_saved_scope = badge_location }
+		scope:current_owner.faith = {
+   random_holy_site_barony = {
+    limit = { exists = title_province }
+    title_province = { save_scope_as = badge_location }
+   }
+  }
+  create_artifact_badge_generic_effect = { ACQUIRER = scope:current_owner }
+		#Make the history look neat
+		random_pool_character = {
+			province = scope:badge_location
+			limit = { 
+				age = { 20 40 }
+				is_lowborn = yes
+			}
+			save_scope_as = dummy_vendor
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:dummy_vendor }
+			}
+			create_character = {
+				location = scope:badge_location
+				random_traits = yes
+				dynasty = none
+				faith = scope:badge_location.faith
+				rite = scope:badge_location.rite
+				culture = scope:badge_location.culture
+				gender_female_chance = 50
+				save_scope_as = dummy_vendor
+			}
+			scope:dummy_vendor = { add_character_flag = created_vendor }
+		}
+	}
+	scope:newly_created_artifact = {
+		add_artifact_history = {
+			type = purchased
+			location = scope:badge_location
+			actor = scope:dummy_vendor
+			recipient = scope:current_owner
+		}
+		save_scope_as = generated_pilgrim_badge 
+	}
+	scope:dummy_vendor = {
+		if = {
+			limit = { has_character_flag = created_vendor }
+			silent_disappearance_effect = yes
+		}
+	}
+	clear_saved_scope = badge_location
+}

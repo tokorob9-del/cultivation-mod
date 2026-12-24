@@ -1,0 +1,35 @@
+﻿xja_learn = {
+ if = { limit = { xja_family = yes }
+  xj_init = yes
+  add_character_modifier = { modifier = xja_suwei }
+  add_trait = xj_path_jade add_trait = xj_r1
+  if = { limit = { xj_has_master = no }
+   set_variable = { name = xj_master value = character:xja_zheyan }
+   if = { limit = { NOT = { has_relation_mentor = character:xja_zheyan } }
+    set_relation_mentor = character:xja_zheyan
+   }
+   xj8_new_disciple = yes
+  }
+  xj_codex_open = yes xjq_set_face = yes xjn_queue = yes
+ }
+}
+xja_arm = {
+ if = { limit = {
+   this = character:xja_jingming is_alive = yes xj_rank >= 2 xja_jade_path = yes
+   NOT = { has_character_flag = xja_given_axe }
+  }
+  add_character_flag = xja_given_axe
+  save_scope_as = xja_parent
+  create_artifact = {
+   type = xja_axe name = xja_axe_name description = xja_axe_desc visuals = axe
+   template = xj_sword_wear modifier = xja_edge quality = 36 wealth = 24
+   decaying = no save_scope_as = xja_arm_for_son
+   history = { type = created actor = scope:xja_parent recipient = scope:xja_parent location = scope:xja_parent.location }
+  }
+  scope:xja_arm_for_son = {
+   if = { limit = { artifact_owner ?= { can_equip_artifact = prev NOT = { any_equipped_character_artifact = { artifact_slot_type = primary_armament } } } }
+    equip_artifact_to_owner = yes
+   }
+  }
+ }
+}

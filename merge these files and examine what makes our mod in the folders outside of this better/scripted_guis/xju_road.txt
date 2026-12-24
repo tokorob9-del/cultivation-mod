@@ -1,0 +1,36 @@
+﻿xju_show_stores = { scope = character is_shown = { is_ai = no is_ruler = yes xj_practices = yes xj_is_monk = no NOT = { has_trait = xj_wu_body } xj_rank < 4 } }
+
+xju_show_altar = { scope = character is_shown = { is_ai = no is_ruler = yes xj_rank = 4 xj_practices = yes xj_is_monk = no } }
+
+xju_show_step = { scope = character is_shown = { is_ai = no is_ruler = yes xj_practices = yes NOT = { has_trait = xj_r23 } xj_is_monk = no NOR = { has_trait = xj_wu_body has_trait = xj_r21 has_character_flag = xj_unplaced } } }
+
+xju_show_firmament = { scope = character is_shown = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } xj_beyond = yes xj_is_monk = no } }
+
+xju_show_sutra = { scope = character is_shown = { is_ai = no is_ruler = yes xj_is_monk = yes  } }
+
+xju_show_learn = { scope = character is_shown = { is_ai = no is_ruler = yes xj_beginner = yes  } }
+
+xju_show_activity = { scope = character is_shown = { has_trait = xj_r21 xj_practices = yes xj_is_monk = no } }
+
+xju_show_ledger = { scope = character is_shown = { OR = { has_trait = xj_wu_body has_trait = xj_r23 has_character_flag = xj_unplaced xj_is_monk = yes xj_practices = no } } }
+
+xju_read_names = {
+ scope = character
+ is_shown = { is_alive = yes }
+ is_valid = { is_ai = no is_alive = yes is_ruler = yes }
+ effect = { xju_read_names = yes }
+}
+xju_book_has_entries = {
+ scope = character
+ is_shown = { has_variable_list = xju_housebook variable_list_size = { name = xju_housebook value > 0 } }
+}
+
+xjb_goods_present = { scope = character is_shown = { xjb_inventory = yes } }
+xjwf_open = {
+ scope = character
+ is_shown = { is_alive = yes is_ai = no xj_practices = yes xj_is_monk = no }
+ is_valid = { is_alive = yes is_ai = no xj_practices = yes xj_is_monk = no }
+ effect = { xj_init = yes if = { limit = { has_trait = xj_path_blade } xjsy_sword_init = yes }
+ trigger_event = { id = xjsy.0230 } }
+}
+

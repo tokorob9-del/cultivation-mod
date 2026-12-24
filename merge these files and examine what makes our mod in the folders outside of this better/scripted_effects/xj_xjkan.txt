@@ -1,0 +1,151 @@
+﻿xj_kan_take = {
+ if = { limit = { xj_kan_family = yes } add_character_flag = xj_kan_snow add_stress = 30 change_variable = { name = xj_tuition add = 3 }  }
+}
+
+xj_kan_spare = {
+ if = { limit = { xj_kan_alone = yes } add_character_flag = xj_kan_release change_variable = { name = xj_tuition add = -4 } change_variable = { name = xj_witness add = -2 } change_variable = { name = xj_life add = -6 } xj_refresh = yes }
+}
+
+xj_kan_decide = {
+ if = { limit = { is_ai = yes xj_kan_family = yes } xj_kan_take = yes }
+}
+
+xj_kan_add = {
+ if = { limit = { xj_kan_play = yes xj_kan_pure = yes has_character_flag = xj_kan_attempt } if = { limit = { has_trait = xj_path_river } add_trait = xj_kan_peril } else = { add_trait = xj_kan_vast } set_variable = { name = xj_ways value = 6 }  }
+}
+
+xj_kan_undertake = {
+ if = { limit = { xj_kan_can_try = yes } add_character_flag = { flag = xj_kan_attempt days = 1 } change_variable = { name = xj_qi add = -65 } change_variable = { name = xj_clue add = -5 } change_variable = { name = xj_tuition add = -4 } remove_short_term_gold = 35 add_character_flag = { flag = xj_refined days = 365 } set_variable = { name = xj_route value = 0 } add_character_modifier = { modifier = xj_kan_rest days = 3650 } random = { chance = 33 xj_kan_add = yes } remove_character_flag = xj_kan_attempt if = { limit = { xj_kan_six = yes } if = { limit = { is_ai = no } trigger_event = { id = xjkan.0004 }  }  } else = { change_variable = { name = xj_life add = -3 } xj_refresh = yes if = { limit = { is_ai = no } trigger_event = { id = xjkan.0005 }  }  } }
+}
+
+xj_kan_dismiss = {
+ if = { limit = { xj_kan_play = yes xj_kan_six = yes var:xj_qi >= 20 xj_remaining > 5 NOR = { has_character_flag = xj_gathering has_character_flag = xj_refined } } if = { limit = { has_trait = xj_path_river } remove_trait = xj_kan_peril } else = { remove_trait = xj_kan_vast } xj_replace_price = yes }
+}
+
+xj_kan_tide = {
+ if = { limit = { xj_kan_summon_tide = yes } add_character_flag = { flag = xj_cast_this_year days = 365 } change_variable = { name = xj_power add = -4 } remove_character_modifier = xj_silence remove_character_modifier = xj_fault }
+}
+
+xj_kan_storm = {
+ if = { limit = { xj_kan_summon_risk = yes } add_character_flag = { flag = xj_cast_this_year days = 365 } change_variable = { name = xj_power add = -4 } add_character_modifier = { modifier = xj_ward days = 1095 } change_variable = { name = xj_witness add = 1 }  }
+}
+
+xj_kan_return_tide = {
+ if = { limit = { xj_kan_six = yes OR = { AND = { has_title = title:e_xj_guo_waterkan has_trait = xj_r22 has_character_flag = xj_kan_permit } AND = { has_global_variable = xj_kan_settled xj_kan_play = yes NOT = { has_character_flag = xj_gathering } } } } if = { limit = { has_trait = xj_path_river } remove_trait = xj_path_river remove_trait = xj_base_river remove_trait = xj_power_river remove_trait = xj_kan_peril remove_trait = xj_river_art_1 remove_trait = xj_river_art_2 remove_trait = xj_river_art_3 remove_trait = xj_river_art_4 add_trait = xj_path_creek add_trait = xj_base_creek add_trait = xj_power_creek add_trait = xj_creek_art_1 add_trait = xj_creek_art_2 add_trait = xj_creek_art_3 add_trait = xj_creek_art_4  } else = { remove_trait = xj_kan_vast } set_variable = { name = xj_ways value = 5 } if = { limit = { has_trait = xj_r21 } set_variable = { name = xj_route value = 0 }  }  }
+}
+
+xj_kan_ai = {
+ if = { limit = { is_ai = yes has_global_variable = xj_kan_settled xj_kan_six = yes } xj_kan_return_tide = yes } if = { limit = { is_ai = yes xj_kan_can_try = yes gold >= 125 xj_kan_xiao = no var:xj_route = 0 } xj_kan_undertake = yes }
+}
+
+xj_flush_kan = {
+ if = { limit = { has_character_flag = xj_kan_open } remove_character_flag = xj_kan_open  } if = { limit = { has_character_flag = xj_kan_live } remove_character_flag = xj_kan_live  } if = { limit = { has_character_flag = xj_kan_permit } remove_character_flag = xj_kan_permit  } if = { limit = { has_character_flag = xj_kan_success } remove_character_flag = xj_kan_success  } if = { limit = { has_variable = xj_kann } remove_variable = xj_kann  } if = { limit = { has_variable = xj_kanout } remove_variable = xj_kanout  } if = { limit = { has_variable = xj_kanrate } remove_variable = xj_kanrate  }
+}
+
+xj_kan_begin = {
+ if = { limit = { xj_prove_visible = yes xj_kan_dais = yes xj_provisions = yes } xj_flush_kan = yes add_character_flag = { flag = xj_kan_open days = 1 } xj_summon_gold = yes remove_character_flag = xj_kan_open if = { limit = { has_character_flag = xj_gathering } add_character_flag = { flag = xj_kan_live days = 7300 } set_variable = { name = xj_kann value = var:xj_ways } set_variable = { name = xj_kanout value = 0 } set_variable = { name = xj_kanrate value = 0 }  }  }
+}
+
+xj_kan_select_1_1 = {
+ if = { limit = { xj_kan_offer_1_1 = yes } set_variable = { name = xj_gfirst value = 1 }  }
+}
+
+xj_kan_select_1_2 = {
+ if = { limit = { xj_kan_offer_1_2 = yes } change_variable = { name = xj_witness add = -4 } set_variable = { name = xj_gfirst value = 2 }  }
+}
+
+xj_kan_select_1_3 = {
+ if = { limit = { xj_kan_offer_1_3 = yes } change_variable = { name = xj_witness add = -3 } set_variable = { name = xj_gfirst value = 3 }  }
+}
+
+xj_kan_select_2_1 = {
+ if = { limit = { xj_kan_offer_2_1 = yes } set_variable = { name = xj_gbridle value = 1 }  }
+}
+
+xj_kan_select_2_2 = {
+ if = { limit = { xj_kan_offer_2_2 = yes } set_variable = { name = xj_gbridle value = 2 }  }
+}
+
+xj_kan_select_2_3 = {
+ if = { limit = { xj_kan_offer_2_3 = yes } change_variable = { name = xj_tuition add = -4 } set_variable = { name = xj_gbridle value = 3 }  }
+}
+
+xj_kan_select_3_1 = {
+ if = { limit = { xj_kan_offer_3_1 = yes } set_variable = { name = xj_gdrum value = 1 }  }
+}
+
+xj_kan_select_3_2 = {
+ if = { limit = { xj_kan_offer_3_2 = yes } change_variable = { name = xj_clue add = -4 } set_variable = { name = xj_gdrum value = 2 }  }
+}
+
+xj_kan_select_3_3 = {
+ if = { limit = { xj_kan_offer_3_3 = yes } change_variable = { name = xj_clue add = -4 } set_variable = { name = xj_gdrum value = 3 }  }
+}
+
+xj_kan_select_3_4 = {
+ if = { limit = { xj_kan_offer_3_4 = yes } set_variable = { name = xj_gdrum value = 4 }  }
+}
+
+xj_kan_select_4_1 = {
+ if = { limit = { xj_kan_offer_4_1 = yes } set_variable = { name = xj_kanout value = 1 } set_variable = { name = xj_gdecision value = 1 }  }
+}
+
+xj_kan_select_4_2 = {
+ if = { limit = { xj_kan_offer_4_2 = yes } set_variable = { name = xj_kanout value = 2 } set_variable = { name = xj_gdecision value = 1 }  }
+}
+
+xj_kan_select_4_3 = {
+ if = { limit = { xj_kan_offer_4_3 = yes } set_variable = { name = xj_kanout value = 3 } set_variable = { name = xj_gdecision value = 1 }  }
+}
+
+xj_kan_seal = {
+ if = { limit = { xj_kan_win = yes } add_character_flag = { flag = xj_sealing days = 1 } add_character_flag = { flag = xj_kan_permit days = 1 } set_variable = { name = xj_gformed value = 1 } set_variable = { name = xj_gattained value = 1 } xj_gold_won = yes if = { limit = { has_trait = xj_r22 has_title = title:e_xj_guo_waterkan } if = { limit = { xj_kan_six = yes } xj_kan_return_tide = yes set_global_variable = { name = xj_kan_settled value = yes } add_character_flag = xj_kan_repaid  } else = { add_character_flag = xj_kan_veiled  } if = { limit = { is_ai = no } trigger_event = { id = xjkan.0051 days = 1 }  }  }  }
+}
+
+xj_kan_loss = {
+ if = { limit = { xj_kan_last = yes var:xj_kanout = 2 } set_variable = { name = xj_qi value = 0 } change_variable = { name = xj_life add = -16 } add_character_modifier = { modifier = xj_golden_scar days = 5475 } add_stress = 26 xj_refresh = yes if = { limit = { is_ai = no } trigger_event = { id = xjkan.0052 days = 1 }  }  }
+}
+
+xj_kan_roll = {
+ if = { limit = { xj_kan_last = yes var:xj_kanout = 2 xj_kan_risk = yes xj_kan_odds >= var:xj_kanrate var:xj_kanrate > 0 } random_character_artifact = { limit = { has_variable = xj_obj_jade } destroy_artifact = this } random = { chance = var:xj_kanrate add_character_flag = { flag = xj_kan_success days = 1 }  } if = { limit = { has_character_flag = xj_kan_success } xj_kan_seal = yes } else = { xj_kan_loss = yes } }
+}
+
+xj_kan_elegy = {
+ if = { limit = { xj_kan_last = yes xj_kan_end_old = yes var:xj_kanout = 1 } set_global_variable = { name = xj_daling_fallen value = yes } if = { limit = { exists = primary_heir } primary_heir = { add_character_modifier = { modifier = xj_kan_echo days = 3650 } if = { limit = { is_alive = yes } trigger_event = { id = xjkan.0053 days = 8 }  }  } } every_player = { limit = { is_alive = yes NOT = { this = character:xj_501 } } trigger_event = { id = xjkan.0054 days = 3 }  } xj_clear_gold = yes death = { death_reason = death_xj_thunder } }
+}
+
+xj_kan_seed = {
+ if = { limit = { xj_kan_last = yes xj_kan_end_return = yes var:xj_kanout = 3 exists = primary_heir } primary_heir = { xj_init = yes add_character_modifier = { modifier = xj_kan_heir days = 7300 } change_variable = { name = xj_witness add = 3 } change_variable = { name = xj_clue add = 3 } trigger_event = { id = xjkan.0055 days = 7 }  } xj_clear_gold = yes death = { death_reason = death_xj_shed } }
+}
+
+xj_kan_complete = {
+ if = { limit = { has_character_flag = xj_kan_live has_character_flag = xj_gathering } if = { limit = { xj_kan_last = yes xj_kan_end_old = yes var:xj_kanout = 1 } xj_kan_elegy = yes } else_if = { limit = { xj_kan_last = yes xj_kan_end_return = yes var:xj_kanout = 3 exists = primary_heir } xj_kan_seed = yes } else_if = { limit = { xj_kan_last = yes var:xj_kanout = 2 xj_kan_risk = yes var:xj_kanrate > 0 xj_kan_odds >= var:xj_kanrate } xj_kan_roll = yes } else_if = { limit = { has_character_flag = xj_gwithdraw } if = { limit = { is_ai = no } trigger_event = { id = xjkan.0050 days = 1 }  }  } else = { if = { limit = { is_ai = no } trigger_event = { id = xjgold.0049 days = 1 }  }  } if = { limit = { is_alive = yes } xj_clear_gold = yes }  }
+}
+
+xj_kan_phase_1 = {
+ if = { limit = { has_character_flag = xj_kan_live has_character_flag = xj_gathering var:xj_gphase = 0 } set_variable = { name = xj_gphase value = 1 } if = { limit = { xj_kan_match = yes xj_phase_1 = yes } if = { limit = { xj_kan_xiao = yes } trigger_event = { id = xjkan.0010 }  } else = { trigger_event = { id = xjkan.0011 }  } }  }
+}
+
+xj_kan_phase_2 = {
+ if = { limit = { has_character_flag = xj_kan_live has_character_flag = xj_gathering var:xj_gphase = 1 } set_variable = { name = xj_gphase value = 2 } if = { limit = { xj_kan_match = yes xj_phase_2 = yes } if = { limit = { xj_kan_xiao = yes } trigger_event = { id = xjkan.0020 }  } else = { trigger_event = { id = xjkan.0021 }  } }  }
+}
+
+xj_kan_phase_3 = {
+ if = { limit = { has_character_flag = xj_kan_live has_character_flag = xj_gathering var:xj_gphase = 2 } set_variable = { name = xj_gphase value = 3 } if = { limit = { xj_kan_match = yes xj_phase_3 = yes } if = { limit = { var:xj_gbridle = 2 } trigger_event = { id = xjkan.0032 }  } else_if = { limit = { xj_kan_six = yes } trigger_event = { id = xjkan.0031 }  } else_if = { limit = { xj_kan_old = yes } trigger_event = { id = xjkan.0030 }  }  }  }
+}
+
+xj_kan_phase_4 = {
+ if = { limit = { has_character_flag = xj_kan_live has_character_flag = xj_gathering var:xj_gphase = 3 } set_variable = { name = xj_gphase value = 4 } if = { limit = { xj_kan_match = yes xj_phase_4 = yes } set_variable = { name = xj_kanrate value = xj_kan_odds } if = { limit = { xj_kan_end_old = yes } trigger_event = { id = xjkan.0040 }  } else_if = { limit = { xj_kan_end_hide = yes } trigger_event = { id = xjkan.0041 }  } else_if = { limit = { xj_kan_end_give = yes } trigger_event = { id = xjkan.0042 }  } else_if = { limit = { xj_kan_end_return = yes } trigger_event = { id = xjkan.0043 }  }  }  }
+}
+
+xj_kan_accept = {
+ if = { limit = { xj_kan_transferable = yes } add_character_flag = xj_river_set remove_trait = xj_path_moon add_trait = xj_path_river xj_copy_manual = yes xj_refresh = yes }
+}
+
+xj_kan_keep = {
+ if = { limit = { xj_kan_transferable = yes } add_character_flag = xj_river_set change_variable = { name = xj_tuition add = 1 }  }
+}
+
+xj_kan_letter = {
+ if = { limit = { xj_kan_transferable = yes NOT = { has_character_flag = xj_river_offered } } add_character_flag = xj_river_offered trigger_event = { id = xjkan.0060 }  }
+}

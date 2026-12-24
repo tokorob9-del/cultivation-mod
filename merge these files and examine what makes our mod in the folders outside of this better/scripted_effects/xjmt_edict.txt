@@ -1,0 +1,37 @@
+﻿xjmt_pick = {
+ save_scope_as = xjmt_lord
+ if = { limit = { exists = scope:xjmt_envoy } clear_saved_scope = xjmt_envoy }
+ if = { limit = { var:xjmt_focus ?= { xjmt_under = yes } } var:xjmt_focus = { save_scope_as = xjmt_envoy } }
+ else_if = { limit = { var:xjq_successor ?= { xjmt_under = yes } } var:xjq_successor = { save_scope_as = xjmt_envoy } }
+ else_if = { limit = { var:xjgs_student ?= { xjmt_under = yes } } var:xjgs_student = { save_scope_as = xjmt_envoy } }
+ else = {
+  random_living_character = { limit = { xjmt_under = yes is_adult = yes is_landed = yes } save_scope_as = xjmt_envoy }
+ }
+}
+xjmt_cool = {
+ add_character_flag = { flag = xjmt_spoken years = 5 }
+ set_variable = { name = xjmt_focus value = scope:xjmt_envoy }
+}
+xjmt_pass = {
+ if = { limit = { xjmt_can_teach = yes }
+  save_scope_as = actor
+  scope:xjmt_envoy = { save_scope_as = recipient }
+  if = { limit = { xjgs_path = yes } xjgs_offer = yes }
+  else = { xjfs_bestow = yes }
+  xjmt_cool = yes
+ }
+}
+xjmt_guard = {
+ if = { limit = { xjmt_can_guard = yes }
+  change_variable = { name = xj_mercy add = -24 }
+  scope:xjmt_envoy = { add_character_modifier = { modifier = xjmt_aegis years = 5 } }
+  xjmt_cool = yes
+ }
+}
+xjmt_aid = {
+ if = { limit = { xjmt_can_aid = yes }
+  change_variable = { name = xj_mercy add = -36 }
+  scope:xjmt_envoy = { add_character_flag = { flag = xjfs_image years = 10 } }
+  xjmt_cool = yes
+ }
+}

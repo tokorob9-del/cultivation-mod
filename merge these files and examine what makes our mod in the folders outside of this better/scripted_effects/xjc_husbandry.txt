@@ -1,0 +1,5 @@
+﻿xjc_ingather = {
+ if = { limit = { xjp_landed = yes has_variable = xj_rice capital_province ?= { has_building_or_higher = xjc_farm_02 } }
+  change_variable = { name = xj_rice add = 1 }
+ }
+}

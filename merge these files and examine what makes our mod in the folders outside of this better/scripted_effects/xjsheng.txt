@@ -1,0 +1,715 @@
+﻿xj8_rice = {
+ if = { limit = { xj8_rice_ok = yes }
+  # 先取差额后入手，不能在收受方加米后重算差额。
+  change_variable = { name = xj_rice add = scope:xjq_junior.xj8_neg_cost }
+  scope:xjq_junior = {
+   change_variable = { name = xj_rice add = xju_rice_gap }
+   if = { limit = { has_trait = xj_r6 } add_character_flag = xjq_grain_once }
+  }
+ }
+}
+xj8_copy = {
+ if = { limit = { xj8_copy_here = yes scope:xjq_junior = { xj8_missing_book = yes } var:xj_tuition >= 1 var:xj_rice >= 8 }
+  change_variable = { name = xj_tuition add = -1 }
+  change_variable = { name = xj_rice add = -8 }
+  scope:xjq_junior = { xj_copy_manual = yes }
+ }
+}
+xj8_commission = {
+ if = { limit = { scope:xjq_junior = { xj8_missing_book = yes } var:xj_tuition >= 2 gold >= 12 }
+  change_variable = { name = xj_tuition add = -2 } remove_short_term_gold = 12
+  scope:xjq_junior = { xj_copy_manual = yes }
+ }
+}
+xj8_pill = {
+ if = { limit = { xj8_pill_ok = yes }
+  change_variable = { name = xj_rice add = -8 }
+  change_variable = { name = xj_clue add = -1 }
+  change_variable = { name = xj_drug add = -3 }
+  scope:xjq_junior = { xj_forge_pill = yes }
+ }
+}
+xj8_chart = {
+ if = { limit = { xj8_chart_ok = yes }
+  change_variable = { name = xj_leaf add = -3 }
+  change_variable = { name = xj_tuition add = -2 }
+  scope:xjq_junior = { xj_forge_purple = yes }
+ }
+}
+xj8_hint = {
+ if = { limit = { xj8_hint_ok = yes }
+  change_variable = { name = xj_clue add = scope:xjq_junior.xj8_neg_clues }
+  scope:xjq_junior = { change_variable = { name = xj_clue add = xju_clue3 } }
+ }
+}
+
+xj8_offer = {
+ save_scope_as = xj8_sponsor
+ if = { limit = { is_ai = no xj8_eligible = { HEAD = scope:xj8_sponsor } }
+  trigger_event = { id = xjsheng.0001 }
+ }
+}
+xj8_finish = {
+ if = { limit = { xj8_eligible = { HEAD = scope:xj8_sponsor } } trigger_event = { id = xjsheng.0001 } }
+ else = { send_interface_message = { type = event_generic_good title = xj8_funded left_icon = scope:xjq_junior } }
+}
+
+# 仙道岁修遇关隘才做一项差事。无收成者取值田的薄俸；本道真本、丹、府图均扣料铸成。
+xj8_work = {
+ if = { limit = { xj8_needs_work = yes }
+  if = { limit = { has_trait = xj_r6 } xj8_fields = yes }
+  else_if = { limit = { xj8_missing_book = yes }
+   if = { limit = { xj8_teacher_copy = yes var:xj_tuition >= 1 var:xj_rice >= 8 }
+    change_variable = { name = xj_rice add = -8 }
+    change_variable = { name = xj_tuition add = -1 }
+    xj_copy_manual = yes
+   }
+   else_if = { limit = { var:xj_tuition >= 2 gold >= 12 }
+    change_variable = { name = xj_tuition add = -2 }
+    remove_short_term_gold = 12
+    xj_copy_manual = yes
+   }
+   else_if = { limit = { var:xj_tuition < 2 } xj8_collate = yes }
+   else_if = { limit = { var:xj_rice >= 8 }
+    # 两年替人校经抵工，另出八石纸墨。只作本人一道的本子。
+    if = { limit = { has_character_flag = xj8_scribe }
+     remove_character_flag = xj8_scribe
+     change_variable = { name = xj_tuition add = -2 }
+     change_variable = { name = xj_rice add = -8 }
+     xj_copy_manual = yes
+    }
+    else = { add_character_flag = { flag = xj8_scribe years = 5 } }
+   }
+   else = { xj8_fields = yes }
+  }
+  else_if = { limit = { xj8_missing_pill = yes }
+   if = { limit = { var:xj_drug < 3 } change_variable = { name = xj_drug add = 1 } }
+   else_if = { limit = { var:xj_clue < 1 } change_variable = { name = xj_clue add = 1 } }
+   else_if = { limit = { var:xj_rice < 28 } xj8_fields = yes }
+   else = {
+    change_variable = { name = xj_rice add = -8 }
+    change_variable = { name = xj_drug add = -3 }
+    change_variable = { name = xj_clue add = -1 }
+    xj_forge_pill = yes
+   }
+  }
+  else_if = { limit = { has_trait = xj_r18 xj_has_purple = no }
+   if = { limit = { OR = { var:xj_leaf < 3 var:xj_tuition < 2 } } xj8_collate = yes }
+   else = {
+    change_variable = { name = xj_leaf add = -3 }
+    change_variable = { name = xj_tuition add = -2 }
+    xj_forge_purple = yes
+   }
+  }
+  else_if = { limit = { has_trait = xj_r18 var:xj_clue < 3 } change_variable = { name = xj_clue add = 1 } }
+  else_if = { limit = { xj8_old_pages = yes var:xj_tuition < 3 } xj8_collate = yes }
+  else = { xj8_fields = yes }
+ }
+}
+xj8_fields = {
+ if = { limit = { xj8_no_harvest = yes }
+  change_variable = { name = xj_rice add = 3 }
+ }
+}
+xj8_collate = {
+ if = { limit = { var:xj_rice >= 4 }
+  change_variable = { name = xj_rice add = -4 }
+  change_variable = { name = xj_tuition add = 1 }
+  if = { limit = { has_trait = xj_r18 var:xj_leaf < 3 } change_variable = { name = xj_leaf add = 1 } }
+ }
+ else = { xj8_fields = yes }
+}
+
+xj8_check_chain = {
+ save_scope_as = xj8_chain_child
+ $ELDER$ = { save_scope_as = xj8_cursor }
+ set_local_variable = { name = xj8_safe_chain value = 1 }
+ while = {
+  limit = { exists = scope:xj8_cursor.var:xj_master scope:xj8_cursor != scope:xj8_chain_child }
+  count = 48
+  scope:xj8_cursor.var:xj_master = { save_scope_as = xj8_cursor }
+ }
+ if = { limit = { OR = { scope:xj8_cursor = scope:xj8_chain_child exists = scope:xj8_cursor.var:xj_master } }
+  set_local_variable = { name = xj8_safe_chain value = 0 }
+ }
+}
+
+xj8_oral = {
+ if = { limit = { var:xj_master ?= { has_trait = xj_path_moon } } add_character_flag = xj_taught_moon }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_frost } } add_character_flag = xj_taught_frost }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_dark } } add_character_flag = xj_taught_dark }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_solar } } add_character_flag = xj_taught_solar }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_change } } add_character_flag = xj_taught_change }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_sun } } add_character_flag = xj_taught_sun }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_upper } } add_character_flag = xj_taught_upper }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_cold } } add_character_flag = xj_taught_cold }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_purple } } add_character_flag = xj_taught_purple }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_gold } } add_character_flag = xj_taught_gold }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_metal } } add_character_flag = xj_taught_metal }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_cinnabar } } add_character_flag = xj_taught_cinnabar }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_wood } } add_character_flag = xj_taught_wood }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_branch } } add_character_flag = xj_taught_branch }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_sprout } } add_character_flag = xj_taught_sprout }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_mountain } } add_character_flag = xj_taught_mountain }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_earth } } add_character_flag = xj_taught_earth }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_wutu } } add_character_flag = xj_taught_wutu }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_water } } add_character_flag = xj_taught_water }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_weak } } add_character_flag = xj_taught_weak }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_merge } } add_character_flag = xj_taught_merge }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_creek } } add_character_flag = xj_taught_creek }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_cloud } } add_character_flag = xj_taught_cloud }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_verdant } } add_character_flag = xj_taught_verdant }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_fire } } add_character_flag = xj_taught_fire }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_truefire } } add_character_flag = xj_taught_truefire }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_flame } } add_character_flag = xj_taught_flame }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_mystic } } add_character_flag = xj_taught_mystic }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_flash } } add_character_flag = xj_taught_flash }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_thunder } } add_character_flag = xj_taught_thunder }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_witch } } add_character_flag = xj_taught_witch }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_shadow } } add_character_flag = xj_taught_shadow }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_jade } } add_character_flag = xj_taught_jade }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_paradox } } add_character_flag = xj_taught_paradox }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_sky } } add_character_flag = xj_taught_sky }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_rainbow } } add_character_flag = xj_taught_rainbow }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_vault } } add_character_flag = xj_taught_vault }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_collect } } add_character_flag = xj_taught_collect }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_freegold } } add_character_flag = xj_taught_freegold }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_keep } } add_character_flag = xj_taught_keep }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_reform } } add_character_flag = xj_taught_reform }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_hidden } } add_character_flag = xj_taught_hidden }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_twin } } add_character_flag = xj_taught_twin }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_embers } } add_character_flag = xj_taught_embers }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_return } } add_character_flag = xj_taught_return }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_soil } } add_character_flag = xj_taught_soil }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_clear } } add_character_flag = xj_taught_clear }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_real } } add_character_flag = xj_taught_real }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_dawn } } add_character_flag = xj_taught_dawn }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_omen } } add_character_flag = xj_taught_omen }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_flower } } add_character_flag = xj_taught_flower }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_deep } } add_character_flag = xj_taught_deep }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_lower } } add_character_flag = xj_taught_lower }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_wrath } } add_character_flag = xj_taught_wrath }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_exile } } add_character_flag = xj_taught_exile }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_warden } } add_character_flag = xj_taught_warden }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_blade } } add_character_flag = xj_taught_blade }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_vitalfire } } add_character_flag = xj_taught_vitalfire }
+ else_if = { limit = { var:xj_master ?= { has_trait = xj_path_river } } add_character_flag = xj_taught_river }
+}
+
+xj8_first_lesson = {
+ if = { limit = { xj_beginner = yes xjq_entry = yes var:xj_master ?= { xj_practices = yes } }
+  add_trait = xj_r1
+  if = { limit = { var:xj_master = { has_trait = xj_path_moon } } add_trait = xj_path_moon }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_frost } } add_trait = xj_path_frost }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_dark } } add_trait = xj_path_dark }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_solar } } add_trait = xj_path_solar }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_change } } add_trait = xj_path_change }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_sun } } add_trait = xj_path_sun }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_upper } } add_trait = xj_path_upper }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_cold } } add_trait = xj_path_cold }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_purple } } add_trait = xj_path_purple }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_gold } } add_trait = xj_path_gold }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_metal } } add_trait = xj_path_metal }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_cinnabar } } add_trait = xj_path_cinnabar }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_wood } } add_trait = xj_path_wood }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_branch } } add_trait = xj_path_branch }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_sprout } } add_trait = xj_path_sprout }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_mountain } } add_trait = xj_path_mountain }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_earth } } add_trait = xj_path_earth }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_wutu } } add_trait = xj_path_wutu }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_water } } add_trait = xj_path_water }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_weak } } add_trait = xj_path_weak }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_merge } } add_trait = xj_path_merge }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_creek } } add_trait = xj_path_creek }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_cloud } } add_trait = xj_path_cloud }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_verdant } } add_trait = xj_path_verdant }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_fire } } add_trait = xj_path_fire }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_truefire } } add_trait = xj_path_truefire }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_flame } } add_trait = xj_path_flame }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_mystic } } add_trait = xj_path_mystic }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_flash } } add_trait = xj_path_flash }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_thunder } } add_trait = xj_path_thunder }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_witch } } add_trait = xj_path_witch }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_shadow } } add_trait = xj_path_shadow }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_jade } } add_trait = xj_path_jade }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_paradox } } add_trait = xj_path_paradox }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_sky } } add_trait = xj_path_sky }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_rainbow } } add_trait = xj_path_rainbow }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_vault } } add_trait = xj_path_vault }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_collect } } add_trait = xj_path_collect }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_freegold } } add_trait = xj_path_freegold }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_keep } } add_trait = xj_path_keep }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_reform } } add_trait = xj_path_reform }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_hidden } } add_trait = xj_path_hidden }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_twin } } add_trait = xj_path_twin }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_embers } } add_trait = xj_path_embers }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_return } } add_trait = xj_path_return }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_soil } } add_trait = xj_path_soil }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_clear } } add_trait = xj_path_clear }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_real } } add_trait = xj_path_real }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_dawn } } add_trait = xj_path_dawn }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_omen } } add_trait = xj_path_omen }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_flower } } add_trait = xj_path_flower }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_deep } } add_trait = xj_path_deep }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_lower } } add_trait = xj_path_lower }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_wrath } } add_trait = xj_path_wrath }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_exile } } add_trait = xj_path_exile }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_warden } } add_trait = xj_path_warden }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_blade } } add_trait = xj_path_blade }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_vitalfire } } add_trait = xj_path_vitalfire }
+  else_if = { limit = { var:xj_master = { has_trait = xj_path_river } } add_trait = xj_path_river }
+  xj_codex_open = yes
+ }
+}
+
+# Formal admission alone changes faith. Reading a book, refreshing a list and old-save repair never convert.
+xj8_take_vows = {
+ if = { limit = { xj_is_monk = no var:xj_master ?= { is_alive = yes xj_is_monk = no exists = faith } }
+  if = { limit = { NOT = { faith = var:xj_master.faith } } set_character_faith = var:xj_master.faith }
+  if = { limit = { exists = var:xj_master.rite NOT = { rite ?= var:xj_master.rite } } set_character_rite = var:xj_master.rite }
+ }
+}
+xj8_new_disciple = {
+ xj8_take_vows = yes
+ xj8_recognize = yes
+}
+# This relation also keys the existing +0.45 cultivation and +4 foundation bonus.
+xj8_recognize = {
+ if = { limit = { xj_has_master = yes }
+  if = { limit = { NOT = { has_relation_mentor = var:xj_master } }
+   set_relation_mentor = var:xj_master
+  }
+  if = { limit = { NOT = { var:xj8_registered ?= var:xj_master } }
+   if = { limit = { var:xj_master = { xj_practices = yes xj_is_monk = no } xj_is_monk = no }
+    xj8_oral = yes
+   }
+   set_variable = { name = xj8_registered value = var:xj_master }
+  }
+ }
+}
+xj8_keep_former = {
+ if = { limit = { exists = var:xj_master }
+  set_variable = { name = xj8_previous value = var:xj_master }
+  if = { limit = { has_relation_mentor = var:xj_master } remove_relation_mentor = var:xj_master }
+  remove_variable = xj_master
+  remove_variable = xj8_registered
+  remove_variable = xj8_order
+  remove_variable = xj8_bequest
+ }
+}
+xj8_enrol = {
+ xj_init = yes
+ xj8_keep_former = yes
+ set_variable = { name = xj_master value = $MASTER$ }
+ xj8_first_lesson = yes
+ xj8_new_disciple = yes
+ xjn_queue = yes
+}
+xj8_written_line = {
+ character:$PUPIL$ ?= {
+  if = { limit = { is_alive = yes xj_is_monk = no NOT = { has_variable = xj_master } NOT = { has_variable = xj8_previous }
+    character:$MASTER$ ?= { is_alive = yes xj_is_monk = no } }
+   set_variable = { name = xj_master value = character:$MASTER$ }
+   if = { limit = { NOT = { has_global_variable = xj8_house_records } } xj8_take_vows = yes }
+   xj8_recognize = yes
+  }
+ }
+}
+xj8_qingsui = {
+ xj8_written_line = { PUPIL = xj_413 MASTER = xj_411 }
+ xj8_written_line = { PUPIL = xj_412 MASTER = xj_411 }
+ xj8_written_line = { PUPIL = xj_5 MASTER = xj_411 }
+ character:xj_413 ?= { if = { limit = { var:xj_master ?= character:xj_411 } set_variable = { name = xj8_order value = 3 } } }
+ character:xj_412 ?= { if = { limit = { var:xj_master ?= character:xj_411 } set_variable = { name = xj8_order value = 4 } } }
+ character:xj_5 ?= { if = { limit = { var:xj_master ?= character:xj_411 } set_variable = { name = xj8_order value = 7 } } }
+}
+# Old saves: fill only empty historical seats. A save's own master, doctrine, resources and item ownership take precedence.
+xj8_first_records = {
+ if = { limit = { NOT = { has_global_variable = xj8_house_records } }
+  set_global_variable = { name = xj8_house_records value = 1 }
+  xj8_qingsui = yes
+  xj8_lotus_pair = yes
+  global_var:xjnw_zhao ?= {
+   add_character_flag = xj8_moon_first
+   if = { limit = { var:xj_master ?= character:xjj_wan } set_variable = { name = xj8_order value = 1 } }
+  }
+  every_living_character = {
+   limit = { has_variable = xj_master }
+   xj8_recognize = yes
+  }
+ }
+}
+
+xj8_copy_from = {
+ if = { limit = { $OWNER$ = { xj_has_manual = yes } xj8_lacks_copy = { OWNER = $OWNER$ } }
+  if = { limit = { $OWNER$ = { has_trait = xj_path_moon } } xj_forge_manual_moon = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_frost } } xj_forge_manual_frost = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_dark } } xj_forge_manual_dark = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_solar } } xj_forge_manual_solar = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_change } } xj_forge_manual_change = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_sun } } xj_forge_manual_sun = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_upper } } xj_forge_manual_upper = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_cold } } xj_forge_manual_cold = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_purple } } xj_forge_manual_purple = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_gold } } xj_forge_manual_gold = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_metal } } xj_forge_manual_metal = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_cinnabar } } xj_forge_manual_cinnabar = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_wood } } xj_forge_manual_wood = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_branch } } xj_forge_manual_branch = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_sprout } } xj_forge_manual_sprout = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_mountain } } xj_forge_manual_mountain = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_earth } } xj_forge_manual_earth = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_wutu } } xj_forge_manual_wutu = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_water } } xj_forge_manual_water = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_weak } } xj_forge_manual_weak = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_merge } } xj_forge_manual_merge = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_creek } } xj_forge_manual_creek = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_cloud } } xj_forge_manual_cloud = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_verdant } } xj_forge_manual_verdant = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_fire } } xj_forge_manual_fire = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_truefire } } xj_forge_manual_truefire = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_flame } } xj_forge_manual_flame = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_mystic } } xj_forge_manual_mystic = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_flash } } xj_forge_manual_flash = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_thunder } } xj_forge_manual_thunder = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_witch } } xj_forge_manual_witch = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_shadow } } xj_forge_manual_shadow = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_jade } } xj_forge_manual_jade = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_paradox } } xj_forge_manual_paradox = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_sky } } xj_forge_manual_sky = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_rainbow } } xj_forge_manual_rainbow = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_vault } } xj_forge_manual_vault = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_collect } } xj_forge_manual_collect = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_freegold } } xj_forge_manual_freegold = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_keep } } xj_forge_manual_keep = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_reform } } xj_forge_manual_reform = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_hidden } } xj_forge_manual_hidden = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_twin } } xj_forge_manual_twin = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_embers } } xj_forge_manual_embers = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_return } } xj_forge_manual_return = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_soil } } xj_forge_manual_soil = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_clear } } xj_forge_manual_clear = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_real } } xj_forge_manual_real = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_dawn } } xj_forge_manual_dawn = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_omen } } xj_forge_manual_omen = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_flower } } xj_forge_manual_flower = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_deep } } xj_forge_manual_deep = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_lower } } xj_forge_manual_lower = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_wrath } } xj_forge_manual_wrath = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_exile } } xj_forge_manual_exile = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_warden } } xj_forge_manual_warden = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_blade } } xj_forge_manual_blade = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_vitalfire } } xj_forge_manual_vitalfire = yes }
+  else_if = { limit = { $OWNER$ = { has_trait = xj_path_river } } xj_forge_manual_river = yes }
+ }
+}
+
+xj8_talk = {
+ save_scope_as = xj8_host
+ if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } }
+  xj8_choose_ward = yes
+  trigger_event = { id = xjsheng.0002 }
+ }
+}
+xj8_lecture = {
+ xj_init = yes
+ xj8_recognize = yes
+ change_variable = { name = xj_tuition add = 1 }
+ change_variable = { name = xj_qi add = 1 }
+ add_character_flag = { flag = xj8_lectured years = 3 }
+ if = { limit = { OR = { has_trait = xj_r15 has_trait = xj_r18 } }
+  add_character_modifier = { modifier = xj8_guided years = 3 }
+ }
+}
+xj8_discuss = {
+ xj_init = yes
+ change_variable = { name = xj_qi add = 1 }
+ add_character_flag = { flag = xj8_discussed years = 3 }
+}
+
+xj8_seal = {
+ change_variable = { name = xj_rice add = -8 }
+ change_variable = { name = xj_tuition add = -2 }
+ set_variable = { name = xj8_deposit value = scope:xj8_guest }
+ set_variable = { name = xj8_sealed_path value = xjq_line_key }
+ scope:xj8_guest = { set_variable = { name = xj8_bequest value = scope:xj8_host } }
+}
+xj8_open_seal = {
+ if = { limit = { var:xj8_deposit ?= { is_alive = yes xj_practices = yes xj_is_monk = no var:xj_master ?= root var:xj8_bequest ?= root } }
+  var:xj8_deposit = {
+   xj_init = yes
+   change_variable = { name = xj_tuition add = 2 }
+   xj8_last_copy = yes
+   set_variable = { name = xj8_inherited value = root }
+   remove_variable = xj8_bequest
+   if = { limit = { is_ai = no } send_interface_message = { type = event_generic_good title = xj8_took_seal left_icon = root } }
+  }
+ }
+ remove_variable = xj8_deposit
+ remove_variable = xj8_sealed_path
+}
+xj8_choose_ward = {
+ if = { limit = { xj8_fellow = { OTHER = scope:xj8_guest }
+   scope:xj8_guest = { xj8_mortal_teacher = yes is_ai = yes opinion = { target = scope:xj8_host value >= 10 } } }
+  ordered_child = {
+   limit = { xj8_ward_candidate = { FRIEND = scope:xj8_guest } }
+   order_by = age position = 0 check_range_bounds = no
+   save_scope_as = xj8_young
+  }
+ }
+}
+xj8_entrust = {
+ change_variable = { name = xj_rice add = -12 }
+ set_variable = { name = xj8_protector value = scope:xj8_guest }
+ set_variable = { name = xj8_charge value = scope:xj8_young }
+ scope:xj8_young = { set_variable = { name = xj8_pledged_to value = scope:xj8_guest } }
+}
+xj8_called_home = {
+ save_scope_as = xj8_parent
+ var:xj8_charge ?= {
+  save_scope_as = xj8_ward
+  if = { limit = { var:xj8_pledged_to ?= scope:xj8_parent.var:xj8_protector }
+   remove_variable = xj8_pledged_to
+   if = { limit = { is_alive = yes xj_is_monk = no }
+    xj_init = yes change_variable = { name = xj_rice add = 12 }
+    if = { limit = { is_ai = yes is_ruler = no xj8_ready_pupil = yes xj_has_master = no
+      scope:xj8_parent.var:xj8_protector ?= { is_ai = yes xj8_mortal_teacher = yes
+       xj8_meet = { OTHER = scope:xj8_ward } xj8_can_admit = { CHILD = scope:xj8_ward } } }
+     scope:xj8_parent.var:xj8_protector = { save_scope_as = xj8_shelter }
+     xj8_check_chain = { ELDER = scope:xj8_shelter }
+     if = { limit = { local_var:xj8_safe_chain = 1 } xj8_enrol = { MASTER = scope:xj8_shelter } }
+    }
+   }
+  }
+ }
+ remove_variable = xj8_charge remove_variable = xj8_protector
+}
+
+xj8_last_copy = {
+ if = { limit = { root.var:xj8_sealed_path = 1 NOT = { any_character_artifact = { has_variable = xj_manual_moon } } } xj_forge_manual_moon = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 2 NOT = { any_character_artifact = { has_variable = xj_manual_frost } } } xj_forge_manual_frost = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 3 NOT = { any_character_artifact = { has_variable = xj_manual_dark } } } xj_forge_manual_dark = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 4 NOT = { any_character_artifact = { has_variable = xj_manual_solar } } } xj_forge_manual_solar = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 5 NOT = { any_character_artifact = { has_variable = xj_manual_change } } } xj_forge_manual_change = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 6 NOT = { any_character_artifact = { has_variable = xj_manual_sun } } } xj_forge_manual_sun = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 7 NOT = { any_character_artifact = { has_variable = xj_manual_upper } } } xj_forge_manual_upper = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 8 NOT = { any_character_artifact = { has_variable = xj_manual_cold } } } xj_forge_manual_cold = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 9 NOT = { any_character_artifact = { has_variable = xj_manual_purple } } } xj_forge_manual_purple = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 10 NOT = { any_character_artifact = { has_variable = xj_manual_gold } } } xj_forge_manual_gold = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 11 NOT = { any_character_artifact = { has_variable = xj_manual_metal } } } xj_forge_manual_metal = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 12 NOT = { any_character_artifact = { has_variable = xj_manual_cinnabar } } } xj_forge_manual_cinnabar = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 13 NOT = { any_character_artifact = { has_variable = xj_manual_wood } } } xj_forge_manual_wood = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 14 NOT = { any_character_artifact = { has_variable = xj_manual_branch } } } xj_forge_manual_branch = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 15 NOT = { any_character_artifact = { has_variable = xj_manual_sprout } } } xj_forge_manual_sprout = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 16 NOT = { any_character_artifact = { has_variable = xj_manual_mountain } } } xj_forge_manual_mountain = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 17 NOT = { any_character_artifact = { has_variable = xj_manual_earth } } } xj_forge_manual_earth = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 18 NOT = { any_character_artifact = { has_variable = xj_manual_wutu } } } xj_forge_manual_wutu = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 19 NOT = { any_character_artifact = { has_variable = xj_manual_water } } } xj_forge_manual_water = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 20 NOT = { any_character_artifact = { has_variable = xj_manual_weak } } } xj_forge_manual_weak = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 21 NOT = { any_character_artifact = { has_variable = xj_manual_merge } } } xj_forge_manual_merge = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 22 NOT = { any_character_artifact = { has_variable = xj_manual_creek } } } xj_forge_manual_creek = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 23 NOT = { any_character_artifact = { has_variable = xj_manual_cloud } } } xj_forge_manual_cloud = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 24 NOT = { any_character_artifact = { has_variable = xj_manual_verdant } } } xj_forge_manual_verdant = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 25 NOT = { any_character_artifact = { has_variable = xj_manual_fire } } } xj_forge_manual_fire = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 26 NOT = { any_character_artifact = { has_variable = xj_manual_truefire } } } xj_forge_manual_truefire = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 27 NOT = { any_character_artifact = { has_variable = xj_manual_flame } } } xj_forge_manual_flame = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 28 NOT = { any_character_artifact = { has_variable = xj_manual_mystic } } } xj_forge_manual_mystic = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 29 NOT = { any_character_artifact = { has_variable = xj_manual_flash } } } xj_forge_manual_flash = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 30 NOT = { any_character_artifact = { has_variable = xj_manual_thunder } } } xj_forge_manual_thunder = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 31 NOT = { any_character_artifact = { has_variable = xj_manual_witch } } } xj_forge_manual_witch = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 32 NOT = { any_character_artifact = { has_variable = xj_manual_shadow } } } xj_forge_manual_shadow = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 33 NOT = { any_character_artifact = { has_variable = xj_manual_jade } } } xj_forge_manual_jade = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 34 NOT = { any_character_artifact = { has_variable = xj_manual_paradox } } } xj_forge_manual_paradox = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 35 NOT = { any_character_artifact = { has_variable = xj_manual_sky } } } xj_forge_manual_sky = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 36 NOT = { any_character_artifact = { has_variable = xj_manual_rainbow } } } xj_forge_manual_rainbow = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 37 NOT = { any_character_artifact = { has_variable = xj_manual_vault } } } xj_forge_manual_vault = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 38 NOT = { any_character_artifact = { has_variable = xj_manual_collect } } } xj_forge_manual_collect = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 39 NOT = { any_character_artifact = { has_variable = xj_manual_freegold } } } xj_forge_manual_freegold = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 40 NOT = { any_character_artifact = { has_variable = xj_manual_keep } } } xj_forge_manual_keep = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 41 NOT = { any_character_artifact = { has_variable = xj_manual_reform } } } xj_forge_manual_reform = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 42 NOT = { any_character_artifact = { has_variable = xj_manual_hidden } } } xj_forge_manual_hidden = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 43 NOT = { any_character_artifact = { has_variable = xj_manual_twin } } } xj_forge_manual_twin = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 44 NOT = { any_character_artifact = { has_variable = xj_manual_embers } } } xj_forge_manual_embers = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 45 NOT = { any_character_artifact = { has_variable = xj_manual_return } } } xj_forge_manual_return = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 46 NOT = { any_character_artifact = { has_variable = xj_manual_soil } } } xj_forge_manual_soil = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 47 NOT = { any_character_artifact = { has_variable = xj_manual_clear } } } xj_forge_manual_clear = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 48 NOT = { any_character_artifact = { has_variable = xj_manual_real } } } xj_forge_manual_real = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 49 NOT = { any_character_artifact = { has_variable = xj_manual_dawn } } } xj_forge_manual_dawn = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 50 NOT = { any_character_artifact = { has_variable = xj_manual_omen } } } xj_forge_manual_omen = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 51 NOT = { any_character_artifact = { has_variable = xj_manual_flower } } } xj_forge_manual_flower = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 52 NOT = { any_character_artifact = { has_variable = xj_manual_deep } } } xj_forge_manual_deep = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 53 NOT = { any_character_artifact = { has_variable = xj_manual_lower } } } xj_forge_manual_lower = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 54 NOT = { any_character_artifact = { has_variable = xj_manual_wrath } } } xj_forge_manual_wrath = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 55 NOT = { any_character_artifact = { has_variable = xj_manual_exile } } } xj_forge_manual_exile = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 56 NOT = { any_character_artifact = { has_variable = xj_manual_warden } } } xj_forge_manual_warden = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 57 NOT = { any_character_artifact = { has_variable = xj_manual_blade } } } xj_forge_manual_blade = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 58 NOT = { any_character_artifact = { has_variable = xj_manual_vitalfire } } } xj_forge_manual_vitalfire = yes }
+ else_if = { limit = { root.var:xj8_sealed_path = 59 NOT = { any_character_artifact = { has_variable = xj_manual_river } } } xj_forge_manual_river = yes }
+}
+
+xj8_peak_gifts = {
+ if = { limit = { xj8_peak_visit = yes }
+  add_character_flag = xj8_entered_peak
+  xj_cj_begin = yes
+  if = { limit = { NOT = { any_character_artifact = { has_variable = xj_sword_text } } }
+   xj_make_jian_common = yes
+  }
+  add_character_modifier = { modifier = xj8_resting_jade years = 10 }
+ }
+}
+
+xj8_add_roll = {
+ if = { limit = { this != scope:xj8_reader }
+  scope:xj8_reader = {
+   if = { limit = { NOT = { is_target_in_variable_list = { name = xj8_roll target = prev } } }
+    add_to_variable_list = { name = xj8_roll target = prev days = 30 }
+   }
+  }
+ }
+}
+xj8_roll_call = {
+ if = { limit = { is_ai = no is_alive = yes }
+  xj8_first_records = yes
+  save_scope_as = xj8_reader
+  clear_variable_list = xj8_roll
+  var:xj_master ?= {
+   xj8_add_roll = yes
+   var:xj_master ?= { xj8_add_roll = yes }
+   if = { limit = { this ?= character:xj_411 }
+    character:xj_413 ?= { if = { limit = { var:xj_master ?= character:xj_411 is_alive = yes } xj8_add_roll = yes } }
+    character:xj_412 ?= { if = { limit = { var:xj_master ?= character:xj_411 is_alive = yes } xj8_add_roll = yes } }
+    character:xj_5 ?= { if = { limit = { var:xj_master ?= character:xj_411 is_alive = yes } xj8_add_roll = yes } }
+   }
+   if = { limit = { is_alive = yes }
+   every_relation = {
+    type = student
+    limit = { is_alive = yes var:xj_master ?= scope:xj8_reader.var:xj_master }
+    xj8_add_roll = yes
+   }
+   }
+   else = {
+    every_living_character = {
+     limit = { var:xj_master ?= scope:xj8_reader.var:xj_master }
+     xj8_add_roll = yes
+    }
+   }
+  }
+  every_relation = {
+   type = student
+   limit = { is_alive = yes var:xj_master ?= scope:xj8_reader }
+   xj8_add_roll = yes
+   every_relation = { type = student limit = { is_alive = yes var:xj_master ?= prev } xj8_add_roll = yes }
+  }
+  var:xj8_previous ?= { xj8_add_roll = yes }
+  if = { limit = { this ?= character:xjj_wan } character:xj_1061 ?= { xj8_add_roll = yes } }
+  if = { limit = { this ?= character:xj_1061 } character:xjj_wan ?= { xj8_add_roll = yes } }
+ }
+}
+# This search is on demand; yearly pulses never scan the world for a master.
+xj8_check_visitor = {
+ save_temporary_scope_as = xj8_catalog_owner
+ if = { limit = { this != scope:xj8_reader xj8_mortal_teacher = yes
+    xj8_meet = { OTHER = scope:xj8_reader }
+    NOT = { scope:xj8_reader = { is_target_in_variable_list = { name = xj8_visitors target = prev } } }
+    OR = { AND = { xj_has_manual = yes scope:xj8_reader = { xj8_lacks_copy = { OWNER = scope:xj8_catalog_owner } } }
+     AND = { scope:xj8_reader = { age >= 8 } xj8_can_admit = { CHILD = scope:xj8_reader } }
+    }
+   }
+  scope:xj8_reader = { add_to_variable_list = { name = xj8_visitors target = prev days = 30 } }
+ }
+}
+xj8_seek = {
+ if = { limit = { is_ai = no is_alive = yes xj_practices = yes xj_is_monk = no }
+  save_scope_as = xj8_reader
+  clear_variable_list = xj8_visitors
+  var:xj_master ?= { xj8_check_visitor = yes }
+  every_courtier = { xj8_check_visitor = yes }
+  liege ?= { xj8_check_visitor = yes }
+  every_vassal = { xj8_check_visitor = yes }
+  every_neighboring_and_across_water_realm_owner = { xj8_check_visitor = yes }
+  every_ruler = { limit = { is_landed = yes highest_held_title_tier >= tier_county } xj8_check_visitor = yes }
+ }
+}
+
+xj8_sustain_school = {
+ if = { limit = { xj8_school_head = yes }
+  save_scope_as = xj8_abbot
+  ordered_courtier = {
+   limit = { xj8_school_young = { MASTER = scope:xj8_abbot } }
+   order_by = age position = 0 check_range_bounds = no
+   save_scope_as = xj8_novice
+   if = { limit = { scope:xj8_abbot = { xj8_can_admit = { CHILD = scope:xj8_novice } } }
+    xj8_check_chain = { ELDER = scope:xj8_abbot }
+    if = { limit = { local_var:xj8_safe_chain = 1 }
+     scope:xj8_abbot = {
+      change_variable = { name = xj_rice add = -10 }
+      add_character_modifier = { modifier = xj_tutor years = 5 }
+      add_character_flag = { flag = xj8_school_year years = 5 }
+     }
+     xj8_enrol = { MASTER = scope:xj8_abbot }
+    }
+   }
+  }
+ }
+}
+xj8_ask_before_gate = {
+ if = { limit = { xj8_gate_visit = yes }
+  change_variable = { name = xj_power add = -2 }
+  xj8_lecture = yes
+ }
+}
+
+xj8_precepts = {
+ if = { limit = { is_alive = yes $TUTOR$ = { is_alive = yes xj_is_monk = yes } this != $TUTOR$ }
+  set_variable = { name = xj8_preceptor value = $TUTOR$ }
+  if = { limit = { NOT = { has_relation_mentor = $TUTOR$ } } set_relation_mentor = $TUTOR$ }
+ }
+}
+xj8_lotus_pair = {
+ character:xj_1307 ?= {
+  if = { limit = {
+   is_alive = yes xj_is_monk = yes faith = faith:xj_line_lotus
+   character:xj_1005 ?= { is_alive = yes xj_is_monk = yes faith = faith:xj_line_lotus }
+   NOT = { has_variable = xj8_preceptor }
+   OR = { NOT = { has_variable = xjmt_teacher } var:xjmt_teacher ?= character:xj_1005 }
+  }
+   set_variable = { name = xjmt_teacher value = character:xj_1005 }
+   xj8_precepts = { TUTOR = character:xj_1005 }
+  }
+ }
+}
+xj8_kin_row = {
+ if = { limit = { this != scope:xjmt_reader is_alive = yes xj_is_monk = yes }
+  scope:xjmt_reader = {
+   if = { limit = { NOT = { is_target_in_variable_list = { name = xjmt_kin target = prev } } }
+    add_to_variable_list = { name = xjmt_kin target = prev days = 30 }
+   }
+  }
+ }
+}
+
+xj8_take_lin = {
+ if = { limit = { xj8_moon_peak = yes var:xj_rice >= 6 }
+  save_scope_as = xj8_lady
+  create_character = {
+   name = xj8_lin_name age = 14 gender = male random_traits = no
+   employer = scope:xj8_lady dynasty_house = house:house_xj8_lin
+   culture = scope:xj8_lady.culture faith = scope:xj8_lady.faith rite = scope:xj8_lady.rite
+   trait = ambitious trait = xj_root trait = xj_r2 trait = xj_path_cold
+   after_creation = {
+    xj_init = yes xjq_talents = yes xjq_set_face = yes xj_codex_open = yes
+    set_variable = { name = xj_master value = scope:xj8_lady }
+    xj8_new_disciple = yes
+    add_character_flag = xj8_lin_junior
+    set_global_variable = { name = xj8_lin value = this }
+    change_variable = { name = xj_rice add = 6 }
+   }
+  }
+  if = { limit = { has_global_variable = xj8_lin }
+   add_character_flag = xj8_moon_judged
+   change_variable = { name = xj_rice add = -6 }
+   global_var:xjnw_zhao = { add_character_flag = xj8_zhao_senior set_variable = { name = xj8_order value = 1 } }
+  }
+ }
+}
+

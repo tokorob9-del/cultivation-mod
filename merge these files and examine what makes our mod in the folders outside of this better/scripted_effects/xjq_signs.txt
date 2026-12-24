@@ -1,0 +1,24 @@
+﻿# 【推演补写】只由本人的异兆触发一次。天素自晦，不给全图真君透视筛选。
+xjq_signs = {
+ if = { limit = { NOT = { has_character_flag = xjq_sign_seen } }
+  if = { limit = { has_character_flag = xjq_marked xj_practices = yes xj_rank >= 2 age >= 12
+   trigger_if = { limit = { has_trait = xjq_baoshu } has_trait = xj_path_water xj_rank = 4 var:xj_ways >= 3 }
+   }
+   add_character_flag = xjq_sign_seen
+   if = { limit = { exists = scope:xjq_watcher } clear_saved_scope = xjq_watcher }
+   random_ruler = {
+    limit = { is_alive = yes is_ai = yes has_character_flag = xj_hidden_court NOT = { has_variable = xjq_pawn } xj_can_transmit = yes }
+    save_scope_as = xjq_watcher
+   }
+   trigger_event = { id = xjq.0001 }
+  }
+  else_if = { limit = { has_character_flag = xjq_veiled xj_practices = yes xj_rank >= 2 age >= 12 }
+   add_character_flag = xjq_sign_seen
+   trigger_event = { id = xjq.0002 }
+  }
+  else_if = { limit = { has_character_flag = xjq_old_memory xj_is_monk = yes age >= 7 }
+   add_character_flag = xjq_sign_seen
+   trigger_event = { id = xjq.0003 }
+  }
+ }
+}

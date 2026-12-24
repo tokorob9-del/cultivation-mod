@@ -1,0 +1,91 @@
+﻿xjbt_mark = {
+ if = {
+  limit = {
+   xjbt_can_choose = yes scope:$CHILD$ = { xjbt_free_child = yes }
+   NOT = { var:xj_vessel ?= scope:$CHILD$ }
+  }
+  save_scope_as = xjbt_monk
+  var:xj_vessel ?= {
+   if = { limit = { is_alive = yes var:xjbt_owner ?= scope:xjbt_monk } remove_variable = xjbt_owner }
+  }
+  change_variable = { name = xj_mercy add = -12 }
+  set_variable = { name = xj_vessel value = scope:$CHILD$ }
+  scope:$CHILD$ = { set_variable = { name = xjbt_owner value = scope:xjbt_monk } }
+  if = { limit = { var:xjbt_guest ?= scope:$CHILD$ } remove_variable = xjbt_guest }
+  if = { limit = { has_character_flag = xjbt_warned } remove_character_flag = xjbt_warned }
+  if = { limit = { has_character_flag = xjbt_lapsed } remove_character_flag = xjbt_lapsed }
+  if = { limit = { is_ai = no }
+   send_interface_toast = { type = event_toast_effect_good left_icon = scope:$CHILD$ title = xjbt_ready desc = xjbt_ready_d }
+  }
+ }
+}
+xjbt_choose_guest = {
+ if = {
+  limit = { xjbt_bind_guest = yes }
+  var:xjbt_guest = { save_scope_as = xjbt_select }
+  xjbt_mark = { CHILD = xjbt_select }
+ }
+}
+xjbt_find = {
+ if = { limit = { xjbt_can_find = yes }
+  save_scope_as = xjbt_monk
+  create_character = {
+   age = { 1 12 } gender_female_chance = 50 random_traits = no
+   employer = scope:xjbt_monk
+   culture = scope:xjbt_monk.culture faith = scope:xjbt_monk.faith rite = scope:xjbt_monk.rite
+   save_scope_as = xjbt_young
+  }
+  if = { limit = { scope:xjbt_young ?= { xjbt_free_child = yes } }
+   set_variable = { name = xjbt_guest value = scope:xjbt_young }
+   add_character_flag = { flag = xjbt_visited years = 1 }
+   if = { limit = { is_ai = yes } xjbt_choose_guest = yes }
+   else = { trigger_event = { id = xjbt.0001 } }
+  }
+ }
+}
+# 今释 AI 沿数息、授戒、寄钵的顺序花费本人的法门点。无余点且愿力宽裕时按年修习。
+xjbt_study = {
+ if = { limit = { is_ai = yes is_adult = yes xjbt_current = yes has_trait_with_flag = xjmt_stage_4 NOT = { has_perk = xj_bowl_perk } }
+  if = { limit = { xj_sutra_lifestyle_perk_points > 0 }
+   if = { limit = { NOT = { has_perk = xj_sit_perk } } add_perk = xj_sit_perk }
+   else_if = { limit = { NOT = { has_perk = xj_teach_perk } } add_perk = xj_teach_perk }
+   else = { add_perk = xj_bowl_perk }
+   add_xj_sutra_lifestyle_perk_points = -1
+  }
+  else_if = { limit = { var:xj_mercy >= 20 }
+   change_variable = { name = xj_mercy add = -1 }
+   add_xj_sutra_lifestyle_xp = 56
+  }
+ }
+}
+xjbt_watch = {
+ if = { limit = { xjbt_current = yes }
+  if = { limit = { is_ai = yes }
+   if = { limit = { xj_remaining <= 3 xjbt_can_choose = yes xjbt_chosen = no xjbt_temple = yes }
+    if = { limit = { xjbt_in_house = yes } xjbt_choose_guest = yes }
+    else_if = { limit = { xjbt_can_find = yes } xjbt_find = yes }
+   }
+  }
+  else_if = { limit = { has_variable = xj_vessel }
+   if = { limit = { xjbt_chosen = no NOT = { has_character_flag = xjbt_lapsed } }
+    add_character_flag = xjbt_lapsed
+    send_interface_toast = { type = event_toast_effect_neutral title = xjbt_lost desc = xjbt_lost_d }
+   }
+   else_if = { limit = { xjbt_chosen = yes var:xj_vessel ?= { age >= 14 } NOT = { has_character_flag = xjbt_warned } }
+    add_character_flag = xjbt_warned
+    send_interface_toast = { type = event_toast_effect_neutral left_icon = var:xj_vessel title = xjbt_soon desc = xjbt_soon_d }
+   }
+  }
+ }
+}
+
+xjbt_annals = {
+ if = { limit = { exists = scope:xjbt_incarnate }
+  if = { limit = { exists = scope:xjbt_relay }
+   send_interface_toast = { type = event_toast_effect_good left_icon = scope:xjbt_incarnate title = xjbt_relay_t desc = xjbt_arrived_d }
+  }
+  else = {
+   send_interface_toast = { type = event_toast_effect_good left_icon = scope:xjbt_incarnate title = xjbt_arrived_t desc = xjbt_arrived_d }
+  }
+ }
+}

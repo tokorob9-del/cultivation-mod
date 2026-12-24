@@ -1,0 +1,33 @@
+﻿xjq_set_face = {
+ if = { limit = { is_alive = yes is_immortal = yes has_trait_with_flag = xj_cultivated_body }
+  if = { limit = { NOT = { has_character_flag = xjq_face_chosen } }
+   add_character_flag = xjq_face_chosen
+   # 烟水照人。三位已驻颜的开局人物沿用选人取样局的早晚档，仍照境界重算。旧局已有定颜旗标不重抽。
+   if = {
+    limit = { OR = { this ?= character:xj_1007 this ?= character:xj_1069 } }
+    add_character_flag = xjq_early_face
+   }
+   else_if = {
+    limit = { this ?= character:xj_1068 }
+    add_character_flag = xjq_older_face
+   }
+   else = {
+    random_list = {
+     30 = { add_character_flag = xjq_early_face }
+     50 = { }
+     20 = { add_character_flag = xjq_older_face }
+    }
+   }
+  }
+  if = { limit = { NOT = { effective_age = xjq_visage } } set_immortal_age = xjq_visage }
+ }
+}
+xjq_reconcile = {
+ if = { limit = { NOT = { has_global_variable = xjq_seen_104b } }
+  set_global_variable = { name = xjq_seen_104b value = 1 }
+  every_living_character = {
+   limit = { has_trait_with_flag = xj_cultivated_body }
+   xjq_set_face = yes
+  }
+ }
+}

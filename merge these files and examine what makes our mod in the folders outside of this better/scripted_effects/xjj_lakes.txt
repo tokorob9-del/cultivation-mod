@@ -1,0 +1,32 @@
+﻿xjj_stamp = {
+ set_variable = { name = xjn_no value = 96001 }
+ if = { limit = { NOT = { has_nickname = nick_xjj_qiuhu } } give_nickname = nick_xjj_qiuhu }
+}
+xjj_birth_son = {
+ if = { limit = { xjj_ready_son = yes }
+  save_scope_as = xjj_sire
+  character:xjj_rou = { save_scope_as = xjj_dam }
+  if = { limit = { is_landed = yes } save_scope_as = xjj_home }
+  else = { court_owner = { save_scope_as = xjj_home } }
+  set_global_variable = { name = xjj_born_son value = yes }
+   create_character = {
+    name = xjj_name_ling age = 0 gender = male random_traits = no
+    father = scope:xjj_sire mother = scope:xjj_dam
+    dynasty_house = scope:xjj_sire.house employer = scope:xjj_home
+    faith = scope:xjj_sire.faith rite = scope:xjj_sire.rite culture = scope:xjj_sire.culture
+    ethnicity = xjj_ling
+    trait = xj_qingshi
+    after_creation = {
+     add_character_flag = xjq_birth_done
+     add_character_flag = xjj_ling
+     if = { limit = { NOT = { has_trait = xj_root } } add_trait = xj_root }
+     set_global_variable = { name = xjj_ling value = this }
+    }
+   }
+  scope:xjj_home = {
+   if = { limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xjj_son_t desc = xjj_son_d left_icon = scope:xjj_dam }
+   }
+  }
+ }
+}

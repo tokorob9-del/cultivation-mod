@@ -1,0 +1,1276 @@
+﻿xj_cj_find_house = {
+ if = { limit = { title:d_xj_li.holder ?= { xj_cj_eligible = yes is_ai = no } } title:d_xj_li.holder = { save_scope_as = xj_cj_house } }
+ else_if = {
+  limit = { character:xj_2 ?= { xj_cj_eligible = yes is_ai = no } }
+  character:xj_2 = { save_scope_as = xj_cj_house }
+ }
+ else_if = {
+  limit = { character:xj_4 ?= { xj_cj_eligible = yes is_ai = no } }
+  character:xj_4 = { save_scope_as = xj_cj_house }
+ }
+ else_if = {
+  limit = { character:xj_2 ?= { xj_cj_eligible = yes  } }
+  character:xj_2 = { save_scope_as = xj_cj_house }
+ }
+ else_if = {
+  limit = { title:d_xj_li.holder ?= { xj_cj_eligible = yes  } }
+  title:d_xj_li.holder = { save_scope_as = xj_cj_house }
+ }
+ else_if = {
+  limit = { character:xj_4 ?= { xj_cj_eligible = yes  } }
+  character:xj_4 = { save_scope_as = xj_cj_house }
+ }
+ else_if = {
+  limit = { character:xj_1 ?= { xj_cj_eligible = yes  } }
+  character:xj_1 = { save_scope_as = xj_cj_house }
+ }
+ else_if = {
+  limit = { dynasty:xj_house_1.dynast ?= { xj_cj_eligible = yes  } }
+  dynasty:xj_house_1.dynast = { save_scope_as = xj_cj_house }
+ }
+}
+
+xj_cj_lineage = {
+ xj_init = yes
+ xj_sword_begin = yes
+ if = {
+  limit = { NOT = { has_trait = sword_prodigy } }
+  add_trait = sword_prodigy
+ }
+}
+
+xj_cj_steel = {
+ if = {
+  limit = { NOT = { has_global_variable = xj_blade_once_moon } }
+  xj_make_jian_moon = yes
+  scope:xj_newjian ?= { equip_artifact_to_owner = yes }
+ }
+}
+
+xj_cj_level_7 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_10 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_13 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r12 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_15 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r12 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r13 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r14 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_16 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r12 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r13 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r14 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r15 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_18 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r12 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r13 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r14 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r15 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r16 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r17 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_moon = {
+ xj_cj_lineage = yes
+ if = {
+  limit = { xj_sword_intent = no }
+  add_trait_xp = { trait = xuanjian_sword_dao value = 90 }
+  xj_jian_name = yes
+  add_character_flag = xj_sword_proven
+  add_character_flag = { flag = xj_sword_recent days = 2920 }
+  xj_sword_divide = yes
+ }
+}
+
+xj_cj_reveal = {
+ xj_cj_moon = yes
+ if = {
+  limit = { has_character_flag = xj_sword_veiled }
+  remove_character_flag = xj_sword_veiled remove_character_flag = xj_veil_holds
+ }
+ xj_moon_return = yes
+}
+
+xj_cj_moonbook = {
+ if = {
+  limit = { NOT = { any_character_artifact = { has_variable = xj_manual_moon } } }
+  xj_forge_manual_moon = yes
+ }
+ add_character_flag = xj_taught_moon
+ xj_cj_level_7 = yes
+}
+
+xj_cj_price = {
+ dynasty ?= {
+  add_dynasty_modifier = { modifier = xj_cj_dynasty_qingchi_suspicion years = 10 }
+ }
+ if = {
+  limit = { gold >= 35 }
+  remove_short_term_gold = 35
+ }
+ else_if = {
+  limit = { gold > 0 }
+  remove_short_term_gold = gold
+ }
+ capital_county ?= {
+  change_county_control = -8
+ }
+ if = {
+  limit = { is_ai = no }
+  send_interface_message = { type = event_generic_neutral title = xj_cj_fury_t desc = xj_cj_fury_d }
+ }
+}
+
+xj_cj_bladebook = {
+ if = {
+  limit = { NOT = { any_character_artifact = { has_variable = xj_manual_blade } } }
+  xj_forge_manual_blade = yes
+ }
+ add_character_flag = xj_taught_blade
+}
+
+xj_cj_hand_over = {
+ if = {
+  limit = { global_var:xj_blade_once_moon ?= { artifact_owner ?= prev } }
+  save_scope_as = xj_testator
+  if = {
+   limit = { character:xj_413 ?= { is_alive = yes } }
+   character:xj_413 = { save_scope_as = xj_cj_trustee }
+  }
+  else = {
+   xj_cj_find_house = yes
+   scope:xj_cj_house ?= { save_scope_as = xj_cj_trustee }
+  }
+  if = {
+   limit = { exists = scope:xj_cj_trustee }
+   global_var:xj_blade_once_moon = { if = { limit = { NOT = { has_variable = xj_last_edge } } xj_seal_one = yes } set_should_decay = no set_variable = xj_cj_held set_owner = { target = scope:xj_cj_trustee } }
+   set_global_variable = { name = xj_cj_guard value = scope:xj_cj_trustee }
+  }
+ }
+}
+
+xj_cj_fate = {
+ add_character_flag = xj_cj_sacrificed
+ set_variable = { name = xj_cj_step value = 0 }
+ if = {
+  limit = { has_trait = xj_seed xj_rank >= 3 }
+  set_global_variable = xj_cj_nine
+ }
+ set_global_variable = { name = xj_cj_post value = 10 }
+ xj_cj_find_house = yes
+ scope:xj_cj_house ?= {
+  xj_init = yes
+  add_character_flag = { flag = xj_cj_mail days = 100 }
+  trigger_event = { id = xj_cj.0010 days = 3 }
+ }
+ death = { death_reason = death_xj_danlu_sacrifice }
+}
+
+xj_cj_ruin = {
+ add_character_flag = xj_cj_sacrificed
+ set_variable = { name = xj_cj_step value = 0 }
+ set_global_variable = { name = xj_cj_post value = 99 }
+ xj_cj_find_house = yes
+ scope:xj_cj_house ?= {
+  xj_init = yes
+  xj_cj_price = yes
+ }
+ death = { death_reason = death_xj_danlu_sacrifice }
+}
+
+xj_cj_recover = {
+ if = {
+  limit = { global_var:xj_blade_once_moon ?= { has_variable = xj_cj_held } }
+  save_scope_as = xj_cj_recipient
+  global_var:xj_blade_once_moon = {
+   remove_variable = xj_cj_held
+   set_should_decay = yes
+   if = {
+    limit = { OR = { artifact_owner ?= global_var:xj_cj_guard artifact_owner ?= scope:xj_cj_recipient artifact_owner ?= { dynasty ?= dynasty:xj_house_1 is_ai = yes } } }
+    if = {
+     limit = { NOT = { artifact_owner ?= scope:xj_cj_recipient } }
+     set_owner = { target = scope:xj_cj_recipient }
+    }
+    add_durability = 80
+    scope:xj_cj_recipient = { add_character_flag = xj_cj_received }
+   }
+  }
+  remove_global_variable = xj_cj_guard
+ }
+}
+
+xj_cj_heirlooms = {
+ if = {
+  limit = { global_var:xj_cj_post ?= 11 }
+  set_global_variable = { name = xj_cj_post value = 12 }
+  character:xj_2 ?= { if = { limit = { xj_ty_hero = yes var:xj_ty_step ?= 5 NOT = { has_character_flag = xj_ty_dialog } } add_character_flag = { flag = xj_ty_dialog days = 330 } trigger_event = { id = xj_ty.0005 days = 16 } } }
+  xj_init = yes
+  save_scope_as = xj_cj_host
+  xj_cj_recover = yes
+  create_artifact = {
+   type = xj_tome name = xj_artifact_yueque_sword_codex description = xj_artifact_yueque_sword_codex_desc visuals = xj_blade_item_arc
+   template = xj_study_template modifier = xj_blade_pages quality = 86 wealth = 30 decaying = no
+   save_scope_as = xj_cj_item
+   history = { type = created actor = scope:xj_cj_host recipient = scope:xj_cj_host location = scope:xj_cj_host.location }
+  }
+  scope:xj_cj_item ?= {
+   set_variable = xj_sword_text set_variable = xj_peak_text set_variable = xj_manual_blade
+  }
+  create_artifact = {
+   type = xj_tome name = xj_artifact_danlian_miyao description = xj_artifact_danlian_miyao_desc visuals = xj_folio_water
+   template = xj_study_template modifier = xj_cj_lore quality = 55 wealth = 30 decaying = no
+   save_scope_as = xj_cj_item
+   history = { type = created actor = scope:xj_cj_host recipient = scope:xj_cj_host location = scope:xj_cj_host.location }
+  }
+  scope:xj_cj_item ?= {
+   set_variable = xj_cj_dan
+  }
+  create_artifact = {
+   type = xj_tome name = xj_artifact_lingmu_qingtong description = xj_artifact_lingmu_qingtong_desc visuals = xj_folio_moon
+   template = xj_study_template modifier = xj_cj_eye quality = 58 wealth = 30 decaying = no
+   save_scope_as = xj_cj_item
+   history = { type = created actor = scope:xj_cj_host recipient = scope:xj_cj_host location = scope:xj_cj_host.location }
+  }
+  scope:xj_cj_item ?= {
+   set_variable = xj_cj_tong
+  }
+  create_artifact = {
+   type = xj_bottle name = xj_cj_sui description = xj_cj_sui_desc visuals = xj_vessel_pill
+   template = xj_study_template modifier = xj_keepsake quality = 27 wealth = 30 decaying = no
+   save_scope_as = xj_cj_item
+   history = { type = created actor = scope:xj_cj_host recipient = scope:xj_cj_host location = scope:xj_cj_host.location }
+  }
+  scope:xj_cj_item ?= {
+   set_variable = xj_cj_sui
+  }
+  if = { limit = { any_character_artifact = { has_variable = xj_cj_dan } } add_character_modifier = { modifier = xj_cj_lore years = 12 } }
+  if = { limit = { any_character_artifact = { has_variable = xj_cj_tong } } add_character_modifier = { modifier = xj_cj_eye years = 12 } }
+  add_gold = 105
+  change_variable = { name = xj_leaf add = 2 }
+  change_variable = { name = xj_drug add = 3 }
+  if = {
+   limit = { has_character_flag = xj_cj_received NOT = { has_character_flag = xj_ty_story } }
+   trigger_event = { id = xjsword.0064 days = 7 }
+  }
+ }
+}
+
+xj_cj_adopt = {
+ save_scope_as = xj_cj_son
+ set_global_variable = { name = xj_cj_heir value = this }
+ add_character_flag = xj_cj_grandson
+ add_character_modifier = { modifier = xj_cj_succession }
+ xj_init = yes
+ change_variable = { name = xj_tuition add = 2 }
+ change_variable = { name = xj_witness add = 1 }
+ add_character_flag = xj_taught_blade
+ xj_cj_find_house = yes
+ scope:xj_cj_house ?= {
+  xj_init = yes
+  if = {
+   limit = { is_ai = no }
+   send_interface_message = { type = event_generic_neutral title = xj_cj_son_t desc = xj_cj_son_d }
+  }
+ }
+}
+
+xj_cj_check_son = {
+ character:xj_4 ?= {
+  if = { limit = { any_child = { xj_cj_kin_son = yes has_first_name = xj_cj_jiao } }
+   random_child = { limit = { xj_cj_kin_son = yes has_first_name = xj_cj_jiao }
+    set_global_variable = { name = xj_cj_candidate value = this } }
+  }
+  else_if = { limit = { any_child = { xj_cj_kin_son = yes } }
+   random_child = { limit = { xj_cj_kin_son = yes }
+    set_global_variable = { name = xj_cj_candidate value = this } }
+  }
+ }
+}
+
+xj_cj_birth = {
+ character:xj_4 ?= {
+  if = { limit = {
+    is_alive = yes is_adult = yes is_ai = yes is_imprisoned = no dynasty ?= dynasty:xj_house_1
+    NOT = { any_child = { OR = { has_first_name = xj_cj_jiao xj_cj_kin_son = yes } } }
+    OR = { is_landed = yes exists = court_owner }
+    primary_spouse ?= { is_alive = yes is_adult = yes is_female = yes is_pregnant = no age < 45 NOT = { any_child = { age < 1 } } is_imprisoned = no is_ai = yes }
+   }
+   save_scope_as = xj_cj_sire
+   primary_spouse = { save_scope_as = xj_cj_dam }
+   if = { limit = { is_landed = yes } save_scope_as = xj_cj_nest }
+   else = { court_owner = { save_scope_as = xj_cj_nest } }
+   set_global_variable = xj_cj_born
+   create_character = {
+    name = xj_cj_jiao age = 0 gender = male random_traits = no father = scope:xj_cj_sire mother = scope:xj_cj_dam
+    dynasty_house = scope:xj_cj_sire.house employer = scope:xj_cj_nest
+    faith = scope:xj_cj_sire.faith rite = scope:xj_cj_sire.rite culture = scope:xj_cj_sire.culture
+    trait = xj_qingshi trait = xj_root
+    after_creation = { add_character_flag = xjq_birth_done set_global_variable = { name = xj_cj_candidate value = this } }
+   }
+  }
+ }
+}
+
+xj_cj_begin = {
+ if = {
+  limit = { xj_cj_entrance = yes }
+  add_character_flag = xj_cj_story
+  set_global_variable = xj_cj_started
+  xj_cj_lineage = yes
+  set_variable = { name = xj_cj_step value = 1 }
+  add_character_flag = { flag = xj_cj_dialog days = 350 }
+  trigger_event = { id = xj_cj.0001 days = 2 }
+ }
+}
+
+xj_cj_proclaim = {
+ xj_cj_level_16 = yes
+ xj_cj_steel = yes
+ xj_cj_reveal = yes
+}
+
+xj_cj_prepare = {
+ xj_cj_level_13 = yes
+ xj_cj_steel = yes
+ if = {
+  limit = { xj_sword_intent = no NOT = { has_character_flag = xj_moon_asked } }
+  xj_cj_moon = yes
+  add_character_flag = xj_sword_veiled
+  add_character_flag = { flag = xj_veil_holds days = 2000 }
+ }
+ else_if = {
+  limit = { has_character_flag = xj_jian_entry }
+  add_character_flag = xj_cj_open
+ }
+}
+
+xj_cj_trial = {
+ xj_cj_proclaim = yes
+ if = {
+  limit = { var:xj_cj_step ?= 300 }
+  set_variable = { name = xj_cj_final_odds value = xj_cj_odds }
+  set_variable = { name = xj_cj_step value = 306 }
+  random = {
+   chance = var:xj_cj_final_odds
+   set_variable = { name = xj_cj_step value = 301 }
+  }
+ }
+ if = {
+  limit = { var:xj_cj_step ?= 8 }
+  add_character_flag = { flag = xj_cj_dialog days = 350 }
+  trigger_event = { id = xj_cj.0008 }
+ }
+ else_if = {
+  limit = { var:xj_cj_step ?= 301 }
+  add_character_flag = { flag = xj_cj_dialog days = 350 }
+  trigger_event = { id = xj_cj.0301 }
+ }
+ else = {
+  add_character_flag = { flag = xj_cj_dialog days = 350 }
+  trigger_event = { id = xj_cj.0306 }
+ }
+}
+
+xj_cj_clock = {
+ if = {
+  limit = { xj_cj_hero = yes var:xj_cj_step > 0 NOT = { has_character_flag = xj_cj_dialog } }
+  if = {
+   limit = { current_date >= 880.1.1 OR = { var:xj_cj_step ?= 6 var:xj_cj_step ?= 102 var:xj_cj_step ?= 202 } xj_cj_faithful = yes xj_rank < 3 }
+   xj_cj_level_10 = yes
+   if = {
+    limit = { var:xj_cj_step ?= 202 }
+    xj_cj_steel = yes
+   }
+  }
+  if = {
+   limit = { OR = { xj_cj_faithful = no AND = { xj_rank >= 4 var:xj_cj_step < 100 } } }
+   set_variable = { name = xj_cj_step value = 0 }
+   set_global_variable = { name = xj_cj_post value = 90 }
+   if = {
+    limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xj_cj_off_t desc = xj_cj_off_d }
+   }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 1 }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0001 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 2 current_date >= 870.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0002 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 3 current_date >= 871.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0003 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 4 current_date >= 873.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0004 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 5 current_date >= 874.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0005 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 6 current_date >= 885.1.1  }
+   if = {
+    limit = { OR = { xj_moon_path = yes AND = { has_character_flag = xj_moon_asked xj_sword_intent = no } } }
+    if = {
+     limit = { xj_moon_path = yes }
+     add_character_flag = xj_moon_asked
+     trigger_event = { id = xjsword.0061 days = 18 }
+    }
+    xj_cj_level_13 = yes
+    xj_cj_steel = yes
+    set_variable = { name = xj_cj_step value = 6 }
+    add_character_flag = { flag = xj_cj_dialog days = 350 }
+    trigger_event = { id = xj_cj.0006 days = 46 }
+   }
+   else = {
+    xj_cj_prepare = yes
+    add_character_flag = { flag = xj_cj_dialog days = 350 }
+    trigger_event = { id = xj_cj.0006 }
+   }
+
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 7 current_date >= 887.1.1  }
+   if = {
+    limit = { xj_rank >= 3 }
+    add_character_flag = xj_cj_early
+   }
+   xj_cj_level_15 = yes
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0007 }
+  }
+  else_if = {
+   limit = { OR = { var:xj_cj_step ?= 8 var:xj_cj_step ?= 300 } current_date >= 890.1.1 }
+   xj_cj_trial = yes
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 9 }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0009 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 101 }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0101 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 201 }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0201 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 301 }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0301 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 302 }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0302 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 306 }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0306 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 102 current_date >= 892.1.1  }
+   xj_cj_proclaim = yes
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0102 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 103 current_date >= 895.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0103 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 104 current_date >= 908.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0104 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 202 current_date >= 885.1.1  }
+   xj_cj_proclaim = yes
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0202 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 203 current_date >= 892.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0203 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 204 current_date >= 904.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0204 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 303 current_date >= 900.1.1  }
+   xj_cj_level_18 = yes
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0303 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 304 current_date >= 915.1.1  }
+   add_character_flag = { flag = xj_cj_dialog days = 350 }
+   trigger_event = { id = xj_cj.0304 }
+  }
+  else_if = {
+   limit = { var:xj_cj_step ?= 305 current_date >= 916.1.1 }
+   if = {
+    limit = { OR = { xj_rank >= 4 xj_cj_can_join = yes } }
+    add_character_flag = { flag = xj_cj_dialog days = 350 }
+    trigger_event = { id = xj_cj.0305 }
+   }
+   else_if = {
+    limit = { NOT = { has_character_flag = xj_cj_reminder } }
+    add_character_flag = xj_cj_reminder
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_cj_tide_t desc = xj_cj_tide_d }
+    }
+   }
+  }
+ }
+}
+
+xj_cj_kin = {
+ if = {
+  limit = { global_var:xj_cj_post ?= 10 }
+  xj_cj_find_house = yes
+  scope:xj_cj_house ?= {
+   xj_init = yes
+   if = {
+    limit = { NOT = { has_character_flag = xj_cj_mail } }
+    add_character_flag = { flag = xj_cj_mail days = 120 }
+    trigger_event = { id = xj_cj.0010 days = 3 }
+   }
+  }
+ }
+ else_if = {
+  limit = { global_var:xj_cj_post ?= 11 }
+  if = {
+   limit = { current_date >= 892.1.1 current_date < 896.1.1 NOT = { has_global_variable = xj_cj_born } }
+   xj_cj_birth = yes
+  }
+  if = {
+   limit = { current_date >= 900.1.1 }
+   xj_cj_check_son = yes
+   xj_cj_find_house = yes
+   scope:xj_cj_house ?= {
+    xj_init = yes
+    if = {
+     limit = { NOT = { has_character_flag = xj_cj_mail } }
+     add_character_flag = { flag = xj_cj_mail days = 120 }
+     trigger_event = { id = xj_cj.0011 days = 3 }
+    }
+   }
+  }
+ }
+ else_if = {
+  limit = { global_var:xj_cj_post ?= 12 has_global_variable = xj_cj_wait }
+  xj_cj_check_son = yes
+  if = {
+   limit = { xj_cj_son = yes }
+   remove_global_variable = xj_cj_wait
+   global_var:xj_cj_candidate ?= {
+    xj_cj_adopt = yes
+   }
+  }
+ }
+}
+
+xj_cj_level_5 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_11 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_send_stones = {
+ if = {
+  limit = { xj_cj_receiver = yes }
+  character:xj_2 ?= {
+   if = {
+    limit = { is_alive = yes }
+    xj_init = yes
+    add_gold = 5
+    add_character_flag = xj_ty_purse
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_cj_jade_t desc = xj_cj_jade_d }
+    }
+   }
+  }
+ }
+ else = {
+  xj_cj_find_house = yes
+  scope:xj_cj_house ?= {
+   xj_init = yes
+   add_gold = 5
+   if = {
+    limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xj_cj_jade_t desc = xj_cj_jade_d }
+   }
+  }
+ }
+}
+
+xj_cj_level_6 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_12 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_21 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r12 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r13 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r14 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r15 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r16 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r17 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r18 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r19 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r20 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_20 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r12 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r13 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r14 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r15 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r16 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r17 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r18 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r19 }
+  xj_advance = yes
+ }
+}
+
+xj_cj_level_19 = {
+ if = {
+  limit = { has_trait = xj_r1 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r2 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r3 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r4 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r5 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r6 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r7 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r8 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r9 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r10 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r11 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r12 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r13 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r14 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r15 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r16 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r17 }
+  xj_advance = yes
+ }
+ if = {
+  limit = { has_trait = xj_r18 }
+  xj_advance = yes
+ }
+}

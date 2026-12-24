@@ -1,0 +1,1 @@
+﻿xjmt_landowner = { scope = character saved_scopes = { xjmt_place } is_shown = { scope:xjmt_place ?= { has_variable = xjgd_old exists = holder OR = { xjmp_bound_ground = yes has_variable = xjgd_out holder ?= root } } } }

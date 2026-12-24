@@ -1,0 +1,591 @@
+﻿xj_feng_return_pledge = {
+ if = {
+  limit = { xj_feng_pledge = yes }
+  global_var:xjxf_yan = { save_scope_as = xj_feng_yan }
+  random_character_artifact = { limit = { has_variable = xj_feng_goose } set_owner = { target = scope:xj_feng_yan generate_history = yes } }
+  add_stress = -12
+  scope:xj_feng_yan ?= {
+   xj_init = yes
+   change_variable = { name = xj_tuition add = 2 }
+   add_stress = -12
+   if = {
+    limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xj_feng_nest_note desc = xj_feng_nest_note_desc }
+   }
+  }
+ }
+}
+
+xj_feng_trail = {
+ if = {
+  limit = { xj_feng_owe = yes }
+  if = {
+   limit = { title:d_xj_li.holder ?= { xj_feng_kin = yes } }
+   title:d_xj_li.holder ?= {
+    add_character_modifier = { modifier = xj_feng_grudge years = 10 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_trail_note desc = xj_feng_trail_note_desc }
+    }
+   }
+  }
+  else_if = {
+   limit = { character:xj_4 ?= { xj_feng_kin = yes } }
+   character:xj_4 ?= {
+    add_character_modifier = { modifier = xj_feng_grudge years = 10 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_trail_note desc = xj_feng_trail_note_desc }
+    }
+   }
+  }
+  else_if = {
+   limit = { dynasty:xj_house_1.dynast ?= { xj_feng_kin = yes } }
+   dynasty:xj_house_1.dynast ?= {
+    add_character_modifier = { modifier = xj_feng_grudge years = 10 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_trail_note desc = xj_feng_trail_note_desc }
+    }
+   }
+  }
+ }
+}
+
+xj_feng_convoy = {
+ if = {
+  limit = { xj_feng_owe = yes var:xj_merits >= 3 }
+  change_variable = { name = xj_merits add = -3 }
+  if = {
+   limit = { title:d_xj_li.holder ?= { xj_feng_kin = yes } }
+   title:d_xj_li.holder ?= {
+    add_character_modifier = { modifier = xj_feng_convoy years = 10 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_ship_note desc = xj_feng_ship_note_desc }
+    }
+   }
+  }
+  else_if = {
+   limit = { character:xj_4 ?= { xj_feng_kin = yes } }
+   character:xj_4 ?= {
+    add_character_modifier = { modifier = xj_feng_convoy years = 10 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_ship_note desc = xj_feng_ship_note_desc }
+    }
+   }
+  }
+  else_if = {
+   limit = { dynasty:xj_house_1.dynast ?= { xj_feng_kin = yes } }
+   dynasty:xj_house_1.dynast ?= {
+    add_character_modifier = { modifier = xj_feng_convoy years = 10 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_ship_note desc = xj_feng_ship_note_desc }
+    }
+   }
+  }
+ }
+}
+
+xj_feng_gift = {
+ if = {
+  limit = { xj_feng_home = yes var:xj_feng_step ?= 303 }
+  if = {
+   limit = { title:d_xj_li.holder ?= { xj_feng_kin = yes } }
+   title:d_xj_li.holder ?= {
+    xjb_stock = yes
+    change_variable = { name = xjb_rare add = 1 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_rocks_note desc = xj_feng_rocks_note_desc }
+    }
+   }
+  }
+  else_if = {
+   limit = { character:xj_4 ?= { xj_feng_kin = yes } }
+   character:xj_4 ?= {
+    xjb_stock = yes
+    change_variable = { name = xjb_rare add = 1 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_rocks_note desc = xj_feng_rocks_note_desc }
+    }
+   }
+  }
+  else_if = {
+   limit = { dynasty:xj_house_1.dynast ?= { xj_feng_kin = yes } }
+   dynasty:xj_house_1.dynast ?= {
+    xjb_stock = yes
+    change_variable = { name = xjb_rare add = 1 }
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_feng_rocks_note desc = xj_feng_rocks_note_desc }
+    }
+   }
+  }
+ }
+}
+
+xj_feng_save = {
+ add_character_flag = xjxf_0005_done
+ change_variable = { name = xj_power add = -4 }
+ if = {
+  limit = { NOT = { has_character_flag = xjxf_open } }
+  change_variable = { name = xj_clue add = -3 }
+ }
+ xjxf_rescue = yes
+ add_character_flag = xj_feng_saved
+ set_variable = { name = xj_feng_step value = 101 }
+ add_character_flag = { flag = xj_feng_dialog days = 344 }
+ if = {
+  limit = { xjxf_speaker = yes }
+  trigger_event = { id = xj_feng.0101 days = 2 }
+ }
+ else = {
+  title:d_xj_li.holder ?= {
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0101 days = 2 }
+   }
+  }
+ }
+}
+
+xj_feng_lost = {
+ add_character_flag = xjxf_0005_done
+ add_character_flag = xjxf_search
+ xjxf_lose = yes
+ add_character_flag = xj_feng_lost
+ set_variable = { name = xj_feng_step value = 2 }
+ add_character_flag = { flag = xj_feng_dialog days = 344 }
+ if = {
+  limit = { xjxf_speaker = yes }
+  trigger_event = { id = xj_feng.0002 days = 2 }
+ }
+ else = {
+  title:d_xj_li.holder ?= {
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0002 days = 2 }
+   }
+  }
+ }
+}
+
+xj_feng_teach = {
+ global_var:xjxf_yan ?= {
+  xj_init = yes
+  add_prowess_skill = 3
+  change_variable = { name = xj_tuition add = 3 }
+  if = {
+   limit = { has_trait = xj_path_metal }
+   xjxf_gift = yes
+  }
+ }
+}
+
+xj_feng_hand = {
+ global_var:xjxf_qin = { save_scope_as = xjxf_heir add_prowess_skill = 2 }
+ xjxf_lost = yes
+}
+
+xj_feng_store = {
+ xj_cj_find_house = yes
+ scope:xj_cj_house ?= {
+  xj_init = yes
+  save_scope_as = xjxf_heir
+ }
+ if = {
+  limit = { exists = scope:xjxf_heir }
+  xjxf_lost = yes
+ }
+ else = {
+  random_character_artifact = { limit = { has_variable = xjxf_item } set_artifact_name = xjxf_white set_artifact_description = xj_feng_bow_desc set_variable = xj_feng_shenbai }
+ }
+}
+
+xj_feng_turn = {
+ if = {
+  limit = { has_trait = xj_seed }
+  remove_trait = xj_seed
+  if = {
+   limit = { has_global_variable = xj_seeds global_var:xj_seeds > 0 }
+   change_global_variable = { name = xj_seeds add = -1 }
+  }
+ }
+ if = {
+  limit = { has_trait = xj_r16 }
+  remove_trait = xj_r16
+ }
+ if = {
+  limit = { has_trait = xj_r17 }
+  remove_trait = xj_r17
+ }
+ if = {
+  limit = { has_trait = xj_r18 }
+  remove_trait = xj_r18
+ }
+ if = {
+  limit = { has_trait = xj_path_metal }
+  remove_trait = xj_path_metal
+ }
+ if = {
+  limit = { has_trait = xj_base_metal }
+  remove_trait = xj_base_metal
+ }
+ if = {
+  limit = { has_trait = xj_power_metal }
+  remove_trait = xj_power_metal
+ }
+ remove_character_modifier = xj_feng_tianjin_armor_modifier
+ set_variable = { name = xj_ways value = 0 }
+ set_variable = { name = xj_other value = 0 }
+ set_variable = { name = xj_qi value = 0 }
+ add_trait = xj_b3
+ xjmt_install = { LINE = desire }
+ xjmt_record = yes
+ xjmt_align = yes
+ xjfs_check = yes
+ xj_refresh = yes
+ give_nickname = nick_xj_fallen_arrow_monk
+ add_character_modifier = { modifier = xj_feng_demon_monk_body }
+ character:xj_4 ?= {
+  if = {
+   limit = { is_alive = yes NOT = { this = prev } }
+   add_opinion = { target = prev modifier = xjnw_op_loss30 years = 12 }
+  }
+ }
+ set_global_variable = { name = xj_feng_fallen value = yes }
+}
+
+xj_feng_support = {
+ if = {
+  limit = { is_ai = yes is_ruler = no xj_is_monk = no has_trait = xj_path_metal var:xj_feng_step ?= 3 current_date >= 919.1.1 xj_rank = 2 has_character_flag = xjxf_0005_done xjxf_sealed = yes NOT = { has_character_flag = xj_feng_helped } }
+  add_character_flag = xj_feng_helped
+  xjxf_gift = yes
+  xj_cj_level_15 = yes
+  if = {
+   limit = { has_trait = xj_r15 xj_has_manual = yes xj_xp_kept = no }
+   xj_cj_level_16 = yes
+  }
+ }
+}
+
+xj_feng_clock = {
+ if = {
+  limit = { xj_feng_hero = yes var:xj_feng_step > 0 NOT = { has_character_flag = xj_feng_dialog } }
+  xj_init = yes
+  xj_feng_support = yes
+  if = {
+   limit = { current_date >= 900.1.1 has_character_flag = xjxf_union NOT = { has_character_flag = xjxf_newly } }
+   xjxf_vow = yes
+  }
+  if = {
+   limit = { var:xj_feng_step ?= 1 current_date >= 891.1.1 }
+   if = {
+    limit = { xj_feng_siege = yes }
+    add_character_flag = { flag = xj_feng_dialog days = 344 }
+    if = {
+     limit = { xjxf_speaker = yes }
+     trigger_event = { id = xj_feng.0001 }
+    }
+    else = {
+     title:d_xj_li.holder ?= {
+      if = {
+       limit = { xjxf_speaker = yes }
+       trigger_event = { id = xj_feng.0001 }
+      }
+     }
+    }
+   }
+   else = {
+    if = {
+     limit = { current_date >= 894.1.1 }
+     set_variable = { name = xj_feng_step value = 3 }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 3 current_date >= 926.1.1 }
+   if = {
+    limit = { xj_feng_fit = yes has_global_variable = xj_ntx_offer character:xj_1061 ?= { is_alive = yes } }
+    add_character_flag = { flag = xj_feng_dialog days = 344 }
+    if = {
+     limit = { xjxf_speaker = yes }
+     trigger_event = { id = xj_feng.0003 }
+    }
+    else = {
+     title:d_xj_li.holder ?= {
+      if = {
+       limit = { xjxf_speaker = yes }
+       trigger_event = { id = xj_feng.0003 }
+      }
+     }
+    }
+   }
+   else = {
+    if = {
+     limit = { OR = { current_date >= 936.1.1 NOT = { character:xj_1061 ?= { is_alive = yes } } has_global_variable = xj_ntx_reform has_global_variable = xj_ntx_tainted } }
+     set_variable = { name = xj_feng_step value = 5 }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 4 current_date >= 935.1.1 }
+   if = {
+    limit = { has_global_variable = xj_ntx_order }
+    add_character_flag = { flag = xj_feng_dialog days = 344 }
+    if = {
+     limit = { xjxf_speaker = yes }
+     trigger_event = { id = xj_feng.0004 }
+    }
+    else = {
+     title:d_xj_li.holder ?= {
+      if = {
+       limit = { xjxf_speaker = yes }
+       trigger_event = { id = xj_feng.0004 }
+      }
+     }
+    }
+   }
+   else = {
+    if = {
+     limit = { OR = { has_global_variable = xj_ntx_pact current_date >= 945.1.1 } }
+     set_variable = { name = xj_feng_step value = 5 }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 5 current_date >= 959.1.1 xj_feng_fit = yes }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0005 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0005 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 6 current_date >= 968.1.1 xj_feng_fit = yes }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0006 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0006 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 102 current_date >= 909.1.1  }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0102 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0102 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 103 current_date >= 963.1.1 }
+   if = {
+    limit = { xj_feng_child = yes }
+    add_character_flag = { flag = xj_feng_dialog days = 344 }
+    if = {
+     limit = { xjxf_speaker = yes }
+     trigger_event = { id = xj_feng.0103 }
+    }
+    else = {
+     title:d_xj_li.holder ?= {
+      if = {
+       limit = { xjxf_speaker = yes }
+       trigger_event = { id = xj_feng.0103 }
+      }
+     }
+    }
+   }
+   else = {
+    set_variable = { name = xj_feng_step value = 5 }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 202 current_date >= 988.1.1 has_trait = xj_r18 NOT = { has_character_flag = xj_feng_rest } }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0202 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0202 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 303 current_date >= 972.1.1 has_trait = xj_b3 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0303 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0303 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 2 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0002 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0002 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 7 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0007 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0007 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 8 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0008 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0008 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 101 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0101 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0101 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 201 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0201 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0201 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 203 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0203 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0203 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 301 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0301 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0301 }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { var:xj_feng_step ?= 302 }
+   add_character_flag = { flag = xj_feng_dialog days = 344 }
+   if = {
+    limit = { xjxf_speaker = yes }
+    trigger_event = { id = xj_feng.0302 }
+   }
+   else = {
+    title:d_xj_li.holder ?= {
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0302 }
+     }
+    }
+   }
+  }
+ }
+}

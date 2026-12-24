@@ -1,0 +1,18 @@
+﻿
+xjl_open_war = {
+ scope = character
+ saved_scopes = { xjl_war }
+ is_shown = { scope:xjl_war ?= { has_variable = xjl_net OR = { primary_attacker = prev primary_defender = prev } } }
+ is_valid = { scope:xjl_war ?= { has_variable = xjl_net OR = { primary_attacker = prev primary_defender = prev } } }
+ effect = { trigger_event = { id = xjl.0902 }  }
+}
+
+
+xjl_open_book = {
+ scope = character
+  is_shown = { is_alive = yes is_ai = no xj_practices = yes xj_is_monk = no }
+  is_valid = { is_alive = yes is_ai = no xj_practices = yes xj_is_monk = no }
+  effect = { xj_init = yes if = { limit = { has_trait = xj_path_blade } xjsy_sword_init = yes }
+  trigger_event = { id = xjl.0001 } }
+}
+

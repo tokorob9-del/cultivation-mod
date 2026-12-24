@@ -1,0 +1,349 @@
+﻿xj_xp_bow = {
+ if = {
+  limit = { NOT = { has_global_variable = xj_xp_bow } }
+  save_scope_as = xj_family_host
+  create_artifact = {
+   type = xjxf_bow name = xj_artifact_qingwu_bow description = xj_artifact_qingwu_bow_desc visuals = bow
+   template = xj_sword_wear modifier = xj_xp_qingwu quality = 48 wealth = 22 decaying = no
+   save_scope_as = xj_family_piece
+   history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+  }
+  scope:xj_family_piece ?= {
+   set_variable = xj_xp_bow
+  }
+  set_global_variable = { name = xj_xp_bow value = yes }
+ }
+}
+
+xj_xp_pass_bow = {
+ if = {
+  limit = { character:xj_4 ?= { is_alive = yes } any_character_artifact = { has_variable = xj_xp_bow } }
+  random_character_artifact = {
+   limit = { has_variable = xj_xp_bow }
+   set_owner = { target = character:xj_4 }
+  }
+ }
+}
+
+xj_xp_pearl = {
+ if = {
+  limit = { NOT = { has_global_variable = xj_xp_sent } }
+  set_global_variable = { name = xj_xp_sent value = yes }
+  if = {
+   limit = { any_character_artifact = { has_variable = xj_xp_pearl } }
+   random_character_artifact = { limit = { has_variable = xj_xp_pearl } destroy_artifact = this }
+  }
+  character:xj_2 ?= {
+   if = {
+    limit = { is_alive = yes }
+    xj_init = yes
+    add_character_flag = xj_pearl
+    change_variable = { name = xj_qi add = 7 }
+   }
+  }
+ }
+}
+
+xj_xp_prepare = {
+ if = {
+  limit = { NOT = { has_global_variable = xj_xp_found } }
+  save_scope_as = xj_family_host
+  create_artifact = {
+   type = xj_jade name = xj_artifact_mirror_pearl description = xj_artifact_mirror_pearl_desc visuals = xj_vessel_jade
+   template = xj_study_template modifier = xj_keepsake quality = 36 wealth = 22 decaying = no
+   save_scope_as = xj_family_piece
+   history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+  }
+  scope:xj_family_piece ?= {
+   set_variable = xj_xp_pearl
+  }
+  set_global_variable = { name = xj_xp_found value = yes }
+ }
+}
+
+xj_xp_demise = {
+ if = {
+  limit = { age = 39 }
+  set_global_variable = { name = xj_xp_dated value = yes }
+ }
+ set_variable = { name = xj_xp_step value = 0 }
+ set_global_variable = { name = xj_xp_fallen value = yes }
+ xj_xp_pearl = yes
+ xj_xp_pass_bow = yes
+ character:xj_5 ?= {
+  if = {
+   limit = { is_alive = yes }
+   xj_init = yes
+   add_stress = 9
+  }
+ }
+ character:xj_4 ?= {
+  if = {
+   limit = { is_alive = yes }
+   xj_init = yes
+   add_stress = 12
+  }
+ }
+ character:xjj_tian ?= {
+  if = {
+   limit = { is_alive = yes  }
+   add_stress = 10
+  }
+ }
+ character:xjj_feng ?= {
+  if = {
+   limit = { is_alive = yes  }
+   add_stress = 10
+  }
+ }
+ if = {
+  limit = { xj_xp_loyal = yes }
+  character:xjj_ye ?= {
+   death = { death_reason = death_xj_yesheng_poison }
+  }
+ }
+ give_nickname = nick_xj_xiangping_gong
+ death = { death_reason = death_xj_shanyue_curse }
+}
+
+xj_xp_withdraw = {
+ set_variable = { name = xj_xp_step value = 0 }
+ add_character_flag = xj_returned
+ xj_xp_pearl = yes
+ if = {
+  limit = { has_character_modifier = xj_xp_bisi_yansheng_modifier }
+  remove_character_modifier = xj_xp_bisi_yansheng_modifier
+ }
+ add_character_modifier = { modifier = xj_xp_wound years = 8 }
+ add_stress = 22
+}
+
+xj_xp_legacy = {
+ set_global_variable = { name = xj_xp_recalled value = yes }
+ dynasty ?= {
+  add_dynasty_modifier = { modifier = xj_xp_dynasty_xiangping_legacy years = 30 }
+ }
+ add_character_modifier = { modifier = xj_xp_mirror years = 10 }
+ add_prestige = 60
+ character:xjj_tian ?= {
+  if = {
+   limit = { is_alive = yes  }
+   add_learning_skill = 1
+  }
+ }
+ character:xjj_feng ?= {
+  if = {
+   limit = { is_alive = yes  }
+   add_martial_skill = 1
+  }
+ }
+}
+
+xj_xp_reading = {
+ if = {
+  limit = { has_trait = xj_path_moon xj_rank < 2 }
+  remove_trait = xj_path_moon add_trait = xj_path_river add_character_flag = xj_taught_river
+ }
+ xj_cj_level_7 = yes
+}
+
+xj_xp_attack = {
+ set_variable = { name = xj_xp_roll value = 0 }
+ random = {
+  chance = xj_xp_ambush
+  set_variable = { name = xj_xp_roll value = 1 }
+ }
+ if = {
+  limit = { var:xj_xp_roll = 1 }
+  set_variable = { name = xj_xp_step value = 101 }
+  add_character_flag = { flag = xj_xp_dialog days = 344 }
+  trigger_event = { id = xj_xp.0101 days = 2 }
+ }
+ else = {
+  add_character_flag = xj_xp_lost
+  add_stress = 18
+  set_variable = { name = xj_xp_step value = 9 }
+  add_character_flag = { flag = xj_xp_dialog days = 344 }
+  trigger_event = { id = xj_xp.0009 days = 3 }
+ }
+}
+
+xj_xp_swallow = {
+ set_variable = { name = xj_xp_roll value = 0 }
+ random = {
+  chance = xj_xp_curse
+  set_variable = { name = xj_xp_roll value = 1 }
+ }
+ if = {
+  limit = { var:xj_xp_roll = 1 }
+  set_variable = { name = xj_xp_step value = 301 }
+  add_character_flag = { flag = xj_xp_dialog days = 344 }
+  trigger_event = { id = xj_xp.0301 days = 4 }
+ }
+ else = {
+  set_variable = { name = xj_xp_step value = 10 }
+  add_character_flag = { flag = xj_xp_dialog days = 344 }
+  trigger_event = { id = xj_xp.0010 }
+ }
+}
+
+xj_xp_echo = {
+ if = {
+  limit = { has_character_flag = xj_xp_exile }
+  random_list = {
+   35 = {
+    capital_county ?= {
+     change_county_control = -6
+    }
+    add_stress = 5
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_xp.0002.leak_t desc = xj_xp.0002.leak_d }
+    }
+   }
+   65 = {
+    add_prestige = 8
+   }
+  }
+ }
+}
+
+xj_xp_blight = {
+ if = {
+  limit = { xj_xp_kept = yes is_landed = yes has_character_flag = xj_xp_shadow }
+  capital_county ?= {
+   change_county_control = 1
+  }
+  if = {
+   limit = { var:xj_rice >= 2 }
+   change_variable = { name = xj_rice add = -2 }
+  }
+  else_if = {
+   limit = { var:xj_rice < 2 }
+   add_stress = 4
+  }
+ }
+}
+
+xj_xp_begin = {
+ if = {
+  limit = { is_alive = yes is_landed = yes xj_is_monk = no dynasty ?= dynasty:xj_house_1 NOT = { has_character_flag = xj_xp_story } }
+  add_character_flag = xj_xp_story
+  xj_init = yes
+  set_variable = { name = xj_xp_step value = 1 }
+  add_character_flag = { flag = xj_xp_dialog days = 344 }
+  trigger_event = { id = xj_xp.0001 days = 35 }
+ }
+}
+
+xj_xp_clock = {
+ if = {
+  limit = { xj_xp_hero = yes var:xj_xp_step > 0 NOT = { has_character_flag = xj_xp_dialog } }
+  if = {
+   limit = { var:xj_xp_step ?= 1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0001 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 2 current_date >= 868.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0002 days = 94 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 3 current_date >= 869.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0003 days = 27 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 37 current_date >= 872.1.1 }
+   xj_xp_echo = yes
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0037 days = 298 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 4 current_date >= 873.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0004 days = 323 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 5 current_date >= 874.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0005 days = 59 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 82 current_date >= 875.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0082 days = 65 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 6 current_date >= 876.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0006 days = 35 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 7 current_date >= 886.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0007 days = 20 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 8 current_date >= 887.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0008 days = 9 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 9 current_date >= 887.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0009 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 10 current_date >= 887.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0010 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 101 current_date >= 887.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0101 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 102 current_date >= 887.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0102 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 103 current_date >= 892.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0103 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 201 current_date >= 886.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0201 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 202 current_date >= 890.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0202 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 203 current_date >= 930.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0203 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 301 current_date >= 887.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0301 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 302 current_date >= 888.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0302 days = 99 }
+  }
+  else_if = {
+   limit = { var:xj_xp_step ?= 303 current_date >= 892.1.1 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0303 }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+﻿# 手拨按件结算。按年拨米每年一人，自留六石，不替族人授丹、抄书或开紫府。
+xjh_grain_yearly = {
+ if = { limit = { has_character_flag = xjh_annual_rice xjh_may_manage = yes is_imprisoned = no
+   var:xj_rice > 6 NOT = { has_character_flag = xj8_grain_sent } }
+  xju_read_names = yes
+  ordered_in_list = {
+   variable = xju_housebook
+   limit = {
+    is_ai = yes OR = { has_trait = xj_r6 has_trait = xj_r15 }
+    xj8_dependent = yes xj8_get_rice = yes xj8_pay <= scope:xju_head.xj8_auto_spare
+    save_temporary_scope_as = xjh_candidate
+    scope:xju_head = { xjh_teacher = { CHILD = scope:xjh_candidate } }
+    in_diplomatic_range = scope:xju_head NOT = { is_at_war_with = scope:xju_head }
+    xj_receives_from = { VISITOR = scope:xju_head }
+   }
+   order_by = age position = 0 check_range_bounds = no
+   save_scope_as = xjq_junior
+   scope:xju_head = {
+    if = { limit = { xj8_rice_ok = yes }
+     xj8_rice = yes add_character_flag = { flag = xj8_grain_sent days = 280 }
+     send_interface_message = { type = event_generic_neutral title = xj8_rice_sent left_icon = scope:xjq_junior }
+    }
+   }
+  }
+ }
+}

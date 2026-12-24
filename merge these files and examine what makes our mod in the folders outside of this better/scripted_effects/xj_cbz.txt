@@ -1,0 +1,306 @@
+﻿xj_cbz_return = {
+ character:xj_4 ?= {
+  every_child = {
+   limit = { xj_cbz_marked = yes }
+   xj_init = yes
+   add_character_modifier = { modifier = xj_cbz_guard years = 5 }
+   if = {
+    limit = { has_trait = xj_seed }
+    add_stress = -8
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_cbz_awake_note desc = xj_cbz_awake_note_desc }
+    }
+   }
+   else = {
+    if = {
+     limit = { is_ai = no }
+     send_interface_message = { type = event_generic_neutral title = xj_cbz_alert_note desc = xj_cbz_alert_note_desc }
+    }
+   }
+   father ?= {
+    if = {
+     limit = { is_alive = yes any_child = { xj_cbz_marked = yes } }
+     xj_init = yes
+     change_variable = { name = xj_witness add = 1 }
+     if = {
+      limit = { is_ai = no }
+      send_interface_message = { type = event_generic_neutral title = xj_cbz_home_note desc = xj_cbz_home_note_desc }
+     }
+    }
+   }
+  }
+ }
+}
+
+xj_cbz_prepare = {
+ if = {
+  limit = { xj_cbz_idle = yes OR = { xj_cbz_first = yes xj_cbz_second = yes } }
+  add_character_flag = xj_cbz_stalking
+  if = {
+   limit = { xj_cbz_fund = yes }
+   change_variable = { name = xj_power add = -4 }
+   change_variable = { name = xj_clue add = -2 }
+   add_character_flag = { flag = xj_cbz_lure years = 4 }
+   if = {
+    limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xj_cbz_fast_note desc = xj_cbz_fast_note_desc }
+   }
+  }
+  else = {
+   add_stress = 12
+   add_character_flag = { flag = xj_cbz_lure years = 8 }
+   if = {
+    limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xj_cbz_slow_note desc = xj_cbz_slow_note_desc }
+   }
+   add_character_flag = xj_cbz_memory
+  }
+ }
+}
+
+xj_cbz_offer = {
+ if = {
+  limit = { has_character_flag = xj_cbz_stalking OR = { xj_cbz_book = yes has_character_flag = xj_cbz_memory } NOT = { has_character_flag = xj_cbz_lure } }
+  if = {
+   limit = { xj_cbz_first = yes }
+   remove_character_flag = xj_cbz_stalking
+   if = {
+    limit = { has_character_flag = xj_cbz_memory }
+    remove_character_flag = xj_cbz_memory
+   }
+   if = {
+    limit = { has_character_flag = xj_cbz_lure }
+    remove_character_flag = xj_cbz_lure
+   }
+   set_variable = { name = xj_cbz_credit value = 300 }
+   save_scope_as = xj_family_host
+   create_artifact = {
+    type = xj_jade name = xj_artifact_yuegui_branch description = xj_artifact_yuegui_branch_desc visuals = xj_vessel_jade
+    template = xj_study_template modifier = xj_keepsake quality = 36 wealth = 22 decaying = no
+    save_scope_as = xj_family_piece
+    history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+   }
+   scope:xj_family_piece ?= {
+    set_variable = xj_cbz_branch
+   }
+   if = {
+    limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xj_cbz_first_note desc = xj_cbz_first_note_desc }
+   }
+  }
+  else_if = {
+   limit = { xj_cbz_second = yes }
+   remove_character_flag = xj_cbz_stalking
+   if = {
+    limit = { has_character_flag = xj_cbz_memory }
+    remove_character_flag = xj_cbz_memory
+   }
+   if = {
+    limit = { has_character_flag = xj_cbz_lure }
+    remove_character_flag = xj_cbz_lure
+   }
+   change_variable = { name = xj_cbz_credit add = 341 }
+   if = {
+    limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xj_cbz_second_note desc = xj_cbz_second_note_desc }
+   }
+  }
+ }
+}
+
+xj_cbz_altar_year = {
+ if = {
+  limit = { xj_cbz_east_altar = yes }
+  if = {
+   limit = { has_character_flag = xj_cbz_stalking }
+   if = {
+    limit = { NOT = { has_character_flag = xj_cbz_lure } }
+    if = {
+     limit = { xj_cbz_book = yes NOT = { has_character_flag = xj_cbz_memory } }
+     xj_cbz_offer = yes
+    }
+    else = {
+     if = {
+      limit = { has_character_flag = xj_cbz_memory }
+      xj_cbz_offer = yes
+     }
+     else = {
+      add_character_flag = xj_cbz_memory
+      add_stress = 8
+      add_character_flag = { flag = xj_cbz_lure years = 4 }
+      if = {
+       limit = { is_ai = no }
+       send_interface_message = { type = event_generic_neutral title = xj_cbz_recall_note desc = xj_cbz_recall_note_desc }
+      }
+     }
+    }
+   }
+  }
+  else_if = {
+   limit = { is_ai = yes }
+   xj_cbz_prepare = yes
+  }
+ }
+}
+
+xj_cbz_hunt = {
+ if = {
+  limit = { xj_cbz_first = yes xj_cbz_book = yes has_character_flag = xj_cbz_stalking has_character_flag = xj_cbz_lure has_character_flag = xjb_grand_hunt }
+  remove_character_flag = xj_cbz_lure
+  xj_cbz_offer = yes
+ }
+}
+
+xj_cbz_volume = {
+ if = {
+  limit = { xj_cbz_hero = yes has_character_modifier = xj_cbz_heaven_chess_modifier xj_cbz_balance >= 40 has_trait = xj_path_water xj_rank = 4 }
+  change_variable = { name = xj_cbz_credit add = -40 }
+  change_variable = { name = xj_tuition add = 3 }
+  change_variable = { name = xj_witness add = 1 }
+  if = {
+   limit = { is_ai = no }
+   send_interface_message = { type = event_generic_neutral title = xj_cbz_volume_note desc = xj_cbz_volume_note_desc }
+  }
+ }
+}
+
+xj_cbz_ponder = {
+ add_character_flag = xj_intercalary
+ give_nickname = nick_xj_runpin_gambler
+ set_variable = { name = xj_cbz_step value = 7 }
+ if = {
+  limit = { is_ai = no }
+  send_interface_message = { type = event_generic_neutral title = xj_cbz_ponder_note desc = xj_cbz_ponder_note_desc }
+ }
+}
+
+xj_cbz_begin = {
+ if = {
+  limit = { is_alive = yes is_landed = yes xj_is_monk = no dynasty ?= dynasty:xj_house_7 NOT = { has_character_flag = xj_cbz_story } }
+  add_character_flag = xj_cbz_story
+  xj_init = yes
+  give_nickname = nick_xj_buzi_zhenren
+  set_variable = { name = xj_cbz_step value = 1 }
+ }
+}
+
+xj_cbz_clock = {
+ if = {
+  limit = { xj_cbz_hero = yes var:xj_cbz_step > 0 NOT = { has_character_flag = xj_cbz_dialog } }
+  if = {
+   limit = { var:xj_cbz_step ?= 5 }
+   xj_cbz_altar_year = yes
+  }
+  if = {
+   limit = { var:xj_cbz_step ?= 303 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0303 }
+  }
+  else_if = {
+   limit = { OR = { xj_rank >= 5 NOT = { has_trait = xj_path_water } } }
+   set_variable = { name = xj_cbz_step value = 0 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 1 current_date >= 924.1.1  }
+   if = {
+    limit = { is_ai = yes has_trait = xj_r19 }
+    if = {
+     limit = { xj_rank = 4 has_trait = xj_path_water xj_holds_power = yes xj_actual_arts < 5 NOT = { has_trait = xj_water_art_2 } }
+     add_trait = xj_water_art_2
+     xj_count_arts = yes
+     set_variable = { name = xj_ways value = xj_actual_arts }
+     xj_refresh = yes
+    }
+    if = {
+     limit = { xj_rank = 4 has_trait = xj_path_water xj_holds_power = yes xj_actual_arts < 5 NOT = { has_trait = xj_water_art_3 } }
+     add_trait = xj_water_art_3
+     xj_count_arts = yes
+     set_variable = { name = xj_ways value = xj_actual_arts }
+     xj_refresh = yes
+    }
+    if = {
+     limit = { xj_actual_arts >= 3 }
+     xj_cj_level_20 = yes
+    }
+   }
+   xj_refresh = yes
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0001 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 3 current_date >= 966.1.1 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0003 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 4 current_date >= 977.1.1 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0004 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 5 current_date >= 1010.1.1 xj_cbz_balance >= 641 xj_rank = 4 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0005 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 6 current_date >= 1036.1.1 NOT = { has_character_flag = xj_cbz_seek } }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0006 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 61 NOT = { has_character_flag = xj_cbz_retreat } }
+   xj_cbz_ponder = yes
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 7 current_date >= 1065.1.1 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0007 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 102 current_date >= 927.1.1 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0102 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 202 current_date >= 934.1.1 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0202 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 203 current_date >= 1025.1.1 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0203 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 302 current_date >= 1020.1.1 xj_cbz_seat = yes }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0302 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 2 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0002 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 101 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0101 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 103 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0103 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 201 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0201 }
+  }
+  else_if = {
+   limit = { var:xj_cbz_step ?= 301 }
+   add_character_flag = { flag = xj_cbz_dialog days = 344 }
+   trigger_event = { id = xj_cbz.0301 }
+  }
+ }
+}

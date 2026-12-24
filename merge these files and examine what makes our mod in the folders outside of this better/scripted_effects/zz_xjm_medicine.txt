@@ -1,0 +1,59 @@
+﻿xjm_clean = {
+ if = {
+  limit = { xjm_tainted = yes }
+  if = { limit = { has_trait = ill } remove_trait = ill }
+  if = { limit = { has_trait = pneumonic } remove_trait = pneumonic }
+  if = { limit = { has_trait = great_pox } remove_trait = great_pox }
+  if = { limit = { has_trait = early_great_pox } remove_trait = early_great_pox }
+  if = { limit = { has_trait = lovers_pox } remove_trait = lovers_pox }
+  if = { limit = { has_trait = leper } remove_trait = leper }
+  if = { limit = { has_trait = gout_ridden } remove_trait = gout_ridden }
+  if = { limit = { has_trait = consumption } remove_trait = consumption }
+  if = { limit = { has_trait = cancer } remove_trait = cancer }
+  if = { limit = { has_trait = typhus } remove_trait = typhus }
+  if = { limit = { has_trait = bubonic_plague } remove_trait = bubonic_plague }
+  if = { limit = { has_trait = smallpox } remove_trait = smallpox }
+  if = { limit = { has_trait = measles } remove_trait = measles }
+  if = { limit = { has_trait = dysentery } remove_trait = dysentery }
+  if = { limit = { has_trait = ergotism } remove_trait = ergotism }
+  if = { limit = { has_trait = sickly } remove_trait = sickly }
+
+  if = { limit = { has_character_modifier = infected_wound_modifier } remove_character_modifier = infected_wound_modifier }
+  if = { limit = { has_character_modifier = gangrene_modifier } remove_character_modifier = gangrene_modifier }
+  remove_disease_treatment_effect = yes
+ }
+}
+xjm_reconcile = {
+ if = { limit = { NOT = { has_global_variable = xjm_checked_1 } }
+  set_global_variable = { name = xjm_checked_1 value = 1 }
+  every_living_character = { limit = { xjm_tainted = yes } xjm_clean = yes }
+ }
+}
+xjm_infuse = {
+ if = { limit = { xjm_water_ready = yes scope:xjm_patient ?= { xjm_simple = yes } }
+  change_variable = { name = xj_rice add = -1 }
+  add_character_flag = { flag = xjm_spent months = 3 }
+  scope:xjm_patient = {
+   if = { limit = { xjm_mortal = yes has_trait = pneumonic } remove_trait = pneumonic }
+   else_if = { limit = { xjm_mortal = yes has_trait = dysentery } remove_trait = dysentery }
+   else_if = { limit = { xjm_mortal = yes has_trait = ill } remove_trait = ill }
+   else = { remove_trait = wounded_1 }
+   remove_disease_treatment_effect = yes
+  }
+ }
+}
+xjm_restore = {
+ save_scope_as = xjm_doctor_scope
+ if = {
+  limit = { xjm_strong_ready = yes scope:xjm_patient ?= { xjm_injured = { HEALER = scope:xjm_doctor_scope } } }
+  xj_channel_price = yes
+  scope:xjm_patient = {
+   if = { limit = { has_trait = wounded_3 } remove_trait = wounded_3 add_trait = wounded_2 }
+   else_if = { limit = { has_trait = wounded_2 }
+    remove_trait = wounded_2
+    if = { limit = { scope:xjm_doctor_scope = { NOT = { has_trait = xj_sprout_art_1 } } } add_trait = wounded_1 }
+   }
+   else_if = { limit = { has_trait = wounded_1 } remove_trait = wounded_1 }
+  }
+ }
+}

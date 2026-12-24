@@ -1,0 +1,2798 @@
+﻿# 00_artifact_badge_scripted_effects
+create_artifact_badge_effect = {
+	$RECEIVER$ = { save_scope_as = receiving_char }
+	hidden_effect_new_object = {
+		scope:receiving_char.location = { save_scope_as = badge_location }
+		# Santiago de Compostela
+		create_artifact_badge_generic_effect = { ACQUIRER = scope:receiving_char }
+  scope:newly_created_artifact ?= {
+			add_artifact_history = {
+				type = created
+				location = scope:badge_location
+				actor = scope:receiving_char
+				recipient = scope:receiving_char
+			}
+			save_scope_as = created_pilgrim_badge
+		}
+	}
+}
+
+# 00_war_effects
+on_claimant_faction_war_win_common = {
+	$DEFENDER$ = {
+		if = {
+			limit = {
+				is_tributary = yes
+				exists = suzerain
+				$CLAIMANT$ = {
+					is_tributary = no
+					OR = {
+						is_ruler = no
+						is_vassal_or_below_of = $DEFENDER$
+					}
+				}
+			}
+			suzerain = { save_scope_as = handover_suzerain }
+		}
+	}
+	$ATTACKER$.joined_faction.special_title ?= {
+		save_scope_as = faction_targeted_title
+	}
+	$CLAIMANT$ = {
+		save_scope_as = the_claimant
+	}
+
+	# If the claimant is the prisoner of the defender, free the claimant (it doesn't make much sense to leave the new king in the old king's dungeon)
+	scope:the_claimant = {
+		if = {
+			limit = {
+				is_imprisoned_by = $DEFENDER$
+			}
+			release_from_prison = yes
+		}
+	}
+
+	# Add mutual opinion bonuses between claimant and faction members, as well as a hook on the claimant if possible.
+	$ATTACKER$.joined_faction = {
+		every_faction_member = {
+			custom = FACTION_CLAIMANT_EVERY_FACTION_MEMBER
+			limit = {
+				NOT = { this = $ATTACKER$.joined_faction.special_character }
+			}
+			hidden_effect = {
+				add_opinion = {
+					modifier = claimant_faction_member_opinion
+					target = $ATTACKER$.joined_faction.special_character
+				}
+				reverse_add_opinion = {
+					modifier = claimant_faction_claimant_opinion
+					target = $ATTACKER$.joined_faction.special_character
+				}
+			}
+			if = {
+				limit = {
+					can_add_hook = {
+						type = favor_hook
+						target = $ATTACKER$.joined_faction.special_character
+					}
+				}
+				add_hook = {
+					type = favor_hook
+					target = $ATTACKER$.joined_faction.special_character
+				}
+			}
+			# Struggle boost
+			if = {
+				limit = {
+					culture = $ATTACKER$.joined_faction.special_character.culture
+					any_character_struggle = {
+						involvement = involved
+						has_struggle_phase_parameter = struggle_prestige_install_same_culture_claimant
+					}
+				}
+				add_prestige = major_prestige_gain
+			}
+
+			# Save the number of faction members for use further down
+			add_to_list = num_faction_members
+		}
+	}
+
+	# Give the claimant their new title.
+	create_title_and_vassal_change = {
+		type = faction_demand
+		save_scope_as = change
+		add_claim_on_loss = yes
+	}
+
+	# Ceremonial Liege
+	if = {
+		limit = {
+			exists = $DEFENDER$.ceremonial_liege_title
+			scope:faction_targeted_title ?= $DEFENDER$.ceremonial_liege_title
+		}
+		$DEFENDER$ = {
+			every_held_title = {
+				limit = {
+					is_noble_family_title = no
+					is_landless_type_title = no
+					tier >= scope:faction_targeted_title.tier
+				}
+				add_to_list = faction_titles
+			}
+		}
+	}
+	every_in_list = {
+		list = $TARGET_TITLES$
+		add_to_list = faction_titles
+		holder = {
+			save_scope_as = target_holder
+		}
+	}
+	scope:target_holder ?= {
+		if = {
+			limit = {
+				top_liege = this
+				government_has_mechanic = administrative
+				primary_title = { is_in_list = faction_titles }
+			}
+			every_held_title = {
+				title_tier > barony
+				limit = {
+					is_noble_family_title = no
+				}
+				add_to_list = faction_titles
+			}
+		}
+	}
+	ordered_in_list = {
+		list = $TARGET_TITLES$
+		position = 0
+		order_by = tier
+		save_scope_as = target_title
+	}
+	$ATTACKER$.joined_faction = {
+		every_faction_county_member = {
+			limit = {
+				NOT = { is_in_list = faction_titles }
+			}
+			add_to_list = faction_titles
+		}
+	}
+
+	setup_claim_cb = {
+		titles = faction_titles
+		attacker = $ATTACKER$
+		defender = $DEFENDER$
+		claimant = scope:the_claimant
+		change = scope:change
+		civil_war = yes
+	}
+
+	# Ensure that the liege structure is preserved
+	if = {
+		limit = {
+			scope:target_holder ?= { top_liege != this }
+			scope:the_claimant.primary_title.tier < scope:target_title.tier
+		}
+		scope:the_claimant = {
+			change_liege = {
+				liege = scope:target_holder.liege
+				change = scope:change
+			}
+		}
+	}
+
+	# Preserve Grandeur
+	save_grandeur_for_claimant = yes
+
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = scope:target_holder.dynasty
+				exists = scope:the_claimant.dynasty
+				scope:target_holder = {
+					has_variable = conqueror
+					scope:target_title.holder.dynasty = scope:the_claimant.dynasty
+				}
+				scope:the_claimant = {
+					OR = {
+						is_ai = no
+						ai_has_cautious_personality = no
+					}
+					NOT = { has_variable = conqueror }
+				}
+			}
+			scope:the_claimant = {
+				if = {
+					limit = {
+						is_ai = no
+					}
+					trigger_event = {
+						id = conqueror.0001
+						days = 10
+					}
+				}
+				else = {
+					trigger_event = conqueror.0001
+				}
+			}
+		}
+	}
+
+	resolve_title_and_vassal_change = scope:change
+
+	# We give you decent Legitimacy so you don't get immediately deposed - people _really_ want you in the throne
+	# Can you even get Legitimacy?
+	if = {
+		limit = {
+			scope:the_claimant = {
+				is_valid_for_legitimacy_change = yes
+			}
+		}
+		# Per tier
+		if = {
+			limit = {
+				scope:target_title.tier >= tier_empire
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 1000
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target_title.tier = tier_kingdom
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 750
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target_title.tier = tier_duchy
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 500
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else = {
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 300
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		# Per number of faction members
+		if = {
+			limit = {
+				list_size:num_faction_members > 0
+				scope:the_claimant = {
+					is_valid_for_legitimacy_change = yes
+				}
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = list_size:num_faction_members
+					multiply = 50
+				}
+			}
+		}
+	}
+
+	# Add Appropriate Grandeur
+	set_grandeur_for_claimant = yes
+
+	# Byzantine flavor
+	if = {
+		limit = {
+			always = no
+			has_ep3_dlc_trigger = yes
+		}
+		scope:the_claimant = {
+			trigger_event = {
+				id = ep3_emperor_yearly.2030
+				days = 15
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:handover_suzerain
+		}
+		start_tributary_interaction_effect = {
+			TRIBUTARY = scope:the_claimant
+			SUZERAIN = scope:handover_suzerain
+		}
+	}
+
+}
+
+# 07_dlc_ep3_scripted_effects
+ep3_pick_random_maa_regiment_effect = {
+	save_temporary_scope_value_as = {
+		name = include_basic_maa
+		value = $INCLUDE_BASIC_MAA$
+	}
+	save_temporary_scope_value_as = {
+		name = include_siege_maa
+		value = $INCLUDE_SIEGE_MAA$
+	}
+	$OWNER$ = {
+		random_list = {
+			1 = {
+				trigger = {
+					scope:include_basic_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:light_footmen
+				}
+			}
+			1 = {
+				trigger = {
+					scope:include_basic_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:bowmen
+				}
+			}
+			1 = {
+				trigger = {
+					scope:include_basic_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:light_horsemen
+				}
+			}
+			1 = {
+				trigger = {
+					scope:include_basic_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:pikemen_unit
+				}
+			}
+			# TRIBAL
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_elephantry }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:war_elephant
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_war_camels }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:camel_rider
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_arched_saddle }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:armored_horsemen
+				}
+			}
+			1 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_catapult
+						culture_uses_eastern_siege_weapons_trigger = no
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:onager
+				}
+			}
+			1 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_catapult
+						culture_uses_eastern_siege_weapons_trigger = yes
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:ballista
+				}
+			}
+			# EARLY
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_quilted_armor }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:armored_footmen
+				}
+			}
+			1 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_mangonel
+						culture_uses_eastern_siege_weapons_trigger = no
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:mangonel
+				}
+			}
+			1 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_mangonel
+						culture_uses_eastern_siege_weapons_trigger = yes
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:cloud_ladder
+				}
+			}
+			# HIGH
+			1 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_trebuchet
+						culture_uses_eastern_siege_weapons_trigger = no
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:trebuchet
+				}
+			}
+			1 = {
+				trigger = {
+					culture = {
+						has_innovation = innovation_trebuchet
+						culture_uses_eastern_siege_weapons_trigger = yes
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:siege_tower
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_advanced_bowmaking }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:crossbowmen
+				}
+			}
+			# LATE
+			1 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_late_medieval_gunpowder_units
+						culture_uses_eastern_siege_weapons_trigger = no
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:bombard
+				}
+			}
+			1 = {
+				trigger = {
+					culture = {
+						has_cultural_parameter = unlock_late_medieval_gunpowder_units
+						culture_uses_eastern_siege_weapons_trigger = yes
+					}
+					scope:include_siege_maa = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:cannon
+				}
+			}
+			# CULTURAL INNOVATIONS
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_bamboo_bows }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:paiks
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_zweihanders }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:landsknecht
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_adaptive_militia }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:goedendag
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_valets }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:gendarme
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_rocket_cart }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:rocket_carts
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_pike_columns }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:picchieri
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_legionnaires }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:praetorian
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_desert_tactics }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:chasseur
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_caballeros }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:caballero
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_hobbies }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:hobelar
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_rectilinear_schiltron }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:schiltron
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_sahel_horsemen }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:sahel_horsemen
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_sarawit }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:sarawit
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_repeating_crossbow }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:shenbigong
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_pole_vault }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:guanch_vaulter
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_huscarls }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:huscarl
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_longbowmen }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:longbowmen
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_monaspa }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:monaspa
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_cataphract }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:cataphract
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_metsanvartija }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:metsanvartija
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_maturkan_warriors }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:maturkan_warriors
+				}
+			}
+			1 = {
+				trigger = {
+					OR = {
+						culture = { has_cultural_parameter = unlock_maa_horse_archers }
+						mpo_can_recruit_nomad_maa_trigger = yes
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:horse_archers
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_ayyar }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:ayyar
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_mubarizun }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:mubarizun
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_mulaththamun }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:mulaththamun
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_archers_of_the_nile }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:archers_of_the_nile
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_druzhina }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:druzhina
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_hussar }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:hussar
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_horn_warrior }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:horn_warrior
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_bush_hunter }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:bush_hunter
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_shomer }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:shomer
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_garudas }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:garudas
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_khandayat }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:khandayat
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_mountaineer }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:mountaineer
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_guinea_warrior }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:guinea_warrior
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_abudrar }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:abudrar
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_zbrojnosh }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:zbrojnosh
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_palace_guards }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:palace_guards
+				}
+			}
+			1 = {
+				trigger = {
+					dynasty ?= {
+						has_dynasty_perk = fp3_khvarenah_legacy_4
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:asawira
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_tarkhan }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:tarkhan
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_zupin_warrior }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:zupin_warrior
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_tawashi }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:tawashi
+				}
+			}
+			1 = {
+				trigger = {
+					dynasty ?= {
+						has_dynasty_perk = warfare_legacy_5
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:house_guard
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = archer_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_archers
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = skirmisher_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_skirmishers
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = pike_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_pikes
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = outrider_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_outriders
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = vanguard_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_vanguards
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = lancer_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_lancers
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = crossbowmen_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_crossbowers
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = camelry_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_cameliers
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = elephantry_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_elephantiers
+				}
+			}
+			1 = {
+				trigger = {
+					any_active_accolade = {
+						accolade_attribute_level = {
+							type = horse_archer_attribute
+							level >= 2
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:accolade_maa_horse_archers
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_vigmen }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:vigmen
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_bondi }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:bondi
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_varangian_veterans }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:varangian_veterans
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_ayrudzi }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:ayrudzi
+				}
+			}
+			1 = {
+				trigger = {
+					mpo_can_recruit_nomad_maa_trigger = yes
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:steppe_raiders
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_conrois }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:conrois
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_akritai }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:akritai
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_ballistrai }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:ballistrai
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_skoutatoi }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:skoutatoi
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_warrior_monk_units }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:warrior_monks
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_emishi_horse_archers_units }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:emishi_horse_archers
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_mounted_samurai_units }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:japanese_horse_archers
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_pesilat }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:pesilat_warriors
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_gakgung_archers }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:gakgung_archers
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_infantry_samurai_units }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:samurai
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_zhanmadao }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:zhanmadao_infantry
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_burenjia }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:burenjia
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_innovation = innovation_tiefutu }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:tiefutu
+				}
+			}
+			1 = {
+				trigger = {
+					culture = { has_cultural_parameter = unlock_maa_black_armor_cavalry }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:black_armor_cavalry
+				}
+			}
+			1 = {
+				trigger = {
+					exists = scope:title
+					always = no
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:varangian_guards
+				}
+			}
+			1 = {
+				trigger = {
+			   		domicile ?= { has_domicile_parameter = camp_unlocks_handpicked_faithful_maa_type }
+				}
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:handpicked_faithful
+				}
+			}
+		}
+	}
+	#in case you don't fullfil any criteria just pick a random default maa
+	if = {
+		limit = {
+			NOT = { exists = scope:maa_to_create }
+		}
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:light_footmen
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:bowmen
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:light_horsemen
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = maa_to_create
+					value = flag:pikemen_unit
+				}
+			}
+		}
+	}
+}
+
+# 07_dlc_ep3_scripted_effects
+ep3_become_landed_transfer_effect = {
+	$TITLE_RECEIVER$ = { save_scope_as = purchaser }
+	scope:purchaser = {
+		# LAAMP HANDLING
+		hidden_effect = {
+			if = {
+				limit = {
+					government_has_flag = government_is_landless_adventurer
+				}
+				set_variable = { # Used to prevent invalid NF creation
+					name = laamp_invasion_flag
+					value = scope:target
+					days = 1
+				}
+				save_temporary_scope_as = was_adventurer
+			}
+			else_if = {
+				limit = {
+					government_has_flag = government_is_merchant
+				}
+				save_temporary_scope_as = was_merchant
+			}
+		}
+
+		# TRACKING
+		set_variable = {
+			name = ascended_throne_reason
+			value = $REASON$
+			weeks = 1
+		}
+		save_scope_value_as = {
+			name = ascended_throne_value
+			value = $REASON$
+		}
+	}
+	# TRANSFER
+	# Sellers agreed to the transfer, so they get no claim on what they sold
+	if = {
+		limit = { scope:ascended_throne_value = flag:purchased }
+		create_title_and_vassal_change = {
+			type = $TYPE$
+			add_claim_on_loss = no
+			save_scope_as = title_change
+		}
+	}
+	else = {
+		create_title_and_vassal_change = {
+			type = $TYPE$
+			add_claim_on_loss = yes
+			save_scope_as = title_change
+		}
+	}
+	# SAVE PREVIOUS HOLDER
+	scope:target.holder ?= { save_scope_as = old_holder }
+	if = {
+		limit = { NOT = { exists = scope:old_holder } }
+		scope:new_primary_title = {
+			ordered_de_jure_county = {
+				limit = { holder.top_liege = scope:defender.top_liege }
+				order_by = prosperity_level
+				holder = { save_scope_as = old_holder }
+			}
+		}
+	}
+	# SAVE SPECIAL GOVERNMENT OVERRIDES
+	scope:supporter ?= { save_scope_as = government_giver }
+	if = {
+		limit = { NOT = { exists = scope:government_giver } }
+		scope:old_holder = { save_scope_as = government_giver }
+	}
+	scope:government_giver.government_type ?= {
+		save_scope_as = old_government
+	}
+	# SAVE FUTURE PRIMARY TITLE
+	ordered_in_list = {
+		list = $TITLE_LIST$
+		order_by = tier
+		save_scope_as = new_primary_title
+	}
+	# SAVE FUTURE CAPITAL
+	if = {
+		limit = { NOT = { exists = scope:new_capital } }
+		ordered_in_list = {
+			list = $TITLE_LIST$
+			limit = { tier = tier_county }
+			order_by = prosperity_level
+			save_scope_as = new_capital
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:new_capital } }
+		scope:new_primary_title ?= {
+			ordered_de_jure_county = {
+				limit = { holder = scope:old_holder }
+				alternative_limit = { holder.top_liege = scope:old_holder.top_liege }
+				order_by = prosperity_level
+				save_scope_as = new_capital
+			}
+		}
+	}
+	# TRANSFER TITLES
+	scope:purchaser = {
+		if = {
+			limit = {
+				exists = scope:new_primary_title
+				highest_held_title_tier > scope:new_primary_title.tier
+				primary_title = { is_landless_type_title = no }
+			}
+			primary_title = { save_scope_as = new_primary_title }
+		}
+		else = {
+			scope:new_primary_title ?= {
+				change_title_holder_include_vassals = {
+					holder = scope:purchaser
+					change = scope:title_change
+					take_baronies = no
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { scope:ascended_throne_value = flag:purchased }
+		}
+		scope:new_primary_title ?= {
+			every_de_jure_county = {
+				limit = {
+					NOT = { is_in_list = $TITLE_LIST$ }
+					trigger_if = {
+						limit = { exists = scope:defender }
+						holder.top_liege ?= scope:defender.top_liege
+					}
+					trigger_if = {
+						limit = { exists = scope:new_liege }
+						holder.top_liege ?= scope:new_liege.top_liege
+					}
+				}
+				change_title_holder_include_vassals = {
+					holder = $TITLE_RECEIVER$
+					change = scope:title_change
+					take_baronies = no
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = $TITLE_LIST$
+		limit = {
+			is_leased_out = no
+			trigger_if = {
+				limit = {
+					NOT = { exists = var:ceremonial_title }
+				}
+				is_landless_type_title = no
+			}
+			is_head_of_faith = no
+			tier >= tier_county
+			trigger_if = {
+				limit = { exists = scope:defender }
+				holder.top_liege ?= scope:defender.top_liege
+			}
+			trigger_if = {
+				limit = { exists = scope:new_liege }
+				holder.top_liege ?= scope:new_liege.top_liege
+			}
+			NOT = { scope:new_primary_title ?= this }
+		}
+		change_title_holder_include_vassals = {
+			holder = scope:purchaser
+			change = scope:title_change
+			take_baronies = no
+		}
+	}
+	if = {
+		limit = { has_character_flag = special_laamp_char }
+		resolve_title_and_vassal_change = scope:title_change
+		# Then we resolve vassalage separately, so that we can lock in tiers.
+		create_title_and_vassal_change = {
+			type = $TYPE$
+			add_claim_on_loss = yes
+			save_scope_as = title_change
+		}
+	}
+	# SET VASSALAGE/INDEPENDENCE
+	if = {
+		limit = {
+			exists = scope:new_liege
+			trigger_if = {
+				limit = { exists = scope:ascended_throne_value }
+				NOR = {
+					scope:ascended_throne_value = flag:conquest
+					scope:ascended_throne_value = flag:conquest_claim
+				}
+			}
+		}
+		scope:purchaser = {
+			change_liege = {
+				liege = scope:new_liege
+				change = scope:title_change
+			}
+		}
+	}
+	else_if = {
+		limit = { top_liege != this }
+		becomes_independent = { change = scope:title_change }
+	}
+	resolve_title_and_vassal_change = scope:title_change
+	# ENNOBLED PENALTIES
+	if = {
+		limit = {
+			$NEVER_ENNOBLED$ = flag:no
+			trigger_if = {
+				limit = { exists = scope:republic }
+				scope:republic = no
+			}
+		}
+		scope:purchaser = {
+			# TODO_GDP_CD: Should TITLE_RECEIVER be needed here?
+			ep3_become_landed_ennobled_penalty_effect = {
+				TITLE = scope:new_primary_title
+				TITLE_RECEIVER = scope:purchaser
+			}
+		}
+	}
+	# Set government type
+	# Skip republics, gdp_found_a_republic_effect handles that path
+	if = {
+		limit = {
+			exists = scope:old_government
+			NOT = {
+				scope:republic ?= yes
+			}
+		}
+		# We don't expect to actually trigger most of the below, as most are not valid targets to begin with, but all are included for completeness and mod support
+		switch = {
+			trigger = scope:old_government
+			government_type:nomad_government = {
+				#Did you demand a herder's pastureland?
+				if = {
+					limit = {
+						scope:new_capital.title_province = {
+							has_holding = yes
+							NOT = { has_holding_type = nomad_holding }
+						}
+					}
+					scope:new_capital.title_province = { set_holding_type = nomad_holding }
+				}
+				change_government = nomad_government
+			}
+			government_type:mandala_government = {
+				if = {
+					limit = {
+						faith = { has_doctrine = doctrine_polytheist }
+					}
+					change_government = mandala_government
+					#Sort out the House shenanigans
+					if = {
+						limit = { is_house_head = no }
+						house = {
+							if = {
+								limit = {
+									house_head = {
+										is_landed = no
+										is_courtier_of = root
+									}
+								}
+								set_house_head = root
+							}
+						}
+					}
+					else = {
+						house ?= {
+							set_house_aspiration = { type = no_aspect }
+						}
+					}
+				}
+				else = {
+					assign_feudal_governments_effect = yes
+				}
+			}
+			government_type:herder_government = {
+				if = {
+					limit = {
+						OR = {
+							scope:ascended_throne_value = flag:seized_pastureland
+							is_ai = no
+							highest_held_title_tier > tier_county
+						}
+					}
+					every_held_title = {
+						limit = {
+							tier = tier_county
+							title_province = { has_holding_type = herder_holding }
+						}
+						title_province = { set_holding_type = nomad_holding }
+					}
+					change_government = nomad_government
+				}
+				else = {
+					change_government = herder_government
+				}
+			}
+			government_type:celestial_government = {
+				change_government = celestial_government
+			}
+			government_type:steppe_admin_government = {
+				change_government = steppe_admin_government
+			}
+			government_type:meritocratic_government = {
+				change_government = meritocratic_government
+			}
+			government_type:japan_feudal_government = {
+				change_government = japan_feudal_government
+			}
+			government_type:japan_administrative_government = {
+				if = {
+					limit = {
+						scope:new_liege ?= { has_government = japan_administrative_government }
+					}
+					change_government = japan_administrative_government
+				}
+				else = { change_government = feudal_government }
+			}
+			fallback = {
+				if = {
+					limit = {
+						scope:old_government = {
+							OR = {
+								government_type_has_flag = government_is_theocracy
+								government_type_has_flag = government_is_republic
+							}
+						}
+					}
+					assign_feudal_governments_effect = yes
+				}
+				else = {
+					change_government = scope:old_government
+				}
+			}
+		}
+	}
+	# Otherwise we proceed as normal
+	else_if = {
+		limit = { NOT = { scope:republic = yes } }
+		scope:purchaser = {
+			# Change our government according to the government of our liege.
+			assign_new_government_effect = yes
+		}
+	}
+	### CLEANUP LANDLESS
+	if = {
+		limit = { exists = scope:was_adventurer }
+		destroy_laamp_effect = { ADVENTURER = scope:purchaser }
+	}
+	# When a merchant founds a republic, their company stays as the founding patrician family title
+	# gdp_found_a_republic_effect handles the full transition, so we do not destroy the company here
+	### Setup Admin NF if valid
+	if = {
+		limit = { government_has_mechanic = administrative }
+		give_new_noble_family_title_effect = yes
+	}
+}
+
+# 07_dlc_ep3_scripted_effects
+purchase_land_interaction_shortened_effect = {
+	$TITLE_RECEIVER$ = { save_scope_as = purchaser }
+	$TITLE_GIVER$ = { save_scope_as = seller }
+	scope:purchaser = {
+
+		show_as_tooltip = {
+			if = {
+				limit = { scope:purchase_land_cost != 0 }
+				show_as_tooltip = {
+					pay_short_term_gold = {
+						gold = scope:purchase_land_cost
+						target = scope:seller
+					}
+				}
+			}
+		}
+		# Forgive Loan
+		if = {
+			limit = { scope:forgive_loan = yes }
+			scope:seller = {
+				ordered_owned_story = {
+					limit = {
+						story_type = story_cycle_loan
+						var:lender = scope:purchaser
+					}
+					order_by = var:years_since
+					forgive_loan_effect = yes
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = { scope:purchase_land_cost != 0 }
+				scope:seller = { add_gold = scope:purchase_land_cost }
+			}
+		}
+		if = {
+			limit = { scope:target.tier = tier_duchy }
+			custom_tooltip = purchase_land_interaction_shortened_effect_duchy_desc
+		}
+		else = { custom_tooltip = purchase_land_interaction_shortened_effect_county_desc }
+		if = {
+			limit = {
+				NOT = { scope:republic ?= yes }
+			}
+			stress_and_fulfillment_impact = {
+				humble = minor_stress_impact_gain
+				lazy = minor_stress_impact_loss
+			}
+		}
+	}
+	# Hook
+	if = {
+		limit = { scope:offer_hook = yes }
+		scope:seller = {
+			add_hook = {
+				type = obligation_hook
+				target = scope:purchaser
+			}
+		}
+	}
+	scope:target = {
+		if = {
+			limit = { tier = tier_duchy }
+			title_capital_county = { save_scope_as = new_primary_title }
+		}
+		else = { save_scope_as = new_primary_title }
+	}
+	# ENNOBLED PENALTIES
+	if = {
+		limit = { scope:republic ?= no }
+		scope:purchaser = {
+			# TODO_GDP_CD: Should TITLE_RECEIVER be needed here?
+			ep3_become_landed_ennobled_penalty_effect = {
+				TITLE = scope:new_primary_title
+				TITLE_RECEIVER = scope:purchaser
+			}
+		}
+	}
+	# Vassal
+	if = {
+		limit = {
+			NOT = { scope:independent ?= yes }
+		}
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+		}
+		scope:purchaser = {
+			if = {
+				limit = {
+					scope:republic ?= yes
+					scope:seller.highest_held_title_tier < tier_kingdom
+				}
+				scope:seller = {
+					ordered_liege_or_above = {
+						limit = { highest_held_title_tier >= tier_kingdom }
+						order_by = {
+							value = highest_held_title_tier
+							multiply = -1
+						}
+						save_temporary_scope_as = republic_liege_temp
+					}
+				}
+				if = {
+					limit = { exists = scope:republic_liege_temp }
+					change_liege = {
+						liege = scope:republic_liege_temp
+						change = scope:change
+					}
+				}
+			}
+			else = {
+				change_liege = {
+					liege = scope:seller
+					change = scope:change
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+}
+
+# 07_dlc_ep3_scripted_effects
+ep3_increase_pacification_effect = {
+	save_scope_as = origin_char
+	scope:story = {
+		change_variable = {
+			name = pacification
+			add = $AMOUNT$
+		}
+	}
+	set_variable = {
+		name = pacification_gui
+		value = scope:story.var:pacification
+	}
+	if = { #Display in red if Anglo-Saxon
+		limit = {
+			culture = culture:anglo_saxon
+		}
+		custom_tooltip = ep3_increase_pacification_effect_tt_negative
+	}
+	else = { #Otherwise in green
+		custom_tooltip = ep3_increase_pacification_effect_tt_positive
+	}
+
+	if = {
+		limit = {
+			exists = scope:story.var:ruler_england
+		}
+		scope:story.var:ruler_england = {
+			send_interface_message = {
+				type = msg_pacification_rise
+				title = harrying.notification_pacification_rise
+				desc = harrying_pacification_rise
+			}
+		}
+	}
+
+
+
+	if = {
+		limit = {
+			scope:story.var:ruler_england = {
+				any_vassal = {
+					culture = culture:anglo_saxon
+				}
+			}
+		}
+		scope:story.var:ruler_england = {
+			every_vassal = {
+				limit = {
+					culture = culture:anglo_saxon
+				}
+				send_interface_message = {
+					type = msg_pacification_rise
+					title = harrying.notification_pacification_rise
+					desc = harrying_pacification_rise
+				}
+			}
+		}
+	}
+}
+
+# 07_dlc_ep3_scripted_effects
+ep3_increase_resistance_effect = {
+	save_scope_as = origin_char
+	scope:story = {
+		change_variable = {
+			name = resistance
+			add = $AMOUNT$
+		}
+	}
+	set_variable = {
+		name = resistance_gui
+		value = scope:story.var:resistance
+	}
+	if = { #Display in green if Anglo-Saxon
+		limit = {
+			culture = culture:anglo_saxon
+		}
+		custom_tooltip = ep3_increase_resistance_effect_tt_positive
+	}
+	else = { #Otherwise in green
+		custom_tooltip = ep3_increase_resistance_effect_tt_negative
+	}
+
+	if = {
+		limit = {
+			exists = scope:story.var:ruler_england
+		}
+		scope:story.var:ruler_england = {
+			send_interface_message = {
+				type = msg_resistance_rise
+				title = harrying.notification_resistance_rise
+				desc = harrying_resistance_rise
+			}
+		}
+	}
+
+
+
+	if = {
+		limit = {
+			scope:story.var:ruler_england = {
+				any_vassal = {
+					culture = culture:anglo_saxon
+				}
+			}
+		}
+		scope:story.var:ruler_england = {
+			every_vassal = {
+				limit = {
+					culture = culture:anglo_saxon
+				}
+				send_interface_message = {
+					type = msg_resistance_rise
+					title = harrying.notification_resistance_rise
+					desc = harrying_resistance_rise
+				}
+			}
+		}
+	}
+}
+
+# 00_secret_effects
+secret_exposed_owner_effects_effect = {
+
+	$SECRET$ = {
+		if = {
+			limit = { #Checks to make sure the right target gets saved. Confusion might arise from the secret's "on_expose" effect since it sends the same event (secrets.0008) for both target and owner.
+				exists = secret_target
+				exists = scope:target
+				scope:target = secret_owner
+				NOT = { secret_owner = $POV$ } #To not mess up tooltips (in e.g. secrets.0108)
+			}
+			secret_owner = { save_scope_as = exposed_secret_target }
+		}
+		else_if = {
+			limit = {
+				exists = secret_target
+			}
+			secret_target = { save_scope_as = exposed_secret_target }
+		}
+
+		secret_owner = { save_scope_as = local_secret_owner }
+	}
+
+	###DEVIANT###
+	if = {
+		limit = { $SECRET$ = { secret_type = secret_deviant } }
+		add_trait_only_force_tooltip_if_not_pov_effect = { TRAIT = trait:deviant POV = $POV$ }
+		remove_piety_level_for_shunned_or_criminal_trait_effect = { TRAIT = trait:deviant }
+	}
+	###SODOMITE###
+	else_if = {
+		limit = {
+			$SECRET$ = { secret_type = secret_homosexual }
+			relation_with_character_is_sodomy_in_my_or_lieges_rite_trigger = { CHARACTER = this } #To check your own gender
+		}
+		add_trait_only_force_tooltip_if_not_pov_effect = { TRAIT = trait:sodomite POV = $POV$ }
+		remove_piety_level_for_shunned_or_criminal_trait_effect = { TRAIT = trait:sodomite }
+	}
+	###CANNIBAL###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_cannibal } }
+		add_trait_only_force_tooltip_if_not_pov_effect = { TRAIT = cannibal POV = $POV$ }
+		remove_piety_level_for_shunned_or_criminal_trait_effect = { TRAIT = trait:cannibal }
+	}
+	###NON-BELIEVER###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_non_believer } }
+		add_character_modifier = {
+			modifier = known_non_believer
+			days = 3650
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = zealous
+					has_character_flag = non_believer_lost_zealous
+				}
+			}
+			remove_trait_only_force_tooltip_if_not_root_effect = { TRAIT = zealous }
+			add_character_flag = {
+				flag = non_believer_lost_zealous
+				days = 5
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					number_of_personality_traits < personality_trait_limit
+					has_character_flag =  non_believer_gained_cynical
+				}
+			}
+			add_trait_only_force_tooltip_if_not_pov_effect = { TRAIT = cynical POV = $POV$ }
+			add_character_flag = {
+				flag = non_believer_gained_cynical
+				days = 5
+			}
+		}
+		add_piety_level = -1
+	}
+	###EMBEZZLER###
+	else_if = {
+		limit = {
+			$SECRET$ = { secret_type = secret_embezzler }
+			scope:secret_target = { is_alive = yes }
+		}
+		scope:secret_target = {
+			# Apply appropriate criminal opinion.
+			add_opinion = {
+				target = scope:secret_owner
+				modifier = embezzled_opinion
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			$SECRET$ = { secret_type = secret_siphoned_treasury }
+			scope:secret_target = { is_alive = yes }
+		}
+		scope:secret_target = {
+			add_opinion = {
+				target = scope:secret_owner
+				modifier = siphoned_treasury_crime
+			}
+		}
+	}
+	###INCEST###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_incest } }
+		add_trait_only_force_tooltip_if_not_pov_effect = { TRAIT = incestuous POV = $POV$ }
+		remove_piety_level_for_shunned_or_criminal_trait_effect = { TRAIT = trait:incestuous }
+	}
+	###WITCH###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_witch } }
+		add_trait_only_force_tooltip_if_not_pov_effect = { TRAIT = trait:witch POV = $POV$ }
+		remove_piety_level_for_shunned_or_criminal_trait_effect = { TRAIT = trait:witch }
+	}
+	###LOVER###
+	else_if = {
+		limit = { 
+			$SECRET$ = { secret_type = secret_lover }
+			NOT = {
+				scope:exposed_secret_target = {
+					government_has_flag = government_is_mandala
+					house ?= { has_house_aspiration_parameter = aspect_of_creation }
+				}
+			}
+		}
+
+		#Adds traits (adulterer, fornicator, sodomite, incestuous), removes devotion, sets opinions & rivalry
+		extramarital_sex_exposure_consequences_with_target_effect = { TARGET = scope:exposed_secret_target SPOUSE_EVENT = no }
+	}
+	###DISPUTED HERITAGE###
+	else_if = {
+		limit = {
+			$SECRET$ = {
+				secret_type = secret_disputed_heritage
+			}
+		}
+
+		# Child gains the Disputed Heritage trait
+		scope:child = { add_trait = disputed_heritage }
+
+		# Biological parents, if alive, suffer penalties from adultery.
+		if = {
+			limit = { scope:mother = { is_alive = yes } }
+			scope:mother = {
+				# Comprehensive effect which adds adulter/fornicator/incestuous traits, unfaithfulness & slept with wife opinions, and characters losing the appropriate number of piety level(s).
+				expose_lover_secret_or_run_consequence_effect = {
+					TARGET = scope:real_father
+					EXPOSER = $POV$
+				}
+			}
+		}
+		else_if = { limit = { scope:real_father = { is_alive = yes } }
+			# If the mother is dead, run this on the real_father instead (so it gets run somewhere). If the mother is alive, the real_father will have already suffered the penalties.
+			scope:real_father = {
+				expose_lover_secret_or_run_consequence_effect = {
+					TARGET = scope:mother
+					EXPOSER = $POV$
+				}
+			}
+		}
+
+		# Additional father opinion modifiers
+ 		hidden_effect = {
+ 			# Real father gains opinion of child
+			if = {
+				limit = {
+					scope:real_father = { is_alive = yes }
+				}
+				scope:real_father = {
+					add_opinion = {
+						target = scope:child
+						modifier = truly_of_my_blood_opinion
+					}
+				}
+			}
+
+		 	#Non-real father loses opinion of child
+			if = {
+				limit = {
+					exists = scope:father
+					scope:father = {
+						is_alive = yes
+					}
+				}
+				scope:father = {
+					add_opinion = {
+						target = scope:child
+						modifier = uncertain_lineage_opinion
+					}
+				}
+			}
+		}
+	}
+	###UNKNOWN FATHER###
+	else_if = {
+		limit = {
+			$SECRET$ = {
+				secret_type = secret_unmarried_illegitimate_child
+			}
+		}
+		# Set the correct Father for the child
+		scope:child = {
+			set_father = scope:real_father
+			set_parent_house_effect = yes
+			remove_inherited_descendent_traits_effect = yes
+		}
+
+		#Father becomes adulterer/fornicator (mother already suffered these penalties when she was discovered pregnant out of wedlock)
+		scope:real_father = {
+			if = {
+				limit = { is_alive = yes }
+
+				#Adds adulter/fornicator/incestuous traits, unfaithfulness & slept with wife opinions, removes piety levels
+				expose_lover_secret_or_run_consequence_effect = {
+					TARGET = scope:mother
+					EXPOSER = $POV$
+				}
+			}
+		}
+	}
+
+	###ATTEMPTED MURDERER###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_murder_attempt } }
+
+		#Hide this for everyone else
+		if = {
+			limit = { root = scope:murderer }
+			add_dread = 10
+			hostile_scheme_exposure_legitimacy_effect = yes
+			attempted_murder_opinion_effect = { VICTIM = scope:victim MURDERER = scope:murderer }
+		}
+	}
+	###MURDERER###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_murder } }
+
+ 		#Traits, (crime) opinions, dread
+		murder_consequences_known_or_exposed_effect = {
+			MURDERER = scope:murderer
+			VICTIM = scope:victim
+			POV = $POV$
+		}
+	}
+	else_if = {
+		limit = {
+			$SECRET$ = { secret_type = secret_coup_plotter }
+			scope:secret_target = { is_alive = yes }
+		}
+
+		scope:secret_target = {
+			# Apply appropriate criminal opinion.
+			add_opinion = {
+				target = scope:secret_owner
+				modifier = coup_plotter_opinion
+			}
+		}
+	}
+	###INCURSION###
+	else_if = {
+		limit = {
+			$SECRET$ = { secret_type = secret_request_incursion }
+		}
+		if = {
+			limit = {
+				scope:secret_target = { is_alive = yes }
+			}
+			scope:secret_target = {
+				# Apply appropriate criminal opinion.
+				add_opinion = {
+					target = scope:secret_owner
+					modifier = requested_incursion_opinion
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:secret_target != scope:secret_owner.top_liege
+				scope:secret_owner.top_liege != scope:secret_owner
+			}
+			scope:secret_owner.top_liege = {
+				add_opinion = {
+					target = scope:secret_owner
+					modifier = requested_incursion_opinion
+				}
+			}
+		}
+
+	}
+	###DEALBREAKER###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_dealbreaker } }
+		add_trait_only_force_tooltip_if_not_pov_effect = { TRAIT = trait:dealbreaker POV = $POV$ }
+		remove_piety_level_for_shunned_or_criminal_trait_effect = { TRAIT = trait:dealbreaker }
+		gdp_binding_oaths_broke_word_effect = yes
+	}
+	###SPY###
+	else_if = {
+		limit = { $SECRET$ = { secret_type = secret_spy } }
+		add_prestige_level = -1
+		add_character_modifier = {
+			modifier = gdp_exposed_spy_modifier
+			days = 1800
+		}
+		if = {
+			limit = { scope:secret_target = { is_alive = yes } }
+			scope:secret_target = {
+				add_opinion = { target = scope:secret_owner modifier = spy_opinion }
+			}
+		}
+	}
+
+
+	## Struggle Catalysts
+	if = {
+		limit = {
+			scope:local_secret_owner = {
+				is_semi_important_ruler_struggle_character = yes
+				any_character_struggle	 = {
+					involvement = involved
+					phase_has_catalyst = catalyst_reveal_secret_important
+				}
+			}
+		}
+		scope:local_secret_owner = {
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_reveal_secret_important
+					character = scope:local_secret_owner
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:local_secret_owner = {
+				has_trait = fp3_struggle_supporter
+				any_character_struggle	 = {
+					involvement = involved
+					phase_has_catalyst = catalyst_reveal_secret_supporter
+				}
+			}
+		}
+		scope:local_secret_owner = {
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_reveal_secret_supporter
+					character = scope:local_secret_owner
+				}
+				log_debug_variable_for_persian_struggle_effect = { VAR = unrest_catalyst_reveal_secret_supporter }
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:local_secret_owner = {
+				has_trait = fp3_struggle_detractor
+				any_character_struggle	 = {
+					involvement = involved
+					phase_has_catalyst = catalyst_reveal_secret_detractor
+				}
+			}
+		}
+		scope:local_secret_owner = {
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_reveal_secret_detractor
+					character = scope:local_secret_owner
+				}
+				log_debug_variable_for_persian_struggle_effect = { VAR = stabil_catalyst_reveal_secret_detractor }
+			}
+		}
+	}
+	# PAM - Catalysts
+	if = {
+		limit = {
+			scope:local_secret_owner = {
+				has_pam_dlc_trigger = yes
+				is_clergy = yes
+				religion = religion:christianity_religion
+				has_any_criminal_trait_in_rite_trigger = {
+					CHARACTER = this
+					RITE = rite
+				}
+			}
+			situation:the_christian_church ?= {
+				situation_top_has_catalyst = catalyst_clergy_exposed_criminal_trait
+			}
+		}
+		situation:the_christian_church = {
+			trigger_situation_catalyst = catalyst_clergy_exposed_criminal_trait
+		}
+	}
+}
+
+# 00_gdp_guelph_ghibelline_scripted_effects
+gg_situation_compromise_display_effect = {
+	##### Major Effects #####
+	$GUELPH_LEADER$ = { save_scope_as = current_guelph_leader }
+	$GHIBELLINE_LEADER$ = { save_scope_as = current_ghibelline_leader }
+	#Leaders
+	scope:actor = {
+		custom_tooltip = {
+			text = actor_compromise_renown_tt
+			dynasty ?= {
+				add_dynasty_prestige = {
+					add = prev.gg_leader_compromise_renown
+					multiply = gg_compromise_factor
+				}
+			}
+		}
+		if = {
+			limit = { is_guelph_trigger = yes }
+			custom_description_no_bullet = { text = gg_increased_by_independent_guelph_supporters }
+		}
+		else = {
+			custom_description_no_bullet = { text = gg_increased_by_independent_ghibelline_supporters }
+		}
+		add_character_modifier = {
+			modifier = compromising_leader_modifier
+			years = 25
+		}
+	}
+	scope:recipient = {
+		custom_tooltip = {
+			text = recipient_compromise_renown_tt
+			dynasty ?= {
+				add_dynasty_prestige = {
+					add = prev.gg_leader_compromise_renown
+					multiply = gg_compromise_factor
+				}
+			}
+		}
+		if = {
+			limit = { is_guelph_trigger = yes }
+			custom_description_no_bullet = { text = gg_increased_by_independent_guelph_supporters }
+		}
+		else = {
+			custom_description_no_bullet = { text = gg_increased_by_independent_ghibelline_supporters }
+		}
+		add_character_modifier = {
+			modifier = compromising_leader_modifier
+			years = 25
+		}
+	}
+	#Let's be friends
+
+	#Lose some control
+
+	
+	gg_situation_compromise_effect = yes
+}
+
+# 00_major_decisions_scripted_effects
+form_switzerland_scripted_effect = {
+ # 无瑞士领地，不能创建或移交其兵团、商权。
+}
+
+# 10_dlc_tgp_dynastic_cycle_scripted_effects
+tgp_activate_catalyst_against_hegemon_effect = {
+	if = {
+		limit = {
+			always = no
+			exists = $HEGEMON$
+			any_character_situation = {
+				situation:dynastic_cycle ?= this
+				situation_top_has_catalyst = $CATALYST$
+			}
+		}
+		situation:dynastic_cycle = {
+			trigger_situation_catalyst = $CATALYST$
+		}
+	}
+}
+
+# 10_dlc_tgp_japan_scripted_effects
+assign_japanese_house_name_options_effect = {
+	random_list = {
+		### AKI
+		### AKITA (NUSHIRO)
+
+
+		### AWA
+
+
+		### BINGO
+
+		### BITCHU
+
+		### BIZEN
+
+		### BUNGO
+
+
+
+
+
+
+
+
+		### BUZEN
+
+		### CHIKUGO
+
+		### CHIKUZEN
+
+
+		### DEWA (TOKISARA)
+
+		### ECHIGO
+
+
+
+
+
+
+
+
+		### ECHIZEN
+
+
+
+
+
+
+		### ETCHU
+		### HARIMA
+
+
+
+		### HIDA
+
+		### HIGO
+
+
+
+
+		### HITACHI
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		### HIZEN
+
+
+		### HOKI
+		### HYUGA
+		### INABA
+
+
+		### ISAWA
+
+		### ISE
+
+
+
+
+
+
+
+		### IWAKI
+
+
+		### IWASHIRO
+
+
+		### IWASE
+
+		### IYO
+
+		### IZU
+
+
+
+
+
+
+
+
+
+
+		### IWAMI
+
+		### IZUMO
+
+
+
+		### KAGA
+
+
+		### KAI
+
+
+
+
+
+
+
+		### KAWACHI
+
+
+		### KAZUSA
+
+
+
+
+
+
+
+		### KII
+
+
+
+
+
+
+
+
+		### KOZUKE
+
+
+
+
+
+
+
+
+
+
+		### MIKAWA
+
+
+
+
+
+
+
+
+		### MIMASAKA
+
+
+		### MINO
+
+
+
+
+
+
+		### MUSASHI
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		### NAGATO
+		### NOTO
+
+		### OKI
+		### OMI
+
+
+
+
+
+
+
+
+
+		### OSUMI
+
+
+		### OWARI
+
+
+
+
+
+
+
+
+		### SAGAMI
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		### SANUKI
+
+		### SATSUMA
+
+
+
+		### SETTSU
+
+
+
+
+
+		### SHINANO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		### SHIMOSA
+
+
+
+
+
+
+
+
+
+
+		### SHIMOTSUKE
+
+
+
+
+
+
+
+
+
+		### SUO
+
+
+
+
+
+		### SURUGA
+
+
+
+
+
+
+
+		### TAGA
+
+		### TAJIMA
+
+		### TANBA
+
+
+
+		### TOSA
+
+
+
+
+
+		### TOTOMI
+
+
+
+
+
+		### TSUGARU
+		### TSUSHIMA
+
+		### UGO
+		### UZEN
+
+
+
+		### YAMATO
+
+
+
+		### OTHER / SHARED
+
+
+
+
+
+
+
+
+
+
+
+
+		### FUJIWARA
+		3 = { # ANDO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_AndO_ }
+		}
+		3 = { # ENDO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_EndO_ }
+		}
+		3 = { # GOTO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_GotO_ }
+		}
+		3 = { # KATO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_KatO_ }
+		}
+		3 = { # KONDO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_KondO_ }
+		}
+		3 = { # KUDO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_KudO_ }
+		}
+		3 = { # MUTO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_MutO_ }
+		}
+		3 = { # SAITO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_SaitO_ }
+		}
+		3 = { # SATO
+			trigger = { dynasty ?= { exists = var:fujiwara_flag } }
+			add_to_variable_list = { name = japanese_house_names target = flag:dynn_SatO_ }
+		}
+	}
+}

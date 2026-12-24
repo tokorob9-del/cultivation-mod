@@ -1,0 +1,133 @@
+﻿# 受戒只做一次。复籍不重置愿、业、灯、经义或世数，也不派发生活方式点。
+xjmt_install = {
+ if = { limit = { NOT = { faith = faith:xj_line_$LINE$ } }
+  set_character_faith = faith:xj_line_$LINE$
+ }
+ if = { limit = { NOT = { rite = rite:xj_line_$LINE$ } }
+  set_character_rite = rite:xj_line_$LINE$
+ }
+}
+xjmt_shed = {
+ if = { limit = { xjgs_proven = yes }
+  if = { limit = { has_trait = xj_b1 } remove_trait = xj_b1 }
+  if = { limit = { has_trait = xj_b2 } remove_trait = xj_b2 }
+  if = { limit = { has_trait = xj_b3 } remove_trait = xj_b3 }
+  if = { limit = { has_trait = xj_b4 } remove_trait = xj_b4 }
+  if = { limit = { has_trait = xjmt_early_1 } remove_trait = xjmt_early_1 }
+  if = { limit = { has_trait = xjmt_early_2 } remove_trait = xjmt_early_2 }
+  if = { limit = { has_trait = xjmt_early_4 } remove_trait = xjmt_early_4 }
+ }
+}
+xjmt_old_rank = {
+ if = { limit = { xjgs_proven = yes } xjmt_shed = yes }
+ else = {
+  if = { limit = { has_trait = xj_b3 }
+   remove_trait = xj_b3 add_trait = xj_b2 change_variable = { name = xj_mercy add = 54 }
+   add_character_flag = xjgs_bond xj_honor = yes
+  }
+  if = { limit = { has_trait = xj_b1 } remove_trait = xj_b1 add_trait = xjmt_early_1 }
+  if = { limit = { has_trait = xj_b2 } remove_trait = xj_b2 add_trait = xjmt_early_2 }
+  if = { limit = { has_trait = xj_b4 } remove_trait = xj_b4 add_trait = xjmt_early_4 }
+ }
+}
+xjmt_record = {
+ if = { limit = { faith = faith:xj_line_lotus }
+  xjmt_install = { LINE = lotus }
+  set_variable = { name = xjmt_line value = 1 }
+ }
+ else_if = { limit = { faith = faith:xj_line_precept }
+  xjmt_install = { LINE = precept }
+  set_variable = { name = xjmt_line value = 2 }
+ }
+ else_if = { limit = { faith = faith:xj_line_wrath }
+  xjmt_install = { LINE = wrath }
+  set_variable = { name = xjmt_line value = 3 }
+ }
+ else_if = { limit = { faith = faith:xj_line_desire }
+  xjmt_install = { LINE = desire }
+  set_variable = { name = xjmt_line value = 4 }
+ }
+ else_if = { limit = { faith = faith:xj_line_void }
+  xjmt_install = { LINE = void }
+  set_variable = { name = xjmt_line value = 5 }
+ }
+ else_if = { limit = { faith = faith:xj_line_mercy }
+  xjmt_install = { LINE = mercy }
+  set_variable = { name = xjmt_line value = 6 }
+ }
+ else_if = { limit = { faith = faith:xj_line_mu }
+  xjmt_install = { LINE = mu }
+  set_variable = { name = xjmt_line value = 7 }
+ }
+ else_if = { limit = { faith = faith:xj_line_konghai }
+  xjmt_install = { LINE = konghai }
+  set_variable = { name = xjmt_line value = 8 }
+ }
+ else_if = { limit = { faith = faith:xj_line_liao }
+  xjmt_install = { LINE = liao }
+  set_variable = { name = xjmt_line value = 9 }
+ }
+}
+xjmt_align = {
+ if = { limit = { is_alive = yes xj_is_monk = yes NOT = { has_character_flag = xjmt_syncing } }
+  add_character_flag = xjmt_syncing
+  xj_init = yes
+  if = { limit = { xjgs_path = yes }
+   xjmt_install = { LINE = liao }
+  }
+  else_if = { limit = { xjmt_north = no }
+   if = { limit = { var:xjmt_line ?= 1 } xjmt_install = { LINE = lotus } }
+   else_if = { limit = { var:xjmt_line ?= 2 } xjmt_install = { LINE = precept } }
+   else_if = { limit = { var:xjmt_line ?= 3 } xjmt_install = { LINE = wrath } }
+   else_if = { limit = { var:xjmt_line ?= 4 } xjmt_install = { LINE = desire } }
+   else_if = { limit = { var:xjmt_line ?= 5 } xjmt_install = { LINE = void } }
+   else_if = { limit = { var:xjmt_line ?= 6 } xjmt_install = { LINE = mercy } }
+   else_if = { limit = { var:xjmt_line ?= 7 } xjmt_install = { LINE = mu } }
+   else_if = { limit = { var:xjmt_line ?= 8 } xjmt_install = { LINE = konghai } }
+   else_if = { limit = { var:xjmt_line ?= 9 } xjmt_install = { LINE = liao } }
+   else_if = { limit = { var:xjfs_lord ?= { xjmt_north = yes } }
+    set_character_faith = var:xjfs_lord.faith set_character_rite = var:xjfs_lord.rite
+   }
+   else_if = { limit = { var:xjmt_teacher ?= { xjmt_north = yes } }
+    set_character_faith = var:xjmt_teacher.faith set_character_rite = var:xjmt_teacher.rite
+   }
+   else_if = { limit = { this = character:xj_1005 } xjmt_install = { LINE = lotus } }
+   else_if = { limit = { this = character:xj_1006 } xjmt_install = { LINE = precept } }
+   else_if = { limit = { this = character:xj_1021 } xjmt_install = { LINE = void } }
+   else_if = { limit = { this = character:xj_1307 } xjmt_install = { LINE = lotus } }
+   else_if = { limit = { this = character:xj_1309 } xjmt_install = { LINE = lotus } }
+   else_if = { limit = { this = character:xj_1376 } xjmt_install = { LINE = liao } }
+   else_if = { limit = { this = character:xj_1502 } xjmt_install = { LINE = konghai } }
+   else_if = { limit = { this = character:xj_1801 } xjmt_install = { LINE = wrath } }
+   else_if = { limit = { this = character:xj_1807 } xjmt_install = { LINE = liao } }
+   else_if = { limit = { this = character:xj_1808 } xjmt_install = { LINE = mercy } }
+   else_if = { limit = { this = character:xj_1809 } xjmt_install = { LINE = wrath } }
+   else_if = { limit = { this = character:xj_1814 } xjmt_install = { LINE = mercy } }
+   else_if = { limit = { this = character:xj_1817 } xjmt_install = { LINE = mercy } }
+   else_if = { limit = { this = character:xj_1822 } xjmt_install = { LINE = mu } }
+   else_if = { limit = { this = character:xj_1825 } xjmt_install = { LINE = void } }
+   else_if = { limit = { this = character:xj_1827 } xjmt_install = { LINE = mu } }
+   else_if = { limit = { this = character:xj_1830 } xjmt_install = { LINE = desire } }
+   else_if = { limit = { this = character:xj_1848 } xjmt_install = { LINE = mu } }
+   else_if = { limit = { is_ai = yes liege ?= { xjmt_north = yes } }
+    set_character_faith = liege.faith set_character_rite = liege.rite
+   }
+   else_if = { limit = { is_ai = yes } xjmt_install = { LINE = lotus } }
+  }
+  xjmt_record = yes
+  if = { limit = { xjgs_proven = yes } xjmt_shed = yes }
+  if = { limit = { xjgs_path = yes } xjgs_enter = yes }
+  else_if = { limit = { xjfs_current = yes } xjfs_check = yes }
+  if = { limit = { xjgs_proven = yes } xjmt_seat = yes }
+  remove_character_flag = xjmt_syncing
+ }
+}
+xjmt_recover = {
+ if = { limit = { xjmt_unassigned = yes }
+  add_character_flag = xjmt_syncing
+  xjmt_install = { LINE = $LINE$ }
+  remove_character_flag = xjmt_syncing
+  xjmt_align = yes
+  trigger_event = { id = xjlake.0120 }
+ }
+}

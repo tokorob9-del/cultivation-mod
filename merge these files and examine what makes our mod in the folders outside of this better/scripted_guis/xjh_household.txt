@@ -1,0 +1,13 @@
+﻿xjh_toggle_rice = {
+ scope = character
+ is_shown = { OR = { xjh_may_manage = yes AND = { is_ai = no has_character_flag = xjh_annual_rice } } }
+ is_valid = { is_ai = no OR = { xjh_may_manage = yes has_character_flag = xjh_annual_rice } }
+ effect = {
+  if = { limit = { has_character_flag = xjh_annual_rice } remove_character_flag = xjh_annual_rice }
+  else_if = { limit = { xjh_may_manage = yes } add_character_flag = xjh_annual_rice }
+ }
+}
+xjh_rice_enabled = {
+ scope = character
+ is_shown = { has_character_flag = xjh_annual_rice }
+}

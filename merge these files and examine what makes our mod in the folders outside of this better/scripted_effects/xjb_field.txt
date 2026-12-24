@@ -1,0 +1,865 @@
+﻿# 只有真正施过手的晚辈才入名册，无到期交换。
+xjb_register = {
+ save_scope_as = xjb_current
+ scope:xjb_giver ?= {
+  if = { limit = { xjq_in_heaven = yes this != scope:xjb_current
+   NOT = { is_target_in_variable_list = { name = xjb_bound target = scope:xjb_current } } }
+   add_to_variable_list = { name = xjb_bound target = scope:xjb_current }
+  }
+ }
+}
+
+xjb_ask_two = {
+ if = { limit = { is_ai = no is_landed = yes var:xj_rice >= 6
+   NOR = { has_character_flag = xjb_asked has_character_flag = xjq_paid_school }
+   OR = { var:xj_rice < 12 AND = { xj_rank >= 3 var:xj_rice >= 36 xj_has_manual = yes } }
+  }
+  xju_read_names = yes
+  every_in_list = { variable = xju_housebook limit = { xjq_needs_grain = yes }
+   save_scope_as = xjb_test
+   if = { limit = { scope:xju_head = { xjb_one_share = { KIN = scope:xjb_test } } }
+    if = { limit = { has_trait = xj_r15 } add_to_temporary_list = xjb_dose }
+    else = { add_to_temporary_list = xjb_grain }
+   }
+  }
+  if = { limit = { any_in_list = { list = xjb_dose count >= 2 } }
+   random_in_list = { list = xjb_dose save_scope_as = xjb_first }
+   random_in_list = { list = xjb_dose limit = { this != scope:xjb_first } save_scope_as = xjb_second }
+  }
+  else_if = { limit = { any_in_list = { list = xjb_grain count >= 2 } }
+   random_in_list = { list = xjb_grain save_scope_as = xjb_first }
+   random_in_list = { list = xjb_grain limit = { this != scope:xjb_first } save_scope_as = xjb_second }
+  }
+  if = { limit = { exists = scope:xjb_first exists = scope:xjb_second xjb_pair_live = yes }
+   add_character_flag = { flag = xjb_asked years = 3 }
+   trigger_event = { id = xjb.0001 }
+  }
+ }
+}
+
+xjb_spotted = {
+ if = { limit = { scope:xjq_watcher ?= { is_alive = yes xj_can_transmit = yes NOT = { has_variable = xjq_pawn } } }
+  save_scope_as = xjq_young_star
+  scope:xjq_watcher = {
+   xj_channel = yes
+   set_variable = { name = xjq_pawn value = scope:xjq_young_star years = 30 }
+  }
+  set_variable = { name = xjq_watched value = scope:xjq_watcher years = 30 }
+ }
+ add_character_modifier = { modifier = xjq_entangled years = 30 }
+}
+xjb_find_elder = {
+ if = { limit = { exists = scope:xjb_elder } clear_saved_scope = xjb_elder }
+ if = { limit = { var:xj_master ?= { xjb_has_standing = yes } }
+  var:xj_master = { save_scope_as = xjb_elder }
+ }
+ else_if = { limit = { house.house_head ?= { xjb_has_standing = yes } }
+  house.house_head = { save_scope_as = xjb_elder }
+ }
+ else_if = { limit = { father ?= { xjb_has_standing = yes } } father = { save_scope_as = xjb_elder } }
+ else_if = { limit = { mother ?= { xjb_has_standing = yes } } mother = { save_scope_as = xjb_elder } }
+}
+
+xjb_ask_guard = {
+ if = { limit = { has_variable = xjb_oath has_character_flag = xj_gathering NOT = { has_character_flag = xjb_asked_guard } }
+  add_character_flag = { flag = xjb_asked_guard years = 20 }
+  save_scope_as = xjb_seeker
+  if = { limit = { xjb_may_guard = yes }
+   var:xjb_oath = {
+    save_scope_as = xjb_giver
+    if = { limit = { is_ai = no } trigger_event = { id = xjb.0010 } }
+    else_if = { limit = { opinion = { target = scope:xjb_seeker value >= -10 } }
+     set_variable = { name = xjb_guarding value = scope:xjb_seeker years = 6 }
+    }
+   }
+  }
+  if = { limit = { is_ai = no }
+   if = { limit = { xjb_escort_now = yes }
+    send_interface_message = { type = event_generic_neutral title = xjb_guard_good desc = xjb_guard_good_d left_icon = var:xjb_oath }
+   }
+   else_if = { limit = { OR = { xjb_may_guard = no var:xjb_oath ?= { is_ai = yes } } }
+    send_interface_message = { type = event_generic_neutral title = xjb_guard_away desc = xjb_guard_away_d }
+   }
+  }
+ }
+}
+xjb_finish_guard = {
+ if = { limit = { has_character_flag = xjb_asked_guard }
+  if = { limit = { var:xjb_oath ?= { var:xjb_guarding ?= prev } }
+   var:xjb_oath = { remove_variable = xjb_guarding }
+   remove_character_modifier = xjb_pact
+   remove_variable = xjb_oath
+  }
+  remove_character_flag = xjb_asked_guard
+ }
+}
+
+xjb_take_bottle = {
+ if = { limit = { xjb_has_bottle = no exists = scope:xjb_giver }
+  save_scope_as = xjb_finder
+  xj_forge_balm = yes
+  scope:xj_new_vessel = {
+   set_variable = { name = xjb_imprint value = scope:xjb_giver }
+   set_variable = { name = xjb_finder value = scope:xjb_finder }
+  }
+  set_variable = { name = xjb_owner value = scope:xjb_giver }
+ }
+}
+xjb_relic_year = {
+ if = { limit = { xjb_has_bottle = no } remove_variable = xjb_owner }
+ else_if = { limit = { xjb_at_home = yes is_adult = yes NOT = { has_character_flag = xjb_sought } }
+  save_scope_as = xjb_finder
+  random_character_artifact = {
+   limit = { var:xjb_imprint ?= scope:xjb_finder.var:xjb_owner var:xjb_finder ?= scope:xjb_finder has_variable = xj_obj_balm }
+   save_scope_as = xjb_bottle
+  }
+  if = { limit = { exists = scope:xjb_foe } clear_saved_scope = xjb_foe }
+  if = { limit = { var:xjb_owner.var:xjq_successor ?= { xjb_can_claim = yes } }
+   var:xjb_owner.var:xjq_successor = { save_scope_as = xjb_foe }
+  }
+  else = {
+   random_ruler = { limit = { xjb_can_claim = yes } save_scope_as = xjb_foe }
+  }
+  if = { limit = { exists = scope:xjb_foe exists = scope:xjb_bottle }
+   add_character_flag = { flag = xjb_sought years = 3 }
+   trigger_event = { id = xjb.0011 }
+  }
+ }
+}
+xjb_return_bottle = {
+ if = { limit = { xjb_bottle_live = yes }
+  scope:xjb_bottle = { set_owner = { target = scope:xjb_foe generate_history = yes } }
+  remove_variable = xjb_owner
+ }
+}
+xjb_discharge = {
+ if = { limit = { has_variable = xjb_owner } remove_variable = xjb_owner }
+}
+xjb_defend_bottle = {
+ if = { limit = { xjb_bottle_live = yes }
+  save_scope_as = xjb_fighter
+  xjb_duel = { KIND = 1 }
+ }
+}
+xjb_bottle_taken = { xjb_return_bottle = yes }
+xjb_bottle_held = { xjb_discharge = yes }
+
+xjb_cut_flesh = {
+ if = { limit = { is_alive = yes }
+  if = { limit = { has_trait = wounded_2 } remove_trait = wounded_2 add_trait = wounded_3 }
+  else_if = { limit = { has_trait = wounded_1 } remove_trait = wounded_1 add_trait = wounded_2 }
+  else_if = { limit = { NOT = { has_trait = wounded_3 } } add_trait = wounded_1 }
+  if = { limit = { has_character_flag = xjb_swamp }
+   random = { chance = 55 add_character_modifier = { modifier = xjb_venom months = 6 } }
+  }
+ }
+}
+xjb_unarm = {
+ if = { limit = { has_character_flag = xjb_net } remove_character_flag = xjb_net }
+ if = { limit = { has_character_flag = xjb_first_blow } remove_character_flag = xjb_first_blow }
+ if = { limit = { has_character_flag = xjb_help } remove_character_flag = xjb_help }
+ if = { limit = { has_character_flag = xjb_deadly } remove_character_flag = xjb_deadly }
+ if = { limit = { has_character_flag = xjb_swamp } remove_character_flag = xjb_swamp }
+}
+# 先交割实物，再算生死。战败者走原有三年经脉伤。胜方也可能受创。
+xjb_duel = {
+ if = { limit = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes this != prev } }
+  save_scope_as = xjb_fighter
+  scope:xjb_foe = { save_scope_as = xj_enemy }
+  save_scope_value_as = { name = xjdc_case value = $KIND$ }
+  xj_duel_init = yes
+  add_character_flag = { flag = xj_red_duel days = 31 }
+  if = { limit = { has_character_flag = xjb_first_blow }
+   change_variable = { name = xj_score add = 1 }
+   change_variable = { name = xj_open_score add = 1 }
+  }
+  xjb_unarm = yes
+  trigger_event = { id = xjfight.0001 }
+ }
+ else = { xjb_unarm = yes }
+}
+xjdc_idle = {
+ if = { limit = { var:xj_foe ?= scope:xjb_foe }
+  xj_duel_idle = yes
+  remove_variable = xj_round
+ }
+}
+xjdc_inconclusive = {
+ # 留两分退路或自行抽身，放弃所争。两人打平时，守者保有原物，旧府各取一份。
+ if = { limit = { scope:xjdc_case = 1 }
+  if = { limit = { always = $LEFT$ } xjb_return_bottle = yes }
+ }
+ else_if = { limit = { scope:xjdc_case = 3 } xjb_rob_defeat = yes }
+ else_if = { limit = { scope:xjdc_case = 4 always = $LEFT$ } xjb_punished = yes }
+ else_if = { limit = { scope:xjdc_case = 6 }
+  if = { limit = { always = $LEFT$ } scope:xjb_foe = { xjb_ruin_take = { AMOUNT = 2 } } }
+  else = { xjb_ruin_take = { AMOUNT = 1 } scope:xjb_foe = { xjb_ruin_take = { AMOUNT = 1 } } }
+ }
+ if = { limit = { is_ai = no NOT = { scope:xjdc_case = 3 } }
+  if = { limit = { always = $LEFT$ } xjdc_notice = { HOW = back } }
+  else = { xjdc_notice = { HOW = draw } }
+ }
+}
+xjdc_back = {
+ if = { limit = { xj_duel_here = yes }
+  if = { limit = { var:xj_salvage >= 2 } add_stress = 8 }
+  else = { xj_take_defeat = yes }
+  xjdc_idle = yes
+  xjdc_inconclusive = { LEFT = yes }
+ }
+ else = { xjdc_idle = yes }
+}
+xjdc_resolve = {
+ if = { limit = { xj_duel_here = yes var:xj_round = 4 }
+  # 同截江共用剑道实战间隔、胜者灵机/愿力、败者伤脉、退走及平手效果。
+  xj_decide_red = yes
+  if = { limit = { xj_escaped = yes }
+   xjdc_idle = yes
+   xjdc_inconclusive = { LEFT = yes }
+  }
+  else_if = { limit = { OR = { xj_duel_up = yes xj_duel_down = yes } }
+   if = { limit = { xj_duel_up = yes }
+    if = { limit = { var:xj_drawn = 1 } save_scope_value_as = { name = xjs_used value = yes } }
+    save_scope_as = xjb_winner
+    scope:xjb_foe = { save_scope_as = xjb_loser }
+    xjdc_idle = yes
+    if = { limit = { scope:xjdc_case = 1 } xjb_bottle_held = yes }
+    else_if = { limit = { scope:xjdc_case = 2 } xjb_offer_earned = yes }
+    else_if = { limit = { scope:xjdc_case = 3 } xjb_took_goods = yes }
+    else_if = { limit = { scope:xjdc_case = 4 } xjb_proved = yes }
+    else_if = { limit = { scope:xjdc_case = 5 } xjb_quell = yes }
+    else_if = { limit = { scope:xjdc_case = 6 } xjb_ruin_win = yes }
+    else_if = { limit = { scope:xjdc_case = 7 } xjys_won_7 = yes }
+    else_if = { limit = { scope:xjdc_case = 8 } xjys_won_8 = yes }
+    else_if = { limit = { scope:xjdc_case = 9 } xjys_won_9 = yes }
+   }
+   else = {
+    if = { limit = { var:xj_enemy_drawn = 1 } save_scope_value_as = { name = xjs_used value = yes } }
+    save_scope_as = xjb_loser
+    scope:xjb_foe = { save_scope_as = xjb_winner }
+    xjdc_idle = yes
+    save_scope_as = xj_enemy
+    if = { limit = { scope:xjdc_case = 1 } xjb_bottle_taken = yes }
+    else_if = { limit = { scope:xjdc_case = 2 } xjb_offer_defeat = yes }
+    else_if = { limit = { scope:xjdc_case = 3 } xjb_rob_defeat = yes }
+    else_if = { limit = { scope:xjdc_case = 4 } xjb_punished = yes }
+    else_if = { limit = { scope:xjdc_case = 5 } xjb_failure = yes }
+    else_if = { limit = { scope:xjdc_case = 6 } xjb_ruin_loss = yes }
+    else_if = { limit = { scope:xjdc_case = 7 } xjys_lost_7 = yes }
+    else_if = { limit = { scope:xjdc_case = 8 } xjys_lost_8 = yes }
+    else_if = { limit = { scope:xjdc_case = 9 } xjys_lost_9 = yes }
+   }
+   scope:xjb_winner = {
+    random = { chance = 18 xjb_cut_flesh = yes }
+    save_scope_value_as = { name = xjb_kill value = xjb_cut }
+   }
+   scope:xjb_loser = { xjb_cut_flesh = yes }
+   if = { limit = { is_ai = no }
+    send_interface_message = { type = event_generic_neutral title = xjb_result_blades desc = xjb_result_blades_d left_icon = scope:xjb_winner right_icon = scope:xjb_loser }
+   }
+   scope:xjb_loser = {
+    random = {
+     chance = scope:xjb_kill
+     # 开战当日主将若即死，旧战争会在 on_war_started 调度前失效。只推迟致死，不重算胜负或战利。
+     if = {
+      limit = { any_character_war = { war_days < 1 } }
+      scope:xjb_winner = { save_scope_as = xjb_last_opponent }
+      trigger_event = { id = xjb.0059 days = 1 }
+     }
+     else = { save_scope_as = xjs_defeated
+    add_character_flag = { flag = xjs_resolved days = 2 }
+    if = { limit = { exists = scope:xjs_used }
+     scope:xjb_winner = { xjs_cut = { FOE = xjs_defeated } }
+    }
+    death = { death_reason = death_duel killer = scope:xjb_winner } }
+    }
+   }
+  }
+  else = { xjdc_idle = yes xjdc_inconclusive = { LEFT = no } }
+ }
+ else = { xjdc_idle = yes }
+}
+xjdc_notice = {
+ if = { limit = { scope:xjdc_case = 1 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_1 left_icon = scope:xjb_foe } }
+ else_if = { limit = { scope:xjdc_case = 2 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_2 left_icon = scope:xjb_foe } }
+ else_if = { limit = { scope:xjdc_case = 4 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_4 left_icon = scope:xjb_foe } }
+ else_if = { limit = { scope:xjdc_case = 5 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_5 left_icon = scope:xjb_foe } }
+ else_if = { limit = { scope:xjdc_case = 6 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_6 left_icon = scope:xjb_foe } }
+ else_if = { limit = { scope:xjdc_case = 7 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_7 left_icon = scope:xjb_foe } }
+ else_if = { limit = { scope:xjdc_case = 8 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_8 left_icon = scope:xjb_foe } }
+ else_if = { limit = { scope:xjdc_case = 9 } send_interface_message = { type = event_generic_neutral title = xjdc_$HOW$ desc = xjdc_$HOW$_9 left_icon = scope:xjb_foe } }
+}
+# 无地图人物的妖物不创建虚构血统。TIER 为实际危险境界，精肉等在每一场的交割效果里入账。
+xjb_beast = {
+ if = { limit = { xjb_fit = yes }
+  save_scope_as = xjb_fighter
+  save_scope_value_as = { name = xjb_tier value = $TIER$ }
+  if = { limit = { exists = scope:xjb_winner } clear_saved_scope = xjb_winner }
+  random = { chance = xjb_beast_odds save_scope_as = xjb_winner }
+  xj_sword_live = yes
+  if = { limit = { exists = scope:xjb_winner }
+   if = { limit = { has_character_flag = xjb_deadly }
+    random = { chance = 36 xjb_cut_flesh = yes xj_take_defeat = yes }
+   }
+   else = { random = { chance = 19 xjb_cut_flesh = yes } }
+   $WON$ = yes
+   xjb_unarm = yes
+  }
+  else = {
+   xj_take_defeat = yes
+   xjb_cut_flesh = yes
+   $LOST$ = yes
+   if = { limit = { has_character_flag = xjb_deadly }
+    xjb_unarm = yes
+    random = { chance = 18 death = { death_reason = death_hunted_by_wild_beast } }
+   }
+   else = {
+    xjb_unarm = yes
+    random = { chance = 4 if = { limit = { exists = scope:xjb_outlaws } death = { death_reason = death_battle } } else = { death = { death_reason = death_hunted_by_wild_beast } } }
+   }
+  }
+ }
+}
+
+xjb_stock = {
+ if = { limit = { NOT = { has_variable = xjb_meat } } set_variable = { name = xjb_meat value = 0 } }
+ if = { limit = { NOT = { has_variable = xjb_core } } set_variable = { name = xjb_core value = 0 } }
+ if = { limit = { NOT = { has_variable = xjb_bits } } set_variable = { name = xjb_bits value = 0 } }
+ if = { limit = { NOT = { has_variable = xjb_great } } set_variable = { name = xjb_great value = 0 } }
+ if = { limit = { NOT = { has_variable = xjb_rare } } set_variable = { name = xjb_rare value = 0 } }
+}
+
+xjb_feed = {
+ if = { limit = { xjb_eats = yes }
+  xj_init = yes
+  change_variable = { name = xj_qi add = 1.5 }
+  add_character_flag = { flag = xjb_fed years = 1 }
+ }
+}
+xjb_sell_core = {
+ if = { limit = { xjb_n_core >= 1 }
+  change_variable = { name = xjb_core add = -1 }
+  change_variable = { name = xj_rice add = 8 }
+ }
+}
+xjb_sell_bits = {
+ if = { limit = { xjb_n_bits >= 1 }
+  change_variable = { name = xjb_bits add = -1 }
+  change_variable = { name = xj_rice add = 3 }
+ }
+}
+xjb_put_aside = {
+ xj_init = yes xjb_stock = yes save_scope_as = xjb_host
+ if = { limit = { exists = scope:xjb_child } clear_saved_scope = xjb_child }
+ if = { limit = { var:xjb_meat >= 1 }
+  random_courtier = { limit = { xjb_mouth = yes } save_scope_as = xjb_child }
+ }
+ trigger_event = { id = xjb.0020 }
+}
+
+xjb_refine_great = { if = { limit = { xjb_n_great >= 1 } change_variable = { name = xjb_great add = -1 } change_variable = { name = xj_drug add = 2 } change_variable = { name = xj_clue add = 1 }  }  }
+
+xjb_refine_rare = { if = { limit = { xjb_n_rare >= 1 } change_variable = { name = xjb_rare add = -1 } change_variable = { name = xj_drug add = 1 } change_variable = { name = xj_clue add = 1 }  }  }
+
+xjb_listen = {
+ if = { limit = { xjb_report_allowed = yes }
+  random = {
+   chance = 15
+   modifier = { factor = 0.2 is_ai = yes }
+   modifier = { factor = 1.6 employs_court_position = master_of_hunt_court_position }
+   modifier = { factor = 1.3 has_trait = lifestyle_hunter }
+   xjb_report = yes
+  }
+ }
+}
+xjb_report = {
+ save_scope_as = xjb_scout
+ random_sub_realm_county = {
+  limit = { NOT = { has_variable = recent_sighting } xjb_bigcounty = no }
+  save_scope_as = sighting_county
+  if = { limit = { scope:xjb_scout = { xj_rank >= 3 } }
+   hunt_create_sighting_effect = { ANIMAL = flag:xjb_cave OWNER = scope:xjb_scout TYPE = legendary }
+   scope:xjb_scout = {
+    add_character_flag = { flag = recent_hunt_sighting years = 2 }
+    if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_news_big desc = xjb_news_big_d } }
+   }
+  }
+  else = {
+   hunt_create_sighting_effect = { ANIMAL = flag:xjb_beast OWNER = scope:xjb_scout TYPE = standard }
+   scope:xjb_scout = {
+    add_character_flag = { flag = recent_hunt_sighting years = 2 }
+    if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_news_small desc = xjb_news_small_d } }
+   }
+  }
+ }
+}
+
+xjb_hunt_done = {
+ if = { limit = { has_character_flag = xjb_outside } remove_character_flag = xjb_outside }
+ if = { limit = { has_character_flag = xjb_grand_hunt } remove_character_flag = xjb_grand_hunt }
+}
+xjb_hunter_grow = {
+ if = { limit = { NOT = { has_trait = lifestyle_hunter } } add_trait = lifestyle_hunter }
+ if = { limit = { has_trait = lifestyle_hunter } add_trait_xp = { trait = lifestyle_hunter track = hunter value = 6 } }
+}
+xjb_arrive = {
+ save_scope_as = xjb_leader
+ xjb_hunt_done = yes
+ if = { limit = { scope:activity = { has_activity_option = { category = special_type option = hunt_type_standard } } }
+  if = { limit = { xjb_hunter_mortal = yes }
+   add_stress = -12
+   random = { chance = 12 xjb_hunter_grow = yes }
+   if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_village desc = xjb_village_d } }
+  }
+ }
+ else = {
+  if = { limit = { scope:activity = { has_activity_option = { category = special_type option = hunt_type_legendary } } }
+   add_character_flag = { flag = xjb_grand_hunt days = 30 }
+  }
+  add_character_flag = { flag = xjb_outside days = 30 }
+  scope:activity = { random_attending_character = { limit = { xjb_helper_ok = yes } save_scope_as = xjb_helper } }
+  if = { limit = { xjb_arrived = yes } trigger_event = { id = xjb.0030 } }
+  else = {
+   if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_too_late desc = xjb_too_late_d } }
+   xjb_hunt_done = yes
+  }
+ }
+}
+xjb_kin_wounded = {
+ if = { limit = { exists = scope:xjb_helper scope:xjb_helper != scope:xjb_fighter
+   scope:xjb_helper = { is_alive = yes } }
+  scope:xjb_helper = {
+   random_list = {
+    73 = { }
+    23 = { xjb_cut_flesh = yes }
+    4 = { modifier = { factor = 2 scope:xjb_leader = { has_character_flag = xjb_grand_hunt } }
+     death = { death_reason = death_hunted_by_wild_beast }
+    }
+   }
+  }
+ }
+}
+xjb_hunt_win = {
+ xjb_hunter_grow = yes
+ if = { limit = { this ?= character:xj_1057 this ?= scope:xjb_leader } xj_cbz_hunt = yes }
+ if = { limit = { OR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } } xjb_kin_wounded = yes }
+ scope:xjb_leader = {
+  xjb_stock = yes
+  if = { limit = { has_character_flag = xjb_grand_hunt }
+   change_variable = { name = xjb_great add = 1 }
+   change_variable = { name = xjb_rare add = 1 }
+   add_prestige = 65
+   scope:xjb_site.county = { hunt_remove_sighting_effect = yes }
+   if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_grand desc = xjb_grand_d left_icon = scope:xjb_fighter } }
+  }
+  else = {
+   change_variable = { name = xjb_meat add = 2 }
+   change_variable = { name = xjb_bits add = 1 }
+   if = { limit = { scope:xjb_site.county = { has_county_modifier = hunt_sighting_standard_modifier xjb_bigcounty = no } }
+    scope:xjb_site.county = { hunt_remove_sighting_effect = yes }
+   }
+   random_list = {
+    12 = {
+     change_variable = { name = xjb_core add = 1 }
+     if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_cut_up desc = xjb_cut_up_d left_icon = scope:xjb_fighter } }
+    }
+    88 = {
+     if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_cut_up desc = xjb_cut_plain_d left_icon = scope:xjb_fighter } }
+    }
+   }
+  }
+  xjb_hunt_done = yes
+ }
+}
+xjb_hunt_loss = {
+ xjb_kin_wounded = yes
+ scope:xjb_leader = {
+  if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjb_loss desc = xjb_loss_d left_icon = scope:xjb_fighter } }
+  xjb_hunt_done = yes
+ }
+}
+xjb_go_out = {
+ if = { limit = { scope:activity ?= { has_activity_option = { category = hunt_option_attendants option = hunt_attendants_many } } }
+  add_character_flag = { flag = xjb_first_blow days = 1 }
+ }
+ else_if = { limit = { scope:activity ?= { has_activity_option = { category = hunt_option_attendants option = hunt_attendants_normal } } }
+  add_character_flag = { flag = xjb_net days = 1 }
+ }
+ if = { limit = { scope:xjb_site = { xjb_south = yes } } add_character_flag = { flag = xjb_swamp days = 1 } }
+ if = { limit = { scope:xjb_leader = { has_character_flag = xjb_grand_hunt } }
+  add_character_flag = { flag = xjb_deadly days = 1 }
+  xjb_beast = { TIER = 4 WON = xjb_hunt_win LOST = xjb_hunt_loss }
+ }
+ else_if = { limit = { scope:xjb_leader = { xj_rank = 1 } }
+  xjb_beast = { TIER = 1 WON = xjb_hunt_win LOST = xjb_hunt_loss }
+ }
+ else = { xjb_beast = { TIER = 2 WON = xjb_hunt_win LOST = xjb_hunt_loss } }
+}
+xjb_personal = {
+ if = { limit = { xjb_arrived = yes }
+  if = { limit = { xjb_can_send = yes } add_character_flag = { flag = xjb_help days = 1 } }
+  xjb_go_out = yes
+ }
+}
+xjb_delegate = { if = { limit = { xjb_can_send = yes } scope:xjb_helper = { xjb_go_out = yes } } }
+
+xjb_raid = {
+ save_scope_as = xjb_leader
+ random_held_title = { limit = { tier = tier_county NOR = { has_county_modifier = xjb_raided has_county_modifier = xjb_reopened } }
+  save_scope_as = xjb_place
+  random_county_province = { limit = { is_county_capital = yes } save_scope_as = xjb_site }
+ }
+ if = { limit = { exists = scope:xjb_site xjb_local_risk = yes }
+  random_courtier = { limit = { xjb_young = yes xjb_free = yes xjb_helper_ok = yes } save_scope_as = xjb_helper }
+  add_character_flag = { flag = xjb_busy years = 4 }
+  trigger_event = { id = xjb.0040 }
+ }
+}
+xjb_retreat = {
+ if = { limit = { scope:xjb_place.holder ?= this }
+  scope:xjb_place = { add_county_modifier = { modifier = xjb_raided years = 2 } }
+  if = { limit = { var:xj_rice >= 4 } change_variable = { name = xj_rice add = -4 } }
+  else = { set_variable = { name = xj_rice value = 0 } }
+ }
+}
+xjb_retook = {
+ xj_earn_victory = yes
+ scope:xjb_leader = {
+  xjb_stock = yes
+  change_variable = { name = xj_rice add = 6 }
+  change_variable = { name = xjb_bits add = 1 }
+  scope:xjb_place = { add_county_modifier = { modifier = xjb_reopened years = 2 } }
+  send_interface_message = { type = event_generic_neutral title = xjb_retook_t desc = xjb_retook_d left_icon = scope:xjb_fighter }
+ }
+}
+xjb_routed = {
+ scope:xjb_leader = {
+  xjb_retreat = yes
+  send_interface_message = { type = event_generic_neutral title = xjb_routed_t desc = xjb_routed_d left_icon = scope:xjb_fighter }
+ }
+}
+xjb_field_sortie = {
+ save_scope_as = xjb_outlaws
+ if = { limit = { scope:xjb_leader = { xj_rank = 1 } }
+  xjb_beast = { TIER = 1 WON = xjb_retook LOST = xjb_routed }
+ }
+ else = { xjb_beast = { TIER = 2 WON = xjb_retook LOST = xjb_routed } }
+}
+
+xjb_offer = {
+ save_scope_as = xjb_leader
+ if = { limit = { exists = scope:xjb_hirer } clear_saved_scope = xjb_hirer }
+ if = { limit = { exists = scope:xjb_caller } clear_saved_scope = xjb_caller }
+ if = { limit = { exists = scope:xjb_foe } clear_saved_scope = xjb_foe }
+ if = { limit = { exists = scope:xjb_place } clear_saved_scope = xjb_place }
+ random_neighboring_and_across_water_realm_owner = { limit = { xjb_pays = yes } save_scope_as = xjb_hirer }
+ if = { limit = { exists = scope:xjb_hirer }
+  scope:xjb_hirer = { xjb_select_work = yes }
+  xjb_send_invitation = yes
+ }
+ else_if = { limit = { liege ?= { xjb_may_order = yes } }
+  liege = { save_scope_as = xjb_caller xjb_select_work = yes }
+  xjb_send_invitation = yes
+ }
+}
+
+xjb_select_work = {
+ if = { limit = { any_war_enemy = { xjb_contractor = yes } }
+  random_war_enemy = { limit = { xjb_contractor = yes } save_scope_as = xjb_foe }
+  capital_county = { save_scope_as = xjb_place }
+ }
+ else = { random_sub_realm_county = { limit = { xjb_bigcounty = yes } save_scope_as = xjb_place } }
+}
+
+xjb_send_invitation = {
+ if = { limit = { xjb_eligible_job = yes }
+  add_character_flag = { flag = xjb_busy years = 5 }
+  trigger_event = { id = xjb.0041 }
+ }
+ else_if = { limit = { xjb_external_war = yes }
+  add_character_flag = { flag = xjb_busy years = 5 }
+  trigger_event = { id = xjb.0044 }
+ }
+ else_if = { limit = { xjb_own_cave = yes }
+  add_character_flag = { flag = xjb_busy years = 5 }
+  trigger_event = { id = xjb.0045 }
+ }
+ else_if = { limit = { xjb_own_war = yes }
+  add_character_flag = { flag = xjb_busy years = 5 }
+  trigger_event = { id = xjb.0046 }
+ }
+}
+xjb_offer_earned = {
+ scope:xjb_principal = { pay_short_term_gold = { target = scope:xjb_leader gold = 18 } }
+ xjb_stock = yes
+ xj_forge_balm = yes
+ change_variable = { name = xjb_rare add = 1 }
+ if = { limit = { NOT = { has_strong_hook = scope:xjb_principal } }
+  add_hook = { type = strong_favor_hook target = scope:xjb_principal years = 10 }
+ }
+ if = { limit = { NOT = { exists = scope:xjb_foe } scope:xjb_place ?= { xjb_bigcounty = yes } }
+  scope:xjb_place = { hunt_remove_sighting_effect = yes }
+ }
+ if = { limit = { exists = scope:xjb_caller }
+  scope:xjb_caller = { add_opinion = { target = scope:xjb_leader modifier = xjb_kept_word } }
+ }
+ xjb_offer_notice = { OUTCOME = won }
+}
+xjb_offer_defeat = {
+ if = { limit = { scope:xjb_foe ?= { xjb_near_feud = yes } } set_relation_rival = scope:xjb_foe }
+ xjb_offer_notice = { OUTCOME = lost }
+}
+xjb_offer_work = {
+ if = { limit = { exists = scope:xjb_foe }
+  xjb_duel = { KIND = 2 }
+ }
+ else = {
+  add_character_flag = { flag = xjb_deadly days = 1 }
+  xjb_beast = { TIER = 3 WON = xjb_offer_earned LOST = xjb_offer_defeat }
+ }
+}
+
+xjb_check_passenger = {
+ save_scope_as = xjb_leader
+ if = { limit = { exists = scope:xjb_loot } clear_saved_scope = xjb_loot }
+ scope:xjb_foe = {
+  if = { limit = { xj_has_pill = yes }
+   random_character_artifact = { limit = { has_variable = xj_obj_pill } save_scope_as = xjb_loot }
+  }
+  else_if = { limit = { xj_has_balm = yes }
+   random_character_artifact = { limit = { has_variable = xj_obj_balm } save_scope_as = xjb_loot }
+  }
+ }
+ if = { limit = { xjb_land_ambush = yes }
+  add_character_flag = { flag = xjb_busy years = 6 }
+  trigger_event = { id = xjb.0042 }
+ }
+}
+xjb_avenge = {
+ if = { limit = { scope:xjb_foe ?= { is_alive = yes } }
+  if = { limit = { scope:xjb_foe = { xjb_near_feud = yes } } set_relation_rival = scope:xjb_foe }
+  scope:xjb_foe = { add_opinion = { target = scope:xjb_leader modifier = xjb_harm } }
+  if = { limit = { exists = scope:xjb_collector } clear_saved_scope = xjb_collector }
+  scope:xjb_foe = {
+   if = { limit = { house.house_head ?= { xjb_family_can_act = yes } }
+    house.house_head = { save_scope_as = xjb_collector }
+   }
+   else_if = { limit = { var:xj_master ?= { xjb_family_can_act = yes } }
+    var:xj_master = { save_scope_as = xjb_collector }
+   }
+   else_if = { limit = { liege ?= { xjb_family_can_act = yes } } liege = { save_scope_as = xjb_collector } }
+   else_if = { limit = { primary_heir ?= { xjb_family_can_act = yes } } primary_heir = { save_scope_as = xjb_collector } }
+   else = { random_close_family_member = { limit = { xjb_family_can_act = yes } save_scope_as = xjb_collector } }
+  }
+  if = { limit = { exists = scope:xjb_collector }
+   if = { limit = { scope:xjb_collector = { xjb_near_feud = yes } } set_relation_rival = scope:xjb_collector }
+   scope:xjb_collector = { add_opinion = { target = scope:xjb_leader modifier = xjb_harm } }
+   add_character_flag = { flag = xjb_debt years = 2 }
+   trigger_event = { id = xjb.0043 days = { 28 90 } }
+  }
+ }
+}
+xjb_move_loot = {
+ if = { limit = { xjb_balance_due = yes }
+  if = { limit = { exists = scope:xjb_loot }
+   scope:xjb_loot = { set_owner = { target = scope:xjb_leader generate_history = yes } }
+  }
+  else = {
+   xjb_stock = yes
+   scope:xjb_foe = { change_variable = { name = xjb_rare add = -1 } }
+   change_variable = { name = xjb_rare add = 1 }
+  }
+ }
+}
+xjb_took_goods = {
+ xjb_move_loot = yes
+ random_list = {
+  60 = { xjb_avenge = yes send_interface_message = { type = event_generic_neutral title = xjb_seen desc = xjb_seen_d left_icon = scope:xjb_foe } }
+  40 = { send_interface_message = { type = event_generic_neutral title = xjb_hidden desc = xjb_hidden_d left_icon = scope:xjb_foe } }
+ }
+}
+xjb_rob_defeat = {
+ xjb_avenge = yes
+ send_interface_message = { type = event_generic_neutral title = xjb_escaped desc = xjb_escaped_d left_icon = scope:xjb_foe }
+}
+xjb_robbery = {
+ if = { limit = { xjb_land_ambush = yes }
+  scope:xjb_foe = { add_character_flag = { flag = xjb_stopped years = 4 } }
+  add_character_flag = { flag = xjb_first_blow days = 1 }
+  xjb_duel = { KIND = 3 }
+ }
+}
+xjb_again = {
+ scope:xjb_collector = { save_scope_as = xjb_foe }
+ xjb_duel = { KIND = 4 }
+}
+xjb_proved = { add_prestige = 30 }
+xjb_punished = {
+ add_prestige = -60
+ if = { limit = { var:xj_rice >= 18 }
+  change_variable = { name = xj_rice add = -18 }
+  scope:xjb_collector = { xj_init = yes change_variable = { name = xj_rice add = 18 } }
+ }
+}
+
+xjb_strife = {
+ save_scope_as = xjb_leader
+ if = { limit = { exists = scope:xjb_foe } clear_saved_scope = xjb_foe }
+ if = { limit = { exists = scope:xjb_place } clear_saved_scope = xjb_place }
+ if = { limit = { exists = scope:xjb_caller } clear_saved_scope = xjb_caller }
+ if = { limit = { liege ?= { xjb_summoner = yes is_at_war = yes } } liege = { save_scope_as = xjb_caller } }
+ else_if = { limit = { var:xj_inspiration ?= { xjb_summoner = yes } } var:xj_inspiration = { save_scope_as = xjb_caller } }
+ else_if = { limit = { var:xjb_oath ?= { xjb_summoner = yes } } var:xjb_oath = { save_scope_as = xjb_caller } }
+ else_if = { limit = { var:xjb_owner ?= { xjb_summoner = yes } } var:xjb_owner = { save_scope_as = xjb_caller } }
+ else_if = { limit = { var:xjq_watched ?= { xjb_summoner = yes } } var:xjq_watched = { save_scope_as = xjb_caller } }
+ else_if = { limit = { liege ?= { xjb_summoner = yes } } liege = { save_scope_as = xjb_caller } }
+ if = { limit = { exists = scope:xjb_caller }
+  scope:xjb_caller = {
+   random_war_enemy = { limit = { xjb_rebel = yes }
+    save_scope_as = xjb_foe capital_county = { save_scope_as = xjb_place }
+   }
+   if = { limit = { NOT = { exists = scope:xjb_place } is_landed = yes }
+    random_sub_realm_county = { limit = { xjb_bigcounty = yes } save_scope_as = xjb_place }
+   }
+  }
+  if = { limit = { NOT = { exists = scope:xjb_place } }
+   random_sub_realm_county = { limit = { xjb_bigcounty = yes } save_scope_as = xjb_place }
+  }
+ }
+ if = { limit = { exists = scope:xjb_caller exists = scope:xjb_place xjb_call_live = yes }
+  add_character_flag = { flag = xjb_busy years = 7 }
+  if = { limit = { exists = scope:xjb_foe } trigger_event = { id = xjb.0050 } }
+  else = { trigger_event = { id = xjb.0052 } }
+ }
+ else_if = { limit = { xjb_broken = yes NOT = { has_character_flag = xjb_explored } }
+  random = { chance = 24 xjb_ruin_search = yes }
+ }
+}
+xjb_refused = {
+ if = { limit = { xjb_call_live = yes } scope:xjb_caller = { add_opinion = { target = scope:xjb_leader modifier = xjb_called_off } } }
+}
+xjb_accepted = {
+ if = { limit = { xjb_call_live = yes }
+  if = { limit = { exists = scope:xjb_foe }
+   xjb_duel = { KIND = 5 }
+  }
+  else = {
+   add_character_flag = { flag = xjb_deadly days = 1 }
+   xjb_beast = { TIER = 4 WON = xjb_quell LOST = xjb_failure }
+  }
+ }
+}
+xjb_quell = {
+ scope:xjb_caller = { add_opinion = { target = scope:xjb_leader modifier = xjb_kept_word } }
+ if = { limit = { exists = scope:xjb_foe NOT = { has_claim_on = scope:xjb_place } }
+  add_unpressed_claim = scope:xjb_place
+  send_interface_message = { type = event_generic_neutral title = xjb_war_t desc = xjb_lands_d left_icon = scope:xjb_caller }
+ }
+ else = {
+  if = { limit = { NOT = { exists = scope:xjb_foe } scope:xjb_place = { xjb_bigcounty = yes } }
+   scope:xjb_place = { hunt_remove_sighting_effect = yes }
+  }
+  if = { limit = { NOT = { has_strong_hook = scope:xjb_caller } }
+   add_hook = { type = strong_favor_hook target = scope:xjb_caller years = 15 }
+  }
+  if = { limit = { exists = scope:xjb_foe } send_interface_message = { type = event_generic_neutral title = xjb_war_t desc = xjb_patron_d left_icon = scope:xjb_caller } }
+  else = { send_interface_message = { type = event_generic_neutral title = xjb_quelled_t desc = xjb_quelled_d left_icon = scope:xjb_caller } }
+ }
+}
+xjb_failure = {
+ if = { limit = { exists = scope:xjb_foe }
+  send_interface_message = { type = event_generic_neutral title = xjb_failure_t desc = xjb_failure_d left_icon = scope:xjb_caller }
+ }
+ else = { send_interface_message = { type = event_generic_neutral title = xjb_not_quelled_t desc = xjb_not_quelled_d left_icon = scope:xjb_caller } }
+}
+
+xjb_ruin_search = {
+ save_scope_as = xjb_leader
+ capital_county = { save_scope_as = xjb_place }
+ random_neighboring_and_across_water_realm_owner = { limit = { xjb_fellow = yes } save_scope_as = xjb_fellow }
+ if = { limit = { exists = scope:xjb_fellow }
+  if = { limit = { xjb_lock = no }
+   random_courtier = { limit = { xjb_keybearer = yes } save_scope_as = xjb_guide }
+  }
+  if = { limit = { xjb_ruin_live = yes }
+   add_character_flag = { flag = xjb_busy years = 10 }
+   trigger_event = { id = xjb.0051 }
+  }
+ }
+}
+xjb_close_entrance = {
+ add_character_flag = { flag = xjb_explored years = 30 }
+ scope:xjb_fellow = { add_character_flag = { flag = xjb_explored years = 30 } }
+ if = { limit = { scope:xjb_guide ?= { is_alive = yes } }
+  scope:xjb_guide = { random = { chance = 18 xjb_cut_flesh = yes } }
+ }
+}
+xjb_ruin_take = {
+ xj_init = yes xjb_stock = yes
+ change_variable = { name = xjb_rare add = $AMOUNT$ }
+ change_variable = { name = xj_leaf add = $AMOUNT$ }
+}
+xjb_ruin_split = {
+ if = { limit = { xjb_ruin_live = yes }
+  xjb_close_entrance = yes
+  xjb_ruin_take = { AMOUNT = 1 }
+  scope:xjb_fellow = {
+   xjb_ruin_take = { AMOUNT = 1 }
+   add_opinion = { target = scope:xjb_leader modifier = xjb_kept_word }
+  }
+ }
+}
+xjb_ruin_battle = {
+ if = { limit = { xjb_ruin_live = yes }
+  xjb_close_entrance = yes
+  scope:xjb_fellow = { save_scope_as = xjb_foe }
+  if = { limit = { scope:xjb_foe = { xjb_near_feud = yes } } set_relation_rival = scope:xjb_foe }
+  if = { limit = { var:xjq_watched ?= { xjb_able = yes } }
+   add_character_modifier = { modifier = xj_breached years = 5 }
+  }
+  xjb_duel = { KIND = 6 }
+ }
+}
+xjb_ruin_win = {
+ xjb_ruin_take = { AMOUNT = 2 }
+ send_interface_message = { type = event_generic_neutral title = xjb_sole_t desc = xjb_sole_d }
+}
+xjb_ruin_loss = {
+ scope:xjb_foe = { xjb_ruin_take = { AMOUNT = 2 } }
+ send_interface_message = { type = event_generic_neutral title = xjb_rout_t desc = xjb_rout_d }
+}
+
+xjb_offer_notice = {
+ if = { limit = { exists = scope:xjb_hirer NOT = { exists = scope:xjb_foe } }
+  send_interface_message = { type = event_generic_neutral title = xjb.0041.$OUTCOME$_t desc = xjb.0041.$OUTCOME$_d left_icon = scope:xjb_principal }
+ }
+ else_if = { limit = { exists = scope:xjb_hirer exists = scope:xjb_foe }
+  send_interface_message = { type = event_generic_neutral title = xjb.0044.$OUTCOME$_t desc = xjb.0044.$OUTCOME$_d left_icon = scope:xjb_principal }
+ }
+ else_if = { limit = { exists = scope:xjb_caller NOT = { exists = scope:xjb_foe } }
+  send_interface_message = { type = event_generic_neutral title = xjb.0045.$OUTCOME$_t desc = xjb.0045.$OUTCOME$_d left_icon = scope:xjb_principal }
+ }
+ else_if = { limit = { exists = scope:xjb_caller exists = scope:xjb_foe }
+  send_interface_message = { type = event_generic_neutral title = xjb.0046.$OUTCOME$_t desc = xjb.0046.$OUTCOME$_d left_icon = scope:xjb_principal }
+ }
+}
+xjb_post_accept = {
+ if = { limit = { $ELIGIBLE$ = yes  }
+  scope:$ISSUER$ = { save_scope_as = xjb_principal }
+  xjb_offer_work = yes
+ }
+}
+xjb_post_blade = {
+ if = { limit = { $ELIGIBLE$ = yes xjb_good_sword = yes var:xj_power >= 3 }
+  scope:$ISSUER$ = { save_scope_as = xjb_principal }
+  change_variable = { name = xj_power add = -3 } add_character_flag = { flag = xjb_first_blow days = 1 }
+  xjb_offer_work = yes
+ }
+}
+xjb_post_rush = {
+ if = { limit = { $ELIGIBLE$ = yes prowess >= 20 }
+  scope:$ISSUER$ = { save_scope_as = xjb_principal }
+  add_stress = 12 add_character_flag = { flag = xjb_first_blow days = 1 }
+  xjb_offer_work = yes
+ }
+}

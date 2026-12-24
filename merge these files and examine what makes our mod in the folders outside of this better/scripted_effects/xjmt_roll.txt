@@ -1,0 +1,23 @@
+﻿xjmt_resort = {
+ save_scope_as = xjmt_reader
+ clear_variable_list = xjmt_rows
+ if = { limit = { has_variable_list = xjmt_all }
+  every_in_list = { variable = xjmt_all limit = { xjmt_filter = yes }
+   scope:xjmt_reader = { add_to_variable_list = { name = xjmt_rows target = prev days = 30 } }
+  }
+ }
+}
+xjmt_roll = {
+ save_scope_as = xjmt_reader
+ clear_variable_list = xjmt_all clear_variable_list = xjmt_kin
+ var:xj8_preceptor ?= { xj8_kin_row = yes }
+ every_relation = { type = student limit = { var:xj8_preceptor ?= scope:xjmt_reader } xj8_kin_row = yes }
+ every_living_character = {
+  limit = { xj_is_monk = yes is_alive = yes }
+  scope:xjmt_reader = { add_to_variable_list = { name = xjmt_all target = prev days = 30 } }
+  if = { limit = { xjmt_house = yes }
+   xj8_kin_row = yes
+  }
+ }
+ xjmt_resort = yes
+}

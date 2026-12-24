@@ -1,0 +1,32 @@
+﻿xjq_ask_home = {
+ save_scope_as = xjq_junior
+ if = { limit = { var:xj_master ?= { xjq_ai_sponsor = yes } } var:xj_master = { xjq_support = yes } }
+ else_if = { limit = { father ?= { xjq_ai_sponsor = yes } } father = { xjq_support = yes } }
+ else_if = { limit = { mother ?= { xjq_ai_sponsor = yes } } mother = { xjq_support = yes } }
+ else_if = { limit = { employer ?= { xjq_ai_sponsor = yes } } employer = { xjq_support = yes } }
+}
+xjq_support = {
+ if = { limit = { scope:xjq_junior ?= { xjq_needs_grain = yes }
+   xjq_in_charge = { CHILD = scope:xjq_junior } xjq_afford = { CHILD = scope:xjq_junior }
+  }
+  if = { limit = { scope:xjq_junior = { has_trait = xj_r6 } }
+   change_variable = { name = xj_rice add = -6 }
+   if = { limit = { scope:xjq_junior = { is_female = yes dynasty ?= dynasty:xj_house_1 dynasty ?= { has_dynasty_modifier = xjjt_tuition } } } change_variable = { name = xj_rice add = 1 } }
+   scope:xjq_junior = { change_variable = { name = xj_rice add = 6 } add_character_flag = xjq_grain_once }
+   add_character_flag = { flag = xjq_paid_school years = 1 }
+  }
+  else = {
+   # 既有抄经八石、炼丹八石与筑基二十石，真本同道才能授。
+   change_variable = { name = xj_rice add = -36 }
+   if = { limit = { scope:xjq_junior = { is_female = yes dynasty ?= dynasty:xj_house_1 dynasty ?= { has_dynasty_modifier = xjjt_tuition } } } change_variable = { name = xj_rice add = 6 } }
+   change_variable = { name = xj_tuition add = -1 }
+   change_variable = { name = xj_clue add = -1 }
+   change_variable = { name = xj_drug add = -3 }
+   scope:xjq_junior = {
+    change_variable = { name = xj_rice add = 20 }
+    xj_copy_manual = yes xj_forge_pill = yes
+   }
+   add_character_flag = { flag = xjq_paid_school years = 8 }
+  }
+ }
+}

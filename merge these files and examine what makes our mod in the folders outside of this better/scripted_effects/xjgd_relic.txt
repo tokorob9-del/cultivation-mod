@@ -1,0 +1,177 @@
+﻿# 【推演补写】卷中数目是三个时点。33 道先归，余 36 中留倥海一处已有主，35 为尚未查明的上限。
+# 未查明可有主，不指空土。独立自证应身与金地旧迹分账，不可互相套取。
+xjgd_init = {
+ if = { limit = { NOT = { has_global_variable = xjgd_left } }
+  set_global_variable = { name = xjgd_left value = 35 }
+  set_global_variable = { name = xjgd_convent value = 33 }
+  title:c_xj_konghai = { set_variable = { name = xjgd_south value = 1 } }
+ }
+}
+xjgd_choose = {
+ if = { limit = { exists = scope:xjgd_place } clear_saved_scope = xjgd_place }
+ ordered_held_title = {
+  limit = { xjgd_old_ground = yes }
+  order_by = xjgd_priority max = 1 check_range_bounds = no
+  save_scope_as = xjgd_place
+ }
+}
+xjgd_hold = {
+ if = { limit = { xjgd_location = yes }
+  change_global_variable = { name = xjgd_left add = -1 }
+  capital_county = { set_variable = { name = xjgd_old value = 1 } }
+  if = { limit = { is_ai = no } send_interface_message = { type = event_generic_good title = xjgd_found_t desc = xjgd_found_d } }
+ }
+}
+xjgd_draw_up = {
+ if = { limit = { xjgd_location = yes }
+  change_global_variable = { name = xjgd_left add = -1 }
+  change_global_variable = { name = xjgd_convent add = 1 }
+ }
+}
+xjgd_follow = {
+ if = { limit = { xjgd_can_seek = yes }
+  change_variable = { name = xj_mercy add = -18 }
+  add_character_flag = { flag = xjgd_sought years = 6 }
+  random_list = {
+   35 = { modifier = { add = 20 xjgs_path = yes } xjgd_hold = yes }
+   65 = { modifier = { add = -20 xjgs_path = yes }
+    if = { limit = { xjgs_path = yes } xjgs_enter = yes add_trait_xp = { trait = xjgs_sutra value = 4 } }
+    else = { add_piety = 24 }
+    if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjgd_miss_t desc = xjgd_miss_d } }
+   }
+  }
+ }
+}
+xjgd_learn = {
+ if = { limit = { xjgd_study = yes }
+  scope:xjgd_place = {
+   set_variable = { name = xjgd_used value = 1 years = 8 }
+   set_variable = { name = xjgd_out value = 1 years = 6 }
+  }
+  set_variable = { name = xjmp_visited value = scope:xjgd_place }
+  if = { limit = { xjgs_path = yes }
+   xjgs_enter = yes xjgs_earn = yes
+   add_trait_xp = { trait = xjgs_sutra value = 6 }
+   add_character_flag = xjgs_seen xjgs_karma_less = yes
+  }
+  else = {
+   change_variable = { name = xj_mercy add = 16 }
+   change_variable = { name = xj_lamp add = 1 }
+   change_variable = { name = xj_karma add = 1 }
+  }
+ }
+}
+xjgd_cover = {
+ if = { limit = { xjgd_can_hide = yes }
+  change_variable = { name = xj_mercy add = -15 }
+  scope:xjgd_place = { remove_variable = xjgd_out }
+ }
+}
+xjgd_yield = {
+ if = { limit = { xjgd_mine = yes }
+  scope:xjgd_place = {
+   remove_variable = xjgd_old
+   if = { limit = { has_variable = xjgd_out } remove_variable = xjgd_out }
+   if = { limit = { has_variable = xjgd_used } remove_variable = xjgd_used }
+  }
+  change_global_variable = { name = xjgd_convent add = 1 }
+ }
+}
+xjgd_merge = {
+ if = { limit = { xjgd_join = yes }
+  xjgd_yield = yes
+  if = { limit = { xjfs_south = yes }
+   change_global_variable = { name = xjgd_convent add = -1 }
+   title:c_xj_konghai = { change_variable = { name = xjgd_south add = 1 } }
+  }
+  faith = {
+   set_variable = { name = xjfs_expanded value = 1 }
+   if = { limit = { has_variable = xjfs_silent } remove_variable = xjfs_silent }
+  }
+  add_character_flag = xj_land
+  if = { limit = { NOT = { has_trait = xj_temple_master } } add_trait = xj_temple_master }
+  add_piety = 60
+ }
+}
+xjgd_give = {
+ if = { limit = { xjgd_mine = yes }
+  xjgd_yield = yes
+  add_piety = 70
+  if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 25 } }
+ }
+}
+xjgd_challenge = {
+ if = { limit = { xjgd_open_door = yes scope:xjgd_taker ?= { this != prev xjgd_watching = yes NOT = { is_at_war_with = prev } } }
+  xjgd_choose = yes
+  if = { limit = { xjgd_survives = yes }
+   add_character_flag = { flag = xjgd_confronted days = 90 }
+   scope:xjgd_taker = {
+    change_variable = { name = xj_mercy add = -20 }
+    add_character_flag = { flag = xjgd_sent years = 6 }
+   }
+   trigger_event = { id = xjgd.0002 }
+  }
+ }
+}
+xjgd_fight = {
+ if = { limit = { xjgd_survives = yes }
+  random_list = {
+   30 = {
+    modifier = { add = 25 xjgs_path = yes }
+    modifier = { add = 20 has_trait_with_flag = xjmt_stage_4 }
+    modifier = { add = 10 learning >= 18 }
+    scope:xjgd_place = { remove_variable = xjgd_out }
+    add_character_flag = { flag = xjgd_spared years = 6 }
+    add_stress = 15
+    scope:xjgd_taker = {
+     add_prestige = -15
+     if = { limit = { is_ai = no } send_interface_message = { type = event_generic_bad title = xjgd_no_t desc = xjgd_no_d } }
+    }
+    if = { limit = { is_ai = no } send_interface_message = { type = event_generic_good title = xjgd_no_t desc = xjgd_cover_d } }
+   }
+   70 = {
+    modifier = { add = -25 xjgs_path = yes }
+    modifier = { add = -20 has_trait_with_flag = xjmt_stage_4 }
+    modifier = { add = -10 learning >= 18 }
+    xjgd_confiscate = yes
+    add_stress = 25 add_prestige = -35
+    if = { limit = { is_ai = no } send_interface_message = { type = event_generic_bad title = xjgd_lost_t desc = xjgd_lost_d } }
+   }
+  }
+ }
+}
+xjgd_confiscate = {
+ if = { limit = { xjgd_survives = yes }
+  xjgd_yield = yes
+  scope:xjgd_taker = {
+   change_variable = { name = xj_lamp add = 2 }
+   add_piety = 90
+   if = { limit = { is_ai = no } send_interface_message = { type = event_generic_good title = xjgd_lost_t desc = xjgd_took_d } }
+  }
+ }
+}
+xjgd_year = {
+ xjgd_init = yes
+ if = { limit = { xjgd_open_door = yes NOT = { has_character_flag = xjys_shown }
+    any_in_global_list = { variable = xjfs_masters xjgd_watching = yes is_ai = yes this != prev } }
+  random = { chance = 15
+   save_scope_as = xjgd_door
+   random_in_global_list = {
+    variable = xjfs_masters
+    limit = { xjgd_watching = yes is_ai = yes this != scope:xjgd_door }
+    save_scope_as = xjgd_taker
+   }
+   xjgd_challenge = yes
+  }
+ }
+ else_if = { limit = { is_ai = yes xjgd_manual = yes has_government = xj_abbey_government xjgs_safe = yes }
+  if = { limit = { xjgd_owner = yes }
+   xjgd_choose = yes
+   if = { limit = { xjgd_join = yes xjfs_room = no } xjgd_merge = yes }
+   else_if = { limit = { xjgd_study = yes } xjgd_learn = yes }
+  }
+  else_if = { limit = { var:xj_mercy >= 65 xjgd_can_seek = yes }
+   random = { chance = 3 xjgd_follow = yes }
+  }
+ }
+}

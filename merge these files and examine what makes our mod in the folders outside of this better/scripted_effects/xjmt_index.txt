@@ -1,0 +1,91 @@
+﻿xjmt_index = {
+ xjgd_init = yes save_scope_as = xjmt_reader
+ clear_variable_list = xjmt_arc_old
+ clear_variable_list = xjmt_arc_new
+ clear_variable_list = xjmt_arc_ground
+ clear_variable_list = xjmt_arc_relay
+ if = { limit = { has_variable = xjmt_lord_lotus } remove_variable = xjmt_lord_lotus }
+ set_variable = { name = xjmt_count_lotus value = 0 days = 30 }
+ if = { limit = { has_variable = xjmt_lord_precept } remove_variable = xjmt_lord_precept }
+ set_variable = { name = xjmt_count_precept value = 0 days = 30 }
+ if = { limit = { has_variable = xjmt_lord_wrath } remove_variable = xjmt_lord_wrath }
+ set_variable = { name = xjmt_count_wrath value = 0 days = 30 }
+ if = { limit = { has_variable = xjmt_lord_desire } remove_variable = xjmt_lord_desire }
+ set_variable = { name = xjmt_count_desire value = 0 days = 30 }
+ if = { limit = { has_variable = xjmt_lord_void } remove_variable = xjmt_lord_void }
+ set_variable = { name = xjmt_count_void value = 0 days = 30 }
+ if = { limit = { has_variable = xjmt_lord_mercy } remove_variable = xjmt_lord_mercy }
+ set_variable = { name = xjmt_count_mercy value = 0 days = 30 }
+ if = { limit = { has_variable = xjmt_lord_mu } remove_variable = xjmt_lord_mu }
+ set_variable = { name = xjmt_count_mu value = 0 days = 30 }
+ if = { limit = { has_variable = xjmt_lord_konghai } remove_variable = xjmt_lord_konghai }
+ set_variable = { name = xjmt_count_konghai value = 0 days = 30 }
+ every_living_character = {
+  limit = { is_alive = yes xj_is_monk = yes }
+  if = { limit = { xjgs_proven = yes }
+   if = { limit = { xjgs_path = yes }
+    scope:xjmt_reader = { add_to_variable_list = { name = xjmt_arc_old target = prev days = 30 } }
+   }
+   else = {
+    scope:xjmt_reader = { add_to_variable_list = { name = xjmt_arc_new target = prev days = 30 } }
+   }
+  }
+  if = { limit = { xjfs_leads = yes }
+   if = { limit = { faith = faith:xj_line_lotus }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_lotus value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_lotus add = 1 } } }
+   }
+   if = { limit = { faith = faith:xj_line_precept }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_precept value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_precept add = 1 } } }
+   }
+   if = { limit = { faith = faith:xj_line_wrath }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_wrath value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_wrath add = 1 } } }
+   }
+   if = { limit = { faith = faith:xj_line_desire }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_desire value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_desire add = 1 } } }
+   }
+   if = { limit = { faith = faith:xj_line_void }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_void value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_void add = 1 } } }
+   }
+   if = { limit = { faith = faith:xj_line_mercy }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_mercy value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_mercy add = 1 } } }
+   }
+   if = { limit = { faith = faith:xj_line_mu }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_mu value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_mu add = 1 } } }
+   }
+   if = { limit = { faith = faith:xj_line_konghai }
+    if = { limit = { has_trait = xjfs_form }
+     scope:xjmt_reader = { set_variable = { name = xjmt_lord_konghai value = prev days = 30 } }
+    }
+    else = { scope:xjmt_reader = { change_variable = { name = xjmt_count_konghai add = 1 } } }
+   }
+  }
+  if = { limit = { xj_is_monk = yes xjgs_proven = no var:xjmt_teacher ?= { is_alive = yes xjgs_proven = yes } }
+   scope:xjmt_reader = { add_to_variable_list = { name = xjmt_arc_relay target = prev days = 30 } }
+  }
+ }
+ every_county = {
+  limit = { has_variable = xjgd_old exists = holder OR = { xjmp_bound_ground = yes has_variable = xjgd_out holder ?= scope:xjmt_reader } }
+  scope:xjmt_reader = { add_to_variable_list = { name = xjmt_arc_ground target = prev days = 30 } }
+ }
+}

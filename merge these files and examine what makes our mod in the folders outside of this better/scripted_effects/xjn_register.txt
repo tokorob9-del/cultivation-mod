@@ -1,0 +1,1125 @@
+﻿# 绰号文本写进存档后不再动态求值。王号已见于正衔的，入册、易主时各校勘一次。
+xjn_wang_stamp = {
+ if = {
+  limit = { primary_title ?= title:d_xj_nanshun }
+  if = {
+   limit = { OR = { NOT = { has_character_flag = xjn_king_text } NOT = { has_nickname = nick_xj_1104 } } }
+   if = { limit = { has_any_nickname = yes } remove_nickname = yes }
+   give_nickname = nick_xj_1104
+   add_character_flag = xjn_king_text
+  }
+ }
+ else_if = {
+  limit = { OR = { has_character_flag = xjn_king_text NOT = { has_nickname = nick_xj_1104 } } }
+  if = { limit = { has_any_nickname = yes } remove_nickname = yes }
+  give_nickname = nick_xj_1104
+  remove_character_flag = xjn_king_text
+ }
+}
+xjn_stamp_1002 = {
+ set_variable = { name = xjn_no value = 1002 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1002 } } give_nickname = nick_xj_1002 }
+}
+xjn_stamp_1019 = {
+ set_variable = { name = xjn_no value = 1019 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1019 } } give_nickname = nick_xj_1019 }
+}
+xjn_stamp_1049 = {
+ set_variable = { name = xjn_no value = 1049 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1049 } } give_nickname = nick_xj_1049 }
+}
+xjn_stamp_1058 = {
+ set_variable = { name = xjn_no value = 1058 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1058 } } give_nickname = nick_xj_1058 }
+}
+xjn_stamp_1061 = {
+ set_variable = { name = xjn_no value = 1061 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1061 } } give_nickname = nick_xj_1061 }
+}
+xjn_stamp_1068 = {
+ set_variable = { name = xjn_no value = 1068 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1068 } } give_nickname = nick_xj_1068 }
+}
+xjn_stamp_1069 = {
+ set_variable = { name = xjn_no value = 1069 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1069 } } give_nickname = nick_xj_1069 }
+}
+xjn_stamp_1077 = {
+ set_variable = { name = xjn_no value = 1077 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1077 } } give_nickname = nick_xj_1077 }
+}
+xjn_stamp_1104 = {
+ set_variable = { name = xjn_no value = 1104 }
+ 
+ xjn_wang_stamp = yes
+}
+xjn_stamp_1204 = {
+ set_variable = { name = xjn_no value = 1204 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1204 } } give_nickname = nick_xj_1204 }
+}
+xjn_stamp_1503 = {
+ set_variable = { name = xjn_no value = 1503 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1503 } } give_nickname = nick_xj_1503 }
+}
+xjn_stamp_1504 = {
+ set_variable = { name = xjn_no value = 1504 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1504 } } give_nickname = nick_xj_1504 }
+}
+xjn_stamp_1507 = {
+ set_variable = { name = xjn_no value = 1507 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1507 } } give_nickname = nick_xj_1507 }
+}
+xjn_stamp_1854 = {
+ set_variable = { name = xjn_no value = 1854 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1854 } } give_nickname = nick_xj_1854 }
+}
+xjn_stamp_1855 = {
+ set_variable = { name = xjn_no value = 1855 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1855 } } give_nickname = nick_xj_1855 }
+}
+xjn_stamp_211 = {
+ set_variable = { name = xjn_no value = 211 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_211 } } give_nickname = nick_xjn_211 }
+}
+xjn_stamp_1059 = {
+ set_variable = { name = xjn_no value = 1059 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_1059 } } give_nickname = nick_xjn_1059 }
+}
+xjn_stamp_801 = {
+ set_variable = { name = xjn_no value = 801 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_801 } } give_nickname = nick_xj_801 }
+}
+xjn_stamp_1076 = {
+ set_variable = { name = xjn_no value = 1076 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xj_1076 } } give_nickname = nick_xj_1076 }
+}
+xjn_stamp_1202 = {
+ set_variable = { name = xjn_no value = 1202 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_1202 } } give_nickname = nick_xjn_1202 }
+}
+xjn_stamp_1510 = {
+ set_variable = { name = xjn_no value = 1510 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_1510 } } give_nickname = nick_xjn_1510 }
+}
+xjn_stamp_1605 = {
+ set_variable = { name = xjn_no value = 1605 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_1605 } } give_nickname = nick_xjn_1605 }
+}
+xjn_stamp_1608 = {
+ set_variable = { name = xjn_no value = 1608 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_1608 } } give_nickname = nick_xjn_1608 }
+}
+xjn_stamp_2 = {
+ set_variable = { name = xjn_no value = 2 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_2 } } give_nickname = nick_xjn_2 }
+}
+xjn_stamp_5 = {
+ set_variable = { name = xjn_no value = 5 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_5 } } give_nickname = nick_xjn_5 }
+}
+xjn_stamp_502 = {
+ set_variable = { name = xjn_no value = 502 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_502 } } give_nickname = nick_xjn_502 }
+}
+xjn_stamp_10001 = {
+ set_variable = { name = xjn_no value = 10001 }
+ set_global_variable = { name = xjn_holder_10001 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10001 } } give_nickname = nick_xjn_10001 }
+}
+xjn_stamp_10002 = {
+ set_variable = { name = xjn_no value = 10002 }
+ set_global_variable = { name = xjn_holder_10002 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10002 } } give_nickname = nick_xjn_10002 }
+}
+xjn_stamp_10003 = {
+ set_variable = { name = xjn_no value = 10003 }
+ set_global_variable = { name = xjn_holder_10003 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10003 } } give_nickname = nick_xjn_10003 }
+}
+xjn_stamp_10004 = {
+ set_variable = { name = xjn_no value = 10004 }
+ set_global_variable = { name = xjn_holder_10004 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10004 } } give_nickname = nick_xjn_10004 }
+}
+xjn_stamp_10005 = {
+ set_variable = { name = xjn_no value = 10005 }
+ set_global_variable = { name = xjn_holder_10005 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10005 } } give_nickname = nick_xjn_10005 }
+}
+xjn_stamp_10006 = {
+ set_variable = { name = xjn_no value = 10006 }
+ set_global_variable = { name = xjn_holder_10006 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10006 } } give_nickname = nick_xjn_10006 }
+}
+xjn_stamp_10007 = {
+ set_variable = { name = xjn_no value = 10007 }
+ set_global_variable = { name = xjn_holder_10007 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10007 } } give_nickname = nick_xjn_10007 }
+}
+xjn_stamp_10008 = {
+ set_variable = { name = xjn_no value = 10008 }
+ set_global_variable = { name = xjn_holder_10008 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10008 } } give_nickname = nick_xjn_10008 }
+}
+xjn_stamp_10009 = {
+ set_variable = { name = xjn_no value = 10009 }
+ set_global_variable = { name = xjn_holder_10009 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10009 } } give_nickname = nick_xjn_10009 }
+}
+xjn_stamp_10101 = {
+ set_variable = { name = xjn_no value = 10101 }
+ set_global_variable = { name = xjn_holder_10101 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10101 } } give_nickname = nick_xjn_10101 }
+}
+xjn_stamp_10102 = {
+ set_variable = { name = xjn_no value = 10102 }
+ set_global_variable = { name = xjn_holder_10102 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10102 } } give_nickname = nick_xjn_10102 }
+}
+xjn_stamp_10103 = {
+ set_variable = { name = xjn_no value = 10103 }
+ set_global_variable = { name = xjn_holder_10103 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10103 } } give_nickname = nick_xjn_10103 }
+}
+xjn_stamp_10104 = {
+ set_variable = { name = xjn_no value = 10104 }
+ set_global_variable = { name = xjn_holder_10104 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10104 } } give_nickname = nick_xjn_10104 }
+}
+xjn_stamp_10105 = {
+ set_variable = { name = xjn_no value = 10105 }
+ set_global_variable = { name = xjn_holder_10105 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10105 } } give_nickname = nick_xjn_10105 }
+}
+xjn_stamp_10106 = {
+ set_variable = { name = xjn_no value = 10106 }
+ set_global_variable = { name = xjn_holder_10106 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10106 } } give_nickname = nick_xjn_10106 }
+}
+xjn_stamp_10107 = {
+ set_variable = { name = xjn_no value = 10107 }
+ set_global_variable = { name = xjn_holder_10107 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10107 } } give_nickname = nick_xjn_10107 }
+}
+xjn_stamp_10108 = {
+ set_variable = { name = xjn_no value = 10108 }
+ set_global_variable = { name = xjn_holder_10108 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10108 } } give_nickname = nick_xjn_10108 }
+}
+xjn_stamp_10109 = {
+ set_variable = { name = xjn_no value = 10109 }
+ set_global_variable = { name = xjn_holder_10109 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10109 } } give_nickname = nick_xjn_10109 }
+}
+xjn_stamp_10201 = {
+ set_variable = { name = xjn_no value = 10201 }
+ set_global_variable = { name = xjn_holder_10201 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10201 } } give_nickname = nick_xjn_10201 }
+}
+xjn_stamp_10202 = {
+ set_variable = { name = xjn_no value = 10202 }
+ set_global_variable = { name = xjn_holder_10202 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10202 } } give_nickname = nick_xjn_10202 }
+}
+xjn_stamp_10203 = {
+ set_variable = { name = xjn_no value = 10203 }
+ set_global_variable = { name = xjn_holder_10203 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10203 } } give_nickname = nick_xjn_10203 }
+}
+xjn_stamp_10204 = {
+ set_variable = { name = xjn_no value = 10204 }
+ set_global_variable = { name = xjn_holder_10204 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10204 } } give_nickname = nick_xjn_10204 }
+}
+xjn_stamp_10205 = {
+ set_variable = { name = xjn_no value = 10205 }
+ set_global_variable = { name = xjn_holder_10205 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10205 } } give_nickname = nick_xjn_10205 }
+}
+xjn_stamp_10206 = {
+ set_variable = { name = xjn_no value = 10206 }
+ set_global_variable = { name = xjn_holder_10206 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10206 } } give_nickname = nick_xjn_10206 }
+}
+xjn_stamp_10207 = {
+ set_variable = { name = xjn_no value = 10207 }
+ set_global_variable = { name = xjn_holder_10207 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10207 } } give_nickname = nick_xjn_10207 }
+}
+xjn_stamp_10208 = {
+ set_variable = { name = xjn_no value = 10208 }
+ set_global_variable = { name = xjn_holder_10208 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10208 } } give_nickname = nick_xjn_10208 }
+}
+xjn_stamp_10209 = {
+ set_variable = { name = xjn_no value = 10209 }
+ set_global_variable = { name = xjn_holder_10209 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10209 } } give_nickname = nick_xjn_10209 }
+}
+xjn_stamp_10210 = {
+ set_variable = { name = xjn_no value = 10210 }
+ set_global_variable = { name = xjn_holder_10210 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10210 } } give_nickname = nick_xjn_10210 }
+}
+xjn_stamp_10211 = {
+ set_variable = { name = xjn_no value = 10211 }
+ set_global_variable = { name = xjn_holder_10211 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10211 } } give_nickname = nick_xjn_10211 }
+}
+xjn_stamp_10212 = {
+ set_variable = { name = xjn_no value = 10212 }
+ set_global_variable = { name = xjn_holder_10212 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10212 } } give_nickname = nick_xjn_10212 }
+}
+xjn_stamp_10301 = {
+ set_variable = { name = xjn_no value = 10301 }
+ set_global_variable = { name = xjn_holder_10301 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10301 } } give_nickname = nick_xjn_10301 }
+}
+xjn_stamp_10302 = {
+ set_variable = { name = xjn_no value = 10302 }
+ set_global_variable = { name = xjn_holder_10302 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10302 } } give_nickname = nick_xjn_10302 }
+}
+xjn_stamp_10303 = {
+ set_variable = { name = xjn_no value = 10303 }
+ set_global_variable = { name = xjn_holder_10303 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10303 } } give_nickname = nick_xjn_10303 }
+}
+xjn_stamp_10304 = {
+ set_variable = { name = xjn_no value = 10304 }
+ set_global_variable = { name = xjn_holder_10304 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10304 } } give_nickname = nick_xjn_10304 }
+}
+xjn_stamp_10305 = {
+ set_variable = { name = xjn_no value = 10305 }
+ set_global_variable = { name = xjn_holder_10305 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10305 } } give_nickname = nick_xjn_10305 }
+}
+xjn_stamp_10306 = {
+ set_variable = { name = xjn_no value = 10306 }
+ set_global_variable = { name = xjn_holder_10306 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10306 } } give_nickname = nick_xjn_10306 }
+}
+xjn_stamp_10307 = {
+ set_variable = { name = xjn_no value = 10307 }
+ set_global_variable = { name = xjn_holder_10307 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10307 } } give_nickname = nick_xjn_10307 }
+}
+xjn_stamp_10308 = {
+ set_variable = { name = xjn_no value = 10308 }
+ set_global_variable = { name = xjn_holder_10308 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10308 } } give_nickname = nick_xjn_10308 }
+}
+xjn_stamp_10309 = {
+ set_variable = { name = xjn_no value = 10309 }
+ set_global_variable = { name = xjn_holder_10309 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10309 } } give_nickname = nick_xjn_10309 }
+}
+xjn_stamp_10310 = {
+ set_variable = { name = xjn_no value = 10310 }
+ set_global_variable = { name = xjn_holder_10310 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10310 } } give_nickname = nick_xjn_10310 }
+}
+xjn_stamp_10311 = {
+ set_variable = { name = xjn_no value = 10311 }
+ set_global_variable = { name = xjn_holder_10311 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10311 } } give_nickname = nick_xjn_10311 }
+}
+xjn_stamp_10312 = {
+ set_variable = { name = xjn_no value = 10312 }
+ set_global_variable = { name = xjn_holder_10312 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10312 } } give_nickname = nick_xjn_10312 }
+}
+xjn_stamp_10401 = {
+ set_variable = { name = xjn_no value = 10401 }
+ set_global_variable = { name = xjn_holder_10401 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10401 } } give_nickname = nick_xjn_10401 }
+}
+xjn_stamp_10402 = {
+ set_variable = { name = xjn_no value = 10402 }
+ set_global_variable = { name = xjn_holder_10402 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10402 } } give_nickname = nick_xjn_10402 }
+}
+xjn_stamp_10403 = {
+ set_variable = { name = xjn_no value = 10403 }
+ set_global_variable = { name = xjn_holder_10403 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10403 } } give_nickname = nick_xjn_10403 }
+}
+xjn_stamp_10404 = {
+ set_variable = { name = xjn_no value = 10404 }
+ set_global_variable = { name = xjn_holder_10404 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10404 } } give_nickname = nick_xjn_10404 }
+}
+xjn_stamp_10405 = {
+ set_variable = { name = xjn_no value = 10405 }
+ set_global_variable = { name = xjn_holder_10405 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10405 } } give_nickname = nick_xjn_10405 }
+}
+xjn_stamp_10406 = {
+ set_variable = { name = xjn_no value = 10406 }
+ set_global_variable = { name = xjn_holder_10406 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10406 } } give_nickname = nick_xjn_10406 }
+}
+xjn_stamp_10407 = {
+ set_variable = { name = xjn_no value = 10407 }
+ set_global_variable = { name = xjn_holder_10407 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10407 } } give_nickname = nick_xjn_10407 }
+}
+xjn_stamp_10408 = {
+ set_variable = { name = xjn_no value = 10408 }
+ set_global_variable = { name = xjn_holder_10408 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10408 } } give_nickname = nick_xjn_10408 }
+}
+xjn_stamp_10409 = {
+ set_variable = { name = xjn_no value = 10409 }
+ set_global_variable = { name = xjn_holder_10409 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10409 } } give_nickname = nick_xjn_10409 }
+}
+xjn_stamp_10410 = {
+ set_variable = { name = xjn_no value = 10410 }
+ set_global_variable = { name = xjn_holder_10410 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10410 } } give_nickname = nick_xjn_10410 }
+}
+xjn_stamp_10411 = {
+ set_variable = { name = xjn_no value = 10411 }
+ set_global_variable = { name = xjn_holder_10411 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10411 } } give_nickname = nick_xjn_10411 }
+}
+xjn_stamp_10412 = {
+ set_variable = { name = xjn_no value = 10412 }
+ set_global_variable = { name = xjn_holder_10412 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10412 } } give_nickname = nick_xjn_10412 }
+}
+xjn_stamp_10501 = {
+ set_variable = { name = xjn_no value = 10501 }
+ set_global_variable = { name = xjn_holder_10501 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10501 } } give_nickname = nick_xjn_10501 }
+}
+xjn_stamp_10502 = {
+ set_variable = { name = xjn_no value = 10502 }
+ set_global_variable = { name = xjn_holder_10502 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10502 } } give_nickname = nick_xjn_10502 }
+}
+xjn_stamp_10503 = {
+ set_variable = { name = xjn_no value = 10503 }
+ set_global_variable = { name = xjn_holder_10503 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10503 } } give_nickname = nick_xjn_10503 }
+}
+xjn_stamp_10504 = {
+ set_variable = { name = xjn_no value = 10504 }
+ set_global_variable = { name = xjn_holder_10504 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10504 } } give_nickname = nick_xjn_10504 }
+}
+xjn_stamp_10505 = {
+ set_variable = { name = xjn_no value = 10505 }
+ set_global_variable = { name = xjn_holder_10505 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10505 } } give_nickname = nick_xjn_10505 }
+}
+xjn_stamp_10506 = {
+ set_variable = { name = xjn_no value = 10506 }
+ set_global_variable = { name = xjn_holder_10506 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10506 } } give_nickname = nick_xjn_10506 }
+}
+xjn_stamp_10507 = {
+ set_variable = { name = xjn_no value = 10507 }
+ set_global_variable = { name = xjn_holder_10507 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10507 } } give_nickname = nick_xjn_10507 }
+}
+xjn_stamp_10508 = {
+ set_variable = { name = xjn_no value = 10508 }
+ set_global_variable = { name = xjn_holder_10508 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10508 } } give_nickname = nick_xjn_10508 }
+}
+xjn_stamp_10509 = {
+ set_variable = { name = xjn_no value = 10509 }
+ set_global_variable = { name = xjn_holder_10509 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10509 } } give_nickname = nick_xjn_10509 }
+}
+xjn_stamp_10601 = {
+ set_variable = { name = xjn_no value = 10601 }
+ set_global_variable = { name = xjn_holder_10601 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10601 } } give_nickname = nick_xjn_10601 }
+}
+xjn_stamp_10602 = {
+ set_variable = { name = xjn_no value = 10602 }
+ set_global_variable = { name = xjn_holder_10602 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10602 } } give_nickname = nick_xjn_10602 }
+}
+xjn_stamp_10603 = {
+ set_variable = { name = xjn_no value = 10603 }
+ set_global_variable = { name = xjn_holder_10603 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10603 } } give_nickname = nick_xjn_10603 }
+}
+xjn_stamp_10604 = {
+ set_variable = { name = xjn_no value = 10604 }
+ set_global_variable = { name = xjn_holder_10604 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10604 } } give_nickname = nick_xjn_10604 }
+}
+xjn_stamp_10605 = {
+ set_variable = { name = xjn_no value = 10605 }
+ set_global_variable = { name = xjn_holder_10605 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10605 } } give_nickname = nick_xjn_10605 }
+}
+xjn_stamp_10606 = {
+ set_variable = { name = xjn_no value = 10606 }
+ set_global_variable = { name = xjn_holder_10606 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10606 } } give_nickname = nick_xjn_10606 }
+}
+xjn_stamp_10607 = {
+ set_variable = { name = xjn_no value = 10607 }
+ set_global_variable = { name = xjn_holder_10607 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10607 } } give_nickname = nick_xjn_10607 }
+}
+xjn_stamp_10608 = {
+ set_variable = { name = xjn_no value = 10608 }
+ set_global_variable = { name = xjn_holder_10608 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10608 } } give_nickname = nick_xjn_10608 }
+}
+xjn_stamp_10609 = {
+ set_variable = { name = xjn_no value = 10609 }
+ set_global_variable = { name = xjn_holder_10609 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10609 } } give_nickname = nick_xjn_10609 }
+}
+xjn_stamp_10701 = {
+ set_variable = { name = xjn_no value = 10701 }
+ set_global_variable = { name = xjn_holder_10701 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10701 } } give_nickname = nick_xjn_10701 }
+}
+xjn_stamp_10702 = {
+ set_variable = { name = xjn_no value = 10702 }
+ set_global_variable = { name = xjn_holder_10702 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10702 } } give_nickname = nick_xjn_10702 }
+}
+xjn_stamp_10703 = {
+ set_variable = { name = xjn_no value = 10703 }
+ set_global_variable = { name = xjn_holder_10703 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10703 } } give_nickname = nick_xjn_10703 }
+}
+xjn_stamp_10704 = {
+ set_variable = { name = xjn_no value = 10704 }
+ set_global_variable = { name = xjn_holder_10704 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10704 } } give_nickname = nick_xjn_10704 }
+}
+xjn_stamp_10705 = {
+ set_variable = { name = xjn_no value = 10705 }
+ set_global_variable = { name = xjn_holder_10705 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10705 } } give_nickname = nick_xjn_10705 }
+}
+xjn_stamp_10706 = {
+ set_variable = { name = xjn_no value = 10706 }
+ set_global_variable = { name = xjn_holder_10706 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10706 } } give_nickname = nick_xjn_10706 }
+}
+xjn_stamp_10707 = {
+ set_variable = { name = xjn_no value = 10707 }
+ set_global_variable = { name = xjn_holder_10707 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10707 } } give_nickname = nick_xjn_10707 }
+}
+xjn_stamp_10708 = {
+ set_variable = { name = xjn_no value = 10708 }
+ set_global_variable = { name = xjn_holder_10708 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10708 } } give_nickname = nick_xjn_10708 }
+}
+xjn_stamp_10709 = {
+ set_variable = { name = xjn_no value = 10709 }
+ set_global_variable = { name = xjn_holder_10709 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10709 } } give_nickname = nick_xjn_10709 }
+}
+xjn_stamp_10710 = {
+ set_variable = { name = xjn_no value = 10710 }
+ set_global_variable = { name = xjn_holder_10710 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10710 } } give_nickname = nick_xjn_10710 }
+}
+xjn_stamp_10711 = {
+ set_variable = { name = xjn_no value = 10711 }
+ set_global_variable = { name = xjn_holder_10711 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10711 } } give_nickname = nick_xjn_10711 }
+}
+xjn_stamp_10712 = {
+ set_variable = { name = xjn_no value = 10712 }
+ set_global_variable = { name = xjn_holder_10712 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10712 } } give_nickname = nick_xjn_10712 }
+}
+xjn_stamp_10713 = {
+ set_variable = { name = xjn_no value = 10713 }
+ set_global_variable = { name = xjn_holder_10713 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10713 } } give_nickname = nick_xjn_10713 }
+}
+xjn_stamp_10714 = {
+ set_variable = { name = xjn_no value = 10714 }
+ set_global_variable = { name = xjn_holder_10714 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10714 } } give_nickname = nick_xjn_10714 }
+}
+xjn_stamp_10715 = {
+ set_variable = { name = xjn_no value = 10715 }
+ set_global_variable = { name = xjn_holder_10715 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10715 } } give_nickname = nick_xjn_10715 }
+}
+xjn_stamp_10716 = {
+ set_variable = { name = xjn_no value = 10716 }
+ set_global_variable = { name = xjn_holder_10716 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10716 } } give_nickname = nick_xjn_10716 }
+}
+xjn_stamp_10717 = {
+ set_variable = { name = xjn_no value = 10717 }
+ set_global_variable = { name = xjn_holder_10717 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10717 } } give_nickname = nick_xjn_10717 }
+}
+xjn_stamp_10718 = {
+ set_variable = { name = xjn_no value = 10718 }
+ set_global_variable = { name = xjn_holder_10718 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10718 } } give_nickname = nick_xjn_10718 }
+}
+xjn_stamp_10719 = {
+ set_variable = { name = xjn_no value = 10719 }
+ set_global_variable = { name = xjn_holder_10719 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10719 } } give_nickname = nick_xjn_10719 }
+}
+xjn_stamp_10720 = {
+ set_variable = { name = xjn_no value = 10720 }
+ set_global_variable = { name = xjn_holder_10720 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10720 } } give_nickname = nick_xjn_10720 }
+}
+xjn_stamp_10721 = {
+ set_variable = { name = xjn_no value = 10721 }
+ set_global_variable = { name = xjn_holder_10721 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10721 } } give_nickname = nick_xjn_10721 }
+}
+xjn_stamp_10722 = {
+ set_variable = { name = xjn_no value = 10722 }
+ set_global_variable = { name = xjn_holder_10722 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10722 } } give_nickname = nick_xjn_10722 }
+}
+xjn_stamp_10723 = {
+ set_variable = { name = xjn_no value = 10723 }
+ set_global_variable = { name = xjn_holder_10723 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10723 } } give_nickname = nick_xjn_10723 }
+}
+xjn_stamp_10724 = {
+ set_variable = { name = xjn_no value = 10724 }
+ set_global_variable = { name = xjn_holder_10724 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10724 } } give_nickname = nick_xjn_10724 }
+}
+xjn_stamp_10725 = {
+ set_variable = { name = xjn_no value = 10725 }
+ set_global_variable = { name = xjn_holder_10725 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10725 } } give_nickname = nick_xjn_10725 }
+}
+xjn_stamp_10726 = {
+ set_variable = { name = xjn_no value = 10726 }
+ set_global_variable = { name = xjn_holder_10726 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10726 } } give_nickname = nick_xjn_10726 }
+}
+xjn_stamp_10727 = {
+ set_variable = { name = xjn_no value = 10727 }
+ set_global_variable = { name = xjn_holder_10727 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10727 } } give_nickname = nick_xjn_10727 }
+}
+xjn_stamp_10728 = {
+ set_variable = { name = xjn_no value = 10728 }
+ set_global_variable = { name = xjn_holder_10728 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10728 } } give_nickname = nick_xjn_10728 }
+}
+xjn_stamp_10729 = {
+ set_variable = { name = xjn_no value = 10729 }
+ set_global_variable = { name = xjn_holder_10729 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10729 } } give_nickname = nick_xjn_10729 }
+}
+xjn_stamp_10730 = {
+ set_variable = { name = xjn_no value = 10730 }
+ set_global_variable = { name = xjn_holder_10730 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10730 } } give_nickname = nick_xjn_10730 }
+}
+xjn_stamp_10801 = {
+ set_variable = { name = xjn_no value = 10801 }
+ set_global_variable = { name = xjn_holder_10801 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10801 } } give_nickname = nick_xjn_10801 }
+}
+xjn_stamp_10802 = {
+ set_variable = { name = xjn_no value = 10802 }
+ set_global_variable = { name = xjn_holder_10802 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10802 } } give_nickname = nick_xjn_10802 }
+}
+xjn_stamp_10803 = {
+ set_variable = { name = xjn_no value = 10803 }
+ set_global_variable = { name = xjn_holder_10803 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10803 } } give_nickname = nick_xjn_10803 }
+}
+xjn_stamp_10804 = {
+ set_variable = { name = xjn_no value = 10804 }
+ set_global_variable = { name = xjn_holder_10804 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10804 } } give_nickname = nick_xjn_10804 }
+}
+xjn_stamp_10805 = {
+ set_variable = { name = xjn_no value = 10805 }
+ set_global_variable = { name = xjn_holder_10805 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10805 } } give_nickname = nick_xjn_10805 }
+}
+xjn_stamp_10806 = {
+ set_variable = { name = xjn_no value = 10806 }
+ set_global_variable = { name = xjn_holder_10806 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10806 } } give_nickname = nick_xjn_10806 }
+}
+xjn_stamp_10807 = {
+ set_variable = { name = xjn_no value = 10807 }
+ set_global_variable = { name = xjn_holder_10807 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10807 } } give_nickname = nick_xjn_10807 }
+}
+xjn_stamp_10808 = {
+ set_variable = { name = xjn_no value = 10808 }
+ set_global_variable = { name = xjn_holder_10808 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10808 } } give_nickname = nick_xjn_10808 }
+}
+xjn_stamp_10809 = {
+ set_variable = { name = xjn_no value = 10809 }
+ set_global_variable = { name = xjn_holder_10809 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10809 } } give_nickname = nick_xjn_10809 }
+}
+xjn_stamp_10901 = {
+ set_variable = { name = xjn_no value = 10901 }
+ set_global_variable = { name = xjn_holder_10901 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10901 } } give_nickname = nick_xjn_10901 }
+}
+xjn_stamp_10902 = {
+ set_variable = { name = xjn_no value = 10902 }
+ set_global_variable = { name = xjn_holder_10902 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10902 } } give_nickname = nick_xjn_10902 }
+}
+xjn_stamp_10903 = {
+ set_variable = { name = xjn_no value = 10903 }
+ set_global_variable = { name = xjn_holder_10903 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10903 } } give_nickname = nick_xjn_10903 }
+}
+xjn_stamp_10904 = {
+ set_variable = { name = xjn_no value = 10904 }
+ set_global_variable = { name = xjn_holder_10904 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10904 } } give_nickname = nick_xjn_10904 }
+}
+xjn_stamp_10905 = {
+ set_variable = { name = xjn_no value = 10905 }
+ set_global_variable = { name = xjn_holder_10905 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10905 } } give_nickname = nick_xjn_10905 }
+}
+xjn_stamp_10906 = {
+ set_variable = { name = xjn_no value = 10906 }
+ set_global_variable = { name = xjn_holder_10906 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10906 } } give_nickname = nick_xjn_10906 }
+}
+xjn_stamp_10907 = {
+ set_variable = { name = xjn_no value = 10907 }
+ set_global_variable = { name = xjn_holder_10907 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10907 } } give_nickname = nick_xjn_10907 }
+}
+xjn_stamp_10908 = {
+ set_variable = { name = xjn_no value = 10908 }
+ set_global_variable = { name = xjn_holder_10908 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10908 } } give_nickname = nick_xjn_10908 }
+}
+xjn_stamp_10909 = {
+ set_variable = { name = xjn_no value = 10909 }
+ set_global_variable = { name = xjn_holder_10909 value = this }
+ if = { limit = { NOT = { has_nickname = nick_xjn_10909 } } give_nickname = nick_xjn_10909 }
+}
+xjn_stamp_31005 = {
+ set_variable = { name = xjn_no value = 31005 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31005 } } give_nickname = nick_xjn_31005 }
+}
+xjn_stamp_31006 = {
+ set_variable = { name = xjn_no value = 31006 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31006 } } give_nickname = nick_xjn_31006 }
+}
+xjn_stamp_31021 = {
+ set_variable = { name = xjn_no value = 31021 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31021 } } give_nickname = nick_xjn_31021 }
+}
+xjn_stamp_31307 = {
+ set_variable = { name = xjn_no value = 31307 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31307 } } give_nickname = nick_xjn_31307 }
+}
+xjn_stamp_31309 = {
+ set_variable = { name = xjn_no value = 31309 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31309 } } give_nickname = nick_xjn_31309 }
+}
+xjn_stamp_31376 = {
+ set_variable = { name = xjn_no value = 31376 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31376 } } give_nickname = nick_xjn_31376 }
+}
+xjn_stamp_31502 = {
+ set_variable = { name = xjn_no value = 31502 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31502 } } give_nickname = nick_xjn_31502 }
+}
+xjn_stamp_31801 = {
+ set_variable = { name = xjn_no value = 31801 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31801 } } give_nickname = nick_xjn_31801 }
+}
+xjn_stamp_31807 = {
+ set_variable = { name = xjn_no value = 31807 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31807 } } give_nickname = nick_xjn_31807 }
+}
+xjn_stamp_31808 = {
+ set_variable = { name = xjn_no value = 31808 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31808 } } give_nickname = nick_xjn_31808 }
+}
+xjn_stamp_31809 = {
+ set_variable = { name = xjn_no value = 31809 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31809 } } give_nickname = nick_xjn_31809 }
+}
+xjn_stamp_31814 = {
+ set_variable = { name = xjn_no value = 31814 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31814 } } give_nickname = nick_xjn_31814 }
+}
+xjn_stamp_31817 = {
+ set_variable = { name = xjn_no value = 31817 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31817 } } give_nickname = nick_xjn_31817 }
+}
+xjn_stamp_31822 = {
+ set_variable = { name = xjn_no value = 31822 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31822 } } give_nickname = nick_xjn_31822 }
+}
+xjn_stamp_31825 = {
+ set_variable = { name = xjn_no value = 31825 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31825 } } give_nickname = nick_xjn_31825 }
+}
+xjn_stamp_31827 = {
+ set_variable = { name = xjn_no value = 31827 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31827 } } give_nickname = nick_xjn_31827 }
+}
+xjn_stamp_31830 = {
+ set_variable = { name = xjn_no value = 31830 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31830 } } give_nickname = nick_xjn_31830 }
+}
+xjn_stamp_31848 = {
+ set_variable = { name = xjn_no value = 31848 }
+ 
+ if = { limit = { NOT = { has_nickname = nick_xjn_31848 } } give_nickname = nick_xjn_31848 }
+}
+
+xjn_restore = {
+ if = { limit = { var:xjn_no ?= 1002 } if = { limit = { NOT = { has_nickname = nick_xj_1002 } } give_nickname = nick_xj_1002 } }
+ else_if = { limit = { var:xjn_no ?= 1019 } if = { limit = { NOT = { has_nickname = nick_xj_1019 } } give_nickname = nick_xj_1019 } }
+ else_if = { limit = { var:xjn_no ?= 1049 } if = { limit = { NOT = { has_nickname = nick_xj_1049 } } give_nickname = nick_xj_1049 } }
+ else_if = { limit = { var:xjn_no ?= 1058 } if = { limit = { NOT = { has_nickname = nick_xj_1058 } } give_nickname = nick_xj_1058 } }
+ else_if = { limit = { var:xjn_no ?= 1061 } if = { limit = { NOT = { has_nickname = nick_xj_1061 } } give_nickname = nick_xj_1061 } }
+ else_if = { limit = { var:xjn_no ?= 96001 } if = { limit = { NOT = { has_nickname = nick_xjj_qiuhu } } give_nickname = nick_xjj_qiuhu } }
+ else_if = { limit = { var:xjn_no ?= 96003 } if = { limit = { NOT = { has_nickname = nick_xjjt_foshen } } give_nickname = nick_xjjt_foshen } }
+ else_if = { limit = { var:xjn_no ?= 96002 } if = { limit = { NOT = { has_nickname = nick_xjjt_daoren } } give_nickname = nick_xjjt_daoren } }
+ else_if = { limit = { var:xjn_no ?= 1068 } if = { limit = { NOT = { has_nickname = nick_xj_1068 } } give_nickname = nick_xj_1068 } }
+ else_if = { limit = { var:xjn_no ?= 1069 } if = { limit = { NOT = { has_nickname = nick_xj_1069 } } give_nickname = nick_xj_1069 } }
+ else_if = { limit = { var:xjn_no ?= 1077 } if = { limit = { NOT = { has_nickname = nick_xj_1077 } } give_nickname = nick_xj_1077 } }
+ else_if = { limit = { var:xjn_no ?= 1104 } xjn_wang_stamp = yes }
+ else_if = { limit = { var:xjn_no ?= 1204 } if = { limit = { NOT = { has_nickname = nick_xj_1204 } } give_nickname = nick_xj_1204 } }
+ else_if = { limit = { var:xjn_no ?= 1503 } if = { limit = { NOT = { has_nickname = nick_xj_1503 } } give_nickname = nick_xj_1503 } }
+ else_if = { limit = { var:xjn_no ?= 1504 } if = { limit = { NOT = { has_nickname = nick_xj_1504 } } give_nickname = nick_xj_1504 } }
+ else_if = { limit = { var:xjn_no ?= 1507 } if = { limit = { NOT = { has_nickname = nick_xj_1507 } } give_nickname = nick_xj_1507 } }
+ else_if = { limit = { var:xjn_no ?= 1854 } if = { limit = { NOT = { has_nickname = nick_xj_1854 } } give_nickname = nick_xj_1854 } }
+ else_if = { limit = { var:xjn_no ?= 1855 } if = { limit = { NOT = { has_nickname = nick_xj_1855 } } give_nickname = nick_xj_1855 } }
+ else_if = { limit = { var:xjn_no ?= 211 } if = { limit = { NOT = { has_nickname = nick_xjn_211 } } give_nickname = nick_xjn_211 } }
+ else_if = { limit = { var:xjn_no ?= 1059 } if = { limit = { NOT = { has_nickname = nick_xjn_1059 } } give_nickname = nick_xjn_1059 } }
+ else_if = { limit = { var:xjn_no ?= 801 } if = { limit = { NOT = { has_nickname = nick_xj_801 } } give_nickname = nick_xj_801 } }
+ else_if = { limit = { var:xjn_no ?= 1076 } if = { limit = { NOT = { has_nickname = nick_xj_1076 } } give_nickname = nick_xj_1076 } }
+ else_if = { limit = { var:xjn_no ?= 1202 } if = { limit = { NOT = { has_nickname = nick_xjn_1202 } } give_nickname = nick_xjn_1202 } }
+ else_if = { limit = { var:xjn_no ?= 1510 } if = { limit = { NOT = { has_nickname = nick_xjn_1510 } } give_nickname = nick_xjn_1510 } }
+ else_if = { limit = { var:xjn_no ?= 1605 } if = { limit = { NOT = { has_nickname = nick_xjn_1605 } } give_nickname = nick_xjn_1605 } }
+ else_if = { limit = { var:xjn_no ?= 1608 } if = { limit = { NOT = { has_nickname = nick_xjn_1608 } } give_nickname = nick_xjn_1608 } }
+ else_if = { limit = { var:xjn_no ?= 2 } if = { limit = { NOT = { has_nickname = nick_xjn_2 } } give_nickname = nick_xjn_2 } }
+ else_if = { limit = { var:xjn_no ?= 5 } if = { limit = { NOT = { has_nickname = nick_xjn_5 } } give_nickname = nick_xjn_5 } }
+ else_if = { limit = { var:xjn_no ?= 502 } if = { limit = { NOT = { has_nickname = nick_xjn_502 } } give_nickname = nick_xjn_502 } }
+ else_if = { limit = { var:xjn_no ?= 10001 } if = { limit = { NOT = { has_nickname = nick_xjn_10001 } } give_nickname = nick_xjn_10001 } }
+ else_if = { limit = { var:xjn_no ?= 10002 } if = { limit = { NOT = { has_nickname = nick_xjn_10002 } } give_nickname = nick_xjn_10002 } }
+ else_if = { limit = { var:xjn_no ?= 10003 } if = { limit = { NOT = { has_nickname = nick_xjn_10003 } } give_nickname = nick_xjn_10003 } }
+ else_if = { limit = { var:xjn_no ?= 10004 } if = { limit = { NOT = { has_nickname = nick_xjn_10004 } } give_nickname = nick_xjn_10004 } }
+ else_if = { limit = { var:xjn_no ?= 10005 } if = { limit = { NOT = { has_nickname = nick_xjn_10005 } } give_nickname = nick_xjn_10005 } }
+ else_if = { limit = { var:xjn_no ?= 10006 } if = { limit = { NOT = { has_nickname = nick_xjn_10006 } } give_nickname = nick_xjn_10006 } }
+ else_if = { limit = { var:xjn_no ?= 10007 } if = { limit = { NOT = { has_nickname = nick_xjn_10007 } } give_nickname = nick_xjn_10007 } }
+ else_if = { limit = { var:xjn_no ?= 10008 } if = { limit = { NOT = { has_nickname = nick_xjn_10008 } } give_nickname = nick_xjn_10008 } }
+ else_if = { limit = { var:xjn_no ?= 10009 } if = { limit = { NOT = { has_nickname = nick_xjn_10009 } } give_nickname = nick_xjn_10009 } }
+ else_if = { limit = { var:xjn_no ?= 10101 } if = { limit = { NOT = { has_nickname = nick_xjn_10101 } } give_nickname = nick_xjn_10101 } }
+ else_if = { limit = { var:xjn_no ?= 10102 } if = { limit = { NOT = { has_nickname = nick_xjn_10102 } } give_nickname = nick_xjn_10102 } }
+ else_if = { limit = { var:xjn_no ?= 10103 } if = { limit = { NOT = { has_nickname = nick_xjn_10103 } } give_nickname = nick_xjn_10103 } }
+ else_if = { limit = { var:xjn_no ?= 10104 } if = { limit = { NOT = { has_nickname = nick_xjn_10104 } } give_nickname = nick_xjn_10104 } }
+ else_if = { limit = { var:xjn_no ?= 10105 } if = { limit = { NOT = { has_nickname = nick_xjn_10105 } } give_nickname = nick_xjn_10105 } }
+ else_if = { limit = { var:xjn_no ?= 10106 } if = { limit = { NOT = { has_nickname = nick_xjn_10106 } } give_nickname = nick_xjn_10106 } }
+ else_if = { limit = { var:xjn_no ?= 10107 } if = { limit = { NOT = { has_nickname = nick_xjn_10107 } } give_nickname = nick_xjn_10107 } }
+ else_if = { limit = { var:xjn_no ?= 10108 } if = { limit = { NOT = { has_nickname = nick_xjn_10108 } } give_nickname = nick_xjn_10108 } }
+ else_if = { limit = { var:xjn_no ?= 10109 } if = { limit = { NOT = { has_nickname = nick_xjn_10109 } } give_nickname = nick_xjn_10109 } }
+ else_if = { limit = { var:xjn_no ?= 10201 } if = { limit = { NOT = { has_nickname = nick_xjn_10201 } } give_nickname = nick_xjn_10201 } }
+ else_if = { limit = { var:xjn_no ?= 10202 } if = { limit = { NOT = { has_nickname = nick_xjn_10202 } } give_nickname = nick_xjn_10202 } }
+ else_if = { limit = { var:xjn_no ?= 10203 } if = { limit = { NOT = { has_nickname = nick_xjn_10203 } } give_nickname = nick_xjn_10203 } }
+ else_if = { limit = { var:xjn_no ?= 10204 } if = { limit = { NOT = { has_nickname = nick_xjn_10204 } } give_nickname = nick_xjn_10204 } }
+ else_if = { limit = { var:xjn_no ?= 10205 } if = { limit = { NOT = { has_nickname = nick_xjn_10205 } } give_nickname = nick_xjn_10205 } }
+ else_if = { limit = { var:xjn_no ?= 10206 } if = { limit = { NOT = { has_nickname = nick_xjn_10206 } } give_nickname = nick_xjn_10206 } }
+ else_if = { limit = { var:xjn_no ?= 10207 } if = { limit = { NOT = { has_nickname = nick_xjn_10207 } } give_nickname = nick_xjn_10207 } }
+ else_if = { limit = { var:xjn_no ?= 10208 } if = { limit = { NOT = { has_nickname = nick_xjn_10208 } } give_nickname = nick_xjn_10208 } }
+ else_if = { limit = { var:xjn_no ?= 10209 } if = { limit = { NOT = { has_nickname = nick_xjn_10209 } } give_nickname = nick_xjn_10209 } }
+ else_if = { limit = { var:xjn_no ?= 10210 } if = { limit = { NOT = { has_nickname = nick_xjn_10210 } } give_nickname = nick_xjn_10210 } }
+ else_if = { limit = { var:xjn_no ?= 10211 } if = { limit = { NOT = { has_nickname = nick_xjn_10211 } } give_nickname = nick_xjn_10211 } }
+ else_if = { limit = { var:xjn_no ?= 10212 } if = { limit = { NOT = { has_nickname = nick_xjn_10212 } } give_nickname = nick_xjn_10212 } }
+ else_if = { limit = { var:xjn_no ?= 10301 } if = { limit = { NOT = { has_nickname = nick_xjn_10301 } } give_nickname = nick_xjn_10301 } }
+ else_if = { limit = { var:xjn_no ?= 10302 } if = { limit = { NOT = { has_nickname = nick_xjn_10302 } } give_nickname = nick_xjn_10302 } }
+ else_if = { limit = { var:xjn_no ?= 10303 } if = { limit = { NOT = { has_nickname = nick_xjn_10303 } } give_nickname = nick_xjn_10303 } }
+ else_if = { limit = { var:xjn_no ?= 10304 } if = { limit = { NOT = { has_nickname = nick_xjn_10304 } } give_nickname = nick_xjn_10304 } }
+ else_if = { limit = { var:xjn_no ?= 10305 } if = { limit = { NOT = { has_nickname = nick_xjn_10305 } } give_nickname = nick_xjn_10305 } }
+ else_if = { limit = { var:xjn_no ?= 10306 } if = { limit = { NOT = { has_nickname = nick_xjn_10306 } } give_nickname = nick_xjn_10306 } }
+ else_if = { limit = { var:xjn_no ?= 10307 } if = { limit = { NOT = { has_nickname = nick_xjn_10307 } } give_nickname = nick_xjn_10307 } }
+ else_if = { limit = { var:xjn_no ?= 10308 } if = { limit = { NOT = { has_nickname = nick_xjn_10308 } } give_nickname = nick_xjn_10308 } }
+ else_if = { limit = { var:xjn_no ?= 10309 } if = { limit = { NOT = { has_nickname = nick_xjn_10309 } } give_nickname = nick_xjn_10309 } }
+ else_if = { limit = { var:xjn_no ?= 10310 } if = { limit = { NOT = { has_nickname = nick_xjn_10310 } } give_nickname = nick_xjn_10310 } }
+ else_if = { limit = { var:xjn_no ?= 10311 } if = { limit = { NOT = { has_nickname = nick_xjn_10311 } } give_nickname = nick_xjn_10311 } }
+ else_if = { limit = { var:xjn_no ?= 10312 } if = { limit = { NOT = { has_nickname = nick_xjn_10312 } } give_nickname = nick_xjn_10312 } }
+ else_if = { limit = { var:xjn_no ?= 10401 } if = { limit = { NOT = { has_nickname = nick_xjn_10401 } } give_nickname = nick_xjn_10401 } }
+ else_if = { limit = { var:xjn_no ?= 10402 } if = { limit = { NOT = { has_nickname = nick_xjn_10402 } } give_nickname = nick_xjn_10402 } }
+ else_if = { limit = { var:xjn_no ?= 10403 } if = { limit = { NOT = { has_nickname = nick_xjn_10403 } } give_nickname = nick_xjn_10403 } }
+ else_if = { limit = { var:xjn_no ?= 10404 } if = { limit = { NOT = { has_nickname = nick_xjn_10404 } } give_nickname = nick_xjn_10404 } }
+ else_if = { limit = { var:xjn_no ?= 10405 } if = { limit = { NOT = { has_nickname = nick_xjn_10405 } } give_nickname = nick_xjn_10405 } }
+ else_if = { limit = { var:xjn_no ?= 10406 } if = { limit = { NOT = { has_nickname = nick_xjn_10406 } } give_nickname = nick_xjn_10406 } }
+ else_if = { limit = { var:xjn_no ?= 10407 } if = { limit = { NOT = { has_nickname = nick_xjn_10407 } } give_nickname = nick_xjn_10407 } }
+ else_if = { limit = { var:xjn_no ?= 10408 } if = { limit = { NOT = { has_nickname = nick_xjn_10408 } } give_nickname = nick_xjn_10408 } }
+ else_if = { limit = { var:xjn_no ?= 10409 } if = { limit = { NOT = { has_nickname = nick_xjn_10409 } } give_nickname = nick_xjn_10409 } }
+ else_if = { limit = { var:xjn_no ?= 10410 } if = { limit = { NOT = { has_nickname = nick_xjn_10410 } } give_nickname = nick_xjn_10410 } }
+ else_if = { limit = { var:xjn_no ?= 10411 } if = { limit = { NOT = { has_nickname = nick_xjn_10411 } } give_nickname = nick_xjn_10411 } }
+ else_if = { limit = { var:xjn_no ?= 10412 } if = { limit = { NOT = { has_nickname = nick_xjn_10412 } } give_nickname = nick_xjn_10412 } }
+ else_if = { limit = { var:xjn_no ?= 10501 } if = { limit = { NOT = { has_nickname = nick_xjn_10501 } } give_nickname = nick_xjn_10501 } }
+ else_if = { limit = { var:xjn_no ?= 10502 } if = { limit = { NOT = { has_nickname = nick_xjn_10502 } } give_nickname = nick_xjn_10502 } }
+ else_if = { limit = { var:xjn_no ?= 10503 } if = { limit = { NOT = { has_nickname = nick_xjn_10503 } } give_nickname = nick_xjn_10503 } }
+ else_if = { limit = { var:xjn_no ?= 10504 } if = { limit = { NOT = { has_nickname = nick_xjn_10504 } } give_nickname = nick_xjn_10504 } }
+ else_if = { limit = { var:xjn_no ?= 10505 } if = { limit = { NOT = { has_nickname = nick_xjn_10505 } } give_nickname = nick_xjn_10505 } }
+ else_if = { limit = { var:xjn_no ?= 10506 } if = { limit = { NOT = { has_nickname = nick_xjn_10506 } } give_nickname = nick_xjn_10506 } }
+ else_if = { limit = { var:xjn_no ?= 10507 } if = { limit = { NOT = { has_nickname = nick_xjn_10507 } } give_nickname = nick_xjn_10507 } }
+ else_if = { limit = { var:xjn_no ?= 10508 } if = { limit = { NOT = { has_nickname = nick_xjn_10508 } } give_nickname = nick_xjn_10508 } }
+ else_if = { limit = { var:xjn_no ?= 10509 } if = { limit = { NOT = { has_nickname = nick_xjn_10509 } } give_nickname = nick_xjn_10509 } }
+ else_if = { limit = { var:xjn_no ?= 10601 } if = { limit = { NOT = { has_nickname = nick_xjn_10601 } } give_nickname = nick_xjn_10601 } }
+ else_if = { limit = { var:xjn_no ?= 10602 } if = { limit = { NOT = { has_nickname = nick_xjn_10602 } } give_nickname = nick_xjn_10602 } }
+ else_if = { limit = { var:xjn_no ?= 10603 } if = { limit = { NOT = { has_nickname = nick_xjn_10603 } } give_nickname = nick_xjn_10603 } }
+ else_if = { limit = { var:xjn_no ?= 10604 } if = { limit = { NOT = { has_nickname = nick_xjn_10604 } } give_nickname = nick_xjn_10604 } }
+ else_if = { limit = { var:xjn_no ?= 10605 } if = { limit = { NOT = { has_nickname = nick_xjn_10605 } } give_nickname = nick_xjn_10605 } }
+ else_if = { limit = { var:xjn_no ?= 10606 } if = { limit = { NOT = { has_nickname = nick_xjn_10606 } } give_nickname = nick_xjn_10606 } }
+ else_if = { limit = { var:xjn_no ?= 10607 } if = { limit = { NOT = { has_nickname = nick_xjn_10607 } } give_nickname = nick_xjn_10607 } }
+ else_if = { limit = { var:xjn_no ?= 10608 } if = { limit = { NOT = { has_nickname = nick_xjn_10608 } } give_nickname = nick_xjn_10608 } }
+ else_if = { limit = { var:xjn_no ?= 10609 } if = { limit = { NOT = { has_nickname = nick_xjn_10609 } } give_nickname = nick_xjn_10609 } }
+ else_if = { limit = { var:xjn_no ?= 10701 } if = { limit = { NOT = { has_nickname = nick_xjn_10701 } } give_nickname = nick_xjn_10701 } }
+ else_if = { limit = { var:xjn_no ?= 10702 } if = { limit = { NOT = { has_nickname = nick_xjn_10702 } } give_nickname = nick_xjn_10702 } }
+ else_if = { limit = { var:xjn_no ?= 10703 } if = { limit = { NOT = { has_nickname = nick_xjn_10703 } } give_nickname = nick_xjn_10703 } }
+ else_if = { limit = { var:xjn_no ?= 10704 } if = { limit = { NOT = { has_nickname = nick_xjn_10704 } } give_nickname = nick_xjn_10704 } }
+ else_if = { limit = { var:xjn_no ?= 10705 } if = { limit = { NOT = { has_nickname = nick_xjn_10705 } } give_nickname = nick_xjn_10705 } }
+ else_if = { limit = { var:xjn_no ?= 10706 } if = { limit = { NOT = { has_nickname = nick_xjn_10706 } } give_nickname = nick_xjn_10706 } }
+ else_if = { limit = { var:xjn_no ?= 10707 } if = { limit = { NOT = { has_nickname = nick_xjn_10707 } } give_nickname = nick_xjn_10707 } }
+ else_if = { limit = { var:xjn_no ?= 10708 } if = { limit = { NOT = { has_nickname = nick_xjn_10708 } } give_nickname = nick_xjn_10708 } }
+ else_if = { limit = { var:xjn_no ?= 10709 } if = { limit = { NOT = { has_nickname = nick_xjn_10709 } } give_nickname = nick_xjn_10709 } }
+ else_if = { limit = { var:xjn_no ?= 10710 } if = { limit = { NOT = { has_nickname = nick_xjn_10710 } } give_nickname = nick_xjn_10710 } }
+ else_if = { limit = { var:xjn_no ?= 10711 } if = { limit = { NOT = { has_nickname = nick_xjn_10711 } } give_nickname = nick_xjn_10711 } }
+ else_if = { limit = { var:xjn_no ?= 10712 } if = { limit = { NOT = { has_nickname = nick_xjn_10712 } } give_nickname = nick_xjn_10712 } }
+ else_if = { limit = { var:xjn_no ?= 10713 } if = { limit = { NOT = { has_nickname = nick_xjn_10713 } } give_nickname = nick_xjn_10713 } }
+ else_if = { limit = { var:xjn_no ?= 10714 } if = { limit = { NOT = { has_nickname = nick_xjn_10714 } } give_nickname = nick_xjn_10714 } }
+ else_if = { limit = { var:xjn_no ?= 10715 } if = { limit = { NOT = { has_nickname = nick_xjn_10715 } } give_nickname = nick_xjn_10715 } }
+ else_if = { limit = { var:xjn_no ?= 10716 } if = { limit = { NOT = { has_nickname = nick_xjn_10716 } } give_nickname = nick_xjn_10716 } }
+ else_if = { limit = { var:xjn_no ?= 10717 } if = { limit = { NOT = { has_nickname = nick_xjn_10717 } } give_nickname = nick_xjn_10717 } }
+ else_if = { limit = { var:xjn_no ?= 10718 } if = { limit = { NOT = { has_nickname = nick_xjn_10718 } } give_nickname = nick_xjn_10718 } }
+ else_if = { limit = { var:xjn_no ?= 10719 } if = { limit = { NOT = { has_nickname = nick_xjn_10719 } } give_nickname = nick_xjn_10719 } }
+ else_if = { limit = { var:xjn_no ?= 10720 } if = { limit = { NOT = { has_nickname = nick_xjn_10720 } } give_nickname = nick_xjn_10720 } }
+ else_if = { limit = { var:xjn_no ?= 10721 } if = { limit = { NOT = { has_nickname = nick_xjn_10721 } } give_nickname = nick_xjn_10721 } }
+ else_if = { limit = { var:xjn_no ?= 10722 } if = { limit = { NOT = { has_nickname = nick_xjn_10722 } } give_nickname = nick_xjn_10722 } }
+ else_if = { limit = { var:xjn_no ?= 10723 } if = { limit = { NOT = { has_nickname = nick_xjn_10723 } } give_nickname = nick_xjn_10723 } }
+ else_if = { limit = { var:xjn_no ?= 10724 } if = { limit = { NOT = { has_nickname = nick_xjn_10724 } } give_nickname = nick_xjn_10724 } }
+ else_if = { limit = { var:xjn_no ?= 10725 } if = { limit = { NOT = { has_nickname = nick_xjn_10725 } } give_nickname = nick_xjn_10725 } }
+ else_if = { limit = { var:xjn_no ?= 10726 } if = { limit = { NOT = { has_nickname = nick_xjn_10726 } } give_nickname = nick_xjn_10726 } }
+ else_if = { limit = { var:xjn_no ?= 10727 } if = { limit = { NOT = { has_nickname = nick_xjn_10727 } } give_nickname = nick_xjn_10727 } }
+ else_if = { limit = { var:xjn_no ?= 10728 } if = { limit = { NOT = { has_nickname = nick_xjn_10728 } } give_nickname = nick_xjn_10728 } }
+ else_if = { limit = { var:xjn_no ?= 10729 } if = { limit = { NOT = { has_nickname = nick_xjn_10729 } } give_nickname = nick_xjn_10729 } }
+ else_if = { limit = { var:xjn_no ?= 10730 } if = { limit = { NOT = { has_nickname = nick_xjn_10730 } } give_nickname = nick_xjn_10730 } }
+ else_if = { limit = { var:xjn_no ?= 10801 } if = { limit = { NOT = { has_nickname = nick_xjn_10801 } } give_nickname = nick_xjn_10801 } }
+ else_if = { limit = { var:xjn_no ?= 10802 } if = { limit = { NOT = { has_nickname = nick_xjn_10802 } } give_nickname = nick_xjn_10802 } }
+ else_if = { limit = { var:xjn_no ?= 10803 } if = { limit = { NOT = { has_nickname = nick_xjn_10803 } } give_nickname = nick_xjn_10803 } }
+ else_if = { limit = { var:xjn_no ?= 10804 } if = { limit = { NOT = { has_nickname = nick_xjn_10804 } } give_nickname = nick_xjn_10804 } }
+ else_if = { limit = { var:xjn_no ?= 10805 } if = { limit = { NOT = { has_nickname = nick_xjn_10805 } } give_nickname = nick_xjn_10805 } }
+ else_if = { limit = { var:xjn_no ?= 10806 } if = { limit = { NOT = { has_nickname = nick_xjn_10806 } } give_nickname = nick_xjn_10806 } }
+ else_if = { limit = { var:xjn_no ?= 10807 } if = { limit = { NOT = { has_nickname = nick_xjn_10807 } } give_nickname = nick_xjn_10807 } }
+ else_if = { limit = { var:xjn_no ?= 10808 } if = { limit = { NOT = { has_nickname = nick_xjn_10808 } } give_nickname = nick_xjn_10808 } }
+ else_if = { limit = { var:xjn_no ?= 10809 } if = { limit = { NOT = { has_nickname = nick_xjn_10809 } } give_nickname = nick_xjn_10809 } }
+ else_if = { limit = { var:xjn_no ?= 10901 } if = { limit = { NOT = { has_nickname = nick_xjn_10901 } } give_nickname = nick_xjn_10901 } }
+ else_if = { limit = { var:xjn_no ?= 10902 } if = { limit = { NOT = { has_nickname = nick_xjn_10902 } } give_nickname = nick_xjn_10902 } }
+ else_if = { limit = { var:xjn_no ?= 10903 } if = { limit = { NOT = { has_nickname = nick_xjn_10903 } } give_nickname = nick_xjn_10903 } }
+ else_if = { limit = { var:xjn_no ?= 10904 } if = { limit = { NOT = { has_nickname = nick_xjn_10904 } } give_nickname = nick_xjn_10904 } }
+ else_if = { limit = { var:xjn_no ?= 10905 } if = { limit = { NOT = { has_nickname = nick_xjn_10905 } } give_nickname = nick_xjn_10905 } }
+ else_if = { limit = { var:xjn_no ?= 10906 } if = { limit = { NOT = { has_nickname = nick_xjn_10906 } } give_nickname = nick_xjn_10906 } }
+ else_if = { limit = { var:xjn_no ?= 10907 } if = { limit = { NOT = { has_nickname = nick_xjn_10907 } } give_nickname = nick_xjn_10907 } }
+ else_if = { limit = { var:xjn_no ?= 10908 } if = { limit = { NOT = { has_nickname = nick_xjn_10908 } } give_nickname = nick_xjn_10908 } }
+ else_if = { limit = { var:xjn_no ?= 10909 } if = { limit = { NOT = { has_nickname = nick_xjn_10909 } } give_nickname = nick_xjn_10909 } }
+ else_if = { limit = { var:xjn_no ?= 31005 } if = { limit = { NOT = { has_nickname = nick_xjn_31005 } } give_nickname = nick_xjn_31005 } }
+ else_if = { limit = { var:xjn_no ?= 31006 } if = { limit = { NOT = { has_nickname = nick_xjn_31006 } } give_nickname = nick_xjn_31006 } }
+ else_if = { limit = { var:xjn_no ?= 31021 } if = { limit = { NOT = { has_nickname = nick_xjn_31021 } } give_nickname = nick_xjn_31021 } }
+ else_if = { limit = { var:xjn_no ?= 31307 } if = { limit = { NOT = { has_nickname = nick_xjn_31307 } } give_nickname = nick_xjn_31307 } }
+ else_if = { limit = { var:xjn_no ?= 31309 } if = { limit = { NOT = { has_nickname = nick_xjn_31309 } } give_nickname = nick_xjn_31309 } }
+ else_if = { limit = { var:xjn_no ?= 31376 } if = { limit = { NOT = { has_nickname = nick_xjn_31376 } } give_nickname = nick_xjn_31376 } }
+ else_if = { limit = { var:xjn_no ?= 31502 } if = { limit = { NOT = { has_nickname = nick_xjn_31502 } } give_nickname = nick_xjn_31502 } }
+ else_if = { limit = { var:xjn_no ?= 31801 } if = { limit = { NOT = { has_nickname = nick_xjn_31801 } } give_nickname = nick_xjn_31801 } }
+ else_if = { limit = { var:xjn_no ?= 31807 } if = { limit = { NOT = { has_nickname = nick_xjn_31807 } } give_nickname = nick_xjn_31807 } }
+ else_if = { limit = { var:xjn_no ?= 31808 } if = { limit = { NOT = { has_nickname = nick_xjn_31808 } } give_nickname = nick_xjn_31808 } }
+ else_if = { limit = { var:xjn_no ?= 31809 } if = { limit = { NOT = { has_nickname = nick_xjn_31809 } } give_nickname = nick_xjn_31809 } }
+ else_if = { limit = { var:xjn_no ?= 31814 } if = { limit = { NOT = { has_nickname = nick_xjn_31814 } } give_nickname = nick_xjn_31814 } }
+ else_if = { limit = { var:xjn_no ?= 31817 } if = { limit = { NOT = { has_nickname = nick_xjn_31817 } } give_nickname = nick_xjn_31817 } }
+ else_if = { limit = { var:xjn_no ?= 31822 } if = { limit = { NOT = { has_nickname = nick_xjn_31822 } } give_nickname = nick_xjn_31822 } }
+ else_if = { limit = { var:xjn_no ?= 31825 } if = { limit = { NOT = { has_nickname = nick_xjn_31825 } } give_nickname = nick_xjn_31825 } }
+ else_if = { limit = { var:xjn_no ?= 31827 } if = { limit = { NOT = { has_nickname = nick_xjn_31827 } } give_nickname = nick_xjn_31827 } }
+ else_if = { limit = { var:xjn_no ?= 31830 } if = { limit = { NOT = { has_nickname = nick_xjn_31830 } } give_nickname = nick_xjn_31830 } }
+ else_if = { limit = { var:xjn_no ?= 31848 } if = { limit = { NOT = { has_nickname = nick_xjn_31848 } } give_nickname = nick_xjn_31848 } }
+}
+
+xjn_recall = {
+ if = { limit = { exists = scope:xj_echoing_monk xjn_unnamed = yes }
+  if = { limit = { scope:xj_echoing_monk ?= character:xj_1005 } xjn_stamp_31005 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1006 } xjn_stamp_31006 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1021 } xjn_stamp_31021 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1307 } xjn_stamp_31307 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1309 } xjn_stamp_31309 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1376 } xjn_stamp_31376 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1502 } xjn_stamp_31502 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1801 } xjn_stamp_31801 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1807 } xjn_stamp_31807 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1808 } xjn_stamp_31808 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1809 } xjn_stamp_31809 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1814 } xjn_stamp_31814 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1817 } xjn_stamp_31817 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1822 } xjn_stamp_31822 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1825 } xjn_stamp_31825 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1827 } xjn_stamp_31827 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1830 } xjn_stamp_31830 = yes }
+ else_if = { limit = { scope:xj_echoing_monk ?= character:xj_1848 } xjn_stamp_31848 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10701 } } xjn_stamp_10701 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10702 } } xjn_stamp_10702 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10703 } } xjn_stamp_10703 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10704 } } xjn_stamp_10704 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10705 } } xjn_stamp_10705 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10706 } } xjn_stamp_10706 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10707 } } xjn_stamp_10707 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10708 } } xjn_stamp_10708 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10709 } } xjn_stamp_10709 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10710 } } xjn_stamp_10710 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10711 } } xjn_stamp_10711 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10712 } } xjn_stamp_10712 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10713 } } xjn_stamp_10713 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10714 } } xjn_stamp_10714 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10715 } } xjn_stamp_10715 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10716 } } xjn_stamp_10716 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10717 } } xjn_stamp_10717 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10718 } } xjn_stamp_10718 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10719 } } xjn_stamp_10719 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10720 } } xjn_stamp_10720 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10721 } } xjn_stamp_10721 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10722 } } xjn_stamp_10722 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10723 } } xjn_stamp_10723 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10724 } } xjn_stamp_10724 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10725 } } xjn_stamp_10725 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10726 } } xjn_stamp_10726 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10727 } } xjn_stamp_10727 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10728 } } xjn_stamp_10728 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10729 } } xjn_stamp_10729 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10730 } } xjn_stamp_10730 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10801 } } xjn_stamp_10801 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10802 } } xjn_stamp_10802 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10803 } } xjn_stamp_10803 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10804 } } xjn_stamp_10804 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10805 } } xjn_stamp_10805 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10806 } } xjn_stamp_10806 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10807 } } xjn_stamp_10807 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10808 } } xjn_stamp_10808 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_10809 } } xjn_stamp_10809 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31005 } } xjn_stamp_31005 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31006 } } xjn_stamp_31006 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31021 } } xjn_stamp_31021 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31307 } } xjn_stamp_31307 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31309 } } xjn_stamp_31309 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31376 } } xjn_stamp_31376 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31502 } } xjn_stamp_31502 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31801 } } xjn_stamp_31801 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31807 } } xjn_stamp_31807 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31808 } } xjn_stamp_31808 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31809 } } xjn_stamp_31809 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31814 } } xjn_stamp_31814 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31817 } } xjn_stamp_31817 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31822 } } xjn_stamp_31822 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31825 } } xjn_stamp_31825 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31827 } } xjn_stamp_31827 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31830 } } xjn_stamp_31830 = yes }
+ else_if = { limit = { scope:xj_echoing_monk = { has_nickname = nick_xjn_31848 } } xjn_stamp_31848 = yes }
+ }
+}
+xjn_protect = {
+ if = { limit = { has_variable = xjn_no } xjn_restore = yes }
+ else_if = {
+  limit = { has_trait = xj_qingshi }
+  if = { limit = { this ?= character:xj_1002 } xjn_stamp_1002 = yes }
+ else_if = { limit = { this ?= character:xj_1019 } xjn_stamp_1019 = yes }
+ else_if = { limit = { this ?= character:xj_1049 } xjn_stamp_1049 = yes }
+ else_if = { limit = { this ?= character:xj_1058 } xjn_stamp_1058 = yes }
+ else_if = { limit = { this ?= character:xj_1061 } xjn_stamp_1061 = yes }
+ else_if = { limit = { this ?= character:xjj_wan } xjj_stamp = yes }
+ else_if = { limit = { has_trait = xj_zhibei_faxiang } xjjt_name_foshen = yes }
+ else_if = { limit = { has_trait = xj_zhibei_zhenjun } xjjt_name_daoren = yes }
+ else_if = { limit = { this ?= character:xj_1068 } xjn_stamp_1068 = yes }
+ else_if = { limit = { this ?= character:xj_1069 } xjn_stamp_1069 = yes }
+ else_if = { limit = { this ?= character:xj_1077 } xjn_stamp_1077 = yes }
+ else_if = { limit = { this ?= character:xj_1104 } xjn_stamp_1104 = yes }
+ else_if = { limit = { this ?= character:xj_1204 } xjn_stamp_1204 = yes }
+ else_if = { limit = { this ?= character:xj_1503 } xjn_stamp_1503 = yes }
+ else_if = { limit = { this ?= character:xj_1504 } xjn_stamp_1504 = yes }
+ else_if = { limit = { this ?= character:xj_1507 } xjn_stamp_1507 = yes }
+ else_if = { limit = { this ?= character:xj_1854 } xjn_stamp_1854 = yes }
+ else_if = { limit = { this ?= character:xj_1855 } xjn_stamp_1855 = yes }
+ else_if = { limit = { this ?= character:xj_211 } xjn_stamp_211 = yes }
+ else_if = { limit = { this ?= character:xj_1059 } xjn_stamp_1059 = yes }
+ else_if = { limit = { this ?= character:xj_801 } xjn_stamp_801 = yes }
+ else_if = { limit = { this ?= character:xj_1076 } xjn_stamp_1076 = yes }
+ else_if = { limit = { this ?= character:xj_1202 } xjn_stamp_1202 = yes }
+ else_if = { limit = { this ?= character:xj_1510 } xjn_stamp_1510 = yes }
+ else_if = { limit = { this ?= character:xj_1605 } xjn_stamp_1605 = yes }
+ else_if = { limit = { this ?= character:xj_1608 } xjn_stamp_1608 = yes }
+ else_if = { limit = { this ?= character:xj_2 NOT = { has_character_flag = xjn_stay } xj_rank >= 2 OR = { has_character_flag = xj_halfblade xj_moon_kept = yes AND = { has_global_variable = xj_blade_once_arc xj_sword_qi = yes } } } xjn_stamp_2 = yes }
+ else_if = { limit = { this ?= character:xj_5 NOT = { has_character_flag = xjn_stay } xj_rank >= 2 xj_sword_qi = yes has_character_flag = xj_peak_form } xjn_stamp_5 = yes }
+ else_if = { limit = { this ?= character:xj_502 NOT = { has_character_flag = xjn_stay } xj_rank >= 3 } xjn_stamp_502 = yes }
+  else_if = { limit = { has_any_nickname = yes } remove_nickname = yes }
+ }
+ else_if = { limit = { is_alive = yes has_any_nickname = yes } remove_nickname = yes }
+}

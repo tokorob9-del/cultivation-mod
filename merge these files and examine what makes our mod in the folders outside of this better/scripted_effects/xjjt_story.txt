@@ -1,0 +1,334 @@
+﻿xjjt_do_0001a = {
+ if = { limit = { xjjt_scene_0001 = yes gold >= 6 } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_dream set_variable = { name = xjjt_path value = 0 } }
+   remove_short_term_gold = 6 global_var:xjj_tian = { add_stewardship_skill = 1 add_intrigue_skill = 1 add_learning_skill = 1 if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_15 years = 8 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0001b = {
+ if = { limit = { xjjt_scene_0001 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_dream set_variable = { name = xjjt_path value = 0 } }
+   global_var:xjj_tian = { add_stress = -10 if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_5 years = 8 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0001c = {
+ if = { limit = { xjjt_scene_0001 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_dream set_variable = { name = xjjt_path value = 0 } }
+   global_var:xjj_tian = { add_character_flag = xjjt_will add_intrigue_skill = 1 add_stress = 15 if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_20 years = 8 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0002a = {
+ if = { limit = { xjjt_scene_0002 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { set_variable = { name = xjjt_path value = 1 } add_character_flag = xjjt_wed }
+   global_var:xjj_tian = { marry_matrilineal = character:xjj_dong } if = { limit = { global_var:xjj_tian ?= { xjjt_couple = yes } } add_character_modifier = { modifier = xjjt_debt years = 10 } global_var:xjj_tian = { add_stress = 15 } character:xjj_dong = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_25 years = 8 } } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0002b = {
+ if = { limit = { xjjt_scene_0002 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { set_variable = { name = xjjt_path value = 1 } add_character_flag = xjjt_wed }
+   global_var:xjj_tian = { marry_matrilineal = character:xjj_dong } if = { limit = { global_var:xjj_tian ?= { xjjt_couple = yes } } global_var:xjj_tian = { add_character_flag = xjjt_archive add_stewardship_skill = 1 if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_10 years = 8 } } } character:xjj_dong = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_20 years = 8 } } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0002c = {
+ if = { limit = { xjjt_scene_0002 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { set_variable = { name = xjjt_path value = 1 } add_character_flag = xjjt_declined }
+   global_var:xjj_tian = { add_stress = -15 if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_20 years = 8 } } } character:xjj_dong = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_15 years = 8 } } } every_courtier = { limit = { is_adult = yes xj_practices = yes NOT = { this = character:xjj_dong } NOT = { dynasty ?= dynasty:xj_house_1 } } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_5 years = 5 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0003a = {
+ if = { limit = { xjjt_scene_0003 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_ink }
+   add_character_modifier = { modifier = xjjt_record years = 10 } change_variable = { name = xj_witness add = 1 } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0003b = {
+ if = { limit = { xjjt_scene_0003 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_ink }
+   character:xjj_dong = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_15 years = 8 } } } global_var:xjj_tian = { add_character_modifier = { modifier = xjjt_rest years = 5 } add_stress = -10 } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0003c = {
+ if = { limit = { xjjt_scene_0003 = yes exists = capital_county } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_ink }
+   capital_county = { change_county_control = 3 } global_var:xjj_tian = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_20 years = 8 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0004a = {
+ if = { limit = { xjjt_scene_0004 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_end remove_character_modifier = xjjt_west }
+   add_stress = -15 dynasty = { add_dynasty_modifier = { modifier = xjjt_winter years = 20 } } global_var:xjj_tian = { add_character_flag = xjjt_farewell death = { death_reason = death_old_age } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0004b = {
+ if = { limit = { xjjt_scene_0004 = yes xjb_n_rare >= 1 var:xj_drug >= 2 } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_end remove_character_modifier = xjjt_west }
+   change_variable = { name = xjb_rare add = -1 } change_variable = { name = xj_drug add = -2 } global_var:xjj_tian = { add_character_modifier = { modifier = xjjt_balsam years = 10 } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_5 years = 8 } } } character:xjj_dong = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_20 years = 8 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0004c = {
+ if = { limit = { xjjt_scene_0004 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_end remove_character_modifier = xjjt_west }
+   add_prestige = 30 dynasty = { add_dynasty_modifier = { modifier = xjjt_tuition years = 30 } } global_var:xjj_tian = { remove_character_flag = xjjt_west add_character_modifier = { modifier = xjjt_rest years = 5 } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0005a = {
+ if = { limit = { xjjt_scene_0005 = yes piety >= 120 var:xj_power >= 4 } xj_init = yes remove_global_variable = xjjt_busy remove_global_variable = xjjt_incense set_global_variable = { name = xjjt_buried value = 1 }
+   add_piety = -120 change_variable = { name = xj_power add = -4 } dynasty = { add_dynasty_modifier = { modifier = xjjt_ancestral years = 20 } } global_var:xjj_tian = { add_trait = xj_citang_shishen } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0005b = {
+ if = { limit = { xjjt_scene_0005 = yes } xj_init = yes remove_global_variable = xjjt_busy remove_global_variable = xjjt_incense set_global_variable = { name = xjjt_buried value = 1 }
+   change_variable = { name = xj_merits add = 2 } add_stress = -20 } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_petition_for_seed = { if = { limit = { xjjt_idle = yes xjjt_seed_open = yes } trigger_event = { id = xj_jt.0101 } } }
+xjjt_do_0101a = {
+ if = { limit = { xjjt_scene_0101 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { set_variable = { name = xjjt_path value = 2 } xj_init = yes add_trait = xj_seed add_trait = xj_path_moon add_trait = xj_r1 xjq_talents = yes xjq_set_face = yes xj_codex_open = yes xjn_queue = yes } change_global_variable = { name = xj_seeds add = 1 }
+   remove_short_term_gold = 50 global_var:xjj_tian = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_30 years = 8 } } } every_courtier = { limit = { is_adult = yes dynasty ?= dynasty:xj_house_1 OR = { has_trait = stubborn has_trait = zealous } } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_10 years = 5 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0101b = {
+ if = { limit = { xjjt_scene_0101 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { set_variable = { name = xjjt_path value = 2 } xj_init = yes add_trait = xj_seed add_trait = xj_path_moon add_trait = xj_r1 xjq_talents = yes xjq_set_face = yes xj_codex_open = yes xjn_queue = yes } change_global_variable = { name = xj_seeds add = 1 }
+   remove_short_term_gold = 50 global_var:xjj_tian = { change_variable = { name = xj_tuition add = 1 } } add_prestige = 15 add_stress = 10 } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0101c = {
+ if = { limit = { xjjt_scene_0101 = yes gold >= 200 var:xj_tuition >= 1 } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { set_variable = { name = xjjt_path value = 2 } xj_init = yes add_trait = xj_seed add_trait = xj_path_paradox add_trait = xj_r1 xjq_talents = yes xjq_set_face = yes xj_codex_open = yes xjn_queue = yes } change_global_variable = { name = xj_seeds add = 1 }
+   remove_short_term_gold = 200 change_variable = { name = xj_tuition add = -1 } global_var:xjj_tian = { add_character_flag = xjjt_will change_variable = { name = xj_clue add = 1 } } title:d_xj_li.holder = { add_hook_no_toast = { type = strong_obligation_hook target = global_var:xjj_tian } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0102a = {
+ if = { limit = { xjjt_scene_0102 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_sword }
+   global_var:xjj_tian = { add_character_flag = xjjt_will add_character_modifier = { modifier = xjjt_choice years = 10 } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_20 years = 8 } } } character:xjj_dong = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_10 years = 8 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0102b = {
+ if = { limit = { xjjt_scene_0102 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_sword }
+   global_var:xjj_tian = { add_stewardship_skill = 2 if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_favor_15 years = 8 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0102c = {
+ if = { limit = { xjjt_scene_0102 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_sword }
+   add_prestige = 20 global_var:xjj_tian = { if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_20 years = 8 } } add_stress = 15 add_character_flag = xjjt_will add_character_modifier = xjjt_wait } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0103a = {
+ if = { limit = { xjjt_scene_0103 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_thunder if = { limit = { xj_rank >= 3 } remove_character_modifier = xjjt_wait } }
+   add_prestige = 40 dynasty = { add_dynasty_prestige = 10 } global_var:xjj_tian = { change_variable = { name = xj_qi add = 4 } change_variable = { name = xj_clue add = 2 } } every_neighboring_realm_owner = { limit = { xj_practices = yes NOT = { dynasty ?= dynasty:xj_house_1 } } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_5 years = 5 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0103b = {
+ if = { limit = { xjjt_scene_0103 = yes gold >= 200 var:xj_tuition >= 2 global_var:xjj_tian ?= { xjjt_can_switch = yes } } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_thunder if = { limit = { xj_rank >= 3 } remove_character_modifier = xjjt_wait } }
+   remove_short_term_gold = 200 change_variable = { name = xj_tuition add = -2 } global_var:xjj_tian = { xjjt_binggu = yes change_variable = { name = xj_witness add = 3 } change_variable = { name = xj_clue add = 2 } add_character_flag = xjjt_will add_character_flag = xjjt_notes } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0103c = {
+ if = { limit = { xjjt_scene_0103 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_thunder if = { limit = { xj_rank >= 3 } remove_character_modifier = xjjt_wait } }
+   add_character_modifier = { modifier = xjjt_hidden years = 10 } change_variable = { name = xj_witness add = 2 } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0201a = {
+ if = { limit = { xjjt_scene_0201 = yes gold >= 8 } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = {  }
+   remove_short_term_gold = 8 global_var:xjj_tian = { set_variable = { name = xjjt_path value = 3 } xj_init = yes add_character_flag = { flag = xjjt_away years = 6 } set_character_faith = faith:xj_line_liao set_character_rite = rite:xj_line_liao xj_vest = yes add_character_flag = xjjt_will } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0201b = {
+ if = { limit = { xjjt_scene_0201 = yes gold >= 10 } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = {  }
+   remove_short_term_gold = 10 global_var:xjj_tian = { set_variable = { name = xjjt_path value = 4 } xj_init = yes add_character_flag = { flag = xjjt_away years = 6 } add_trait = xj_wu_body add_prowess_skill = 2 add_intrigue_skill = 2 } every_neighboring_realm_owner = { limit = { xj_practices = yes NOT = { dynasty ?= dynasty:xj_house_1 } } if = { limit = { exists = title:d_xj_li.holder NOT = { this ?= title:d_xj_li.holder } } add_opinion = { target = title:d_xj_li.holder modifier = xjjt_grudge_10 years = 5 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0201c = {
+ if = { limit = { xjjt_scene_0201 = yes piety >= 60 } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = {  }
+   add_piety = -60 global_var:xjj_tian = { set_variable = { name = xjjt_path value = 5 } xj_init = yes add_character_flag = { flag = xjjt_away years = 6 } add_trait = xjjt_ghost } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0202a = {
+ if = { limit = { xjjt_scene_0202 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_great add_character_modifier = xjjt_master }
+   add_prestige = 35 global_var:xjj_tian = { add_character_modifier = { modifier = xjjt_ward years = 20 } if = { limit = { var:xjjt_path ?= 3 } change_variable = { name = xj_mercy add = 6 } } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0202b = {
+ if = { limit = { xjjt_scene_0202 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_great add_character_modifier = xjjt_master }
+   global_var:xjj_tian = { add_intrigue_skill = 2 } change_variable = { name = xj_witness add = 2 } add_character_modifier = { modifier = xjjt_agent years = 5 } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0202c = {
+ if = { limit = { xjjt_scene_0202 = yes xjb_n_rare >= 1 gold >= 12 } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_great add_character_modifier = xjjt_master }
+   change_variable = { name = xjb_rare add = -1 } remove_short_term_gold = 12 global_var:xjj_tian = { change_variable = { name = xj_clue add = 2 } add_character_modifier = { modifier = xjjt_art years = 15 } if = { limit = { var:xjjt_path ?= 3 } change_variable = { name = xj_mercy add = 12 } add_character_flag = xjjt_notes } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0301a = {
+ if = { limit = { xjjt_scene_0301 = yes xjjt_can_aid = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = {  }
+   xjjt_aided = yes } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0301b = {
+ if = { limit = { xjjt_scene_0301 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = {  }
+   xjjt_alone = yes } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0302a = {
+ if = { limit = { xjjt_scene_0302 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_venerated }
+   add_prestige = 120 dynasty = { add_dynasty_prestige = 30 } dynasty = { add_dynasty_modifier = { modifier = xjjt_shelter years = 20 } } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_do_0302b = {
+ if = { limit = { xjjt_scene_0302 = yes } xj_init = yes remove_global_variable = xjjt_busy global_var:xjj_tian = { add_character_flag = xjjt_venerated }
+   add_stress = -400 remove_character_modifier = xjjt_debt change_variable = { name = xj_clue add = 3 } change_variable = { name = xj_witness add = 3 } } else = { remove_global_variable = xjjt_busy }
+}
+xjjt_route = {
+ if = { limit = { global_var:xjj_tian ?= { is_alive = yes is_ai = no } }
+  global_var:xjj_tian = { xjjt_calendar = yes }
+ }
+ else_if = { limit = { global_var:xjj_tian ?= { is_alive = no } title:c_xjj_tian.holder ?= { is_alive = yes is_ai = no dynasty ?= dynasty:xj_house_1 } } title:c_xjj_tian.holder = { xjjt_calendar = yes } }
+ else = { title:d_xj_li.holder ?= { xjjt_calendar = yes } }
+}
+xjjt_calendar = {
+ if = { limit = { xjjt_head = yes xjjt_idle = yes exists = global_var:xjj_tian }
+  if = { limit = { xjjt_scene_0005 = yes } trigger_event = { id = xj_jt.0005 } }
+  else_if = { limit = { xjjt_scene_0302 = yes } trigger_event = { id = xj_jt.0302 } }
+  else_if = { limit = { xjjt_scene_0001 = yes } trigger_event = { id = xj_jt.0001 } }
+  else_if = { limit = { xjjt_scene_0002 = yes } trigger_event = { id = xj_jt.0002 } }
+  else_if = { limit = { xjjt_scene_0102 = yes } trigger_event = { id = xj_jt.0102 } }
+  else_if = { limit = { xjjt_scene_0003 = yes } trigger_event = { id = xj_jt.0003 } }
+  else_if = { limit = { xjjt_scene_0103 = yes } trigger_event = { id = xj_jt.0103 } }
+  else_if = { limit = { xjjt_scene_0202 = yes } trigger_event = { id = xj_jt.0202 } }
+  else_if = { limit = { xjjt_scene_0004 = yes } trigger_event = { id = xj_jt.0004 } }
+  else_if = { limit = { is_ai = yes xjjt_dark_room = yes gold >= 14 } xjjt_open_book = yes }
+  else_if = { limit = { is_ai = yes xjjt_can_ride = yes var:xj_rice >= 12 } xjjt_depart = yes }
+ }
+}
+xjjt_open_book = {
+ if = { limit = { xjjt_dark_room = yes xjjt_idle = yes gold >= 6 }
+  remove_short_term_gold = 6
+  global_var:xjj_tian = { add_character_flag = xjjt_book add_learning_skill = 1 }
+  dynasty = { add_dynasty_modifier = { modifier = xjjt_scholar years = 12 } }
+ }
+}
+xjjt_depart = {
+ if = { limit = { xjjt_can_ride = yes xjjt_idle = yes var:xj_rice >= 6 }
+  change_variable = { name = xj_rice add = -6 }
+  global_var:xjj_tian = { add_character_flag = xjjt_west add_character_modifier = { modifier = xjjt_west years = 16 } }
+  character:xjj_dong = { add_character_modifier = { modifier = xjjt_west years = 16 } }
+ }
+}
+xjjt_binggu = {
+ if = { limit = { xjjt_can_switch = yes }
+  if = { limit = { has_trait = xj_path_moon }
+   remove_trait = xj_path_moon add_trait = xj_path_paradox
+   if = { limit = { has_character_flag = xj_shelf is_ruler = yes }
+    add_xj_volume_12_lifestyle_perk_points = 2
+   }
+   else = { xj_codex_open = yes }
+  }
+  xj_copy_manual = yes xj_refresh = yes
+ }
+}
+xjjt_read_guest = {
+ if = { limit = { xjjt_revelation = yes has_character_flag = xjjt_will OR = { has_trait = xj_r20 has_trait = xj_r21 } var:xj_ways = 4 var:xj_other = 0 }
+  if = { limit = { xj_read_paradox_3 = yes NOT = { has_global_variable = xj_rem_paradox } NOT = { exists = title:e_xj_yu_paradox.holder } } xj_inscribe_paradox_3 = yes }
+  else_if = { limit = { xjjt_sky_free = yes xj_read_paradox_4 = yes } xj_inscribe_paradox_4 = yes }
+  else_if = { limit = { xjjt_flame_free = yes xj_read_paradox_5 = yes } xj_inscribe_paradox_5 = yes }
+ }
+ else = { xj_ai_refine = yes }
+}
+xjjt_study = {
+ if = { limit = { xjjt_revelation = yes has_character_flag = xjjt_will xj_rank = 4 NOT = { has_character_flag = xj_intercalary } } add_character_flag = xj_intercalary }
+ if = { limit = { is_ai = yes }
+  if = { limit = { is_landed = no }
+   if = { limit = { var:xj_rice < 95 } change_variable = { name = xj_rice add = 2 } }
+   random_list = {
+    25 = { change_variable = { name = xj_tuition add = 1 } }
+    25 = { change_variable = { name = xj_clue add = 1 } }
+    15 = { change_variable = { name = xj_witness add = 1 } }
+    15 = { change_variable = { name = xj_drug add = 1 } }
+    20 = { change_variable = { name = xj_leaf add = 1 } }
+   }
+  }
+  if = { limit = { xj_rank >= 2 xj_has_manual = no var:xj_rice >= 8 var:xj_tuition >= 1 }
+   change_variable = { name = xj_rice add = -8 } change_variable = { name = xj_tuition add = -1 } xj_copy_manual = yes
+  }
+  if = { limit = { has_trait = xj_r15 xj_has_pill = no var:xj_drug >= 3 var:xj_rice >= 28 var:xj_clue >= 1 }
+   change_variable = { name = xj_drug add = -3 } change_variable = { name = xj_rice add = -8 } change_variable = { name = xj_clue add = -1 } xj_forge_pill = yes
+  }
+  if = { limit = { has_trait = xj_r18 xj_has_purple = no var:xj_leaf >= 3 var:xj_tuition >= 2 }
+   change_variable = { name = xj_leaf add = -3 } change_variable = { name = xj_tuition add = -2 } xj_forge_purple = yes
+  }
+  if = { limit = { has_trait = xj_r21 xj_has_gold = no var:xj_leaf >= 3 var:xj_witness >= 2 }
+   change_variable = { name = xj_leaf add = -3 } change_variable = { name = xj_witness add = -2 } xj_forge_gold = yes
+  }
+  # 若所参的闰位已为他人所得，只走原来允许的散法、重参流程。
+  if = { limit = { xjjt_revelation = yes xj_way2 = no xj_can_change = yes has_character_flag = xjjt_will var:xj_other = 1 }
+   if = { limit = { has_trait = xj_sky_art_1 xjjt_sky_free = no xjjt_flame_free = yes }
+    remove_trait = xj_sky_art_1 change_variable = { name = xj_other add = -1 } xj_replace_price = yes
+   }
+   else_if = { limit = { has_trait = xj_flame_art_1 xjjt_flame_free = no xjjt_sky_free = yes }
+    remove_trait = xj_flame_art_1 change_variable = { name = xj_other add = -1 } xj_replace_price = yes
+   }
+  }
+ }
+}
+xjjt_name_daoren = {
+ set_variable = { name = xjn_no value = 96002 }
+ if = { limit = { NOT = { has_nickname = nick_xjjt_daoren } } if = { limit = { has_any_nickname = yes } remove_nickname = yes } give_nickname = nick_xjjt_daoren }
+}
+xjjt_name_foshen = {
+ set_variable = { name = xjn_no value = 96003 }
+ if = { limit = { NOT = { has_nickname = nick_xjjt_foshen } } if = { limit = { has_any_nickname = yes } remove_nickname = yes } give_nickname = nick_xjjt_foshen }
+}
+xjjt_award_paradox = {
+ if = { limit = { xjjt_attempt = yes xjjt_ready_paradox = yes }
+  xjq_note_home = yes
+  if = { limit = { xj_way2 = yes }
+   set_variable = { name = xj_route value = 2 }
+   set_variable = { name = xj_borrow value = 0 }
+  }
+  else = { xj_choose_guest = yes set_variable = { name = xj_route value = 3 } }
+  if = { limit = { OR = { AND = { var:xj_route = 2 xj_way2 = yes } AND = { var:xj_route = 3 xj_way3 = yes } } }
+   add_character_flag = xj_sealing
+   if = { limit = { var:xj_route = 2 has_trait = xj_path_paradox NOR = { has_global_variable = xj_rem_paradox exists = title:e_xj_yu_paradox.holder } } save_scope_as = xj_adept create_title_and_vassal_change = { type = created save_scope_as = xj_investiture add_claim_on_loss = no } title:e_xj_yu_paradox = { change_title_holder = { holder = scope:xj_adept change = scope:xj_investiture } } resolve_title_and_vassal_change = scope:xj_investiture set_primary_title_to = title:e_xj_yu_paradox  if = { limit = { has_title = title:e_xj_yu_paradox } set_global_variable = { name = xj_rem_paradox value = this } set_global_variable = { name = xj_opened_rem_paradox value = 1 }  add_character_flag = xj_invested } }
+   else_if = { limit = { var:xj_route = 3 has_trait = xj_path_paradox has_trait = xj_flame_art_1 var:xj_borrow = 2 NOR = { has_global_variable = xj_leap_flame exists = title:e_xj_run_flame.holder } } save_scope_as = xj_adept create_title_and_vassal_change = { type = created save_scope_as = xj_investiture add_claim_on_loss = no } title:e_xj_run_flame = { change_title_holder = { holder = scope:xj_adept change = scope:xj_investiture } } resolve_title_and_vassal_change = scope:xj_investiture set_primary_title_to = title:e_xj_run_flame  if = { limit = { has_title = title:e_xj_run_flame } set_global_variable = { name = xj_leap_flame value = this } set_global_variable = { name = xj_opened_leap_flame value = 1 }  add_character_flag = xj_invested } }
+   else_if = { limit = { var:xj_route = 3 has_trait = xj_path_paradox has_trait = xj_sky_art_1 var:xj_borrow = 1 NOR = { has_global_variable = xj_leap_sky exists = title:e_xj_run_sky.holder } } save_scope_as = xj_adept create_title_and_vassal_change = { type = created save_scope_as = xj_investiture add_claim_on_loss = no } title:e_xj_run_sky = { change_title_holder = { holder = scope:xj_adept change = scope:xj_investiture } } resolve_title_and_vassal_change = scope:xj_investiture set_primary_title_to = title:e_xj_run_sky  if = { limit = { has_title = title:e_xj_run_sky } set_global_variable = { name = xj_leap_sky value = this } set_global_variable = { name = xj_opened_leap_sky value = 1 }  add_character_flag = xj_invested } }
+   if = { limit = { has_character_flag = xj_invested OR = { has_title = title:e_xj_yu_paradox has_title = title:e_xj_run_flame has_title = title:e_xj_run_sky } }
+    xj_cost = yes change_variable = { name = xj_clue add = -5 } change_variable = { name = xj_power add = -8 }
+    xj_advance = yes
+    if = { limit = { has_trait = xj_r22 }
+     xjq_first_kin = yes add_trait = xj_zhibei_zhenjun xjjt_name_daoren = yes
+    }
+   }
+   remove_character_flag = xj_invested remove_character_flag = xj_sealing
+  }
+ }
+}
+xjjt_award_lotus = {
+ if = { limit = { xjjt_attempt = yes xjjt_ready_lotus = yes }
+  add_character_flag = { flag = xjmt_entering days = 5 }
+  xjq_note_home = yes save_scope_as = xjjt_elder
+  create_title_and_vassal_change = { type = created save_scope_as = xjjt_elevation add_claim_on_loss = no }
+  title:e_xjjt_lotus = {
+   change_title_holder = { holder = scope:xjjt_elder change = scope:xjjt_elevation }
+  }
+  resolve_title_and_vassal_change = scope:xjjt_elevation
+  if = { limit = { has_title = title:e_xjjt_lotus }
+   title:e_xjjt_lotus = { set_variable = { name = xjq_spirit value = 1 } }
+   set_primary_title_to = title:e_xjjt_lotus
+   add_trait = xj_zhibei_faxiang xjmt_shed = yes xjmt_seat = yes xjjt_name_foshen = yes
+   xjgs_retire = yes
+  }
+ }
+}
+xjjt_miss = {
+ if = { limit = { xjjt_attempt = yes OR = { xjjt_ready_paradox = yes xjjt_ready_lotus = yes } }
+  if = { limit = { var:xjjt_path ?= 2 }
+   xj_cost = yes change_variable = { name = xj_clue add = -5 } change_variable = { name = xj_power add = -8 }
+   set_variable = { name = xj_qi value = 0 }
+  }
+  else = { change_variable = { name = xj_mercy add = -120 } }
+  add_character_modifier = { modifier = xjjt_wound years = 10 }
+  change_variable = { name = xj_life add = -5 }
+  add_stress = 18
+ }
+}
+xjjt_aided = {
+ if = { limit = { xjjt_scene_0301 = yes xjjt_can_aid = yes }
+  global_var:xjj_tian = {
+   remove_character_flag = xjjt_hit
+   random = { chance = xjjt_house_chance add_character_flag = xjjt_hit }
+   if = { limit = { has_character_flag = xjjt_hit }
+    remove_character_flag = xjjt_hit
+    if = { limit = { xjjt_ready_paradox = yes } xjjt_award_paradox = yes }
+    else_if = { limit = { xjjt_ready_lotus = yes } xjjt_award_lotus = yes }
+   }
+   else = { xjjt_miss = yes }
+  }
+  if = { limit = { global_var:xjj_tian ?= { OR = { has_trait = xj_zhibei_zhenjun has_trait = xj_zhibei_faxiang } } }
+   add_piety = -120 change_variable = { name = xj_rice add = -60 } if = { limit = { NOT = { this ?= global_var:xjj_tian } } change_variable = { name = xj_power add = -8 } }
+   
+   trigger_event = { id = xj_jt.0302 }
+  }
+  else_if = { limit = { global_var:xjj_tian ?= { has_character_modifier = xjjt_wound } }
+   add_piety = -120 change_variable = { name = xj_rice add = -60 } if = { limit = { NOT = { this ?= global_var:xjj_tian } } change_variable = { name = xj_power add = -8 } }
+   send_interface_message = { type = event_generic_bad title = xjjt_loss_t desc = xjjt_loss_d }
+  }
+  else = { send_interface_message = { type = event_generic_neutral title = xjjt_delayed_t desc = xjjt_delayed_d } }
+ }
+}
+xjjt_alone = {
+ if = { limit = { xjjt_scene_0301 = yes }
+  global_var:xjj_tian = {
+   remove_character_flag = xjjt_hit
+   random = { chance = xjjt_self_chance add_character_flag = xjjt_hit }
+   if = { limit = { has_character_flag = xjjt_hit }
+    remove_character_flag = xjjt_hit
+    if = { limit = { xjjt_ready_paradox = yes } xjjt_award_paradox = yes }
+    else_if = { limit = { xjjt_ready_lotus = yes } xjjt_award_lotus = yes }
+   }
+   else = { xjjt_miss = yes }
+  }
+  if = { limit = { global_var:xjj_tian ?= { OR = { has_trait = xj_zhibei_zhenjun has_trait = xj_zhibei_faxiang } } }
+   
+   global_var:xjj_tian = { add_prestige = 150 change_variable = { name = xj_merits add = 3 } }
+   trigger_event = { id = xj_jt.0302 }
+  }
+  else_if = { limit = { global_var:xjj_tian ?= { has_character_modifier = xjjt_wound } }
+   
+   send_interface_message = { type = event_generic_bad title = xjjt_loss_t desc = xjjt_loss_d }
+  }
+  else = { send_interface_message = { type = event_generic_neutral title = xjjt_delayed_t desc = xjjt_delayed_d } }
+ }
+}

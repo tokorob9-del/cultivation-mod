@@ -1,0 +1,11 @@
+﻿xj_food_init = {
+ xj_init = yes if = { limit = { NOT = { has_variable = xj_bills } } set_variable = { name = xj_bills value = 0 }  }
+}
+
+xj_receipt = {
+ xj_food_init = yes if = { limit = { var:xj_bills < 6 } change_variable = { name = xj_bills add = 1 }  }
+}
+
+xj_commission = {
+ xj_food_init = yes if = { limit = { xj_port_li = yes } trigger_event = { id = xjport.0010 }  } else_if = { limit = { xj_port_abbey = yes } trigger_event = { id = xjport.0011 }  } else_if = { limit = { xj_port_chi = yes } trigger_event = { id = xjport.0012 }  } else_if = { limit = { xj_port_yu = yes } trigger_event = { id = xjport.0013 }  } else_if = { limit = { xj_port_xiuyue = yes } trigger_event = { id = xjport.0014 }  } else_if = { limit = { xj_port_jin = yes } trigger_event = { id = xjport.0015 }  } else_if = { limit = { xj_port_shan = yes } trigger_event = { id = xjport.0016 }  } else_if = { limit = { xj_port_zhao = yes } trigger_event = { id = xjport.0017 }  } else_if = { limit = { xj_port_chen = yes } trigger_event = { id = xjport.0018 }  } else_if = { limit = { xj_port_xu = yes } trigger_event = { id = xjport.0019 }  } else_if = { limit = { xj_port_wu = yes } trigger_event = { id = xjport.0020 }  } else_if = { limit = { xj_port_chenyu = yes } trigger_event = { id = xjport.0021 }  } else_if = { limit = { xj_port_chang = yes } trigger_event = { id = xjport.0022 }  } else_if = { limit = { xj_port_xuan = yes } trigger_event = { id = xjport.0023 }  } else_if = { limit = { xj_port_zi = yes } trigger_event = { id = xjport.0024 }  } else_if = { limit = { xj_port_jian = yes } trigger_event = { id = xjport.0025 }  } else_if = { limit = { xj_port_kui = yes } trigger_event = { id = xjport.0026 }  } else_if = { limit = { xj_port_xue = yes } trigger_event = { id = xjport.0027 }  } else_if = { limit = { xj_port_heng = yes } trigger_event = { id = xjport.0028 }  } else_if = { limit = { xj_port_nan = yes } trigger_event = { id = xjport.0029 }  } else_if = { limit = { xj_port_hai = yes } trigger_event = { id = xjport.0030 }  } else_if = { limit = { xj_port_north = yes } trigger_event = { id = xjport.0031 }  } else_if = { limit = { xj_port_luo = yes } trigger_event = { id = xjport.0032 }  } else = { trigger_event = { id = xjport.0010 }  }
+}

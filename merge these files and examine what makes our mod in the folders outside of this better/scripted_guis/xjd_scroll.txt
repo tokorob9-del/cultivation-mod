@@ -1,0 +1,148 @@
+﻿
+xjd_stop = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no has_variable = xjd_mode }
+ effect = { if = { limit = { is_ai = no has_variable = xjd_mode } xjd_mode_off = yes }
+  }
+}
+
+
+xjd_calm = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { xjd_eligible = yes }
+ effect = { if = { limit = { xjd_eligible = yes } xjd_mode1 = yes }
+  }
+}
+
+
+xjd_full = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { xjd_eligible = yes }
+ effect = { if = { limit = { xjd_eligible = yes } xjd_mode2 = yes }
+  }
+}
+
+
+xjd_now = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { xjd_active = yes NOT = { has_character_flag = xjd_lock } }
+ effect = { if = { limit = { xjd_active = yes NOT = { has_character_flag = xjd_lock } } xjd_tick = yes }
+  }
+}
+
+
+xjd_index = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no is_alive = yes }
+ effect = { if = { limit = { is_ai = no is_alive = yes } xjd_index = yes }
+  }
+}
+
+
+xjd_slot1 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no xjwf_has_c = yes }
+ effect = { if = { limit = { is_ai = no xjwf_has_c = yes } set_variable = { name = xjd_short value = 1  }  }
+  }
+}
+
+
+xjd_slot2 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no xjwf_has_f = yes }
+ effect = { if = { limit = { is_ai = no xjwf_has_f = yes } set_variable = { name = xjd_short value = 2  }  }
+  }
+}
+
+
+xjd_slot3 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no xjwf_has_j = yes }
+ effect = { if = { limit = { is_ai = no xjwf_has_j = yes } set_variable = { name = xjd_short value = 3  }  }
+  }
+}
+
+
+xjd_reset = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no has_variable = xjd_short }
+ effect = { if = { limit = { is_ai = no has_variable = xjd_short } if = { limit = { has_variable = xjd_short } remove_variable = xjd_short }
+  }
+  }
+}
+
+
+xjd_pray1 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { xjd_shifu = yes }
+ effect = { if = { limit = { xjd_shifu = yes } set_variable = { name = xjd_prayer value = 1  } if = { limit = { has_variable = xjd_mode } remove_variable = xjd_mode }
+  }
+  }
+}
+
+
+xjd_pray2 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { xjd_shifu = yes }
+ effect = { if = { limit = { xjd_shifu = yes } set_variable = { name = xjd_prayer value = 2  } if = { limit = { has_variable = xjd_mode } remove_variable = xjd_mode }
+  }
+  }
+}
+
+
+xjd_halt = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no has_variable = xjd_prayer }
+ effect = { if = { limit = { is_ai = no has_variable = xjd_prayer } if = { limit = { has_variable = xjd_prayer } remove_variable = xjd_prayer }
+  }
+  }
+}
+
+
+xjd_matins = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { xjd_retreat = yes }
+ effect = { if = { limit = { xjd_retreat = yes } xjd_observe = yes }
+  }
+}
+
+
+xjd_mudra1 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no xjd_hand1 = yes NOR = { exists = var:xj_foe has_variable = xj_drawn } }
+ effect = { if = { limit = { is_ai = no xjd_hand1 = yes NOR = { exists = var:xj_foe has_variable = xj_drawn } } set_variable = { name = xjd_mudra value = 1  }  }
+  }
+}
+
+
+xjd_mudra2 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no xjd_hand2 = yes NOR = { exists = var:xj_foe has_variable = xj_drawn } }
+ effect = { if = { limit = { is_ai = no xjd_hand2 = yes NOR = { exists = var:xj_foe has_variable = xj_drawn } } set_variable = { name = xjd_mudra value = 2  }  }
+  }
+}
+
+
+xjd_mudra3 = {
+ scope = character
+ is_shown = { always = yes }
+ is_valid = { is_ai = no xjd_hand3 = yes NOR = { exists = var:xj_foe has_variable = xj_drawn } }
+ effect = { if = { limit = { is_ai = no xjd_hand3 = yes NOR = { exists = var:xj_foe has_variable = xj_drawn } } set_variable = { name = xjd_mudra value = 3  }  }
+  }
+}
+

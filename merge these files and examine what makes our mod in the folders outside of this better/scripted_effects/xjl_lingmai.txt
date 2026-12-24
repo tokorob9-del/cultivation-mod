@@ -1,0 +1,665 @@
+﻿
+xjl_bind = {
+ if = { limit = { has_variable = xjl_bond } remove_variable = xjl_bond }
+ save_scope_as = xjl_self
+ if = { limit = { any_character_war = { count = 1 xjl_leaders = yes } } random_character_war = { limit = { xjl_leaders = yes } save_scope_as = xjl_match } set_variable = { name = xjl_bond value = scope:xjl_match days = 31 }  }
+ else_if = { limit = { any_character_war = { count = 1 xjl_opposed = yes } } random_character_war = { limit = { xjl_opposed = yes } save_scope_as = xjl_match } set_variable = { name = xjl_bond value = scope:xjl_match days = 31 }  }
+}
+
+
+xjl_merit_a = {
+ if = { limit = { NOT = { has_variable = xjl_chill_a } OR = { NOT = { has_variable = xjl_a } var:xjl_a < 20 } } set_variable = { name = xjl_actual value = scope:xjl_winner.var:xjl_award  } if = { limit = { NOT = { has_variable = xjl_a } } set_variable = { name = xjl_a value = 0  }  }
+ set_variable = { name = xjl_room value = 20  } change_variable = { name = xjl_room subtract = var:xjl_a } if = { limit = { var:xjl_actual > var:xjl_room } set_variable = { name = xjl_actual value = var:xjl_room  }  }
+ change_variable = { name = xjl_a add = var:xjl_actual } change_variable = { name = xjl_net add = var:xjl_actual } set_variable = { name = xjl_chill_a value = 1 days = 548 } scope:xjl_winner = { set_variable = { name = xjl_award value = prev.var:xjl_actual  }  } if = { limit = { var:xjl_actual > 0 } xjl_bell = yes }
+ if = { limit = { has_variable = xjl_room } remove_variable = xjl_room }
+ if = { limit = { has_variable = xjl_actual } remove_variable = xjl_actual }
+  }
+ else = { scope:xjl_winner = { set_variable = { name = xjl_award value = 0  }  } }
+}
+
+
+xjl_merit_d = {
+ if = { limit = { NOT = { has_variable = xjl_chill_d } OR = { NOT = { has_variable = xjl_d } var:xjl_d < 20 } } set_variable = { name = xjl_actual value = scope:xjl_winner.var:xjl_award  } if = { limit = { NOT = { has_variable = xjl_d } } set_variable = { name = xjl_d value = 0  }  }
+ set_variable = { name = xjl_room value = 20  } change_variable = { name = xjl_room subtract = var:xjl_d } if = { limit = { var:xjl_actual > var:xjl_room } set_variable = { name = xjl_actual value = var:xjl_room  }  }
+ change_variable = { name = xjl_d add = var:xjl_actual } change_variable = { name = xjl_net subtract = var:xjl_actual } set_variable = { name = xjl_chill_d value = 1 days = 548 } scope:xjl_winner = { set_variable = { name = xjl_award value = prev.var:xjl_actual  }  } if = { limit = { var:xjl_actual > 0 } xjl_bell = yes }
+ if = { limit = { has_variable = xjl_room } remove_variable = xjl_room }
+ if = { limit = { has_variable = xjl_actual } remove_variable = xjl_actual }
+  }
+ else = { scope:xjl_winner = { set_variable = { name = xjl_award value = 0  }  } }
+}
+
+
+xjl_bell = {
+ if = { limit = { NOT = { has_variable = xjl_watch } } set_variable = { name = xjl_watch value = 1 days = 60 } save_scope_as = xjl_war primary_attacker = { trigger_event = { id = xjl.0901 days = 45 } } }
+}
+
+
+xjl_judge = {
+ if = { limit = { xjl_ready_a = yes primary_attacker = { is_ai = yes } } if = { limit = { has_variable = xjl_warn_a } end_war = attacker }
+ else = { set_variable = { name = xjl_warn_a value = 1 days = 95 } primary_defender = { if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjl_warn }  }
+  } xjl_bell = yes }
+  }
+ else_if = { limit = { xjl_ready_d = yes primary_defender = { is_ai = yes } } if = { limit = { has_variable = xjl_warn_d } end_war = defender }
+ else = { set_variable = { name = xjl_warn_d value = 1 days = 95 } primary_attacker = { if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjl_warn }  }
+  } xjl_bell = yes }
+  }
+ else = { if = { limit = { has_variable = xjl_warn_a } remove_variable = xjl_warn_a }
+ if = { limit = { has_variable = xjl_warn_d } remove_variable = xjl_warn_d }
+ xjl_bell = yes }
+}
+
+
+xjl_wake = {
+ if = { limit = { is_landed = yes is_at_war = yes } every_character_war = { limit = { primary_attacker = prev has_variable = xjl_net NOT = { has_variable = xjl_watch } } xjl_bell = yes } }
+}
+
+
+xjl_merit = {
+ if = { limit = { NOT = { has_variable = xjl_net } } set_variable = { name = xjl_net value = 0  }  }
+ save_scope_as = xjl_war
+ scope:xjl_winner = { set_variable = { name = xjl_award value = 3  } if = { limit = { xj_field_rank >= 4 } set_variable = { name = xjl_award value = 9  }  }
+ else_if = { limit = { xj_field_rank >= 3 } set_variable = { name = xjl_award value = 7  }  }
+ else_if = { limit = { xj_field_rank >= 2 } set_variable = { name = xjl_award value = 5  }  }
+ if = { limit = { xj_field_rank > scope:xjl_loser.xj_field_rank } change_variable = { name = xjl_award add = 2 }  }
+  }
+ if = { limit = { any_war_attacker = { this = scope:xjl_winner } } xjl_merit_a = yes }
+ else = { xjl_merit_d = yes }
+ if = { limit = { scope:xjl_winner = { var:xjl_award > 0 } } scope:xjl_winner = { if = { limit = { is_ai = no } send_interface_message = { type = event_generic_good title = xjl_reward }  }
+  } scope:xjl_loser = { if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjl_loss }  }
+  } }
+ else = { scope:xjl_winner = { if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjl_dry }  }
+  } }
+}
+
+
+xjl_account = {
+ if = { limit = { has_character_flag = xj_red_duel xj_duel_here = yes var:xj_round >= 4 exists = var:xjl_bond } save_scope_as = xjl_self
+ if = { limit = { var:xjl_bond = { xjl_opposed = yes } } if = { limit = { xj_duel_up = yes } save_scope_as = xjl_winner scope:xj_enemy = { save_scope_as = xjl_loser } var:xjl_bond = { xjl_merit = yes } }
+ else_if = { limit = { xj_duel_down = yes xj_escaped = no } save_scope_as = xjl_loser scope:xj_enemy = { save_scope_as = xjl_winner } var:xjl_bond = { xjl_merit = yes } }
+  }
+ if = { limit = { has_variable = xjl_bond } remove_variable = xjl_bond }
+  }
+}
+
+
+xjl_close_a = {
+ if = { limit = { xjl_lead_a = yes } scope:xjl_war = { end_war = attacker } }
+}
+
+
+xjl_close_d = {
+ if = { limit = { xjl_lead_d = yes } scope:xjl_war = { end_war = defender } }
+}
+
+
+xjl_clean = {
+ if = { limit = { has_variable = xjl_side } remove_variable = xjl_side }
+ if = { limit = { has_variable = xjl_time } remove_variable = xjl_time }
+ if = { limit = { has_variable = xjl_last } remove_variable = xjl_last }
+ if = { limit = { has_variable = xjl_opened } remove_variable = xjl_opened }
+ if = { limit = { has_variable = xjl_counter } remove_variable = xjl_counter }
+ if = { limit = { has_variable = xjl_chained } remove_variable = xjl_chained }
+ if = { limit = { has_variable = xjl_opened_by_ai } remove_variable = xjl_opened_by_ai }
+ if = { limit = { has_variable = xjl_myhit } remove_variable = xjl_myhit }
+ if = { limit = { has_variable = xjl_theirhit } remove_variable = xjl_theirhit }
+
+ if = { limit = { has_variable = xjd_mine } remove_variable = xjd_mine }
+if = { limit = { has_variable = xjd_other } remove_variable = xjd_other }
+if = { limit = { has_variable = xjd_mana } remove_variable = xjd_mana }
+if = { limit = { has_variable = xjd_pool } remove_variable = xjd_pool }
+if = { limit = { has_variable = xjd_blow } remove_variable = xjd_blow }
+if = { limit = { has_variable = xjd_broken } remove_variable = xjd_broken }
+
+
+ if = { limit = { has_variable = xjd_mark_mine } remove_variable = xjd_mark_mine }
+if = { limit = { has_variable = xjd_mark_other } remove_variable = xjd_mark_other }
+
+}
+
+
+xjl_prepare = {
+ set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } set_variable = { name = xjl_last value = 0  } set_variable = { name = xjl_opened value = 0  } set_variable = { name = xjl_counter value = 0  } set_variable = { name = xjl_chained value = 0  } set_variable = { name = xjl_opened_by_ai value = 0  } set_variable = { name = xjl_myhit value = 0  } set_variable = { name = xjl_theirhit value = 0  }
+
+ if = { limit = { exists = scope:xj_enemy } xjd_open = yes }
+
+}
+
+
+xjl_resonate = {
+ if = { limit = { xjl_pair1 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 1  }  }
+ else_if = { limit = { xjl_pair2 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 2  }  }
+ else_if = { limit = { xjl_pair3 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 3  }  }
+ else_if = { limit = { xjl_pair4 = yes } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 4  }  }
+ else_if = { limit = { xjl_pair5 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 5  }  }
+ else_if = { limit = { xjl_pair6 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 6  }  }
+ else_if = { limit = { xjl_pair7 = yes } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = 3 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 7  }  }
+ else_if = { limit = { xjl_pair8 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 8  }  }
+ else_if = { limit = { xjl_pair9 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 9  }  }
+ else_if = { limit = { xjl_pair10 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 10  }  }
+ else_if = { limit = { xjl_pair11 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 11  }  }
+ else_if = { limit = { xjl_pair12 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 12  }  }
+ else_if = { limit = { xjl_pair13 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 13  }  }
+ else_if = { limit = { xjl_pair14 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 14  }  }
+ else_if = { limit = { xjl_pair15 = yes } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 15  }  }
+ else_if = { limit = { xjl_pair16 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 16  }  }
+ else_if = { limit = { xjl_pair17 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 17  }  }
+ else_if = { limit = { xjl_pair18 = yes } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 18  }  }
+ else_if = { limit = { xjl_pair19 = yes } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = 3 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 19  }  }
+ else_if = { limit = { xjl_pair20 = yes } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = 3 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 20  }  }
+ else_if = { limit = { xjl_pair21 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 21  }  }
+ else_if = { limit = { xjl_pair22 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 22  }  }
+ else_if = { limit = { xjl_pair23 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 23  }  }
+ else_if = { limit = { xjl_pair24 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 24  }  }
+ else_if = { limit = { xjl_pair25 = yes } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 25  }  }
+ else_if = { limit = { xjl_pair26 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 26  }  }
+ else_if = { limit = { xjl_pair27 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 27  }  }
+ else_if = { limit = { xjl_pair28 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 28  }  }
+ else_if = { limit = { xjl_pair29 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 29  }  }
+ else_if = { limit = { xjl_pair30 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 30  }  }
+ else_if = { limit = { xjl_pair31 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 31  }  }
+ else_if = { limit = { xjl_pair32 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 32  }  }
+ else_if = { limit = { xjl_pair33 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 33  }  }
+ else_if = { limit = { xjl_pair34 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 34  }  }
+ else_if = { limit = { xjl_pair35 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 35  }  }
+ else_if = { limit = { xjl_pair36 = yes } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = 3 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 36  }  }
+ else_if = { limit = { xjl_pair37 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 37  }  }
+ else_if = { limit = { xjl_pair38 = yes } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 38  }  }
+ else_if = { limit = { xjl_pair39 = yes } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = 3 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 39  }  }
+ else_if = { limit = { xjl_pair40 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 40  }  }
+ else_if = { limit = { xjl_pair41 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 41  }  }
+ else_if = { limit = { xjl_pair42 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 42  }  }
+ else_if = { limit = { xjl_pair43 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 43  }  }
+ else_if = { limit = { xjl_pair44 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 44  }  }
+ else_if = { limit = { xjl_pair45 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 45  }  }
+ else_if = { limit = { xjl_pair46 = yes } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 46  }  }
+ else_if = { limit = { xjl_pair47 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 47  }  }
+ else_if = { limit = { xjl_pair48 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 48  }  }
+ else_if = { limit = { xjl_pair49 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 49  }  }
+ else_if = { limit = { xjl_pair50 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 50  }  }
+ else_if = { limit = { xjl_pair51 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 51  }  }
+ else_if = { limit = { xjl_pair52 = yes } change_variable = { name = xj_power add = 2 } change_variable = { name = xj_salvage add = 1 } if = { limit = { var:xj_power > xj_capacity } set_variable = { name = xj_power value = xj_capacity  }  }
+ set_variable = { name = xjl_myhit value = 52  }  }
+ else_if = { limit = { xjl_pair53 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 53  }  }
+ else_if = { limit = { xjl_pair54 = yes } change_variable = { name = xj_salvage add = 2 } if = { limit = { var:xj_intent = 1 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 54  }  }
+ else_if = { limit = { xjl_pair55 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 55  }  }
+ else_if = { limit = { xjl_pair56 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 56  }  }
+ else_if = { limit = { xjl_pair57 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 57  }  }
+ else_if = { limit = { xjl_pair58 = yes } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ if = { limit = { var:xj_intent >= 4 } change_variable = { name = xj_delta add = 2 }  }
+ set_variable = { name = xjl_myhit value = 58  }  }
+ else_if = { limit = { xjl_pair59 = yes } if = { limit = { OR = { var:xj_intent = 2 var:xj_intent = 5 } } change_variable = { name = xj_delta add = 2 }  }
+ else = { change_variable = { name = xj_delta add = 1 }  }
+ set_variable = { name = xjl_myhit value = 59  }  }
+ else_if = { limit = { xjl_pair60 = yes } set_variable = { name = xj_lock value = 1  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_myhit value = 60  }  }
+ else = { change_variable = { name = xj_salvage add = 1 }  }
+}
+
+
+xjl_duel_domain = {
+ if = { limit = { has_variable = xjl_side xj_duel_here = yes } set_variable = { name = xjl_last value = 0  } if = { limit = { var:xj_stance = 31 xjl_open = yes } change_variable = { name = xj_power add = -2 } set_variable = { name = xjl_opened value = 1  } set_variable = { name = xjl_last value = 1  } set_variable = { name = xjl_side value = 1  } set_variable = { name = xjl_time value = 2  } change_variable = { name = xj_delta add = 1 }  }
+ else_if = { limit = { var:xj_stance = 32 xjl_break = yes } set_variable = { name = xjl_last value = 3  } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } if = { limit = { xjl_breaker = yes } change_variable = { name = xj_power add = -1 } change_variable = { name = xj_delta add = 3 }  }
+ else = { change_variable = { name = xj_power add = -2 } change_variable = { name = xj_delta add = 1 }  }
+  }
+ else_if = { limit = { var:xj_stance = 33 xjl_link = yes } change_variable = { name = xj_power add = -1 } set_variable = { name = xjl_chained value = 1  } if = { limit = { scope:xj_enemy = { is_ai = yes xjl_formed = yes } var:xj_esupply >= 1 var:xjl_counter = 0 OR = { scope:xj_enemy = { xjl_pierce = yes } xjl_cross_them = yes } var:xj_round = 2 } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_counter value = 1  } set_variable = { name = xjl_last value = 4  } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } change_variable = { name = xj_delta add = -1 }  }
+ else = { set_variable = { name = xjl_last value = 5  } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } change_variable = { name = xj_delta add = 3 } xjl_resonate = yes }
+  }
+ else_if = { limit = { var:xj_stance = 34 xjl_quit = yes } set_variable = { name = xjl_last value = 11  } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } change_variable = { name = xj_salvage add = 2 } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { var:xjl_side = 1 } if = { limit = { scope:xj_enemy = { is_ai = yes xjl_formed = yes } var:xj_esupply >= 1 var:xjl_counter = 0 OR = { scope:xj_enemy = { xjl_pierce = yes } xjl_cross_them = yes } var:xj_round = 2 } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_counter value = 1  } set_variable = { name = xjl_last value = 4  } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } change_variable = { name = xj_delta add = -1 }  }
+ else = { change_variable = { name = xj_delta add = 1 } change_variable = { name = xjl_time add = -1 } set_variable = { name = xjl_last value = 8  }  }
+  }
+ else_if = { limit = { var:xjl_side = -1 } if = { limit = { scope:xj_enemy = { is_ai = yes xjl_formed = yes } var:xj_esupply >= 1 scope:xj_enemy = { OR = { xj_actual_arts >= 3 xjl_combo = yes } } } set_variable = { name = xjl_last value = 6  } set_variable = { name = xjl_side value = 0  } set_variable = { name = xjl_time value = 0  } if = { limit = { var:xj_esupply >= 1 } change_variable = { name = xj_esupply add = -1 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ change_variable = { name = xj_delta add = -2 } if = { limit = { scope:xj_enemy = { xjl_combo = yes } } change_variable = { name = xj_delta add = -1 } set_variable = { name = xjl_theirhit value = 1  } if = { limit = { scope:xj_enemy = { xjl_pair1 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair2 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair3 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair4 = yes } } if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair5 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair6 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair7 = yes } } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair8 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair9 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair10 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair11 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair12 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair13 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair14 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair15 = yes } } if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair16 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair17 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair18 = yes } } if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair19 = yes } } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair20 = yes } } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair21 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair22 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair23 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair24 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair25 = yes } } if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair26 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair27 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair28 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair29 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair30 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair31 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair32 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair33 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair34 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair35 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair36 = yes } } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair37 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair38 = yes } } if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair39 = yes } } if = { limit = { var:xj_round = 3 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair40 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair41 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair42 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair43 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair44 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair45 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair46 = yes } } if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair47 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair48 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair49 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair50 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair51 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair52 = yes } } change_variable = { name = xj_esupply add = 2 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair53 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair54 = yes } } if = { limit = { var:xj_stance = 1 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair55 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair56 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair57 = yes } } change_variable = { name = xj_delta add = -1 }  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair58 = yes } } if = { limit = { var:xj_stance >= 4 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair59 = yes } } if = { limit = { var:xj_stance = 2 } change_variable = { name = xj_delta add = -2 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { xjl_pair60 = yes } } change_variable = { name = xj_delta add = -1 }  }
+  }
+  }
+ else = { change_variable = { name = xj_delta add = -2 } set_variable = { name = xjl_last value = 7  } change_variable = { name = xjl_time add = -1 }  }
+  }
+ else_if = { limit = { scope:xj_enemy = { is_ai = yes xjl_formed = yes } var:xj_round < 3 var:xjl_opened_by_ai = 0 var:xj_esupply >= 2 OR = { var:xj_intent >= 3 var:xj_round = 2 } } if = { limit = { var:xj_esupply >= 2 } change_variable = { name = xj_esupply add = -2 }  }
+ else = { set_variable = { name = xj_esupply value = 0  }  }
+ set_variable = { name = xjl_opened_by_ai value = 1  } set_variable = { name = xjl_last value = 2  } set_variable = { name = xjl_side value = -1  } set_variable = { name = xjl_time value = 2  } change_variable = { name = xj_delta add = -1 }  }
+ if = { limit = { var:xjl_time <= 0 } set_variable = { name = xjl_side value = 0  }  }
+  }
+}
+
+
+xjl_sign = {
+ save_scope_as = xjl_claimant
+ if = { limit = { xjl_inherited = yes } house.var:xjl_lease = { if = { limit = { has_variable = xjl_tenant } remove_variable = xjl_tenant }
+ if = { limit = { has_variable = xjl_steward } remove_variable = xjl_steward }
+  } }
+ scope:xjl_site = { if = { limit = { xjl_lease = yes } var:xjl_tenant = { if = { limit = { has_variable = xjl_lease } remove_variable = xjl_lease }
+  } }
+ set_variable = { name = xjl_tenant value = scope:xjl_claimant.house years = 6 } set_variable = { name = xjl_steward value = scope:xjl_claimant years = 6 } set_variable = { name = xjl_guarded value = 1 days = 365 }  } house = { set_variable = { name = xjl_lease value = scope:xjl_site years = 6 }  } add_character_flag = { flag = xjl_newdeed days = 365 }
+}
+
+
+xjl_native = {
+ if = { limit = { xjl_native = yes } change_variable = { name = xj_rice add = -6 } xjl_sign = yes }
+}
+
+
+xjl_rent = {
+ if = { limit = { xjl_rent = yes } change_variable = { name = xj_rice add = -18 } change_variable = { name = xj_merits add = -1 } scope:xjl_site.holder = { xj_init = yes change_variable = { name = xj_rice add = 12 }  } xjl_sign = yes }
+}
+
+
+xjl_draw = {
+ if = { limit = { xjl_finishable = yes } house.var:xjl_lease = { set_variable = { name = xjl_exhausted value = 1 days = 730 }  } if = { limit = { has_trait = xj_r19 } remove_character_flag = xjsy_fetching add_character_flag = { flag = xjl_poured_late days = 1825 }  }
+ else = { remove_character_flag = xjsy_seeking xjwf_clean = yes add_character_flag = { flag = xjl_poured days = 1825 }  }
+  }
+}
+
+
+xjl_autodraw = {
+ if = { limit = { is_ai = yes xjl_protected = no xjl_finishable = yes } xjl_draw = yes }
+}
+
+
+xjl_gather = {
+ if = { limit = { xjl_mobile = yes xjl_our_site = yes xjl_ready_spring = yes } scope:xjl_site = { set_variable = { name = xjl_exhausted value = 1 days = 730 }  } change_variable = { name = xj_clue add = 1 } change_variable = { name = xj_rice add = 6 }  }
+}
+
+
+xjl_overdraw = {
+ if = { limit = { xjl_caretaker = yes xjl_our_site = yes xjl_ready_spring = yes var:xj_merits >= 1 } scope:xjl_site = { set_variable = { name = xjl_exhausted value = 1 days = 1825 }  } change_variable = { name = xj_clue add = 2 } change_variable = { name = xj_rice add = 14 } change_variable = { name = xj_merits add = -1 } add_stress = 14 }
+}
+
+
+xjl_host = {
+ scope:xjl_site = { if = { limit = { xjl_lease = yes var:xjl_steward ?= { is_alive = yes house ?= prev.var:xjl_tenant } } var:xjl_steward = { save_scope_as = xj_enemy } }
+ else_if = { limit = { xjl_lease = yes exists = var:xjl_tenant.house_head } var:xjl_tenant.house_head = { save_scope_as = xj_enemy } }
+ else = { holder ?= { save_scope_as = xj_enemy } }
+  }
+}
+
+
+xjl_challenge = {
+ save_scope_as = xjl_claimant
+
+ if = { limit = { xjl_contest = yes } change_variable = { name = xj_rice add = -8 } scope:xjl_site = { set_variable = { name = xjl_pending value = scope:xjl_claimant days = 31 }  } xj_duel_init = yes set_variable = { name = xjl_dispute value = scope:xjl_site days = 31 }  scope:xj_enemy = { add_character_flag = { flag = xjl_defended days = 180 }  } if = { limit = { is_ai = no } trigger_event = { id = xjfight.0001 }  }
+ else = { xjl_three = yes xjl_resolve = yes }
+  }
+}
+
+
+xjl_finish_site = {
+ if = { limit = { has_variable = xjl_dispute } remove_variable = xjl_dispute }
+ if = { limit = { scope:xjl_site.var:xjl_pending ?= this } scope:xjl_site = { if = { limit = { has_variable = xjl_pending } remove_variable = xjl_pending }
+  } }
+ xj_duel_idle = yes
+}
+
+
+xjl_resolve = {
+ set_variable = { name = xjl_outcome value = 0  } if = { limit = { xjl_result = yes } if = { limit = { xj_duel_up = yes } xjl_sign = yes change_variable = { name = xj_merits add = 1 } set_variable = { name = xjl_outcome value = 1  }  }
+ else_if = { limit = { xj_duel_down = yes } add_stress = 12 set_variable = { name = xjl_outcome value = 2  } scope:xj_enemy = { xj_init = yes change_variable = { name = xj_merits add = 1 }  } }
+ else = { set_variable = { name = xjl_outcome value = 3  }  }
+  }
+ xjl_finish_site = yes if = { limit = { is_ai = no } trigger_event = { id = xjl.0024 }  }
+}
+
+
+xjl_record = {
+ if = { limit = { xjl_author = yes } change_variable = { name = xj_rice add = -12 } change_variable = { name = xj_tuition add = -2 } if = { limit = { has_trait = xj_path_moon } house = { set_variable = { name = xjl_canon value = 1  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_frost } house = { set_variable = { name = xjl_canon value = 2  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_dark } house = { set_variable = { name = xjl_canon value = 3  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_solar } house = { set_variable = { name = xjl_canon value = 4  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_change } house = { set_variable = { name = xjl_canon value = 5  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_sun } house = { set_variable = { name = xjl_canon value = 6  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_upper } house = { set_variable = { name = xjl_canon value = 7  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_cold } house = { set_variable = { name = xjl_canon value = 8  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_purple } house = { set_variable = { name = xjl_canon value = 9  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_gold } house = { set_variable = { name = xjl_canon value = 10  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_metal } house = { set_variable = { name = xjl_canon value = 11  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_cinnabar } house = { set_variable = { name = xjl_canon value = 12  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_wood } house = { set_variable = { name = xjl_canon value = 13  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_branch } house = { set_variable = { name = xjl_canon value = 14  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_sprout } house = { set_variable = { name = xjl_canon value = 15  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_mountain } house = { set_variable = { name = xjl_canon value = 16  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_earth } house = { set_variable = { name = xjl_canon value = 17  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_wutu } house = { set_variable = { name = xjl_canon value = 18  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_water } house = { set_variable = { name = xjl_canon value = 19  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_weak } house = { set_variable = { name = xjl_canon value = 20  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_merge } house = { set_variable = { name = xjl_canon value = 21  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_creek } house = { set_variable = { name = xjl_canon value = 22  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_cloud } house = { set_variable = { name = xjl_canon value = 23  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_verdant } house = { set_variable = { name = xjl_canon value = 24  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_fire } house = { set_variable = { name = xjl_canon value = 25  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_truefire } house = { set_variable = { name = xjl_canon value = 26  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_flame } house = { set_variable = { name = xjl_canon value = 27  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_mystic } house = { set_variable = { name = xjl_canon value = 28  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_flash } house = { set_variable = { name = xjl_canon value = 29  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_thunder } house = { set_variable = { name = xjl_canon value = 30  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_witch } house = { set_variable = { name = xjl_canon value = 31  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_shadow } house = { set_variable = { name = xjl_canon value = 32  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_jade } house = { set_variable = { name = xjl_canon value = 33  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_paradox } house = { set_variable = { name = xjl_canon value = 34  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_sky } house = { set_variable = { name = xjl_canon value = 35  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_rainbow } house = { set_variable = { name = xjl_canon value = 36  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_vault } house = { set_variable = { name = xjl_canon value = 37  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_collect } house = { set_variable = { name = xjl_canon value = 38  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_freegold } house = { set_variable = { name = xjl_canon value = 39  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_keep } house = { set_variable = { name = xjl_canon value = 40  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_reform } house = { set_variable = { name = xjl_canon value = 41  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_hidden } house = { set_variable = { name = xjl_canon value = 42  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_twin } house = { set_variable = { name = xjl_canon value = 43  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_embers } house = { set_variable = { name = xjl_canon value = 44  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_return } house = { set_variable = { name = xjl_canon value = 45  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_soil } house = { set_variable = { name = xjl_canon value = 46  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_clear } house = { set_variable = { name = xjl_canon value = 47  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_real } house = { set_variable = { name = xjl_canon value = 48  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_dawn } house = { set_variable = { name = xjl_canon value = 49  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_omen } house = { set_variable = { name = xjl_canon value = 50  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_flower } house = { set_variable = { name = xjl_canon value = 51  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_deep } house = { set_variable = { name = xjl_canon value = 52  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_lower } house = { set_variable = { name = xjl_canon value = 53  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_wrath } house = { set_variable = { name = xjl_canon value = 54  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_exile } house = { set_variable = { name = xjl_canon value = 55  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_warden } house = { set_variable = { name = xjl_canon value = 56  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_blade } house = { set_variable = { name = xjl_canon value = 57  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_vitalfire } house = { set_variable = { name = xjl_canon value = 58  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+ else_if = { limit = { has_trait = xj_path_river } house = { set_variable = { name = xjl_canon value = 59  } set_variable = { name = xjl_copies value = 2  } set_variable = { name = xjl_readers value = 0  } set_variable = { name = xjl_founder value = prev  }  } }
+  }
+}
+
+
+xjl_deposit = {
+ if = { limit = { xjl_feed = yes } change_variable = { name = xj_rice add = -12 } change_variable = { name = xj_tuition add = -1 } add_character_flag = { flag = xjl_gave days = 730 } house = { change_variable = { name = xjl_copies add = 2 }  } }
+}
+
+
+xjl_copy = {
+ if = { limit = { xjl_scribe = yes } xj_copy_manual = yes if = { limit = { xj_has_manual = yes } save_scope_as = xjl_reader house = { change_variable = { name = xjl_copies add = -1 } change_variable = { name = xjl_readers add = 1 }  } add_character_flag = xjl_studied if = { limit = { is_ai = no } send_interface_message = { type = event_generic_good title = xjl_read_notice }  }
+ if = { limit = { father ?= { xjwf_parent = yes } } father = { send_interface_message = { type = event_generic_good title = xjl_read_elder left_icon = scope:xjl_reader }  } }
+ if = { limit = { mother ?= { xjwf_parent = yes } } mother = { send_interface_message = { type = event_generic_good title = xjl_read_elder left_icon = scope:xjl_reader }  } }
+  }
+  }
+}
+
+
+xjl_vow = {
+ if = { limit = { xjl_allows = yes } change_variable = { name = xj_merits add = -2 } change_variable = { name = xj_power add = -3 } add_character_flag = { flag = xjl_busy days = 1095 } scope:xjl_heir = { set_variable = { name = xjl_teacher value = prev years = 12 }  } }
+}
+
+
+xjl_bail = {
+ if = { limit = { xjd_threshold = yes xjl_reserved_ward = yes has_character_modifier = xj_burn } set_variable = { name = xj_qi value = 18  } add_character_flag = { flag = xjl_caught days = 1095 } if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjl_on_fail }  }
+ var:xjl_teacher = { if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjl_on_fail }  }
+  } }
+}
+
+
+xjl_teach = {
+ if = { limit = { xjl_mobile = yes } if = { limit = { xjl_protected = no xjl_scribe = yes OR = { has_trait = xj_r6 has_trait = xj_r15 has_trait = xj_r18 has_trait = xj_r19 } } xjl_copy = yes }
+ if = { limit = { xjl_sponsor = yes var:xj_merits >= 3 any_child = { xjl_needy = yes xjd_rank_ok = yes } } random_child = { limit = { xjl_needy = yes xjd_rank_ok = yes } save_scope_as = xjl_heir } xjl_vow = yes }
+  }
+}
+
+
+xjl_give_book = {
+ if = { limit = { xjl_canpick = yes scope:xjl_heir = { xjl_scribe = yes } } scope:xjl_heir = { xjl_copy = yes } }
+}
+
+
+xjl_give_spring = {
+ if = { limit = { xjl_canpick = yes scope:xjl_heir = { xjl_finishable = yes } } scope:xjl_heir = { xjl_draw = yes } }
+}
+
+
+xjl_move = {
+ if = { limit = { xjl_break = yes } set_variable = { name = xj_stance value = 32  }  }
+ else_if = { limit = { xjl_link = yes } set_variable = { name = xj_stance value = 33  }  }
+ else_if = { limit = { xjl_open = yes } set_variable = { name = xj_stance value = 31  }  }
+ else_if = { limit = { var:xj_round = 3 xjwf_cast_j = yes } set_variable = { name = xj_stance value = 23  }  }
+ else_if = { limit = { xjwf_cast_c = yes } set_variable = { name = xj_stance value = 21  }  }
+ else_if = { limit = { var:xj_read = 1 var:xj_intent = 1 } set_variable = { name = xj_stance value = 2  }  }
+ else_if = { limit = { var:xj_read = 1 var:xj_intent = 3 } set_variable = { name = xj_stance value = 1  }  }
+ else = { random_list = { 40 = { set_variable = { name = xj_stance value = 1  }  } 30 = { set_variable = { name = xj_stance value = 2  }  } 30 = { set_variable = { name = xj_stance value = 3  }  } } }
+ xj_duel_cross = yes
+}
+
+
+xjl_three = {
+ if = { limit = { is_ai = yes scope:xj_enemy = { is_ai = yes } xj_duel_here = yes var:xj_round = 1 } xjl_move = yes xj_tell_move = yes xj_read_open = yes xjl_move = yes xj_tell_move = yes xj_read_open = yes xjl_move = yes }
+}
+
+
+xjl_front = {
+ if = { limit = { xjl_can_enter = yes xj_field_rank >= 3 is_at_war = yes any_character_war = { primary_attacker = prev xj_forbidden_war = no primary_defender = { xjl_can_enter = yes } } } random_character_war = { limit = { primary_attacker = prev xj_forbidden_war = no primary_defender = { xjl_can_enter = yes } } primary_defender = { save_scope_as = xj_enemy } } if = { limit = { xj_field_rank >= scope:xj_enemy.xj_field_rank } xj_duel_init = yes xjl_bind = yes add_character_flag = { flag = xj_red_duel days = 31 } add_character_flag = { flag = xj_sword_rest days = 1095 } scope:xj_enemy = { add_character_flag = { flag = xj_sword_rest days = 1095 } } xjl_three = yes xj_decide_red = yes xj_duel_idle = yes  }
+  }
+}
+
+
+xjl_site_ai = {
+ if = { limit = { xjl_caretaker = yes is_ai = yes xjl_inherited = no var:xj_rice >= 24 NOT = { has_character_flag = xjl_sought } } add_character_flag = { flag = xjl_sought days = 1095 } if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } has_trait = xj_path_river } } title:c_xj_baijiang = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } OR = { has_trait = xj_path_fire has_trait = xj_path_truefire } } } title:c_xj_newch = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } OR = { has_trait = xj_path_cold has_trait = xj_path_frost } } } title:c_xj_feitang = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } OR = { has_trait = xj_path_metal has_trait = xj_path_vault has_trait = xj_path_gold } } } title:c_xj_newby = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } OR = { has_trait = xj_path_rainbow has_trait = xj_path_upper } } } title:c_xj_newdb = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } OR = { has_trait = xj_path_moon has_trait = xj_path_purple has_trait = xj_path_dark } } } title:c_xj_yuehu = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } OR = { has_trait = xj_path_water has_trait = xj_path_cinnabar } } } title:c_xj_qingsui = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { any_child = { xjl_junior = yes house ?= prev.house OR = { has_trait = xj_r6 has_trait = xj_r19 } OR = { has_trait = xj_path_sun has_trait = xj_path_jade } } } title:c_xj_qingpeak = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { has_trait = xj_path_river } title:c_xj_baijiang = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { OR = { has_trait = xj_path_fire has_trait = xj_path_truefire } } title:c_xj_newch = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { OR = { has_trait = xj_path_cold has_trait = xj_path_frost } } title:c_xj_feitang = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { OR = { has_trait = xj_path_metal has_trait = xj_path_vault has_trait = xj_path_gold } } title:c_xj_newby = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { OR = { has_trait = xj_path_rainbow has_trait = xj_path_upper } } title:c_xj_newdb = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { OR = { has_trait = xj_path_moon has_trait = xj_path_purple has_trait = xj_path_dark } } title:c_xj_yuehu = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { OR = { has_trait = xj_path_water has_trait = xj_path_cinnabar } } title:c_xj_qingsui = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ else_if = { limit = { OR = { has_trait = xj_path_sun has_trait = xj_path_jade } } title:c_xj_qingpeak = { save_scope_as = xjl_site prev = { add_character_flag = xjl_chosen } } }
+ if = { limit = { exists = scope:xjl_site has_character_flag = xjl_chosen } remove_character_flag = xjl_chosen xjl_host = yes if = { limit = { xjl_native = yes } xjl_native = yes }
+ else_if = { limit = { xjl_rent = yes var:xj_rice >= 36 var:xj_merits >= 2 } xjl_rent = yes }
+ else_if = { limit = { xjl_contest = yes xj_field_rank >= 3 xj_field_rank >= scope:xj_enemy.xj_field_rank var:xj_rice >= 38 scope:xj_enemy = { is_ai = yes NOT = { house.house_head ?= { is_ai = no } } } scope:xjl_site.holder = { is_ai = yes } } xjl_challenge = yes }
+  }
+  }
+}
+
+
+xjl_house_ai = {
+ if = { limit = { xjl_self_rule = yes } if = { limit = { xjl_author = yes var:xj_rice >= 36 var:xj_tuition >= 4 } xjl_record = yes }
+ if = { limit = { xjl_feed = yes house.var:xjl_copies = 0 var:xj_rice >= 40 var:xj_tuition >= 3 } xjl_deposit = yes }
+ xjl_site_ai = yes }
+}
+
