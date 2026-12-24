@@ -1,0 +1,10 @@
+namespace = jgsm_compact
+jgsm_compact.1000 = { type = character_event theme = realm title = jgsm_compact.1000.t desc = jgsm_compact.1000.desc
+ option = { name = jgsm_compact.1000.a ai_chance = { base = 65 }
+  trigger = { jgsm_valid_head = yes NOT = { exists = var:jgsm_senior } exists = var:jgsm_compact_petitioner var:jgsm_compact_petitioner = { jgsm_valid_head = yes faith = prev.faith NOT = { exists = var:jgsm_senior } } }
+  save_scope_as = jgsm_compact_senior
+  var:jgsm_compact_petitioner = { set_variable = { name = jgsm_senior value = scope:jgsm_compact_senior } add_character_modifier = { modifier = jgsm_branch_compact years = 5 } }
+ }
+ option = { name = jgsm_compact.1000.b ai_chance = { base = 35 } }
+ after = { if = { limit = { exists = var:jgsm_compact_petitioner } var:jgsm_compact_petitioner = { remove_character_flag = jgsm_compact_offer_pending } } remove_variable = jgsm_compact_petitioner }
+}

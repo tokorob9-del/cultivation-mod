@@ -1,0 +1,21 @@
+﻿namespace = jg_council
+jg_council.1000 = {
+ type = character_event title = jg_council.1000.t desc = jg_council.1000.desc theme = realm
+ trigger = { is_alive = yes has_trait = sect_leader jg18_member = yes }
+ option = {
+  name = jg_council.1000.a
+  ai_chance = { base = 30 modifier = { factor = 2 var:jg_council_old_count > var:jg_council_open_count } }
+  jg_council_apply_old_effect = yes
+ }
+ option = {
+  name = jg_council.1000.b
+  ai_chance = { base = 30 modifier = { factor = 2 var:jg_council_open_count > var:jg_council_old_count } }
+  jg_council_apply_open_effect = yes
+ }
+ option = { name = jg_council.1000.c ai_chance = { base = 40 } jg_council_apply_compromise_effect = yes }
+ after = {
+  remove_variable = jg_council_old_count
+  remove_variable = jg_council_open_count
+  remove_variable = jg_council_unaligned_count
+ }
+}

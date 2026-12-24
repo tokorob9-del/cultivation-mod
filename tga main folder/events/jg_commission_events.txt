@@ -1,0 +1,33 @@
+﻿namespace = jg_commission
+jg_commission.1000 = {
+ type = character_event title = jg_commission.1000.t desc = jg_commission.1000.desc theme = realm
+ trigger = {
+  is_alive = yes exists = var:jg_commission_authority exists = var:jg_commission_old_head
+  var:jg_commission_authority = { is_alive = yes has_title = title:h_china }
+  var:jg_commission_old_head = { is_alive = yes }
+ }
+ immediate = {
+  var:jg_commission_authority = { save_scope_as = jg_authority }
+  var:jg_commission_old_head = { save_scope_as = jg_previous }
+ }
+ option = {
+  name = jg_commission.1000.a ai_chance = { base = 75 }
+  jg_commission_install_effect = yes
+  if = { limit = { has_character_flag = jg_commission_installed } trigger_event = jg_commission.1010 }
+ }
+ option = { name = jg_commission.1000.b ai_chance = { base = 25 } add_stress = 5 }
+ after = {
+  remove_variable = jg_commission_authority
+  remove_variable = jg_commission_old_head
+  remove_character_flag = jg_commission_pending
+ }
+}
+jg_commission.1010 = {
+ type = character_event title = jg_commission.1010.t desc = jg_commission.1010.desc theme = realm
+ option = { name = jg_commission.1010.a add_stress = 10 }
+ after = { remove_character_flag = jg_commission_installed }
+}
+jg_commission.1020 = {
+ type = character_event title = jg_commission.1020.t desc = jg_commission.1020.desc theme = realm
+ option = { name = jg_commission.1020.a add_stress = 10 }
+}

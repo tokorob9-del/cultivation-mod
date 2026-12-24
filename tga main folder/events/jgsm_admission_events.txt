@@ -1,0 +1,32 @@
+namespace = jgsm_admission
+jgsm_admission.1000 = { type = character_event theme = learning title = jgsm_admission.1000.t desc = jgsm_admission.1000.desc
+ immediate = { if = { limit = { exists = var:jgsm_current_applicant } var:jgsm_current_applicant = { save_scope_as = jgsm_review_person } } }
+ option = { name = jgsm_admission.1000.a ai_chance = { base = 80 }
+  trigger = { jgsm_manager = yes exists = var:jgsm_current_applicant var:jgsm_anchor = { var:jgsm_enrolled < var:jgsm_capacity trigger_if = { limit = { has_variable = jgsm_reserved } jgsm_capacity_remaining > 0 } } var:jgsm_current_applicant = { jg18_available = yes NOT = { jg18_valid_patron = yes } NOT = { has_character_flag = jgsm_offer_pending } NOT = { has_variable = jgsm_offer_house } OR = { NOT = { jg18_member = yes } faith = prev.faith } } }
+  var:jg18_patron = { save_scope_as = jgsm_offer_head }
+  var:jgsm_anchor = { save_scope_as = jgsm_offer_house change_variable = { name = jgsm_reserved add = 1 } }
+  var:jgsm_current_applicant = {
+   set_variable = { name = jgsm_offer_head value = scope:jgsm_offer_head } set_variable = { name = jgsm_offer_house value = scope:jgsm_offer_house }
+   add_character_flag = { flag = jgsm_offer_pending days = 90 } add_character_flag = { flag = jgsm_admission_recent days = 365 }
+   trigger_event = jgsm_admission.1010 trigger_event = { id = jgsm_admission.1030 days = 91 }
+  }
+  jgsm_next_applicant = yes
+ }
+ option = { name = jgsm_admission.1000.b ai_chance = { base = 20 }
+  if = { limit = { exists = var:jgsm_current_applicant } var:jgsm_current_applicant = { add_character_flag = { flag = jgsm_admission_recent days = 365 } } } jgsm_next_applicant = yes
+ }
+ option = { name = jgsm_ledger.close clear_variable_list = jgsm_applicants remove_variable = jgsm_current_applicant }
+}
+jgsm_admission.1010 = { type = character_event theme = learning title = jgsm_admission.1010.t desc = jgsm_admission.1010.desc
+ option = { name = jgsm_admission.1010.a trigger = { jgsm_offer_valid = yes } ai_chance = { base = 80 }
+  var:jgsm_offer_head = { save_scope_as = actor }
+  if = { limit = { NOT = { faith = scope:actor.faith } } set_character_faith = scope:actor.faith cultivation_refresh_sect_signature_effect = yes jg_batch06_sync_sect_path = yes }
+  set_variable = { name = jg18_patron value = var:jgsm_offer_head } add_trait = sect_disciple
+  jg_rules_admission_standing_effect = yes
+  var:jgsm_offer_house = { change_variable = { name = jgsm_enrolled add = 1 } }
+  jgsm_release_offer = yes jgsm_sync_member = yes
+ }
+ option = { name = jgsm_admission.1010.b ai_chance = { base = 20 } jgsm_release_offer = yes }
+}
+jgsm_admission.1020 = { type = character_event theme = learning title = jgsm_admission.1020.t desc = jgsm_admission.1020.desc option = { name = jgsm_ledger.close } }
+jgsm_admission.1030 = { type = character_event hidden = yes immediate = { if = { limit = { has_variable = jgsm_offer_house NOT = { has_character_flag = jgsm_offer_pending } } jgsm_release_offer = yes } } }

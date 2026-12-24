@@ -1,0 +1,49 @@
+namespace = jg_sb
+jg_sb.1000 = { type = character_event title = jg_sb.1000.t desc = jg_sb.1000.desc theme = realm
+ option = { name = jg_sb.1000.a trigger = { jg_sb_lesson_ready = yes } jg18_training_reward = yes if = { limit = { jg18_valid_master = yes } var:jg18_master = { add_opinion = { target = root modifier = jg18_teaching_opinion years = 2 } } } }
+ option = { name = jg_sb.1000.b trigger = { jg_sb_lesson_ready = yes } add_stress = -10 jg18_gain_standing = { AMOUNT = 1 } }
+ option = { name = jg_sb.1000.c trigger = { NOT = { jg_sb_lesson_ready = yes } } }
+ after = { remove_variable = jg_sb_lesson_master }
+}
+jg_sb.1100 = { type = character_event title = jg_sb.1100.t desc = jg_sb.1100.desc theme = realm
+ option = { name = jg_sb.1100.a trigger = { jg_exam_subject_ready = yes has_variable = jg18_standing var:jg18_standing >= 10 NOT = { has_character_flag = jg_sb_inner } }
+  jgsm_promote_inner = yes
+ }
+ option = { name = jg_sb.1100.b trigger = { jg_exam_subject_ready = yes has_character_flag = jg_sb_inner NOT = { has_character_flag = jg_sb_true } has_variable = jg18_standing var:jg18_standing >= 30 jg18_realm_rank >= 4 }
+  jgsm_promote_true = yes
+ }
+ option = { name = jg_sb.1100.c }
+}
+jg_sb.2000 = { type = character_event title = jg_sb.2000.t desc = jg_sb.2000.desc theme = realm
+ option = { name = jg_sb.2000.a ai_chance = { base = 85 } trigger = { jg_sb_incubation_target_ready = yes }
+  random_list = {
+   25 = { modifier = { factor = 2 jg_sb_tamer = yes } modifier = { factor = 1.5 jg_sb_spirit_beast_affinity = yes } modifier = { factor = 1.25 jg_beast_enclosure_access = yes } if = { limit = { jg_sb_egg_owned = yes } jg_breed_hatch_record = yes destroy_artifact = var:jg_sb_egg remove_variable = jg_sb_egg jg_sb_create_beast = yes trigger_event = jg_sb.2001 } }
+   75 = { trigger_event = jg_sb.2002 }
+  }
+ }
+ option = { name = jg_sb.2000.b ai_chance = { base = 15 } trigger = { jg_sb_incubation_target_ready = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } }
+  random_list = {
+   40 = { modifier = { factor = 2 jg_sb_tamer = yes } modifier = { factor = 1.5 jg_sb_spirit_beast_affinity = yes } modifier = { factor = 1.25 jg_beast_enclosure_access = yes } if = { limit = { jg_sb_egg_owned = yes } jg_breed_hatch_record = yes destroy_artifact = var:jg_sb_egg remove_variable = jg_sb_egg jg_sb_create_beast = yes trigger_event = jg_sb.2001 } }
+   60 = { trigger_event = jg_sb.2003 }
+  }
+ }
+ option = { name = jg_sb.2000.c trigger = { NOT = { jg_sb_incubation_target_ready = yes } } }
+ after = { remove_variable = jg_sb_incubating_egg }
+}
+jg_sb.2001 = { type = character_event title = jg_sb.2001.t desc = jg_sb.2001.desc theme = realm option = { name = jg_sb.2001.a ai_chance = { base = 100 } } }
+jg_sb.2002 = { type = character_event title = jg_sb.2002.t desc = jg_sb.2002.desc theme = realm option = { name = jg_sb.2002.a ai_chance = { base = 100 } } }
+jg_sb.2003 = { type = character_event title = jg_sb.2003.t desc = jg_sb.2003.desc theme = realm option = { name = jg_sb.2003.a ai_chance = { base = 100 } add_stress = 15 if = { limit = { NOT = { has_trait = wounded_1 } NOT = { has_trait = wounded_2 } NOT = { has_trait = wounded_3 } } add_trait = wounded_1 } } }
+jg_sb.2100 = { type = character_event title = jg_sb.2100.t desc = jg_sb.2100.desc theme = realm
+ option = { name = jg_sb.2100.a ai_chance = { base = 60 } trigger = { jg_sb_care_target_ready = yes } jg_beast_advance_care = yes }
+ option = { name = jg_sb.2100.b ai_chance = { base = 20 } trigger = { jg_sb_care_target_ready = yes has_variable = jg_sb_species var:jg_sb_species = 1 }
+  jg_beast_advance_care = yes remove_character_modifier = jg_beast_dragon_practice remove_character_modifier = jg_beast_crane_practice add_character_modifier = { modifier = jg_beast_tortoise_practice days = 365 }
+ }
+ option = { name = jg_sb.2100.c ai_chance = { base = 20 } trigger = { jg_sb_care_target_ready = yes has_variable = jg_sb_species var:jg_sb_species = 2 }
+  jg_beast_advance_care = yes remove_character_modifier = jg_beast_tortoise_practice remove_character_modifier = jg_beast_crane_practice add_character_modifier = { modifier = jg_beast_dragon_practice days = 365 }
+ }
+ option = { name = jg_sb.2100.d ai_chance = { base = 20 } trigger = { jg_sb_care_target_ready = yes has_variable = jg_sb_species var:jg_sb_species = 3 }
+  jg_beast_advance_care = yes remove_character_modifier = jg_beast_tortoise_practice remove_character_modifier = jg_beast_dragon_practice add_character_modifier = { modifier = jg_beast_crane_practice days = 365 }
+ }
+ option = { name = jg_sb.2100.e trigger = { NOT = { jg_sb_care_target_ready = yes } } }
+ after = { remove_variable = jg_sb_care_target }
+}

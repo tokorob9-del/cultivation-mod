@@ -1,0 +1,18 @@
+namespace = jgsm_lessons
+jgsm_lessons.1000 = { type = character_event theme = learning title = jgsm_lessons.1000.t desc = jgsm_lessons.1000.desc
+ trigger = { is_alive = yes has_character_flag = jgsm_lesson_pending }
+ option = { name = jgsm_lessons.1000.a trigger = { jgsm_lesson_valid = yes }
+  jgsm_current_realm_lesson = { AMOUNT = 10 }
+  if = { limit = { has_trait = jgsm_disciple_inner } jgsm_current_realm_lesson = { AMOUNT = 5 } }
+  if = { limit = { has_trait = jgsm_disciple_true } jgsm_current_realm_lesson = { AMOUNT = 10 } }
+  remove_character_modifier = jgsm_training_sword remove_character_modifier = jgsm_training_scholar remove_character_modifier = jgsm_training_service
+  if = { limit = { var:jgsm_anchor.var:jgsm_policy = 2 } add_character_modifier = { modifier = jgsm_training_sword days = 730 } }
+  else_if = { limit = { var:jgsm_anchor.var:jgsm_policy = 3 } add_character_modifier = { modifier = jgsm_training_scholar days = 730 } }
+  else = { add_character_modifier = { modifier = jgsm_training_service days = 730 } }
+ }
+ option = { name = jgsm_lessons.1000.b trigger = { NOT = { jgsm_lesson_valid = yes } }
+  if = { limit = { exists = var:jgsm_rank_anchor var:jgsm_rank_anchor = var:jgsm_lesson_house } change_variable = { name = jgsm_contribution add = 5 } }
+  if = { limit = { exists = var:jgsm_lesson_house } var:jgsm_lesson_house = { change_variable = { name = jgsm_treasury add = 3 } change_variable = { name = jgsm_materials add = 1 } } }
+ }
+ after = { remove_character_flag = jgsm_lesson_pending remove_variable = jgsm_lesson_house remove_variable = jgsm_lesson_patron remove_variable = jgsm_lesson_master }
+}

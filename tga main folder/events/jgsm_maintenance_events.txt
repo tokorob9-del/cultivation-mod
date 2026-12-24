@@ -1,0 +1,24 @@
+namespace = jgsm_maintenance
+jgsm_maintenance.1000 = { type = character_event theme = learning title = jgsm_maintenance.1000.t desc = jgsm_maintenance.1000.desc
+ immediate = { if = { limit = { exists = var:jgsm_maintenance_target } var:jgsm_maintenance_target = { save_scope_as = jgsm_inspected_artifact } } }
+ option = { name = jgsm_maintenance.1000.a trigger = { jgsm_maintenance_target_valid = yes gold >= 10 var:jgsm_anchor = { var:jgsm_materials >= 5 var:jgsm_forge_level >= 1 } }
+  add_gold = -10 var:jgsm_anchor = { change_variable = { name = jgsm_materials subtract = 5 } }
+  var:jgsm_maintenance_target = { add_durability = 25 set_variable = { name = jgsm_maintenance_cooldown value = 1 days = 365 } }
+ }
+ option = { name = jgsm_maintenance.1000.b trigger = { jgsm_maintenance_target_valid = yes gold >= 80 var:jgsm_anchor = { var:jgsm_materials >= 20 var:jgsm_forge_level >= 2 } var:jgsm_maintenance_target = { NOT = { has_artifact_modifier = jgsm_reforged_2 } } }
+  add_gold = -80 var:jgsm_anchor = { change_variable = { name = jgsm_materials subtract = 20 } }
+  var:jgsm_maintenance_target = { add_artifact_modifier = jgsm_reforged_2 set_variable = { name = jgsm_maintenance_cooldown value = 1 days = 730 } }
+ }
+ option = { name = jgsm_maintenance.1000.c trigger = { jgsm_maintenance_target_valid = yes gold >= 120 var:jgsm_anchor = { var:jgsm_materials >= 30 var:jgsm_forge_level >= 3 } var:jgsm_maintenance_target = { has_artifact_modifier = jgsm_reforged_2 NOT = { has_artifact_modifier = jgsm_reforged_3 } } }
+  add_gold = -120 var:jgsm_anchor = { change_variable = { name = jgsm_materials subtract = 30 } }
+  var:jgsm_maintenance_target = { add_artifact_modifier = jgsm_reforged_3 set_variable = { name = jgsm_maintenance_cooldown value = 1 days = 730 } }
+ }
+ option = { name = jgsm_maintenance.1000.d trigger = { jgsm_maintenance_target_valid = yes is_cultivator = yes var:jgsm_anchor = { var:jgsm_materials >= 10 } }
+  var:jgsm_anchor = { change_variable = { name = jgsm_materials subtract = 10 } }
+  set_variable = { name = jgsm_attuned_artifact value = var:jgsm_maintenance_target }
+  add_character_modifier = { modifier = jgsm_artifact_bound days = 730 }
+  var:jgsm_maintenance_target = { set_variable = { name = jgsm_maintenance_cooldown value = 1 days = 365 } }
+ }
+ option = { name = jgsm_ledger.close }
+ after = { remove_variable = jgsm_maintenance_target }
+}

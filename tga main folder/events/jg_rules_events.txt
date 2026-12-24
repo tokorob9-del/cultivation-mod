@@ -1,0 +1,46 @@
+﻿namespace = jg_rules
+jg_rules.1000 = {
+ type = character_event title = jg_rules.1000.t desc = jg_rules.1000.desc theme = martial
+ trigger = {
+  is_alive = yes has_trait = sect_leader
+  exists = var:jg_rules_challenger
+  var:jg_rules_challenger = { is_alive = yes is_cultivator = yes faith = root.faith var:jg18_patron = root }
+ }
+ immediate = { var:jg_rules_challenger = { save_scope_as = jg_challenger } }
+ option = {
+  name = jg_rules.1000.a ai_chance = { base = 70 }
+  random_list = {
+   50 = {
+    modifier = { factor = 4 jg_rules_succession_score > scope:jg_challenger.jg_rules_succession_score }
+    add_prestige = 75
+    jg18_gain_standing = { AMOUNT = 5 }
+    scope:jg_challenger = { add_prestige = -50 jg18_gain_standing = { AMOUNT = -5 } trigger_event = jg_rules.1010 }
+   }
+   50 = {
+    modifier = { factor = 4 scope:jg_challenger = { jg_rules_succession_score > root.jg_rules_succession_score } }
+    add_prestige = -75
+    jg_rules_transfer_branch_effect = yes
+    scope:jg_challenger = { add_prestige = 100 trigger_event = jg_rules.1020 }
+   }
+  }
+ }
+ option = {
+  name = jg_rules.1000.b ai_chance = { base = 20 }
+  jg_rules_transfer_branch_effect = yes
+  scope:jg_challenger = { add_prestige = 50 trigger_event = jg_rules.1020 }
+ }
+ option = {
+  name = jg_rules.1000.c ai_chance = { base = 10 }
+  add_prestige = -50 jg18_gain_standing = { AMOUNT = -5 }
+  scope:jg_challenger = { add_prestige = 25 }
+ }
+ after = { remove_variable = jg_rules_challenger remove_character_flag = jg_rules_challenge_pending }
+}
+jg_rules.1010 = {
+ type = character_event title = jg_rules.1010.t desc = jg_rules.1010.desc theme = martial
+ option = { name = jg_rules.1010.a add_stress = 10 }
+}
+jg_rules.1020 = {
+ type = character_event title = jg_rules.1020.t desc = jg_rules.1020.desc theme = realm
+ option = { name = jg_rules.1020.a add_stress = 10 }
+}

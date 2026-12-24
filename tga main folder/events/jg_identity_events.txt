@@ -1,0 +1,22 @@
+﻿namespace = jg_identity
+jg_identity.1000 = { type = character_event title = jg_identity.1000.t desc = jg_identity.1000.desc theme = realm
+ option = { name = jg_identity.1000.a add_stress = 10 add_piety = 40 jg18_gain_standing = { AMOUNT = 6 } }
+ option = { name = jg_identity.1000.b add_prestige = 25 jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_identity.1000.c add_gold = 20 add_piety = -50 jg18_gain_standing = { AMOUNT = -8 } }
+}
+jg_identity.1010 = { type = character_event title = jg_identity.1010.t desc = jg_identity.1010.desc theme = realm
+ option = { name = jg_identity.1010.a trigger = { is_cultivator = yes } add_stress = 5 add_cultivation_lifestyle_xp = 50 jg18_gain_standing = { AMOUNT = 5 } }
+ option = { name = jg_identity.1010.b add_piety = 25 jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_identity.1010.c jg18_gain_standing = { AMOUNT = -5 } }
+}
+jg_identity.1020 = { type = character_event title = jg_identity.1020.t desc = jg_identity.1020.desc theme = realm
+ option = { name = jg_identity.1020.a trigger = { is_cultivator = yes } add_stress = 10 add_cultivation_lifestyle_xp = 50 add_prestige = 25 jg18_gain_standing = { AMOUNT = 5 } }
+ option = { name = jg_identity.1020.b add_stress = 5 jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_identity.1020.c add_prestige = -25 jg18_gain_standing = { AMOUNT = -4 } }
+}
+jg_identity.1030 = { type = character_event title = jg_identity.1030.t desc = jg_identity.1030.desc theme = realm
+ option = { name = jg_identity.1030.a trigger = { faith = { has_doctrine_parameter = jg_identity_transmission_open } } add_stress = 5 jg18_gain_standing = { AMOUNT = 4 } }
+ option = { name = jg_identity.1030.b trigger = { faith = { has_doctrine_parameter = jg_identity_admission_patron } } add_stress = 5 jg18_gain_standing = { AMOUNT = 4 } }
+ option = { name = jg_identity.1030.c add_stress = 5 jg18_gain_standing = { AMOUNT = 4 } }
+ option = { name = jg_identity.1030.d  }
+}

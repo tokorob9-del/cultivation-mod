@@ -1,0 +1,9 @@
+namespace = jg_sect_pill
+jg_sect_pill.1000 = { type = character_event theme = learning title = jg_sect_pill.1000.t trigger = { is_alive = yes has_character_flag = jg_sect_pill_pending }
+ desc = { first_valid = { triggered_desc = { trigger = { jg17_can_train = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } } desc = jg_sect_pill.1000.desc } desc = jg_sect_pill.1000.invalid } }
+ option = { name = jg_sect_pill.1000.a ai_chance = { base = 100 } trigger = { jg17_can_train = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } }
+  random_list = { 70 = { add_cultivation_lifestyle_xp = 60 } 20 = { add_cultivation_lifestyle_xp = 25 add_stress = 5 } 10 = { add_stress = 10 if = { limit = { NOT = { has_trait = wounded_1 } NOT = { has_trait = wounded_2 } NOT = { has_trait = wounded_3 } } add_trait = wounded_1 } } }
+ }
+ option = { name = jg_sect_pill.1000.b trigger = { OR = { NOT = { jg17_can_train = yes } NOT = { is_cultivator = yes } NOT = { has_active_meridians = yes } has_trait = crippled_meridians } } }
+ after = { remove_character_flag = jg_sect_pill_pending }
+}

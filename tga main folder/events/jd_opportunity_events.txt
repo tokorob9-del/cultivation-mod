@@ -1,0 +1,206 @@
+namespace = jianghu_dynasty
+
+jianghu_dynasty.0100 = {
+	type = character_event
+	title = jianghu_dynasty.0100.t
+	desc = jianghu_dynasty.0100.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0100.a
+		add_prestige = miniscule_prestige_gain
+		jd_gain_martial_reputation_effect = yes
+	}
+	option = { name = jianghu_dynasty.0100.b }
+}
+
+jianghu_dynasty.0101 = {
+	type = character_event
+	title = jianghu_dynasty.0101.t
+	desc = jianghu_dynasty.0101.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0101.a
+		add_character_modifier = {
+			modifier = jd_martial_instruction
+			years = 1
+		}
+		jd_gain_martial_reputation_effect = yes
+	}
+	option = { name = jianghu_dynasty.0101.b }
+}
+
+jianghu_dynasty.0102 = {
+	type = character_event
+	title = jianghu_dynasty.0102.t
+	desc = jianghu_dynasty.0102.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0102.a
+		add_stress = minor_stress_loss
+		add_character_modifier = {
+			modifier = jd_temple_respect
+			years = 2
+		}
+	}
+	option = { name = jianghu_dynasty.0102.b }
+}
+
+jianghu_dynasty.0103 = {
+	type = character_event
+	title = jianghu_dynasty.0103.t
+	desc = jianghu_dynasty.0103.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0103.a
+		add_prestige = miniscule_prestige_gain
+		jd_gain_military_trust_effect = yes
+	}
+	option = { name = jianghu_dynasty.0103.b }
+}
+
+jianghu_dynasty.0104 = {
+	type = character_event
+	title = jianghu_dynasty.0104.t
+	desc = jianghu_dynasty.0104.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0104.a
+		add_character_modifier = {
+			modifier = jd_supply_escort_service
+			years = 1
+		}
+		jd_gain_military_trust_effect = yes
+	}
+	option = { name = jianghu_dynasty.0104.b }
+}
+
+jianghu_dynasty.0105 = {
+	type = character_event
+	title = jianghu_dynasty.0105.t
+	desc = jianghu_dynasty.0105.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0105.a
+		random_list = {
+			70 = {
+				add_prestige = miniscule_prestige_gain
+				jd_gain_military_trust_effect = yes
+			}
+			30 = { add_stress = minor_stress_gain }
+		}
+	}
+	option = { name = jianghu_dynasty.0105.b }
+}
+
+jianghu_dynasty.0106 = {
+	type = character_event
+	title = jianghu_dynasty.0106.t
+	desc = jianghu_dynasty.0106.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0106.a
+		add_gold = minor_gold_value
+		add_character_modifier = {
+			modifier = jd_merchant_trust
+			years = 2
+		}
+	}
+	option = { name = jianghu_dynasty.0106.b }
+}
+
+jianghu_dynasty.0107 = {
+	type = character_event
+	title = jianghu_dynasty.0107.t
+	desc = jianghu_dynasty.0107.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0107.a
+		jd_gain_local_reputation_effect = yes
+		add_character_modifier = {
+			modifier = jd_commoner_respect
+			years = 2
+		}
+	}
+	option = { name = jianghu_dynasty.0107.b }
+}
+
+jianghu_dynasty.0108 = {
+	type = character_event
+	title = jianghu_dynasty.0108.t
+	desc = jianghu_dynasty.0108.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0108.a
+		add_character_modifier = {
+			modifier = jd_temple_respect
+			years = 2
+		}
+		add_stress = minor_stress_loss
+	}
+	option = { name = jianghu_dynasty.0108.b }
+}
+
+jianghu_dynasty.0109 = {
+	type = character_event
+	title = jianghu_dynasty.0109.t
+	desc = jianghu_dynasty.0109.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0109.a
+		add_stress = minor_stress_gain
+		jd_gain_criminal_suspicion_effect = yes
+	}
+	option = {
+		name = jianghu_dynasty.0109.b
+		add_prestige = miniscule_prestige_loss
+	}
+}
+
+jianghu_dynasty.0110 = {
+	type = character_event
+	title = jianghu_dynasty.0110.t
+	desc = jianghu_dynasty.0110.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0110.a
+		add_stress = minor_stress_gain
+	}
+	option = {
+		name = jianghu_dynasty.0110.b
+		jd_repair_bad_reputation_effect = yes
+	}
+}
+
+jianghu_dynasty.0111 = {
+	type = character_event
+	title = jianghu_dynasty.0111.t
+	desc = jianghu_dynasty.0111.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0111.a
+		if = {
+			limit = {
+				NOR = {
+					has_trait = wounded_1
+					has_trait = wounded_2
+					has_trait = wounded_3
+				}
+			}
+			add_trait = wounded_1
+		}
+		add_prestige = miniscule_prestige_gain
+	}
+	option = { name = jianghu_dynasty.0111.b }
+}

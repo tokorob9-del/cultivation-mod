@@ -1,0 +1,225 @@
+namespace = jianghu_dynasty
+
+jianghu_dynasty.0400 = {
+	type = character_event
+	title = jianghu_dynasty.0400.t
+	desc = jianghu_dynasty.0400.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0400.a
+		random_list = {
+			55 = {
+				add_character_modifier = {
+					modifier = jd_tea_house_rumor_network
+					years = 2
+				}
+				add_character_modifier = {
+					modifier = jd_local_reputation_positive
+					years = 2
+				}
+				add_prestige = miniscule_prestige_gain
+			}
+			30 = {
+				add_stress = minor_stress_loss
+				add_character_modifier = {
+					modifier = jd_merchant_trust
+					years = 1
+				}
+			}
+			15 = {
+				add_stress = minor_stress_gain
+				jd_gain_criminal_suspicion_effect = yes
+			}
+		}
+	}
+	option = {
+		name = jianghu_dynasty.0400.b
+	}
+}
+
+jianghu_dynasty.0401 = {
+	type = character_event
+	title = jianghu_dynasty.0401.t
+	desc = jianghu_dynasty.0401.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0401.a
+		random_list = {
+			50 = {
+				add_character_modifier = {
+					modifier = jd_market_rumor_contacts
+					years = 2
+				}
+				add_gold = minor_gold_value
+			}
+			30 = {
+				add_character_modifier = {
+					modifier = jd_merchant_trust
+					years = 2
+				}
+				jd_gain_local_reputation_effect = yes
+			}
+			20 = {
+				add_stress = minor_stress_gain
+				jd_gain_criminal_suspicion_effect = yes
+			}
+		}
+	}
+	option = {
+		name = jianghu_dynasty.0401.b
+	}
+}
+
+jianghu_dynasty.0402 = {
+	type = character_event
+	title = jianghu_dynasty.0402.t
+	desc = jianghu_dynasty.0402.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0402.a
+		random_list = {
+			60 = {
+				add_character_modifier = {
+					modifier = jd_old_strategist_advice
+					years = 2
+				}
+				add_character_modifier = {
+					modifier = jd_noble_attention
+					years = 1
+				}
+				add_prestige = miniscule_prestige_gain
+			}
+			25 = {
+				add_character_modifier = {
+					modifier = jd_martial_guidance_received
+					years = 1
+				}
+				add_stress = minor_stress_loss
+			}
+			15 = {
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+	option = {
+		name = jianghu_dynasty.0402.b
+	}
+}
+
+jianghu_dynasty.0403 = {
+	type = character_event
+	title = jianghu_dynasty.0403.t
+	desc = jianghu_dynasty.0403.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0403.a
+		random_list = {
+			55 = {
+				add_character_modifier = {
+					modifier = jd_retired_officer_training
+					years = 2
+				}
+				jd_gain_military_trust_effect = yes
+				add_prestige = miniscule_prestige_gain
+			}
+			30 = {
+				add_character_modifier = {
+					modifier = jd_guard_training_service
+					years = 1
+				}
+				add_stress = minor_stress_gain
+			}
+			15 = {
+				add_character_modifier = {
+					modifier = jd_bruised_from_training
+					months = 6
+				}
+			}
+		}
+	}
+	option = {
+		name = jianghu_dynasty.0403.b
+	}
+}
+
+jianghu_dynasty.0404 = {
+	type = character_event
+	title = jianghu_dynasty.0404.t
+	desc = jianghu_dynasty.0404.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0404.a
+		random_list = {
+			60 = {
+				add_character_modifier = {
+					modifier = jd_temporary_local_watch
+					years = 2
+				}
+				add_character_modifier = {
+					modifier = jd_commoner_respect
+					years = 2
+				}
+				jd_repair_bad_reputation_effect = yes
+			}
+			25 = {
+				add_stress = minor_stress_gain
+				jd_gain_military_trust_effect = yes
+			}
+			15 = {
+				if = {
+					limit = {
+						NOR = {
+							has_trait = wounded_1
+							has_trait = wounded_2
+							has_trait = wounded_3
+						}
+					}
+					add_trait = wounded_1
+				}
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+	option = {
+		name = jianghu_dynasty.0404.b
+	}
+}
+
+jianghu_dynasty.0405 = {
+	type = character_event
+	title = jianghu_dynasty.0405.t
+	desc = jianghu_dynasty.0405.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0405.a
+		random_list = {
+			60 = {
+				add_character_modifier = {
+					modifier = jd_duel_meditation
+					years = 1
+				}
+				add_stress = minor_stress_loss
+				jd_gain_martial_reputation_effect = yes
+			}
+			25 = {
+				add_character_modifier = {
+					modifier = jd_shrine_meditation
+					years = 1
+				}
+				jd_repair_bad_reputation_effect = yes
+			}
+			15 = {
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+	option = {
+		name = jianghu_dynasty.0405.b
+	}
+}

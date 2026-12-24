@@ -1,0 +1,31 @@
+﻿namespace = jg_transmission
+jg_transmission.9000 = { type = character_event title = jg_transmission.9000.t desc = jg_transmission.9000.desc theme = learning
+ trigger = { is_alive = yes NOT = { has_character_flag = jg_transmission_known } }
+ option = { name = jg_transmission.9000.a ai_chance = { base = 50 } trigger = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } OR = { has_character_modifier = jg_lineage_sound_foundation has_character_modifier = jg_technique_direct_refined } } add_character_flag = jg_transmission_known set_variable = { name = jg_transmission_school value = faith } set_variable = { name = jg_transmission_form value = 1 } }
+ option = { name = jg_transmission.9000.b ai_chance = { base = 25 } trigger = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } has_character_modifier = jg_technique_hidden_refined faith = { has_doctrine_parameter = jg_identity_transmission_secret } jg18_valid_master = yes } add_character_flag = jg_transmission_known set_variable = { name = jg_transmission_school value = faith } set_variable = { name = jg_transmission_form value = 2 } set_variable = { name = jg_transmission_source value = var:jg18_master } add_character_flag = jg_transmission_bound }
+ option = { name = jg_transmission.9000.c ai_chance = { base = 25 } trigger = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } has_character_modifier = jg_technique_restorative_refined } add_character_flag = jg_transmission_known set_variable = { name = jg_transmission_school value = faith } set_variable = { name = jg_transmission_form value = 3 } }
+ option = { name = jg_transmission.9000.d ai_chance = { base = 5 }  }
+}
+jg_transmission.1000 = { type = character_event title = jg_transmission.1000.t desc = jg_transmission.1000.desc theme = learning
+ trigger = { is_alive = yes has_character_flag = jg_transmission_pending }
+ option = { name = jg_transmission.1000.a ai_chance = { base = 75 } trigger = { jg_transmission_valid_study = yes } add_stress = 5 trigger_event = { id = jg_transmission.1100 days = 60 } }
+ option = { name = jg_transmission.1000.b ai_chance = { base = 25 } jg_transmission_finish_study_effect = yes }
+}
+jg_transmission.1100 = { type = character_event title = jg_transmission.1100.t desc = jg_transmission.1100.desc theme = learning
+ trigger = { is_alive = yes has_character_flag = jg_transmission_pending }
+ option = { name = jg_transmission.1100.a ai_chance = { base = 60 } trigger = { jg_transmission_valid_study = yes } jg_transmission_learn_effect = yes add_character_flag = jg_transmission_bound }
+ option = { name = jg_transmission.1100.b ai_chance = { base = 30 } trigger = { jg_transmission_valid_study = yes var:jg_transmission_mentor = { NOT = { var:jg_transmission_form = 2 } } } jg_transmission_learn_effect = yes }
+ option = { name = jg_transmission.1100.c ai_chance = { base = 10 }  }
+ after = { jg_transmission_finish_study_effect = yes }
+}
+jg_transmission.2000 = { type = character_event title = jg_transmission.2000.t desc = jg_transmission.2000.desc theme = learning
+ trigger = { is_alive = yes has_character_flag = jg_transmission_release_pending }
+ option = { name = jg_transmission.2000.a ai_chance = { base = 60 } trigger = { jg_transmission_release_valid = yes } var:jg_transmission_release_pupil = { remove_character_flag = jg_transmission_bound add_character_flag = jg_transmission_released add_opinion = { target = root modifier = jg_transmission_release_gratitude years = 5 } } }
+ option = { name = jg_transmission.2000.b ai_chance = { base = 40 }  }
+ after = { remove_character_flag = jg_transmission_release_pending remove_variable = jg_transmission_release_pupil }
+}
+jg_transmission.3000 = { type = character_event title = jg_transmission.3000.t desc = jg_transmission.3000.desc theme = learning
+ trigger = { is_alive = yes }
+ option = { name = jg_transmission.3000.a ai_chance = { base = 10 } trigger = { has_character_flag = jg_transmission_known has_character_flag = jg_transmission_bound NOT = { has_character_flag = jg_transmission_breached } exists = var:jg_transmission_source exists = var:jg_transmission_school } jg_transmission_breach_effect = yes }
+ option = { name = jg_transmission.3000.b ai_chance = { base = 90 }  }
+}

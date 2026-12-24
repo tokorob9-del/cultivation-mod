@@ -1,0 +1,328 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ namespace = jg_lineage
+ jg_lineage.1000 = {
+  type = character_event
+  title = jg_lineage.1000.t
+  desc = jg_lineage.1000.desc
+  theme = learning
+  trigger = {
+   jg18_valid_master = yes
+  }
+  immediate = {
+   set_variable = {
+    name = jg_lineage_teacher
+    value = var:jg18_master
+   }
+  }
+  option = {
+   name = jg_lineage.1000.a
+   trigger = {
+    is_cultivator = yes
+   }
+   add_stress = 10
+   jg18_gain_standing = {
+    AMOUNT = 8
+   }
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 50
+   }
+   add_character_modifier = {
+    modifier = jg_lineage_teaching
+    days = 365
+   }
+   var:jg_lineage_teacher = {
+    add_opinion = {
+     target = root
+     modifier = jg_lineage_obligation_honored
+     years = 5
+    }
+   }
+  }
+  option = {
+   name = jg_lineage.1000.b
+   trigger = {
+    gold >= 25
+   }
+   add_gold = -25
+   jg18_gain_standing = {
+    AMOUNT = 6
+   }
+   var:jg_lineage_teacher = {
+    add_gold = 25
+    add_opinion = {
+     target = root
+     modifier = jg_lineage_obligation_honored
+     years = 5
+    }
+   }
+  }
+  option = {
+   name = jg_lineage.1000.c
+   jg18_gain_standing = {
+    AMOUNT = -3
+   }
+   var:jg_lineage_teacher = {
+    add_opinion = {
+     target = root
+     modifier = jg_lineage_obligation_refused
+     years = 3
+    }
+   }
+  }
+ }
+ jg_lineage.2000 = {
+  type = character_event
+  title = jg_lineage.2000.t
+  desc = jg_lineage.2000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   is_cultivator = yes
+  }
+  option = {
+   name = jg_lineage.2000.a
+   trigger = {
+    jg18_valid_master = yes
+   }
+   set_variable = {
+    name = jg_lineage_manual_teacher
+    value = var:jg18_master
+   }
+   add_character_flag = {
+    flag = jg_lineage_manual_pending
+    days = 120
+   }
+   trigger_event = {
+    id = jg_lineage.2001
+    days = 30
+   }
+  }
+  option = {
+   name = jg_lineage.2000.b
+   add_character_flag = {
+    flag = jg_lineage_manual_pending
+    days = 120
+   }
+   trigger_event = {
+    id = jg_lineage.2002
+    days = 30
+   }
+  }
+  option = {
+   name = jg_lineage.2000.c
+   add_stress = -10
+  }
+ }
+ jg_lineage.2001 = {
+  type = character_event
+  title = jg_lineage.2001.t
+  desc = jg_lineage.2001.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_lineage_manual_pending
+  }
+  option = {
+   name = jg_lineage.2001.a
+   remove_character_flag = jg_lineage_manual_pending
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 100
+   }
+   add_character_modifier = {
+    modifier = jg_lineage_sound_foundation
+    days = 730
+   }
+   jg18_gain_standing = {
+    AMOUNT = 5
+   }
+   var:jg_lineage_manual_teacher = {
+    add_opinion = {
+     target = root
+     modifier = jg_lineage_obligation_honored
+     years = 5
+    }
+   }
+   remove_variable = jg_lineage_manual_teacher
+   trigger = {
+    jg17_lineage_manual_ready = yes
+   }
+  }
+  after = {
+   remove_character_flag = jg_lineage_manual_pending
+   remove_variable = jg_lineage_manual_teacher
+  }
+  option = {
+   name = jg17_lineage_cancel
+   ai_chance = {
+    base = 100
+   }
+   trigger = {
+    NOT = {
+     jg17_lineage_manual_ready = yes
+    }
+   }
+  }
+ }
+ jg_lineage.2002 = {
+  type = character_event
+  title = jg_lineage.2002.t
+  desc = jg_lineage.2002.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   is_cultivator = yes
+   has_character_flag = jg_lineage_manual_pending
+  }
+  option = {
+   name = jg_lineage.2002.a
+   remove_character_flag = jg_lineage_manual_pending
+   add_stress = 10
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 25
+   }
+  }
+  option = {
+   name = jg_lineage.2002.b
+   remove_character_flag = jg_lineage_manual_pending
+   random_list = {
+    35 = {
+     if = {
+      limit = {
+       jg17_can_train = yes
+      }
+      add_cultivation_lifestyle_xp = 125
+     }
+     add_character_modifier = {
+      modifier = jg_lineage_flawed_technique
+      days = 730
+     }
+    }
+    65 = {
+     add_stress = 25
+     add_character_modifier = {
+      modifier = jg_lineage_qi_strain
+      days = 365
+     }
+    }
+   }
+  }
+  option = {
+   name = jg_lineage.2002.c
+   trigger = {
+    jg18_valid_master = yes
+   }
+   set_variable = {
+    name = jg_lineage_manual_teacher
+    value = var:jg18_master
+   }
+   trigger_event = {
+    id = jg_lineage.2001
+    days = 30
+   }
+  }
+ }
+ jg_lineage.3000 = {
+  type = character_event
+  title = jg_lineage.3000.t
+  desc = jg_lineage.3000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   jg18_member = yes
+  }
+  option = {
+   name = jg_lineage.3000.a
+   remove_character_flag = jg_lineage_open_gate
+   add_character_flag = jg_lineage_old_hall
+   remove_character_modifier = jg_lineage_open_gate_support
+   add_character_modifier = {
+    modifier = jg_lineage_old_hall_support
+    days = 730
+   }
+   trigger_event = {
+    id = jg_lineage.3001
+    days = 60
+   }
+  }
+  option = {
+   name = jg_lineage.3000.b
+   remove_character_flag = jg_lineage_old_hall
+   add_character_flag = jg_lineage_open_gate
+   remove_character_modifier = jg_lineage_old_hall_support
+   add_character_modifier = {
+    modifier = jg_lineage_open_gate_support
+    days = 730
+   }
+   trigger_event = {
+    id = jg_lineage.3001
+    days = 60
+   }
+  }
+  option = {
+   name = jg_lineage.3000.c
+   add_stress = 10
+   jg18_gain_standing = {
+    AMOUNT = 3
+   }
+  }
+ }
+ jg_lineage.3001 = {
+  type = character_event
+  title = jg_lineage.3001.t
+  desc = jg_lineage.3001.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   jg18_member = yes
+   OR = {
+    has_character_flag = jg_lineage_old_hall
+    has_character_flag = jg_lineage_open_gate
+   }
+  }
+  option = {
+   name = jg_lineage.3001.a
+   trigger = {
+    has_character_flag = jg_lineage_old_hall
+    is_cultivator = yes
+   }
+   add_stress = 10
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 50
+   }
+   jg18_gain_standing = {
+    AMOUNT = 6
+   }
+  }
+  option = {
+   name = jg_lineage.3001.b
+   trigger = {
+    has_character_flag = jg_lineage_open_gate
+    gold >= 20
+   }
+   add_gold = -20
+   jg18_gain_standing = {
+    AMOUNT = 6
+   }
+   add_prestige = 25
+  }
+  option = {
+   name = jg_lineage.3001.c
+   jg18_gain_standing = {
+    AMOUNT = -5
+   }
+   remove_character_modifier = jg_lineage_old_hall_support
+   remove_character_modifier = jg_lineage_open_gate_support
+  }
+ }

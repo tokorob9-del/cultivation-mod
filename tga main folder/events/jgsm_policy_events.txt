@@ -1,0 +1,13 @@
+namespace = jgsm_policy
+jgsm_policy.1000 = { type = character_event theme = realm title = jgsm_policy.1000.t desc = jgsm_policy.1000.desc
+ option = { name = jgsm_policy.1000.0 trigger = { jgsm_manager = yes } jgsm_resolve = yes scope:jgsm_house = { set_variable = { name = jgsm_admission value = 1 } } trigger_event = jgsm_policy.1010 }
+ option = { name = jgsm_policy.1000.1 trigger = { jgsm_manager = yes } jgsm_resolve = yes scope:jgsm_house = { set_variable = { name = jgsm_admission value = 2 } } trigger_event = jgsm_policy.1010 }
+ option = { name = jgsm_policy.1000.2 trigger = { jgsm_manager = yes } jgsm_resolve = yes scope:jgsm_house = { set_variable = { name = jgsm_admission value = 3 } } trigger_event = jgsm_policy.1010 }
+ option = { name = jgsm_ledger.close }
+}
+jgsm_policy.1010 = { type = character_event theme = realm title = jgsm_policy.1010.t desc = jgsm_policy.1010.desc
+ option = { name = jgsm_policy.1010.0 trigger = { jgsm_manager = yes } jgsm_resolve = yes scope:jgsm_house = { set_variable = { name = jgsm_policy value = 1 } }  }
+ option = { name = jgsm_policy.1010.1 trigger = { jgsm_manager = yes } jgsm_resolve = yes scope:jgsm_house = { set_variable = { name = jgsm_policy value = 2 } }  }
+ option = { name = jgsm_policy.1010.2 trigger = { jgsm_manager = yes } jgsm_resolve = yes scope:jgsm_house = { set_variable = { name = jgsm_policy value = 3 } }  }
+ option = { name = jgsm_ledger.close }
+}

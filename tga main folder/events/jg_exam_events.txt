@@ -1,0 +1,14 @@
+namespace = jg_exam
+jg_exam.1000 = { type = character_event theme = realm title = jg_exam.1000.t desc = jg_exam.1000.desc
+ option = { name = jg_exam.1000.a ai_chance = { base = 100 } trigger = { jg_exam_student_valid = yes var:jg_exam_student = { has_variable = jg18_standing var:jg18_standing >= 10 NOT = { has_character_flag = jg_sb_inner } } }
+  var:jg_exam_student = { jgsm_promote_inner = yes }
+ }
+ option = { name = jg_exam.1000.b ai_chance = { base = 100 } trigger = { jg_exam_student_valid = yes var:jg_exam_student = { has_character_flag = jg_sb_inner NOT = { has_character_flag = jg_sb_true } has_variable = jg18_standing var:jg18_standing >= 30 jg18_realm_rank >= 4 } }
+  var:jg_exam_student = { jgsm_promote_true = yes }
+ }
+ option = { name = jg_exam.1000.c ai_chance = { base = 10 } trigger = { jg_exam_student_valid = yes var:jg_exam_student = { jg17_can_train = yes } }
+  var:jg_exam_student = { add_character_flag = { flag = jg_exam_recent days = 365 } jg18_training_reward = yes }
+ }
+ option = { name = jg_exam.1000.d ai_chance = { base = 1 } }
+ after = { remove_variable = jg_exam_student }
+}

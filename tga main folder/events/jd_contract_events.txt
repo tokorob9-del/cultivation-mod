@@ -1,0 +1,240 @@
+﻿namespace = jianghu_dynasty
+
+jianghu_dynasty.0300 = {
+	type = character_event
+	title = jianghu_dynasty.0300.t
+	desc = jianghu_dynasty.0300.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0300.a
+		if = { limit = { var:jg18_rank >= 4 } 
+				add_character_modifier = {
+					modifier = jd_local_guard_contract_completed
+					years = 2
+				}
+				jd_gain_local_reputation_effect = yes
+				add_gold = minor_gold_value
+			 } else = { random_list = {
+			60 = {
+				add_character_modifier = {
+					modifier = jd_local_guard_contract_completed
+					years = 2
+				}
+				jd_gain_local_reputation_effect = yes
+				add_gold = minor_gold_value
+			}
+			30 = {
+				add_stress = minor_stress_gain
+				add_character_modifier = {
+					modifier = jd_guard_service_offered
+					years = 1
+				}
+			}
+			10 = {
+				if = {
+					limit = {
+						NOR = {
+							has_trait = wounded_1
+							has_trait = wounded_2
+							has_trait = wounded_3
+						}
+					}
+					add_trait = wounded_1
+				}
+				add_stress = minor_stress_gain
+			}
+		} }
+	}
+	option = {
+		name = jianghu_dynasty.0300.b
+	}
+}
+
+jianghu_dynasty.0301 = {
+	type = character_event
+	title = jianghu_dynasty.0301.t
+	desc = jianghu_dynasty.0301.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0301.a
+		if = { limit = { var:jg18_rank >= 4 } 
+				add_character_modifier = {
+					modifier = jd_caravan_contract_completed
+					years = 2
+				}
+				add_character_modifier = {
+					modifier = jd_merchant_trust
+					years = 3
+				}
+				add_gold = minor_gold_value
+			 } else = { random_list = {
+			55 = {
+				add_character_modifier = {
+					modifier = jd_caravan_contract_completed
+					years = 2
+				}
+				add_character_modifier = {
+					modifier = jd_merchant_trust
+					years = 3
+				}
+				add_gold = minor_gold_value
+			}
+			30 = {
+				add_stress = minor_stress_gain
+				add_character_modifier = {
+					modifier = jd_traveler_protection_oath
+					years = 1
+				}
+			}
+			15 = {
+				jd_gain_criminal_suspicion_effect = yes
+				add_prestige = miniscule_prestige_loss
+			}
+		} }
+	}
+	option = {
+		name = jianghu_dynasty.0301.b
+	}
+}
+
+jianghu_dynasty.0302 = {
+	type = character_event
+	title = jianghu_dynasty.0302.t
+	desc = jianghu_dynasty.0302.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0302.a
+		if = { limit = { var:jg18_rank >= 4 } 
+				add_character_modifier = {
+					modifier = jd_militia_training_contract_completed
+					years = 2
+				}
+				jd_gain_military_trust_effect = yes
+				add_prestige = miniscule_prestige_gain
+			 } else = { random_list = {
+			60 = {
+				add_character_modifier = {
+					modifier = jd_militia_training_contract_completed
+					years = 2
+				}
+				jd_gain_military_trust_effect = yes
+				add_prestige = miniscule_prestige_gain
+			}
+			25 = {
+				add_stress = minor_stress_gain
+				add_character_modifier = {
+					modifier = jd_guard_training_service
+					years = 1
+				}
+			}
+			15 = {
+				add_character_modifier = {
+					modifier = jd_bruised_from_training
+					months = 6
+				}
+			}
+		} }
+	}
+	option = {
+		name = jianghu_dynasty.0302.b
+	}
+}
+
+jianghu_dynasty.0303 = {
+	type = character_event
+	title = jianghu_dynasty.0303.t
+	desc = jianghu_dynasty.0303.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0303.a
+		if = { limit = { var:jg18_rank >= 4 } 
+				add_character_modifier = {
+					modifier = jd_dispute_resolved_contract
+					years = 2
+				}
+				jd_gain_local_reputation_effect = yes
+				jd_repair_bad_reputation_effect = yes
+			 } else = { random_list = {
+			55 = {
+				add_character_modifier = {
+					modifier = jd_dispute_resolved_contract
+					years = 2
+				}
+				jd_gain_local_reputation_effect = yes
+				jd_repair_bad_reputation_effect = yes
+			}
+			30 = {
+				add_stress = minor_stress_gain
+				add_character_modifier = {
+					modifier = jd_commoner_respect
+					years = 2
+				}
+			}
+			15 = {
+				add_character_modifier = {
+					modifier = jd_local_reputation_negative
+					years = 2
+				}
+				add_stress = minor_stress_gain
+			}
+		} }
+	}
+	option = {
+		name = jianghu_dynasty.0303.b
+	}
+}
+
+jianghu_dynasty.0304 = {
+	type = character_event
+	title = jianghu_dynasty.0304.t
+	desc = jianghu_dynasty.0304.desc
+	theme = realm
+
+	option = {
+		name = jianghu_dynasty.0304.a
+		if = { limit = { var:jg18_rank >= 4 } 
+				add_character_modifier = {
+					modifier = jd_bandit_contract_completed
+					years = 2
+				}
+				jd_gain_respected_military_trust_effect = yes
+				add_gold = minor_gold_value
+				add_prestige = miniscule_prestige_gain
+			 } else = { random_list = {
+			50 = {
+				add_character_modifier = {
+					modifier = jd_bandit_contract_completed
+					years = 2
+				}
+				jd_gain_respected_military_trust_effect = yes
+				add_gold = minor_gold_value
+				add_prestige = miniscule_prestige_gain
+			}
+			30 = {
+				add_stress = minor_stress_gain
+				jd_gain_military_trust_effect = yes
+			}
+			20 = {
+				if = {
+					limit = {
+						NOR = {
+							has_trait = wounded_1
+							has_trait = wounded_2
+							has_trait = wounded_3
+						}
+					}
+					add_trait = wounded_1
+				}
+				jd_gain_criminal_suspicion_effect = yes
+				add_stress = minor_stress_gain
+			}
+		} }
+	}
+	option = {
+		name = jianghu_dynasty.0304.b
+	}
+}

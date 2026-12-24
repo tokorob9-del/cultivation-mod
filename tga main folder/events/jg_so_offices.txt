@@ -1,0 +1,30 @@
+namespace = jg_so
+jg_so.1000 = {
+ type = character_event title = jg_so.1000.t desc = jg_so.1000.desc theme = realm
+ option = { name = jg_so.1000.a trigger = { jg_so_valid_teaching = yes } trigger_event = jg_so.1010 }
+ option = { name = jg_so.1000.b trigger = { jg_so_valid_alchemy = yes } trigger_event = jg_so.1020 }
+ option = { name = jg_so.1000.c trigger = { jg_so_valid_warden = yes } trigger_event = jg_so.1030 }
+ option = { name = jg_so.1000.d trigger = { jg_so_valid_teaching = yes jg_so_valid_warden = yes NOT = { var:jg_so_teaching = var:jg_so_warden } } trigger_event = jg_so.1040 }
+ option = { name = jg_so.1000.z }
+}
+jg_so.1010 = {
+ type = character_event title = jg_so.1010.t desc = jg_so.1010.desc theme = realm
+ option = { name = jg_so.1010.a trigger = { gold >= 30 jg_so_valid_teaching = yes } add_gold = -30 jg18_training_reward = yes var:jg_so_teaching = { jg18_training_reward = yes } }
+ option = { name = jg_so.1010.b jg18_gain_standing = { AMOUNT = -2 } add_prestige = 25 }
+}
+jg_so.1020 = {
+ type = character_event title = jg_so.1020.t desc = jg_so.1020.desc theme = realm
+ option = { name = jg_so.1020.a trigger = { gold >= 40 jg_so_valid_alchemy = yes } add_gold = -40 add_character_modifier = { modifier = jg_so_medicinal_supplies days = 730 } var:jg_so_alchemy = { jg18_gain_standing = { AMOUNT = 3 } } }
+ option = { name = jg_so.1020.b add_stress = 5 add_prestige = 15 }
+}
+jg_so.1030 = {
+ type = character_event title = jg_so.1030.t desc = jg_so.1030.desc theme = realm
+ option = { name = jg_so.1030.a trigger = { jg_so_valid_warden = yes } add_character_modifier = { modifier = jg_so_orderly_halls days = 730 } jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_so.1030.b add_prestige = 20 add_stress = 5 }
+}
+jg_so.1040 = {
+ type = character_event title = jg_so.1040.t desc = jg_so.1040.desc theme = realm
+ option = { name = jg_so.1040.a trigger = { jg_so_valid_teaching = yes jg_so_valid_warden = yes NOT = { var:jg_so_teaching = var:jg_so_warden } } var:jg_so_teaching = { add_opinion = { target = root modifier = jg18_teaching_opinion years = 3 } } jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_so.1040.b trigger = { jg_so_valid_teaching = yes jg_so_valid_warden = yes NOT = { var:jg_so_teaching = var:jg_so_warden } } var:jg_so_warden = { add_opinion = { target = root modifier = jg18_teaching_opinion years = 3 } } add_prestige = 35 }
+ option = { name = jg_so.1040.c add_stress = 10 jg18_gain_standing = { AMOUNT = -2 } }
+}

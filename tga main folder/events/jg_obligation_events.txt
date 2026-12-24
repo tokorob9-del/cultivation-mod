@@ -1,0 +1,231 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ namespace = jg_obligation
+ jg_obligation.1000 = {
+  type = character_event
+  title = jg_obligation.1000.t
+  desc = jg_obligation.1000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_obligation_service_pending
+  }
+  option = {
+   name = jg_obligation.1000.a
+   ai_chance = {
+    base = 60
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_valid_master = yes
+    exists = var:jg_obligation_requester
+    var:jg18_master = var:jg_obligation_requester
+    is_cultivator = yes
+    has_active_meridians = yes
+    jg17_can_train = yes
+   }
+   add_stress = 10
+   trigger_event = {
+    id = jg_obligation.1010
+    days = 30
+   }
+  }
+  option = {
+   name = jg_obligation.1000.b
+   ai_chance = {
+    base = 25
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_valid_master = yes
+    exists = var:jg_obligation_requester
+    var:jg18_master = var:jg_obligation_requester
+    gold >= 25
+   }
+   add_gold = -25
+   var:jg_obligation_requester = {
+    add_gold = 25
+    add_opinion = {
+     target = root
+     modifier = jg_lineage_obligation_honored
+     years = 5
+    }
+   }
+   jg18_gain_standing = {
+    AMOUNT = 5
+   }
+   remove_character_flag = jg_obligation_service_pending
+   remove_variable = jg_obligation_requester
+  }
+  option = {
+   name = jg_obligation.1000.c
+   ai_chance = {
+    base = 15
+   }
+   if = {
+    limit = {
+     jg18_available = yes
+     jg18_valid_master = yes
+     exists = var:jg_obligation_requester
+     var:jg18_master = var:jg_obligation_requester
+    }
+    var:jg_obligation_requester = {
+     add_opinion = {
+      target = root
+      modifier = jg_lineage_obligation_refused
+      years = 3
+     }
+    }
+    jg18_gain_standing = {
+     AMOUNT = -3
+    }
+   }
+   remove_character_flag = jg_obligation_service_pending
+   remove_variable = jg_obligation_requester
+  }
+ }
+ jg_obligation.1010 = {
+  type = character_event
+  title = jg_obligation.1010.t
+  desc = jg_obligation.1010.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_obligation_service_pending
+  }
+  option = {
+   name = jg_obligation.1010.a
+   ai_chance = {
+    base = 100
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_valid_master = yes
+    exists = var:jg_obligation_requester
+    var:jg18_master = var:jg_obligation_requester
+    is_cultivator = yes
+    has_active_meridians = yes
+    jg17_can_train = yes
+   }
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 75
+   }
+   jg18_gain_standing = {
+    AMOUNT = 8
+   }
+   add_character_modifier = {
+    modifier = jg_obligation_patient_instruction
+    days = 365
+   }
+   var:jg_obligation_requester = {
+    add_opinion = {
+     target = root
+     modifier = jg_lineage_obligation_honored
+     years = 5
+    }
+    add_stress = -5
+   }
+  }
+  option = {
+   name = jg_obligation.1010.b
+   ai_chance = {
+    base = 100
+   }
+   trigger = {
+    NOT = {
+     AND = {
+      jg18_available = yes
+      jg18_valid_master = yes
+      exists = var:jg_obligation_requester
+      var:jg18_master = var:jg_obligation_requester
+      jg17_can_train = yes
+     }
+    }
+   }
+  }
+  after = {
+   remove_character_flag = jg_obligation_service_pending
+   remove_variable = jg_obligation_requester
+  }
+ }
+ jg_obligation.2000 = {
+  type = character_event
+  title = jg_obligation.2000.t
+  desc = jg_obligation.2000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_obligation_lesson_pending
+  }
+  option = {
+   name = jg_obligation.2000.a
+   ai_chance = {
+    base = 70
+   }
+   trigger = {
+    jg18_available = yes
+    exists = var:jg_obligation_pupil
+    var:jg_obligation_pupil = {
+     jg18_available = yes
+     is_adult = yes
+     is_cultivator = yes
+     has_active_meridians = yes
+     jg18_valid_master = yes
+     var:jg18_master = root
+    }
+    var:jg_obligation_pupil = {
+     jg17_can_train = yes
+    }
+   }
+   add_stress = 10
+   var:jg_obligation_pupil = {
+    add_stress = 5
+    if = {
+     limit = {
+      jg17_can_train = yes
+     }
+     add_cultivation_lifestyle_xp = 100
+    }
+    jg18_gain_standing = {
+     AMOUNT = 4
+    }
+    add_character_modifier = {
+     modifier = jg_obligation_private_lesson
+     days = 365
+    }
+    add_opinion = {
+     target = root
+     modifier = jg_obligation_personal_attention
+     years = 3
+    }
+   }
+  }
+  option = {
+   name = jg_obligation.2000.b
+   ai_chance = {
+    base = 30
+   }
+   if = {
+    limit = {
+     exists = var:jg_obligation_pupil
+     var:jg_obligation_pupil = {
+      jg18_available = yes
+      is_adult = yes
+      is_cultivator = yes
+      has_active_meridians = yes
+      jg18_valid_master = yes
+      var:jg18_master = root
+     }
+    }
+    var:jg_obligation_pupil = {
+     add_stress = 5
+    }
+   }
+  }
+  after = {
+   remove_character_flag = jg_obligation_lesson_pending
+   remove_variable = jg_obligation_pupil
+  }
+ }

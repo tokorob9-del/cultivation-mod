@@ -1,0 +1,297 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ namespace = jg_gathering
+ jg_gathering.1000 = {
+  type = character_event
+  title = jg_gathering.1000.t
+  desc = jg_gathering.1000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_gathering_reserved
+  }
+  option = {
+   name = jg_gathering.1000.a
+   ai_chance = {
+    base = 70
+   }
+   trigger = {
+    jg_gathering_valid_invitation = yes
+   }
+   add_character_flag = {
+    flag = jg_gathering_attending
+    days = 120
+   }
+  }
+  option = {
+   name = jg_gathering.1000.b
+   ai_chance = {
+    base = 30
+   }
+   remove_character_flag = jg_gathering_reserved
+   remove_character_flag = jg_gathering_attending
+   remove_variable = jg_gathering_host
+  }
+ }
+ jg_gathering.2000 = {
+  type = character_event
+  title = jg_gathering.2000.t
+  desc = jg_gathering.2000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_gathering_pending
+  }
+  immediate = {
+   save_scope_as = jg_gathering_host
+   set_variable = {
+    name = jg_gathering_attendance
+    value = 0
+   }
+   set_variable = {
+    name = jg_gathering_old_count
+    value = 0
+   }
+   set_variable = {
+    name = jg_gathering_open_count
+    value = 0
+   }
+   jg_gathering_count_guest_effect = {
+    GUEST = var:jg_gathering_first
+   }
+   jg_gathering_count_guest_effect = {
+    GUEST = var:jg_gathering_second
+   }
+   jg_gathering_count_guest_effect = {
+    GUEST = var:jg_gathering_third
+   }
+   if = {
+    limit = {
+     has_character_flag = jg_lineage_old_hall
+    }
+    change_variable = {
+     name = jg_gathering_old_count
+     add = 1
+    }
+   }
+   if = {
+    limit = {
+     has_character_flag = jg_lineage_open_gate
+    }
+    change_variable = {
+     name = jg_gathering_open_count
+     add = 1
+    }
+   }
+  }
+  option = {
+   name = jg_gathering.2000.a
+   ai_chance = {
+    base = 50
+   }
+   trigger = {
+    jg18_available = yes
+    is_adult = yes
+    jg18_leader_candidate = yes
+    jg18_confederation_leader = yes
+    var:jg_gathering_attendance >= 1
+   }
+   add_stress = 10
+   add_prestige = 25
+   jg18_gain_standing = {
+    AMOUNT = 5
+   }
+   set_variable = {
+    name = jg_gathering_program
+    value = 1
+   }
+   if = {
+    limit = {
+     has_active_meridians = yes
+     NOT = {
+      has_trait = crippled_meridians
+     }
+    }
+    if = {
+     limit = {
+      jg17_can_train = yes
+     }
+     add_cultivation_lifestyle_xp = 75
+    }
+   }
+   add_character_modifier = {
+    modifier = jg_gathering_compared_foundations
+    days = 365
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_first
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_second
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_third
+   }
+  }
+  option = {
+   name = jg_gathering.2000.b
+   ai_chance = {
+    base = 30
+   }
+   trigger = {
+    jg18_available = yes
+    is_adult = yes
+    jg18_leader_candidate = yes
+    jg18_confederation_leader = yes
+    var:jg_gathering_attendance >= 1
+    var:jg_gathering_old_count >= 1
+    var:jg_gathering_open_count >= 1
+   }
+   add_stress = 10
+   add_prestige = 25
+   jg18_gain_standing = {
+    AMOUNT = 5
+   }
+   set_variable = {
+    name = jg_gathering_program
+    value = 2
+   }
+   add_character_modifier = {
+    modifier = jg_gathering_reconciled_hall
+    days = 365
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_first
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_second
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_third
+   }
+  }
+  option = {
+   name = jg_gathering.2000.c
+   ai_chance = {
+    base = 20
+   }
+   trigger = {
+    jg18_available = yes
+    is_adult = yes
+    jg18_leader_candidate = yes
+    jg18_confederation_leader = yes
+    var:jg_gathering_attendance >= 1
+   }
+   add_stress = 10
+   add_prestige = 25
+   jg18_gain_standing = {
+    AMOUNT = 5
+   }
+   set_variable = {
+    name = jg_gathering_program
+    value = 3
+   }
+   set_variable = {
+    name = jg_gathering_score
+    value = jg_gathering_demonstration_score
+   }
+   set_variable = {
+    name = jg_gathering_winner
+    value = this
+   }
+   jg_gathering_consider_guest_effect = {
+    GUEST = var:jg_gathering_first
+   }
+   jg_gathering_consider_guest_effect = {
+    GUEST = var:jg_gathering_second
+   }
+   jg_gathering_consider_guest_effect = {
+    GUEST = var:jg_gathering_third
+   }
+   var:jg_gathering_winner = {
+    add_prestige = 75
+    add_character_modifier = {
+     modifier = jg_gathering_recognized_master
+     years = 2
+    }
+    trigger_event = jg_gathering.3000
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_first
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_second
+   }
+   jg_gathering_reward_guest_effect = {
+    GUEST = var:jg_gathering_third
+   }
+  }
+  option = {
+   name = jg_gathering.2000.d
+   ai_chance = {
+    base = 5
+   }
+  }
+  after = {
+   jg_gathering_clear_effect = yes
+  }
+ }
+ jg_gathering.3000 = {
+  type = character_event
+  title = jg_gathering.3000.t
+  desc = jg_gathering.3000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_gathering.3000.a
+   ai_chance = {
+    base = 100
+   }
+  }
+ }
+ jg_gathering.4100 = {
+  type = character_event
+  title = jg_gathering.4100.t
+  desc = jg_gathering.4100.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_gathering.4100.a
+   ai_chance = {
+    base = 100
+   }
+  }
+ }
+ jg_gathering.4200 = {
+  type = character_event
+  title = jg_gathering.4200.t
+  desc = jg_gathering.4200.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_gathering.4200.a
+   ai_chance = {
+    base = 100
+   }
+  }
+ }
+ jg_gathering.4300 = {
+  type = character_event
+  title = jg_gathering.4300.t
+  desc = jg_gathering.4300.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_gathering.4300.a
+   ai_chance = {
+    base = 100
+   }
+  }
+ }

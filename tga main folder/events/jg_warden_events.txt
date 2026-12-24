@@ -1,0 +1,12 @@
+namespace = jg_warden
+jg_warden.1000 = { type = character_event theme = realm title = jg_warden.1000.t
+ desc = { first_valid = { triggered_desc = { trigger = { jg_warden_case_valid = yes } desc = jg_warden.1000.desc } desc = jg_warden.1000.invalid } }
+ option = { name = jg_warden.1000.a ai_chance = { base = 60 } trigger = { jg_warden_case_valid = yes } add_stress = 5
+  var:jg_warden_member = { add_character_flag = { flag = jg_warden_case_recent days = 365 } jg18_gain_standing = { AMOUNT = 3 } add_opinion = { target = root modifier = jg18_teaching_opinion years = 2 } }
+ }
+ option = { name = jg_warden.1000.b ai_chance = { base = 20 } trigger = { jg_warden_case_valid = yes } add_prestige = 10
+  var:jg_warden_member = { add_character_flag = { flag = jg_warden_case_recent days = 365 } add_character_modifier = { modifier = jg18_disciplined days = 365 } add_opinion = { target = root modifier = jg18_betrayal_opinion years = 3 } }
+ }
+ option = { name = jg_warden.1000.c ai_chance = { base = 20 } }
+ after = { remove_variable = jg_warden_member }
+}

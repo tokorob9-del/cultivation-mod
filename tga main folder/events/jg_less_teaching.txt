@@ -1,0 +1,11 @@
+namespace = jg_less
+jg_less.1000 = { type = character_event title = jg_less.1000.t desc = jg_less.1000.desc theme = learning
+ option = { name = jg_less.1000.a trigger = { jg_less_student_valid = yes var:jg_less_student = { jg17_can_train = yes } }
+  var:jg_less_student = { add_character_flag = { flag = jg_less_recent_lesson days = 365 } jg18_training_reward = yes add_opinion = { target = root modifier = jg18_teaching_opinion years = 2 } }
+ }
+ option = { name = jg_less.1000.b trigger = { jg_less_student_valid = yes var:jg_less_student = { is_adult = yes jg17_can_train = yes NOT = { has_character_flag = jg_lineage_manual_pending } } }
+  var:jg_less_student = { add_character_flag = { flag = jg_less_recent_lesson days = 365 } set_variable = { name = jg_lineage_manual_teacher value = root } add_character_flag = { flag = jg_lineage_manual_pending days = 120 } trigger_event = { id = jg_lineage.2001 days = 30 } }
+ }
+ option = { name = jg_less.1000.c }
+ after = { remove_variable = jg_less_student }
+}

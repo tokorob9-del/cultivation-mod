@@ -1,0 +1,22 @@
+﻿namespace = jg_politics
+jg_politics.1000 = { type = character_event title = jg_politics.1000.t desc = jg_politics.1000.desc theme = realm
+ trigger = { is_alive = yes exists = var:jg_politics_petitioner var:jg_politics_petitioner = { is_alive = yes faith = root.faith } }
+ immediate = { var:jg_politics_petitioner = { save_scope_as = jg_petitioner } }
+ option = { name = jg_politics.1000.a ai_chance = { base = 60 } remove_character_flag = jg_lineage_old_hall remove_character_flag = jg_lineage_open_gate remove_character_modifier = jg_lineage_old_hall_support remove_character_modifier = jg_lineage_open_gate_support if = { limit = { scope:jg_petitioner = { has_character_flag = jg_lineage_old_hall } } add_character_flag = jg_lineage_old_hall add_character_modifier = { modifier = jg_lineage_old_hall_support days = 730 } } else = { add_character_flag = jg_lineage_open_gate add_character_modifier = { modifier = jg_lineage_open_gate_support days = 730 } } add_opinion = { target = scope:jg_petitioner modifier = jg_politics_supported years = 5 } }
+ option = { name = jg_politics.1000.b ai_chance = { base = 40 } add_opinion = { target = scope:jg_petitioner modifier = jg_politics_refused years = 2 } }
+ after = { remove_variable = jg_politics_petitioner remove_variable = jg_politics_candidate }
+}
+jg_politics.1100 = { type = character_event title = jg_politics.1100.t desc = jg_politics.1100.desc theme = realm
+ trigger = { is_alive = yes exists = var:jg_politics_petitioner var:jg_politics_petitioner = { is_alive = yes faith = root.faith } }
+ immediate = { var:jg_politics_petitioner = { save_scope_as = jg_petitioner } }
+ option = { name = jg_politics.1100.a ai_chance = { base = 70 } add_stress = 5 jg18_gain_standing = { AMOUNT = 4 } add_opinion = { target = scope:jg_petitioner modifier = jg_politics_reconciled years = 5 } scope:jg_petitioner = { add_stress = 5 jg18_gain_standing = { AMOUNT = 4 } add_opinion = { target = root modifier = jg_politics_reconciled years = 5 } } }
+ option = { name = jg_politics.1100.b ai_chance = { base = 30 } add_stress = 5 }
+ after = { remove_variable = jg_politics_petitioner remove_variable = jg_politics_candidate }
+}
+jg_politics.1200 = { type = character_event title = jg_politics.1200.t desc = jg_politics.1200.desc theme = realm
+ trigger = { is_alive = yes exists = var:jg_politics_petitioner var:jg_politics_petitioner = { is_alive = yes faith = root.faith } has_trait = sect_leader exists = var:jg_politics_candidate var:jg_politics_candidate = { is_alive = yes is_adult = yes is_cultivator = yes faith = root.faith exists = var:jg18_patron var:jg18_patron = root } }
+ immediate = { var:jg_politics_petitioner = { save_scope_as = jg_petitioner } var:jg_politics_candidate = { save_scope_as = jg_candidate } }
+ option = { name = jg_politics.1200.a ai_chance = { base = 40 } if = { limit = { exists = var:jg18_successor } var:jg18_successor = { remove_trait = sect_lineage_heir } } set_variable = { name = jg18_successor value = scope:jg_candidate } scope:jg_candidate = { add_trait = sect_lineage_heir jg18_gain_standing = { AMOUNT = 10 } add_opinion = { target = root modifier = jg_politics_supported years = 10 } } add_opinion = { target = scope:jg_petitioner modifier = jg_politics_supported years = 5 } }
+ option = { name = jg_politics.1200.b ai_chance = { base = 60 } add_opinion = { target = scope:jg_petitioner modifier = jg_politics_refused years = 2 } }
+ after = { remove_variable = jg_politics_petitioner remove_variable = jg_politics_candidate }
+}

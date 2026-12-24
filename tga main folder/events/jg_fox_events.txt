@@ -1,0 +1,104 @@
+﻿namespace = jg_fox
+jg_fox.1000 = {
+ type = character_event theme = faith
+ title = jg_fox.1000.t
+ desc = { first_valid = { triggered_desc = { trigger = { has_character_flag = jg_fox_possession_origin } desc = jg_fox.1000.possession_desc } desc = jg_fox.1000.lineage_desc } }
+ left_portrait = { character = root animation = meditation }
+ trigger = { jg_fox_can_train = yes }
+ option = {
+  name = jg_fox.1000.a
+  ai_chance = { base = 70 modifier = { factor = 2 OR = { has_trait = calm has_trait = patient has_trait = temperate } } }
+  add_cultivation_lifestyle_xp = 100 jgasc_earn_cultivation_xp = yes
+  if = { limit = { has_character_flag = jg_fox_possession_origin }
+   random_list = {
+    75 = { remove_character_modifier = jg_fox_bound_spirit jg_fox_gain_control_effect = yes add_stress = -10 }
+    25 = { add_character_modifier = { modifier = jg_fox_spirit_backlash years = 2 } add_stress = 15 }
+   }
+  }
+  else = { jg_fox_gain_control_effect = yes add_stress = -10 }
+  jg_fox_sync_mastery_effect = yes
+ }
+ option = {
+  name = jg_fox.1000.b
+  ai_chance = { base = 35 modifier = { factor = 2 OR = { has_trait = compassionate has_trait = just has_trait = brave } } }
+  add_cultivation_lifestyle_xp = 75 jgasc_earn_cultivation_xp = yes
+  add_character_modifier = { modifier = jg_fox_guardian_service years = 3 }
+  jg_fox_gain_control_effect = yes
+  if = { limit = { NOT = { has_character_flag = jg_fox_predatory } } jg_fox_refresh_reactions_effect = yes }
+  jg_fox_sync_mastery_effect = yes
+ }
+ option = {
+  name = jg_fox.1000.c
+  trigger = {
+   OR = {
+    any_courtier = { is_alive = yes is_adult = yes NOT = { this = root } }
+    AND = { exists = liege liege = { any_courtier = { is_alive = yes is_adult = yes NOT = { this = root } } } }
+   }
+  }
+  ai_chance = {
+   base = 2 modifier = { factor = 10 OR = { has_trait = sadistic has_trait = callous has_trait = greedy } }
+   modifier = { factor = 0 OR = { has_trait = compassionate has_trait = just } }
+  }
+  save_scope_as = jg_fox_feeder
+  random_courtier = { limit = { is_alive = yes is_adult = yes NOT = { this = root } } save_scope_as = jg_fox_victim }
+  if = { limit = { NOT = { exists = scope:jg_fox_victim } exists = liege }
+   liege = { random_courtier = { limit = { is_alive = yes is_adult = yes NOT = { this = scope:jg_fox_feeder } } save_scope_as = jg_fox_victim } }
+  }
+  if = { limit = { exists = scope:jg_fox_victim }
+   add_cultivation_lifestyle_xp = 150 jgasc_earn_cultivation_xp_doubled = yes
+   set_variable = { name = jg_fox_control_deeds value = 0 }
+   add_character_flag = jg_fox_predatory remove_character_flag = jg_fox_recognized remove_variable = jg_fox_recognized_faith
+   scope:jg_fox_victim = {
+    add_character_modifier = { modifier = jg_fox_drained_vitality years = 3 }
+    add_stress = 25 add_opinion = { target = scope:jg_fox_feeder modifier = jg_fox_vitality_taken_opinion years = 10 }
+   }
+   jg_fox_refresh_reactions_effect = yes jg_fox_sync_mastery_effect = yes
+  }
+ }
+ option = {
+  name = jg_fox.1000.d
+  trigger = { has_character_flag = jg_fox_possession_origin }
+  ai_chance = { base = 20 modifier = { factor = 3 OR = { has_trait = paranoid has_trait = zealous } } }
+  add_character_modifier = { modifier = jg_fox_bound_spirit years = 6 }
+  jg_fox_gain_control_effect = yes add_stress = -10
+ }
+}
+jg_fox.2000 = {
+ type = character_event theme = faith
+ title = jg_fox.2000.t desc = jg_fox.2000.desc
+ left_portrait = { character = root animation = thinking }
+ right_portrait = { character = scope:jg_fox_petitioner animation = meditation }
+ option = {
+  name = jg_fox.2000.a
+  trigger = {
+   jg_fox_valid_petition = yes
+   scope:jg_fox_petitioner = { NOT = { has_character_flag = jg_fox_predatory } }
+   OR = {
+    faith = { OR = { has_doctrine_parameter = jg_fox_sect_welcoming has_doctrine_parameter = jg_fox_sect_predatory has_doctrine_parameter = jg_fox_sect_pragmatic } }
+    scope:jg_fox_petitioner = { has_character_modifier = jg_fox_bound_spirit }
+    AND = { faith = { has_doctrine_parameter = jg_fox_sect_cautious } scope:jg_fox_petitioner = { has_variable = jg_fox_control_deeds var:jg_fox_control_deeds >= 1 } }
+    scope:jg_fox_petitioner = { has_variable = jg_fox_control_deeds var:jg_fox_control_deeds >= 3 }
+   }
+  }
+  ai_chance = { base = 70 modifier = { factor = 2 has_trait = compassionate } }
+  scope:jg_fox_petitioner = {
+   add_character_flag = jg_fox_recognized set_variable = { name = jg_fox_recognized_faith value = faith }
+   remove_character_flag = jg_fox_petition_pending
+   jg18_gain_standing = { AMOUNT = 10 }
+   add_opinion = { target = root modifier = jg_fox_sponsor_opinion years = 10 }
+   jg_fox_refresh_reactions_effect = yes
+  }
+ }
+ option = {
+  name = jg_fox.2000.b
+  trigger = { jg_fox_valid_petition = yes }
+  ai_chance = { base = 30 modifier = { factor = 2 OR = { has_trait = zealous has_trait = paranoid } } }
+  scope:jg_fox_petitioner = { remove_character_flag = jg_fox_petition_pending add_stress = 10 }
+ }
+ option = {
+  name = jg_fox.2000.c
+  trigger = { NOT = { jg_fox_valid_petition = yes } }
+  ai_chance = { base = 100 }
+  if = { limit = { exists = scope:jg_fox_petitioner } scope:jg_fox_petitioner = { remove_character_flag = jg_fox_petition_pending } }
+ }
+}

@@ -1,0 +1,144 @@
+namespace = jgasc_cultivation_meditation_event
+
+# Meditation Insight — прозрение во время медитации (бонус XP)
+jgasc_cultivation_meditation_event.001 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+		title = jgasc_cultivation_meditation_event.001.t
+	desc = jgasc_cultivation_meditation_event.001.desc
+
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = meditation
+	}
+	override_background = { reference = fp3_cave }
+
+	trigger = {
+		jgasc_is_cultivator = yes
+	}
+
+	option = { # Углубиться в видение
+		name = jgasc_cultivation_meditation_event.001.a
+
+		ai_chance = {
+			base = 70
+			modifier = {
+				has_trait = diligent
+				add = 20
+			}
+			modifier = {
+				has_trait = ambitious
+				add = 15
+			}
+		}
+
+		jgasc_earn_cultivation_xp_doubled = yes
+		add_stress = -10
+	}
+
+	option = { # Записать прозрение
+		name = jgasc_cultivation_meditation_event.001.b
+
+		ai_chance = {
+			base = 30
+			modifier = {
+				has_trait = patient
+				add = 15
+			}
+		}
+
+		jgasc_earn_cultivation_xp = yes
+		add_learning_lifestyle_xp = 50
+	}
+}
+
+# Meditation Insight — внутреннее спокойствие (снятие стресса + навык)
+jgasc_cultivation_meditation_event.002 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+		title = jgasc_cultivation_meditation_event.002.t
+	desc = jgasc_cultivation_meditation_event.002.desc
+
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = meditation
+	}
+	override_background = { reference = fp3_cave }
+
+	trigger = {
+		jgasc_is_cultivator = yes
+	}
+
+	option = { # Принять покой
+		name = jgasc_cultivation_meditation_event.002.a
+
+		ai_chance = {
+			base = 50
+			modifier = {
+				has_trait = content
+				add = 20
+			}
+			modifier = {
+				has_trait = temperate
+				add = 15
+			}
+		}
+
+		add_stress = -30
+		add_character_modifier = {
+			modifier = jgasc_focusing_cultivation_modifier
+			months = -1  # снимаем 1 месяц дебаффа раньше
+		}
+		jgasc_earn_cultivation_xp = yes
+	}
+
+	option = { # Использовать покой для прорыва
+		name = jgasc_cultivation_meditation_event.002.b
+
+		ai_chance = {
+			base = 50
+			modifier = {
+				has_trait = ambitious
+				add = 20
+			}
+		}
+
+		add_stress = -10
+		jgasc_earn_cultivation_xp_doubled = yes
+	}
+}
+
+# Meditation Insight — видение Пути (редкое событие, более сильный бонус)
+jgasc_cultivation_meditation_event.003 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+		title = jgasc_cultivation_meditation_event.003.t
+	desc = jgasc_cultivation_meditation_event.003.desc
+
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = throne_room_ruler_jp
+		camera = camera_main_menu_secondary
+	}
+	override_background = { reference = fp3_cave }
+	widget = { gui = event_window_widget_vfx_earthquake container = foreground_shader_vfx_container }
+
+	trigger = {
+		jgasc_is_cultivator = yes
+	}
+
+	option = { # Следовать видению
+		name = jgasc_cultivation_meditation_event.003.a
+
+		ai_chance = {
+			base = 80
+		}
+
+		jgasc_earn_cultivation_xp_tripled = yes
+		add_stress = -20
+		add_prestige = 50
+	}
+}

@@ -1,0 +1,12 @@
+namespace = jg_initiation
+jg_initiation.1000 = { type = character_event theme = learning title = jg_initiation.1000.t desc = jg_initiation.1000.desc
+ trigger = { is_alive = yes has_character_flag = jg_initiation_pending }
+ option = { name = jg_initiation.1000.a trigger = { jg_initiation_still_valid = yes }
+  jgasc_start_cultivating_event_effect = yes jgsm_sync_member = yes jg18_gain_standing = { AMOUNT = 2 }
+ }
+ option = { name = jg_initiation.1000.b trigger = { NOT = { jg_initiation_still_valid = yes } }
+  if = { limit = { exists = var:jg_initiation_patron var:jg_initiation_patron = { is_alive = yes } } var:jg_initiation_patron = { add_gold = 30 } }
+  remove_character_flag = jg_initiation_recent
+ }
+ after = { remove_character_flag = jg_initiation_pending remove_variable = jg_initiation_patron }
+}

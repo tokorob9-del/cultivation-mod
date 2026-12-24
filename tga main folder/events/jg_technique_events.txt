@@ -1,0 +1,18 @@
+﻿namespace = jg_technique
+jg_technique.1000 = { type = character_event title = jg_technique.1000.t desc = jg_technique.1000.desc theme = learning
+ option = { name = jg_technique.1000.a set_variable = { name = jg_technique_choice value = 1 } add_character_flag = { flag = jg_technique_pending days = 120 } trigger_event = { id = jg_technique.1010 days = 30 } }
+ option = { name = jg_technique.1000.b trigger = { faith = { has_doctrine_parameter = jg_identity_transmission_secret } } set_variable = { name = jg_technique_choice value = 2 } add_character_flag = { flag = jg_technique_pending days = 120 } trigger_event = { id = jg_technique.1010 days = 30 } }
+ option = { name = jg_technique.1000.c trigger = { OR = { jg18_valid_master = yes faith = faith:medicine_king_valley faith = faith:hundred_herbs_pavilion } } set_variable = { name = jg_technique_choice value = 3 } add_character_flag = { flag = jg_technique_pending days = 120 } trigger_event = { id = jg_technique.1010 days = 30 } }
+ option = { name = jg_technique.1000.d  }
+}
+jg_technique.1010 = { type = character_event title = jg_technique.1010.t desc = jg_technique.1010.desc theme = learning
+ trigger = { jg18_available = yes is_cultivator = yes has_character_flag = jg_technique_pending exists = var:jg_technique_choice }
+ option = { name = jg_technique.1010.a jg_technique_clear_specialization_effect = yes if = { limit = { var:jg_technique_choice = 1 } add_character_modifier = { modifier = jg_technique_direct years = 3 } } else_if = { limit = { var:jg_technique_choice = 2 } add_character_modifier = { modifier = jg_technique_hidden years = 3 } } else = { add_character_modifier = { modifier = jg_technique_restorative years = 3 } } add_cultivation_lifestyle_xp = 75 }
+ option = { name = jg_technique.1010.b add_cultivation_lifestyle_xp = 25 }
+ after = { jg_technique_finish_effect = yes }
+}
+jg_technique.1020 = { type = character_event title = jg_technique.1020.t desc = jg_technique.1020.desc theme = learning
+ trigger = { jg18_valid_master = yes is_cultivator = yes jg18_realm_rank >= 5 }
+ option = { name = jg_technique.1020.a add_stress = 15 add_cultivation_lifestyle_xp = 100 if = { limit = { has_character_modifier = jg_technique_direct } jg_technique_clear_specialization_effect = yes add_character_modifier = { modifier = jg_technique_direct_refined years = 5 } } else_if = { limit = { has_character_modifier = jg_technique_hidden } jg_technique_clear_specialization_effect = yes add_character_modifier = { modifier = jg_technique_hidden_refined years = 5 } } else = { jg_technique_clear_specialization_effect = yes add_character_modifier = { modifier = jg_technique_restorative_refined years = 5 } } }
+ option = { name = jg_technique.1020.b add_stress = -5 }
+}

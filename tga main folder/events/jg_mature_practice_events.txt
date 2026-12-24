@@ -1,0 +1,10 @@
+namespace = jg_mature_practice
+jg_mature_practice.1000 = {
+ type = character_event theme = travel title = jg_mature_practice.1000.t
+ trigger = { is_alive = yes has_character_flag = jg_mature_practice_pending }
+ desc = { first_valid = { triggered_desc = { trigger = { jg_mature_practice_target_ready = yes } desc = jg_mature_practice.1000.desc } desc = jg_mature_practice.1000.invalid } }
+ option = { name = jg_mature_practice.1000.a ai_chance = { base = 60 } trigger = { jg_mature_practice_target_ready = yes } set_variable = { name = jg_mature_practice_active_beast value = var:jg_mature_practice_target } remove_character_modifier = jg_mature_practice_journey add_character_modifier = { modifier = jg_mature_practice_battle years = 2 } }
+ option = { name = jg_mature_practice.1000.b ai_chance = { base = 40 } trigger = { jg_mature_practice_target_ready = yes } set_variable = { name = jg_mature_practice_active_beast value = var:jg_mature_practice_target } remove_character_modifier = jg_mature_practice_battle add_character_modifier = { modifier = jg_mature_practice_journey years = 2 } }
+ option = { name = jg_mature_practice.1000.c trigger = { NOT = { jg_mature_practice_target_ready = yes } } add_gold = 30 remove_character_flag = jg_mature_practice_recent }
+ after = { remove_character_flag = jg_mature_practice_pending remove_variable = jg_mature_practice_target }
+}

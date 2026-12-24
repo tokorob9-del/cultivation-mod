@@ -1,0 +1,46 @@
+﻿namespace = jg_mystery
+jg_mystery.1000 = { type = character_event title = jg_mystery.1000.t desc = jg_mystery.1000.desc theme = intrigue
+ trigger = { is_alive = yes has_character_flag = jg_mystery_pending exists = var:jg_mystery_suspect var:jg_mystery_suspect = { is_alive = yes } }
+ immediate = { var:jg_mystery_suspect = { save_scope_as = jg_suspect } }
+ option = { name = jg_mystery.1000.a trigger_event = { id = jg_mystery.1010 days = 20 } }
+ option = { name = jg_mystery.1000.b trigger_event = { id = jg_mystery.1020 days = 20 } }
+ option = { name = jg_mystery.1000.c trigger_event = jg_mystery.1030 }
+ option = { name = jg_mystery.1000.d jg_mystery_clear_effect = yes }
+}
+jg_mystery.1010 = { type = character_event title = jg_mystery.1010.t desc = jg_mystery.1010.desc theme = intrigue
+ trigger = { is_alive = yes has_character_flag = jg_mystery_pending exists = var:jg_mystery_suspect var:jg_mystery_suspect = { is_alive = yes } }
+ immediate = { var:jg_mystery_suspect = { save_scope_as = jg_suspect } }
+ option = { name = jg_mystery.1010.a random_list = { 50 = { modifier = { factor = 3 learning >= 15 } add_character_flag = { flag = jg_mystery_evidence days = 120 } } 50 = { add_stress = 10 } } trigger_event = jg_mystery.1030 }
+ option = { name = jg_mystery.1010.b trigger = { gold >= 15 } add_gold = -15 add_character_flag = { flag = jg_mystery_evidence days = 120 } trigger_event = jg_mystery.1030 }
+}
+jg_mystery.1020 = { type = character_event title = jg_mystery.1020.t desc = jg_mystery.1020.desc theme = intrigue
+ trigger = { is_alive = yes has_character_flag = jg_mystery_pending exists = var:jg_mystery_suspect var:jg_mystery_suspect = { is_alive = yes } }
+ immediate = { var:jg_mystery_suspect = { save_scope_as = jg_suspect } }
+ option = { name = jg_mystery.1020.a random_list = { 50 = { modifier = { factor = 3 intrigue >= 15 } add_character_flag = { flag = jg_mystery_evidence days = 120 } } 50 = { add_stress = 10 } } trigger_event = jg_mystery.1030 }
+ option = { name = jg_mystery.1020.b trigger_event = { id = jg_mystery.1010 days = 20 } }
+}
+jg_mystery.1030 = { type = character_event title = jg_mystery.1030.t desc = jg_mystery.1030.desc theme = intrigue
+ trigger = { is_alive = yes has_character_flag = jg_mystery_pending exists = var:jg_mystery_suspect var:jg_mystery_suspect = { is_alive = yes } }
+ immediate = { var:jg_mystery_suspect = { save_scope_as = jg_suspect } }
+ option = { name = jg_mystery.1030.a trigger = { has_character_flag = jg_mystery_evidence } if = { limit = { has_character_flag = jg_mystery_guilty } trigger_event = jg_mystery.1040 } else = { trigger_event = jg_mystery.1050 } }
+ option = { name = jg_mystery.1030.b trigger = { NOT = { has_character_flag = jg_mystery_evidence } } add_prestige = -20 jg18_gain_standing = { AMOUNT = -5 } scope:jg_suspect = { add_opinion = { target = root modifier = jg_mystery_accused years = 5 } } jg_mystery_clear_effect = yes }
+ option = { name = jg_mystery.1030.c add_stress = 10 jg_mystery_clear_effect = yes }
+}
+jg_mystery.1040 = { type = character_event title = jg_mystery.1040.t desc = jg_mystery.1040.desc theme = intrigue
+ trigger = { is_alive = yes has_character_flag = jg_mystery_pending exists = var:jg_mystery_suspect var:jg_mystery_suspect = { is_alive = yes } }
+ immediate = { var:jg_mystery_suspect = { save_scope_as = jg_suspect } }
+ option = { name = jg_mystery.1040.a add_prestige = 40 jg18_gain_standing = { AMOUNT = 8 } scope:jg_suspect = { jg18_gain_standing = { AMOUNT = -8 } add_opinion = { target = root modifier = jg_mystery_exposed years = 5 } } }
+ option = { name = jg_mystery.1040.b trigger = { is_cultivator = yes } add_cultivation_lifestyle_xp = 50 jg18_gain_standing = { AMOUNT = 4 } scope:jg_suspect = { add_opinion = { target = root modifier = jg_mystery_mercy years = 5 } } }
+ after = { jg_mystery_clear_effect = yes }
+}
+jg_mystery.1050 = { type = character_event title = jg_mystery.1050.t desc = jg_mystery.1050.desc theme = intrigue
+ trigger = { is_alive = yes has_character_flag = jg_mystery_pending exists = var:jg_mystery_suspect var:jg_mystery_suspect = { is_alive = yes } }
+ immediate = { var:jg_mystery_suspect = { save_scope_as = jg_suspect } }
+ option = { name = jg_mystery.1050.a add_prestige = 25 jg18_gain_standing = { AMOUNT = 5 } scope:jg_suspect = { add_opinion = { target = root modifier = jg_mystery_cleared years = 5 } } }
+ option = { name = jg_mystery.1050.b add_stress = 10 }
+ after = { jg_mystery_clear_effect = yes }
+}
+jg_mystery.1090 = { type = character_event title = jg_mystery.1090.t desc = jg_mystery.1090.desc theme = intrigue
+ trigger = { is_alive = yes }
+ option = { name = jg_mystery.1090.a  }
+}

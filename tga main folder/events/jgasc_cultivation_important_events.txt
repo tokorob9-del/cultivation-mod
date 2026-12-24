@@ -1,0 +1,644 @@
+﻿namespace = jgasc_cultivation_important_event
+
+#Starting Events
+
+jgasc_cultivation_important_event.001 = { # Get meridians
+	type = character_event
+ immediate = { jgasc_cultivation_init_spiritual_roots_on_game_start_effect = yes }
+	content_source = jgasc_dlc_xianxia
+	title = jgasc_cultivation_important_event.001.title
+	desc = jgasc_cultivation_important_event.001.desc
+
+	theme = faith
+	
+	left_portrait = {
+		character = ROOT
+		animation = thinking
+	}
+    immediate = {
+        jgasc_cultivation_ensure_peak_polishing_variables_effect = yes
+        jgasc_cultivation_set_peak_polishing_realm_values_effect = yes
+        jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+    }
+	option = { # Confirm
+        name = jgasc_cultivation_important_event.001.a
+        ai_chance = {
+            base = 30
+
+            # Если нет денег на платный вариант, бесплатный становится основным выбором
+            modifier = {
+                factor = 2
+                NOT = { gold >= 150 }
+            }
+
+            # Осторожные персонажи скорее выберут бесплатную попытку, чем вложат ресурсы
+            modifier = {
+                factor = 1.3
+                OR = {
+                    has_trait = patient
+                    has_trait = temperate
+                    has_trait = humble
+                }
+            }
+
+            # Жадный персонаж чаще выберет бесплатный вариант, если он не богат
+            modifier = {
+                factor = 1.5
+                has_trait = greedy
+                NOT = { gold >= 500 }
+            }
+
+            # Амбициозные и усердные чаще предпочтут платный вариант
+            modifier = {
+                factor = 0.7
+                OR = {
+                    has_trait = ambitious
+                    has_trait = diligent
+                    has_trait = arrogant
+                }
+                gold >= 150
+            }
+
+            # Сильный врождённый потенциал — персонаж понимает, что стоит вложиться
+            modifier = {
+                factor = 0.75
+                OR = {
+                    has_trait = intellect_good_3
+                    has_trait = physique_good_3
+                    has_trait = dragon_bloodline_3
+                    jg_batch11_has_unawakened_dragon_blood = yes
+                    has_trait = jgasc_lightning_constitution
+                }
+                gold >= 150
+            }
+
+            # Ленивые и довольные не слишком стремятся к лучшему результату
+            modifier = {
+                factor = 1.2
+                OR = {
+                    has_trait = lazy
+                    has_trait = content
+                }
+            }
+        }
+        random_list = {
+            25 = {
+                # Nothing
+
+                modifier = { factor = 0.9 has_trait = intellect_good_1 }
+                modifier = { factor = 0.8 has_trait = intellect_good_2 }
+                modifier = { factor = 0.65 has_trait = intellect_good_3 }
+
+                modifier = { factor = 0.75 has_trait = physique_good_1 }
+                modifier = { factor = 0.5 has_trait = physique_good_2 }
+                modifier = { factor = 0.25 has_trait = physique_good_3 }
+
+                modifier = { factor = 0.75 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 0.75 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 0.8 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 0.6 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 0.5 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 0.1 has_trait = dragon_bloodline_3 }
+            }
+
+            20 = {
+                # Poor Meridians
+
+                modifier = { factor = 0.95 has_trait = intellect_good_1 }
+                modifier = { factor = 0.9 has_trait = intellect_good_2 }
+                modifier = { factor = 0.8 has_trait = intellect_good_3 }
+
+                modifier = { factor = 0.5 has_trait = physique_good_1 }
+                modifier = { factor = 0 has_trait = physique_good_2 }
+                modifier = { factor = 0 has_trait = physique_good_3 }
+
+                modifier = { factor = 0.5 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 0.5 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 0.75 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 0.4 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 0.25 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 0 has_trait = dragon_bloodline_3 }
+
+                add_trait = poor_meridians
+            }
+
+            30 = {
+                # Normal Meridians
+
+                modifier = { factor = 0.98 has_trait = intellect_good_1 }
+                modifier = { factor = 0.9 has_trait = intellect_good_2 }
+                modifier = { factor = 0.75 has_trait = intellect_good_3 }
+
+                modifier = { factor = 0.9 has_trait = physique_good_1 }
+                modifier = { factor = 0.75 has_trait = physique_good_2 }
+                modifier = { factor = 0.6 has_trait = physique_good_3 }
+
+                modifier = { factor = 0.85 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 0.75 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 0.4 has_trait = dragon_bloodline_3 }
+
+                add_trait = normal_meridians
+            }
+
+            15 = {
+                # Good Meridians
+
+                modifier = { factor = 1.15 has_trait = intellect_good_1 }
+                modifier = { factor = 1.3 has_trait = intellect_good_2 }
+                modifier = { factor = 1.4 has_trait = intellect_good_3 }
+
+                modifier = { factor = 1.3 has_trait = physique_good_1 }
+                modifier = { factor = 1.5 has_trait = physique_good_2 }
+                modifier = { factor = 1.6 has_trait = physique_good_3 }
+
+                modifier = { factor = 1.3 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 1.3 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 1.2 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 1.4 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 1.5 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 1.8 has_trait = dragon_bloodline_3 }
+
+                add_trait = good_meridians
+            }
+
+            9 = {
+                # Excellent Meridians
+
+                modifier = { factor = 1.2 has_trait = intellect_good_1 }
+                modifier = { factor = 1.7 has_trait = intellect_good_2 }
+                modifier = { factor = 3 has_trait = intellect_good_3 }
+
+                modifier = { factor = 1.15 has_trait = physique_good_1 }
+                modifier = { factor = 1.4 has_trait = physique_good_2 }
+                modifier = { factor = 2.2 has_trait = physique_good_3 }
+
+                modifier = { factor = 1.3 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 1.8 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 2.2 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 3.5 has_trait = dragon_bloodline_3 }
+
+                modifier = {
+                    factor = 2
+                    has_trait = intellect_good_3
+                    has_trait = physique_good_3
+                }
+
+                add_trait = excellent_meridians
+            }
+
+            1 = {
+                # Heavenly Meridians
+
+                modifier = { factor = 1.2 has_trait = intellect_good_1 }
+                modifier = { factor = 2 has_trait = intellect_good_2 }
+                modifier = { factor = 3 has_trait = intellect_good_3 }
+
+                modifier = { factor = 1.1 has_trait = physique_good_1 }
+                modifier = { factor = 1.5 has_trait = physique_good_2 }
+                modifier = { factor = 2 has_trait = physique_good_3 }
+
+                modifier = { factor = 1.3 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 1.3 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 2 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 3 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 5 has_trait = dragon_bloodline_3 }
+
+                modifier = {
+                    factor = 4
+                    has_trait = intellect_good_3
+                    has_trait = physique_good_3
+                }
+
+                add_trait = heavenly_meridians
+            }
+        }
+    }
+    option = { #pay for better odds
+        name = jgasc_cultivation_important_event.001.b
+
+        remove_short_term_gold = 150
+        ai_chance = {
+            base = 35
+
+            # Нельзя выбрать, если нет денег
+            modifier = {
+                factor = 0
+                NOT = { gold >= 150 }
+            }
+
+            # Если денег мало, ИИ осторожнее тратится
+            modifier = {
+                factor = 0.5
+                NOT = { gold >= 300 }
+            }
+
+            # Богатые персонажи чаще готовы заплатить
+            modifier = {
+                factor = 1.3
+                gold >= 500
+            }
+
+            modifier = {
+                factor = 1.5
+                gold >= 1000
+            }
+
+            # Главные черты, которые двигают персонажа к силе
+            modifier = {
+                factor = 1.7
+                has_trait = ambitious
+            }
+
+            modifier = {
+                factor = 1.5
+                has_trait = diligent
+            }
+
+            modifier = {
+                factor = 1.3
+                has_trait = brave
+            }
+
+            modifier = {
+                factor = 1.3
+                has_trait = arrogant
+            }
+
+            # Параноик предпочитает подготовленный, более безопасный вариант
+            modifier = {
+                factor = 1.4
+                has_trait = paranoid
+                gold >= 300
+            }
+
+            # Жадный платит только если он достаточно богат
+            modifier = {
+                factor = 0.5
+                has_trait = greedy
+                NOT = { gold >= 500 }
+            }
+
+            modifier = {
+                factor = 1.3
+                has_trait = greedy
+                gold >= 700
+            }
+
+            # Врождённый потенциал делает вложение более оправданным
+            modifier = {
+                factor = 1.25
+                OR = {
+                    has_trait = intellect_good_1
+                    has_trait = intellect_good_2
+                    has_trait = physique_good_1
+                    has_trait = physique_good_2
+                }
+            }
+
+            modifier = {
+                factor = 1.75
+                OR = {
+                    has_trait = intellect_good_3
+                    has_trait = physique_good_3
+                    has_trait = jgasc_lightning_constitution
+                    jg_batch11_has_unawakened_dragon_blood = yes
+                }
+            }
+
+            modifier = {
+                factor = 2.5
+                has_trait = dragon_bloodline_3
+            }
+
+            # Ленивые, довольные и трусливые реже готовы вкладываться
+            modifier = {
+                factor = 0.6
+                OR = {
+                    has_trait = lazy
+                    has_trait = content
+                    has_trait = craven
+                }
+            }
+
+            # Щедрые хуже удерживают ресурсы, но не обязательно инвестируют в себя
+            modifier = {
+                factor = 0.8
+                has_trait = generous
+            }
+        }
+        random_list = {
+            5 = {
+                # Nothing
+
+                modifier = { factor = 0.8 has_trait = intellect_good_1 }
+                modifier = { factor = 0.6 has_trait = intellect_good_2 }
+                modifier = { factor = 0.4 has_trait = intellect_good_3 }
+
+                modifier = { factor = 0.6 has_trait = physique_good_1 }
+                modifier = { factor = 0.3 has_trait = physique_good_2 }
+                modifier = { factor = 0.1 has_trait = physique_good_3 }
+
+                modifier = { factor = 0.6 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 0.6 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 0.65 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 0.4 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 0.15 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 0 has_trait = dragon_bloodline_3 }
+            }
+
+            10 = {
+                # Poor Meridians
+
+                modifier = { factor = 0.9 has_trait = intellect_good_1 }
+                modifier = { factor = 0.8 has_trait = intellect_good_2 }
+                modifier = { factor = 0.65 has_trait = intellect_good_3 }
+
+                modifier = { factor = 0.35 has_trait = physique_good_1 }
+                modifier = { factor = 0 has_trait = physique_good_2 }
+                modifier = { factor = 0 has_trait = physique_good_3 }
+
+                modifier = { factor = 0.35 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 0.35 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 0.6 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 0.25 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 0 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 0 has_trait = dragon_bloodline_3 }
+
+                add_trait = poor_meridians
+            }
+
+            20 = {
+                # Normal Meridians
+
+                modifier = { factor = 0.95 has_trait = intellect_good_1 }
+                modifier = { factor = 0.8 has_trait = intellect_good_2 }
+                modifier = { factor = 0.6 has_trait = intellect_good_3 }
+
+                modifier = { factor = 0.8 has_trait = physique_good_1 }
+                modifier = { factor = 0.6 has_trait = physique_good_2 }
+                modifier = { factor = 0.4 has_trait = physique_good_3 }
+
+                modifier = { factor = 0.75 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 0.5 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 0.25 has_trait = dragon_bloodline_3 }
+
+                add_trait = normal_meridians
+            }
+
+            40 = {
+                # Good Meridians
+
+                modifier = { factor = 1.1 has_trait = intellect_good_1 }
+                modifier = { factor = 1.1 has_trait = intellect_good_2 }
+                modifier = { factor = 1.4 has_trait = intellect_good_3 }
+
+                modifier = { factor = 1.1 has_trait = physique_good_1 }
+                modifier = { factor = 1.2 has_trait = physique_good_2 }
+                modifier = { factor = 1.5 has_trait = physique_good_3 }
+
+                modifier = { factor = 1.3 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 1.3 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 1.2 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 1.5 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 1.5 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 2 has_trait = dragon_bloodline_3 }
+
+                add_trait = good_meridians
+            }
+
+            18 = {
+                # Excellent Meridians
+
+                modifier = { factor = 1.15 has_trait = intellect_good_1 }
+                modifier = { factor = 1.8 has_trait = intellect_good_2 }
+                modifier = { factor = 4 has_trait = intellect_good_3 }
+
+                modifier = { factor = 1.1 has_trait = physique_good_1 }
+                modifier = { factor = 1.5 has_trait = physique_good_2 }
+                modifier = { factor = 3 has_trait = physique_good_3 }
+
+                modifier = { factor = 1.25 jg_batch11_has_poison_blood = yes }
+                modifier = { factor = 1.8 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 2.5 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 3.5 has_trait = dragon_bloodline_3 }
+
+                modifier = {
+                    factor = 1.5
+                    has_trait = intellect_good_3
+                    has_trait = physique_good_3
+                }
+
+                add_trait = excellent_meridians
+            }
+
+            7 = {
+                # Heavenly Meridians
+
+                modifier = { factor = 1.2 has_trait = intellect_good_1 }
+                modifier = { factor = 2 has_trait = intellect_good_2 }
+                modifier = { factor = 3.5 has_trait = intellect_good_3 }
+
+                modifier = { factor = 1.1 has_trait = physique_good_1 }
+                modifier = { factor = 1.6 has_trait = physique_good_2 }
+                modifier = { factor = 2.2 has_trait = physique_good_3 }
+
+                modifier = { factor = 1.4 jg_batch11_has_yang_blood = yes }
+                modifier = { factor = 1.4 jg_batch11_has_yin_blood = yes }
+                modifier = { factor = 2.2 has_trait = jgasc_lightning_constitution }
+                modifier = { factor = 3.5 jg_batch11_has_unawakened_dragon_blood = yes }
+                modifier = { factor = 5 has_trait = dragon_bloodline_3 }
+
+                modifier = {
+                    factor = 4
+                    has_trait = intellect_good_3
+                    has_trait = physique_good_3
+                }
+
+                modifier = {
+                    factor = 1.5
+                    has_trait = intellect_good_3
+                    OR = {
+                        has_trait = jgasc_lightning_constitution
+                        jg_batch11_has_unawakened_dragon_blood = yes
+                        has_trait = dragon_bloodline_3
+                    }
+                }
+
+                add_trait = heavenly_meridians
+            }
+        }
+    }
+    option = { # nvm
+        name = jgasc_cultivation_important_event.001.c
+        ai_chance = {
+            base = 10
+
+            # Если персонаж очень беден, он может отложить путь
+            modifier = {
+                factor = 1.5
+                NOT = { gold >= 50 }
+            }
+
+            # Пассивные персонажи чаще откладывают культивацию
+            modifier = {
+                factor = 2
+                has_trait = lazy
+            }
+
+            modifier = {
+                factor = 1.8
+                has_trait = content
+            }
+
+            modifier = {
+                factor = 1.6
+                has_trait = craven
+            }
+
+            modifier = {
+                factor = 1.4
+                has_trait = paranoid
+                NOT = { gold >= 300 }
+            }
+
+            # Амбициозные почти никогда не откажутся от шанса
+            modifier = {
+                factor = 0.35
+                has_trait = ambitious
+            }
+
+            modifier = {
+                factor = 0.5
+                has_trait = diligent
+            }
+
+            modifier = {
+                factor = 0.6
+                has_trait = brave
+            }
+
+            modifier = {
+                factor = 0.6
+                has_trait = arrogant
+            }
+
+            # Сильная генетика — меньше желания упустить шанс
+            modifier = {
+                factor = 0.5
+                OR = {
+                    has_trait = intellect_good_3
+                    has_trait = physique_good_3
+                    has_trait = jgasc_lightning_constitution
+                    jg_batch11_has_unawakened_dragon_blood = yes
+                    has_trait = dragon_bloodline_3
+                }
+            }
+
+            # Стареющие персонажи чаще рискнут, потому что времени мало
+            modifier = {
+                factor = 0.5
+                age >= 50
+            }
+
+            modifier = {
+                factor = 0.25
+                age >= 65
+            }
+        }
+    }
+}
+
+
+jgasc_cultivation_important_event.002 = { #First cultivation
+    type = character_event
+    content_source = jgasc_dlc_xianxia
+    hidden = yes
+    trigger = {
+        jgasc_has_meridians = yes
+        NOT = {
+            jgasc_is_cultivator = yes
+        }
+    }
+
+    immediate = {
+        if = {
+            limit = { jgasc_is_demonic_cultivator = yes }
+            add_trait = cultivation_qi_gathering
+            add_trait_xp = { trait = cultivation_qi_gathering value = 1 }
+        }
+        else = {
+            random_list = {
+                # Righteous Cultivation Path base weight
+                100 = {
+                    add_trait = cultivation_qi_gathering
+                    add_trait_xp = { trait = cultivation_qi_gathering value = 1 }
+                }
+                # Demonic Cultivation Path weight based on dark personality traits
+                0 = {
+                    modifier = {
+                        add = 35
+                        has_trait = sadistic
+                    }
+                    modifier = {
+                        add = 30
+                        has_trait = callous
+                    }
+                    modifier = {
+                        add = 25
+                        has_trait = deceitful
+                    }
+                    modifier = {
+                        add = 20
+                        has_trait = cynical
+                    }
+                    modifier = {
+                        add = 20
+                        has_trait = greedy
+                    }
+                    modifier = {
+                        add = 20
+                        has_trait = vengeful
+                    }
+                    modifier = {
+                        add = 15
+                        has_trait = wrathful
+                    }
+                    modifier = {
+                        add = 15
+                        has_trait = arrogant
+                    }
+                    modifier = {
+                        add = 10
+                        has_trait = ambitious
+                    }
+                    modifier = {
+                        add = 30
+                        jg_batch11_has_poison_blood = yes
+                    }
+
+                    add_character_flag = demonic_cultivator
+                    add_trait = cultivation_qi_gathering
+                    add_trait_xp = { trait = cultivation_qi_gathering value = 1 }
+                }
+            }
+        }
+    }
+}
+
+#Breakthrough Events
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Fix elderly traits for high level cultivators
+
+#Fix ailments on breakthroughs

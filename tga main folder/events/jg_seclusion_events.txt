@@ -1,0 +1,341 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ namespace = jg_seclusion
+ jg_seclusion.1000 = {
+  type = character_event
+  title = jg_seclusion.1000.t
+  desc = jg_seclusion.1000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_seclusion.1000.a
+   ai_chance = {
+    base = 60
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_member = yes
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    jg18_realm_rank >= 5
+    jg18_realm_rank < 12
+   }
+   jg_seclusion_clear_effect = yes
+   jg_seclusion_begin_effect = yes
+  }
+  option = {
+   name = jg_seclusion.1000.b
+   ai_chance = {
+    base = 30
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_member = yes
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    jg18_realm_rank >= 5
+    jg18_realm_rank < 12
+    jg18_valid_master = yes
+    gold >= 25
+   }
+   jg_seclusion_clear_effect = yes
+   add_gold = -25
+   set_variable = {
+    name = jg_seclusion_teacher
+    value = var:jg18_master
+   }
+   var:jg_seclusion_teacher = {
+    add_gold = 25
+   }
+   add_character_flag = {
+    flag = jg_seclusion_guided
+    days = 150
+   }
+   jg_seclusion_begin_effect = yes
+  }
+  option = {
+   name = jg_seclusion.1000.c
+   ai_chance = {
+    base = 10
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_member = yes
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    jg18_realm_rank >= 5
+    jg18_realm_rank < 12
+   }
+   jg_seclusion_clear_effect = yes
+   add_stress = 15
+   add_character_flag = {
+    flag = jg_seclusion_reckless
+    days = 150
+   }
+   jg_seclusion_begin_effect = yes
+  }
+  option = {
+   name = jg_seclusion.1000.d
+   ai_chance = {
+    base = 5
+   }
+  }
+ }
+ jg_seclusion.1010 = {
+  type = character_event
+  title = jg_seclusion.1010.t
+  desc = jg_seclusion.1010.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_seclusion_pending
+  }
+  option = {
+   name = jg_seclusion.1010.a
+   ai_chance = {
+    base = 60
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_member = yes
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    jg18_realm_rank >= 5
+    jg18_realm_rank < 12
+   }
+   trigger_event = {
+    id = jg_seclusion.1020
+    days = 45
+   }
+  }
+  option = {
+   name = jg_seclusion.1010.b
+   ai_chance = {
+    base = 30
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_member = yes
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    jg18_realm_rank >= 5
+    jg18_realm_rank < 12
+    has_character_flag = jg_seclusion_reckless
+   }
+   remove_character_flag = jg_seclusion_reckless
+   add_stress = -5
+   trigger_event = {
+    id = jg_seclusion.1020
+    days = 45
+   }
+  }
+  option = {
+   name = jg_seclusion.1010.c
+   ai_chance = {
+    base = 10
+   }
+   if = {
+    limit = {
+     jg18_available = yes
+     jg18_member = yes
+     is_cultivator = yes
+     has_active_meridians = yes
+     NOT = {
+      has_trait = crippled_meridians
+     }
+     jg18_realm_rank >= 5
+     jg18_realm_rank < 12
+    }
+    if = {
+     limit = {
+      jg17_can_train = yes
+     }
+     add_cultivation_lifestyle_xp = 40
+    }
+   }
+   jg_seclusion_clear_effect = yes
+  }
+ }
+ jg_seclusion.1020 = {
+  type = character_event
+  title = jg_seclusion.1020.t
+  desc = jg_seclusion.1020.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_seclusion_pending
+  }
+  option = {
+   name = jg_seclusion.1020.a
+   ai_chance = {
+    base = 75
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_member = yes
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    jg18_realm_rank >= 5
+    jg18_realm_rank < 12
+   }
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 125
+   }
+   add_stress = -10
+   jg18_gain_standing = {
+    AMOUNT = 3
+   }
+   add_character_modifier = {
+    modifier = jg_seclusion_settled_foundation
+    years = 2
+   }
+  }
+  option = {
+   name = jg_seclusion.1020.b
+   ai_chance = {
+    base = 25
+   }
+   trigger = {
+    jg18_available = yes
+    jg18_member = yes
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    jg18_realm_rank >= 5
+    jg18_realm_rank < 12
+   }
+   random_list = {
+    50 = {
+     modifier = {
+      factor = 2
+      jg_batch13_conduct_ready = yes
+     }
+     modifier = {
+      factor = 1.5
+      learning >= 20
+     }
+     modifier = {
+      factor = 1.5
+      has_character_flag = jg_seclusion_guided
+      exists = var:jg_seclusion_teacher
+      jg18_valid_master = yes
+      var:jg18_master = var:jg_seclusion_teacher
+     }
+     modifier = {
+      factor = 0.5
+      has_character_flag = jg_seclusion_reckless
+     }
+     if = {
+      limit = {
+       jg17_can_train = yes
+      }
+      add_cultivation_lifestyle_xp = 250
+     }
+     jg18_gain_standing = {
+      AMOUNT = 6
+     }
+     add_character_modifier = {
+      modifier = jg_seclusion_clear_insight
+      years = 3
+     }
+     trigger_event = jg_seclusion.1030
+    }
+    50 = {
+     modifier = {
+      factor = 2
+      has_character_flag = jg_seclusion_reckless
+     }
+     if = {
+      limit = {
+       jg17_can_train = yes
+      }
+      add_cultivation_lifestyle_xp = 50
+     }
+     add_stress = 20
+     add_character_modifier = {
+      modifier = jg_lineage_qi_strain
+      days = 180
+     }
+     trigger_event = jg_seclusion.1040
+    }
+   }
+  }
+  option = {
+   name = jg_seclusion.1020.c
+   ai_chance = {
+    base = 100
+   }
+   trigger = {
+    NOT = {
+     AND = {
+      jg18_available = yes
+      jg18_member = yes
+      is_cultivator = yes
+      has_active_meridians = yes
+      NOT = {
+       has_trait = crippled_meridians
+      }
+      jg18_realm_rank >= 5
+      jg18_realm_rank < 12
+     }
+    }
+   }
+  }
+  after = {
+   jg_seclusion_clear_effect = yes
+  }
+ }
+ jg_seclusion.1030 = {
+  type = character_event
+  title = jg_seclusion.1030.t
+  desc = jg_seclusion.1030.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_seclusion.1030.a
+   ai_chance = {
+    base = 100
+   }
+  }
+ }
+ jg_seclusion.1040 = {
+  type = character_event
+  title = jg_seclusion.1040.t
+  desc = jg_seclusion.1040.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_seclusion.1040.a
+   ai_chance = {
+    base = 100
+   }
+  }
+ }

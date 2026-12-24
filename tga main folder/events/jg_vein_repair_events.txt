@@ -1,0 +1,12 @@
+namespace = jg_vein_repair
+jg_vein_repair.1000 = { type = character_event theme = learning title = jg_vein_repair.1000.t trigger = { is_alive = yes has_character_flag = jg_vein_repair_pending }
+ desc = { first_valid = { triggered_desc = { trigger = { jg_vein_repair_valid = yes } desc = jg_vein_repair.1000.desc } desc = jg_vein_repair.1000.invalid } }
+ option = { name = jg_vein_repair.1000.a ai_chance = { base = 100 } trigger = { jg_vein_repair_valid = yes }
+  random_list = {
+   65 = { modifier = { factor = 1.25 learning >= 20 } var:jg_vein_repair_county = { remove_county_modifier = corrupted_spirit_vein } add_prestige = 30 }
+   35 = { add_stress = 10 }
+  }
+ }
+ option = { name = jg_vein_repair.1000.b trigger = { NOT = { jg_vein_repair_valid = yes } } add_gold = 120 remove_character_flag = jg_vein_repair_cooldown }
+ after = { remove_character_flag = jg_vein_repair_pending remove_variable = jg_vein_repair_county }
+}

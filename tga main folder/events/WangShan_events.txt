@@ -1,0 +1,913 @@
+﻿namespace = WangShan
+
+# ============================================================
+# Leimen Dongkai - First Ascension / Tousheng count < 3
+# Trigger: lingguandaoguo age>=120 no tousheng_block count<3
+# ============================================================
+WangShan.0002 = {
+	type = character_event
+	title = WangShan_leimen_dongkai_title
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:WangShan_tousheng_count >= 1 }
+				desc = WangShan_leimen_dongkai_1_desc
+			}
+			# 默认描述，当前面都不满足时显示
+			desc = WangShan_leimen_dongkai_desc
+		}
+	}
+
+	theme = legend
+
+    # 直接指定背景图
+    override_background = {
+        reference = ws_tianting_sense_1
+    }
+	override_effect_2d = { 
+		reference = legend_glow
+	}
+
+	# left_portrait = {
+	# 	character = root
+	# 	animation = bind_pose
+	# 	camera = shop_camera_main_closeup_angle_165
+	# }
+	right_portrait = {
+		character = root
+		animation = ecstasy
+		camera = camera_event_far_right_very_right
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = var:WangShan_tousheng_count } }
+			set_variable = {
+				name = WangShan_tousheng_count
+				value = 0
+			}
+		}
+	}
+
+	# Option 1: Feisheng -> trigger blessing event
+	option = {
+		name = WangShan_leimen_option_1
+		flavor = WangShan_leimen_option_1_flavor
+		trigger_event = WangShan.0003
+	}
+
+	# Option 2: Tousheng (resource cost + count + 10yr block)
+	option = {
+		name = WangShan_leimen_option_2
+		flavor = WangShan_leimen_option_2_flavor
+		trigger = {
+			OR = {
+				AND = { var:WangShan_tousheng_count = 0 piety >= 500 gold >= 200 }
+				AND = { var:WangShan_tousheng_count = 1 piety >= 1200 gold >= 800 }
+				AND = { var:WangShan_tousheng_count = 2 piety >= 2500 gold >= 2000 }
+			}
+		}
+		if = {
+			limit = { var:WangShan_tousheng_count = 0 }
+			add_piety = -500
+			remove_short_term_gold = 200
+		}
+		else_if = {
+			limit = { var:WangShan_tousheng_count = 1 }
+			add_piety = -1200
+			remove_short_term_gold = 800
+		}
+		else_if = {
+			limit = { var:WangShan_tousheng_count = 2 }
+			add_piety = -2500
+			remove_short_term_gold = 2000
+		}
+		else = {
+			add_piety = -5000
+			remove_short_term_gold = 5000
+		}
+
+		change_variable = {
+			name = WangShan_tousheng_count
+			add = 1
+		}
+		add_character_modifier = {
+			modifier = wangshan_tousheng_modifier
+			years = 10
+		}
+		set_variable = {
+			name = WangShan_tousheng_block
+			value = yes
+			years = 10
+		}
+	}
+}
+
+# ============================================================
+# Shenge Cifu - Choose clan blessing after feisheng
+# Triggered by WangShan.0002 or WangShan.0004 feisheng option
+# ============================================================
+WangShan.0003 = {
+	type = character_event
+	title = WangShan_shenge_cifu_title
+	desc = WangShan_shenge_cifu_desc
+
+	theme = legend
+
+    # 直接指定背景图
+    override_background = {
+        reference = ws_tianting_sense_1
+    }
+
+	override_effect_2d = { 
+		reference = legend_glow
+	}
+
+	left_portrait = {
+		character = root
+		animation = bind_pose
+		camera = shop_camera_main_distant_angle_150
+	}
+
+	immediate = {
+		save_scope_as = wangshan_ancestor
+	}
+
+	# Option 1: Fenghuo Yujin
+	option = {
+		name = WangShan_blessing_fenghuo
+		flavor = WangShan_blessing_fenghuo_flavor
+		# 添加飞升记忆
+		create_character_memory = {
+			type = WangShan_dedaofeisheng_memory
+		}
+		set_nickname_effect = { NICKNAME = nick_wangshan_feisheng }
+		WangShan_prepare_legend_inheritance_effect = yes
+		dynasty = {
+			add_dynasty_modifier = { modifier = wangshan_fenghuo_modifier }
+		}
+		death = {
+			death_reason = death_WangShan_feisheng
+		}
+	}
+
+	# Option 2: Sanguang Liuying
+	option = {
+		name = WangShan_blessing_sanguang
+		flavor = WangShan_blessing_sanguang_flavor
+		# 添加飞升记忆
+		create_character_memory = {
+			type = WangShan_dedaofeisheng_memory
+		}
+		set_nickname_effect = { NICKNAME = nick_wangshan_feisheng }
+		WangShan_prepare_legend_inheritance_effect = yes
+		dynasty = {
+			add_dynasty_modifier = { modifier = wangshan_sanguang_modifier }
+		}
+		death = {
+			death_reason = death_WangShan_feisheng
+		}
+	}
+
+	# Option 3: Jinbian Yiwei
+	option = {
+		name = WangShan_blessing_jinbian
+		flavor = WangShan_blessing_jinbian_flavor
+		# 添加飞升记忆
+		create_character_memory = {
+			type = WangShan_dedaofeisheng_memory
+		}
+		set_nickname_effect = { NICKNAME = nick_wangshan_feisheng }
+		WangShan_prepare_legend_inheritance_effect = yes
+		dynasty = {
+			add_dynasty_modifier = { modifier = wangshan_jinbian_modifier }
+		}
+		death = {
+			death_reason = death_WangShan_feisheng
+		}
+	}
+
+	# Option 4: 悔棋
+	option = {
+		name = WangShan_back_now
+		flavor = WangShan_back_now_flavor
+
+		if = {
+			limit = { 
+				has_variable = WangShan_tousheng_count
+				var:WangShan_tousheng_count >= 3
+			}
+	
+			trigger_event = {
+				id = WangShan.0005
+				days = 100
+			}
+
+			set_variable = {
+				name = WangShan_tousheng_block
+				value = yes
+			}
+		}
+		else = {
+			change_variable = {
+				name = WangShan_tousheng_count
+				add = 1
+			}
+
+			add_piety = -3000
+
+			add_character_modifier = {
+				modifier = wangshan_tousheng_modifier
+				years = 10
+			}
+			set_variable = {
+				name = WangShan_tousheng_block
+				value = yes
+				years = 10
+			}
+		}
+	}
+}
+
+# ============================================================
+# Shenge Fuhua - Final choice when tousheng count >= 3
+# Trigger: lingguandaoguo age>=120 no block count>=3
+# ============================================================
+WangShan.0004 = {
+	type = character_event
+	title = WangShan_shenge_fuhua_title
+	desc = WangShan_shenge_fuhua_desc
+
+	theme = legend
+
+    # 直接指定背景图
+    override_background = {
+        reference = ws_tianting_sense_2
+    }
+
+	override_effect_2d = { 
+		reference = legend_glow
+	}
+
+	right_portrait = {
+		character = root
+		animation = worry
+		camera = camera_event_far_right_very_right
+	}
+
+	# Option 1: Feisheng -> trigger blessing
+	option = {
+		name = WangShan_fuhua_option_1
+		flavor = WangShan_fuhua_option_1_flavor
+		trigger_event = WangShan.0003
+	}
+
+	# Option 2: 不甘飞升 → 触发腐化
+	option = {
+		name = WangShan_fuhua_option_2
+		flavor = WangShan_fuhua_option_2_flavor
+
+		set_variable = {
+			name = WangShan_tousheng_block
+			value = yes
+		}
+
+		trigger_event = {
+			id = WangShan.0005
+			days = 100
+		}
+	}
+}
+
+# ============================================================
+# 腐化事件 —— 玩家被贪婪乖戾腐化，堕入魔道
+# ============================================================
+WangShan.0005 = {
+	type = character_event
+	title = WangShan_fuhua_corruption_title
+	desc = WangShan_fuhua_corruption_desc
+
+	theme = mental_health
+
+	override_background = mpo_steppe_evening
+	override_effect_2d = { reference = fog }
+
+	left_portrait = {
+		character = root
+		animation = poison
+		camera = camera_event_scheme_center_forward
+	}
+
+	option = {
+		name = WangShan_fuhua_corruption_option
+		flavor = WangShan_fuhua_corruption_option_flavor
+		remove_trait = WangShan_lingguan_jue
+		if = { limit = { has_trait = WangShan_lingguandaoguo } remove_trait = WangShan_lingguandaoguo }
+		if = { limit = { has_variable = HUNT_LGWDZ_QUALIFIED } remove_variable = HUNT_LGWDZ_QUALIFIED }
+		if = { limit = { has_trait = WangShan_fenghuolun } remove_trait = WangShan_fenghuolun }
+		if = { limit = { has_trait = WangShan_sanguangyin } remove_trait = WangShan_sanguangyin }
+		if = { limit = { has_trait = WangShan_fumobian } remove_trait = WangShan_fumobian }
+		if = { limit = { has_trait = faltering_heart } remove_trait = faltering_heart }
+		if = { limit = { has_trait = fragile_bones } remove_trait = fragile_bones }
+		if = { limit = { has_trait = withering_mind } remove_trait = withering_mind }
+		if = { limit = { has_trait = clouded_eyes } remove_trait = clouded_eyes }
+		if = { limit = { has_character_modifier = wangshan_zhanye_jishi_modifier } remove_character_modifier = wangshan_zhanye_jishi_modifier }
+		if = { limit = { has_character_modifier = wangshan_xuemai_zhidao_modifier } remove_character_modifier = wangshan_xuemai_zhidao_modifier }
+		if = { limit = { has_character_modifier = wangshan_kaijiang_tuotu_modifier } remove_character_modifier = wangshan_kaijiang_tuotu_modifier }
+		if = { limit = { has_character_modifier = wangshan_heping_zhidao_modifier } remove_character_modifier = wangshan_heping_zhidao_modifier }
+		if = { limit = { has_character_modifier = wangshan_tousheng_modifier } remove_character_modifier = wangshan_tousheng_modifier }
+		dynasty = {
+			add_dynasty_modifier = {
+				modifier = wangshan_tianqian_modifier
+			}
+		}
+		add_trait = WangShan_hongchenmosha
+
+		create_character_memory = {
+			type = WangShan_tousheng_fuhua_memory
+		}
+
+		trigger_event = {
+			id = WangShan.0011
+			days = 30
+		}
+	}
+}
+
+# ============================================================
+# 显灵事件 —— 玩家道果圆满，王灵官boss直聘，入职雷部
+# ============================================================
+WangShan.0006 = {
+	type = character_event
+ trigger = { jg_lingguan_attainment_realm = yes }
+	title = WangShan_gongdeyuanman_title
+	desc = WangShan_gongdeyuanman_desc
+
+	theme = legend
+
+    # 直接指定背景图
+    override_background = {
+        reference = ws_tianting_sense_3
+    }
+
+	override_effect_2d = { 
+		reference = legend_glow
+	}
+
+	right_portrait = {
+		character = root
+		# animation = chaplain
+		# camera = camera_event_center_away_pointing_left_fov25
+
+		animation = ecstasy
+		camera = camera_event_right_away
+	}
+
+	option = {
+		name = WangShan_gongdeyuanman_option
+		flavor = WangShan_gongdeyuanman_option_flavor
+
+		if = { limit = { has_trait = WangShan_lingguan_jue } remove_trait = WangShan_lingguan_jue }
+
+		if = { limit = { has_trait = faltering_heart } remove_trait = faltering_heart }
+		if = { limit = { has_trait = fragile_bones } remove_trait = fragile_bones }
+		if = { limit = { has_trait = withering_mind } remove_trait = withering_mind }
+		if = { limit = { has_trait = clouded_eyes } remove_trait = clouded_eyes }
+
+		add_trait = WangShan_lingguandaoguo
+
+		set_variable = { name = HUNT_LGWDZ_QUALIFIED value = yes }
+
+		create_character_memory = {
+			type = WangShan_daoguoyuanman_memory
+		}
+
+		trigger_event = { id = WangShan.0061 days = 3 }
+	}
+}
+
+# ============================================================
+# 灵官飞升传奇——继承人通知事件
+# 在 on_title_gain_inheritance 中，给继承主头衔的角色发送
+# ============================================================
+WangShan.0010 = {
+	type = character_event
+	title = WangShan_legend_inherited_title
+	desc = WangShan_legend_inherited_desc
+
+	theme = faith
+
+	override_background = tgp_temple_asia
+	widget = { gui = event_window_widget_vfx_godray container = foreground_shader_vfx_container }
+
+	left_portrait = {
+		character = scope:wangshan_ancestor
+		animation = admiration
+		camera = camera_event_horse_left
+	}
+	right_portrait = {
+		character = root
+		animation = prayer
+		camera = camera_event_center_away_pointing_left_fov25
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = var:wangshan_legend_ancestor
+				exists = var:wangshan_legend_title
+			}
+			var:wangshan_legend_ancestor = {
+				save_scope_as = wangshan_ancestor
+			}
+			var:wangshan_legend_title = {
+				save_scope_as = wangshan_inherited_title
+			}
+		}
+	}
+
+	option = {
+		name = WangShan_legend_inherited_option
+		if = {
+			limit = {
+				has_dlc_feature = legends
+				exists = scope:wangshan_ancestor
+				exists = scope:wangshan_inherited_title
+			}
+			root = {
+				create_legend_seed = {
+					type = holy
+					quality = mythical
+					chronicle = wangshan_feisheng
+					properties = {
+						ancestor = scope:wangshan_ancestor
+						faith = scope:wangshan_ancestor.faith
+						title = scope:wangshan_inherited_title
+					}
+				}
+			}
+			scope:wangshan_inherited_title = {
+				remove_variable = wangshan_legend_ancestor
+			}
+			remove_variable = wangshan_legend_ancestor
+			remove_variable = wangshan_legend_title
+		}
+	}
+}
+
+# ============================================================
+# 雷部天将下凡围剿事件链
+# ============================================================
+
+WangShan.0011 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		has_trait = WangShan_hongchenmosha
+	}
+
+	immediate = {
+		# 选魔道最高领主域外的一个省份作为神将生成位置
+		random_neighboring_top_liege_realm_owner = {
+			limit = {
+				NOT = { this = root.top_liege }
+			}
+			save_scope_as = external_ruler
+		}
+		if = {
+			limit = { exists = scope:external_ruler.capital_province }
+			scope:external_ruler.capital_province = { save_scope_as = spawn_location }
+		}
+		else = {
+			root.capital_province = { save_scope_as = spawn_location }
+		}
+
+		# 创建雷部神将（冒险者）
+		create_character = {
+			template = wangshan_leibu_tianjiang_template
+			location = scope:spawn_location
+			faith = faith:shangqing_faith
+			culture = culture:han
+			dynasty = none
+			save_scope_as = leibu_general
+		}
+		scope:leibu_general = {
+			add_character_flag = wangshan_leibu_tianjiang_flag
+			create_landless_adventurer_title_effect = {
+				REASON = flag:voluntary
+				FLAVOR_CHAR = root
+			}
+			primary_title = {
+				set_title_name = wangshan_leibu_camp_name
+				set_coa = coa_rd_dynasty_1642220038
+			}
+			add_character_modifier = {
+				modifier = wangshan_leibu_tianjiang_modifier
+				years = 10
+			}
+		}
+		set_variable = {
+			name = wangshan_leibu_general
+			value = scope:leibu_general
+		}
+
+		var:wangshan_leibu_general = {
+			spawn_army = {
+				name = wangshan_leibu_army_name
+				levies = 100000
+				location = root.capital_province
+				inheritable = no
+				uses_supply = no
+			}
+		}
+
+		# 发送通知（先通知，玩家确认后3天再宣战）
+		trigger_event = {
+			id = WangShan.0012
+			days = 1
+		}
+	}
+}
+
+WangShan.0012 = {
+	type = character_event
+	title = WangShan_leibu_invasion_title
+	desc = WangShan_leibu_invasion_desc
+
+	theme = war
+
+    override_background = {
+        reference = ws_tianting_sense_1
+    }
+    override_effect_2d = { reference = legend_glow }
+	
+	left_portrait = {
+		character = var:wangshan_leibu_general
+		animation = grand_marshal
+		camera = camera_character_view_main
+	}
+
+	option = {
+		name = WangShan_leibu_invasion_option
+		hidden_effect = {
+			trigger_event = {
+				id = WangShan.0014
+				days = 3
+			}
+		}
+	}
+}
+
+# 玩家确认迎战后3天，神将正式宣战
+
+WangShan.0013 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		has_character_flag = wangshan_leibu_tianjiang_flag
+	}
+
+	immediate = {
+		# 销毁冒险者营地头衔
+		every_held_title = {
+			limit = { is_landless_type_title = yes }
+			holder = { destroy_title = prev }
+		}
+		# 飞升复命
+		death = {
+			death_reason = death_wangshan_leibu_feisheng
+		}
+	}
+}
+
+WangShan.0014 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		has_trait = WangShan_hongchenmosha
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				root = { is_landed = yes }
+			}
+			# 有地：正常CB战争
+			var:wangshan_leibu_general = {
+				start_war = {
+					cb = wangshan_leibu_punishment_cb
+					target = root
+				}
+			}
+			remove_variable = wangshan_leibu_general
+		}
+		else = {
+			# 无地：单挑决斗线路
+			trigger_event = {
+				id = WangShan.0020
+				days = 1
+			}
+		}
+	}
+}
+
+# ============================================================
+# 雷部天将单挑路线 —— 无地玩家
+# ============================================================
+
+# 天将叫阵
+WangShan.0020 = {
+	type = character_event
+	title = WangShan_leibu_duel_title
+	desc = WangShan_leibu_duel_desc
+
+	theme = war
+
+    override_background = {
+        reference = ws_tianting_sense_1
+    }
+    override_effect_2d = { reference = legend_glow }
+
+	left_portrait = {
+		character = var:wangshan_leibu_general
+		animation = aggressive_spear
+		camera = camera_event_center_pointing_forward_fov35
+	}
+
+	option = {
+		name = WangShan_leibu_duel_option
+		flavor = WangShan_leibu_duel_option_flavor
+		hidden_effect = {
+			trigger_event = {
+				id = WangShan.0021
+				days = 1
+			}
+		}
+	}
+}
+
+# 发起单挑
+# SC_INITIATOR 设为神将：确保 OUTPUT_EVENT 在赢家/输家死亡后仍能正确触发到活人身上
+# FATALITY = no：自行处理死亡，确保使用自定义 death_wangshan_leibu_zhan 而非引擎默认 death_duel
+WangShan.0021 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		configure_start_single_combat_effect = {
+			SC_INITIATOR = var:wangshan_leibu_general
+			SC_ATTACKER = var:wangshan_leibu_general
+			SC_DEFENDER = root
+			FATALITY = no
+			FIXED = no
+			LOCALE = battlefield
+			OUTPUT_EVENT = WangShan.0022
+			INVALIDATION_EVENT = WangShan.0023
+		}
+	}
+}
+
+# 单挑结果处理（无 trigger，代码自行识别 scope 归属）
+WangShan.0022 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				scope:sc_victor = scope:sc_attacker
+			}
+			# 神将胜：斩杀魔道
+			scope:sc_defender = {
+				if = {
+					limit = { is_alive = yes }
+					create_character_memory = {
+						type = WangShan_leibu_zhanbai_memory
+					}
+					death = {
+						death_reason = death_wangshan_leibu_zhan
+						killer = scope:sc_attacker
+					}
+				}
+			}
+			# 神将飞升复命
+			scope:sc_attacker = {
+				trigger_event = {
+					id = WangShan.0013
+					days = 3
+				}
+			}
+		}
+		else = {
+			# 魔道胜：魔威赫赫
+			scope:sc_defender = {
+				if = {
+					limit = { is_alive = yes }
+					add_character_modifier = {
+						modifier = wangshan_mowei_hehe_modifier
+						years = 100
+					}
+					create_character_memory = {
+						type = WangShan_leibu_zhansheng_memory
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = wangshan_mowei_hehe_toast.t
+						left_icon = scope:sc_defender
+						desc = wangshan_mowei_hehe_toast.desc
+					}
+				}
+			}
+			# 神将战败，飞升复命
+			scope:sc_attacker = {
+				trigger_event = {
+					id = WangShan.0013
+					days = 3
+				}
+			}
+		}
+		remove_variable = wangshan_leibu_general
+	}
+}
+
+# 单挑无效（安全兜底）
+WangShan.0023 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		var:wangshan_leibu_general = {
+			trigger_event = {
+				id = WangShan.0013
+				days = 3
+			}
+		}
+		remove_variable = wangshan_leibu_general
+	}
+}
+
+# 灵台独照
+WangShan.0061 = {
+	type = character_event
+	title = WangShan_lingtaiduzhao_tile
+	desc = WangShan_lingtaiduzhao_desc
+
+	theme = alliance
+
+	left_portrait = {
+		character = root
+		animation = lantern
+		camera = camera_body_left
+	}
+
+
+	option = {
+		name = WangShan_lingtaiduzhao_option_1
+		flavor = WangShan_lingtaiduzhao_option_1_flavor
+
+		set_variable = { name = WangShan_mingwu value = yes }
+
+		ai_chance = 100
+	}
+	option = {
+		name = WangShan_lingtaiduzhao_option_2
+		flavor = WangShan_lingtaiduzhao_option_2_flavor
+
+		trigger_event = WangShan.0062
+	}
+	option = {
+		name = WangShan_lingtaiduzhao_option_3
+		flavor = WangShan_lingtaiduzhao_option_3_flavor
+
+		trigger_event = WangShan.0063
+	}
+}
+
+# 承敕归真
+WangShan.0062 = {
+	type = character_event
+	title = WangShan_guizhen_tile
+	desc = WangShan_guizhen_desc
+
+	theme = alliance
+
+	left_portrait = {
+		character = root
+		animation = gongshou
+		camera = camera_body
+	}
+
+	option = {
+		name = WangShan_guizhen_option
+		flavor = WangShan_guizhen_option_flavor
+		trigger_event = WangShan.0003
+	}
+}
+# 红尘即道
+WangShan.0063 = {
+	type = character_event
+	title = WangShan_hongchen_tile
+	desc = WangShan_hongchen_desc
+
+	theme = alliance
+
+	left_portrait = {
+		character = root
+		animation = guqin_active
+		camera = camera_body
+	}
+
+	option = {
+		name = WangShan_hongchen_option
+		flavor = WangShan_hongchen_option_flavor
+
+		remove_trait = WangShan_lingguan_jue
+		if = { limit = { has_trait = WangShan_lingguandaoguo } remove_trait = WangShan_lingguandaoguo }
+		if = { limit = { has_variable = HUNT_LGWDZ_QUALIFIED } remove_variable = HUNT_LGWDZ_QUALIFIED }
+		if = { limit = { has_trait = WangShan_fenghuolun } remove_trait = WangShan_fenghuolun }
+		if = { limit = { has_trait = WangShan_sanguangyin } remove_trait = WangShan_sanguangyin }
+		if = { limit = { has_trait = WangShan_fumobian } remove_trait = WangShan_fumobian }
+		if = { limit = { has_trait = faltering_heart } remove_trait = faltering_heart }
+		if = { limit = { has_trait = fragile_bones } remove_trait = fragile_bones }
+		if = { limit = { has_trait = withering_mind } remove_trait = withering_mind }
+		if = { limit = { has_trait = clouded_eyes } remove_trait = clouded_eyes }
+		if = { limit = { has_character_modifier = wangshan_zhanye_jishi_modifier } remove_character_modifier = wangshan_zhanye_jishi_modifier }
+		if = { limit = { has_character_modifier = wangshan_xuemai_zhidao_modifier } remove_character_modifier = wangshan_xuemai_zhidao_modifier }
+		if = { limit = { has_character_modifier = wangshan_kaijiang_tuotu_modifier } remove_character_modifier = wangshan_kaijiang_tuotu_modifier }
+		if = { limit = { has_character_modifier = wangshan_heping_zhidao_modifier } remove_character_modifier = wangshan_heping_zhidao_modifier }
+		if = { limit = { has_character_modifier = wangshan_tousheng_modifier } remove_character_modifier = wangshan_tousheng_modifier }
+		dynasty = {
+			add_dynasty_modifier = {
+				modifier = wangshan_tianqian_modifier
+			}
+		}
+		add_trait = WangShan_hongchenmosha
+
+		create_character_memory = {
+			type = WangShan_tousheng_fuhua_memory
+		}
+
+		trigger_event = {
+			id = WangShan.0011
+			days = 30
+		}
+	}
+}
+
+# 意外
+WangShan.0066 = {
+	type = character_event
+	title = WangShan_yiwai_death_title
+	desc = WangShan_yiwai_death_desc
+
+	theme = legend
+
+    # 直接指定背景图
+    override_background = {
+        reference = ws_tianting_sense_1
+    }
+
+	override_effect_2d = { 
+		reference = legend_glow
+	}
+
+	left_portrait = {
+		character = root
+		animation = bind_pose
+		camera = shop_camera_main_distant_angle_150
+	}
+
+	# Option 1: Fenghuo Yujin
+	option = {
+		name = WangShan_blessing_fenghuo
+		flavor = WangShan_blessing_fenghuo_flavor
+
+		dynasty = {
+			add_dynasty_modifier = { modifier = wangshan_fenghuo_modifier }
+		}
+	}
+
+	# Option 2: Sanguang Liuying
+	option = {
+		name = WangShan_blessing_sanguang
+		flavor = WangShan_blessing_sanguang_flavor
+
+		dynasty = {
+			add_dynasty_modifier = { modifier = wangshan_sanguang_modifier }
+		}
+	}
+
+	# Option 3: Jinbian Yiwei
+	option = {
+		name = WangShan_blessing_jinbian
+		flavor = WangShan_blessing_jinbian_flavor
+
+		dynasty = {
+			add_dynasty_modifier = { modifier = wangshan_jinbian_modifier }
+		}
+	}
+}

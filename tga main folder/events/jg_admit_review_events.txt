@@ -1,0 +1,12 @@
+namespace = jg_admit
+jg_admit.1000 = { type = character_event theme = realm title = jg_admit.1000.t
+ immediate = { save_scope_as = actor }
+ desc = { first_valid = { triggered_desc = { trigger = { jg_admit_candidate_valid = yes } desc = jg_admit.1000.desc } desc = jg_admit.1000.invalid } }
+ option = { name = jg_admit.1000.a ai_chance = { base = 90 } trigger = { jg_admit_candidate_valid = yes OR = { is_ai = no AND = { NOT = { has_character_flag = jg_admit_ai_recruit_cooldown } var:jg_admit_candidate = { is_ai = yes NOT = { has_character_flag = jg18_voluntary_wanderer } } } } }
+  if = { limit = { is_ai = yes } add_character_flag = { flag = jg_admit_ai_recruit_cooldown days = 730 } }
+  var:jg_admit_candidate = { remove_character_flag = jg18_voluntary_wanderer set_variable = { name = jg18_patron value = scope:actor } add_trait = sect_disciple jg_rules_admission_standing_effect = yes jgsm_sync_member = yes add_character_flag = { flag = jg_admit_recent days = 365 } }
+ }
+ option = { name = jg_admit.1000.b ai_chance = { base = 10 } trigger = { jg_admit_candidate_valid = yes } var:jg_admit_candidate = { add_character_flag = { flag = jg_admit_recent days = 365 } } }
+ option = { name = jg_admit.1000.c ai_chance = { base = 1 } }
+ after = { remove_variable = jg_admit_candidate }
+}

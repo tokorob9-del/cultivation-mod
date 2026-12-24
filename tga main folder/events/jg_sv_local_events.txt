@@ -1,0 +1,9 @@
+namespace = jg_sv
+jg_sv.1000 = {
+ type = character_event title = jg_sv.1000.t desc = jg_sv.1000.desc theme = realm
+ option = { name = jg_sv.1000.a ai_chance = { base = 40 } trigger = { jg_sv_can_develop = yes gold >= 75 NOT = { jg_sv_capital_strained = yes } } add_gold = -75 add_character_flag = { flag = jg_sv_work_cooldown days = 1825 } capital_county = { jg_sv_clear_local_works = yes add_county_modifier = { modifier = jg_sv_garden days = 1825 } } jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_sv.1000.b ai_chance = { base = 35 } trigger = { jg_sv_can_develop = yes gold >= 75 NOT = { jg_sv_capital_strained = yes } } add_gold = -75 add_character_flag = { flag = jg_sv_work_cooldown days = 1825 } capital_county = { jg_sv_clear_local_works = yes add_county_modifier = { modifier = jg_sv_training days = 1825 } } jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_sv.1000.c ai_chance = { base = 25 } trigger = { jg_sv_can_develop = yes gold >= 75 NOT = { jg_sv_capital_strained = yes } } add_gold = -75 add_character_flag = { flag = jg_sv_work_cooldown days = 1825 } capital_county = { jg_sv_clear_local_works = yes add_county_modifier = { modifier = jg_sv_ward days = 1825 } } jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_sv.1000.d ai_chance = { base = 100 } trigger = { jg_sv_can_develop = yes jg_sv_capital_strained = yes gold >= 50 } add_gold = -50 add_character_flag = { flag = jg_sv_work_cooldown days = 1825 } capital_county = { jg_sv_clear_local_works = yes add_county_modifier = { modifier = jg_sv_recovery days = 1825 } } }
+ option = { name = jg_sv.1000.z ai_chance = { base = 0 } }
+}

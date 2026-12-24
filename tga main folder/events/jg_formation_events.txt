@@ -1,0 +1,37 @@
+﻿namespace = jg_formation
+jg_formation.1000 = {
+ type = character_event
+ title = jg_formation.1000.t
+ desc = jg_formation.1000.desc
+ theme = martial
+ option = {
+  name = jg_formation.1000.a
+  add_stress = 10
+  add_character_flag = { flag = jg_formation_trained days = 730 }
+  add_character_modifier = { modifier = jg_formation_practice days = 730 }
+  add_cultivation_lifestyle_xp = 50
+ }
+ option = { name = jg_formation.1000.b add_stress = -5 }
+}
+jg_formation.1010 = {
+ type = character_event
+ title = jg_formation.1010.t
+ desc = jg_formation.1010.desc
+ theme = martial
+ trigger = { is_alive = yes exists = var:jg_formation_partner var:jg_formation_partner = { is_alive = yes faith = root.faith } }
+ immediate = { var:jg_formation_partner = { save_scope_as = jg_partner } }
+ option = {
+  name = jg_formation.1010.a
+  ai_chance = { base = 75 }
+  add_stress = 5
+  add_character_flag = { flag = jg_formation_trained days = 730 }
+  add_character_modifier = { modifier = jg_formation_practice days = 730 }
+  scope:jg_partner = {
+   add_stress = 5
+   add_character_flag = { flag = jg_formation_trained days = 730 }
+   add_character_modifier = { modifier = jg_formation_practice days = 730 }
+  }
+ }
+ option = { name = jg_formation.1010.b ai_chance = { base = 25 } }
+ after = { remove_variable = jg_formation_partner }
+}

@@ -1,0 +1,27 @@
+namespace = jg_flavor
+jg_flavor.1000 = { type = character_event theme = realm title = jg_flavor.1000.t desc = jg_flavor.1000.desc
+ option = { name = jg_flavor.1000.a trigger = { jg18_available = yes jg18_member = yes has_trait = sect_leader faith = { has_doctrine = tenet_orthodox_cultivation } gold >= 20 }
+  add_gold = -20 set_variable = { name = jg_flavor_grievance_method value = 1 } add_character_flag = { flag = jg_flavor_grievance_wait days = 1095 } add_character_flag = { flag = jg_flavor_grievance_pending days = 90 } trigger_event = { id = jg_flavor.1010 days = 30 }
+ }
+ option = { name = jg_flavor.1000.b trigger = { jg18_available = yes jg18_member = yes has_trait = sect_leader faith = { has_doctrine = tenet_demonic_cultivation } }
+  add_stress = 10 set_variable = { name = jg_flavor_grievance_method value = 2 } add_character_flag = { flag = jg_flavor_grievance_wait days = 1095 } add_character_flag = { flag = jg_flavor_grievance_pending days = 90 } trigger_event = { id = jg_flavor.1010 days = 30 }
+ }
+ option = { name = jg_flavor.1000.c trigger = { jg18_available = yes jg18_member = yes has_trait = sect_leader faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } }
+  set_variable = { name = jg_flavor_grievance_method value = 3 } add_character_flag = { flag = jg_flavor_grievance_wait days = 1095 } add_character_flag = { flag = jg_flavor_grievance_pending days = 90 } trigger_event = { id = jg_flavor.1010 days = 30 }
+ }
+ option = { name = jg_flavor.1000.d }
+}
+jg_flavor.1010 = { type = character_event theme = realm title = jg_flavor.1010.t
+ trigger = { is_alive = yes has_character_flag = jg_flavor_grievance_pending }
+ desc = { first_valid = {
+  triggered_desc = { trigger = { jg18_member = yes has_trait = sect_leader has_variable = jg_flavor_grievance_method var:jg_flavor_grievance_method = 1 faith = { has_doctrine = tenet_orthodox_cultivation } } desc = jg_flavor.1010.orthodox }
+  triggered_desc = { trigger = { jg18_member = yes has_trait = sect_leader has_variable = jg_flavor_grievance_method var:jg_flavor_grievance_method = 2 faith = { has_doctrine = tenet_demonic_cultivation } } desc = jg_flavor.1010.demonic }
+  triggered_desc = { trigger = { jg18_member = yes has_trait = sect_leader has_variable = jg_flavor_grievance_method var:jg_flavor_grievance_method = 3 faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } } desc = jg_flavor.1010.wandering }
+  desc = jg_flavor.1010.invalid
+ } }
+ option = { name = jg_flavor.1010.a trigger = { jg18_member = yes has_trait = sect_leader has_variable = jg_flavor_grievance_method var:jg_flavor_grievance_method = 1 faith = { has_doctrine = tenet_orthodox_cultivation } } add_prestige = 30 jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_flavor.1010.b trigger = { jg18_member = yes has_trait = sect_leader has_variable = jg_flavor_grievance_method var:jg_flavor_grievance_method = 2 faith = { has_doctrine = tenet_demonic_cultivation } } add_prestige = 30 add_dread = 5 }
+ option = { name = jg_flavor.1010.c trigger = { jg18_member = yes has_trait = sect_leader has_variable = jg_flavor_grievance_method var:jg_flavor_grievance_method = 3 faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } } add_prestige = 20 add_gold = 10 }
+ option = { name = jg_flavor.1010.z trigger = { OR = { NOT = { jg18_member = yes } NOT = { has_trait = sect_leader } NOT = { has_variable = jg_flavor_grievance_method } AND = { var:jg_flavor_grievance_method = 1 faith = { NOT = { has_doctrine = tenet_orthodox_cultivation } } } AND = { var:jg_flavor_grievance_method = 2 faith = { NOT = { has_doctrine = tenet_demonic_cultivation } } } AND = { var:jg_flavor_grievance_method = 3 faith = { NOT = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } } } } } }
+ after = { remove_character_flag = jg_flavor_grievance_pending remove_variable = jg_flavor_grievance_method }
+}

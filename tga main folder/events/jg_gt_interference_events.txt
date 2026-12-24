@@ -1,0 +1,25 @@
+namespace = jg_gt_interference
+jg_gt_interference.1000 = { type = character_event theme = martial title = jg_gt_interference.1000.t
+ immediate = { if = { limit = { exists = var:jg_gt_guardian } var:jg_gt_guardian = { save_scope_as = jg_gt_defender } } if = { limit = { exists = var:jg_gt_intruder } var:jg_gt_intruder = { save_scope_as = jg_gt_attacker } } }
+ desc = { first_valid = { triggered_desc = { trigger = { jg_gt_interference_valid = yes } desc = jg_gt_interference.1000.desc } desc = jg_gt_interference.1000.invalid } }
+ option = { name = jg_gt_interference.1000.a trigger = { jg_gt_interference_valid = yes exists = scope:jg_gt_defender exists = scope:jg_gt_attacker }
+  random_list = {
+   50 = { modifier = { factor = 3 scope:jg_gt_defender = { xianxia_cultivator_duel_strength > scope:jg_gt_attacker.xianxia_cultivator_duel_strength } } trigger_event = jg_gt_interference.1010 }
+   50 = { modifier = { factor = 3 scope:jg_gt_attacker = { xianxia_cultivator_duel_strength > scope:jg_gt_defender.xianxia_cultivator_duel_strength } } trigger_event = jg_gt_interference.1020 }
+  }
+ }
+ option = { name = jg_gt_interference.1000.b remove_variable = jg_gt_intruder }
+}
+jg_gt_interference.1010 = { type = character_event theme = martial title = jg_gt_interference.1010.t
+ desc = { first_valid = { triggered_desc = { trigger = { jg_gt_tribulation_ready = yes } desc = jg_gt_interference.1010.desc } desc = jg_gt_interference.1010.invalid } }
+ option = { name = jg_gt_interference.1010.a trigger = { jg_gt_tribulation_ready = yes } jg_gt_resolve_ordeal = yes }
+ option = { name = jg_gt_interference.1010.b remove_variable = jg_gt_intruder }
+}
+jg_gt_interference.1020 = { type = character_event theme = martial title = jg_gt_interference.1020.t desc = { first_valid = { triggered_desc = { trigger = { jg_gt_interference_valid = yes } desc = jg_gt_interference.1020.desc } desc = jg_gt_interference.1000.invalid } }
+ option = { name = jg_gt_interference.1020.a trigger = { jg_gt_interference_valid = yes }
+  if = { limit = { jg_gt_guardian_valid = yes } var:jg_gt_guardian = { if = { limit = { NOT = { has_trait = wounded_1 } NOT = { has_trait = wounded_2 } NOT = { has_trait = wounded_3 } } add_trait = wounded_1 } } }
+  add_stress = 15 add_character_flag = { flag = heavenly_tribulation_cooldown days = 365 }
+  remove_character_flag = jg_gt_guardian_offered remove_variable = jg_gt_guardian remove_variable = jg_gt_intruder
+ }
+ option = { name = jg_gt_interference.1000.b trigger = { NOT = { jg_gt_interference_valid = yes } } remove_variable = jg_gt_intruder }
+}

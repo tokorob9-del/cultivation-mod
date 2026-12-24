@@ -1,0 +1,14 @@
+namespace = jgsm_ledger
+jgsm_ledger.1000 = { type = character_event theme = realm title = jgsm_ledger.1000.t desc = jgsm_ledger.1000.desc
+ immediate = { jgsm_resolve = yes if = { limit = { exists = scope:jgsm_house } scope:jgsm_house = { jgsm_refresh_facilities = yes save_scope_as = jgsm_ledger_house } var:jg18_patron = { save_scope_as = jgsm_ledger_head } } }
+ option = { name = jgsm_ledger.1000.a trigger = { jgsm_manager = yes } trigger_event = jgsm_policy.1000 }
+ option = { name = jgsm_ledger.1000.b trigger_event = jgsm_ledger.1010 }
+ option = { name = jgsm_ledger.1000.c trigger_event = jgsm_ledger.1020 }
+ option = { name = jgsm_ledger.close }
+}
+jgsm_ledger.1010 = { type = character_event theme = learning title = jgsm_ledger.1010.t desc = jgsm_ledger.1010.desc
+ option = { name = jgsm_ledger.back trigger_event = jgsm_ledger.1000 } option = { name = jgsm_ledger.close }
+}
+jgsm_ledger.1020 = { type = character_event theme = realm title = jgsm_ledger.1020.t desc = jgsm_ledger.1020.desc
+ option = { name = jgsm_ledger.back trigger_event = jgsm_ledger.1000 } option = { name = jgsm_ledger.close }
+}

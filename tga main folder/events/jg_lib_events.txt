@@ -1,0 +1,7 @@
+namespace = jg_lib
+jg_lib.1000 = { type = character_event theme = learning title = jg_lib.1000.t desc = jg_lib.1000.desc
+ option = { name = jg_lib.1000.a ai_chance = { base = 60 } trigger = { jg_lib_branch_available = yes jg17_can_train = yes is_adult = yes NOT = { has_character_flag = jg_technique_pending } } add_character_flag = { flag = jg_lib_study_cooldown days = 730 } trigger_event = jg_technique.1000 }
+ option = { name = jg_lib.1000.b ai_chance = { base = 40 } trigger = { jg_lib_branch_available = yes jg17_can_train = yes is_adult = yes jg18_valid_master = yes NOT = { has_character_flag = jg_lineage_manual_pending } } add_character_flag = { flag = jg_lib_study_cooldown days = 730 } trigger_event = jg_lineage.2000 }
+ option = { name = jg_lib.1000.d ai_chance = { base = 20 } trigger = { jg_lib_branch_available = yes jg17_can_train = yes is_adult = yes faith = { OR = { has_doctrine = tenet_orthodox_cultivation has_doctrine = tenet_demonic_cultivation has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } } add_character_flag = { flag = jg_lib_study_cooldown days = 730 } jg_archive_apply_insight = yes add_cultivation_lifestyle_xp = 25 jg18_gain_standing = { AMOUNT = 2 } }
+ option = { name = jg_lib.1000.c ai_chance = { base = 0 } }
+}

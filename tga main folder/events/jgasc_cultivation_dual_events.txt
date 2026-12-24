@@ -1,0 +1,128 @@
+namespace = jgasc_cultivation_dual_event
+
+jgasc_cultivation_dual_event.001 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+	title = jgasc_cultivation_dual_event.001.t
+	desc = jgasc_cultivation_dual_event.001.desc
+
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = meditation
+	}
+	right_portrait = {
+		character = scope:partner
+		animation = meditation
+	}
+	override_background = { reference = fp3_cave }
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:partner } }
+			if = {
+				limit = { has_variable = dual_cultivation_partner }
+				var:dual_cultivation_partner = {
+					save_scope_as = partner
+				}
+			}
+			else = {
+				random_spouse = {
+					limit = { jgasc_is_cultivator = yes }
+					save_scope_as = partner
+				}
+			}
+		}
+	}
+
+	option = { # Harmonious Dual Cultivation
+		name = jgasc_cultivation_dual_event.001.a
+
+		ai_chance = {
+			base = 80
+		}
+
+		jgasc_earn_cultivation_xp_doubled = yes
+		add_stress = -25
+
+		scope:partner = {
+			jgasc_earn_cultivation_xp_doubled = yes
+			add_stress = -25
+			add_opinion = {
+				target = root
+				modifier = love_opinion
+				opinion = 25
+			}
+		}
+
+		if = {
+			limit = {
+				is_female = yes
+				is_pregnant = no
+				exists = scope:partner
+				scope:partner = { is_male = yes }
+			}
+			random = {
+				chance = 35
+				make_pregnant = {
+					father = scope:partner
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_male = yes
+				exists = scope:partner
+				scope:partner = {
+					is_female = yes
+					is_pregnant = no
+				}
+			}
+			random = {
+				chance = 35
+				scope:partner = {
+					make_pregnant = {
+						father = root
+					}
+				}
+			}
+		}
+	}
+
+	option = { # Demonic Qi Drainage
+		name = jgasc_cultivation_dual_event.001.b
+
+		trigger = {
+			OR = {
+				has_trait = greedy
+				has_trait = ambitious
+				has_trait = cynical
+				has_trait = sadistic
+			}
+		}
+
+		ai_chance = {
+			base = 20
+			modifier = {
+				has_trait = sadistic
+				add = 40
+			}
+		}
+
+		add_character_flag = demonic_cultivator
+		jgasc_earn_cultivation_xp_tripled = yes
+		add_stress = -15
+
+		scope:partner = {
+			add_character_modifier = {
+				modifier = jgasc_dragon_backlash_modifier
+				months = 12
+			}
+			add_opinion = {
+				target = root
+				modifier = hate_opinion
+				opinion = -50
+			}
+		}
+	}
+}

@@ -1,0 +1,1093 @@
+namespace = cultivation_breakthrough
+
+# ============================================================================
+# CULTIVATION BREAKTHROUGH EVENTS - CHANCE BASED SYSTEM
+# Each realm has a breakthrough event with success chance based on learning
+# ============================================================================
+
+# Qi Gathering Breakthrough (1000)
+cultivation_breakthrough.1000 = {
+	type = character_event
+	title = cultivation_breakthrough.1000.t
+	desc = cultivation_breakthrough.1000.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	# ATTEMPT BREAKTHROUGH
+	option = {
+ trigger = { jg_batch11_can_advance = yes is_mortal = yes }
+
+		name = cultivation_breakthrough.1000.attempt
+		
+		random_list = {
+			50 = {
+				custom_tooltip = cultivation_breakthrough.1000.s_tt
+                # Unified sect preparations affect the existing success weight.
+                modifier = { add = 5 jgsm_live_guardian = yes }
+                modifier = { add = 3 jg_sect_ward_access = yes }
+                modifier = { add = 3 has_character_modifier = jgsm_branch_supported }
+
+				# Increase chance with learning
+				modifier = {
+					add = 10
+					learning >= 12
+				}
+				modifier = {
+					add = 10
+					learning >= 14
+				}
+				modifier = {
+					add = 10
+					learning >= 16
+				}
+				modifier = {
+					add = 10
+					learning >= 18
+				}
+				modifier = {
+					add = 10
+					learning >= 20
+				}
+				
+				# Future: Add bonuses for traits/items
+				# modifier = {
+				#     add = 15
+				#     has_trait = cultivation_genius
+				# }
+				# modifier = {
+				#     add = 10
+				#     has_artifact = breakthrough_pill
+				# }
+				
+
+				# Meridian affinity affects breakthrough odds
+				modifier = {
+					add = -45
+					has_trait = poor_meridians
+				}
+				modifier = {
+					add = 3
+					has_trait = good_meridians
+				}
+				modifier = {
+					add = 10
+					has_trait = excellent_meridians
+				}
+				modifier = {
+					add = 25
+					has_trait = heavenly_meridians
+				}
+
+				# SUCCESS
+				jgasc_start_cultivating_event_effect = yes
+                jg_integrated_init = yes
+				remove_character_flag = can_attempt_qi_gathering_breakthrough
+				trigger_event = cultivation_breakthrough.1001
+			}
+			50 = {
+				# FAILURE
+				custom_tooltip = cultivation_breakthrough.1000.f_tt
+				trigger_event = cultivation_breakthrough.1002
+				cultivation_breakthrough_failure_consequence_effect = yes
+				add_stress = 15
+				add_character_modifier = {
+					modifier = failed_breakthrough_attempt
+					months = 3
+				}
+			}
+		}
+	}
+	
+	# WAIT FOR BETTER OPPORTUNITY
+	option = {
+		name = cultivation_breakthrough.1000.wait
+		
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+}
+
+# Qi Gathering - SUCCESS (1001)
+cultivation_breakthrough.1001 = {
+	type = character_event
+	title = cultivation_breakthrough.1001.t
+	desc = cultivation_breakthrough.1001.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1001.a
+		add_prestige = 200
+		add_piety = 100
+		stress_impact = {
+			base = -10
+		}
+	}
+}
+
+# Qi Gathering - FAILURE (1002)
+cultivation_breakthrough.1002 = {
+	type = character_event
+	title = cultivation_breakthrough.1002.t
+	desc = cultivation_breakthrough.1002.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1002.a
+		# Keep the flag - can try again
+	}
+}
+
+# ============================================================================
+# Qi Refining Breakthrough (1100)
+# ============================================================================
+
+cultivation_breakthrough.1100 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1100.t
+	desc = cultivation_breakthrough.1100.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_qi_gathering }
+
+		name = cultivation_breakthrough.1100.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 40 DEATH_WEIGHT = 3 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1100.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_qi_gathering  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 40 DEATH_WEIGHT = 3 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1101 = {
+	type = character_event
+	title = cultivation_breakthrough.1101.t
+	desc = cultivation_breakthrough.1101.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1101.a
+		add_prestige = 300
+		add_piety = 150
+		stress_impact = {
+			base = -15
+		}
+	}
+}
+
+cultivation_breakthrough.1102 = {
+	type = character_event
+	title = cultivation_breakthrough.1102.t
+	desc = cultivation_breakthrough.1102.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1102.a
+	}
+}
+
+# ============================================================================
+# Qi Building Breakthrough (1200)
+# ============================================================================
+
+cultivation_breakthrough.1200 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1200.t
+	desc = cultivation_breakthrough.1200.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_qi_refining }
+
+		name = cultivation_breakthrough.1200.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 38 DEATH_WEIGHT = 5 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1200.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_qi_refining  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 38 DEATH_WEIGHT = 5 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1201 = {
+	type = character_event
+	title = cultivation_breakthrough.1201.t
+	desc = cultivation_breakthrough.1201.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1201.a
+		add_prestige = 130
+		add_piety = 200
+		stress_impact = {
+			base = -20
+		}
+	}
+}
+
+cultivation_breakthrough.1202 = {
+	type = character_event
+	title = cultivation_breakthrough.1202.t
+	desc = cultivation_breakthrough.1202.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1202.a
+	}
+}
+
+# ============================================================================
+# Core Formation Breakthrough (1300)
+# ============================================================================
+
+cultivation_breakthrough.1300 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1300.t
+	desc = cultivation_breakthrough.1300.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_qi_building }
+
+		name = cultivation_breakthrough.1300.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 36 DEATH_WEIGHT = 7 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1300.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_qi_building  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 36 DEATH_WEIGHT = 7 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1301 = {
+	type = character_event
+	title = cultivation_breakthrough.1301.t
+	desc = cultivation_breakthrough.1301.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1301.a
+		add_prestige = 500
+		add_piety = 250
+		stress_impact = {
+			base = -25
+		}
+	}
+}
+
+cultivation_breakthrough.1302 = {
+	type = character_event
+	title = cultivation_breakthrough.1302.t
+	desc = cultivation_breakthrough.1302.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1302.a
+	}
+}
+
+# ============================================================================
+# Nascent Soul Breakthrough (1400)
+# ============================================================================
+
+cultivation_breakthrough.1400 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1400.t
+	desc = cultivation_breakthrough.1400.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_core_formation }
+
+		name = cultivation_breakthrough.1400.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 34 DEATH_WEIGHT = 9 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1400.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_core_formation  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 34 DEATH_WEIGHT = 9 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1401 = {
+	type = character_event
+	title = cultivation_breakthrough.1401.t
+	desc = cultivation_breakthrough.1401.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1401.a
+		add_prestige = 150
+		add_piety = 300
+		stress_impact = {
+			base = -30
+		}
+	}
+}
+
+cultivation_breakthrough.1402 = {
+	type = character_event
+	title = cultivation_breakthrough.1402.t
+	desc = cultivation_breakthrough.1402.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1402.a
+	}
+}
+
+# ============================================================================
+# Heavenly Being Breakthrough (1500)
+# ============================================================================
+
+cultivation_breakthrough.1500 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1500.t
+	desc = cultivation_breakthrough.1500.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_nascent_soul }
+
+		name = cultivation_breakthrough.1500.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 32 DEATH_WEIGHT = 11 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1500.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_nascent_soul  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 32 DEATH_WEIGHT = 11 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1501 = {
+	type = character_event
+	title = cultivation_breakthrough.1501.t
+	desc = cultivation_breakthrough.1501.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1501.a
+		add_prestige = 700
+		add_piety = 350
+		stress_impact = {
+			base = -35
+		}
+	}
+}
+
+cultivation_breakthrough.1502 = {
+	type = character_event
+	title = cultivation_breakthrough.1502.t
+	desc = cultivation_breakthrough.1502.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1502.a
+	}
+}
+
+# ============================================================================
+# Four-Axis Breakthrough (1600)
+# ============================================================================
+
+cultivation_breakthrough.1600 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1600.t
+	desc = cultivation_breakthrough.1600.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_heavenly_being }
+
+		name = cultivation_breakthrough.1600.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 30 DEATH_WEIGHT = 13 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1600.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_heavenly_being  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 30 DEATH_WEIGHT = 13 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1601 = {
+	type = character_event
+	title = cultivation_breakthrough.1601.t
+	desc = cultivation_breakthrough.1601.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1601.a
+		add_prestige = 800
+		add_piety = 130
+		stress_impact = {
+			base = -40
+		}
+	}
+}
+
+cultivation_breakthrough.1602 = {
+	type = character_event
+	title = cultivation_breakthrough.1602.t
+	desc = cultivation_breakthrough.1602.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1602.a
+	}
+}
+
+# ============================================================================
+# Integration Breakthrough (1700)
+# ============================================================================
+
+cultivation_breakthrough.1700 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1700.t
+	desc = cultivation_breakthrough.1700.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_four_axis }
+
+		name = cultivation_breakthrough.1700.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 28 DEATH_WEIGHT = 15 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1700.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_four_axis  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 28 DEATH_WEIGHT = 15 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1701 = {
+	type = character_event
+	title = cultivation_breakthrough.1701.t
+	desc = cultivation_breakthrough.1701.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1701.a
+		add_prestige = 900
+		add_piety = 450
+		stress_impact = {
+			base = -45
+		}
+	}
+}
+
+cultivation_breakthrough.1702 = {
+	type = character_event
+	title = cultivation_breakthrough.1702.t
+	desc = cultivation_breakthrough.1702.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1702.a
+	}
+}
+
+# ============================================================================
+# Star Shattering Breakthrough (1800)
+# ============================================================================
+
+cultivation_breakthrough.1800 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1800.t
+	desc = cultivation_breakthrough.1800.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_integration }
+
+		name = cultivation_breakthrough.1800.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 26 DEATH_WEIGHT = 17 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1800.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_integration  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 26 DEATH_WEIGHT = 17 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1801 = {
+	type = character_event
+	title = cultivation_breakthrough.1801.t
+	desc = cultivation_breakthrough.1801.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1801.a
+		add_prestige = 1000
+		add_piety = 500
+		stress_impact = {
+			base = -50
+		}
+	}
+}
+
+cultivation_breakthrough.1802 = {
+	type = character_event
+	title = cultivation_breakthrough.1802.t
+	desc = cultivation_breakthrough.1802.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1802.a
+	}
+}
+
+# ============================================================================
+# Sacred Vessel Breakthrough (1900)
+# ============================================================================
+
+cultivation_breakthrough.1900 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.1900.t
+	desc = cultivation_breakthrough.1900.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_star_shattering }
+
+		name = cultivation_breakthrough.1900.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 24 DEATH_WEIGHT = 19 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1900.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_star_shattering  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 24 DEATH_WEIGHT = 19 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.1901 = {
+	type = character_event
+	title = cultivation_breakthrough.1901.t
+	desc = cultivation_breakthrough.1901.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1901.a
+		add_prestige = 1100
+		add_piety = 550
+		stress_impact = {
+			base = -55
+		}
+	}
+}
+
+cultivation_breakthrough.1902 = {
+	type = character_event
+	title = cultivation_breakthrough.1902.t
+	desc = cultivation_breakthrough.1902.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.1902.a
+	}
+}
+
+# ============================================================================
+# Entering Nirvana Breakthrough (2000)
+# ============================================================================
+
+cultivation_breakthrough.2000 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.2000.t
+	desc = cultivation_breakthrough.2000.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_sacred_vessel }
+
+		name = cultivation_breakthrough.2000.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 58 SUCCESS_WEIGHT = 22 DEATH_WEIGHT = 20 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.2000.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_sacred_vessel  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 58 SUCCESS_WEIGHT = 22 DEATH_WEIGHT = 20 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.2001 = {
+	type = character_event
+	title = cultivation_breakthrough.2001.t
+	desc = cultivation_breakthrough.2001.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.2001.a
+		add_prestige = 1200
+		add_piety = 150
+		stress_impact = {
+			base = -60
+		}
+	}
+}
+
+cultivation_breakthrough.2002 = {
+	type = character_event
+	title = cultivation_breakthrough.2002.t
+	desc = cultivation_breakthrough.2002.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.2002.a
+	}
+}
+# ============================================================================
+# True Immortal Breakthrough (2100)
+# ============================================================================
+
+cultivation_breakthrough.2100 = {
+ immediate = {
+ jg_integrated_init = yes
+ ordered_character_artifact = {
+ limit = { artifact_owner = root is_equipped = yes has_variable = is_breakthrough_item has_variable = breakthrough_strength }
+ order_by = jgasc_cultivation_artifact_strength_value position = 0 save_scope_as = breakthrough_item
+ }
+ }
+
+	type = character_event
+	title = cultivation_breakthrough.2100.t
+	desc = cultivation_breakthrough.2100.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_entering_nirvana }
+
+		name = cultivation_breakthrough.2100.attempt
+		
+		jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 60 SUCCESS_WEIGHT = 20 DEATH_WEIGHT = 20 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+	}
+	
+	option = {
+		name = cultivation_breakthrough.2100.wait
+		add_character_modifier = {
+			modifier = contemplating_breakthrough
+			months = 6
+		}
+	}
+
+ option = {
+ name = jg_integrated_use_herb
+ trigger = { jg_batch11_can_advance = yes has_trait = cultivation_entering_nirvana  exists = scope:breakthrough_item }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 60 SUCCESS_WEIGHT = 20 DEATH_WEIGHT = 20 HERB_BONUS = jgasc_breakthrough_item_strength_value FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ destroy_artifact = scope:breakthrough_item
+ }
+}
+
+cultivation_breakthrough.2101 = {
+	type = character_event
+	title = cultivation_breakthrough.2101.t
+	desc = cultivation_breakthrough.2101.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+	
+	option = {
+		name = cultivation_breakthrough.2101.a
+		add_prestige = 1300
+		add_piety = 650
+		stress_impact = {
+			base = -65
+		}
+	}
+}
+
+cultivation_breakthrough.2102 = {
+	type = character_event
+	title = cultivation_breakthrough.2102.t
+	desc = cultivation_breakthrough.2102.desc
+	theme = learning
+	
+	left_portrait = {
+		character = ROOT
+		animation = disapproval
+	}
+	
+	option = {
+		name = cultivation_breakthrough.2102.a
+	}
+}
+
+cultivation_breakthrough.9000 = {
+	type = character_event
+	title = cultivation_breakthrough.9000.t
+	desc = cultivation_breakthrough.9000.desc
+	theme = learning
+
+	left_portrait = {
+		character = ROOT
+		animation = personality_bold
+	}
+
+	option = {
+		name = cultivation_breakthrough.9000.a
+	}
+}

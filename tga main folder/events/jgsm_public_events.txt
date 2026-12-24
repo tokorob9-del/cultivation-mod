@@ -1,0 +1,22 @@
+namespace = jgsm_public
+jgsm_public.1000 = { type = character_event theme = learning title = jgsm_public.1000.t desc = jgsm_public.1000.desc
+ immediate = { if = { limit = { exists = var:jgsm_public_current } var:jgsm_public_current = { save_scope_as = jgsm_public_person jg_sb_refresh_disciple_rank = yes } } }
+ option = { name = jgsm_public.1000.a ai_chance = { base = 80 }
+  trigger = { jgsm_public_review_current = yes var:jgsm_public_activity.var:jgsm_public_mode = 0 var:jg18_patron.var:jg18_headquarters = { jgsm_capacity_remaining > 0 } var:jgsm_public_current = { jg18_available = yes NOT = { jg18_valid_patron = yes } NOT = { has_character_flag = jgsm_offer_pending } NOT = { has_variable = jgsm_offer_house } } }
+  var:jg18_patron = { save_scope_as = jgsm_offer_head }
+  var:jg18_patron.var:jg18_headquarters = { save_scope_as = jgsm_offer_house change_variable = { name = jgsm_reserved add = 1 } }
+  var:jgsm_public_current = { set_variable = { name = jgsm_offer_head value = scope:jgsm_offer_head } set_variable = { name = jgsm_offer_house value = scope:jgsm_offer_house } add_character_flag = { flag = jgsm_offer_pending days = 90 } add_character_flag = { flag = jgsm_admission_recent days = 365 } trigger_event = jgsm_admission.1010 trigger_event = { id = jgsm_admission.1030 days = 91 } }
+  jgsm_public_mark_reviewed = yes jgsm_public_next = yes
+ }
+ option = { name = jgsm_public.1000.b ai_chance = { base = 100 }
+  trigger = { jgsm_public_review_current = yes var:jgsm_public_activity.var:jgsm_public_mode = 1 var:jgsm_public_current = { var:jg18_patron = prev.var:jg18_patron jgsm_can_promote_inner = yes } }
+  var:jgsm_public_current = { jgsm_promote_inner = yes } jgsm_public_mark_reviewed = yes jgsm_public_next = yes
+ }
+ option = { name = jgsm_public.1000.c ai_chance = { base = 100 }
+  trigger = { jgsm_public_review_current = yes var:jgsm_public_activity.var:jgsm_public_mode = 1 var:jgsm_public_current = { var:jg18_patron = prev.var:jg18_patron jgsm_can_promote_true = yes } }
+  var:jgsm_public_current = { jgsm_promote_true = yes } jgsm_public_mark_reviewed = yes jgsm_public_next = yes
+ }
+ option = { name = jgsm_public.1000.d ai_chance = { base = 10 } jgsm_public_mark_reviewed = yes jgsm_public_next = yes }
+ option = { name = jgsm_ledger.close }
+}
+jgsm_public.1010 = { type = character_event theme = learning title = jgsm_public.1010.t desc = jgsm_public.1010.desc option = { name = jgsm_ledger.close } }

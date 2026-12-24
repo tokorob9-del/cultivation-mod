@@ -1,0 +1,691 @@
+namespace = jgasc_cultivation_regular_event
+
+jgasc_cultivation_regular_event.101 = { # Mysterious cultivator sells herb
+
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+	title = jgasc_cultivation_regular_event.101.t
+	desc = jgasc_cultivation_regular_event.101.desc
+
+	theme = diplomacy 
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	right_portrait = {
+		character = scope:cultivator
+		animation = personality_bold
+	}
+	artifact = {
+		target = scope:newly_created_artifact
+		position = lower_right_portrait
+	}
+	trigger = {
+		jgasc_is_cultivator = yes
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				# Righteous Cultivators (~82%)
+				22 = {
+					jgasc_create_qi_gathering_cultivator = yes
+				}
+				33 = {
+					jgasc_create_foundation_establishment_cultivator = yes
+				}
+				24 = {
+					jgasc_create_core_formation_cultivator = yes
+				}
+				8 = {
+					jgasc_create_nascent_soul_cultivator = yes
+				}
+				4 = {
+					jgasc_create_spirit_severing_cultivator = yes
+				}
+				2 = {
+					jgasc_create_dao_seeking_cultivator = yes
+				}
+				1 = {
+					jgasc_create_immortal_ascension_cultivator = yes
+				}
+
+				# Demonic Cultivators (~18% - rarer)
+				5 = {
+					jgasc_create_demonic_qi_gathering_cultivator = yes
+				}
+				7 = {
+					jgasc_create_demonic_foundation_establishment_cultivator = yes
+				}
+				5 = {
+					jgasc_create_demonic_core_formation_cultivator = yes
+				}
+				2 = {
+					jgasc_create_demonic_nascent_soul_cultivator = yes
+				}
+				1 = {
+					jgasc_create_demonic_spirit_severing_cultivator = yes
+				}
+				1 = {
+					jgasc_create_demonic_dao_seeking_cultivator = yes
+				}
+			}
+			if = {
+				limit = { exists = scope:cultivator}
+				scope:cultivator = {
+					switch = {
+						trigger = has_trait
+						cultivation_qi_gathering = { # weak cultivator can't bring strong item
+							random_list = {
+								95 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								5 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+							}
+						}
+						cultivation_qi_gathering = {
+							random_list = {
+								95 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								5 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+							}
+						}
+						cultivation_qi_building = { # foundation cultivator can bring some goot items
+							random_list = {
+								70 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								25 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								5 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+							}
+						}
+						cultivation_qi_building = {
+							random_list = {
+								70 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								25 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								5 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+							}
+						}
+						cultivation_core_formation = { # core formation cultivator would likely bring medium item
+							random_list = {
+								35 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								60 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								5 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+							}
+						}
+						cultivation_core_formation = {
+							random_list = {
+								35 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								60 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								5 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+							}
+						}
+						cultivation_nascent_soul = { # nascent soul cultivator would likely bring medium-strong item
+							random_list = {
+								5 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								70 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								25 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+							}
+						}
+						cultivation_nascent_soul = {
+							random_list = {
+								5 = {
+									jgasc_create_weak_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 1
+									}
+								}
+								70 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								25 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+							}
+						}
+						cultivation_heavenly_being = { # spirit severing cultivator would likely bring strong item
+							random_list = {
+								35 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								55 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+								10 = {
+									jgasc_create_heavenly_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 4
+									}
+								}
+							}
+						}
+						cultivation_heavenly_being = {
+							random_list = {
+								35 = {
+									jgasc_create_medium_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 2
+									}
+								}
+								55 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+								10 = {
+									jgasc_create_heavenly_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 4
+									}
+								}
+							}
+						}
+						cultivation_integration = { # dao seeking cultivator will sell only good items
+							random_list = {
+								80 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+								20 = {
+									jgasc_create_heavenly_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 4
+									}
+								}
+							}
+						}
+						cultivation_integration = {
+							random_list = {
+								80 = {
+									jgasc_create_strong_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 3
+									}
+								}
+								20 = {
+									jgasc_create_heavenly_breakthrough_artifact = { OWNER = scope:cultivator }
+									set_variable = {
+										name = herb_rank
+										value = 4
+									}
+								}
+							}
+						}
+						cultivation_true_immortal = { # immortal ascension cultivator will sell only heavenly items
+							jgasc_create_heavenly_breakthrough_artifact = { OWNER = scope:cultivator }
+							set_variable = {
+								name = herb_rank
+								value = 4
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	#TODO: add an option with wiseman to assert the quality
+
+	option = { #Steal it and consume it
+        name = jgasc_cultivation_regular_event.101.a
+
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = jgasc_cultivation_attitude
+			}
+			modifier = {
+				has_trait = greedy
+				add = 10
+			}
+			modifier = {
+				has_trait = honest
+				add = -20
+			}
+		}
+		
+		duel = {
+			skill = prowess
+			target = scope:cultivator
+			20 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 10
+					min = -19
+			   	}
+				destroy_artifact = scope:newly_created_artifact
+				jgasc_earn_cultivation_xp = yes
+			}
+			30 = {
+				compare_modifier = {
+					value = scope:duel_value
+					min = -29
+					max = 0
+			   	}
+				destroy_artifact = scope:newly_created_artifact
+				jgasc_earn_cultivation_xp = yes
+				jgasc_wound_cultivation_character = yes
+			}
+			50 = {
+				
+				jgasc_wound_cultivation_character = yes
+				add_prestige = -200
+			}
+		}
+	}
+
+	option = { #Steal it and save it
+        name = jgasc_cultivation_regular_event.101.b
+
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = jgasc_cultivation_attitude
+			}
+			modifier = {
+				has_trait = greedy
+				add = 10
+			}
+			modifier = {
+				has_trait = honest
+				add = -20
+			}
+		}
+		
+		duel = {
+			skill = prowess
+			target = scope:cultivator
+			20 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 10
+					min = -19
+			   	}
+				scope:newly_created_artifact = {
+					set_owner = root
+				}
+			}
+			30 = {
+				compare_modifier = {
+					value = scope:duel_value
+					min = -29
+					max = 0
+			   	}
+				scope:newly_created_artifact = {
+					set_owner = root
+				}
+				jgasc_wound_cultivation_character = yes
+			}
+			50 = {
+				jgasc_wound_cultivation_character = yes
+				add_prestige = -200
+			}
+		}
+		
+	}
+
+	option = { #Buy it and consume it
+        name = jgasc_cultivation_regular_event.101.c
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = jgasc_cultivation_attitude
+			}
+		}
+
+		destroy_artifact = scope:newly_created_artifact
+		random_list = {
+			10 = {#It's a scam
+
+			}
+			90 = {
+				jgasc_earn_cultivation_xp = yes
+			}
+		}
+		remove_short_term_gold = {
+			value = 150
+			multiply = scope:cultivator.var:herb_rank
+		}
+	}
+
+	option = { #Buy it and save it
+        name = jgasc_cultivation_regular_event.101.d
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = jgasc_cultivation_attitude
+			}
+		}
+
+		random_list = {
+			10 = {#It's a scam
+
+			}
+			90 = {
+				scope:newly_created_artifact = {
+					set_owner = root
+				}
+			}
+		}
+		remove_short_term_gold = {
+			value = 150
+			multiply = scope:cultivator.var:herb_rank
+		}
+	}
+
+	
+	option = { # Buy technique scroll from merchant
+		name = jgasc_cultivation_regular_event.101.f
+		trigger = {
+			gold >= 100
+		}
+		ai_chance = {
+			base = 35
+		}
+
+		remove_short_term_gold = {
+			value = 100
+			multiply = scope:cultivator.var:herb_rank
+		}
+
+		if = {
+			limit = { scope:cultivator = { jgasc_is_demonic_cultivator = yes } }
+			if = {
+				limit = { scope:cultivator.var:herb_rank = 1 }
+				jgasc_create_technique_scroll_demonic_1_effect = { OWNER = root }
+			}
+			else_if = {
+				limit = { scope:cultivator.var:herb_rank = 2 }
+				jgasc_create_technique_scroll_demonic_2_effect = { OWNER = root }
+			}
+			else_if = {
+				limit = { scope:cultivator.var:herb_rank = 3 }
+				jgasc_create_technique_scroll_demonic_3_effect = { OWNER = root }
+			}
+			else = {
+				jgasc_create_technique_scroll_demonic_4_effect = { OWNER = root }
+			}
+			send_interface_toast = {
+				title = jgasc_cultivation_found_demonic_scroll_toast_t
+				left_icon = root
+			}
+		}
+		else = {
+			if = {
+				limit = { scope:cultivator.var:herb_rank = 1 }
+				jgasc_create_technique_scroll_righteous_1_effect = { OWNER = root }
+			}
+			else_if = {
+				limit = { scope:cultivator.var:herb_rank = 2 }
+				jgasc_create_technique_scroll_righteous_2_effect = { OWNER = root }
+			}
+			else_if = {
+				limit = { scope:cultivator.var:herb_rank = 3 }
+				jgasc_create_technique_scroll_righteous_3_effect = { OWNER = root }
+			}
+			else = {
+				jgasc_create_technique_scroll_righteous_4_effect = { OWNER = root }
+			}
+			send_interface_toast = {
+				title = jgasc_cultivation_found_scroll_toast_t
+				left_icon = root
+			}
+		}
+	}
+
+	option = { #Ignore it
+        name = jgasc_cultivation_regular_event.101.e
+		ai_chance = {
+			base = 45
+		}
+	}
+	after = {
+		scope:cultivator = {
+			remove_variable = herb_rank
+		}
+	}
+}
+
+
+
+jgasc_cultivation_regular_event.102 = { # Time dilation
+
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+		title = jgasc_cultivation_regular_event.102.t
+	desc = jgasc_cultivation_regular_event.102.desc
+
+	theme = learning 
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		jgasc_is_cultivator = yes
+	}
+
+	option = { #Practice for 1 hour (safe)
+        name = jgasc_cultivation_regular_event.102.a
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = jgasc_cultivation_attitude
+			}
+		}
+		
+		random_list = {
+			1 = {
+				death = {
+                    death_reason = jgasc_death_time_chamber
+                }
+			}
+			99 = {
+				jgasc_earn_cultivation_xp = yes
+			}
+		}
+	}
+
+	option = { #Practice for 3 hours
+		name = jgasc_cultivation_regular_event.102.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = jgasc_cultivation_attitude
+			}
+			modifier = {
+				has_trait = ambitious
+				add = 10
+			}
+			modifier = {
+				has_trait = diligent
+				add = 10
+			}
+		}
+		
+		random_list = {
+			10 = {
+				death = {
+                    death_reason = jgasc_death_time_chamber
+                }
+			}
+			90 = {
+				jgasc_earn_cultivation_xp_doubled = yes
+			}
+		}
+	}
+	
+	option = { #Practice for 5 hours
+		name = jgasc_cultivation_regular_event.102.c
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = jgasc_cultivation_attitude
+			}
+			modifier = {
+				has_trait = ambitious
+				add = 30
+			}
+			modifier = {
+				has_trait = craven
+				add = -10
+			}
+		}
+		
+		random_list = {
+			30 = {
+				death = {
+                    death_reason = jgasc_death_time_chamber
+                }
+			}
+			70 = {
+				jgasc_earn_cultivation_xp_tripled = yes
+			}
+		}
+	}
+	
+	
+	option = { #Ignore it
+        name = jgasc_cultivation_regular_event.102.d
+		ai_chance = {
+			base = 45
+		}
+	}
+}

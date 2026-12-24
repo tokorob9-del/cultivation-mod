@@ -1,0 +1,12 @@
+namespace = jg_office
+jg_office.1000 = { type = character_event theme = learning title = jg_office.1000.t
+ desc = { first_valid = { triggered_desc = { trigger = { jg_office_lesson_valid = yes } desc = jg_office.1000.desc } desc = jg_office.1000.invalid } }
+ option = { name = jg_office.1000.a ai_chance = { base = 80 } trigger = { jg_office_lesson_valid = yes }
+  var:jg_office_student = { add_character_flag = { flag = jg_less_recent_lesson days = 365 } jg18_training_reward = yes add_opinion = { target = root modifier = jg18_teaching_opinion years = 2 } }
+ }
+ option = { name = jg_office.1000.c ai_chance = { base = 40 } trigger = { jg_office_lesson_valid = yes jg_office_branch_training_ground = yes }
+  var:jg_office_student = { add_character_flag = { flag = jg_less_recent_lesson days = 365 } add_character_modifier = { modifier = jg_office_training_ground_lesson years = 2 } add_cultivation_lifestyle_xp = 25 add_opinion = { target = root modifier = jg18_teaching_opinion years = 2 } }
+ }
+ option = { name = jg_office.1000.b ai_chance = { base = 20 } }
+ after = { remove_variable = jg_office_student }
+}

@@ -1,0 +1,202 @@
+namespace = jgasc_cultivation_qi_deviation_event
+
+# Qi Deviation — Minor (стресс, небольшая потеря XP)
+jgasc_cultivation_qi_deviation_event.001 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+		title = jgasc_cultivation_qi_deviation_event.001.t
+	desc = jgasc_cultivation_qi_deviation_event.001.desc
+
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	override_background = { reference = dungeon }
+
+	trigger = {
+		jgasc_is_cultivator = yes
+		jgasc_breakthrough_threshold = yes
+		NOT = { jgasc_is_immortal_ascension_cultivator = yes }
+	}
+
+	option = { # Подавить откат силой воли — теряем XP
+		name = jgasc_cultivation_qi_deviation_event.001.a
+
+		ai_chance = {
+			base = 50
+			modifier = {
+				has_trait = ambitious
+				add = 20
+			}
+			modifier = {
+				has_trait = stubborn
+				add = 15
+			}
+			modifier = {
+				has_trait = craven
+				add = -20
+			}
+		}
+
+		if = {
+			limit = {
+				jgasc_breakthrough_threshold = yes
+				has_variable = cultivation_peak_polishing_years
+			}
+			change_variable = {
+				name = cultivation_peak_polishing_years
+				add = {
+					value = var:cultivation_peak_polishing_years
+					multiply = -0.10
+				}
+			}
+			if = {
+				limit = { var:cultivation_peak_polishing_years < 0 }
+				set_variable = { name = cultivation_peak_polishing_years value = 0 }
+			}
+			jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+		}
+		else_if = {
+			limit = { jgasc_is_demonic_cultivator = yes }
+			switch = {
+				trigger = has_trait
+				cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = -10 } }
+				cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = -10 } }
+				cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = -10 } }
+				cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = -10 } }
+				cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = -10 } }
+				cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = -10 } }
+			}
+		}
+		else = {
+			switch = {
+				trigger = has_trait
+				cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = -10 } }
+				cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = -10 } }
+				cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = -10 } }
+				cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = -10 } }
+				cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = -10 } }
+				cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = -10 } }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_character_modifier = jgasc_heavenly_prodigy_modifier }
+				OR = {
+					has_trait = diligent
+					has_trait = ambitious
+					has_trait = stubborn
+				}
+			}
+			random_list = {
+				98 = {}
+				2 = {
+					add_character_modifier = jgasc_heavenly_prodigy_modifier
+					if = {
+						limit = { is_ai = no }
+						send_interface_toast = {
+							title = jgasc_cultivation_tempering_toast_title
+							left_icon = root
+						}
+					}
+				}
+			}
+		}
+		add_stress = 20
+	}
+
+	option = { # Позволить откату рассеяться — временный дебафф
+		name = jgasc_cultivation_qi_deviation_event.001.b
+
+		ai_chance = {
+			base = 50
+			modifier = {
+				has_trait = patient
+				add = 20
+			}
+			modifier = {
+				has_trait = temperate
+				add = 10
+			}
+		}
+
+		add_character_modifier = {
+			modifier = jgasc_qi_deviation_modifier
+			months = jgasc_qi_deviation_debuff_months_value
+		}
+	}
+}
+
+# Qi Deviation — Severe (ранение + большая потеря XP)
+jgasc_cultivation_qi_deviation_event.002 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+		title = jgasc_cultivation_qi_deviation_event.002.t
+	desc = jgasc_cultivation_qi_deviation_event.002.desc
+
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	override_background = { reference = dungeon }
+
+	trigger = {
+		jgasc_is_cultivator = yes
+		jgasc_breakthrough_threshold = yes
+		NOT = { jgasc_is_immortal_ascension_cultivator = yes }
+	}
+
+	option = { # Пережить это
+		name = jgasc_cultivation_qi_deviation_event.002.a
+
+		ai_chance = {
+			base = 100
+		}
+
+		if = {
+			limit = {
+				jgasc_breakthrough_threshold = yes
+				has_variable = cultivation_peak_polishing_years
+			}
+			change_variable = {
+				name = cultivation_peak_polishing_years
+				add = {
+					value = var:cultivation_peak_polishing_years
+					multiply = -0.20
+				}
+			}
+			if = {
+				limit = { var:cultivation_peak_polishing_years < 0 }
+				set_variable = { name = cultivation_peak_polishing_years value = 0 }
+			}
+			jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+		}
+		else_if = {
+			limit = { jgasc_is_demonic_cultivator = yes }
+			switch = {
+				trigger = has_trait
+				cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = -25 } }
+				cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = -25 } }
+				cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = -25 } }
+				cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = -25 } }
+				cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = -25 } }
+				cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = -25 } }
+			}
+		}
+		else = {
+			switch = {
+				trigger = has_trait
+				cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = -25 } }
+				cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = -25 } }
+				cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = -25 } }
+				cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = -25 } }
+				cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = -25 } }
+				cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = -25 } }
+			}
+		}
+		jgasc_wound_cultivation_character = yes
+		add_stress = 40
+	}
+}

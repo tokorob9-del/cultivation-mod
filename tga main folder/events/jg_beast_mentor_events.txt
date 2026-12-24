@@ -1,0 +1,13 @@
+namespace = jg_beast_mentor
+jg_beast_mentor.1000 = {
+ type = character_event theme = learning title = jg_beast_mentor.1000.t
+ desc = jg_beast_mentor.1000.desc
+ immediate = {
+  if = { limit = { jg_sb_companion_owned = yes }
+   jg_beast_advance_care = yes
+   jg18_gain_standing = { AMOUNT = 1 }
+   if = { limit = { exists = scope:actor scope:actor = { is_alive = yes } } add_opinion = { target = scope:actor modifier = jg18_teaching_opinion years = 2 } }
+  }
+ }
+ option = { name = jg_beast_mentor.1000.a ai_chance = { base = 100 } }
+}

@@ -1,0 +1,76 @@
+﻿namespace = jg18
+
+jg18.0001 = { type = character_event title = jg18.0001.t desc = jg18.0001.desc theme = realm 
+option = { name = jg18.0001.a if = { limit = { jg18_valid_patron = yes } custom_tooltip = jg18_patron_tt if = { limit = { var:jg18_patron = { exists = var:jg18_headquarters } } custom_tooltip = jg18_seat_tt } } if = { limit = { jg18_valid_master = yes } custom_tooltip = jg18_master_tt } if = { limit = { faith = { exists = var:jg18_alliance_head } } custom_tooltip = jg18_head_tt } custom_tooltip = jg18_standing_tt }
+}
+
+jg18.0010 = { type = character_event title = jg18.0010.t desc = jg18.0010.desc theme = realm 
+option = { name = jg18.0010.0 if = { limit = { NOT = { has_global_variable = jg18_hidden_foundations } } set_global_variable = { name = jg18_hidden_foundations value = 0 } } change_global_variable = { name = jg18_hidden_foundations add = 1 } add_gold = -150 add_prestige = -500 cultivation_ai_join_orthodox_sect_effect = yes jg18_register_branch = yes jg18_choose_alliance_head = yes }
+option = { name = jg18.0010.1 if = { limit = { NOT = { has_global_variable = jg18_hidden_foundations } } set_global_variable = { name = jg18_hidden_foundations value = 0 } } change_global_variable = { name = jg18_hidden_foundations add = 1 } add_gold = -150 add_prestige = -500 cultivation_ai_join_unorthodox_sect_effect = yes jg18_register_branch = yes jg18_choose_alliance_head = yes }
+option = { name = jg18.0010.2 if = { limit = { NOT = { has_global_variable = jg18_hidden_foundations } } set_global_variable = { name = jg18_hidden_foundations value = 0 } } change_global_variable = { name = jg18_hidden_foundations add = 1 } add_gold = -150 add_prestige = -500 cultivation_ai_join_demonic_sect_effect = yes jg18_register_branch = yes jg18_choose_alliance_head = yes }
+option = { name = jg18.0010.3 if = { limit = { NOT = { has_global_variable = jg18_hidden_foundations } } set_global_variable = { name = jg18_hidden_foundations value = 0 } } change_global_variable = { name = jg18_hidden_foundations add = 1 } add_gold = -150 add_prestige = -500 cultivation_ai_join_vagrant_sect_effect = yes jg18_register_branch = yes jg18_choose_alliance_head = yes }
+}
+
+jg18.0100 = { type = character_event title = jg18.0100.t desc = jg18.0100.desc theme = realm 
+option = { name = jg18.0100.a trigger = { age < 16 }add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_duty_success = yes add_stress = -5 }
+option = { name = jg18.0100.b trigger = { is_adult = yes var:jg18_rank < 4 }add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_duty_success = yes jd_gain_local_reputation_effect = yes }
+option = { name = jg18.0100.c trigger = { is_adult = yes var:jg18_rank >= 4 var:jg18_rank < 7 }add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_duty_success = yes jd_gain_martial_reputation_effect = yes }
+option = { name = jg18.0100.d trigger = { is_adult = yes var:jg18_rank >= 7 }add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_duty_success = yes jg18_teach_branch = yes }
+option = { name = jg18.0100.e trigger = { is_adult = yes var:jg18_rank >= 7 }add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_duty_success = yes add_stress = 10 add_character_modifier = { modifier = jg18_sect_service days = 365 } }
+option = { name = jg18.0100.f trigger = { is_adult = yes var:jg18_rank >= 10 has_trait = sect_leader }add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_duty_success = yes add_piety = 100 jg18_teach_branch = yes }
+option = { name = jg18.0100.z jg18_gain_standing = { AMOUNT = -3 } }
+
+ option = { name = jg18.0100.g trigger = { is_adult = yes var:jg18_rank >= 4 } add_character_flag = { flag = jg18_duty_cooldown days = 180 } random_list = { 75 = { jg18_duty_success = yes jd_gain_local_reputation_effect = yes } 25 = { add_stress = 15 jg18_gain_standing = { AMOUNT = -3 } } } }
+ option = { name = jg18.0100.h trigger = { is_adult = yes var:jg18_rank >= 7 } add_character_flag = { flag = jg18_duty_cooldown days = 180 } random_list = { 65 = { jg18_duty_success = yes add_character_modifier = { modifier = sect_resource_stockpile days = 365 } } 35 = { add_stress = 20 jg18_gain_standing = { AMOUNT = -5 } } } }
+ option = { name = jg18.0100.i trigger = { is_adult = yes has_trait = sect_leader var:jg18_rank >= 7 } add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_assembly_settle = yes jg18_duty_success = yes }
+}
+
+jg18.0110 = { type = character_event title = jg18.0110.t desc = jg18.0110.desc theme = realm 
+option = { name = jg18.0110.0 add_character_flag = { flag = jg18_jobs_cooldown days = 180 } trigger_event = jianghu_dynasty.0300 }
+option = { name = jg18.0110.1 add_character_flag = { flag = jg18_jobs_cooldown days = 180 } trigger_event = jianghu_dynasty.0301 }
+option = { name = jg18.0110.2 add_character_flag = { flag = jg18_jobs_cooldown days = 180 } trigger_event = jianghu_dynasty.0302 }
+option = { name = jg18.0110.3 add_character_flag = { flag = jg18_jobs_cooldown days = 180 } trigger_event = jianghu_dynasty.0303 }
+option = { name = jg18.0110.4 add_character_flag = { flag = jg18_jobs_cooldown days = 180 } trigger_event = jianghu_dynasty.0304 }
+option = { name = jg18.0110.z  }
+}
+
+jg18.0120 = { type = character_event title = jg18.0120.t desc = jg18.0120.desc theme = realm 
+option = { name = jg18.0120.0 add_character_flag = { flag = jg18_training_cooldown days = 180 } remove_character_modifier = jd_sword_forms_practice remove_character_modifier = jd_spear_drill_focus remove_character_modifier = jd_unarmed_training jg18_training_reward = yes add_character_modifier = { modifier = jd_sword_forms_practice days = 180 } }
+option = { name = jg18.0120.1 add_character_flag = { flag = jg18_training_cooldown days = 180 } remove_character_modifier = jd_sword_forms_practice remove_character_modifier = jd_spear_drill_focus remove_character_modifier = jd_unarmed_training jg18_training_reward = yes add_character_modifier = { modifier = jd_spear_drill_focus days = 180 } }
+option = { name = jg18.0120.2 add_character_flag = { flag = jg18_training_cooldown days = 180 } remove_character_modifier = jd_sword_forms_practice remove_character_modifier = jd_spear_drill_focus remove_character_modifier = jd_unarmed_training jg18_training_reward = yes add_character_modifier = { modifier = jd_unarmed_training days = 180 } }
+option = { name = jg18.0120.z  }
+}
+
+jg18.0200 = { type = character_event title = jg18.0200.t desc = jg18.0200.desc theme = realm 
+option = { name = jg18.0200.a add_gold = -50 jg18_assembly_settle = yes }
+option = { name = jg18.0200.b add_gold = -50 jg18_teach_alliance = yes }
+option = { name = jg18.0200.c add_gold = -50 jg18_call_aid = yes }
+option = { name = jg18.0200.d trigger_event = jg18.0220 }
+option = { name = jg18.0200.z  }
+}
+
+jg18.0210 = { type = character_event title = jg18.0210.t desc = jg18.0210.desc theme = realm 
+option = { name = jg18.0210.a jg18_challenge_head = yes }
+option = { name = jg18.0210.z  }
+}
+
+jg18.0220 = { type = character_event title = jg18.0220.t desc = jg18.0220.desc theme = realm 
+option = { name = jg18.0220.a  }
+}
+
+jg18.0300 = { type = character_event title = jg18.0300.t desc = jg18.0300.desc theme = realm 
+option = { name = jg18.0300.a trigger = { gold >= 25 }add_gold = -25 remove_character_flag = jg18_aid_requested jg18_gain_standing = { AMOUNT = 10 } add_character_modifier = { modifier = jg18_alliance_support days = 730 } }
+option = { name = jg18.0300.b remove_character_flag = jg18_aid_requested jg18_gain_standing = { AMOUNT = -10 } }
+}
+jg18.0400 = { type = character_event title = jg18.0400.t desc = jg18.0400.desc
+option = { name = jg18.0400.0 add_character_modifier = { modifier = jd_wandering_martial_artist_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.1 add_character_modifier = { modifier = jd_former_militia_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.2 add_character_modifier = { modifier = jd_village_guard_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.3 add_character_modifier = { modifier = jd_caravan_escort_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.4 add_character_modifier = { modifier = jd_temple_disciple_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.5 add_character_modifier = { modifier = jd_disgraced_officer_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.6 add_character_modifier = { modifier = jd_lowborn_recruit_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.7 add_character_modifier = { modifier = jd_local_protector_history days = -1 } add_character_flag = jg18_background_chosen }
+option = { name = jg18.0400.8 add_character_modifier = { modifier = jd_border_wanderer_history days = -1 } add_character_flag = jg18_background_chosen }
+}
+jg18.9000 = { type = character_event scope = none hidden = yes immediate = { set_global_variable = { name = jg18_world_ready value = 1 } } }

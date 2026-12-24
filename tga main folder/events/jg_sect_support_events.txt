@@ -1,0 +1,10 @@
+namespace = jg_sect_support
+jg_sect_support.1000 = { type = character_event theme = realm title = jg_sect_support.1000.t desc = jg_sect_support.1000.desc
+ option = { name = jg_sect_support.1000.a trigger = { jg_support_stock_ready = yes } ai_chance = { base = 40 }
+ jg_support_spend = yes add_character_modifier = { modifier = jg_support_teaching days = 1095 } }
+ option = { name = jg_sect_support.1000.b trigger = { jg_support_stock_ready = yes } ai_chance = { base = 20 modifier = { factor = 3 is_at_war = yes } }
+ jg_support_spend = yes add_character_modifier = { modifier = jg_support_guard days = 1095 } }
+ option = { name = jg_sect_support.1000.c trigger = { jg_support_stock_ready = yes } ai_chance = { base = 20 }
+ jg_support_spend = yes add_character_modifier = { modifier = jg_support_hospitality days = 1095 } }
+ option = { name = jg_sect_support.1000.d ai_chance = { base = 1 } }
+}

@@ -1,0 +1,294 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ namespace = jg_review
+ jg_review.1000 = {
+  type = character_event
+  title = jg_review.1000.t
+  desc = jg_review.1000.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_review_pending
+   exists = var:jg_review_reporter
+   exists = var:jg_review_member
+  }
+  immediate = {
+   var:jg_review_reporter = {
+    save_scope_as = jg_review_reporter
+   }
+   var:jg_review_member = {
+    save_scope_as = jg_review_member
+   }
+  }
+  left_portrait = {
+   character = var:jg_review_reporter
+  }
+  right_portrait = {
+   character = var:jg_review_member
+  }
+  option = {
+   name = jg_review.1000.a
+   ai_chance = {
+    base = 20
+   }
+   if = {
+    limit = {
+     exists = var:jg_review_member
+    }
+    var:jg_review_member = {
+     jg_review_clear_member_effect = yes
+    }
+   }
+  }
+  option = {
+   name = jg_review.1000.b
+   ai_chance = {
+    base = 30
+   }
+   trigger = {
+    jg_review_valid_case = yes
+    var:jg_review_member = {
+     gold >= 20
+    }
+   }
+   var:jg_review_member = {
+    set_variable = {
+     name = jg_review_order_head
+     value = root
+    }
+    trigger_event = jg_review.1100
+   }
+  }
+  option = {
+   name = jg_review.1000.c
+   ai_chance = {
+    base = 40
+   }
+   trigger = {
+    jg_review_valid_case = yes
+    var:jg_review_member = {
+     is_cultivator = yes
+     has_active_meridians = yes
+     NOT = {
+      has_trait = crippled_meridians
+     }
+    }
+    var:jg_review_reporter = {
+     is_cultivator = yes
+    }
+   }
+   var:jg_review_member = {
+    set_variable = {
+     name = jg_review_order_head
+     value = root
+    }
+    set_variable = {
+     name = jg_review_supervisor
+     value = root.var:jg_review_reporter
+    }
+    trigger_event = jg_review.1200
+   }
+  }
+  option = {
+   name = jg_review.1000.d
+   ai_chance = {
+    base = 10
+   }
+   trigger = {
+    jg_review_valid_case = yes
+    faith = {
+     has_doctrine_parameter = jg_identity_transmission_secret
+    }
+   }
+   var:jg_review_member = {
+    jg18_gain_standing = {
+     AMOUNT = -5
+    }
+    add_character_modifier = {
+     modifier = jg_review_restricted_manuscripts
+     days = 365
+    }
+    add_opinion = {
+     target = root
+     modifier = jg_review_restriction_opinion
+     years = 3
+    }
+    jg_review_clear_member_effect = yes
+    trigger_event = jg_review.1300
+   }
+  }
+  after = {
+   jg_review_clear_case_effect = yes
+  }
+ }
+ jg_review.1100 = {
+  type = character_event
+  title = jg_review.1100.t
+  desc = jg_review.1100.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_review_member_pending
+  }
+  option = {
+   name = jg_review.1100.a
+   ai_chance = {
+    base = 70
+   }
+   trigger = {
+    jg_review_valid_order = yes
+    gold >= 20
+   }
+   add_gold = -20
+   var:jg_review_order_head = {
+    add_gold = 20
+    add_opinion = {
+     target = root
+     modifier = jg_review_restitution_opinion
+     years = 3
+    }
+   }
+   jg18_gain_standing = {
+    AMOUNT = 5
+   }
+  }
+  option = {
+   name = jg_review.1100.b
+   ai_chance = {
+    base = 30
+   }
+   if = {
+    limit = {
+     jg_review_valid_order = yes
+    }
+    jg18_gain_standing = {
+     AMOUNT = -5
+    }
+    add_opinion = {
+     target = var:jg_review_order_head
+     modifier = jg_review_restriction_opinion
+     years = 3
+    }
+   }
+  }
+  after = {
+   jg_review_clear_member_effect = yes
+  }
+ }
+ jg_review.1200 = {
+  type = character_event
+  title = jg_review.1200.t
+  desc = jg_review.1200.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_review_member_pending
+  }
+  option = {
+   name = jg_review.1200.a
+   ai_chance = {
+    base = 75
+   }
+   trigger = {
+    jg_review_valid_supervision = yes
+   }
+   add_stress = 10
+   trigger_event = {
+    id = jg_review.1210
+    days = 60
+   }
+  }
+  option = {
+   name = jg_review.1200.b
+   ai_chance = {
+    base = 25
+   }
+   if = {
+    limit = {
+     jg_review_valid_order = yes
+    }
+    jg18_gain_standing = {
+     AMOUNT = -5
+    }
+    add_opinion = {
+     target = var:jg_review_order_head
+     modifier = jg_review_restriction_opinion
+     years = 3
+    }
+   }
+   jg_review_clear_member_effect = yes
+  }
+ }
+ jg_review.1210 = {
+  type = character_event
+  title = jg_review.1210.t
+  desc = jg_review.1210.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+   has_character_flag = jg_review_member_pending
+  }
+  option = {
+   name = jg_review.1210.a
+   ai_chance = {
+    base = 100
+   }
+   trigger = {
+    jg_review_valid_supervision = yes
+   }
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 75
+   }
+   jg18_gain_standing = {
+    AMOUNT = 8
+   }
+   add_character_modifier = {
+    modifier = jg_review_corrected_foundations
+    days = 365
+   }
+   var:jg_review_supervisor = {
+    jg18_gain_standing = {
+     AMOUNT = 4
+    }
+    add_stress = 5
+   }
+   var:jg_review_order_head = {
+    add_opinion = {
+     target = root
+     modifier = jg_review_restitution_opinion
+     years = 3
+    }
+   }
+  }
+  option = {
+   name = jg_review.1210.b
+   ai_chance = {
+    base = 100
+   }
+   trigger = {
+    NOT = {
+     jg_review_valid_supervision = yes
+    }
+   }
+  }
+  after = {
+   jg_review_clear_member_effect = yes
+  }
+ }
+ jg_review.1300 = {
+  type = character_event
+  title = jg_review.1300.t
+  desc = jg_review.1300.desc
+  theme = learning
+  trigger = {
+   is_alive = yes
+  }
+  option = {
+   name = jg_review.1300.a
+   ai_chance = {
+    base = 100
+   }
+  }
+ }

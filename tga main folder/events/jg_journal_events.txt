@@ -1,0 +1,119 @@
+namespace = jg_journal
+jg_journal.1000 = { type = character_event theme = learning title = jg_journal.1000.t desc = jg_journal.1000.desc
+ option = { name = jg_journal.1000.a trigger_event = jg_journal.1100 }
+ option = { name = jg_journal.1000.b trigger = { jg18_member = yes } trigger_event = jg_journal.1200 }
+ option = { name = jg_journal.1000.c trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond } trigger_event = jg_journal.1300 }
+ option = { name = jg_journal.1000.d trigger = { OR = { jg_sb_egg_owned = yes any_character_artifact = { has_variable = jg_egg_record artifact_owner = root } } } trigger_event = jg_journal.1400 }
+ option = { name = jg_journal.1000.e trigger = { OR = { has_character_flag = jg_mature_practice_pending has_character_modifier = jg_mature_practice_battle has_character_modifier = jg_mature_practice_journey any_character_artifact = { has_variable = jg_beast_mature_record artifact_owner = root } } } trigger_event = jg_journal.1500 }
+ option = { name = jg_journal.1000.f trigger = { any_character_artifact = { has_variable = jg_vault_home } } trigger_event = jg_journal.1600 }
+ option = { name = jgsm_journal_link trigger = { jgsm_member = yes } jgsm_resolve = yes trigger_event = jgsm_ledger.1000 }
+ option = { name = jg72_journal_supplies_link trigger_event = jg_journal.1240 }
+ option = { name = jg_journal.close }
+}
+jg_journal.1100 = { type = character_event theme = learning title = jg_journal.1100.t desc = { first_valid = { triggered_desc = { trigger = { has_trait = cultivation_true_immortal } desc = jg_journal.realm_true_immortal } triggered_desc = { trigger = { has_trait = cultivation_entering_nirvana } desc = jg_journal.realm_entering_nirvana } triggered_desc = { trigger = { has_trait = cultivation_sacred_vessel } desc = jg_journal.realm_sacred_vessel } triggered_desc = { trigger = { has_trait = cultivation_star_shattering } desc = jg_journal.realm_star_shattering } triggered_desc = { trigger = { has_trait = cultivation_integration } desc = jg_journal.realm_integration } triggered_desc = { trigger = { has_trait = cultivation_four_axis } desc = jg_journal.realm_four_axis } triggered_desc = { trigger = { has_trait = cultivation_heavenly_being } desc = jg_journal.realm_heavenly_being } triggered_desc = { trigger = { has_trait = cultivation_nascent_soul } desc = jg_journal.realm_nascent_soul } triggered_desc = { trigger = { has_trait = cultivation_core_formation } desc = jg_journal.realm_core_formation } triggered_desc = { trigger = { has_trait = cultivation_qi_building } desc = jg_journal.realm_qi_building } triggered_desc = { trigger = { has_trait = cultivation_qi_refining } desc = jg_journal.realm_qi_refining } triggered_desc = { trigger = { has_trait = cultivation_qi_gathering } desc = jg_journal.realm_qi_gathering } desc = jg_journal.realm_none } }
+ option = { name = jg_journal.1100.a trigger_event = jg_journal.1110 }
+ option = { name = jg_journal.1100.b trigger_event = jg_journal.1120 }
+ option = { name = jg_journal.back trigger_event = jg_journal.1000 }
+ option = { name = jg_journal.close }
+}
+jg_journal.1110 = { type = character_event theme = learning title = jg_journal.1110.t desc = { first_valid = { triggered_desc = { trigger = { has_trait = crippled_meridians } desc = jg_journal.meridian_crippled } triggered_desc = { trigger = { has_trait = heavenly_meridians } desc = jg_journal.meridian_heavenly } triggered_desc = { trigger = { has_trait = excellent_meridians } desc = jg_journal.meridian_excellent } triggered_desc = { trigger = { has_trait = good_meridians } desc = jg_journal.meridian_good } triggered_desc = { trigger = { has_trait = normal_meridians } desc = jg_journal.meridian_normal } triggered_desc = { trigger = { has_trait = poor_meridians } desc = jg_journal.meridian_poor } desc = jg_journal.meridian_none } }
+ option = { name = jg_journal.back trigger_event = jg_journal.1100 } option = { name = jg_journal.close }
+}
+jg_journal.1120 = { type = character_event theme = learning title = jg_journal.1120.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { has_trait = cultivation_true_immortal } desc = jg_journal.threshold_final }
+   triggered_desc = { trigger = { NOT = { is_cultivator = yes } } desc = jg_journal.progress_mortal }
+   triggered_desc = { trigger = { jg_journal_xp_at_least = { AMOUNT = 100 } } desc = jg_journal.progress_100 }
+   triggered_desc = { trigger = { jg_journal_xp_at_least = { AMOUNT = 75 } } desc = jg_journal.progress_75 }
+   triggered_desc = { trigger = { jg_journal_xp_at_least = { AMOUNT = 50 } } desc = jg_journal.progress_50 }
+   triggered_desc = { trigger = { jg_journal_xp_at_least = { AMOUNT = 25 } } desc = jg_journal.progress_25 }
+   desc = jg_journal.progress_0
+  }
+  first_valid = { triggered_desc = { trigger = { jg_batch11_can_advance = yes } desc = jg_journal.progress_path_ready } desc = jg_journal.progress_path_blocked }
+  first_valid = { triggered_desc = { trigger = { jg_batch13_conduct_ready = yes } desc = jg_journal.progress_conduct_ready } desc = jg_journal.progress_conduct_blocked }
+  desc = jg_journal.progress_note
+ }
+ option = { name = jg_journal.back trigger_event = jg_journal.1100 } option = { name = jg_journal.close }
+}
+jg_journal.1200 = { type = character_event theme = realm title = jg_journal.1200.t
+ immediate = { if = { limit = { jg18_valid_master = yes } var:jg18_master = { save_scope_as = jg_journal_master } } if = { limit = { jg18_valid_patron = yes } var:jg18_patron = { save_scope_as = jg_journal_patron } } }
+ desc = { desc = jg_journal.sect_identity first_valid = { triggered_desc = { trigger = { has_variable = jg18_standing jg18_valid_master = yes jg18_valid_patron = yes } desc = jg_journal.sect_full } triggered_desc = { trigger = { has_variable = jg18_standing jg18_valid_master = yes } desc = jg_journal.sect_master } triggered_desc = { trigger = { has_variable = jg18_standing jg18_valid_patron = yes } desc = jg_journal.sect_patron } triggered_desc = { trigger = { has_variable = jg18_standing } desc = jg_journal.sect_standing } desc = jg_journal.sect_unrecorded } }
+ option = { name = jg_journal.1200.a trigger = { has_trait = sect_disciple } trigger_event = jg_journal.1210 }
+ option = { name = jg_journal.1200.b trigger = { jg18_valid_patron = yes } trigger_event = jg_journal.1220 }
+ option = { name = jg_journal.back trigger_event = jg_journal.1000 } option = { name = jg_journal.close }
+}
+jg_journal.1220 = { type = character_event theme = learning title = jg_journal.1220.t
+ immediate = { jgsm_resolve = yes if = { limit = { jgsm_anchor_current = yes } var:jgsm_anchor = { save_scope_as = jg72_journal_house } } }
+ desc = { first_valid = {
+  triggered_desc = { trigger = { jgsm_anchor_current = yes } desc = jg72_journal_medicines }
+  desc = jg72_journal_no_stores
+ } }
+ option = { name = jg_journal.1220.a trigger_event = jg_journal.1230 }
+ option = { name = jg72_journal_supplies_link trigger_event = jg_journal.1240 }
+ option = { name = jg_journal.back trigger_event = jg_journal.1200 } option = { name = jg_journal.close }
+}
+
+jg_journal.1210 = { type = character_event theme = learning title = jg_journal.1210.t
+ immediate = { jgsm_sync_member = yes }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { OR = { has_character_flag = jg_sb_inner has_character_flag = jg_sb_true } OR = { NOT = { exists = var:jg_sb_rank_faith } NOT = { faith = var:jg_sb_rank_faith } } } desc = jg_journal.rank_stale }
+   triggered_desc = { trigger = { has_character_flag = jg_sb_true exists = var:jg_sb_rank_faith faith = var:jg_sb_rank_faith } desc = jg_journal.rank_true }
+   triggered_desc = { trigger = { has_character_flag = jg_sb_inner exists = var:jg_sb_rank_faith faith = var:jg_sb_rank_faith } desc = jg_journal.rank_inner }
+   triggered_desc = { trigger = { NOT = { is_cultivator = yes } } desc = jg_journal.rank_servant }
+   desc = jg_journal.rank_outer
+  }
+  desc = jg_journal.rank_requirements
+  triggered_desc = { trigger = { has_character_flag = jg_exam_recent } desc = jg_journal.rank_recent }
+ }
+ option = { name = jg_journal.back trigger_event = jg_journal.1200 } option = { name = jg_journal.close }
+}
+jg_journal.1300 = { type = character_event theme = learning title = jg_journal.1300.t
+ desc = { first_valid = { triggered_desc = { trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond has_variable = jg_sb_species var:jg_sb_species = 1 jg_beast_mature_ready = yes } desc = jg_journal.beast_tortoise_ready } triggered_desc = { trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond has_variable = jg_sb_species var:jg_sb_species = 2 jg_beast_mature_ready = yes } desc = jg_journal.beast_dragon_ready } triggered_desc = { trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond has_variable = jg_sb_species var:jg_sb_species = 3 jg_beast_mature_ready = yes } desc = jg_journal.beast_crane_ready } triggered_desc = { trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond has_variable = jg_sb_species var:jg_sb_species = 1 } desc = jg_journal.beast_tortoise } triggered_desc = { trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond has_variable = jg_sb_species var:jg_sb_species = 2 } desc = jg_journal.beast_dragon } triggered_desc = { trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond has_variable = jg_sb_species var:jg_sb_species = 3 } desc = jg_journal.beast_crane } triggered_desc = { trigger = { jg_sb_companion_owned = yes has_variable = jg_sb_bond } desc = jg_journal.beast_generic } desc = jg_journal.beast_none } }
+ option = { name = jg_journal.back trigger_event = jg_journal.1000 } option = { name = jg_journal.close }
+}
+jg_journal.1400 = { type = character_event theme = learning title = jg_journal.1400.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { jg_sb_egg_owned = yes var:jg_sb_egg = { has_variable = jg_egg_incubation_cooldown } } desc = jg_journal.egg_resting }
+  triggered_desc = { trigger = { jg_sb_egg_owned = yes } desc = jg_journal.egg_tracked }
+  triggered_desc = { trigger = { any_character_artifact = { has_variable = jg_egg_record artifact_owner = root } } desc = jg_journal.egg_untracked }
+  desc = jg_journal.egg_none
+ } }
+ option = { name = jg_journal.back trigger_event = jg_journal.1000 } option = { name = jg_journal.close }
+}
+jg_journal.1500 = { type = character_event theme = learning title = jg_journal.1500.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = jg_mature_practice_pending jg_mature_practice_target_ready = yes } desc = jg_journal.mature_pending }
+  triggered_desc = { trigger = { has_character_flag = jg_mature_practice_pending NOT = { jg_mature_practice_target_ready = yes } } desc = jg_journal.mature_interrupted }
+  triggered_desc = { trigger = { has_character_modifier = jg_mature_practice_battle } desc = jg_journal.mature_battle }
+  triggered_desc = { trigger = { has_character_modifier = jg_mature_practice_journey } desc = jg_journal.mature_journey }
+  triggered_desc = { trigger = { has_character_flag = jg_mature_practice_recent } desc = jg_journal.mature_cooldown }
+  triggered_desc = { trigger = { any_character_artifact = { has_variable = jg_beast_mature_record artifact_owner = root } } desc = jg_journal.mature_owned }
+  desc = jg_journal.mature_none
+ } }
+ option = { name = jg_journal.back trigger_event = jg_journal.1000 } option = { name = jg_journal.close }
+}
+
+jg_journal.1230 = { type = character_event theme = learning title = jg_journal.1230.t
+ immediate = { jgsm_resolve = yes }
+ desc = { first_valid = {
+  triggered_desc = { trigger = { jgsm_anchor_current = yes var:jgsm_anchor = { var:jg_shared_talismans >= 1 } } desc = jg_journal.talismans_available }
+  desc = jg_journal.talismans_unavailable
+ } }
+ option = { name = jg_journal.back trigger_event = jg_journal.1220 } option = { name = jg_journal.close }
+}
+
+jg_journal.1600 = { type = character_event theme = realm title = jg_journal.1600.t desc = jg_journal.1600.desc
+ option = { name = jg_journal.back trigger_event = jg_journal.1000 } option = { name = jg_journal.close }
+}
+
+jg_journal.1240 = { type = character_event theme = learning title = jg72_journal_supplies_title
+ immediate = { jgsm_resolve = yes if = { limit = { jgsm_anchor_current = yes } var:jgsm_anchor = { save_scope_as = jg72_journal_house } } }
+ desc = {
+  desc = jg72_journal_grain_explanation
+  first_valid = { triggered_desc = { trigger = { jgsm_anchor_current = yes } desc = jg72_journal_supplies } desc = jg72_journal_no_stores }
+ }
+ option = { name = jg_journal.1200.b trigger_event = jg_journal.1220 }
+ option = { name = jg_journal.back trigger_event = jg_journal.1000 } option = { name = jg_journal.close }
+}

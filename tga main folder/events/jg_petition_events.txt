@@ -1,0 +1,34 @@
+﻿namespace = jg_petition
+jg_petition.1000 = { type = character_event title = jg_petition.1000.t desc = jg_petition.1000.desc theme = realm
+ trigger = { is_alive = yes has_character_flag = jg_petition_head_pending }
+ option = { name = jg_petition.1000.a ai_chance = { base = 40 } trigger = { jg_petition_valid_relief = yes gold >= 50 } add_gold = -50 add_prestige = 25 var:jg_petition_requester = { add_gold = 50 add_opinion = { target = root modifier = jg_petition_head_supported years = 3 } trigger_event = jg_petition.1011 } }
+ option = { name = jg_petition.1000.b ai_chance = { base = 40 } trigger = { jg_petition_valid_relief = yes } add_stress = 10 var:jg_petition_requester = { set_variable = { name = jg_petition_instructor value = root } add_character_flag = { flag = jg_petition_training_pending days = 120 } trigger_event = { id = jg_petition.1010 days = 30 } } }
+ option = { name = jg_petition.1000.c ai_chance = { base = 20 }  }
+ after = { jg_petition_clear_head_effect = yes }
+}
+jg_petition.1010 = { type = character_event title = jg_petition.1010.t desc = jg_petition.1010.desc theme = realm
+ trigger = { is_alive = yes has_character_flag = jg_petition_training_pending }
+ option = { name = jg_petition.1010.a ai_chance = { base = 100 } trigger = { jg18_available = yes is_adult = yes jg18_member = yes is_cultivator = yes has_trait = sect_leader exists = var:jg_petition_instructor var:jg_petition_instructor = { jg18_available = yes jg18_leader_candidate = yes jg18_confederation_leader = yes faith = root.faith } } jg_petition_teach_branch_effect = yes }
+ option = { name = jg_petition.1010.b ai_chance = { base = 100 } trigger = { NOT = { AND = { jg18_available = yes is_adult = yes jg18_member = yes is_cultivator = yes has_trait = sect_leader exists = var:jg_petition_instructor var:jg_petition_instructor = { jg18_available = yes jg18_leader_candidate = yes jg18_confederation_leader = yes faith = root.faith } } } }  }
+ after = { remove_character_flag = jg_petition_training_pending remove_variable = jg_petition_instructor }
+}
+jg_petition.1011 = { type = character_event title = jg_petition.1011.t desc = jg_petition.1011.desc theme = realm
+ trigger = { is_alive = yes }
+ option = { name = jg_petition.1011.a ai_chance = { base = 100 }  }
+}
+jg_petition.1100 = { type = character_event title = jg_petition.1100.t desc = jg_petition.1100.desc theme = realm
+ trigger = { is_alive = yes has_character_flag = jg_petition_head_pending }
+ option = { name = jg_petition.1100.a ai_chance = { base = 75 } trigger = { jg_petition_valid_mediation = yes } var:jg_petition_other = { set_variable = { name = jg_petition_head value = root } set_variable = { name = jg_petition_requester value = root.var:jg_petition_requester } trigger_event = jg_petition.1200 } }
+ option = { name = jg_petition.1100.b ai_chance = { base = 25 } if = { limit = { exists = var:jg_petition_requester } var:jg_petition_requester = { remove_character_flag = jg_petition_mediation_pending } } if = { limit = { exists = var:jg_petition_other } var:jg_petition_other = { remove_character_flag = jg_petition_mediation_pending } } }
+ after = { jg_petition_clear_head_effect = yes }
+}
+jg_petition.1200 = { type = character_event title = jg_petition.1200.t desc = jg_petition.1200.desc theme = realm
+ trigger = { is_alive = yes has_character_flag = jg_petition_mediation_pending }
+ option = { name = jg_petition.1200.a ai_chance = { base = 70 } trigger = { jg_petition_valid_answer = yes } add_stress = 5 add_prestige = 25 add_opinion = { target = var:jg_petition_requester modifier = jg_petition_reconciled years = 3 } add_opinion = { target = var:jg_petition_head modifier = jg_petition_head_supported years = 3 } var:jg_petition_requester = { add_stress = 5 add_prestige = 25 add_opinion = { target = root modifier = jg_petition_reconciled years = 3 } add_opinion = { target = root.var:jg_petition_head modifier = jg_petition_head_supported years = 3 } trigger_event = jg_petition.1300 } var:jg_petition_head = { add_stress = 5 add_prestige = 50 } }
+ option = { name = jg_petition.1200.b ai_chance = { base = 30 }  }
+ after = { jg_petition_clear_mediation_effect = yes }
+}
+jg_petition.1300 = { type = character_event title = jg_petition.1300.t desc = jg_petition.1300.desc theme = realm
+ trigger = { is_alive = yes }
+ option = { name = jg_petition.1300.a ai_chance = { base = 100 }  }
+}

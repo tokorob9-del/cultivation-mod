@@ -1,0 +1,258 @@
+namespace = jgasc_cultivation_mentor_event
+
+# ========================================================
+# 1. СОБЫТИЕ: ПРОБУЖДЕНИЕ ДУХОВНЫХ КОРНЕЙ ПОДОПЕЧНОГО
+# ========================================================
+jgasc_cultivation_mentor_event.001 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+	title = jgasc_cultivation_mentor_event.001.t
+	desc = jgasc_cultivation_mentor_event.001.desc
+
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = meditation
+	}
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	override_background = { reference = fp3_cave }
+
+	immediate = {
+		# Гарантируем наличие скрытого потенциала у подопечного
+		scope:recipient = {
+			if = {
+				limit = { NOT = { has_variable = spiritual_roots_potential } }
+				jgasc_cultivation_init_spiritual_roots_on_game_start_effect = yes
+			}
+		}
+	}
+
+	# Вариант А: Естественное пробуждение корня
+	option = {
+		name = jgasc_cultivation_mentor_event.001.a
+
+		scope:recipient = {
+			if = {
+				limit = { var:spiritual_roots_potential = 5 }
+				add_trait = heavenly_meridians
+			}
+			else_if = {
+				limit = { var:spiritual_roots_potential = 4 }
+				add_trait = excellent_meridians
+			}
+			else_if = {
+				limit = { var:spiritual_roots_potential = 3 }
+				add_trait = good_meridians
+			}
+			else_if = {
+				limit = { var:spiritual_roots_potential = 2 }
+				add_trait = normal_meridians
+			}
+			else = {
+				add_trait = poor_meridians
+			}
+
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 25
+			}
+		}
+	}
+
+	# Вариант Б: Очистить и возвысить Духовный Корень (Core Formation+)
+	option = {
+		name = jgasc_cultivation_mentor_event.001.b
+		trigger = {
+			jgasc_is_core_plus = yes
+			gold >= 75
+		}
+
+		remove_short_term_gold = 75
+		add_stress = 15
+
+		scope:recipient = {
+
+			# Шанс возвышения корня на +1 ранг
+			random_list = {
+				# Успех возвышения
+				50 = {
+					modifier = {
+						add = 15
+						root = { jgasc_is_nascent_plus = yes }
+					}
+					modifier = {
+						add = 20
+						root = { jgasc_is_spirit_plus = yes }
+					}
+					modifier = {
+						add = 15
+						root = { jgasc_is_dao_plus = yes }
+					}
+
+					# Повышаем потенциал на 1
+					if = {
+						limit = { var:spiritual_roots_potential >= 4 }
+						set_variable = { name = spiritual_roots_potential value = 5 }
+						add_trait = heavenly_meridians
+					}
+					else_if = {
+						limit = { var:spiritual_roots_potential = 3 }
+						set_variable = { name = spiritual_roots_potential value = 4 }
+						add_trait = excellent_meridians
+					}
+					else_if = {
+						limit = { var:spiritual_roots_potential = 2 }
+						set_variable = { name = spiritual_roots_potential value = 3 }
+						add_trait = good_meridians
+					}
+					else = {
+						set_variable = { name = spiritual_roots_potential value = 2 }
+						add_trait = normal_meridians
+					}
+				}
+				# Естественное раскрытие без повышения
+				50 = {
+					modifier = {
+						add = -15
+						root = { jgasc_is_nascent_plus = yes }
+					}
+					modifier = {
+						add = -20
+						root = { jgasc_is_spirit_plus = yes }
+					}
+					modifier = {
+						add = -15
+						root = { jgasc_is_dao_plus = yes }
+					}
+					min = 0
+
+					if = {
+						limit = { var:spiritual_roots_potential = 5 }
+						add_trait = heavenly_meridians
+					}
+					else_if = {
+						limit = { var:spiritual_roots_potential = 4 }
+						add_trait = excellent_meridians
+					}
+					else_if = {
+						limit = { var:spiritual_roots_potential = 3 }
+						add_trait = good_meridians
+					}
+					else_if = {
+						limit = { var:spiritual_roots_potential = 2 }
+						add_trait = normal_meridians
+					}
+					else = {
+						add_trait = poor_meridians
+					}
+				}
+			}
+
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 40
+			}
+		}
+	}
+
+	# Вариант В: Великое перерождение костей и меридианов (Spirit Severing+)
+	option = {
+		name = jgasc_cultivation_mentor_event.001.c
+		trigger = {
+			jgasc_is_spirit_plus = yes
+			gold >= 250
+		}
+
+		remove_short_term_gold = 250
+		add_stress = 30
+		add_character_modifier = {
+			modifier = jgasc_focusing_cultivation_modifier
+			years = 1
+		}
+
+		scope:recipient = {
+
+			random_list = {
+				40 = {
+					set_variable = { name = spiritual_roots_potential value = 5 }
+					add_trait = heavenly_meridians
+				}
+				60 = {
+					set_variable = { name = spiritual_roots_potential value = 4 }
+					add_trait = excellent_meridians
+				}
+			}
+
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 75
+			}
+		}
+	}
+}
+
+# ========================================================
+# 2. СОБЫТИЕ: ПОСВЯЩЕНИЕ В ТЕХНИКУ СЕКТЫ
+# ========================================================
+jgasc_cultivation_mentor_event.002 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+	title = jgasc_cultivation_mentor_event.002.t
+	desc = jgasc_cultivation_mentor_event.002.desc
+
+	theme = education
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:recipient
+		animation = bow
+	}
+	override_background = { reference = study }
+
+	# Вариант А: Передать Праведное Дао Небес
+	option = {
+		name = jgasc_cultivation_mentor_event.002.a
+
+		scope:recipient = {
+			add_trait = cultivation_qi_gathering
+			add_trait_xp = {
+				trait = cultivation_qi_gathering
+				value = 10
+			}
+			add_opinion = {
+				target = root
+				modifier = love_opinion
+				opinion = 50
+			}
+		}
+		add_prestige = 25
+	}
+
+	# Вариант Б: Передать Запретное Демоническое Искусство
+	option = {
+		name = jgasc_cultivation_mentor_event.002.b
+
+		scope:recipient = {
+			add_character_flag = demonic_cultivator
+			add_trait = cultivation_qi_gathering
+			add_trait_xp = {
+				trait = cultivation_qi_gathering
+				value = 10
+			}
+			add_opinion = {
+				target = root
+				modifier = love_opinion
+				opinion = 50
+			}
+		}
+		add_dread = 15
+	}
+}

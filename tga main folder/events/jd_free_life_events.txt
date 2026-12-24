@@ -1,0 +1,17 @@
+namespace = jianghu_dynasty
+
+jianghu_dynasty.0001 = {
+	type = character_event
+	title = jianghu_dynasty.0001.t
+	desc = jianghu_dynasty.0001.desc
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	option = {
+		name = jianghu_dynasty.0001.a
+	}
+}

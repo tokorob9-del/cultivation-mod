@@ -1,0 +1,353 @@
+namespace = mcr_revenge
+
+mcr_revenge.0001 = {
+	type = character_event
+	title = mcr_revenge.0001.t
+	desc = mcr_revenge.0001.desc
+	theme = war
+	left_portrait = root
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = scope:mcr_revenge_defender }
+				exists = var:mcr_revenge_defender_target
+			}
+			var:mcr_revenge_defender_target = {
+				save_scope_as = mcr_revenge_defender
+			}
+		}
+	}
+
+	option = {
+		name = mcr_revenge.0001.a # Throw him in chains.
+		trigger = { exists = scope:mcr_revenge_defender }
+		mcr_event_revenge_chains_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0001.b # Let shame be his prison.
+		trigger = { exists = scope:mcr_revenge_defender }
+		mcr_event_revenge_shame_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0001.d # Let the law pass sentence.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			OR = {
+				has_trait = just
+				has_trait = diligent
+			}
+		}
+		mcr_event_revenge_law_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0001.e # Deliver him to God's judgment.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			has_trait = zealous
+		}
+		mcr_event_revenge_god_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0001.f # Break him before them all.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			has_trait = wrathful
+		}
+		mcr_event_revenge_break_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0001.g # Enough blood has been spilled.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			OR = {
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+		}
+		mcr_event_revenge_mercy_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0001.c # Blood for blood.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			OR = {
+				has_trait = vengeful
+				has_trait = sadistic
+			}
+		}
+		set_variable = {
+			name = mcr_revenge_defender_target
+			value = scope:mcr_revenge_defender
+		}
+		trigger_event = {
+			id = mcr_revenge.0002
+		}
+	}
+
+	option = {
+		name = mcr_revenge.0001.h # The moment has passed.
+		trigger = {
+			NOT = { exists = scope:mcr_revenge_defender }
+		}
+		remove_variable = mcr_revenge_defender_target
+	}
+}
+
+mcr_revenge.0002 = {
+	type = character_event
+	title = mcr_revenge.0002.t
+	desc = mcr_revenge.0002.desc
+	theme = war
+	left_portrait = root
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { exists = scope:mcr_revenge_defender }
+				exists = var:mcr_revenge_defender_target
+			}
+			var:mcr_revenge_defender_target = {
+				save_scope_as = mcr_revenge_defender
+			}
+		}
+	}
+
+	option = {
+		name = mcr_revenge.0002.a # Himself.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			scope:mcr_revenge_defender = { is_alive = yes }
+		}
+		scope:mcr_revenge_defender = {
+			save_scope_as = mcr_blood_target
+		}
+		mcr_event_wound_and_imprison_blood_target_effect = yes
+		mcr_event_revenge_blood_common_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0002.b # His spouse.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			scope:mcr_revenge_defender = {
+				any_spouse = { is_alive = yes }
+			}
+		}
+		scope:mcr_revenge_defender = {
+			random_spouse = {
+				limit = { is_alive = yes }
+				save_scope_as = mcr_blood_target
+			}
+		}
+		mcr_event_wound_and_imprison_blood_target_effect = yes
+		mcr_event_revenge_blood_common_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0002.c # His adult child.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			scope:mcr_revenge_defender = {
+				any_child = {
+					is_alive = yes
+					is_adult = yes
+				}
+			}
+		}
+		scope:mcr_revenge_defender = {
+			random_child = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+				}
+				save_scope_as = mcr_blood_target
+			}
+		}
+		mcr_event_wound_and_imprison_blood_target_effect = yes
+		mcr_event_revenge_blood_common_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0002.e # His closest adult blood.
+		trigger = {
+			exists = scope:mcr_revenge_defender
+			scope:mcr_revenge_defender = {
+				any_close_family_member = {
+					is_alive = yes
+					is_adult = yes
+					NOT = { this = root }
+					NOT = { this = scope:mcr_revenge_defender }
+				}
+			}
+		}
+		scope:mcr_revenge_defender = {
+			random_close_family_member = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					NOT = { this = root }
+					NOT = { this = scope:mcr_revenge_defender }
+				}
+				save_scope_as = mcr_blood_target
+			}
+		}
+		mcr_event_wound_and_imprison_blood_target_effect = yes
+		mcr_event_revenge_blood_common_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0002.d # No. Shame is enough.
+		trigger = { exists = scope:mcr_revenge_defender }
+		mcr_event_revenge_shame_effect = yes
+		remove_variable = mcr_revenge_defender_target
+	}
+
+	option = {
+		name = mcr_revenge.0002.f # The blood has gone cold.
+		trigger = {
+			NOT = { exists = scope:mcr_revenge_defender }
+		}
+		remove_variable = mcr_revenge_defender_target
+	}
+}
+
+
+mcr_revenge.0100 = {
+	type = character_event
+	title = mcr_revenge.0100.t
+	desc = mcr_revenge.0100.desc
+	theme = war
+	left_portrait = root
+
+	immediate = {
+		remove_character_flag = mcr_private_revenge_war_call_kin
+
+		if = {
+			limit = {
+				NOT = { exists = scope:mcr_revenge_defender }
+				exists = var:mcr_blood_call_defender
+			}
+			var:mcr_blood_call_defender = {
+				save_scope_as = mcr_revenge_defender
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { exists = scope:mcr_revenge_war }
+				exists = var:mcr_blood_call_war
+			}
+			var:mcr_blood_call_war = {
+				save_scope_as = mcr_revenge_war
+			}
+		}
+
+		mcr_event_save_revenge_victim_scope_effect = yes
+	}
+
+	option = {
+		name = mcr_revenge.0100.a # Send the blood-stained letters.
+		trigger = {
+			exists = scope:mcr_revenge_war
+			exists = scope:mcr_revenge_defender
+		}
+		mcr_invite_revenge_blood_kin_effect = yes
+		mcr_clear_blood_call_variables_effect = yes
+	}
+
+	option = {
+		name = mcr_revenge.0100.b # Send word only to the nearest blood.
+		trigger = {
+			exists = scope:mcr_revenge_war
+			exists = scope:mcr_revenge_defender
+		}
+		mcr_invite_one_revenge_blood_kin_effect = yes
+		mcr_clear_blood_call_variables_effect = yes
+	}
+
+	option = {
+		name = mcr_revenge.0100.c # This vengeance is mine alone.
+		mcr_clear_blood_call_variables_effect = yes
+	}
+}
+
+mcr_revenge.0101 = {
+	type = character_event
+	title = mcr_revenge.0101.t
+	desc = mcr_revenge.0101.desc
+	theme = war
+	left_portrait = root
+	#right_portrait omitted; inviter is stored as variable
+
+	option = {
+		name = mcr_revenge.0101.a # I will answer the call.
+		trigger = {
+			exists = var:mcr_blood_call_war
+			exists = var:mcr_blood_call_attacker
+			exists = var:mcr_blood_call_defender
+			NOT = { is_at_war_with = var:mcr_blood_call_defender }
+		}
+		mcr_blood_kin_join_war_from_variables_effect = yes
+		mcr_clear_blood_call_variables_effect = yes
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 35
+				OR = {
+					has_trait = vengeful
+					has_trait = wrathful
+					has_trait = just
+					has_trait = brave
+				}
+			}
+			modifier = {
+				add = -35
+				OR = {
+					has_trait = forgiving
+					has_trait = compassionate
+					has_trait = craven
+				}
+			}
+			modifier = {
+				add = 25
+				has_opinion = {
+					target = var:mcr_blood_call_defender
+					value <= -25
+				}
+			}
+			modifier = {
+				add = -25
+				has_opinion = {
+					target = var:mcr_blood_call_defender
+					value >= 25
+				}
+			}
+		}
+	}
+
+	option = {
+		name = mcr_revenge.0101.b # I will not bleed for the dead.
+		mcr_blood_kin_refuse_from_variables_effect = yes
+		mcr_clear_blood_call_variables_effect = yes
+		ai_chance = {
+			base = 50
+		}
+	}
+}

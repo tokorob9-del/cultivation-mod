@@ -1,0 +1,230 @@
+namespace = jgasc_cultivation_scroll_event
+
+# ----------------------------------------------------
+# ПОИСК СВИТКА ТЕХНИКИ КУЛЬТИВАЦИИ
+# ----------------------------------------------------
+jgasc_cultivation_scroll_event.001 = {
+	type = character_event
+	content_source = jgasc_dlc_xianxia
+	title = jgasc_cultivation_scroll_event.001.t
+	desc = jgasc_cultivation_scroll_event.001.desc
+
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	override_background = { reference = study }
+
+	immediate = {
+		remove_character_modifier = jgasc_searching_for_technique_scroll
+		# Определение необходимого тира техники с учетом уже имеющихся свитков
+		if = {
+			limit = { jgasc_is_dao_seeking_cultivator = yes }
+			set_variable = { name = target_technique_tier value = 4 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					jgasc_is_spirit_severing_cultivator = yes
+					AND = {
+						jgasc_is_nascent_soul_cultivator = yes
+						jgasc_has_technique_tier_3 = yes
+					}
+				}
+			}
+			set_variable = { name = target_technique_tier value = 4 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					jgasc_is_nascent_soul_cultivator = yes
+					AND = {
+						jgasc_is_core_formation_cultivator = yes
+						jgasc_has_technique_tier_2 = yes
+					}
+				}
+			}
+			set_variable = { name = target_technique_tier value = 3 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					jgasc_is_core_formation_cultivator = yes
+					jgasc_is_foundation_establishment_cultivator = yes
+				}
+			}
+			set_variable = { name = target_technique_tier value = 2 }
+		}
+		else = {
+			set_variable = { name = target_technique_tier value = 1 }
+		}
+	}
+
+	# Вариант А: Искать Праведный Свиток
+	option = {
+		name = jgasc_cultivation_scroll_event.001.a
+
+		# Шанс зависит от тира
+		if = {
+			limit = { var:target_technique_tier = 1 }
+			random_list = {
+				70 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_righteous_1_effect = { OWNER = root }
+					}
+				}
+				30 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 10
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:target_technique_tier = 2 }
+			random_list = {
+				50 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_righteous_2_effect = { OWNER = root }
+					}
+				}
+				50 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 15
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:target_technique_tier = 3 }
+			random_list = {
+				30 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_righteous_3_effect = { OWNER = root }
+					}
+				}
+				70 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 20
+					}
+				}
+			}
+		}
+		else = {
+			random_list = {
+				15 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_righteous_4_effect = { OWNER = root }
+					}
+				}
+				85 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 25
+					}
+				}
+			}
+		}
+		remove_variable = target_technique_tier
+	}
+
+	# Вариант Б: Искать Запретный Демонический Свиток
+	option = {
+		name = jgasc_cultivation_scroll_event.001.b
+		add_piety = -50
+		add_dread = 10
+
+		if = {
+			limit = { var:target_technique_tier = 1 }
+			random_list = {
+				80 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_demonic_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_demonic_1_effect = { OWNER = root }
+					}
+				}
+				20 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 15
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:target_technique_tier = 2 }
+			random_list = {
+				60 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_demonic_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_demonic_2_effect = { OWNER = root }
+					}
+				}
+				40 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 20
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:target_technique_tier = 3 }
+			random_list = {
+				40 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_demonic_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_demonic_3_effect = { OWNER = root }
+					}
+				}
+				60 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 25
+					}
+				}
+			}
+		}
+		else = {
+			random_list = {
+				20 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_found_demonic_scroll_toast_t
+						left_icon = root
+						jgasc_create_technique_scroll_demonic_4_effect = { OWNER = root }
+					}
+				}
+				80 = {
+					send_interface_toast = {
+						title = jgasc_cultivation_scroll_search_failed_toast_t
+						left_icon = root
+						add_stress = 30
+					}
+				}
+			}
+		}
+		remove_variable = target_technique_tier
+	}
+}

@@ -1,0 +1,72 @@
+﻿namespace = jg_exchange
+jg_exchange.1000 = {
+ type = character_event title = jg_exchange.1000.t desc = jg_exchange.1000.desc theme = martial
+ trigger = { is_alive = yes exists = var:jg_exchange_partner var:jg_exchange_partner = { is_alive = yes } }
+ immediate = { var:jg_exchange_partner = { save_scope_as = jg_partner } }
+ option = {
+  name = jg_exchange.1000.a ai_chance = { base = 70 }
+  scope:jg_partner = { trigger_event = jg_exchange.1010 }
+ }
+ option = {
+  name = jg_exchange.1000.b ai_chance = { base = 30 }
+  scope:jg_partner = { trigger_event = jg_exchange.1090 }
+  jg_exchange_clear_pair_effect = yes
+ }
+}
+jg_exchange.1010 = {
+ type = character_event title = jg_exchange.1010.t desc = jg_exchange.1010.desc theme = martial
+ trigger = { jg18_available = yes exists = var:jg_exchange_partner var:jg_exchange_partner = { jg18_available = yes } }
+ immediate = { var:jg_exchange_partner = { save_scope_as = jg_partner } }
+ option = {
+  name = jg_exchange.1010.a
+  random_list = {
+   50 = {
+    modifier = { factor = 4 xianxia_cultivator_duel_strength > scope:jg_partner.xianxia_cultivator_duel_strength }
+    add_prestige = 50 add_cultivation_lifestyle_xp = 50
+    scope:jg_partner = { add_cultivation_lifestyle_xp = 75 add_opinion = { target = root modifier = jg_exchange_respect years = 5 } trigger_event = jg_exchange.1030 }
+    trigger_event = jg_exchange.1020
+   }
+   50 = {
+    modifier = { factor = 4 scope:jg_partner = { xianxia_cultivator_duel_strength > root.xianxia_cultivator_duel_strength } }
+    add_cultivation_lifestyle_xp = 75
+    scope:jg_partner = { add_prestige = 50 add_cultivation_lifestyle_xp = 50 trigger_event = jg_exchange.1020 }
+    add_opinion = { target = scope:jg_partner modifier = jg_exchange_respect years = 5 }
+    trigger_event = jg_exchange.1030
+   }
+  }
+ }
+ option = {
+  name = jg_exchange.1010.b
+  add_cultivation_lifestyle_xp = 50
+  scope:jg_partner = { add_cultivation_lifestyle_xp = 50 add_opinion = { target = root modifier = jg_exchange_shared_teaching years = 5 } }
+  add_opinion = { target = scope:jg_partner modifier = jg_exchange_shared_teaching years = 5 }
+  if = { limit = { learning > scope:jg_partner.learning } scope:jg_partner = { add_cultivation_lifestyle_xp = 25 } }
+  else_if = { limit = { learning < scope:jg_partner.learning } add_cultivation_lifestyle_xp = 25 }
+  trigger_event = jg_exchange.1040
+ }
+ option = {
+  name = jg_exchange.1010.c
+  add_stress = -5 scope:jg_partner = { add_stress = -5 }
+  jg_exchange_clear_pair_effect = yes
+ }
+}
+jg_exchange.1020 = {
+ type = character_event title = jg_exchange.1020.t desc = jg_exchange.1020.desc theme = martial
+ option = { name = jg_exchange.1020.a }
+ after = { jg_exchange_clear_effect = yes }
+}
+jg_exchange.1030 = {
+ type = character_event title = jg_exchange.1030.t desc = jg_exchange.1030.desc theme = martial
+ option = { name = jg_exchange.1030.a }
+ after = { jg_exchange_clear_effect = yes }
+}
+jg_exchange.1040 = {
+ type = character_event title = jg_exchange.1040.t desc = jg_exchange.1040.desc theme = learning
+ option = { name = jg_exchange.1040.a }
+ after = { jg_exchange_clear_pair_effect = yes }
+}
+jg_exchange.1090 = {
+ type = character_event title = jg_exchange.1090.t desc = jg_exchange.1090.desc theme = realm
+ option = { name = jg_exchange.1090.a }
+ after = { jg_exchange_clear_effect = yes }
+}

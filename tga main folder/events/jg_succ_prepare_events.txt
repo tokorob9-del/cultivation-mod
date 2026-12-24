@@ -1,0 +1,20 @@
+namespace = jg_succ_prep
+jg_succ_prep.1000 = { type = character_event theme = realm title = jg_succ_prep.1000.t
+ desc = { first_valid = { triggered_desc = { trigger = { jg_succ_named_valid = yes } desc = jg_succ_prep.1000.desc } desc = jg_succ_prep.1000.invalid } }
+ option = { name = jg_succ_prep.1000.a ai_chance = { base = 90 } trigger = { jg_succ_named_valid = yes gold >= 50 var:jg18_successor = { NOT = { has_character_flag = jg_succ_instruction_pending } } OR = { is_ai = no AND = { gold >= 100 var:jg18_successor = { is_ai = yes } } } }
+  add_gold = -50 add_character_flag = { flag = jg_succ_prepare_cooldown days = 730 }
+  var:jg18_successor = { set_variable = { name = jg_succ_leader value = root } add_character_flag = { flag = jg_succ_instruction_pending days = 90 } trigger_event = { id = jg_succ_prep.1010 days = 30 } }
+ }
+ option = { name = jg_succ_prep.1000.b ai_chance = { base = 10 } }
+}
+jg_succ_prep.1010 = { type = character_event theme = learning title = jg_succ_prep.1010.t trigger = { is_alive = yes has_character_flag = jg_succ_instruction_pending }
+ desc = { first_valid = { triggered_desc = { trigger = { jg_succ_instruction_valid = yes } desc = jg_succ_prep.1010.desc } desc = jg_succ_prep.1010.invalid } }
+ option = { name = jg_succ_prep.1010.a ai_chance = { base = 60 } trigger = { jg_succ_instruction_valid = yes }
+  random_list = { 70 = { add_cultivation_lifestyle_xp = 100 jg18_gain_standing = { AMOUNT = 5 } } 30 = { jg18_training_reward = yes add_stress = 10 } }
+ }
+ option = { name = jg_succ_prep.1010.c ai_chance = { base = 40 } trigger = { jg_succ_instruction_valid = yes } add_character_modifier = { modifier = jg_succ_administrative_training years = 3 } jg18_gain_standing = { AMOUNT = 3 } }
+ option = { name = jg_succ_prep.1010.b trigger = { NOT = { jg_succ_instruction_valid = yes } }
+  if = { limit = { exists = var:jg_succ_leader var:jg_succ_leader = { is_alive = yes } } var:jg_succ_leader = { add_gold = 50 remove_character_flag = jg_succ_prepare_cooldown } }
+ }
+ after = { remove_character_flag = jg_succ_instruction_pending remove_variable = jg_succ_leader }
+}

@@ -1,0 +1,33 @@
+namespace = jg_branch_council
+jg_branch_council.1000 = { type = character_event theme = realm title = jg_branch_council.1000.t desc = jg_branch_council.1000.desc
+ trigger = { is_alive = yes has_character_flag = jg_council_pending }
+ option = { name = jg_branch_council.1000.a trigger = { jg_council_session_valid = yes } ai_chance = { base = 50 }
+  trigger_event = { id = jg_branch_council.1010 days = 30 }
+ }
+ option = { name = jg_branch_council.1000.b trigger = { jg_council_session_valid = yes } ai_chance = { base = 25 }
+  add_stress = 10 var:jg_council_teacher = { add_opinion = { target = root modifier = jg_branch_council_overruled years = 3 } } var:jg_council_alchemist = { add_opinion = { target = root modifier = jg_branch_council_overruled years = 3 } }
+  jg_council_clear = yes
+ }
+ option = { name = jg_branch_council.1000.c trigger = { NOT = { jg_council_session_valid = yes } } ai_chance = { base = 100 }
+  add_gold = 50 jg_council_clear = yes
+ }
+}
+jg_branch_council.1010 = { type = character_event theme = realm title = jg_branch_council.1010.t desc = jg_branch_council.1010.desc
+ trigger = { is_alive = yes has_character_flag = jg_council_pending }
+ option = { name = jg_branch_council.1010.a trigger = { jg_council_session_valid = yes } ai_chance = { base = 35 }
+  jg_council_clear_policy = yes add_character_modifier = { modifier = jg_council_curriculum days = 1095 }
+  var:jg_council_teacher = { add_opinion = { target = root modifier = jg_branch_council_heard years = 3 } }
+  var:jg_council_alchemist = { add_opinion = { target = root modifier = jg_branch_council_overruled years = 3 } }
+ }
+ option = { name = jg_branch_council.1010.b trigger = { jg_council_session_valid = yes var:jg18_headquarters = { OR = { NOT = { has_variable = jg_shared_medicine } var:jg_shared_medicine <= 10 } } } ai_chance = { base = 35 }
+  jg_council_clear_policy = yes add_character_modifier = { modifier = jg_council_medicine days = 1095 }
+  var:jg18_headquarters = { if = { limit = { NOT = { has_variable = jg_shared_medicine } } set_variable = { name = jg_shared_medicine value = 0 } } change_variable = { name = jg_shared_medicine add = 2 } }
+  var:jg_council_alchemist = { add_opinion = { target = root modifier = jg_branch_council_heard years = 3 } }
+  var:jg_council_teacher = { add_opinion = { target = root modifier = jg_branch_council_overruled years = 3 } }
+ }
+ option = { name = jg_branch_council.1010.c trigger = { jg_council_session_valid = yes } ai_chance = { base = 30 }
+  add_stress = 10 var:jg_council_teacher = { add_opinion = { target = root modifier = jg_council_compromise years = 3 } } var:jg_council_alchemist = { add_opinion = { target = root modifier = jg_council_compromise years = 3 } }
+ }
+ option = { name = jg_branch_council.1010.d trigger = { NOT = { jg_council_session_valid = yes } } ai_chance = { base = 100 } add_gold = 50 }
+ after = { jg_council_clear = yes }
+}

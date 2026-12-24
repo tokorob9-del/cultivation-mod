@@ -1,0 +1,37 @@
+﻿namespace = jg_contract
+jg_contract.1000 = { type = character_event title = jg_contract.1000.t desc = jg_contract.1000.desc theme = travel
+ trigger = { jg18_available = yes }
+ option = { name = jg_contract.1000.a remove_character_flag = jg_contract_cautious add_character_flag = { flag = jg_contract_active days = 180 } trigger_event = { id = jg_contract.1010 days = 30 } }
+ option = { name = jg_contract.1000.b trigger = { gold >= 10 } add_gold = -10 add_character_flag = { flag = jg_contract_cautious days = 180 } add_character_flag = { flag = jg_contract_active days = 180 } trigger_event = { id = jg_contract.1010 days = 30 } }
+ option = { name = jg_contract.1000.c  }
+}
+jg_contract.1010 = { type = character_event title = jg_contract.1010.t desc = jg_contract.1010.desc theme = travel
+ trigger = { jg18_available = yes has_character_flag = jg_contract_active }
+ option = { name = jg_contract.1010.a random_list = { 45 = { modifier = { factor = 2 prowess >= 30 } modifier = { factor = 3 OR = { has_trait = cultivation_nascent_soul has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana has_trait = cultivation_true_immortal } } trigger_event = jg_contract.1020 } 55 = { trigger_event = jg_contract.1030 } } }
+ option = { name = jg_contract.1010.b trigger = { gold >= 15 } add_gold = -15 trigger_event = jg_contract.1020 }
+ option = { name = jg_contract.1010.c trigger = { has_character_flag = jg_contract_cautious } random_list = { 80 = { trigger_event = jg_contract.1020 } 20 = { trigger_event = jg_contract.1030 } } }
+ option = { name = jg_contract.1010.d add_stress = -10 trigger_event = jg_contract.1030 }
+}
+jg_contract.1020 = { type = character_event title = jg_contract.1020.t desc = jg_contract.1020.desc theme = travel
+ trigger = { is_alive = yes }
+ immediate = { remove_character_flag = jg_contract_active remove_character_flag = jg_contract_cautious }
+ option = { name = jg_contract.1020.a add_gold = 40 add_prestige = 25 jg18_gain_standing = { AMOUNT = 5 } add_character_modifier = { modifier = jg_contract_reliable days = 730 } }
+ option = { name = jg_contract.1020.b add_gold = 20 add_piety = 40 jg18_gain_standing = { AMOUNT = 8 } }
+}
+jg_contract.1030 = { type = character_event title = jg_contract.1030.t desc = jg_contract.1030.desc theme = travel
+ trigger = { is_alive = yes }
+ immediate = { remove_character_flag = jg_contract_active remove_character_flag = jg_contract_cautious }
+ option = { name = jg_contract.1030.a trigger = { gold >= 20 } add_gold = -20 add_stress = 10 jg18_gain_standing = { AMOUNT = -2 } }
+ option = { name = jg_contract.1030.b add_prestige = -25 jg18_gain_standing = { AMOUNT = -5 } add_character_modifier = { modifier = jg_contract_unreliable days = 365 } }
+}
+jg_contract.2000 = { type = character_event title = jg_contract.2000.t desc = jg_contract.2000.desc theme = travel
+ trigger = { jg18_available = yes }
+ option = { name = jg_contract.2000.a trigger = { gold >= 25 } add_gold = -25 add_character_flag = { flag = jg_contract_treatment days = 90 } trigger_event = { id = jg_contract.2010 days = 30 } }
+ option = { name = jg_contract.2000.b add_stress = 10 add_character_modifier = { modifier = jg_contract_herb_service days = 90 } add_character_flag = { flag = jg_contract_treatment days = 90 } trigger_event = { id = jg_contract.2010 days = 30 } }
+ option = { name = jg_contract.2000.c  }
+}
+jg_contract.2010 = { type = character_event title = jg_contract.2010.t desc = jg_contract.2010.desc theme = travel
+ trigger = { is_alive = yes has_character_flag = jg_contract_treatment }
+ immediate = { remove_character_flag = jg_contract_treatment }
+ option = { name = jg_contract.2010.a random_list = { 70 = { remove_trait = wounded_1 remove_character_modifier = jg_lineage_qi_strain add_stress = -10 } 30 = { add_character_modifier = { modifier = jg_contract_convalescence days = 180 } } } }
+}

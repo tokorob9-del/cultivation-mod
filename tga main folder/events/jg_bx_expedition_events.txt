@@ -1,0 +1,34 @@
+namespace = jg_bx
+jg_bx.1000 = { type = character_event theme = travel title = jg_bx.1000.t desc = jg_bx.1000.desc
+ option = { name = jg_bx.1000.a trigger = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg_bx_may_claim_egg = yes }
+  add_character_flag = { flag = jg_bx_expedition_cooldown days = 1095 }
+  random_list = {
+   55 = { modifier = { factor = 1.5 prowess >= 20 } modifier = { factor = 1.5 jg_sb_tamer = yes } modifier = { factor = 1.25 jg_sb_spirit_beast_affinity = yes } trigger_event = jg_bx.1010 }
+   45 = { trigger_event = jg_bx.1020 }
+  }
+ }
+ option = { name = jg_bx.1000.c trigger = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg_bx_may_claim_egg = yes jg_sb_tamer = yes gold >= 20 }
+  add_gold = -20 add_character_flag = { flag = jg_bx_expedition_cooldown days = 1095 } add_character_flag = { flag = jg_bx_tamer_preparation days = 90 }
+  trigger_event = { id = jg_bx.1030 days = 30 }
+ }
+ option = { name = jg_bx.1000.b }
+}
+jg_bx.1010 = { type = character_event theme = travel title = jg_bx.1010.t desc = jg_bx.1010.desc
+ option = { name = jg_bx.1010.a trigger = { is_alive = yes jg_bx_may_claim_egg = yes } jg_sb_create_egg = yes if = { limit = { jg_sb_egg_owned = yes } add_prestige = 20 trigger_event = jg_sb_creation.1000 } else = { remove_character_flag = jg_bx_expedition_cooldown trigger_event = jg_sb_creation.1001 } }
+ option = { name = jg_bx.1010.b }
+}
+jg_bx.1020 = { type = character_event theme = travel title = jg_bx.1020.t desc = jg_bx.1020.desc
+ option = { name = jg_bx.1020.a add_stress = 10 if = { limit = { NOT = { has_trait = wounded_1 } NOT = { has_trait = wounded_2 } NOT = { has_trait = wounded_3 } } add_trait = wounded_1 } }
+}
+jg_bx.1030 = { type = character_event theme = travel title = jg_bx.1030.t trigger = { is_alive = yes has_character_flag = jg_bx_tamer_preparation }
+ desc = { first_valid = { triggered_desc = { trigger = { jg_bx_prepared_tamer_ready = yes } desc = jg_bx.1030.desc } desc = jg_bx.1030.invalid } }
+ option = { name = jg_bx.1030.a trigger = { jg_bx_prepared_tamer_ready = yes }
+  random_list = {
+   65 = { modifier = { factor = 1.2 learning >= 20 } modifier = { factor = 1.25 jg_beast_enclosure_access = yes } modifier = { factor = 1.25 jg_sb_spirit_beast_affinity = yes } trigger_event = jg_bx.1010 }
+   35 = { trigger_event = jg_bx.1020 }
+  }
+ }
+ option = { name = jg_bx.1030.b trigger = { jg_bx_prepared_tamer_ready = yes } }
+ option = { name = jg_bx.1030.c trigger = { NOT = { jg_bx_prepared_tamer_ready = yes } } add_gold = 20 remove_character_flag = jg_bx_expedition_cooldown }
+ after = { remove_character_flag = jg_bx_tamer_preparation }
+}

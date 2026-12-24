@@ -1,0 +1,39 @@
+﻿namespace = xianxia_cultivator_battle
+xianxia_cultivator_battle.0001 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = {
+   limit = {
+    is_alive = yes is_cultivator = yes
+    exists = var:xianxia_duel_target
+    var:xianxia_duel_target = { is_alive = yes is_cultivator = yes }
+   }
+   var:xianxia_duel_target = { save_scope_as = xianxia_duel_opponent }
+   random_list = {
+    40 = {
+     modifier = {
+      factor = 3
+      xianxia_cultivator_duel_strength > scope:xianxia_duel_opponent.xianxia_cultivator_duel_strength
+     }
+     xianxia_cultivator_duel_victory_effect = yes
+     scope:xianxia_duel_opponent = { xianxia_cultivator_duel_defeat_effect = yes }
+    }
+    40 = {
+     modifier = {
+      factor = 3
+      scope:xianxia_duel_opponent = { xianxia_cultivator_duel_strength > root.xianxia_cultivator_duel_strength }
+     }
+     xianxia_cultivator_duel_defeat_effect = yes
+     scope:xianxia_duel_opponent = { xianxia_cultivator_duel_victory_effect = yes }
+    }
+    20 = {
+     add_stress = 10
+     scope:xianxia_duel_opponent = { add_stress = 10 }
+    }
+   }
+  }
+  remove_variable = xianxia_duel_target
+ }
+ option = { name = OK }
+}

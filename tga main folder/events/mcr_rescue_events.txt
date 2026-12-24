@@ -1,0 +1,229 @@
+namespace = mcr_rescue
+
+mcr_rescue.0001 = {
+	type = character_event
+	title = mcr_rescue.0001.t
+	desc = mcr_rescue.0001.desc
+	theme = war
+	left_portrait = root
+	right_portrait = scope:mcr_rescue_defender
+
+	immediate = {
+		scope:mcr_rescue_defender = { save_scope_as = mcr_rescue_defender }
+	}
+
+	option = {
+		name = mcr_rescue.0001.b # Free my spouse
+		trigger = {
+			prestige >= mcr_private_rescue_spouse_cost_value
+			scope:mcr_rescue_defender = {
+				OR = {
+					any_prisoner = {
+						OR = {
+							is_spouse_of = root
+							any_former_spouse = { this = root }
+						}
+					}
+					any_consort = {
+						OR = {
+							is_spouse_of = root
+							any_former_spouse = { this = root }
+						}
+					}
+				}
+			}
+		}
+		remove_character_flag = mcr_rescue_choice_all
+		remove_character_flag = mcr_rescue_choice_heir
+		remove_character_flag = mcr_rescue_choice_spouse
+		remove_character_flag = mcr_rescue_choice_child
+		remove_character_flag = mcr_rescue_choice_kin
+		add_character_flag = mcr_private_rescue_active
+		add_character_flag = mcr_rescue_choice_spouse
+		mcr_store_private_rescue_spouse_target_effect = yes
+		mcr_private_rescue_add_spouse_targets_effect = yes
+		mcr_private_rescue_store_restore_spouse_flag_effect = yes
+		custom_tooltip = mcr_private_rescue_choice_spouse_tt
+		add_prestige = {
+			value = mcr_private_rescue_spouse_cost_value
+			multiply = -1
+		}
+		start_war = {
+			casus_belli = mcr_rescue_captives_cb
+			target = scope:mcr_rescue_defender
+		}
+	}
+
+	option = {
+		name = mcr_rescue.0001.a # Free my heir
+		trigger = {
+			prestige >= mcr_private_rescue_heir_cost_value
+			scope:mcr_rescue_defender = {
+				OR = {
+					any_prisoner = {
+						OR = {
+							is_heir_of = root
+							is_primary_heir_of = root
+						}
+					}
+					any_consort = {
+						OR = {
+							is_heir_of = root
+							is_primary_heir_of = root
+						}
+					}
+				}
+			}
+		}
+		remove_character_flag = mcr_rescue_choice_all
+		remove_character_flag = mcr_rescue_choice_heir
+		remove_character_flag = mcr_rescue_choice_spouse
+		remove_character_flag = mcr_rescue_choice_child
+		remove_character_flag = mcr_rescue_choice_kin
+		add_character_flag = mcr_private_rescue_active
+		add_character_flag = mcr_rescue_choice_heir
+		mcr_store_private_rescue_heir_target_effect = yes
+		mcr_private_rescue_add_heir_targets_effect = yes
+		mcr_private_rescue_store_restore_heir_flag_effect = yes
+		custom_tooltip = mcr_private_rescue_choice_heir_tt
+		add_prestige = {
+			value = mcr_private_rescue_heir_cost_value
+			multiply = -1
+		}
+		start_war = {
+			casus_belli = mcr_rescue_captives_cb
+			target = scope:mcr_rescue_defender
+		}
+	}
+
+	option = {
+		name = mcr_rescue.0001.c # Free my children
+		trigger = {
+			prestige >= mcr_private_rescue_children_cost_value
+			scope:mcr_rescue_defender = {
+				OR = {
+					any_prisoner = { is_child_of = root }
+					any_consort = { is_child_of = root }
+				}
+			}
+		}
+		remove_character_flag = mcr_rescue_choice_all
+		remove_character_flag = mcr_rescue_choice_heir
+		remove_character_flag = mcr_rescue_choice_spouse
+		remove_character_flag = mcr_rescue_choice_child
+		remove_character_flag = mcr_rescue_choice_kin
+		add_character_flag = mcr_private_rescue_active
+		add_character_flag = mcr_rescue_choice_child
+		mcr_private_rescue_add_child_targets_effect = yes
+		mcr_private_rescue_store_restore_children_flag_effect = yes
+		custom_tooltip = mcr_private_rescue_choice_child_tt
+		add_prestige = {
+			value = mcr_private_rescue_children_cost_value
+			multiply = -1
+		}
+		start_war = {
+			casus_belli = mcr_rescue_captives_cb
+			target = scope:mcr_rescue_defender
+		}
+	}
+
+	option = {
+		name = mcr_rescue.0001.d # Free my kin
+		trigger = {
+			prestige >= mcr_private_rescue_kin_cost_value
+			scope:mcr_rescue_defender = {
+				OR = {
+					any_prisoner = {
+						OR = {
+							is_heir_of = root
+							is_primary_heir_of = root
+							is_child_of = root
+							is_spouse_of = root
+							any_former_spouse = { this = root }
+							is_close_or_extended_family_of = root
+							mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+						}
+					}
+					any_consort = {
+						OR = {
+							is_heir_of = root
+							is_primary_heir_of = root
+							is_child_of = root
+							is_spouse_of = root
+							any_former_spouse = { this = root }
+							is_close_or_extended_family_of = root
+							mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+						}
+					}
+				}
+			}
+		}
+		remove_character_flag = mcr_rescue_choice_all
+		remove_character_flag = mcr_rescue_choice_heir
+		remove_character_flag = mcr_rescue_choice_spouse
+		remove_character_flag = mcr_rescue_choice_child
+		remove_character_flag = mcr_rescue_choice_kin
+		add_character_flag = mcr_private_rescue_active
+		add_character_flag = mcr_rescue_choice_kin
+		mcr_private_rescue_add_kin_targets_effect = yes
+		mcr_private_rescue_store_restore_kin_flag_effect = yes
+		custom_tooltip = mcr_private_rescue_choice_kin_tt
+		add_prestige = {
+			value = mcr_private_rescue_kin_cost_value
+			multiply = -1
+		}
+		start_war = {
+			casus_belli = mcr_rescue_captives_cb
+			target = scope:mcr_rescue_defender
+		}
+	}
+
+	option = {
+		name = mcr_rescue.0001.f # Not now
+		remove_character_flag = mcr_rescue_choice_all
+		remove_character_flag = mcr_rescue_choice_heir
+		remove_character_flag = mcr_rescue_choice_spouse
+		remove_character_flag = mcr_rescue_choice_child
+		remove_character_flag = mcr_rescue_choice_kin
+		remove_character_flag = mcr_private_rescue_active
+		remove_variable = mcr_private_rescue_single_target
+	}
+}
+
+
+
+mcr_rescue.0002 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { exists = var:mcr_private_rescue_jailor_to_restore }
+			var:mcr_private_rescue_jailor_to_restore = {
+				save_scope_as = mcr_rescue_restore_jailor
+			}
+		}
+
+		mcr_restore_all_flagged_private_rescue_targets_effect = yes
+	}
+
+	option = {
+		name = mcr_rescue.0002.a
+
+		random_owned_story = {
+			limit = { story_type = mcr_rescue_war_story }
+			end_story = yes
+		}
+
+		mcr_clear_private_rescue_restore_flags_effect = yes
+		remove_character_flag = mcr_private_rescue_active
+		remove_character_flag = mcr_rescue_choice_all
+		remove_character_flag = mcr_rescue_choice_heir
+		remove_character_flag = mcr_rescue_choice_spouse
+		remove_character_flag = mcr_rescue_choice_child
+		remove_character_flag = mcr_rescue_choice_kin
+		remove_variable = mcr_private_rescue_single_target
+		remove_variable = mcr_private_rescue_jailor_to_restore
+		remove_variable = mcr_restore_after_rescue
+	}
+}
