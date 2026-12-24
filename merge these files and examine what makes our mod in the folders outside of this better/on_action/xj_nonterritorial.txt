@@ -1,0 +1,493 @@
+﻿on_explicit_claim_gain = { on_actions = { xj_decline_sacred_claim } }
+xj_decline_sacred_claim = {
+ trigger = { scope:title ?= { tier >= tier_empire } }
+ effect = { xj_cancel_sacred_claim = yes }
+}
+on_war_started = { on_actions = { xj_stop_sacred_war } }
+on_war_transferred = { on_actions = { xj_stop_sacred_war } }
+on_join_war_as_secondary = { on_actions = { xj_stop_sacred_war } }
+xj_stop_sacred_war = {
+ trigger = { exists = scope:war }
+ # CK3 1.21.2 still uses the war and its CB after each join/transfer/start hook.
+ # Queue on a living party. Never invalidate the object in these callbacks.
+ effect = {
+  scope:war ?= {
+   xjw_queue_review = yes
+  }
+ }
+}
+on_army_monthly = { on_actions = { xj_check_wargoals } }
+xj_check_wargoals = {
+ trigger = { is_at_war = yes NOT = { has_character_flag = xj_recent_wargoal_review } }
+ effect = { add_character_flag = { flag = xj_recent_wargoal_review days = 20 } xj_guard_titles = yes }
+}
+on_game_start_after_lobby = { on_actions = { xj_clear_sky_deeds } }
+yearly_global_pulse = { on_actions = { xj_audit_sky_wars } }
+xj_audit_sky_wars = {
+ effect = {
+  title:e_xj_guo_branch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_change.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_cinnabar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_clear.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_cold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_collect.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_dark.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_dawn.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_deep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_earth.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_embers.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_exile.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_fire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_flame.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_flash.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_flower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_freegold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_frost.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_gold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_hidden.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_jade.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_keep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_lower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_merge.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_metal.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_moon.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_mountain.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_mystic.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_omen.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_paradox.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_purple.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_rainbow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_real.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_reform.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_return.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_shadow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_sky.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_soil.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_solar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_sprout.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_sun.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_thunder.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_truefire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_twin.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_upper.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_vault.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_verdant.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_vitalfire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_warden.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_water.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_waterkan.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_weak.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_witch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_wood.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_wrath.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_guo_wutu.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_branch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_change.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_cinnabar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_clear.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_cold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_collect.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_dark.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_dawn.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_dawn2.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_deep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_earth.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_embers.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_exile.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_fire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_flame.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_flash.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_flower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_freegold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_frost.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_gold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_hidden.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_jade.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_keep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_lower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_merge.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_metal.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_moon.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_mountain.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_mystic.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_omen.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_paradox.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_purple.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_rainbow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_real.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_reform.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_return.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_shadow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_sky.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_soil.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_solar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_sprout.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_sun.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_thunder.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_truefire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_twin.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_upper.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_vault.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_verdant.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_vitalfire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_warden.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_water.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_waterkan.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_weak.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_witch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_wood.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_wrath.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_run_wutu.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_branch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_change.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_cinnabar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_clear.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_cold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_collect.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_dark.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_dawn.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_deep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_earth.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_embers.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_exile.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_fire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_flame.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_flash.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_flower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_freegold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_frost.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_gold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_hidden.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_jade.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_keep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_lower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_merge.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_metal.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_moon.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_mountain.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_mystic.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_omen.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_paradox.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_purple.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_rainbow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_real.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_reform.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_return.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_shadow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_sky.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_soil.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_solar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_sprout.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_sun.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_thunder.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_truefire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_twin.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_upper.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_vault.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_verdant.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_vitalfire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_warden.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_water.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_waterkan.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_weak.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_witch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_wood.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_wrath.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_yu_wutu.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_branch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_change.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_cinnabar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_clear.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_cold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_dark.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_dawn.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_deep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_earth.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_embers.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_exile.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_fire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_flame.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_flash.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_flower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_freegold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_frost.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_gold.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_jade.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_keep.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_lower.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_merge.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_metal.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_moon.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_mountain.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_mystic.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_omen.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_paradox.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_purple.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_rainbow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_real.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_reform.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_return.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_shadow.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_sky.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_soil.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_solar.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_sprout.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_sun.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_thunder.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_truefire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_twin.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_upper.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_verdant.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_vitalfire.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_warden.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_water.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_waterkan.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_weak.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_witch.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_wood.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_wrath.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_tai_wutu.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_cave_beiyao.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_cave_taiyi.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_cave_xiyan.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_cave_xuanan.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_cave_yangmi.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:e_xj_cave_zhencui.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_cave_nether.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+  title:h_xj_cave_weidi.holder ?= { if = { limit = { is_at_war = yes } xj_guard_titles = yes } }
+ }
+}
+xj_clear_sky_deeds = {
+ effect = {
+  title:e_xj_guo_branch = { every_claimant = { remove_claim = title:e_xj_guo_branch } }
+  title:e_xj_guo_change = { every_claimant = { remove_claim = title:e_xj_guo_change } }
+  title:e_xj_guo_cinnabar = { every_claimant = { remove_claim = title:e_xj_guo_cinnabar } }
+  title:e_xj_guo_clear = { every_claimant = { remove_claim = title:e_xj_guo_clear } }
+  title:e_xj_guo_cold = { every_claimant = { remove_claim = title:e_xj_guo_cold } }
+  title:e_xj_guo_collect = { every_claimant = { remove_claim = title:e_xj_guo_collect } }
+  title:e_xj_guo_dark = { every_claimant = { remove_claim = title:e_xj_guo_dark } }
+  title:e_xj_guo_dawn = { every_claimant = { remove_claim = title:e_xj_guo_dawn } }
+  title:e_xj_guo_deep = { every_claimant = { remove_claim = title:e_xj_guo_deep } }
+  title:e_xj_guo_earth = { every_claimant = { remove_claim = title:e_xj_guo_earth } }
+  title:e_xj_guo_embers = { every_claimant = { remove_claim = title:e_xj_guo_embers } }
+  title:e_xj_guo_exile = { every_claimant = { remove_claim = title:e_xj_guo_exile } }
+  title:e_xj_guo_fire = { every_claimant = { remove_claim = title:e_xj_guo_fire } }
+  title:e_xj_guo_flame = { every_claimant = { remove_claim = title:e_xj_guo_flame } }
+  title:e_xj_guo_flash = { every_claimant = { remove_claim = title:e_xj_guo_flash } }
+  title:e_xj_guo_flower = { every_claimant = { remove_claim = title:e_xj_guo_flower } }
+  title:e_xj_guo_freegold = { every_claimant = { remove_claim = title:e_xj_guo_freegold } }
+  title:e_xj_guo_frost = { every_claimant = { remove_claim = title:e_xj_guo_frost } }
+  title:e_xj_guo_gold = { every_claimant = { remove_claim = title:e_xj_guo_gold } }
+  title:e_xj_guo_hidden = { every_claimant = { remove_claim = title:e_xj_guo_hidden } }
+  title:e_xj_guo_jade = { every_claimant = { remove_claim = title:e_xj_guo_jade } }
+  title:e_xj_guo_keep = { every_claimant = { remove_claim = title:e_xj_guo_keep } }
+  title:e_xj_guo_lower = { every_claimant = { remove_claim = title:e_xj_guo_lower } }
+  title:e_xj_guo_merge = { every_claimant = { remove_claim = title:e_xj_guo_merge } }
+  title:e_xj_guo_metal = { every_claimant = { remove_claim = title:e_xj_guo_metal } }
+  title:e_xj_guo_moon = { every_claimant = { remove_claim = title:e_xj_guo_moon } }
+  title:e_xj_guo_mountain = { every_claimant = { remove_claim = title:e_xj_guo_mountain } }
+  title:e_xj_guo_mystic = { every_claimant = { remove_claim = title:e_xj_guo_mystic } }
+  title:e_xj_guo_omen = { every_claimant = { remove_claim = title:e_xj_guo_omen } }
+  title:e_xj_guo_paradox = { every_claimant = { remove_claim = title:e_xj_guo_paradox } }
+  title:e_xj_guo_purple = { every_claimant = { remove_claim = title:e_xj_guo_purple } }
+  title:e_xj_guo_rainbow = { every_claimant = { remove_claim = title:e_xj_guo_rainbow } }
+  title:e_xj_guo_real = { every_claimant = { remove_claim = title:e_xj_guo_real } }
+  title:e_xj_guo_reform = { every_claimant = { remove_claim = title:e_xj_guo_reform } }
+  title:e_xj_guo_return = { every_claimant = { remove_claim = title:e_xj_guo_return } }
+  title:e_xj_guo_shadow = { every_claimant = { remove_claim = title:e_xj_guo_shadow } }
+  title:e_xj_guo_sky = { every_claimant = { remove_claim = title:e_xj_guo_sky } }
+  title:e_xj_guo_soil = { every_claimant = { remove_claim = title:e_xj_guo_soil } }
+  title:e_xj_guo_solar = { every_claimant = { remove_claim = title:e_xj_guo_solar } }
+  title:e_xj_guo_sprout = { every_claimant = { remove_claim = title:e_xj_guo_sprout } }
+  title:e_xj_guo_sun = { every_claimant = { remove_claim = title:e_xj_guo_sun } }
+  title:e_xj_guo_thunder = { every_claimant = { remove_claim = title:e_xj_guo_thunder } }
+  title:e_xj_guo_truefire = { every_claimant = { remove_claim = title:e_xj_guo_truefire } }
+  title:e_xj_guo_twin = { every_claimant = { remove_claim = title:e_xj_guo_twin } }
+  title:e_xj_guo_upper = { every_claimant = { remove_claim = title:e_xj_guo_upper } }
+  title:e_xj_guo_vault = { every_claimant = { remove_claim = title:e_xj_guo_vault } }
+  title:e_xj_guo_verdant = { every_claimant = { remove_claim = title:e_xj_guo_verdant } }
+  title:e_xj_guo_vitalfire = { every_claimant = { remove_claim = title:e_xj_guo_vitalfire } }
+  title:e_xj_guo_warden = { every_claimant = { remove_claim = title:e_xj_guo_warden } }
+  title:e_xj_guo_water = { every_claimant = { remove_claim = title:e_xj_guo_water } }
+  title:e_xj_guo_waterkan = { every_claimant = { remove_claim = title:e_xj_guo_waterkan } }
+  title:e_xj_guo_weak = { every_claimant = { remove_claim = title:e_xj_guo_weak } }
+  title:e_xj_guo_witch = { every_claimant = { remove_claim = title:e_xj_guo_witch } }
+  title:e_xj_guo_wood = { every_claimant = { remove_claim = title:e_xj_guo_wood } }
+  title:e_xj_guo_wrath = { every_claimant = { remove_claim = title:e_xj_guo_wrath } }
+  title:e_xj_guo_wutu = { every_claimant = { remove_claim = title:e_xj_guo_wutu } }
+  title:e_xj_run_branch = { every_claimant = { remove_claim = title:e_xj_run_branch } }
+  title:e_xj_run_change = { every_claimant = { remove_claim = title:e_xj_run_change } }
+  title:e_xj_run_cinnabar = { every_claimant = { remove_claim = title:e_xj_run_cinnabar } }
+  title:e_xj_run_clear = { every_claimant = { remove_claim = title:e_xj_run_clear } }
+  title:e_xj_run_cold = { every_claimant = { remove_claim = title:e_xj_run_cold } }
+  title:e_xj_run_collect = { every_claimant = { remove_claim = title:e_xj_run_collect } }
+  title:e_xj_run_dark = { every_claimant = { remove_claim = title:e_xj_run_dark } }
+  title:e_xj_run_dawn = { every_claimant = { remove_claim = title:e_xj_run_dawn } }
+  title:e_xj_run_dawn2 = { every_claimant = { remove_claim = title:e_xj_run_dawn2 } }
+  title:e_xj_run_deep = { every_claimant = { remove_claim = title:e_xj_run_deep } }
+  title:e_xj_run_earth = { every_claimant = { remove_claim = title:e_xj_run_earth } }
+  title:e_xj_run_embers = { every_claimant = { remove_claim = title:e_xj_run_embers } }
+  title:e_xj_run_exile = { every_claimant = { remove_claim = title:e_xj_run_exile } }
+  title:e_xj_run_fire = { every_claimant = { remove_claim = title:e_xj_run_fire } }
+  title:e_xj_run_flame = { every_claimant = { remove_claim = title:e_xj_run_flame } }
+  title:e_xj_run_flash = { every_claimant = { remove_claim = title:e_xj_run_flash } }
+  title:e_xj_run_flower = { every_claimant = { remove_claim = title:e_xj_run_flower } }
+  title:e_xj_run_freegold = { every_claimant = { remove_claim = title:e_xj_run_freegold } }
+  title:e_xj_run_frost = { every_claimant = { remove_claim = title:e_xj_run_frost } }
+  title:e_xj_run_gold = { every_claimant = { remove_claim = title:e_xj_run_gold } }
+  title:e_xj_run_hidden = { every_claimant = { remove_claim = title:e_xj_run_hidden } }
+  title:e_xj_run_jade = { every_claimant = { remove_claim = title:e_xj_run_jade } }
+  title:e_xj_run_keep = { every_claimant = { remove_claim = title:e_xj_run_keep } }
+  title:e_xj_run_lower = { every_claimant = { remove_claim = title:e_xj_run_lower } }
+  title:e_xj_run_merge = { every_claimant = { remove_claim = title:e_xj_run_merge } }
+  title:e_xj_run_metal = { every_claimant = { remove_claim = title:e_xj_run_metal } }
+  title:e_xj_run_moon = { every_claimant = { remove_claim = title:e_xj_run_moon } }
+  title:e_xj_run_mountain = { every_claimant = { remove_claim = title:e_xj_run_mountain } }
+  title:e_xj_run_mystic = { every_claimant = { remove_claim = title:e_xj_run_mystic } }
+  title:e_xj_run_omen = { every_claimant = { remove_claim = title:e_xj_run_omen } }
+  title:e_xj_run_paradox = { every_claimant = { remove_claim = title:e_xj_run_paradox } }
+  title:e_xj_run_purple = { every_claimant = { remove_claim = title:e_xj_run_purple } }
+  title:e_xj_run_rainbow = { every_claimant = { remove_claim = title:e_xj_run_rainbow } }
+  title:e_xj_run_real = { every_claimant = { remove_claim = title:e_xj_run_real } }
+  title:e_xj_run_reform = { every_claimant = { remove_claim = title:e_xj_run_reform } }
+  title:e_xj_run_return = { every_claimant = { remove_claim = title:e_xj_run_return } }
+  title:e_xj_run_shadow = { every_claimant = { remove_claim = title:e_xj_run_shadow } }
+  title:e_xj_run_sky = { every_claimant = { remove_claim = title:e_xj_run_sky } }
+  title:e_xj_run_soil = { every_claimant = { remove_claim = title:e_xj_run_soil } }
+  title:e_xj_run_solar = { every_claimant = { remove_claim = title:e_xj_run_solar } }
+  title:e_xj_run_sprout = { every_claimant = { remove_claim = title:e_xj_run_sprout } }
+  title:e_xj_run_sun = { every_claimant = { remove_claim = title:e_xj_run_sun } }
+  title:e_xj_run_thunder = { every_claimant = { remove_claim = title:e_xj_run_thunder } }
+  title:e_xj_run_truefire = { every_claimant = { remove_claim = title:e_xj_run_truefire } }
+  title:e_xj_run_twin = { every_claimant = { remove_claim = title:e_xj_run_twin } }
+  title:e_xj_run_upper = { every_claimant = { remove_claim = title:e_xj_run_upper } }
+  title:e_xj_run_vault = { every_claimant = { remove_claim = title:e_xj_run_vault } }
+  title:e_xj_run_verdant = { every_claimant = { remove_claim = title:e_xj_run_verdant } }
+  title:e_xj_run_vitalfire = { every_claimant = { remove_claim = title:e_xj_run_vitalfire } }
+  title:e_xj_run_warden = { every_claimant = { remove_claim = title:e_xj_run_warden } }
+  title:e_xj_run_water = { every_claimant = { remove_claim = title:e_xj_run_water } }
+  title:e_xj_run_waterkan = { every_claimant = { remove_claim = title:e_xj_run_waterkan } }
+  title:e_xj_run_weak = { every_claimant = { remove_claim = title:e_xj_run_weak } }
+  title:e_xj_run_witch = { every_claimant = { remove_claim = title:e_xj_run_witch } }
+  title:e_xj_run_wood = { every_claimant = { remove_claim = title:e_xj_run_wood } }
+  title:e_xj_run_wrath = { every_claimant = { remove_claim = title:e_xj_run_wrath } }
+  title:e_xj_run_wutu = { every_claimant = { remove_claim = title:e_xj_run_wutu } }
+  title:e_xj_yu_branch = { every_claimant = { remove_claim = title:e_xj_yu_branch } }
+  title:e_xj_yu_change = { every_claimant = { remove_claim = title:e_xj_yu_change } }
+  title:e_xj_yu_cinnabar = { every_claimant = { remove_claim = title:e_xj_yu_cinnabar } }
+  title:e_xj_yu_clear = { every_claimant = { remove_claim = title:e_xj_yu_clear } }
+  title:e_xj_yu_cold = { every_claimant = { remove_claim = title:e_xj_yu_cold } }
+  title:e_xj_yu_collect = { every_claimant = { remove_claim = title:e_xj_yu_collect } }
+  title:e_xj_yu_dark = { every_claimant = { remove_claim = title:e_xj_yu_dark } }
+  title:e_xj_yu_dawn = { every_claimant = { remove_claim = title:e_xj_yu_dawn } }
+  title:e_xj_yu_deep = { every_claimant = { remove_claim = title:e_xj_yu_deep } }
+  title:e_xj_yu_earth = { every_claimant = { remove_claim = title:e_xj_yu_earth } }
+  title:e_xj_yu_embers = { every_claimant = { remove_claim = title:e_xj_yu_embers } }
+  title:e_xj_yu_exile = { every_claimant = { remove_claim = title:e_xj_yu_exile } }
+  title:e_xj_yu_fire = { every_claimant = { remove_claim = title:e_xj_yu_fire } }
+  title:e_xj_yu_flame = { every_claimant = { remove_claim = title:e_xj_yu_flame } }
+  title:e_xj_yu_flash = { every_claimant = { remove_claim = title:e_xj_yu_flash } }
+  title:e_xj_yu_flower = { every_claimant = { remove_claim = title:e_xj_yu_flower } }
+  title:e_xj_yu_freegold = { every_claimant = { remove_claim = title:e_xj_yu_freegold } }
+  title:e_xj_yu_frost = { every_claimant = { remove_claim = title:e_xj_yu_frost } }
+  title:e_xj_yu_gold = { every_claimant = { remove_claim = title:e_xj_yu_gold } }
+  title:e_xj_yu_hidden = { every_claimant = { remove_claim = title:e_xj_yu_hidden } }
+  title:e_xj_yu_jade = { every_claimant = { remove_claim = title:e_xj_yu_jade } }
+  title:e_xj_yu_keep = { every_claimant = { remove_claim = title:e_xj_yu_keep } }
+  title:e_xj_yu_lower = { every_claimant = { remove_claim = title:e_xj_yu_lower } }
+  title:e_xj_yu_merge = { every_claimant = { remove_claim = title:e_xj_yu_merge } }
+  title:e_xj_yu_metal = { every_claimant = { remove_claim = title:e_xj_yu_metal } }
+  title:e_xj_yu_moon = { every_claimant = { remove_claim = title:e_xj_yu_moon } }
+  title:e_xj_yu_mountain = { every_claimant = { remove_claim = title:e_xj_yu_mountain } }
+  title:e_xj_yu_mystic = { every_claimant = { remove_claim = title:e_xj_yu_mystic } }
+  title:e_xj_yu_omen = { every_claimant = { remove_claim = title:e_xj_yu_omen } }
+  title:e_xj_yu_paradox = { every_claimant = { remove_claim = title:e_xj_yu_paradox } }
+  title:e_xj_yu_purple = { every_claimant = { remove_claim = title:e_xj_yu_purple } }
+  title:e_xj_yu_rainbow = { every_claimant = { remove_claim = title:e_xj_yu_rainbow } }
+  title:e_xj_yu_real = { every_claimant = { remove_claim = title:e_xj_yu_real } }
+  title:e_xj_yu_reform = { every_claimant = { remove_claim = title:e_xj_yu_reform } }
+  title:e_xj_yu_return = { every_claimant = { remove_claim = title:e_xj_yu_return } }
+  title:e_xj_yu_shadow = { every_claimant = { remove_claim = title:e_xj_yu_shadow } }
+  title:e_xj_yu_sky = { every_claimant = { remove_claim = title:e_xj_yu_sky } }
+  title:e_xj_yu_soil = { every_claimant = { remove_claim = title:e_xj_yu_soil } }
+  title:e_xj_yu_solar = { every_claimant = { remove_claim = title:e_xj_yu_solar } }
+  title:e_xj_yu_sprout = { every_claimant = { remove_claim = title:e_xj_yu_sprout } }
+  title:e_xj_yu_sun = { every_claimant = { remove_claim = title:e_xj_yu_sun } }
+  title:e_xj_yu_thunder = { every_claimant = { remove_claim = title:e_xj_yu_thunder } }
+  title:e_xj_yu_truefire = { every_claimant = { remove_claim = title:e_xj_yu_truefire } }
+  title:e_xj_yu_twin = { every_claimant = { remove_claim = title:e_xj_yu_twin } }
+  title:e_xj_yu_upper = { every_claimant = { remove_claim = title:e_xj_yu_upper } }
+  title:e_xj_yu_vault = { every_claimant = { remove_claim = title:e_xj_yu_vault } }
+  title:e_xj_yu_verdant = { every_claimant = { remove_claim = title:e_xj_yu_verdant } }
+  title:e_xj_yu_vitalfire = { every_claimant = { remove_claim = title:e_xj_yu_vitalfire } }
+  title:e_xj_yu_warden = { every_claimant = { remove_claim = title:e_xj_yu_warden } }
+  title:e_xj_yu_water = { every_claimant = { remove_claim = title:e_xj_yu_water } }
+  title:e_xj_yu_waterkan = { every_claimant = { remove_claim = title:e_xj_yu_waterkan } }
+  title:e_xj_yu_weak = { every_claimant = { remove_claim = title:e_xj_yu_weak } }
+  title:e_xj_yu_witch = { every_claimant = { remove_claim = title:e_xj_yu_witch } }
+  title:e_xj_yu_wood = { every_claimant = { remove_claim = title:e_xj_yu_wood } }
+  title:e_xj_yu_wrath = { every_claimant = { remove_claim = title:e_xj_yu_wrath } }
+  title:e_xj_yu_wutu = { every_claimant = { remove_claim = title:e_xj_yu_wutu } }
+  title:h_xj_tai_branch = { every_claimant = { remove_claim = title:h_xj_tai_branch } }
+  title:h_xj_tai_change = { every_claimant = { remove_claim = title:h_xj_tai_change } }
+  title:h_xj_tai_cinnabar = { every_claimant = { remove_claim = title:h_xj_tai_cinnabar } }
+  title:h_xj_tai_clear = { every_claimant = { remove_claim = title:h_xj_tai_clear } }
+  title:h_xj_tai_cold = { every_claimant = { remove_claim = title:h_xj_tai_cold } }
+  title:h_xj_tai_dark = { every_claimant = { remove_claim = title:h_xj_tai_dark } }
+  title:h_xj_tai_dawn = { every_claimant = { remove_claim = title:h_xj_tai_dawn } }
+  title:h_xj_tai_deep = { every_claimant = { remove_claim = title:h_xj_tai_deep } }
+  title:h_xj_tai_earth = { every_claimant = { remove_claim = title:h_xj_tai_earth } }
+  title:h_xj_tai_embers = { every_claimant = { remove_claim = title:h_xj_tai_embers } }
+  title:h_xj_tai_exile = { every_claimant = { remove_claim = title:h_xj_tai_exile } }
+  title:h_xj_tai_fire = { every_claimant = { remove_claim = title:h_xj_tai_fire } }
+  title:h_xj_tai_flame = { every_claimant = { remove_claim = title:h_xj_tai_flame } }
+  title:h_xj_tai_flash = { every_claimant = { remove_claim = title:h_xj_tai_flash } }
+  title:h_xj_tai_flower = { every_claimant = { remove_claim = title:h_xj_tai_flower } }
+  title:h_xj_tai_freegold = { every_claimant = { remove_claim = title:h_xj_tai_freegold } }
+  title:h_xj_tai_frost = { every_claimant = { remove_claim = title:h_xj_tai_frost } }
+  title:h_xj_tai_gold = { every_claimant = { remove_claim = title:h_xj_tai_gold } }
+  title:h_xj_tai_jade = { every_claimant = { remove_claim = title:h_xj_tai_jade } }
+  title:h_xj_tai_keep = { every_claimant = { remove_claim = title:h_xj_tai_keep } }
+  title:h_xj_tai_lower = { every_claimant = { remove_claim = title:h_xj_tai_lower } }
+  title:h_xj_tai_merge = { every_claimant = { remove_claim = title:h_xj_tai_merge } }
+  title:h_xj_tai_metal = { every_claimant = { remove_claim = title:h_xj_tai_metal } }
+  title:h_xj_tai_moon = { every_claimant = { remove_claim = title:h_xj_tai_moon } }
+  title:h_xj_tai_mountain = { every_claimant = { remove_claim = title:h_xj_tai_mountain } }
+  title:h_xj_tai_mystic = { every_claimant = { remove_claim = title:h_xj_tai_mystic } }
+  title:h_xj_tai_omen = { every_claimant = { remove_claim = title:h_xj_tai_omen } }
+  title:h_xj_tai_paradox = { every_claimant = { remove_claim = title:h_xj_tai_paradox } }
+  title:h_xj_tai_purple = { every_claimant = { remove_claim = title:h_xj_tai_purple } }
+  title:h_xj_tai_rainbow = { every_claimant = { remove_claim = title:h_xj_tai_rainbow } }
+  title:h_xj_tai_real = { every_claimant = { remove_claim = title:h_xj_tai_real } }
+  title:h_xj_tai_reform = { every_claimant = { remove_claim = title:h_xj_tai_reform } }
+  title:h_xj_tai_return = { every_claimant = { remove_claim = title:h_xj_tai_return } }
+  title:h_xj_tai_shadow = { every_claimant = { remove_claim = title:h_xj_tai_shadow } }
+  title:h_xj_tai_sky = { every_claimant = { remove_claim = title:h_xj_tai_sky } }
+  title:h_xj_tai_soil = { every_claimant = { remove_claim = title:h_xj_tai_soil } }
+  title:h_xj_tai_solar = { every_claimant = { remove_claim = title:h_xj_tai_solar } }
+  title:h_xj_tai_sprout = { every_claimant = { remove_claim = title:h_xj_tai_sprout } }
+  title:h_xj_tai_sun = { every_claimant = { remove_claim = title:h_xj_tai_sun } }
+  title:h_xj_tai_thunder = { every_claimant = { remove_claim = title:h_xj_tai_thunder } }
+  title:h_xj_tai_truefire = { every_claimant = { remove_claim = title:h_xj_tai_truefire } }
+  title:h_xj_tai_twin = { every_claimant = { remove_claim = title:h_xj_tai_twin } }
+  title:h_xj_tai_upper = { every_claimant = { remove_claim = title:h_xj_tai_upper } }
+  title:h_xj_tai_verdant = { every_claimant = { remove_claim = title:h_xj_tai_verdant } }
+  title:h_xj_tai_vitalfire = { every_claimant = { remove_claim = title:h_xj_tai_vitalfire } }
+  title:h_xj_tai_warden = { every_claimant = { remove_claim = title:h_xj_tai_warden } }
+  title:h_xj_tai_water = { every_claimant = { remove_claim = title:h_xj_tai_water } }
+  title:h_xj_tai_waterkan = { every_claimant = { remove_claim = title:h_xj_tai_waterkan } }
+  title:h_xj_tai_weak = { every_claimant = { remove_claim = title:h_xj_tai_weak } }
+  title:h_xj_tai_witch = { every_claimant = { remove_claim = title:h_xj_tai_witch } }
+  title:h_xj_tai_wood = { every_claimant = { remove_claim = title:h_xj_tai_wood } }
+  title:h_xj_tai_wrath = { every_claimant = { remove_claim = title:h_xj_tai_wrath } }
+  title:h_xj_tai_wutu = { every_claimant = { remove_claim = title:h_xj_tai_wutu } }
+  title:e_xj_cave_beiyao = { every_claimant = { remove_claim = title:e_xj_cave_beiyao } }
+  title:e_xj_cave_taiyi = { every_claimant = { remove_claim = title:e_xj_cave_taiyi } }
+  title:e_xj_cave_xiyan = { every_claimant = { remove_claim = title:e_xj_cave_xiyan } }
+  title:e_xj_cave_xuanan = { every_claimant = { remove_claim = title:e_xj_cave_xuanan } }
+  title:e_xj_cave_yangmi = { every_claimant = { remove_claim = title:e_xj_cave_yangmi } }
+  title:e_xj_cave_zhencui = { every_claimant = { remove_claim = title:e_xj_cave_zhencui } }
+  title:h_xj_cave_nether = { every_claimant = { remove_claim = title:h_xj_cave_nether } }
+  title:h_xj_cave_weidi = { every_claimant = { remove_claim = title:h_xj_cave_weidi } }
+ }
+}

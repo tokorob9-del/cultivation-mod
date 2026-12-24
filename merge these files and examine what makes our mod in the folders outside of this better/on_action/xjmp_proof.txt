@@ -1,0 +1,21 @@
+﻿# 归程与本寺开坛合流。先除待决旗，再作唯一一次判定。
+on_travel_plan_complete = { on_actions = { xjmp_return } }
+on_travel_plan_abort = { on_actions = { xjmp_return } }
+quarterly_playable_pulse = { on_actions = { xjmp_judge } }
+xjmp_return = {
+ trigger = { is_alive = yes has_character_flag = xjmp_awaiting }
+ effect = { trigger_event = { on_action = xjmp_judge days = 2 } }
+}
+# 结尾仍登记在活动内，故只在回调执行时查在途和活动状态。法会未散，五日后再核。
+xjmp_dismiss = {
+ effect = {
+  if = { limit = { is_alive = yes has_character_flag = xjmp_awaiting }
+   if = { limit = { is_travelling = no NOT = { exists = involved_activity } } xjmp_judge_now = yes }
+   else_if = { limit = { is_travelling = no } trigger_event = { on_action = xjmp_dismiss days = 5 } }
+  }
+ }
+}
+xjmp_judge = {
+ trigger = { is_alive = yes is_travelling = no NOT = { exists = involved_activity } has_character_flag = xjmp_awaiting }
+ effect = { xjmp_judge_now = yes }
+}

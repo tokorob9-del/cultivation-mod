@@ -1,0 +1,24 @@
+﻿xjbt_reception = {
+ trigger = { is_alive = yes xj_is_monk = yes }
+ effect = {
+  if = { limit = { scope:xjbt_abbey.holder ?= { is_alive = yes is_landed = yes } }
+   scope:xjbt_abbey.holder = { save_scope_as = xjbt_patron }
+  }
+  if = { limit = { scope:xjbt_successor ?= { is_alive = yes is_landed = yes } }
+   scope:xjbt_successor = { save_scope_as = xjbt_patron }
+  }
+  if = {
+   limit = {
+    exists = scope:xjbt_relay is_landed = no
+    scope:xjbt_patron ?= { is_alive = yes is_landed = yes }
+   }
+   scope:xjbt_patron = { add_courtier = root }
+  }
+  if = { limit = { scope:xjbt_successor ?= { is_alive = yes is_ai = no } }
+   scope:xjbt_successor = { xjbt_annals = yes }
+  }
+  else_if = { limit = { scope:xjbt_patron ?= { is_alive = yes is_ai = no } }
+   scope:xjbt_patron = { xjbt_annals = yes }
+  }
+ }
+}

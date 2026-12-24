@@ -1,0 +1,13 @@
+﻿yearly_global_pulse = { on_actions = { xj_cj_annals } }
+xj_cj_annals = {
+ trigger = { has_game_rule = xjj_annals OR = { has_global_variable = xj_cj_started current_date < 869.1.1 } }
+ effect = {
+  character:xj_5 ?= {
+   if = { limit = { is_alive = yes }
+    if = { limit = { xj_cj_entrance = yes } xj_cj_begin = yes }
+    else_if = { limit = { xj_cj_hero = yes } xj_cj_clock = yes }
+   }
+  }
+  if = { limit = { has_global_variable = xj_cj_post } xj_cj_kin = yes }
+ }
+}

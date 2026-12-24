@@ -1,0 +1,32 @@
+﻿on_game_start_after_lobby = { on_actions = { xjf_repair_once } }
+quarterly_playable_pulse = { on_actions = { xjf_repair_once } }
+xjf_repair_once = {
+ trigger = { NOT = { has_global_variable = xjf_repaired_1 } }
+ effect = { xjf_reconcile = yes }
+}
+on_character_created = { on_actions = { xjf_first_rite } }
+on_birth_child = { on_actions = { xjf_first_rite } }
+xjf_first_rite = {
+ trigger = { faith ?= { xjf_local = no } }
+ effect = { xjf_rehome = yes }
+}
+on_rite_change = { on_actions = { xjf_return } }
+xjf_return = {
+ trigger = { faith ?= { xjf_local = no } }
+ effect = {
+  if = { limit = { scope:old_faith ?= { xjf_local = yes } }
+   if = { limit = { scope:old_rite.faith ?= scope:old_faith } set_character_rite = scope:old_rite }
+   else = { set_character_faith = scope:old_faith }
+  }
+  else = { xjf_rehome = yes }
+ }
+}
+on_county_faith_change = { on_actions = { xjf_county } }
+xjf_county = {
+ trigger = { faith ?= { xjf_local = no } }
+ effect = {
+  if = { limit = { scope:old_faith ?= { xjf_local = yes } } set_county_faith = scope:old_faith }
+  else_if = { limit = { holder.faith ?= { xjf_local = yes } } set_county_faith = holder.faith }
+  else = { set_county_faith = faith:xj_line_loose }
+ }
+}

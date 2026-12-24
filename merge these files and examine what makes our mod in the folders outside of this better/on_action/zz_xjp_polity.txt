@@ -1,0 +1,19 @@
+﻿on_game_start_after_lobby = { on_actions = { xjp_start } }
+xjp_start = {
+ effect = {
+  every_ruler = {
+   limit = { xjp_landed = yes }
+   xj_init = yes
+   xjp_enroll = yes
+   if = { limit = { is_ai = yes xjp_can_swear = yes liege = { has_title = title:k_xj_shan } } xjp_join = yes }
+  }
+  debug_log = "XJP07 READY"
+ }
+}
+
+random_yearly_everyone_pulse = { on_actions = { xjp_year } }
+xjp_year = {
+ trigger = { is_ruler = yes xjp_landed = yes }
+ effect = { xj_init = yes xjp_check_tribe = yes xjp_ai_care = yes xjp_expire = yes xjp_plan = yes }
+}
+

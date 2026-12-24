@@ -1,0 +1,18 @@
+﻿on_game_start_after_lobby = { on_actions = { xjgs_origins } }
+xjgs_origins = {
+ effect = {
+  character:xj_1376 ?= { if = { limit = { xjgs_old_monk = yes } xjgs_enter = yes } }
+  character:xj_1807 ?= { if = { limit = { xjgs_old_monk = yes } xjgs_enter = yes } }
+ }
+}
+on_death = { on_actions = { xjgs_empty } }
+xjgs_empty = {
+ trigger = { xjgs_path = yes has_variable = xjgs_student }
+ effect = {
+  var:xjgs_student ?= {
+   if = { limit = { is_alive = yes xjgs_path = yes }
+    if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjgs_empty_t desc = xjgs_empty_d } }
+   }
+  }
+ }
+}

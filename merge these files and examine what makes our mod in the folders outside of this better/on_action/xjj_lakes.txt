@@ -1,0 +1,31 @@
+﻿on_game_start_after_lobby = { on_actions = { xjj_first } }
+xjj_first = {
+ trigger = {
+  current_date >= 867.1.1 current_date < 867.2.1
+  NOT = { has_global_variable = xjj_started }
+ }
+ effect = {
+  set_global_variable = { name = xjj_started value = yes }
+  character:xjj_wan ?= { xjj_stamp = yes xj_init = yes }
+  character:xjj_feng ?= { set_global_variable = { name = xjj_feng value = this } add_character_flag = xjj_feng add_character_flag = xjq_birth_done }
+  character:xjj_tian ?= { set_global_variable = { name = xjj_tian value = this } add_character_flag = xjj_tian add_character_flag = xjq_birth_done }
+  if = { limit = { has_game_rule = xjj_annals }
+   character:xj_1 ?= { xj_xp_begin = yes }
+   character:xj_4 ?= { xj_xx_begin = yes }
+   character:xj_1057 ?= { xj_cbz_begin = yes }
+   character:xjj_feng ?= { add_character_flag = xj_feng_story set_variable = { name = xj_feng_step value = 1 } }
+   character:xj_1061 ?= { xj_ntx_begin = yes }
+   character:xj_2 ?= {
+    xj_ty_begin = yes
+    if = { limit = { xjj_available = yes character:xjj_rou ?= { xjj_available = yes is_adult = no } }
+     create_betrothal = character:xjj_rou
+     trigger_event = { id = xj_ty.0043 days = 704 }
+     trigger_event = { id = xjj.0801 days = 790 }
+    }
+    trigger_event = { id = xjj.0803 days = 1045 }
+   }
+   character:xj_511 ?= { trigger_event = { id = xjj.0804 days = 1000 } }
+   title:c_xj_lixia.holder ?= { trigger_event = { id = xjj.0805 days = 6050 } }
+  }
+ }
+}

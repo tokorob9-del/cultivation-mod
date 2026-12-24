@@ -1,0 +1,207 @@
+﻿on_game_start = { on_actions = { xj_boot } }
+xj_boot = {
+ effect = {
+  set_global_variable = { name = xj_seeds value = 3 }
+  set_global_variable = { name = xj_votes_a value = 0 }
+  set_global_variable = { name = xj_votes_b value = 0 }
+  set_global_variable = { name = xj_votes_c value = 0 }
+  every_ruler = {
+   limit = { is_landed = yes highest_held_title_tier >= tier_county }
+   xj_init = yes
+   if = { limit = { xj_rank >= 3 } xj_foundation = yes }
+   if = { limit = { xj_rank >= 4 } xj_awaken = yes xj_history_arts = yes }
+   if = { limit = { has_trait = xj_r23 } xj_tai_start = yes }
+   if = { limit = { has_trait = xj_r22 } set_variable = { name = xj_route value = 1 } xj_take_seat = yes }
+  }
+  title:c_xj_ping = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_bishui = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_chenjiang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_yubei = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_guoji = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_beiyan = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_xiaoling = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_tingtao = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_ya = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_jingdao = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_daohe = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_longting = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_yuechi = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_gang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_shang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_sha = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_duchuan = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_guangye = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_feisha = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_huanyan = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_chengang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_shuang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_juntai = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_songbo = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_maiji = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_huai = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_taqing = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_huaijia = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_qiaojun = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_xueji = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_jiyu = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_baiya = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_hengxi = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_lian = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_dahe = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_yuwo = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_xiatai = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_sulu = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_lingdi = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_nanj = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_jia = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_ren = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_xuetang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_dongli = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_wantian = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_luo = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_wang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_nangu = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_feitang = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_shen = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_bilu = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_shangqing = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_hanbei = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newad = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newaf = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newag = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newah = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newak = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newal = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newam = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newan = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newao = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newap = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newaq = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newar = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newas = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newat = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newau = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newav = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newaw = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_neway = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbb = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbd = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbe = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbf = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbh = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbi = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbk = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbl = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbm = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbo = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbq = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbr = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbs = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbt = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbw = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbx = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newby = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbz = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newca = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcb = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcc = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcd = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newce = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcf = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcg = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newch = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newci = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcj = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newck = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcl = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcm = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcn = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newco = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcp = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcq = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcr = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcs = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newct = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcu = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcv = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcw = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcx = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcy = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newcz = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newda = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newdb = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newai = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_tangdao = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbc = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_liulihai = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_newbg = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_qingcen = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_eastreef = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_song = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_konghai = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_heaven = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_xiaobei = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_fenshi = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_yinzhou = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_yintai = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_longpu = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_dongfu = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_foxcape = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_loufeng = { add_county_modifier = { modifier = xj_original_site } }
+  title:c_xj_duoling = { add_county_modifier = { modifier = xj_original_site } }
+  xj_history_ties = yes
+  xj_caves_start = yes
+  character:xj_1043 ?= { add_character_flag = xjq_acting }
+  xj_sword_first = yes
+  debug_log = "XJ_LAKE_INIT"
+ }
+}
+on_game_start_after_lobby = { on_actions = { xj_open } }
+xj_open = {
+ effect = {
+  debug_log = "XJ_LOBBY_READY"
+  every_ruler = {
+   limit = { is_landed = yes highest_held_title_tier >= tier_county }
+   xj_init = yes
+   xj_grant_study = yes
+   xj_codex_open = yes
+   xj_heirlooms = yes
+   xj_river_invite = yes
+   if = { limit = { is_ai = no }
+    trigger_event = { id = xjlake.0231 days = 188 }
+    trigger_event = { id = xjlake.0232 days = 510 }
+    trigger_event = { id = xjlake.0233 days = 542 }
+    trigger_event = { id = xjlake.0234 days = 820 }
+    trigger_event = { id = xjlake.0236 days = 1340 }
+   }
+  }
+ }
+}
+random_yearly_everyone_pulse = { on_actions = { xj_year } }
+xj_year = {
+ trigger = { NOT = { has_character_flag = xj_hidden_court } OR = { xj_is_monk = yes xj_practices = yes is_ruler = yes AND = { is_ai = yes xjq_entry = yes } } }
+ effect = { xj_years = yes }
+}
+five_year_playable_pulse = { on_actions = { xj_rent xj_assize } }
+xj_assize = {
+ trigger = { is_landed = yes highest_held_title_tier >= tier_county age >= 12 }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0080 days = 18 } }
+}
+xj_rent = {
+ trigger = { is_landed = yes exists = liege highest_held_title_tier >= tier_county }
+ effect = { xjp_collect = yes }
+}
+on_death = { on_actions = { xj_return } }
+xj_return = {
+ trigger = { OR = { has_trait = xj_seed has_trait = xj_r22 has_trait = xj_r23 } }
+ effect = {
+  if = { limit = { has_trait = xj_seed has_global_variable = xj_seeds global_var:xj_seeds > 0 }
+   change_global_variable = { name = xj_seeds add = -1 }
+  }
+  if = { limit = { OR = { has_trait = xj_r22 has_trait = xj_r23 } } xj_unseat_signed = yes xj_clear_tai = yes }
+ }
+}
+on_birth_child = { on_actions = { xj_gift } }
+xj_gift = {
+ effect = { xjq_born = yes }
+}

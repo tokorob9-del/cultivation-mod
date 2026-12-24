@@ -1,0 +1,29 @@
+﻿# 全图仅对新局或首次读入的旧局校正一次。平日只处理改宗、受戒与有缺的修者。
+on_game_start_after_lobby = { on_actions = { xjmt_first } }
+quarterly_playable_pulse = { on_actions = { xjmt_first xjmt_player_update } }
+on_rite_change = { on_actions = { xjmt_realign } }
+xjmt_first = {
+ trigger = { NOT = { has_global_variable = xjmt_107 } }
+ effect = {
+  set_global_variable = { name = xjmt_107 value = 1 }
+  every_living_character = {
+   limit = { xj_is_monk = yes }
+   xjmt_align = yes
+  }
+ }
+}
+xjmt_player_update = {
+ trigger = { is_alive = yes xj_is_monk = yes OR = { xjmt_unclear = yes AND = { xjgs_proven = yes xjmt_seated = no } } }
+ effect = { xjmt_align = yes }
+}
+xjmt_realign = {
+ trigger = { xj_is_monk = yes is_alive = yes NOT = { has_character_flag = xjmt_syncing } }
+ effect = {
+  if = { limit = { OR = { xjgs_proven = yes AND = { has_variable = xjmt_line NOT = { var:xjmt_line = 9 } faith = faith:xj_line_liao } }
+    scope:old_rite ?= { faith = { religion = religion:xj_north_religion } }
+   }
+   add_character_flag = xjmt_syncing set_character_rite = scope:old_rite remove_character_flag = xjmt_syncing
+  }
+  xjmt_align = yes
+ }
+}

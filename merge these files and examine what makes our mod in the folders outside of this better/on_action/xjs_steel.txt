@@ -1,0 +1,22 @@
+﻿on_death = { on_actions = { xjs_check_blow } }
+xjs_check_blow = {
+ trigger = {
+  exists = scope:killer xjs_purple = yes
+  scope:killer ?= { this != root is_alive = yes NOT = { has_character_flag = xj_cut_zifu } }
+ }
+ effect = {
+  save_scope_as = xjs_fallen
+  scope:killer = {
+   if = { limit = { is_ai = no }
+    add_to_variable_list = { name = xjs_checked target = scope:xjs_fallen }
+   }
+   if = { limit = {
+    xjs_swordsman = yes xj_blade_in_hand = yes
+    NOT = { scope:xjs_fallen = { has_character_flag = xjs_resolved } }
+    trigger_if = { limit = { exists = scope:artifact } scope:artifact = { artifact_type = sword } }
+   }
+    trigger_event = { id = xjs.0001 days = 1 }
+   }
+  }
+ }
+}

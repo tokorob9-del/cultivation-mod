@@ -1,0 +1,13 @@
+﻿
+quarterly_playable_pulse = {
+ on_actions = { xjd_self }
+}
+
+
+xjd_self = {
+ trigger = { is_ai = no OR = { has_variable = xjd_mode has_variable = xjd_prayer } }
+effect = { if = { limit = { xj_is_monk = yes has_variable = xjd_prayer } xjd_observe = yes }
+else_if = { limit = { has_variable = xjd_mode } xjd_tick = yes }
+ }
+}
+

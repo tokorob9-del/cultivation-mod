@@ -1,0 +1,5 @@
+﻿on_birthday = { on_actions = { xjxf_birthday } }
+xjxf_birthday = {
+ trigger = { has_game_rule = xjj_annals this ?= character:xjj_feng age >= 12 age < 103 is_alive = yes }
+ effect = { trigger_event = { id = xj_xf.0901 days = 64 } }
+}

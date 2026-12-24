@@ -1,0 +1,14 @@
+﻿on_death = { on_actions = { xj_transmigration } }
+xj_transmigration = { trigger = { xjbt_current = yes } effect = { xj_soul_returns = yes } }
+on_birth_child = { on_actions = { xj_receive } }
+xj_receive = { trigger = { any_in_global_list = { variable = xj_lamps_waiting always = yes } age < 1 xjbt_untrained = yes } effect = { xj_receive_echo = yes } }
+# Schedule on the province. A pending action on the dying character vanishes on death.
+xj_keep_lamp = {
+ trigger = { exists = scope:xj_last_turn scope:xj_echoing_monk ?= { is_alive = no } }
+ effect = {
+  scope:xj_echoing_monk = {
+   set_dead_character_variable = { name = xj_waiting_turn value = scope:xj_last_turn years = 600 }
+   add_to_global_variable_list = { name = xj_lamps_waiting target = this }
+  }
+ }
+}

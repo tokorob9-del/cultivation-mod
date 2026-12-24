@@ -1,0 +1,5 @@
+﻿random_yearly_everyone_pulse = { on_actions = { xjc_water_share } }
+xjc_water_share = {
+ trigger = { is_landed = yes highest_held_title_tier >= tier_county }
+ effect = { xjc_ingather = yes }
+}

@@ -1,0 +1,11 @@
+﻿on_title_gain = { on_actions = { xjc_check_handover } }
+on_government_change = { on_actions = { xjc_check_handover } }
+xjc_check_handover = {
+ trigger = { xjc_unassigned = yes }
+ effect = { trigger_event = { on_action = xjc_handover days = 1 } }
+}
+quarterly_playable_pulse = { on_actions = { xjc_handover } }
+xjc_handover = {
+ trigger = { xjc_unassigned = yes }
+ effect = { xjc_restore_order = yes }
+}

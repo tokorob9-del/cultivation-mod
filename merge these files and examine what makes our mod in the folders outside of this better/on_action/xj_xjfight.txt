@@ -1,0 +1,49 @@
+﻿on_combat_start = {
+ on_actions = { xj_banner_rise }
+}
+
+xj_banner_rise = {
+ effect = { combat_attacker = { xj_arrange_host = yes } combat_defender = { xj_arrange_host = yes } }
+}
+
+on_combat_unit_join_side = {
+ on_actions = { xj_field_arrival }
+}
+
+xj_field_arrival = {
+ effect = { xj_arrange_host = yes enemy_side = { xj_arrange_host = yes } }
+}
+
+on_war_started = {
+ on_actions = { xj_arms_call }
+}
+
+xj_arms_call = {
+ trigger = { exists = scope:attacker exists = scope:defender xj_mortal_war = yes }
+ effect = { scope:defender = { save_scope_as = xj_enemy } scope:attacker = { xj_war_muster = yes } scope:attacker = { save_scope_as = xj_enemy } scope:defender = { xj_war_muster = yes xj_sword_guard_war = yes } }
+}
+
+on_combat_end_winner = {
+ on_actions = { xj_field_lesson }
+}
+
+xj_field_lesson = {
+ trigger = { exists = side_commander exists = enemy_side.side_commander }
+ effect = { enemy_side.side_commander = { save_scope_as = xj_enemy } side_commander = { if = { limit = { is_alive = yes xj_field_rank > 0 NOT = { has_character_flag = xj_battle_lesson } } xj_init = yes add_character_flag = { flag = xj_battle_lesson days = 365 } if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 2 }  } else = { change_variable = { name = xj_qi add = 2 }  } if = { limit = { xj_outweighed = yes } change_variable = { name = xj_rice add = 4 } add_prestige = 12 }  }  } }
+}
+
+on_combat_end_winner = {
+ on_actions = { xj_stand_down_winner }
+}
+
+xj_stand_down_winner = {
+ effect = { xj_war_record = { RESULT = 1 } xj_sword_field_end = yes side_commander ?= { xj_draw_commander = yes } every_side_commander = { xj_leave_field = yes } every_side_knight = { xj_fold_banners = yes } }
+}
+
+on_combat_end_loser = {
+ on_actions = { xj_stand_down_loser }
+}
+
+xj_stand_down_loser = {
+ effect = { xj_war_record = { RESULT = 0 } xj_sword_field_end = yes every_side_commander = { xj_leave_field = yes } every_side_knight = { xj_fold_banners = yes } }
+}

@@ -1,0 +1,8 @@
+﻿on_death = { on_actions = { xjg_death } }
+xjg_death = {
+ trigger = { OR = { has_variable = xjg_anchor has_variable = xjg_client } }
+ effect = {
+  if = { limit = { var:xjg_client ?= { var:xjg_anchor ?= prev } } var:xjg_client = { xjg_unbind = yes } }
+  if = { limit = { has_variable = xjg_anchor } xjg_unbind = yes }
+ }
+}

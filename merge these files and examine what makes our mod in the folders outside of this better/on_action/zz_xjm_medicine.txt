@@ -1,0 +1,14 @@
+﻿on_game_start_after_lobby = { on_actions = { xjm_reconcile_once } }
+quarterly_playable_pulse = { on_actions = { xjm_reconcile_once } }
+xjm_reconcile_once = {
+ trigger = { NOT = { has_global_variable = xjm_checked_1 } }
+ effect = { xjm_reconcile = yes }
+}
+on_trait_gained = { on_actions = { xjm_on_trait } }
+xjm_on_trait = {
+ trigger = {
+  scope:trait ?= { OR = { has_trait_flag = xj_cultivated_body has_trait_flag = illness } }
+  xjm_tainted = yes
+ }
+ effect = { xjm_clean = yes }
+}

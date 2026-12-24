@@ -1,0 +1,6 @@
+﻿# 【推演补写】只在玩家主动托付后巡看名册，不遍历全图。
+yearly_playable_pulse = { on_actions = { xjh_rice_year } }
+xjh_rice_year = {
+ trigger = { has_character_flag = xjh_annual_rice xjh_may_manage = yes }
+ effect = { xjh_grain_yearly = yes }
+}

@@ -1,0 +1,43 @@
+﻿# 经旧档第一次季检，或新局进图，校对一次存世人物。不要跑逐日全图循环。
+on_game_start_after_lobby = { on_actions = { xjn_open_book } }
+quarterly_playable_pulse = { on_actions = { xjn_open_book xjn_watch } }
+random_yearly_everyone_pulse = { on_actions = { xjn_read_book } }
+on_trait_gained = { on_actions = { xjn_new_step } }
+on_death = { on_actions = { xjn_parting } }
+on_title_gain = { on_actions = { xjn_royal_turn } }
+on_title_lost = { on_actions = { xjn_royal_turn } }
+xjn_royal_turn = {
+ trigger = { is_alive = yes var:xjn_no ?= 1104 }
+ effect = { xjn_wang_stamp = yes }
+}
+xjn_open_book = {
+ trigger = { NOT = { has_global_variable = xjn_open_104 } }
+ effect = {
+  set_global_variable = { name = xjn_open_104 value = 1 }
+  every_living_character = {
+   limit = { xjn_followup = yes }
+   xjn_protect = yes
+  }
+ }
+}
+xjn_watch = {
+ trigger = { is_alive = yes OR = { has_any_nickname = yes has_variable = xjn_no has_trait = xj_qingshi } }
+ effect = { xjn_protect = yes }
+}
+xjn_read_book = {
+ trigger = { is_alive = yes has_global_variable = xjn_open_104 xjn_followup = yes }
+ effect = { xjn_docket = yes }
+}
+xjn_new_step = {
+ trigger = {
+  has_global_variable = xjn_open_104
+  scope:trait ?= { has_trait_flag = xj_cultivated_body }
+  NOT = { has_variable = xjn_no }
+  NOT = { has_trait = xj_qingshi }
+ }
+ effect = { xjn_queue = yes }
+}
+xjn_parting = {
+ trigger = { OR = { has_variable = xjn_no has_trait = xj_qingshi } }
+ effect = { xjn_protect = yes }
+}

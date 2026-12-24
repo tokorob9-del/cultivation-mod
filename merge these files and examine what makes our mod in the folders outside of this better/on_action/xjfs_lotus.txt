@@ -1,0 +1,29 @@
+﻿on_game_start_after_lobby = { on_actions = { xjfs_origins } }
+xjfs_origins = {
+ effect = {
+  character:xj_1005 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes add_character_flag = { flag = xjfs_image years = 8 } } }
+  character:xj_1502 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes  } }
+  character:xj_1809 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes add_character_flag = { flag = xjfs_image years = 8 } } }
+  character:xj_1817 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes add_character_flag = { flag = xjfs_image years = 8 } } }
+  character:xj_1822 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes add_character_flag = { flag = xjfs_image years = 8 } } }
+  character:xj_1825 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes add_character_flag = { flag = xjfs_image years = 8 } } }
+  character:xj_1830 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes add_character_flag = { flag = xjfs_image years = 8 } } }
+  character:xj_1848 ?= { if = { limit = { xjfs_leads = yes } xjfs_check = yes add_character_flag = { flag = xjfs_image years = 8 } } }
+  character:xj_1307 ?= { if = { limit = { xjfs_junior = yes character:xj_1005 ?= { xjfs_leads = yes faith = prev.faith } } xjfs_check = yes set_variable = { name = xjfs_lord value = character:xj_1005 } } }
+  character:xj_1309 ?= { if = { limit = { xjfs_junior = yes character:xj_1005 ?= { xjfs_leads = yes faith = prev.faith } } xjfs_check = yes set_variable = { name = xjfs_lord value = character:xj_1005 } } }
+  character:xj_1801 ?= { if = { limit = { xjfs_junior = yes character:xj_1809 ?= { xjfs_leads = yes faith = prev.faith } } xjfs_check = yes set_variable = { name = xjfs_lord value = character:xj_1809 } } }
+  character:xj_1808 ?= { if = { limit = { xjfs_junior = yes character:xj_1817 ?= { xjfs_leads = yes faith = prev.faith } } xjfs_check = yes set_variable = { name = xjfs_lord value = character:xj_1817 } } }
+  character:xj_1814 ?= { if = { limit = { xjfs_junior = yes character:xj_1817 ?= { xjfs_leads = yes faith = prev.faith } } xjfs_check = yes set_variable = { name = xjfs_lord value = character:xj_1817 } } }
+  character:xj_1827 ?= { if = { limit = { xjfs_junior = yes character:xj_1822 ?= { xjfs_leads = yes faith = prev.faith } } xjfs_check = yes set_variable = { name = xjfs_lord value = character:xj_1822 } } }
+ }
+}
+on_death = { on_actions = { xjfs_empty } }
+xjfs_empty = {
+ trigger = { is_target_in_global_variable_list = { name = xjfs_masters target = this } }
+ effect = {
+  remove_list_global_variable = { name = xjfs_masters target = this }
+  if = { limit = { faith = faith:xj_line_wrath xjfs_has_elder = no }
+   faith = { set_variable = { name = xjfs_silent value = 1 years = 18 } }
+  }
+ }
+}

@@ -1,0 +1,41 @@
+﻿on_game_start_after_lobby = { on_actions = { xjw_arrival } }
+xjw_arrival = {
+ effect = {
+  character:xj_1715 ?= {
+   if = { limit = { is_alive = yes has_title = title:c_nf_xj_xiaofu }
+    xj_init = yes
+    # 【推演补写】给无地家主留一条原生请愿途径。只给宣称，不给地，也不许借此越旨攻伐。
+    if = { limit = { NOT = { has_claim_on = title:c_xj_shubei } } add_unpressed_claim = title:c_xj_shubei }
+    change_influence = 20
+    if = { limit = { NOT = { has_character_modifier = xjw_visits } } add_character_modifier = { modifier = xjw_visits } }
+    xjw_heirloom = yes
+   }
+  }
+ }
+}
+on_title_gain = { on_actions = { xjw_new_head } }
+xjw_new_head = {
+ trigger = { xjw_blood = yes }
+ effect = {
+  # 授地时引擎会沿用授地方的政体。须在本次交接结束前接回自家的旧庄和建筑。
+  if = {
+   limit = {
+    has_title = title:c_nf_xj_xiaofu is_landed = yes
+    highest_held_title_tier < tier_empire
+    NOT = { has_government = xj_clans_government }
+   }
+   change_government = xj_clans_government
+  }
+  if = { limit = { has_title = title:c_nf_xj_xiaofu NOT = { has_character_modifier = xjw_visits } }
+   xj_init = yes
+   add_character_modifier = { modifier = xjw_visits }
+  }
+ }
+}
+on_title_lost = { on_actions = { xjw_old_head } }
+xjw_old_head = {
+ trigger = { has_character_modifier = xjw_visits }
+ effect = {
+  if = { limit = { NOT = { has_title = title:c_nf_xj_xiaofu } } remove_character_modifier = xjw_visits }
+ }
+}

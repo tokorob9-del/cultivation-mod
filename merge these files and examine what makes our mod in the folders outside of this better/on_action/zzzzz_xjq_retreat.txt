@@ -1,0 +1,21 @@
+﻿on_game_start_after_lobby = { on_actions = { xjq_first_sky } }
+quarterly_playable_pulse = { on_actions = { xjq_first_sky xjq_seal_done } }
+on_title_gain = { on_actions = { xjq_new_honour } }
+xjq_first_sky = {
+ trigger = { NOT = { has_global_variable = xjq_heavens_104 } }
+ effect = { xjq_begin_heavens = yes }
+}
+xjq_new_honour = {
+ trigger = { xj_upper_body = yes NOT = { has_character_flag = xjq_changing } }
+ effect = { xjq_after_seal = yes }
+}
+xjq_seal_done = {
+ trigger = { xjq_needs_handover = yes }
+ effect = { xjq_retire = yes }
+}
+
+random_yearly_everyone_pulse = { on_actions = { xjq_sky_year } }
+xjq_sky_year = {
+ trigger = { has_character_flag = xj_hidden_court xj_upper_body = yes is_alive = yes }
+ effect = { xjq_high_year = yes }
+}

@@ -1,0 +1,14 @@
+﻿on_game_start_after_lobby = { on_actions = { xj_reconcile_save_102 } }
+quarterly_playable_pulse = { on_actions = { xj_reconcile_save_102 } }
+xj_reconcile_save_102 = {
+ trigger = { NOT = { has_global_variable = xj_reconciled_102 } }
+ effect = { xj_reconcile_102 = yes }
+}
+on_trait_gained = { on_actions = { xj_cleanse_on_attainment } }
+xj_cleanse_on_attainment = {
+ trigger = {
+  scope:trait ?= { OR = { has_trait_flag = xj_cultivated_body has_trait_flag = age_related_ailment } }
+  xj_aged_in_error = yes
+ }
+ effect = { xj_clear_frail_age = yes }
+}

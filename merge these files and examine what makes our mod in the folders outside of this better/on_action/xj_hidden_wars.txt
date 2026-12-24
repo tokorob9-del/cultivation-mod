@@ -1,0 +1,25 @@
+﻿on_war_started = { on_actions = { xj_war_started } }
+xj_war_started = { effect = {
+if = { limit = { xj_mortal_war = yes }  if = { limit = { exists = scope:attacker exists = scope:defender } scope:attacker = { if = { limit = { is_landed = yes NOT = { has_variable = xj_front } } set_variable = { name = xj_front value = scope:defender years = 12 } } } }
+ if = { limit = { exists = scope:defender exists = scope:attacker } scope:defender = { if = { limit = { is_landed = yes NOT = { has_variable = xj_front } } set_variable = { name = xj_front value = scope:attacker years = 12 } } } }
+ } } }
+on_war_won_attacker = { on_actions = { xj_war_won_attacker } }
+xj_war_won_attacker = { effect = {
+ if = { limit = { exists = scope:attacker exists = scope:defender } scope:attacker = { if = { limit = { has_variable = xj_front var:xj_front = scope:defender } if = { limit = { has_variable = xj_backer } xj_war_win = yes } xj_war_done = yes } } }
+ if = { limit = { exists = scope:defender exists = scope:attacker } scope:defender = { if = { limit = { has_variable = xj_front var:xj_front = scope:attacker } if = { limit = { has_variable = xj_backer } xj_war_loss = yes } xj_war_done = yes } } }
+} }
+on_war_won_defender = { on_actions = { xj_war_won_defender } }
+xj_war_won_defender = { effect = {
+ if = { limit = { exists = scope:attacker exists = scope:defender } scope:attacker = { if = { limit = { has_variable = xj_front var:xj_front = scope:defender } if = { limit = { has_variable = xj_backer } xj_war_loss = yes } xj_war_done = yes } } }
+ if = { limit = { exists = scope:defender exists = scope:attacker } scope:defender = { if = { limit = { has_variable = xj_front var:xj_front = scope:attacker } if = { limit = { has_variable = xj_backer } xj_war_win = yes } xj_war_done = yes } } }
+} }
+on_war_white_peace = { on_actions = { xj_war_white_peace } }
+xj_war_white_peace = { effect = {
+ if = { limit = { exists = scope:attacker exists = scope:defender } scope:attacker = { if = { limit = { has_variable = xj_front var:xj_front = scope:defender } xj_war_done = yes } } }
+ if = { limit = { exists = scope:defender exists = scope:attacker } scope:defender = { if = { limit = { has_variable = xj_front var:xj_front = scope:attacker } xj_war_done = yes } } }
+} }
+on_war_invalidated = { on_actions = { xj_war_invalidated } }
+xj_war_invalidated = { effect = {
+ if = { limit = { exists = scope:attacker exists = scope:defender } scope:attacker = { if = { limit = { has_variable = xj_front var:xj_front = scope:defender } xj_war_done = yes } } }
+ if = { limit = { exists = scope:defender exists = scope:attacker } scope:defender = { if = { limit = { has_variable = xj_front var:xj_front = scope:attacker } xj_war_done = yes } } }
+} }

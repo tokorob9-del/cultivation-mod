@@ -1,0 +1,7 @@
+﻿on_game_start_after_lobby = { on_actions = { xjgd_count } }
+xjgd_count = { effect = { xjgd_init = yes } }
+random_yearly_everyone_pulse = { on_actions = { xjgd_watch } }
+xjgd_watch = {
+ trigger = { is_ruler = yes is_landed = yes is_alive = yes OR = { xj_is_monk = yes xjgd_public = yes } }
+ effect = { xjgd_year = yes }
+}

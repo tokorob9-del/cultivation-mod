@@ -1,0 +1,26 @@
+﻿quarterly_playable_pulse = { on_actions = { xj8_old_records } }
+xj8_old_records = {
+ trigger = { is_ai = no NOT = { has_global_variable = xj8_house_records } }
+ effect = { xj8_first_records = yes }
+}
+
+on_death = { on_actions = { xj8_testament } }
+xj8_testament = {
+ trigger = { OR = { has_variable = xj8_deposit has_variable = xj8_charge } }
+ effect = {
+  if = { limit = { has_variable = xj8_deposit } xj8_open_seal = yes }
+  if = { limit = { has_variable = xj8_charge } xj8_called_home = yes }
+ }
+}
+
+on_game_start_after_lobby = { on_actions = { xj8_qingsui_meeting } }
+xj8_qingsui_meeting = {
+ trigger = { character:xj_5 ?= { xj8_peak_visit = yes } }
+ effect = {
+  character:xj_5 = {
+   if = { limit = { is_ai = yes } xj8_peak_gifts = yes }
+   else = { trigger_event = { id = xjsheng.0022 } }
+  }
+ }
+}
+

@@ -1,0 +1,5 @@
+﻿on_player_royal_court_first_gained = {
+ trigger = { xjgs_proven = no NOT = { has_character_flag = xjmt_entering } }
+ events = { delay = { days = 1 } court_maintenance.0011 }
+ effect = { send_interface_toast = { type = event_toast_effect_good title = gained_royal_court_toast left_icon = root custom_tooltip = gained_royal_court_toast_desc } }
+}

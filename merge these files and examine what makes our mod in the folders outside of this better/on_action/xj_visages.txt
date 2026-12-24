@@ -1,0 +1,34 @@
+﻿on_game_start = { on_actions = { xj_vis_start } }
+xj_vis_start = {
+ effect = {
+  every_ruler = {
+   limit = {
+    has_trait = xj_original
+    NOT = { this ?= character:xj_1715 } # 萧复已有专属面貌。
+    is_from_ruler_designer = no
+    NOR = { exists = father exists = mother }
+   }
+   xj_vis_give = yes
+  }
+ }
+}
+on_game_start_after_lobby = { on_actions = { xj_vis_courts } }
+xj_vis_courts = {
+ effect = {
+  every_living_character = {
+   limit = { xj_vis_founder = yes }
+   xj_vis_give = yes
+  }
+ }
+}
+on_character_created = { on_actions = { xj_vis_arrival } }
+xj_vis_arrival = {
+ trigger = {
+  xj_vis_founder = yes
+  trigger_if = {
+   limit = { exists = scope:creation_reason }
+   NOT = { scope:creation_reason = flag:ruler_designer }
+  }
+ }
+ effect = { xj_vis_give = yes }
+}

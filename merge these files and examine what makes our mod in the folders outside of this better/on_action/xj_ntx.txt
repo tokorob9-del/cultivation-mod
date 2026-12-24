@@ -1,0 +1,16 @@
+﻿yearly_global_pulse = {
+ on_actions = { xj_ntx_annals }
+}
+xj_ntx_annals = {
+ trigger = {
+  has_game_rule = xjj_annals
+ }
+ effect = {
+  character:xj_1061 ?= {
+   if = {
+    limit = { is_alive = yes has_character_flag = xj_ntx_story }
+    xj_ntx_clock = yes
+   }
+  }
+ }
+}

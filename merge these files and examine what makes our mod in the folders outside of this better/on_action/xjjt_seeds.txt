@@ -1,0 +1,12 @@
+﻿on_game_start_after_lobby = { on_actions = { xjjt_count_seeds } }
+xjjt_count_seeds = {
+ effect = {
+  set_global_variable = { name = xj_seeds value = 0 }
+  dynasty:xj_house_1 = {
+   every_dynasty_member = {
+    limit = { is_alive = yes has_trait = xj_seed }
+    change_global_variable = { name = xj_seeds add = 1 }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+﻿on_trade_route_created = {
+ on_actions = { xj_route_at_wharf }
+}
+
+xj_route_at_wharf = {
+ trigger = { exists = scope:trade_route is_ruler = yes NOT = { has_character_flag = xj_newroute } }
+ effect = { add_character_flag = { flag = xj_newroute days = 365 }  xj_receipt = yes if = { limit = { is_ai = no } trigger_event = { id = xjport.0001 days = 2 }  }  }
+}
+
+on_gdp_trader_arrived_at_market = {
+ on_actions = { xj_returning_trader }
+}
+
+xj_returning_trader = {
+ trigger = { is_alive = yes NOT = { has_character_flag = xj_piloted } }
+ effect = { add_character_flag = { flag = xj_piloted days = 365 } add_prestige = 4 if = { limit = { is_ruler = yes } xj_receipt = yes  } else = { employer ?= { if = { limit = { is_ruler = yes NOT = { has_character_flag = xj_pilotbill } } xj_receipt = yes add_character_flag = { flag = xj_pilotbill days = 365 }  } } } }
+}
+
+yearly_playable_pulse = {
+ on_actions = { xj_receipt_year }
+}
+
+xj_receipt_year = {
+ trigger = { is_ruler = yes xj_has_caravan = yes }
+ effect = { xj_receipt = yes if = { limit = { is_ai = yes var:xj_bills >= 3 } change_variable = { name = xj_bills add = -3 } add_character_modifier = { modifier = xj_ship days = 900 }  }  }
+}

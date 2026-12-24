@@ -1,0 +1,60 @@
+﻿yearly_global_pulse = {
+ on_actions = { xj_ring_bell }
+}
+
+xj_ring_bell = {
+ effect = { if = { limit = { current_date >= 879.1.1 NOT = { has_global_variable = xj_tidings_1 } } xj_tide_1 = yes } 
+if = { limit = { current_date >= 926.1.1 NOT = { has_global_variable = xj_tidings_2 } } xj_tide_2 = yes } 
+if = { limit = { current_date >= 946.1.1 NOT = { has_global_variable = xj_tidings_3 } } xj_tide_3 = yes } 
+if = { limit = { current_date >= 957.1.1 NOT = { has_global_variable = xj_tidings_4 } } xj_tide_4 = yes } 
+if = { limit = { current_date >= 960.1.1 NOT = { has_global_variable = xj_tidings_5 } } xj_tide_5 = yes } 
+if = { limit = { current_date >= 974.1.1 NOT = { has_global_variable = xj_tidings_6 } } xj_tide_6 = yes } 
+if = { limit = { current_date >= 1000.1.1 NOT = { has_global_variable = xj_tidings_7 } } xj_tide_7 = yes } 
+if = { limit = { current_date >= 1020.1.1 NOT = { has_global_variable = xj_tidings_8 } } xj_tide_8 = yes } 
+if = { limit = { current_date >= 1035.1.1 NOT = { has_global_variable = xj_tidings_9 } } xj_tide_9 = yes } 
+if = { limit = { current_date >= 1085.1.1 NOT = { has_global_variable = xj_tidings_10 } } xj_tide_10 = yes } 
+xj_sui_comes = yes
+if = { limit = { current_date >= 913.1.1 NOT = { has_global_variable = xj_frontier_1 } } xj_frontier_1 = yes } 
+if = { limit = { current_date >= 915.1.1 NOT = { has_global_variable = xj_frontier_2 } } xj_frontier_2 = yes } 
+if = { limit = { current_date >= 956.1.1 NOT = { has_global_variable = xj_frontier_3 } } xj_frontier_3 = yes } 
+if = { limit = { current_date >= 959.1.1 NOT = { has_global_variable = xj_frontier_4 } } xj_frontier_4 = yes } 
+if = { limit = { current_date >= 971.1.1 NOT = { has_global_variable = xj_mifan_conclave } } set_global_variable = { name = xj_mifan_conclave value = yes } title:d_xj_fudong = { holder ?= { xj_food_init = yes trigger_event = { id = xjnews.0032 }  } } } 
+if = { limit = { current_date >= 972.1.1 NOT = { has_global_variable = xj_cave_visits } } set_global_variable = { name = xj_cave_visits value = yes } if = { limit = { has_global_variable = xj_mifan_oath } title:c_xj_funan = { holder ?= { if = { limit = { xj_may_cave_fu = yes } xj_food_init = yes trigger_event = { id = xjnews.0033 days = 4 }  }  } } title:c_xj_baijiang = { holder ?= { if = { limit = { xj_may_cave_mi = yes } xj_food_init = yes trigger_event = { id = xjnews.0034 days = 13 }  }  } } title:c_xj_newbc = { holder ?= { if = { limit = { xj_may_cave_fan = yes } xj_food_init = yes trigger_event = { id = xjnews.0035 days = 22 }  }  } }  }  } 
+if = { limit = { current_date >= 975.1.1 NOT = { has_global_variable = xj_bai_record } } set_global_variable = { name = xj_bai_record value = yes }  } 
+if = { limit = { current_date >= 973.1.1 NOT = { has_global_variable = xj_open_hai } } set_global_variable = { name = xj_open_hai value = yes } title:c_xj_bulling = { holder ?= { xj_food_init = yes trigger_event = { id = xjnews.0017 }  } } } 
+if = { limit = { current_date >= 1003.1.1 NOT = { has_global_variable = xj_huai_offer } } set_global_variable = { name = xj_huai_offer value = yes } title:k_xj_zhao = { holder ?= { if = { limit = { is_independent_ruler = yes } trigger_event = { id = xjnews.0018 }  } } } } 
+if = { limit = { current_date >= 1004.1.1 NOT = { has_global_variable = xj_huai_asked } } set_global_variable = { name = xj_huai_asked value = yes } title:d_xj_cheng = { holder ?= { if = { limit = { xj_huai_answer_cheng = yes } xj_food_init = yes trigger_event = { id = xjnews.0024 days = 3 }  }  } } title:d_xj_du = { holder ?= { if = { limit = { xj_huai_answer_du = yes } xj_food_init = yes trigger_event = { id = xjnews.0025 days = 12 }  }  } } title:c_xj_bulling = { holder ?= { if = { limit = { xj_huai_answer_hai = yes } xj_food_init = yes trigger_event = { id = xjnews.0026 days = 21 }  }  } }  } 
+if = { limit = { current_date >= 1005.1.1 NOT = { has_global_variable = xj_huai_done } } set_global_variable = { name = xj_huai_done value = yes } title:k_xj_zhao = { holder ?= { trigger_event = { id = xjnews.0027 days = 2 }  } } } 
+if = { limit = { current_date >= 1075.1.1 NOT = { has_global_variable = xj_sanxi_visit } } set_global_variable = { name = xj_sanxi_visit value = yes } xj_sanxi_register = yes every_player = { limit = { is_landed = yes xj_xu_road = yes } xj_food_init = yes trigger_event = { id = xjnews.0057 days = 6 }  }  } 
+if = { limit = { current_date >= 964.1.1 NOT = { has_global_variable = xj_open_cheng } } set_global_variable = { name = xj_open_cheng value = yes } title:d_xj_cheng = { if = { limit = { has_custom_title_name = no } holder ?= { xj_food_init = yes trigger_event = { id = xjnews.0015 }  } } }  } 
+if = { limit = { current_date >= 969.1.1 NOT = { has_global_variable = xj_open_du } } set_global_variable = { name = xj_open_du value = yes } title:d_xj_du = { if = { limit = { has_custom_title_name = no } holder ?= { xj_food_init = yes trigger_event = { id = xjnews.0016 }  } } }  } 
+ }
+}
+
+yearly_global_pulse = {
+ on_actions = { xj_homeward }
+}
+
+xj_homeward = {
+ effect = { if = { limit = { current_date >= 868.1.1 current_date < 869.1.1  } character:xj_1 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_character_flag = xj_annal_112 } } xj_init = yes add_character_flag = xj_annal_112 trigger_event = { id = xjnews.0112 days = 13 }  }  } } 
+if = { limit = { current_date >= 873.1.1 current_date < 874.1.1  } character:xj_1 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no OR = { NOT = { character:xj_2 ?= { has_character_flag = xj_ty_story } } character:xj_2 ?= { has_character_modifier = xj_ty_silk } } NOT = { has_character_flag = xj_annal_101 } } xj_init = yes add_character_flag = xj_annal_101 trigger_event = { id = xjnews.0101 days = 13 }  }  } } 
+if = { limit = { current_date >= 868.1.1 current_date < 869.1.1  } character:xj_2 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_character_flag = xj_annal_102 } } xj_init = yes add_character_flag = xj_annal_102 trigger_event = { id = xjnews.0102 days = 14 }  }  } } 
+if = { limit = { current_date >= 868.1.1 current_date < 869.1.1  } character:xj_5 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_character_flag = xj_annal_103 } } xj_init = yes add_character_flag = xj_annal_103 trigger_event = { id = xjnews.0103 days = 17 }  }  } } 
+if = { limit = { current_date >= 885.1.1 current_date < 886.1.1  } character:xj_1 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no OR = { NOT = { has_character_flag = xj_xp_story } AND = { character:xjj_dong ?= { is_alive = yes  } character:xjj_tian ?= { is_alive = yes  } } } NOT = { has_character_flag = xj_annal_104 } } xj_init = yes add_character_flag = xj_annal_104 trigger_event = { id = xjnews.0104 days = 13 }  }  } } 
+if = { limit = { current_date >= 880.1.1 current_date < 881.1.1  } character:xj_5 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no OR = { NOT = { has_global_variable = xj_cj_started } var:xj_cj_step ?= 6 } character:xj_411 ?= { is_alive = yes } character:xj_413 ?= { is_alive = yes } NOT = { has_character_flag = xj_annal_105 } } xj_init = yes add_character_flag = xj_annal_105 trigger_event = { id = xjnews.0105 days = 17 }  }  } } 
+if = { limit = { current_date >= 887.1.1 current_date < 888.1.1  } character:xj_1 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_character_flag = xj_xp_story } NOT = { has_character_flag = xj_annal_106 } } xj_init = yes add_character_flag = xj_annal_106 trigger_event = { id = xjnews.0106 days = 13 }  }  } } 
+if = { limit = { current_date >= 888.1.1 current_date < 889.1.1  } character:xj_2 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no OR = { NOT = { has_global_variable = xj_cj_started } character:xj_5 ?= { OR = { var:xj_cj_step ?= 8 var:xj_cj_step ?= 300 } } } NOT = { character:xj_1 ?= { has_character_flag = xj_xp_story } } NOT = { has_character_flag = xj_annal_107 } } xj_init = yes add_character_flag = xj_annal_107 trigger_event = { id = xjnews.0107 days = 14 }  }  } } 
+if = { limit = { current_date >= 890.1.1 current_date < 891.1.1  } character:xj_5 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_global_variable = xj_cj_started } NOT = { has_character_flag = xj_annal_108 } } xj_init = yes add_character_flag = xj_annal_108 trigger_event = { id = xjnews.0108 days = 17 }  }  } } 
+if = { limit = { current_date >= 891.1.1 current_date < 892.1.1  } character:xj_2 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_global_variable = xj_cj_started } NOT = { has_character_flag = xj_annal_109 } } xj_init = yes add_character_flag = xj_annal_109 trigger_event = { id = xjnews.0109 days = 14 }  }  } } 
+if = { limit = { current_date >= 895.1.1 current_date < 896.1.1  } character:xj_5 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no OR = { NOT = { has_global_variable = xj_cj_started } has_character_flag = xj_cj_plain var:xj_master ?= character:xj_1061 } NOT = { has_character_flag = xj_annal_110 } } xj_init = yes add_character_flag = xj_annal_110 trigger_event = { id = xjnews.0110 days = 17 }  }  } } 
+if = { limit = { current_date >= 919.1.1 current_date < 920.1.1  } character:xj_2 ?= { if = { limit = { is_alive = yes is_landed = yes is_imprisoned = no NOT = { has_character_flag = xj_ty_story } NOT = { has_character_flag = xj_annal_111 } } xj_init = yes add_character_flag = xj_annal_111 trigger_event = { id = xjnews.0111 days = 14 }  }  } } 
+ }
+}
+
+yearly_global_pulse = {
+ on_actions = { xj_kan_tide }
+}
+
+xj_kan_tide = {
+ effect = { if = { limit = { current_date >= 1055.1.1 NOT = { has_global_variable = xj_kan_river_tide } } set_global_variable = { name = xj_kan_river_tide value = yes } if = { limit = { character:xj_501 ?= { is_alive = yes has_trait = xj_path_creek } NOR = { has_global_variable = xj_daling_fallen has_global_variable = xj_kan_settled exists = title:e_xj_guo_waterkan.holder } } every_player = { limit = { is_landed = yes } xj_food_init = yes trigger_event = { id = xjnews.0062 days = 6 }  }  }  }  }
+}

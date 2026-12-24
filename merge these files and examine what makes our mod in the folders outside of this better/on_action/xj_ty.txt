@@ -1,0 +1,5 @@
+﻿yearly_global_pulse = { on_actions = { xj_ty_calendar } }
+xj_ty_calendar = {
+ trigger = { has_game_rule = xjj_annals character:xj_2 ?= { xj_ty_almanac = yes } }
+ effect = { character:xj_2 = { xj_ty_clock = yes } }
+}

@@ -1,0 +1,16 @@
+﻿yearly_global_pulse = {
+ on_actions = { xj_cbz_annals }
+}
+xj_cbz_annals = {
+ trigger = {
+  has_game_rule = xjj_annals
+ }
+ effect = {
+  character:xj_1057 ?= {
+   if = {
+    limit = { is_alive = yes has_character_flag = xj_cbz_story }
+    xj_cbz_clock = yes
+   }
+  }
+ }
+}

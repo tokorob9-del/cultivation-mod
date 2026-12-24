@@ -1,0 +1,39 @@
+﻿# 【推演补写】只为实际玩家低频查堂前争用与境内冲突。AI另走原生年结，不反复遍查天下。
+yearly_playable_pulse = { on_actions = { xjb_house_year } }
+xjb_house_year = {
+ trigger = { is_alive = yes is_ai = no is_ruler = yes is_landed = yes is_imprisoned = no xj_upper_body = no }
+ effect = {
+  if = { limit = { xjb_fit = yes xjb_free = yes }
+   save_scope_as = xjb_leader
+   if = { limit = { xjb_young = yes }
+    random = { chance = 14 xjb_raid = yes }
+   }
+   else_if = { limit = { xjb_foundation = yes }
+    random = { chance = 25 xjb_offer = yes }
+   }
+   else_if = { limit = { xjb_purple = yes }
+    xjb_strife = yes
+   }
+  }
+  if = { limit = { xj_practices = yes } xjb_listen = yes }
+  if = { limit = { has_variable = xjb_owner } xjb_relic_year = yes }
+  if = { limit = { xjb_at_home = yes xj_practices = yes xj_rank >= 2 NOT = { has_character_flag = xjq_paid_school } }
+   xjb_ask_two = yes
+  }
+ }
+}
+
+# 只有实际过境才查截杀，日常差事不遍历地图。
+on_travel_plan_movement = { on_actions = { xjb_at_ford } }
+xjb_at_ford = {
+ trigger = {
+  is_ai = yes is_travelling = yes is_ruler = yes
+  location.county.holder ?= { is_ai = no xjb_foundation = yes xjb_free = yes }
+  xjb_unescorted = yes
+ }
+ effect = {
+  save_scope_as = xjb_foe
+  location = { save_scope_as = xjb_site }
+  location.county.holder = { xjb_check_passenger = yes }
+ }
+}

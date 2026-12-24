@@ -1,0 +1,58 @@
+﻿on_game_start = { on_actions = { xj_n_inner_hire } }
+xj_n_inner_hire = {
+ effect = {
+  character:xj_1853 ?= {
+   if = { limit = { is_alive = yes NOT = { has_variable = can_not_marry } }
+    set_variable = { name = can_not_marry value = yes days = 33 }
+    set_variable = { name = xj_n_pre_hire value = yes days = 33 }
+   }
+  }
+ }
+}
+on_game_start_after_lobby = { on_actions = { xj_n_first_day } }
+xj_n_first_day = {
+ effect = {
+  title:e_xj_zhao.holder ?= {
+   if = { limit = { xj_n_sovereign = yes }
+    if = { limit = { this = character:xj_1001 } xj_n_first_officers = yes }
+    if = { limit = { NOT = { has_realm_law = xj_n_emperor_succession_law } } add_realm_law_skip_effects = xj_n_emperor_succession_law }
+    xj_n_next_session = yes
+   }
+  }
+ }
+}
+# Wait for title consolidation and the ordinary xjc_handover. Do not annex or recreate a lost throne.
+on_title_gain = { on_actions = { xj_n_new_throne } }
+xj_n_new_throne = {
+ trigger = { scope:title ?= title:e_xj_zhao }
+ effect = { trigger_event = { on_action = xj_n_sitting days = 4 } }
+}
+quarterly_playable_pulse = { on_actions = { xj_n_sitting } }
+xj_n_sitting = {
+ trigger = { primary_title ?= title:e_xj_zhao is_independent_ruler = yes is_landed = yes xj_upper_body = no }
+ effect = {
+  if = { limit = { NOT = { has_government = xj_n_celestial_government } } change_government = xj_n_celestial_government }
+  if = { limit = { NOT = { has_realm_law = xj_n_emperor_succession_law } } add_realm_law_skip_effects = xj_n_emperor_succession_law }
+    xj_n_next_session = yes
+ }
+}
+# Each temple responds only once per levy. No long-lived scope to a war or a deceased liege.
+on_war_started = { on_actions = { xj_n_temple_order } }
+xj_n_temple_order = {
+ trigger = {
+  title:e_xj_zhao.holder ?= {
+   has_diarchy_type = xj_n_guard has_diarchy_active_parameter = xj_n_temple_call
+   NOT = { has_character_flag = xj_n_called }
+   OR = { this ?= scope:war.primary_attacker this ?= scope:war.primary_defender }
+  }
+ }
+ effect = { title:e_xj_zhao.holder = { trigger_event = { on_action = xj_n_war_grain days = 5 } } }
+}
+xj_n_war_grain = {
+ trigger = {
+  is_at_war = yes xj_n_sovereign = yes
+  has_diarchy_type = xj_n_guard has_diarchy_active_parameter = xj_n_temple_call
+  NOT = { has_character_flag = xj_n_called }
+ }
+ effect = { xj_n_send_writ = yes }
+}

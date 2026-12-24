@@ -1,0 +1,33 @@
+﻿on_game_start_after_lobby = { on_actions = { xja_home } }
+on_birthday = { on_actions = { xja_seven } }
+on_trait_gained = { on_actions = { xja_weapon } }
+xja_home = {
+ trigger = {
+  character:xja_jingming ?= { is_alive = yes age = 1 has_title = title:c_xja_xicha }
+  character:xja_zheyan ?= { is_alive = yes is_landed = no }
+ }
+ effect = {
+  character:xja_zheyan = { xj_init = yes add_character_modifier = { modifier = xja_suwei } }
+  character:xja_jingming = {
+   xj_init = yes
+   if = { limit = { NOT = { father ?= { employer ?= character:xja_jingming } } }
+    add_courtier = character:xja_zheyan
+   }
+   if = { limit = { NOT = { has_relation_guardian = character:xja_zheyan } }
+    set_relation_guardian = character:xja_zheyan
+   }
+   if = { limit = { has_active_diarchy = no } try_start_diarchy = regency }
+   if = { limit = { has_active_diarchy = yes NOT = { father ?= { is_diarch_of_target = character:xja_jingming } } }
+    set_diarch = character:xja_zheyan
+   }
+  }
+ }
+}
+xja_seven = {
+ trigger = { age = 7 is_ai = no xja_family = yes }
+ effect = { trigger_event = { id = xja.0001 } }
+}
+xja_weapon = {
+ trigger = { this = character:xja_jingming is_alive = yes scope:trait ?= { has_trait_flag = xj_cultivated_body } xj_rank = 2 xja_jade_path = yes NOT = { has_character_flag = xja_given_axe } }
+ effect = { xja_arm = yes }
+}

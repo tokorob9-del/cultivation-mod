@@ -1,0 +1,13 @@
+﻿yearly_global_pulse = {
+ on_actions = { xj_feng_annals }
+}
+xj_feng_annals = {
+ trigger = {
+  has_game_rule = xjj_annals character:xjj_feng ?= { is_alive = yes has_character_flag = xj_feng_story }
+ }
+ effect = {
+  character:xjj_feng ?= {
+   xj_feng_clock = yes
+  }
+ }
+}

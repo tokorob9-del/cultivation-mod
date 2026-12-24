@@ -1,0 +1,6 @@
+﻿on_game_start_after_lobby = { on_actions = { xj_restore_elders } }
+xj_restore_elders = {
+ effect = {
+  every_ruler = { limit = { xj_rank >= 5 } xj_init = yes xj_restore_arts = yes }
+ }
+}

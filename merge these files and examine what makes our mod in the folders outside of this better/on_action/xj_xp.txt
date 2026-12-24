@@ -1,0 +1,29 @@
+﻿yearly_global_pulse = {
+ on_actions = { xj_xp_annals }
+}
+xj_xp_annals = {
+ trigger = {
+  has_game_rule = xjj_annals
+ }
+ effect = {
+  character:xj_1 ?= {
+   if = {
+    limit = { is_alive = yes has_character_flag = xj_xp_story }
+    xj_xp_clock = yes
+   }
+  }
+  if = {
+   limit = { has_global_variable = xj_xp_fallen current_date >= 888.1.1 NOT = { has_global_variable = xj_xp_recalled } }
+   xj_cj_find_house = yes
+   scope:xj_cj_house ?= {
+    trigger_event = { id = xj_xp.0011 days = 118 }
+   }
+  }
+  character:xj_1 ?= {
+   if = {
+    limit = { is_alive = yes has_character_flag = xj_xp_shadow }
+    xj_xp_blight = yes
+   }
+  }
+ }
+}

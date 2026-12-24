@@ -1,0 +1,24 @@
+﻿yearly_global_pulse = {
+ on_actions = { xj_xx_annals }
+}
+xj_xx_annals = {
+ trigger = {
+  has_game_rule = xjj_annals
+ }
+ effect = {
+  character:xj_4 ?= {
+   if = {
+    limit = { is_alive = yes has_character_flag = xj_xx_story }
+    xj_xx_clock = yes
+   }
+  }
+  if = {
+   limit = { current_date >= 886.1.1 current_date < 889.1.1 NOT = { has_global_variable = xj_xx_born } }
+   xj_xx_birth = yes
+  }
+  if = {
+   limit = { current_date >= 892.1.1 current_date < 896.1.1 NOT = { has_global_variable = xj_cj_born } NOT = { has_global_variable = xj_cj_post } }
+   xj_cj_birth = yes
+  }
+ }
+}

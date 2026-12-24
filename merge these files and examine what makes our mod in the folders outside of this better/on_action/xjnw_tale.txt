@@ -1,0 +1,10 @@
+﻿on_birthday = { on_actions = { xjnw_birthday } }
+xjnw_birthday = {
+ trigger = { this ?= character:xjj_wan xjnw_person = yes has_game_rule = xjj_annals age >= 24 }
+ effect = {
+  xj_init = yes
+  xjnw_work = yes
+  if = { limit = { xj8_moon_peak = yes } trigger_event = { id = xjsheng.0580 days = 95 } }
+  trigger_event = { id = xj_nw.0901 days = 10 }
+ }
+}

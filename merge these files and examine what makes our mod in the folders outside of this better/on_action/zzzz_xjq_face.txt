@@ -1,0 +1,21 @@
+﻿# 兼容旧档。首季全图仅一次。以后只在入道、换境或长大时重定。
+on_game_start_after_lobby = { on_actions = { xjq_open_faces } }
+quarterly_playable_pulse = { on_actions = { xjq_open_faces } }
+on_trait_gained = { on_actions = { xjq_attainment } }
+on_birthday = { on_actions = { xjq_growing } }
+xjq_open_faces = {
+ trigger = { OR = {
+  NOT = { has_global_variable = xjq_seen_104b }
+  NOT = { has_global_variable = xja_birth_register }
+  character:xj_1057 ?= { is_alive = yes NOT = { has_trait = xjq_baoshu } }
+ } }
+ effect = { xjq_reconcile = yes xja_check_endowments = yes xjq_recall_baoshu = yes }
+}
+xjq_attainment = {
+ trigger = { scope:trait ?= { has_trait_flag = xj_cultivated_body } is_alive = yes }
+ effect = { xjq_set_face = yes }
+}
+xjq_growing = {
+ trigger = { age <= 65 has_trait_with_flag = xj_cultivated_body }
+ effect = { xjq_set_face = yes }
+}

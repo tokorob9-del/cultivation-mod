@@ -1,0 +1,312 @@
+﻿# 【推演补写】同日与收支、弟子请粮错开。先记下本年已经排期，触发当日重查境界、身份与空闲。
+yearly_playable_pulse = { on_actions = { xjys_calendar } }
+xjys_calendar = {
+ trigger = { is_alive = yes is_ai = no is_ruler = yes NOT = { has_character_flag = xjys_dated } }
+ effect = {
+  add_character_flag = { flag = xjys_dated days = 345 }
+  trigger_event = { on_action = xjys_docket days = 41 }
+ }
+}
+xjys_docket = {
+ trigger = { is_alive = yes is_ai = no is_ruler = yes }
+ effect = {
+  if = { limit = { xjys_free = yes }
+   xj_init = yes
+   xjys_reckon = yes
+   if = { limit = { xjys_player = yes } trigger_event = { on_action = xjys_route } }
+  }
+ }
+}
+xjys_route = {
+ trigger = { xjys_player = yes }
+ first_valid_on_action = { xjys_draw_0 xjys_draw_1 xjys_draw_2 xjys_draw_3 xjys_draw_4 xjys_draw_5 xjys_draw_6 }
+}
+
+# 凡人。专属题只占本次抽选的一席。
+xjys_draw_0 = {
+ trigger = { xjys_grade_0 = yes }
+ random_events = {
+  chance_to_happen = 42
+  440 = xjys.0045 # 箸划田界
+  720 = xjys.0046 # 青衫旧血
+  530 = xjys.0047 # 戏台肩头
+  100 = xjys.0048 # 袋底薄契
+  305 = xjys.0049 # 残符落灰
+  560 = xjys.0050 # 红轿携算盘
+  100 = xjys.0051 # 仙虹惊耕
+  300 = xjys.0052 # 粥碗藏锋
+  1800 = xjys.0053 # 铁锄悬首
+  100 = xjys.0054 # 双状同笔
+  100 = xjys.0055 # 赤羽焚川
+  320 = xjys.0056 # 夜梯问匣
+  700 = xjys.0057 # 长凳测仙
+  280 = xjys.0058 # 断刀故卒
+  850 = xjys.0081 # 无印真诏
+  210 = xjys.0082 # 七户一名
+  440 = xjys.0083 # 香火逃租
+ }
+}
+
+# 胎息。专属题只占本次抽选的一席。
+xjys_draw_1 = {
+ trigger = { xjys_grade_1 = yes }
+ random_events = {
+  chance_to_happen = 42
+  100 = xjys.0001 # 刃叶秋收
+  100 = xjys.0003 # 银盒砂糠
+  100 = xjys.0004 # 啮袋枯骨
+  100 = xjys.0005 # 断枝白烟
+  100 = xjys.0006 # 阴风古灶
+  100 = xjys.0007 # 青石蛇首
+  160 = xjys.0011 # 荒夜青狼
+  100 = xjys.0013 # 暮市遗弓
+  230 = xjys.0014 # 残旗压亩
+  180 = xjys.0015 # 借猎开道
+  440 = xjys.0020 # 霜鬓分羹
+  650 = xjys.0022 # 灯下让米
+  470 = xjys.0023 # 泥履叩仙
+  380 = xjys.0024 # 窗外故人
+  490 = xjys.0029 # 席上冷箸
+  600 = xjys.0030 # 稻花私约
+  100 = xjys.0031 # 断谱求归
+  580 = xjys.0032 # 雾锁内贼
+  170 = xjys.0033 # 寒驿雪花酒
+  260 = xjys.0034 # 蛇血蛊筒
+  340 = xjys.0035 # 素棺藏种
+  530 = xjys.0044 # 过客丹炉
+  850 = xjys.0081 # 无印真诏
+  210 = xjys.0082 # 七户一名
+  440 = xjys.0083 # 香火逃租
+  250 = xjys.0088 # 断崖末剑
+  410 = xjys.0089 # 丹香透墙
+  240 = xjys.0090 # 墨点死门
+ }
+}
+
+# 练气。专属题只占本次抽选的一席。
+xjys_draw_2 = {
+ trigger = { xjys_grade_2 = yes }
+ random_events = {
+  chance_to_happen = 42
+  100 = xjys.0002 # 残指盐道
+  100 = xjys.0008 # 暗巷半符
+  170 = xjys.0009 # 鞭落洗盏
+  270 = xjys.0010 # 百岁枯刀
+  170 = xjys.0012 # 寒泉旧碑
+  320 = xjys.0016 # 烟波月市
+  240 = xjys.0017 # 秋夜焚稻
+  140 = xjys.0018 # 荒坡古甲
+  260 = xjys.0019 # 裂甲余生
+  410 = xjys.0021 # 瓶底遗墨
+  330 = xjys.0025 # 竹片惊锋
+  500 = xjys.0026 # 朱指点谱
+  650 = xjys.0027 # 两峰夹磨
+  380 = xjys.0028 # 满壶归来
+  185 = xjys.0036 # 旧瓶渡明
+  250 = xjys.0037 # 云舟两杆秤
+  630 = xjys.0038 # 药垢滞脉
+  410 = xjys.0039 # 迟来镇守
+  420 = xjys.0040 # 残经偏执
+  370 = xjys.0041 # 以阵换符
+  820 = xjys.0042 # 孤鸿入赘
+  510 = xjys.0043 # 旧斗刻度
+  850 = xjys.0081 # 无印真诏
+  210 = xjys.0082 # 七户一名
+  440 = xjys.0083 # 香火逃租
+  250 = xjys.0088 # 断崖末剑
+  410 = xjys.0089 # 丹香透墙
+  240 = xjys.0090 # 墨点死门
+ }
+}
+
+# 筑基。专属题只占本次抽选的一席。
+xjys_draw_3 = {
+ trigger = { xjys_grade_3 = yes }
+ random_events = {
+  chance_to_happen = 42
+  340 = xjys.0059 # 石桥青泥
+  820 = xjys.0060 # 灵粹断市
+  290 = xjys.0061 # 画角双髻
+  800 = xjys.0062 # 退礼赐丹
+  720 = xjys.0063 # 纸背红印
+  580 = xjys.0064 # 血桩封田
+  100 = xjys.0065 # 无灯云舟
+  520 = xjys.0066 # 一单双印
+  700 = xjys.0067 # 镜雪残簪
+  100 = xjys.0068 # 断肢大妖
+  510 = xjys.0069 # 封洞截脉
+  100 = xjys.0070 # 裱底新契
+  300 = xjys.0071 # 海市孤丹
+  530 = xjys.0072 # 异气随脉
+  500 = xjys.0073 # 死隘画圈
+  840 = xjys.0074 # 门缝血诀
+  540 = xjys.0075 # 阶前十七痕
+  640 = xjys.0076 # 药包旧签
+  610 = xjys.0077 # 墙痕引祸
+  630 = xjys.0078 # 婚书截脉
+  820 = xjys.0079 # 灵庄托孙
+  380 = xjys.0080 # 裂盘断泉
+  850 = xjys.0081 # 无印真诏
+  210 = xjys.0082 # 七户一名
+  440 = xjys.0083 # 香火逃租
+  250 = xjys.0088 # 断崖末剑
+  410 = xjys.0089 # 丹香透墙
+  240 = xjys.0090 # 墨点死门
+ }
+}
+
+# 紫府。专属题只占本次抽选的一席。
+xjys_draw_4 = {
+ trigger = { xjys_grade_4 = yes }
+ random_events = {
+  chance_to_happen = 42
+  850 = xjys.0081 # 无印真诏
+  210 = xjys.0082 # 七户一名
+  440 = xjys.0083 # 香火逃租
+  250 = xjys.0088 # 断崖末剑
+  410 = xjys.0089 # 丹香透墙
+  240 = xjys.0090 # 墨点死门
+  100 = xjys.0091 # 仙城云泥
+  620 = xjys.0092 # 借鼎装人
+  860 = xjys.0093 # 双席问姓
+  440 = xjys.0094 # 血蚀残印
+  910 = xjys.0095 # 空门寄谱
+  780 = xjys.0096 # 捋袖示创
+  830 = xjys.0097 # 一线十旗
+  990 = xjys.0098 # 紫炁赎关
+  380 = xjys.0099 # 太虚第三手
+  540 = xjys.0100 # 空圈指天
+  820 = xjys.0101 # 折返卖主
+  980 = xjys.0102 # 借镜难还
+  850 = xjys.0103 # 紫炁保颜
+  100 = xjys.0104 # 古画望门
+  145 = xjys.0105 # 旧梁残符
+  780 = xjys.0106 # 破鼎索赔
+  690 = xjys.0107 # 阵底劫坛
+  1250 = xjys.0108 # 半纸降书
+  980 = xjys.0109 # 无山可砸
+  1550 = xjys.0110 # 轻描灭顶
+  1550 = xjys.0111 # 落柩辨契
+  980 = xjys.0112 # 残斧嵌铜
+ }
+}
+
+# 金丹。专属题只占本次抽选的一席。
+xjys_draw_5 = {
+ trigger = { xjys_grade_5 = yes }
+ random_events = {
+  chance_to_happen = 42
+  2400 = xjys.0113 # 洞天三问
+  100 = xjys.0114 # 负螭古碑
+  100 = xjys.0115 # 幻立妙土
+  190 = xjys.0116 # 证闰朱圈
+  100 = xjys.0117 # 残魂乞礼
+  2000 = xjys.0118 # 残甲犹锋
+  1900 = xjys.0119 # 天素落子
+  180 = xjys.0120 # 金帖拜山
+  1500 = xjys.0121 # 太阴压匣
+  580 = xjys.0122 # 名宿敲打
+  1600 = xjys.0123 # 轮回寄语
+  100 = xjys.0124 # 正始残棋
+ }
+}
+
+# 专属。专属题只占本次抽选的一席。
+xjys_draw_6 = {
+ trigger = { xjys_grade_6 = yes }
+ random_events = {
+  chance_to_happen = 42
+  250 = xjys.0084 # 供桌金阶
+  750 = xjys.0085 # 裂钵梵音
+  370 = xjys.0086 # 双印寺田
+  100 = xjys.0087 # 陶瓮换血
+ }
+}
+
+# 两渠五收以次数结清。受让者可以是邻家 AI，不回头查玩家，失地则不再取米。
+yearly_playable_pulse = { on_actions = { xjys_water } }
+xjys_water = {
+ trigger = { is_alive = yes has_variable = xjys_spring has_variable = xjys_yield }
+ effect = {
+  if = { limit = { is_landed = yes var:xjys_spring > 0 }
+   xj_init = yes
+   change_variable = { name = xj_rice add = var:xjys_yield }
+   change_variable = { name = xjys_spring add = -1 }
+  }
+  if = { limit = { OR = { var:xjys_spring <= 0 is_landed = no } }
+   remove_variable = xjys_spring
+   remove_variable = xjys_yield
+  }
+ }
+}
+
+yearly_playable_pulse = { on_actions = { xjys_flag_tithe } }
+xjys_flag_tithe = {
+ trigger = { is_alive = yes has_variable = xjys_flag_debt }
+ effect = {
+  if = { limit = { var:xj_rice >= 4 }
+   change_variable = { name = xj_rice add = -4 }
+   if = { limit = { var:xjys_creditor ?= { is_alive = yes } }
+    var:xjys_creditor = { xj_init = yes change_variable = { name = xj_rice add = 4 } }
+   }
+   change_variable = { name = xjys_flag_debt add = -1 }
+   if = { limit = { var:xjys_flag_debt <= 0 }
+    remove_variable = xjys_flag_debt
+    if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjys_paid desc = xjys_paid_d } }
+   }
+  }
+  else = {
+   remove_variable = xjys_flag_debt
+   if = { limit = { has_character_modifier = xj_ward } remove_character_modifier = xj_ward }
+   if = { limit = { is_ai = no } send_interface_message = { type = event_generic_neutral title = xjys_default desc = xjys_default_d } }
+  }
+  if = { limit = { NOT = { has_variable = xjys_flag_debt } has_variable = xjys_creditor } remove_variable = xjys_creditor }
+ }
+}
+
+# 旧庄只按三收记租。无地后余租作罢。
+yearly_playable_pulse = { on_actions = { xjys_paddy } }
+xjys_paddy = {
+ trigger = { is_alive = yes has_variable = xjys_rents has_variable = xjys_rent }
+ effect = {
+  if = { limit = { is_landed = yes var:xjys_rents > 0 }
+   xj_init = yes
+   change_variable = { name = xj_rice add = var:xjys_rent }
+   change_variable = { name = xjys_rents add = -1 }
+  }
+  if = { limit = { OR = { var:xjys_rents <= 0 is_landed = no } }
+   remove_variable = xjys_rents
+   remove_variable = xjys_rent
+  }
+ }
+}
+
+on_war_won_attacker = { on_actions = { xjys_won_attacker } }
+xjys_won_attacker = {
+ trigger = { scope:attacker ?= { is_alive = yes is_landed = yes OR = { is_ai = no any_vassal = { is_ai = no } } } }
+ effect = { scope:attacker = { add_character_flag = { flag = xjys_victory years = 4 } } }
+}
+
+on_war_won_defender = { on_actions = { xjys_won_defender } }
+xjys_won_defender = {
+ trigger = { scope:defender ?= { is_alive = yes is_landed = yes OR = { is_ai = no any_vassal = { is_ai = no } } } }
+ effect = { scope:defender = { add_character_flag = { flag = xjys_victory years = 4 } } }
+}
+
+on_death = { on_actions = { xjys_ancestral_record } }
+xjys_ancestral_record = {
+ trigger = { is_adult = yes exists = dynasty NOT = { has_trait = xj_suishadow } }
+ effect = {
+  if = { limit = { age >= 60 xj_rank >= 1 }
+   dynasty = { set_variable = { name = xjys_elder value = root years = 2 } }
+  }
+  if = { limit = { NOT = {
+    dynasty.var:xjys_soldier ?= { is_alive = no prowess >= 14 OR = { death_reason = death_battle death_reason = death_duel } }
+   } }
+   dynasty = { set_variable = { name = xjys_soldier value = root years = 6 } }
+  }
+  if = { limit = { age >= 60 xj_rank >= 2 }
+   dynasty = { set_variable = { name = xjys_late value = root years = 5 } }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+﻿on_death = {
+ on_actions = { xj_sword_depart }
+}
+
+xj_sword_depart = {
+ trigger = { xj_sword_yuan = yes NOT = { has_character_flag = xj_cj_sacrificed } }
+ effect = { xj_sword_farewell = yes }
+}
+
+on_birth_child = {
+ on_actions = { xj_rare_edge }
+}
+
+xj_rare_edge = {
+ effect = { add_character_flag = xj_sword_checked random = { chance = 0.35 add_character_flag = xj_sword_seed  } }
+}
+
+yearly_global_pulse = {
+ on_actions = { xj_arc_in_the_south }
+}
+
+xj_arc_in_the_south = {
+ effect = { character:xj_5 ?= { if = { limit = { current_date >= 873.1.1 current_date < 874.1.1 this = character:xj_5 is_alive = yes is_landed = yes xj_sword_hand = yes NOT = { has_character_flag = xj_arc_seen } } add_character_flag = xj_arc_seen trigger_event = { id = xjsword.0062 days = 46 }  } if = { limit = { xj_moon_path = yes } add_character_flag = xj_moon_asked trigger_event = { id = xjsword.0061 days = 18 }  }  } }
+}

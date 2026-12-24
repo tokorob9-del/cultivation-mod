@@ -1,0 +1,62 @@
+﻿on_birthday = { on_actions = { xjjt_birthday xjjt_brothers } }
+xjjt_birthday = {
+ trigger = { has_character_flag = xjj_tian this ?= global_var:xjj_tian is_alive = yes age >= 6 }
+ effect = {
+  if = { limit = { is_imprisoned = no xjjt_daoxiu = yes xj_rank < 5 } xjjt_study = yes }
+  if = { limit = { is_ai = yes has_character_modifier = xjjt_wait xj_rank >= 3 } remove_character_modifier = xjjt_wait }
+  xjjt_route = yes
+ }
+}
+xjjt_brothers = {
+ trigger = {
+  OR = { has_character_flag = xjj_feng has_character_flag = xjj_ling }
+  is_alive = yes is_ai = yes age >= 6 age <= 10
+  dynasty ?= dynasty:xj_house_1 NOT = { has_trait = xj_seed }
+  title:d_xj_li.holder ?= { is_ai = yes dynasty ?= dynasty:xj_house_1 }
+  court_owner ?= { is_ai = yes dynasty ?= dynasty:xj_house_1 }
+  has_global_variable = xj_seeds global_var:xj_seeds < xj_xx_room xjjt_last_seed = no
+ }
+ effect = {
+  if = { limit = { NOT = { has_trait = xj_seed } global_var:xj_seeds < xj_xx_room xjjt_last_seed = no }
+   xj_init = yes add_trait = xj_seed xjq_talents = yes change_global_variable = { name = xj_seeds add = 1 }
+  }
+ }
+}
+yearly_global_pulse = { on_actions = { xjjt_resume } }
+xjjt_resume = {
+ trigger = { has_global_variable = xjj_started }
+ effect = {
+  if = { limit = { has_game_rule = xjj_annals current_date >= 883.1.1 current_date < 886.1.1 NOT = { has_global_variable = xjj_yu } }
+   title:c_xj_lixia.holder ?= { trigger_event = { id = xjj.0805 } }
+  }
+  if = { limit = { has_game_rule = xjj_annals current_date >= 869.1.1 current_date < 872.1.1 NOT = { has_global_variable = xjj_lu } }
+   character:xj_511 ?= { trigger_event = { id = xjj.0804 } }
+  }
+  if = { limit = { has_global_variable = xjj_tian }
+   xjjt_route = yes
+  }
+ }
+}
+on_death = { on_actions = { xjjt_passed xjjt_dong_gone } }
+xjjt_passed = {
+ trigger = {
+  has_character_flag = xjj_tian this ?= global_var:xjj_tian
+  age >= 50 xjjt_mortal = yes
+  OR = { has_character_flag = xjjt_ink has_character_flag = xjjt_book }
+  OR = { has_character_flag = xjjt_farewell death_reason = death_old_age death_reason = death_natural_causes }
+  NOR = { has_global_variable = xjjt_incense has_global_variable = xjjt_buried }
+ }
+ effect = {
+  remove_global_variable = xjjt_busy
+  if = { limit = { has_character_flag = xjjt_west } set_global_variable = { name = xjjt_west_memory value = 1 years = 2 } }
+  set_global_variable = { name = xjjt_incense value = 1 years = 2 }
+  character:xjj_dong ?= {
+   if = { limit = { is_alive = yes has_character_modifier = xjjt_west } remove_character_modifier = xjjt_west }
+  }
+  title:d_xj_li.holder ?= { trigger_event = { id = xj_jt.0901 days = 3 } }
+ }
+}
+xjjt_dong_gone = {
+ trigger = { this ?= character:xjj_dong global_var:xjj_tian ?= { is_alive = yes has_character_flag = xjjt_west } }
+ effect = { global_var:xjj_tian = { remove_character_modifier = xjjt_west remove_character_flag = xjjt_west } }
+}

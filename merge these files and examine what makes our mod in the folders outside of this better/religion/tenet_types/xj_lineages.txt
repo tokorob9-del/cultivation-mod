@@ -1,0 +1,42 @@
+﻿tenet_xj_qing = {
+ icon = tenet_xj_qing
+ piety_cost = { value = 450 }
+ is_shown = { religion = religion:xj_qing_religion }
+ character_modifier = { stress_loss_mult = 0.05 }
+}
+tenet_xj_dou = {
+ icon = tenet_xj_dou
+ piety_cost = { value = 450 }
+ is_shown = { religion = religion:xj_dou_religion }
+ character_modifier = { monthly_piety = 0.10 }
+}
+tenet_xj_tong = {
+ icon = tenet_xj_tong
+ piety_cost = { value = 450 }
+ is_shown = { religion = religion:xj_tong_religion }
+ character_modifier = { learning = 1 }
+}
+tenet_xj_hundred = {
+ icon = tenet_xj_hundred
+ piety_cost = { value = 450 }
+ is_shown = { religion = religion:xj_hundred_religion }
+ character_modifier = { same_faith_opinion = 4 }
+}
+tenet_xj_north = {
+ icon = tenet_xj_north
+ piety_cost = { value = 450 }
+ is_shown = { religion = religion:xj_north_religion }
+ character_modifier = { monthly_piety = 0.10 }
+}
+tenet_xj_old = {
+ icon = tenet_xj_old
+ piety_cost = { value = 450 }
+ is_shown = { religion = religion:xj_old_religion }
+ character_modifier = { stress_gain_mult = -0.05 }
+}
+tenet_xj_shaman = {
+ icon = tenet_xj_shaman
+ piety_cost = { value = 450 }
+ is_shown = { religion = religion:xj_shaman_religion }
+ character_modifier = { close_relative_opinion = 4 }
+}
