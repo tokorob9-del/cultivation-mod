@@ -1,0 +1,67 @@
+travel_events_on_action = {
+	events = {
+
+	}
+
+	on_actions = {
+		jgasc_handle_cultivation_travel_actions
+	}
+}
+
+
+travel_danger_events_on_action = {
+	events = {
+
+	}
+
+	on_actions = {
+		jgasc_handle_cultivation_danger_travel_actions
+	}
+}
+
+jgasc_handle_cultivation_travel_actions = {
+	trigger = {
+		always = yes
+	}
+
+	effect = {
+		random_list = {
+			4000 = {}
+			50 = {
+				trigger_event = {
+					id = jgasc_cultivation_travel_event.001
+				}
+			}
+			50 = {
+				trigger_event = {
+					id = jgasc_cultivation_travel_event.002
+				}
+			}
+			50 = {
+				trigger_event = {
+					id = jgasc_cultivation_travel_event.003
+				}
+			}
+		}
+	}
+}
+
+jgasc_handle_cultivation_danger_travel_actions = {
+	
+
+	effect = {
+		random_list = {
+			2000 = {}
+			50 = {
+				trigger_event = {
+					id = jgasc_cultivation_travel_event.101
+				}
+			}
+			50 = {
+				trigger_event = {
+					id = jgasc_cultivation_travel_event.102
+				}
+			}
+		}
+	}
+}

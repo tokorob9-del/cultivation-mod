@@ -1,0 +1,79 @@
+jgasc_handle_random_cultivation_events = {
+	trigger = {
+		is_alive = yes
+		jgasc_is_cultivator = yes
+	}
+
+	effect = {
+		random_list = {
+			1000 = {}
+			50 = {
+				trigger_event = {
+					id = jgasc_cultivation_regular_event.101
+				}
+			}
+			50 = {
+				trigger_event = {
+					id = jgasc_cultivation_regular_event.102
+				}
+			}
+		}
+	}
+}
+
+jgasc_check_qi_deviation = {
+	trigger = {
+		is_alive = yes
+		jgasc_is_cultivator = yes
+		jgasc_breakthrough_threshold = yes
+		NOT = { has_trait = cultivation_true_immortal }
+		# Откат Ци невозможен в пределах безопасного периода
+		has_variable = cultivation_peak_polishing_years
+		var:cultivation_peak_polishing_years >= jgasc_qi_deviation_safe_years_value
+	}
+
+	effect = {
+		# Шанс отката растёт пропорционально превышению безопасного периода
+		random = {
+			chance = {
+				value = 0
+				add = {
+					value = var:cultivation_peak_polishing_years
+					subtract = jgasc_qi_deviation_safe_years_value
+					multiply = 3
+				}
+				# Демонические культиваторы получают повышенный шанс
+				if = {
+					limit = { jgasc_is_demonic_cultivator = yes }
+					multiply = 1.5
+				}
+				subtract = jgasc_building_breakthrough_bonus_value
+				min = 5
+				max = 60
+			}
+			# Тяжёлый откат — только если значительно превышен безопасный период
+			random_list = {
+				80 = {
+					trigger_event = {
+						id = jgasc_cultivation_qi_deviation_event.001
+					}
+				}
+				20 = {
+					# Тяжёлый откат: шанс растёт если сильно превышен безопасный период
+					modifier = {
+						add = -15
+						NOT = {
+							var:cultivation_peak_polishing_years >= {
+								value = jgasc_qi_deviation_safe_years_value
+								multiply = 1.5
+							}
+						}
+					}
+					trigger_event = {
+						id = jgasc_cultivation_qi_deviation_event.002
+					}
+				}
+			}
+		}
+	}
+}

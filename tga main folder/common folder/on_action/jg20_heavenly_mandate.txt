@@ -1,0 +1,3 @@
+﻿# Only runs after campaign initialization; never from historical title grants.
+on_game_start_after_lobby = { on_actions = { jg20_heavenly_mandate_setup } }
+jg20_heavenly_mandate_setup = { effect = { jg20_bind_heavenly_mandate_head = yes } }

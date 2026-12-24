@@ -1,0 +1,918 @@
+﻿# Crozier faith definitions; dynamically seeded main rites.
+mount_hua_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.6 0.3 0.8 }
+			icon = mount_hua_sect
+
+
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang bianliang hangzhou }
+ tenets = { tenet_ancestor_worship tenet_inner_journey tenet_communal_identity }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_heir jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_shunned doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_mount_hua_sect }
+
+ localization = {
+  HighGodName = jg_sect_mount_hua_sect_highgodname
+  HighGodName2 = jg_sect_mount_hua_sect_highgodname2
+  HighGodNamePossessive = jg_sect_mount_hua_sect_highgodnamepossessive
+  CreatorName = jg_sect_mount_hua_sect_creatorname
+  CreatorNamePossessive = jg_sect_mount_hua_sect_creatornamepossessive
+  DevilName = jg_sect_mount_hua_sect_devilname
+  DevilNamePossessive = jg_sect_mount_hua_sect_devilnamepossessive
+  EvilGodNames = jg_sect_mount_hua_sect_evilgodnames
+  HouseOfWorship = jg_sect_mount_hua_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_mount_hua_sect_houseofworshipplural
+  ReligiousText = jg_sect_mount_hua_sect_religioustext
+  ReligiousHeadName = jg_sect_mount_hua_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_mount_hua_sect_religiousheadnamefemale
+  PriestMale = jg_sect_mount_hua_sect_priestmale
+  PriestFemale = jg_sect_mount_hua_sect_priestfemale
+  PriestNeuter = jg_sect_mount_hua_sect_priestneuter
+  PriestMalePlural = jg_sect_mount_hua_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_mount_hua_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_mount_hua_sect_priestneuterplural
+  DevoteeMale = jg_sect_mount_hua_sect_devoteemale
+  DevoteeFemale = jg_sect_mount_hua_sect_devoteefemale
+  DevoteeNeuter = jg_sect_mount_hua_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_mount_hua_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_mount_hua_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_mount_hua_sect_devoteeneuterplural
+ }
+}
+
+heavenly_sword_pavilion = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.7 0.7 0.9 }
+			icon = wudang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_inner_journey tenet_unrelenting_faith tenet_pursuit_of_knowledge }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_challenge jg_identity_allegiance_independent jg_identity_admission_merit tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_heavenly_sword_pavilion }
+
+ localization = {
+  HighGodName = jg_sect_heavenly_sword_pavilion_highgodname
+  HighGodName2 = jg_sect_heavenly_sword_pavilion_highgodname2
+  HighGodNamePossessive = jg_sect_heavenly_sword_pavilion_highgodnamepossessive
+  CreatorName = jg_sect_heavenly_sword_pavilion_creatorname
+  CreatorNamePossessive = jg_sect_heavenly_sword_pavilion_creatornamepossessive
+  DevilName = jg_sect_heavenly_sword_pavilion_devilname
+  DevilNamePossessive = jg_sect_heavenly_sword_pavilion_devilnamepossessive
+  EvilGodNames = jg_sect_heavenly_sword_pavilion_evilgodnames
+  HouseOfWorship = jg_sect_heavenly_sword_pavilion_houseofworship
+  HouseOfWorshipPlural = jg_sect_heavenly_sword_pavilion_houseofworshipplural
+  ReligiousText = jg_sect_heavenly_sword_pavilion_religioustext
+  ReligiousHeadName = jg_sect_heavenly_sword_pavilion_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_heavenly_sword_pavilion_religiousheadnamefemale
+  PriestMale = jg_sect_heavenly_sword_pavilion_priestmale
+  PriestFemale = jg_sect_heavenly_sword_pavilion_priestfemale
+  PriestNeuter = jg_sect_heavenly_sword_pavilion_priestneuter
+  PriestMalePlural = jg_sect_heavenly_sword_pavilion_priestmaleplural
+  PriestFemalePlural = jg_sect_heavenly_sword_pavilion_priestfemaleplural
+  PriestNeuterPlural = jg_sect_heavenly_sword_pavilion_priestneuterplural
+  DevoteeMale = jg_sect_heavenly_sword_pavilion_devoteemale
+  DevoteeFemale = jg_sect_heavenly_sword_pavilion_devoteefemale
+  DevoteeNeuter = jg_sect_heavenly_sword_pavilion_devoteeneuter
+  DevoteeMalePlural = jg_sect_heavenly_sword_pavilion_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_heavenly_sword_pavilion_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_heavenly_sword_pavilion_devoteeneuterplural
+ }
+}
+
+ten_thousand_swords_valley = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.5 0.5 0.5 }
+			icon = kunlun_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_communal_identity tenet_pursuit_of_knowledge tenet_inner_journey }
+ doctrines = { jg_identity_transmission_open jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_merit tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_ten_thousand_swords_valley }
+
+ localization = {
+  HighGodName = jg_sect_ten_thousand_swords_valley_highgodname
+  HighGodName2 = jg_sect_ten_thousand_swords_valley_highgodname2
+  HighGodNamePossessive = jg_sect_ten_thousand_swords_valley_highgodnamepossessive
+  CreatorName = jg_sect_ten_thousand_swords_valley_creatorname
+  CreatorNamePossessive = jg_sect_ten_thousand_swords_valley_creatornamepossessive
+  DevilName = jg_sect_ten_thousand_swords_valley_devilname
+  DevilNamePossessive = jg_sect_ten_thousand_swords_valley_devilnamepossessive
+  EvilGodNames = jg_sect_ten_thousand_swords_valley_evilgodnames
+  HouseOfWorship = jg_sect_ten_thousand_swords_valley_houseofworship
+  HouseOfWorshipPlural = jg_sect_ten_thousand_swords_valley_houseofworshipplural
+  ReligiousText = jg_sect_ten_thousand_swords_valley_religioustext
+  ReligiousHeadName = jg_sect_ten_thousand_swords_valley_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_ten_thousand_swords_valley_religiousheadnamefemale
+  PriestMale = jg_sect_ten_thousand_swords_valley_priestmale
+  PriestFemale = jg_sect_ten_thousand_swords_valley_priestfemale
+  PriestNeuter = jg_sect_ten_thousand_swords_valley_priestneuter
+  PriestMalePlural = jg_sect_ten_thousand_swords_valley_priestmaleplural
+  PriestFemalePlural = jg_sect_ten_thousand_swords_valley_priestfemaleplural
+  PriestNeuterPlural = jg_sect_ten_thousand_swords_valley_priestneuterplural
+  DevoteeMale = jg_sect_ten_thousand_swords_valley_devoteemale
+  DevoteeFemale = jg_sect_ten_thousand_swords_valley_devoteefemale
+  DevoteeNeuter = jg_sect_ten_thousand_swords_valley_devoteeneuter
+  DevoteeMalePlural = jg_sect_ten_thousand_swords_valley_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_ten_thousand_swords_valley_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_ten_thousand_swords_valley_devoteeneuterplural
+ }
+}
+
+violet_thunder_blade_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.5 0.2 0.7 }
+			icon = qingcheng_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_unrelenting_faith tenet_pursuit_of_power tenet_ancestor_worship }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_challenge jg_identity_allegiance_independent jg_identity_admission_merit tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_violet_thunder_blade_sect }
+
+ localization = {
+  HighGodName = jg_sect_violet_thunder_blade_sect_highgodname
+  HighGodName2 = jg_sect_violet_thunder_blade_sect_highgodname2
+  HighGodNamePossessive = jg_sect_violet_thunder_blade_sect_highgodnamepossessive
+  CreatorName = jg_sect_violet_thunder_blade_sect_creatorname
+  CreatorNamePossessive = jg_sect_violet_thunder_blade_sect_creatornamepossessive
+  DevilName = jg_sect_violet_thunder_blade_sect_devilname
+  DevilNamePossessive = jg_sect_violet_thunder_blade_sect_devilnamepossessive
+  EvilGodNames = jg_sect_violet_thunder_blade_sect_evilgodnames
+  HouseOfWorship = jg_sect_violet_thunder_blade_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_violet_thunder_blade_sect_houseofworshipplural
+  ReligiousText = jg_sect_violet_thunder_blade_sect_religioustext
+  ReligiousHeadName = jg_sect_violet_thunder_blade_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_violet_thunder_blade_sect_religiousheadnamefemale
+  PriestMale = jg_sect_violet_thunder_blade_sect_priestmale
+  PriestFemale = jg_sect_violet_thunder_blade_sect_priestfemale
+  PriestNeuter = jg_sect_violet_thunder_blade_sect_priestneuter
+  PriestMalePlural = jg_sect_violet_thunder_blade_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_violet_thunder_blade_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_violet_thunder_blade_sect_priestneuterplural
+  DevoteeMale = jg_sect_violet_thunder_blade_sect_devoteemale
+  DevoteeFemale = jg_sect_violet_thunder_blade_sect_devoteefemale
+  DevoteeNeuter = jg_sect_violet_thunder_blade_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_violet_thunder_blade_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_violet_thunder_blade_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_violet_thunder_blade_sect_devoteeneuterplural
+ }
+}
+
+nine_star_formation_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.2 0.2 0.5 }
+			icon = zhongnan_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_astrology tenet_pursuit_of_knowledge tenet_communal_identity }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_nine_star_formation_sect }
+
+ localization = {
+  HighGodName = jg_sect_nine_star_formation_sect_highgodname
+  HighGodName2 = jg_sect_nine_star_formation_sect_highgodname2
+  HighGodNamePossessive = jg_sect_nine_star_formation_sect_highgodnamepossessive
+  CreatorName = jg_sect_nine_star_formation_sect_creatorname
+  CreatorNamePossessive = jg_sect_nine_star_formation_sect_creatornamepossessive
+  DevilName = jg_sect_nine_star_formation_sect_devilname
+  DevilNamePossessive = jg_sect_nine_star_formation_sect_devilnamepossessive
+  EvilGodNames = jg_sect_nine_star_formation_sect_evilgodnames
+  HouseOfWorship = jg_sect_nine_star_formation_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_nine_star_formation_sect_houseofworshipplural
+  ReligiousText = jg_sect_nine_star_formation_sect_religioustext
+  ReligiousHeadName = jg_sect_nine_star_formation_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_nine_star_formation_sect_religiousheadnamefemale
+  PriestMale = jg_sect_nine_star_formation_sect_priestmale
+  PriestFemale = jg_sect_nine_star_formation_sect_priestfemale
+  PriestNeuter = jg_sect_nine_star_formation_sect_priestneuter
+  PriestMalePlural = jg_sect_nine_star_formation_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_nine_star_formation_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_nine_star_formation_sect_priestneuterplural
+  DevoteeMale = jg_sect_nine_star_formation_sect_devoteemale
+  DevoteeFemale = jg_sect_nine_star_formation_sect_devoteefemale
+  DevoteeNeuter = jg_sect_nine_star_formation_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_nine_star_formation_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_nine_star_formation_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_nine_star_formation_sect_devoteeneuterplural
+ }
+}
+
+mystic_seal_pavilion = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.5 0.3 0.6 }
+			icon = kongtong_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_esotericism tenet_pursuit_of_knowledge tenet_ancestor_worship }
+ doctrines = { jg_identity_transmission_secret jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_mystic_seal_pavilion }
+
+ localization = {
+  HighGodName = jg_sect_mystic_seal_pavilion_highgodname
+  HighGodName2 = jg_sect_mystic_seal_pavilion_highgodname2
+  HighGodNamePossessive = jg_sect_mystic_seal_pavilion_highgodnamepossessive
+  CreatorName = jg_sect_mystic_seal_pavilion_creatorname
+  CreatorNamePossessive = jg_sect_mystic_seal_pavilion_creatornamepossessive
+  DevilName = jg_sect_mystic_seal_pavilion_devilname
+  DevilNamePossessive = jg_sect_mystic_seal_pavilion_devilnamepossessive
+  EvilGodNames = jg_sect_mystic_seal_pavilion_evilgodnames
+  HouseOfWorship = jg_sect_mystic_seal_pavilion_houseofworship
+  HouseOfWorshipPlural = jg_sect_mystic_seal_pavilion_houseofworshipplural
+  ReligiousText = jg_sect_mystic_seal_pavilion_religioustext
+  ReligiousHeadName = jg_sect_mystic_seal_pavilion_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_mystic_seal_pavilion_religiousheadnamefemale
+  PriestMale = jg_sect_mystic_seal_pavilion_priestmale
+  PriestFemale = jg_sect_mystic_seal_pavilion_priestfemale
+  PriestNeuter = jg_sect_mystic_seal_pavilion_priestneuter
+  PriestMalePlural = jg_sect_mystic_seal_pavilion_priestmaleplural
+  PriestFemalePlural = jg_sect_mystic_seal_pavilion_priestfemaleplural
+  PriestNeuterPlural = jg_sect_mystic_seal_pavilion_priestneuterplural
+  DevoteeMale = jg_sect_mystic_seal_pavilion_devoteemale
+  DevoteeFemale = jg_sect_mystic_seal_pavilion_devoteefemale
+  DevoteeNeuter = jg_sect_mystic_seal_pavilion_devoteeneuter
+  DevoteeMalePlural = jg_sect_mystic_seal_pavilion_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_mystic_seal_pavilion_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_mystic_seal_pavilion_devoteeneuterplural
+ }
+}
+
+wudang_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.3 0.3 0.3 }
+			icon = wudang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_inner_journey tenet_esotericism tenet_sanctity_of_nature }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_accepted doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_wudang_sect }
+
+ localization = {
+  HighGodName = jg_sect_wudang_sect_highgodname
+  HighGodName2 = jg_sect_wudang_sect_highgodname2
+  HighGodNamePossessive = jg_sect_wudang_sect_highgodnamepossessive
+  CreatorName = jg_sect_wudang_sect_creatorname
+  CreatorNamePossessive = jg_sect_wudang_sect_creatornamepossessive
+  DevilName = jg_sect_wudang_sect_devilname
+  DevilNamePossessive = jg_sect_wudang_sect_devilnamepossessive
+  EvilGodNames = jg_sect_wudang_sect_evilgodnames
+  HouseOfWorship = jg_sect_wudang_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_wudang_sect_houseofworshipplural
+  ReligiousText = jg_sect_wudang_sect_religioustext
+  ReligiousHeadName = jg_sect_wudang_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_wudang_sect_religiousheadnamefemale
+  PriestMale = jg_sect_wudang_sect_priestmale
+  PriestFemale = jg_sect_wudang_sect_priestfemale
+  PriestNeuter = jg_sect_wudang_sect_priestneuter
+  PriestMalePlural = jg_sect_wudang_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_wudang_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_wudang_sect_priestneuterplural
+  DevoteeMale = jg_sect_wudang_sect_devoteemale
+  DevoteeFemale = jg_sect_wudang_sect_devoteefemale
+  DevoteeNeuter = jg_sect_wudang_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_wudang_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_wudang_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_wudang_sect_devoteeneuterplural
+ }
+}
+
+shaolin_temple = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.8 0.5 0.2 }
+			icon = shaolin_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_asceticism tenet_inner_journey tenet_vows_of_poverty }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_male_only doctrine_clerical_marriage_disallowed doctrine_monasticism_encouraged doctrine_witchcraft_shunned doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_shaolin_temple }
+
+ localization = {
+  HighGodName = jg_sect_shaolin_temple_highgodname
+  HighGodName2 = jg_sect_shaolin_temple_highgodname2
+  HighGodNamePossessive = jg_sect_shaolin_temple_highgodnamepossessive
+  CreatorName = jg_sect_shaolin_temple_creatorname
+  CreatorNamePossessive = jg_sect_shaolin_temple_creatornamepossessive
+  DevilName = jg_sect_shaolin_temple_devilname
+  DevilNamePossessive = jg_sect_shaolin_temple_devilnamepossessive
+  EvilGodNames = jg_sect_shaolin_temple_evilgodnames
+  HouseOfWorship = jg_sect_shaolin_temple_houseofworship
+  HouseOfWorshipPlural = jg_sect_shaolin_temple_houseofworshipplural
+  ReligiousText = jg_sect_shaolin_temple_religioustext
+  ReligiousHeadName = jg_sect_shaolin_temple_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_shaolin_temple_religiousheadnamefemale
+  PriestMale = jg_sect_shaolin_temple_priestmale
+  PriestFemale = jg_sect_shaolin_temple_priestfemale
+  PriestNeuter = jg_sect_shaolin_temple_priestneuter
+  PriestMalePlural = jg_sect_shaolin_temple_priestmaleplural
+  PriestFemalePlural = jg_sect_shaolin_temple_priestfemaleplural
+  PriestNeuterPlural = jg_sect_shaolin_temple_priestneuterplural
+  DevoteeMale = jg_sect_shaolin_temple_devoteemale
+  DevoteeFemale = jg_sect_shaolin_temple_devoteefemale
+  DevoteeNeuter = jg_sect_shaolin_temple_devoteeneuter
+  DevoteeMalePlural = jg_sect_shaolin_temple_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_shaolin_temple_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_shaolin_temple_devoteeneuterplural
+ }
+}
+
+eternal_harmony_pavilion = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.9 0.7 0.8 }
+			icon = diancang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_ritual_hospitality tenet_inner_journey tenet_communal_identity }
+ doctrines = { jg_identity_transmission_open jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_merit tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_eternal_harmony_pavilion }
+
+ localization = {
+  HighGodName = jg_sect_eternal_harmony_pavilion_highgodname
+  HighGodName2 = jg_sect_eternal_harmony_pavilion_highgodname2
+  HighGodNamePossessive = jg_sect_eternal_harmony_pavilion_highgodnamepossessive
+  CreatorName = jg_sect_eternal_harmony_pavilion_creatorname
+  CreatorNamePossessive = jg_sect_eternal_harmony_pavilion_creatornamepossessive
+  DevilName = jg_sect_eternal_harmony_pavilion_devilname
+  DevilNamePossessive = jg_sect_eternal_harmony_pavilion_devilnamepossessive
+  EvilGodNames = jg_sect_eternal_harmony_pavilion_evilgodnames
+  HouseOfWorship = jg_sect_eternal_harmony_pavilion_houseofworship
+  HouseOfWorshipPlural = jg_sect_eternal_harmony_pavilion_houseofworshipplural
+  ReligiousText = jg_sect_eternal_harmony_pavilion_religioustext
+  ReligiousHeadName = jg_sect_eternal_harmony_pavilion_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_eternal_harmony_pavilion_religiousheadnamefemale
+  PriestMale = jg_sect_eternal_harmony_pavilion_priestmale
+  PriestFemale = jg_sect_eternal_harmony_pavilion_priestfemale
+  PriestNeuter = jg_sect_eternal_harmony_pavilion_priestneuter
+  PriestMalePlural = jg_sect_eternal_harmony_pavilion_priestmaleplural
+  PriestFemalePlural = jg_sect_eternal_harmony_pavilion_priestfemaleplural
+  PriestNeuterPlural = jg_sect_eternal_harmony_pavilion_priestneuterplural
+  DevoteeMale = jg_sect_eternal_harmony_pavilion_devoteemale
+  DevoteeFemale = jg_sect_eternal_harmony_pavilion_devoteefemale
+  DevoteeNeuter = jg_sect_eternal_harmony_pavilion_devoteeneuter
+  DevoteeMalePlural = jg_sect_eternal_harmony_pavilion_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_eternal_harmony_pavilion_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_eternal_harmony_pavilion_devoteeneuterplural
+ }
+}
+
+divine_beast_mountain = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.7 0.6 0.4 }
+			icon = hainan_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_sanctity_of_nature tenet_esotericism tenet_ancestor_worship }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_heir jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_divine_beast_mountain }
+
+ localization = {
+  HighGodName = jg_sect_divine_beast_mountain_highgodname
+  HighGodName2 = jg_sect_divine_beast_mountain_highgodname2
+  HighGodNamePossessive = jg_sect_divine_beast_mountain_highgodnamepossessive
+  CreatorName = jg_sect_divine_beast_mountain_creatorname
+  CreatorNamePossessive = jg_sect_divine_beast_mountain_creatornamepossessive
+  DevilName = jg_sect_divine_beast_mountain_devilname
+  DevilNamePossessive = jg_sect_divine_beast_mountain_devilnamepossessive
+  EvilGodNames = jg_sect_divine_beast_mountain_evilgodnames
+  HouseOfWorship = jg_sect_divine_beast_mountain_houseofworship
+  HouseOfWorshipPlural = jg_sect_divine_beast_mountain_houseofworshipplural
+  ReligiousText = jg_sect_divine_beast_mountain_religioustext
+  ReligiousHeadName = jg_sect_divine_beast_mountain_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_divine_beast_mountain_religiousheadnamefemale
+  PriestMale = jg_sect_divine_beast_mountain_priestmale
+  PriestFemale = jg_sect_divine_beast_mountain_priestfemale
+  PriestNeuter = jg_sect_divine_beast_mountain_priestneuter
+  PriestMalePlural = jg_sect_divine_beast_mountain_priestmaleplural
+  PriestFemalePlural = jg_sect_divine_beast_mountain_priestfemaleplural
+  PriestNeuterPlural = jg_sect_divine_beast_mountain_priestneuterplural
+  DevoteeMale = jg_sect_divine_beast_mountain_devoteemale
+  DevoteeFemale = jg_sect_divine_beast_mountain_devoteefemale
+  DevoteeNeuter = jg_sect_divine_beast_mountain_devoteeneuter
+  DevoteeMalePlural = jg_sect_divine_beast_mountain_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_divine_beast_mountain_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_divine_beast_mountain_devoteeneuterplural
+ }
+}
+
+beggar_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.45 0.38 0.25 }
+			icon = shaolin_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_vows_of_poverty tenet_ritual_hospitality tenet_communal_identity }
+ doctrines = { jg_identity_transmission_open jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_merit tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_beggar_sect }
+
+ localization = {
+  HighGodName = jg_sect_beggar_sect_highgodname
+  HighGodName2 = jg_sect_beggar_sect_highgodname2
+  HighGodNamePossessive = jg_sect_beggar_sect_highgodnamepossessive
+  CreatorName = jg_sect_beggar_sect_creatorname
+  CreatorNamePossessive = jg_sect_beggar_sect_creatornamepossessive
+  DevilName = jg_sect_beggar_sect_devilname
+  DevilNamePossessive = jg_sect_beggar_sect_devilnamepossessive
+  EvilGodNames = jg_sect_beggar_sect_evilgodnames
+  HouseOfWorship = jg_sect_beggar_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_beggar_sect_houseofworshipplural
+  ReligiousText = jg_sect_beggar_sect_religioustext
+  ReligiousHeadName = jg_sect_beggar_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_beggar_sect_religiousheadnamefemale
+  PriestMale = jg_sect_beggar_sect_priestmale
+  PriestFemale = jg_sect_beggar_sect_priestfemale
+  PriestNeuter = jg_sect_beggar_sect_priestneuter
+  PriestMalePlural = jg_sect_beggar_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_beggar_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_beggar_sect_priestneuterplural
+  DevoteeMale = jg_sect_beggar_sect_devoteemale
+  DevoteeFemale = jg_sect_beggar_sect_devoteefemale
+  DevoteeNeuter = jg_sect_beggar_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_beggar_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_beggar_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_beggar_sect_devoteeneuterplural
+ }
+}
+
+tang_clan = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.18 0.42 0.2 }
+			icon = tang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_ancestor_worship tenet_pursuit_of_knowledge tenet_communal_identity }
+ doctrines = { jg_identity_transmission_secret jg_identity_leadership_heir jg_identity_allegiance_independent jg_identity_admission_clan tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_any_dynasty_member_crime doctrine_deviancy_shunned jg_sect_ethos_tang_clan }
+
+ localization = {
+  HighGodName = jg_sect_tang_clan_highgodname
+  HighGodName2 = jg_sect_tang_clan_highgodname2
+  HighGodNamePossessive = jg_sect_tang_clan_highgodnamepossessive
+  CreatorName = jg_sect_tang_clan_creatorname
+  CreatorNamePossessive = jg_sect_tang_clan_creatornamepossessive
+  DevilName = jg_sect_tang_clan_devilname
+  DevilNamePossessive = jg_sect_tang_clan_devilnamepossessive
+  EvilGodNames = jg_sect_tang_clan_evilgodnames
+  HouseOfWorship = jg_sect_tang_clan_houseofworship
+  HouseOfWorshipPlural = jg_sect_tang_clan_houseofworshipplural
+  ReligiousText = jg_sect_tang_clan_religioustext
+  ReligiousHeadName = jg_sect_tang_clan_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_tang_clan_religiousheadnamefemale
+  PriestMale = jg_sect_tang_clan_priestmale
+  PriestFemale = jg_sect_tang_clan_priestfemale
+  PriestNeuter = jg_sect_tang_clan_priestneuter
+  PriestMalePlural = jg_sect_tang_clan_priestmaleplural
+  PriestFemalePlural = jg_sect_tang_clan_priestfemaleplural
+  PriestNeuterPlural = jg_sect_tang_clan_priestneuterplural
+  DevoteeMale = jg_sect_tang_clan_devoteemale
+  DevoteeFemale = jg_sect_tang_clan_devoteefemale
+  DevoteeNeuter = jg_sect_tang_clan_devoteeneuter
+  DevoteeMalePlural = jg_sect_tang_clan_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_tang_clan_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_tang_clan_devoteeneuterplural
+ }
+
+ 
+}
+
+emei_sword_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.82 0.72 0.85 }
+			icon = diancang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_asceticism tenet_unrelenting_faith tenet_ancestor_worship }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_heir jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_female_only doctrine_clerical_marriage_disallowed doctrine_monasticism_encouraged doctrine_witchcraft_shunned doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_emei_sword_sect }
+
+ localization = {
+  HighGodName = jg_sect_emei_sword_sect_highgodname
+  HighGodName2 = jg_sect_emei_sword_sect_highgodname2
+  HighGodNamePossessive = jg_sect_emei_sword_sect_highgodnamepossessive
+  CreatorName = jg_sect_emei_sword_sect_creatorname
+  CreatorNamePossessive = jg_sect_emei_sword_sect_creatornamepossessive
+  DevilName = jg_sect_emei_sword_sect_devilname
+  DevilNamePossessive = jg_sect_emei_sword_sect_devilnamepossessive
+  EvilGodNames = jg_sect_emei_sword_sect_evilgodnames
+  HouseOfWorship = jg_sect_emei_sword_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_emei_sword_sect_houseofworshipplural
+  ReligiousText = jg_sect_emei_sword_sect_religioustext
+  ReligiousHeadName = jg_sect_emei_sword_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_emei_sword_sect_religiousheadnamefemale
+  PriestMale = jg_sect_emei_sword_sect_priestmale
+  PriestFemale = jg_sect_emei_sword_sect_priestfemale
+  PriestNeuter = jg_sect_emei_sword_sect_priestneuter
+  PriestMalePlural = jg_sect_emei_sword_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_emei_sword_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_emei_sword_sect_priestneuterplural
+  DevoteeMale = jg_sect_emei_sword_sect_devoteemale
+  DevoteeFemale = jg_sect_emei_sword_sect_devoteefemale
+  DevoteeNeuter = jg_sect_emei_sword_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_emei_sword_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_emei_sword_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_emei_sword_sect_devoteeneuterplural
+ }
+}
+
+qingcheng_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.32 0.46 0.38 }
+			icon = qingcheng_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_ancestor_worship tenet_esotericism tenet_pursuit_of_power }
+ doctrines = { jg_identity_transmission_secret jg_identity_leadership_heir jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_qingcheng_sect }
+
+ localization = {
+  HighGodName = jg_sect_qingcheng_sect_highgodname
+  HighGodName2 = jg_sect_qingcheng_sect_highgodname2
+  HighGodNamePossessive = jg_sect_qingcheng_sect_highgodnamepossessive
+  CreatorName = jg_sect_qingcheng_sect_creatorname
+  CreatorNamePossessive = jg_sect_qingcheng_sect_creatornamepossessive
+  DevilName = jg_sect_qingcheng_sect_devilname
+  DevilNamePossessive = jg_sect_qingcheng_sect_devilnamepossessive
+  EvilGodNames = jg_sect_qingcheng_sect_evilgodnames
+  HouseOfWorship = jg_sect_qingcheng_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_qingcheng_sect_houseofworshipplural
+  ReligiousText = jg_sect_qingcheng_sect_religioustext
+  ReligiousHeadName = jg_sect_qingcheng_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_qingcheng_sect_religiousheadnamefemale
+  PriestMale = jg_sect_qingcheng_sect_priestmale
+  PriestFemale = jg_sect_qingcheng_sect_priestfemale
+  PriestNeuter = jg_sect_qingcheng_sect_priestneuter
+  PriestMalePlural = jg_sect_qingcheng_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_qingcheng_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_qingcheng_sect_priestneuterplural
+  DevoteeMale = jg_sect_qingcheng_sect_devoteemale
+  DevoteeFemale = jg_sect_qingcheng_sect_devoteefemale
+  DevoteeNeuter = jg_sect_qingcheng_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_qingcheng_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_qingcheng_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_qingcheng_sect_devoteeneuterplural
+ }
+}
+
+kunlun_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.55 0.56 0.67 }
+			icon = kunlun_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_sanctity_of_nature tenet_inner_journey tenet_ancestor_worship }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_heir jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_accepted doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_kunlun_sect }
+
+ localization = {
+  HighGodName = jg_sect_kunlun_sect_highgodname
+  HighGodName2 = jg_sect_kunlun_sect_highgodname2
+  HighGodNamePossessive = jg_sect_kunlun_sect_highgodnamepossessive
+  CreatorName = jg_sect_kunlun_sect_creatorname
+  CreatorNamePossessive = jg_sect_kunlun_sect_creatornamepossessive
+  DevilName = jg_sect_kunlun_sect_devilname
+  DevilNamePossessive = jg_sect_kunlun_sect_devilnamepossessive
+  EvilGodNames = jg_sect_kunlun_sect_evilgodnames
+  HouseOfWorship = jg_sect_kunlun_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_kunlun_sect_houseofworshipplural
+  ReligiousText = jg_sect_kunlun_sect_religioustext
+  ReligiousHeadName = jg_sect_kunlun_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_kunlun_sect_religiousheadnamefemale
+  PriestMale = jg_sect_kunlun_sect_priestmale
+  PriestFemale = jg_sect_kunlun_sect_priestfemale
+  PriestNeuter = jg_sect_kunlun_sect_priestneuter
+  PriestMalePlural = jg_sect_kunlun_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_kunlun_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_kunlun_sect_priestneuterplural
+  DevoteeMale = jg_sect_kunlun_sect_devoteemale
+  DevoteeFemale = jg_sect_kunlun_sect_devoteefemale
+  DevoteeNeuter = jg_sect_kunlun_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_kunlun_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_kunlun_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_kunlun_sect_devoteeneuterplural
+ }
+}
+
+kongtong_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.48 0.4 0.35 }
+			icon = kongtong_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_ancestor_worship tenet_pursuit_of_knowledge tenet_communal_identity }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_kongtong_sect }
+
+ localization = {
+  HighGodName = jg_sect_kongtong_sect_highgodname
+  HighGodName2 = jg_sect_kongtong_sect_highgodname2
+  HighGodNamePossessive = jg_sect_kongtong_sect_highgodnamepossessive
+  CreatorName = jg_sect_kongtong_sect_creatorname
+  CreatorNamePossessive = jg_sect_kongtong_sect_creatornamepossessive
+  DevilName = jg_sect_kongtong_sect_devilname
+  DevilNamePossessive = jg_sect_kongtong_sect_devilnamepossessive
+  EvilGodNames = jg_sect_kongtong_sect_evilgodnames
+  HouseOfWorship = jg_sect_kongtong_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_kongtong_sect_houseofworshipplural
+  ReligiousText = jg_sect_kongtong_sect_religioustext
+  ReligiousHeadName = jg_sect_kongtong_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_kongtong_sect_religiousheadnamefemale
+  PriestMale = jg_sect_kongtong_sect_priestmale
+  PriestFemale = jg_sect_kongtong_sect_priestfemale
+  PriestNeuter = jg_sect_kongtong_sect_priestneuter
+  PriestMalePlural = jg_sect_kongtong_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_kongtong_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_kongtong_sect_priestneuterplural
+  DevoteeMale = jg_sect_kongtong_sect_devoteemale
+  DevoteeFemale = jg_sect_kongtong_sect_devoteefemale
+  DevoteeNeuter = jg_sect_kongtong_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_kongtong_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_kongtong_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_kongtong_sect_devoteeneuterplural
+ }
+}
+
+diancang_sect = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.72 0.78 0.85 }
+			icon = diancang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_inner_journey tenet_pursuit_of_knowledge tenet_ritual_hospitality }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_heir jg_identity_allegiance_independent jg_identity_admission_merit tenet_orthodox_cultivation doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_diancang_sect }
+
+ localization = {
+  HighGodName = jg_sect_diancang_sect_highgodname
+  HighGodName2 = jg_sect_diancang_sect_highgodname2
+  HighGodNamePossessive = jg_sect_diancang_sect_highgodnamepossessive
+  CreatorName = jg_sect_diancang_sect_creatorname
+  CreatorNamePossessive = jg_sect_diancang_sect_creatornamepossessive
+  DevilName = jg_sect_diancang_sect_devilname
+  DevilNamePossessive = jg_sect_diancang_sect_devilnamepossessive
+  EvilGodNames = jg_sect_diancang_sect_evilgodnames
+  HouseOfWorship = jg_sect_diancang_sect_houseofworship
+  HouseOfWorshipPlural = jg_sect_diancang_sect_houseofworshipplural
+  ReligiousText = jg_sect_diancang_sect_religioustext
+  ReligiousHeadName = jg_sect_diancang_sect_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_diancang_sect_religiousheadnamefemale
+  PriestMale = jg_sect_diancang_sect_priestmale
+  PriestFemale = jg_sect_diancang_sect_priestfemale
+  PriestNeuter = jg_sect_diancang_sect_priestneuter
+  PriestMalePlural = jg_sect_diancang_sect_priestmaleplural
+  PriestFemalePlural = jg_sect_diancang_sect_priestfemaleplural
+  PriestNeuterPlural = jg_sect_diancang_sect_priestneuterplural
+  DevoteeMale = jg_sect_diancang_sect_devoteemale
+  DevoteeFemale = jg_sect_diancang_sect_devoteefemale
+  DevoteeNeuter = jg_sect_diancang_sect_devoteeneuter
+  DevoteeMalePlural = jg_sect_diancang_sect_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_diancang_sect_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_diancang_sect_devoteeneuterplural
+ }
+}
+
+heavenly_mandate_bureau = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.75 0.62 0.28 }
+			icon = wudang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an luoyang bianliang }
+ tenets = { tenet_legalism tenet_pursuit_of_power tenet_communal_identity }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_appointed jg_identity_allegiance_imperial jg_identity_admission_patron tenet_orthodox_cultivation doctrine_temporal_head doctrine_pluralism_righteous doctrine_clerical_function_recruitment doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_shunned doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_any_dynasty_member_crime doctrine_deviancy_shunned jg_sect_ethos_heavenly_mandate_bureau }
+
+ localization = {
+  HighGodName = jg_sect_heavenly_mandate_bureau_highgodname
+  HighGodName2 = jg_sect_heavenly_mandate_bureau_highgodname2
+  HighGodNamePossessive = jg_sect_heavenly_mandate_bureau_highgodnamepossessive
+  CreatorName = jg_sect_heavenly_mandate_bureau_creatorname
+  CreatorNamePossessive = jg_sect_heavenly_mandate_bureau_creatornamepossessive
+  DevilName = jg_sect_heavenly_mandate_bureau_devilname
+  DevilNamePossessive = jg_sect_heavenly_mandate_bureau_devilnamepossessive
+  EvilGodNames = jg_sect_heavenly_mandate_bureau_evilgodnames
+  HouseOfWorship = jg_sect_heavenly_mandate_bureau_houseofworship
+  HouseOfWorshipPlural = jg_sect_heavenly_mandate_bureau_houseofworshipplural
+  ReligiousText = jg_sect_heavenly_mandate_bureau_religioustext
+  ReligiousHeadName = jg_sect_heavenly_mandate_bureau_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_heavenly_mandate_bureau_religiousheadnamefemale
+  PriestMale = jg_sect_heavenly_mandate_bureau_priestmale
+  PriestFemale = jg_sect_heavenly_mandate_bureau_priestfemale
+  PriestNeuter = jg_sect_heavenly_mandate_bureau_priestneuter
+  PriestMalePlural = jg_sect_heavenly_mandate_bureau_priestmaleplural
+  PriestFemalePlural = jg_sect_heavenly_mandate_bureau_priestfemaleplural
+  PriestNeuterPlural = jg_sect_heavenly_mandate_bureau_priestneuterplural
+  DevoteeMale = jg_sect_heavenly_mandate_bureau_devoteemale
+  DevoteeFemale = jg_sect_heavenly_mandate_bureau_devoteefemale
+  DevoteeNeuter = jg_sect_heavenly_mandate_bureau_devoteeneuter
+  DevoteeMalePlural = jg_sect_heavenly_mandate_bureau_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_heavenly_mandate_bureau_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_heavenly_mandate_bureau_devoteeneuterplural
+ }
+
+ 
+}
+
+thousand_beast_valley = {
+ faith_details = {
+  religion = cultivation_orthodox
+
+			color = { 0.5 0.6 0.3 }
+			icon = tang_sect
+
+
+
+
+
+
+
+		
+ }
+ eminent_holy_sites = { chang_an hiei luoyang }
+ tenets = { tenet_sanctity_of_nature tenet_pursuit_of_knowledge tenet_communal_identity }
+ doctrines = { jg_identity_transmission_selective jg_identity_leadership_council jg_identity_allegiance_independent jg_identity_admission_patron tenet_orthodox_cultivation doctrine_pluralism_pluralistic doctrine_clerical_function_alms_and_pacification doctrine_clerical_gender_either doctrine_clerical_marriage_allowed doctrine_monasticism_absent doctrine_witchcraft_accepted doctrine_adultery_men_shunned doctrine_adultery_women_shunned doctrine_consanguinity_restricted doctrine_kinslaying_extended_family_crime doctrine_deviancy_shunned jg_sect_ethos_thousand_beast_valley }
+
+ localization = {
+  HighGodName = jg_sect_thousand_beast_valley_highgodname
+  HighGodName2 = jg_sect_thousand_beast_valley_highgodname2
+  HighGodNamePossessive = jg_sect_thousand_beast_valley_highgodnamepossessive
+  CreatorName = jg_sect_thousand_beast_valley_creatorname
+  CreatorNamePossessive = jg_sect_thousand_beast_valley_creatornamepossessive
+  DevilName = jg_sect_thousand_beast_valley_devilname
+  DevilNamePossessive = jg_sect_thousand_beast_valley_devilnamepossessive
+  EvilGodNames = jg_sect_thousand_beast_valley_evilgodnames
+  HouseOfWorship = jg_sect_thousand_beast_valley_houseofworship
+  HouseOfWorshipPlural = jg_sect_thousand_beast_valley_houseofworshipplural
+  ReligiousText = jg_sect_thousand_beast_valley_religioustext
+  ReligiousHeadName = jg_sect_thousand_beast_valley_religiousheadname
+  ReligiousHeadNameFemale = jg_sect_thousand_beast_valley_religiousheadnamefemale
+  PriestMale = jg_sect_thousand_beast_valley_priestmale
+  PriestFemale = jg_sect_thousand_beast_valley_priestfemale
+  PriestNeuter = jg_sect_thousand_beast_valley_priestneuter
+  PriestMalePlural = jg_sect_thousand_beast_valley_priestmaleplural
+  PriestFemalePlural = jg_sect_thousand_beast_valley_priestfemaleplural
+  PriestNeuterPlural = jg_sect_thousand_beast_valley_priestneuterplural
+  DevoteeMale = jg_sect_thousand_beast_valley_devoteemale
+  DevoteeFemale = jg_sect_thousand_beast_valley_devoteefemale
+  DevoteeNeuter = jg_sect_thousand_beast_valley_devoteeneuter
+  DevoteeMalePlural = jg_sect_thousand_beast_valley_devoteemaleplural
+  DevoteeFemalePlural = jg_sect_thousand_beast_valley_devoteefemaleplural
+  DevoteeNeuterPlural = jg_sect_thousand_beast_valley_devoteeneuterplural
+ }
+}

@@ -1,0 +1,11 @@
+
+on_trait_gained = { on_actions = { jg72_body_trait_gained } }
+jg72_body_trait_gained = {
+ trigger = { is_alive = yes jg72_perfected_body = yes NOT = { has_character_flag = jg72_body_syncing } }
+ effect = { add_character_flag = jg72_body_syncing jg72_restore_cultivator_body = yes remove_character_flag = jg72_body_syncing }
+}
+on_game_start_after_lobby = { on_actions = { jg72_body_migration } }
+jg72_body_migration = { effect = { every_living_character = {
+ limit = { jg72_perfected_body = yes }
+ add_character_flag = jg72_body_syncing jg72_restore_cultivator_body = yes remove_character_flag = jg72_body_syncing
+} } }

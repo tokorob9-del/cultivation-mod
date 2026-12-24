@@ -1,0 +1,6 @@
+﻿jg18_on_death = { effect = { jg18_branch_death = yes } }
+jg18_war_betrayal = { effect = {
+ if = { limit = { exists = scope:attacker exists = scope:defender scope:attacker = { jg18_member = yes faith = scope:defender.faith } }
+ scope:attacker = { jg18_gain_standing = { AMOUNT = -25 } if = { limit = { jg18_valid_patron = yes } var:jg18_patron = { add_opinion = { target = scope:attacker modifier = jg18_betrayal_opinion years = 10 } } } }
+ }
+} }

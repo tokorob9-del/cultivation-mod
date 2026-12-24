@@ -1,0 +1,7 @@
+﻿# Invoked from the existing combined birth hook, independently of meridian inheritance eligibility.
+jg_fox_birth_action = {
+ effect = {
+  if = { limit = { exists = scope:child } scope:child = { jg_fox_birth_effect = yes } }
+  else = { jg_fox_birth_effect = yes }
+ }
+}

@@ -1,0 +1,429 @@
+﻿jg_sect_ethos_ten_thousand_corpse_valley = {
+ doctrine_group_type = jg_sect_ethos
+ index = 0
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { callous = { scale = 1 weight = 20 } sadistic = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } } sins = { compassionate = { scale = 1 weight = 20 } forgiving = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 intrigue = 1 diplomacy = -2 }
+}
+
+jg_sect_ethos_venomous_serpent_valley = {
+ doctrine_group_type = jg_sect_ethos
+ index = 1
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } deceitful = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } honest = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { intrigue = 2 prowess = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_blood_yin_cult = {
+ doctrine_group_type = jg_sect_ethos
+ index = 2
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { sadistic = { scale = 1 weight = 20 } callous = { scale = 1 weight = 20 } zealous = { scale = 1 weight = 20 } } sins = { compassionate = { scale = 1 weight = 20 } forgiving = { scale = 1 weight = 20 } cynical = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 intrigue = 1 diplomacy = -2 }
+}
+
+jg_sect_ethos_yin_yang_harmony_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 3
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { lustful = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } trusting = { scale = 1 weight = 20 } } sins = { chaste = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } paranoid = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 1 fertility = 0.05 intrigue = -1 }
+}
+
+jg_sect_ethos_blood_moon_demonic_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 4
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } ambitious = { scale = 1 weight = 20 } loyal = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } content = { scale = 1 weight = 20 } disloyal = { scale = 1 weight = 20 } } }
+ character_modifier = { martial = 2 prowess = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_succubus_palace = {
+ doctrine_group_type = jg_sect_ethos
+ index = 5
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { lustful = { scale = 1 weight = 20 } deceitful = { scale = 1 weight = 20 } gregarious = { scale = 1 weight = 20 } } sins = { chaste = { scale = 1 weight = 20 } honest = { scale = 1 weight = 20 } shy = { scale = 1 weight = 20 } } }
+ character_modifier = { intrigue = 2 prowess = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_mount_hua_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 6
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { loyal = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } brave = { scale = 1 weight = 20 } } sins = { disloyal = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } craven = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 learning = 1 intrigue = -1 }
+}
+
+jg_sect_ethos_heavenly_sword_pavilion = {
+ doctrine_group_type = jg_sect_ethos
+ index = 7
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } honest = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } deceitful = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 learning = 1 intrigue = -1 }
+}
+
+jg_sect_ethos_ten_thousand_swords_valley = {
+ doctrine_group_type = jg_sect_ethos
+ index = 8
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } humble = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } arrogant = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 learning = 1 intrigue = -1 }
+}
+
+jg_sect_ethos_violet_thunder_blade_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 9
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } zealous = { scale = 1 weight = 20 } stubborn = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } cynical = { scale = 1 weight = 20 } fickle = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 martial = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_nine_star_formation_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 10
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } loyal = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } disloyal = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 stewardship = 1 prowess = -1 }
+}
+
+jg_sect_ethos_mystic_seal_pavilion = {
+ doctrine_group_type = jg_sect_ethos
+ index = 11
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } temperate = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } gluttonous = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 stewardship = 1 prowess = -1 }
+}
+
+jg_sect_ethos_wudang_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 12
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { calm = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } humble = { scale = 1 weight = 20 } } sins = { wrathful = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } arrogant = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 stress_gain_mult = -0.05 martial = -1 }
+}
+
+jg_sect_ethos_shaolin_temple = {
+ doctrine_group_type = jg_sect_ethos
+ index = 13
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { compassionate = { scale = 1 weight = 20 } temperate = { scale = 1 weight = 20 } humble = { scale = 1 weight = 20 } } sins = { sadistic = { scale = 1 weight = 20 } lustful = { scale = 1 weight = 20 } arrogant = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 1 prowess = 1 stress_gain_mult = -0.05 intrigue = -1 }
+}
+
+jg_sect_ethos_eternal_harmony_pavilion = {
+ doctrine_group_type = jg_sect_ethos
+ index = 14
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { calm = { scale = 1 weight = 20 } gregarious = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } } sins = { wrathful = { scale = 1 weight = 20 } arbitrary = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } } }
+ character_modifier = { diplomacy = 2 learning = 1 martial = -1 }
+}
+
+jg_sect_ethos_divine_beast_mountain = {
+ doctrine_group_type = jg_sect_ethos
+ index = 15
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } compassionate = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } sadistic = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 1 learning = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_beggar_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 16
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { generous = { scale = 1 weight = 20 } brave = { scale = 1 weight = 20 } loyal = { scale = 1 weight = 20 } } sins = { greedy = { scale = 1 weight = 20 } craven = { scale = 1 weight = 20 } disloyal = { scale = 1 weight = 20 } } }
+ character_modifier = { diplomacy = 1 prowess = 1 stewardship = -1 }
+}
+
+jg_sect_ethos_tang_clan = {
+ doctrine_group_type = jg_sect_ethos
+ index = 17
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { loyal = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { disloyal = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { stewardship = 1 intrigue = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_emei_sword_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 18
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { chaste = { scale = 1 weight = 20 } brave = { scale = 1 weight = 20 } zealous = { scale = 1 weight = 20 } } sins = { lustful = { scale = 1 weight = 20 } craven = { scale = 1 weight = 20 } cynical = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 learning = 1 intrigue = -1 }
+}
+
+jg_sect_ethos_qingcheng_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 19
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } ambitious = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } content = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 learning = 1 intrigue = -1 }
+}
+
+jg_sect_ethos_kunlun_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 20
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } temperate = { scale = 1 weight = 20 } brave = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } gluttonous = { scale = 1 weight = 20 } craven = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 stress_gain_mult = -0.05 martial = -1 }
+}
+
+jg_sect_ethos_kongtong_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 21
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { diligent = { scale = 1 weight = 20 } stubborn = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } } sins = { lazy = { scale = 1 weight = 20 } fickle = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 martial = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_diancang_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 22
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { calm = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } honest = { scale = 1 weight = 20 } } sins = { wrathful = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } deceitful = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 learning = 1 intrigue = -1 }
+}
+
+jg_sect_ethos_heavenly_mandate_bureau = {
+ doctrine_group_type = jg_sect_ethos
+ index = 23
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { loyal = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } callous = { scale = 1 weight = 20 } } sins = { disloyal = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } arbitrary = { scale = 1 weight = 20 } } }
+ character_modifier = { intrigue = 2 martial = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_thousand_beast_valley = {
+ doctrine_group_type = jg_sect_ethos
+ index = 24
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } temperate = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } gluttonous = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 1 learning = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_crimson_moon_blade_hall = {
+ doctrine_group_type = jg_sect_ethos
+ index = 25
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } loyal = { scale = 1 weight = 20 } vengeful = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } disloyal = { scale = 1 weight = 20 } forgiving = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 martial = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_tyrant_saber_palace = {
+ doctrine_group_type = jg_sect_ethos
+ index = 26
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { ambitious = { scale = 1 weight = 20 } brave = { scale = 1 weight = 20 } arrogant = { scale = 1 weight = 20 } } sins = { content = { scale = 1 weight = 20 } craven = { scale = 1 weight = 20 } humble = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 martial = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_demon_suppressing_blade_clan = {
+ doctrine_group_type = jg_sect_ethos
+ index = 27
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } loyal = { scale = 1 weight = 20 } zealous = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } disloyal = { scale = 1 weight = 20 } cynical = { scale = 1 weight = 20 } } }
+ character_modifier = { stewardship = 1 intrigue = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_medicine_king_valley = {
+ doctrine_group_type = jg_sect_ethos
+ index = 28
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { compassionate = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { sadistic = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 health = 0.1 prowess = -1 }
+}
+
+jg_sect_ethos_hundred_herbs_pavilion = {
+ doctrine_group_type = jg_sect_ethos
+ index = 29
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } generous = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } greedy = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 health = 0.1 prowess = -1 }
+}
+
+jg_sect_ethos_jade_chamber_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 30
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { temperate = { scale = 1 weight = 20 } trusting = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } } sins = { gluttonous = { scale = 1 weight = 20 } paranoid = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 1 fertility = 0.05 intrigue = -1 }
+}
+
+jg_sect_ethos_eternal_pleasure_hall = {
+ doctrine_group_type = jg_sect_ethos
+ index = 31
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { lustful = { scale = 1 weight = 20 } gregarious = { scale = 1 weight = 20 } generous = { scale = 1 weight = 20 } } sins = { chaste = { scale = 1 weight = 20 } shy = { scale = 1 weight = 20 } greedy = { scale = 1 weight = 20 } } }
+ character_modifier = { diplomacy = 2 learning = 1 martial = -1 }
+}
+
+jg_sect_ethos_moonless_night_pavilion = {
+ doctrine_group_type = jg_sect_ethos
+ index = 32
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { deceitful = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } calm = { scale = 1 weight = 20 } } sins = { honest = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } wrathful = { scale = 1 weight = 20 } } }
+ character_modifier = { intrigue = 2 prowess = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_pale_bone_hall = {
+ doctrine_group_type = jg_sect_ethos
+ index = 33
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { callous = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { compassionate = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 stewardship = 1 prowess = -1 }
+}
+
+jg_sect_ethos_eternal_rest_clan = {
+ doctrine_group_type = jg_sect_ethos
+ index = 34
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { loyal = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } temperate = { scale = 1 weight = 20 } } sins = { disloyal = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } gluttonous = { scale = 1 weight = 20 } } }
+ character_modifier = { stewardship = 1 intrigue = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_lone_wolf_wanderers = {
+ doctrine_group_type = jg_sect_ethos
+ index = 35
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } calm = { scale = 1 weight = 20 } stubborn = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } wrathful = { scale = 1 weight = 20 } fickle = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 2 stress_gain_mult = -0.05 stewardship = -1 }
+}
+
+jg_sect_ethos_vagrant_blade_brotherhood = {
+ doctrine_group_type = jg_sect_ethos
+ index = 36
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } loyal = { scale = 1 weight = 20 } generous = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } disloyal = { scale = 1 weight = 20 } greedy = { scale = 1 weight = 20 } } }
+ character_modifier = { diplomacy = 1 prowess = 1 stewardship = -1 }
+}
+
+jg_sect_ethos_thousand_treasures_pavilion = {
+ doctrine_group_type = jg_sect_ethos
+ index = 37
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { diligent = { scale = 1 weight = 20 } honest = { scale = 1 weight = 20 } generous = { scale = 1 weight = 20 } } sins = { lazy = { scale = 1 weight = 20 } deceitful = { scale = 1 weight = 20 } greedy = { scale = 1 weight = 20 } } }
+ character_modifier = { stewardship = 2 diplomacy = 1 prowess = -1 }
+}
+
+jg_sect_ethos_mystic_forge_hall = {
+ doctrine_group_type = jg_sect_ethos
+ index = 38
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { diligent = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } honest = { scale = 1 weight = 20 } } sins = { lazy = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } deceitful = { scale = 1 weight = 20 } } }
+ character_modifier = { stewardship = 2 learning = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_ancient_relic_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 39
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { patient = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } humble = { scale = 1 weight = 20 } } sins = { impatient = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } arrogant = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 stewardship = 1 prowess = -1 }
+}
+
+jg_sect_ethos_primal_beast_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 40
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { brave = { scale = 1 weight = 20 } stubborn = { scale = 1 weight = 20 } temperate = { scale = 1 weight = 20 } } sins = { craven = { scale = 1 weight = 20 } fickle = { scale = 1 weight = 20 } gluttonous = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 1 learning = 1 diplomacy = -1 }
+}
+
+jg_sect_ethos_primordial_chaos_hall = {
+ doctrine_group_type = jg_sect_ethos
+ index = 41
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { eccentric = { scale = 1 weight = 20 } trusting = { scale = 1 weight = 20 } diligent = { scale = 1 weight = 20 } } sins = { stubborn = { scale = 1 weight = 20 } cynical = { scale = 1 weight = 20 } lazy = { scale = 1 weight = 20 } } }
+ character_modifier = { learning = 2 stewardship = 1 prowess = -1 }
+}
+
+jg_sect_ethos_feral_bond_sect = {
+ doctrine_group_type = jg_sect_ethos
+ index = 42
+ divergence = 0
+ icon = core_tenet_banner_cultivation
+ piety_cost = { value = faith_doctrine_cost_mid }
+ traits = { virtues = { compassionate = { scale = 1 weight = 20 } patient = { scale = 1 weight = 20 } loyal = { scale = 1 weight = 20 } } sins = { sadistic = { scale = 1 weight = 20 } impatient = { scale = 1 weight = 20 } disloyal = { scale = 1 weight = 20 } } }
+ character_modifier = { prowess = 1 learning = 1 diplomacy = -1 }
+}

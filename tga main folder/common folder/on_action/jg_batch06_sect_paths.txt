@@ -1,0 +1,9 @@
+jg_batch06_population_paths = {
+    effect = {
+        every_living_character = {
+            limit = { OR = { is_cultivator = yes has_trait = WangShan_lingguan } }
+            jg_batch06_sync_sect_path = yes
+        }
+    }
+}
+jg_batch06_person_path = { effect = { jg_batch06_sync_sect_path = yes } }

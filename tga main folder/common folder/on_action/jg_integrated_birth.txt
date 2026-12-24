@@ -1,0 +1,11 @@
+﻿
+jg_integrated_child_talent = {
+ trigger = { NOT = { has_character_flag = jg_inheritance_assigned } NOT = { has_trait = crippled_meridians } }
+ effect = {
+ if = { limit = { exists = mother } mother = { jg_batch11_normalize_cultivation = yes } }
+ if = { limit = { exists = father } father = { jg_batch11_normalize_cultivation = yes } }
+ if = { limit = { exists = real_father } real_father = { jg_batch11_normalize_cultivation = yes } }
+ jgasc_cultivation_calculate_child_talent_effect = yes add_character_flag = jg_inheritance_assigned 
+ jg_batch11_normalize_cultivation = yes
+}
+}

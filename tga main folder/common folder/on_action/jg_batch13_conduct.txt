@@ -1,0 +1,8 @@
+﻿jg_batch13_birthday_conduct = { effect = { jg_batch06_sync_sect_path = yes jg_batch13_annual_conduct = yes } }
+jg_batch13_birth_conduct_action = { effect = { jg_batch13_birth_conduct = yes } }
+
+# Engine on_action: only the declaring attacker loses Peace merit.
+on_war_started = { on_actions = { jg_batch13_war_declaration jg18_war_betrayal } }
+jg_batch13_war_declaration = { effect = {
+ if = { limit = { exists = scope:attacker } scope:attacker = { jg_batch13_peace_declaration = yes } }
+} }

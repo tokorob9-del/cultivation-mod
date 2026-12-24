@@ -1,0 +1,22 @@
+﻿on_game_start_after_lobby = { on_actions = { jg19_start_confederation_pulse } }
+yearly_global_pulse = { on_actions = { jg19_start_confederation_pulse } }
+jg19_start_confederation_pulse = {
+ effect = {
+  if = {
+   limit = { NOT = { has_global_variable = jg19_confederation_pulse_started } }
+   set_global_variable = { name = jg19_confederation_pulse_started value = yes }
+   trigger_event = { on_action = jg19_confederation_monthly months = 1 }
+  }
+ }
+}
+jg19_confederation_monthly = {
+ effect = {
+  jg20_bind_heavenly_mandate_head = yes
+  set_global_variable = { name = jg18_world_ready value = 1 }
+  every_living_character = {
+   limit = { OR = { jg18_member = yes has_variable = jg18_patron has_variable = jg18_master } }
+   jg18_membership_maintenance = yes
+  }
+  trigger_event = { on_action = jg19_confederation_monthly months = 1 }
+ }
+}

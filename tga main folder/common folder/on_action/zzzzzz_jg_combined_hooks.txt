@@ -1,0 +1,179 @@
+﻿jg_hook_on_game_start_0 = {
+	on_actions = {
+		mcr_on_game_start
+	}
+}
+
+jg_hook_on_game_start_1 = {
+	on_actions = {
+		WangShan_setup_load_flag
+	}
+}
+
+jg_hook_on_game_start_2 = {
+    on_actions = {
+        inheritable_relations_start
+    }
+}
+
+jg_hook_on_game_start_3 = {
+    on_actions = {
+        msre_core_start
+    }
+}
+
+jg_hook_on_game_start_4 = {
+    on_actions = {
+        rescue_and_vengeance_start
+    }
+}
+
+on_game_start = { on_actions = { jg_hook_on_game_start_0 jg_hook_on_game_start_1 jg_hook_on_game_start_2 jg_hook_on_game_start_3 jg_hook_on_game_start_4 } }
+
+jg_hook_yearly_playable_pulse_0 = {
+	on_actions = {
+		delay = { days = { 30 35 } }
+		WangShan_yearly_scan
+		delay = { days = { 1 20 } }
+		WangShan_not_aged
+		delay = { days = { 100 200 } }
+		WangShan_gongdeyuanman
+		WangShan_setup_load_flag
+	}
+}
+
+jg_hook_yearly_playable_pulse_1 = {
+	on_actions = {
+		iti_insult_exchange_pulse
+		iti_thug_ambush_check
+                iti_travel_thug_ambush_check
+	}
+}
+
+yearly_playable_pulse = { on_actions = { jg_hook_yearly_playable_pulse_0 jg_hook_yearly_playable_pulse_1 } }
+
+jg_hook_on_combat_end_winner_0 = {
+	on_actions = { WangShan_combat_victory_effect }
+}
+
+jg_hook_on_combat_end_winner_1 = {
+    effect = {
+        if = {
+            limit = { exists = side_commander }
+            side_commander = { xianxia_clear_cultivator_battle_state_effect = yes }
+        }
+        if = {
+            limit = { enemy_side = { exists = side_commander } }
+            enemy_side = {
+                side_commander = { xianxia_clear_cultivator_battle_state_effect = yes }
+            }
+        }
+    }
+}
+
+on_combat_end_winner = { on_actions = { jg_hook_on_combat_end_winner_0 jg_hook_on_combat_end_winner_1 jg_cultivator_duel_end_cleanup } }
+
+jg_hook_on_combat_end_loser_0 = {
+	on_actions = { WangShan_combat_defeat_effect }
+}
+
+jg_hook_on_combat_end_loser_1 = {
+    effect = {
+        if = {
+            limit = { exists = side_commander }
+            side_commander = { xianxia_clear_cultivator_battle_state_effect = yes }
+        }
+        if = {
+            limit = { enemy_side = { exists = side_commander } }
+            enemy_side = {
+                side_commander = { xianxia_clear_cultivator_battle_state_effect = yes }
+            }
+        }
+    }
+}
+
+on_combat_end_loser = { on_actions = { jg_hook_on_combat_end_loser_0 jg_hook_on_combat_end_loser_1 jg_cultivator_duel_end_cleanup } }
+
+jg_hook_on_birth_child_0 = {
+	on_actions = { WangShan_xuemai_birth_effect }
+}
+
+jg_hook_on_birth_child_1 = { on_actions = { jg_integrated_child_talent } }
+
+jg_hook_on_birth_child_2 = {
+	on_actions = { cultivation_character_initialization_pulse }
+}
+
+on_birth_child = { on_actions = { jg_hook_on_birth_child_0 jg_hook_on_birth_child_1 jg_hook_on_birth_child_2 jg_fox_birth_action     jg_batch11_person_sync  jg_batch13_birth_conduct_action } }
+
+jg_hook_on_death_0 = {
+	on_actions = { 
+		WangShan_xuemai_death_effect
+		WangShan_unexpect_death_effect
+	}
+}
+
+jg_hook_on_death_1 = {
+    on_actions = {
+        ir_on_death
+    }
+}
+
+on_death = { on_actions = { jg_hook_on_death_0 jg_hook_on_death_1 jg18_on_death } }
+
+jg_hook_on_title_gain_inheritance_0 = {
+	on_actions = { WangShan_legend_inheritance_effect }
+}
+
+jg_hook_on_title_gain_inheritance_1 = {
+    on_actions = {
+        ir_on_inheritance
+    }
+}
+
+on_title_gain_inheritance = { on_actions = { jg_hook_on_title_gain_inheritance_0 jg_hook_on_title_gain_inheritance_1 } }
+
+jg_hook_on_game_start_after_lobby_0 = {
+	events = {
+		cultivation_character_initialization.0001  # Initialize ALL characters at game start
+	}
+}
+
+jg_hook_on_game_start_after_lobby_1 = {
+    events = {
+        cultivation_ai.2250
+        cultivation_ai.2270
+        cultivation_ai.2295
+        cultivation_ai.2290
+        cultivation_ai.3000
+		xianxia_world.9602
+        xianxia_world.1700
+        xianxia_sect_conflict.0001
+    }
+}
+
+jg_hook_on_game_start_after_lobby_2 = { on_actions = { jg_integrated_start } }
+
+on_game_start_after_lobby = { on_actions = { jg_hook_on_game_start_after_lobby_0 jg_hook_on_game_start_after_lobby_1 jg_hook_on_game_start_after_lobby_2     jg_batch11_population_sync } }
+
+jg_hook_on_birthday_0 = {
+	on_actions = { cultivation_character_initialization_pulse }
+}
+
+jg_hook_on_birthday_1 = { on_actions = { jg_integrated_yearly } }
+
+on_birthday = { on_actions = { jg_hook_on_birthday_0 jg_hook_on_birthday_1     jg_batch11_person_sync  jg_batch13_birthday_conduct } }
+
+jg_hook_on_character_death_0 = {
+    events = {
+        xianxia_sect_succession.0001
+    }
+}
+
+jg_hook_on_character_death_1 = {
+    events = {
+        xianxia_world.9605
+    }
+}
+
+on_character_death = { on_actions = { jg_hook_on_character_death_0 jg_hook_on_character_death_1 } }

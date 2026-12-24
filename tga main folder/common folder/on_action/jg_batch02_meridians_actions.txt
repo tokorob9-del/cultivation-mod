@@ -1,0 +1,14 @@
+﻿jg_batch02_population_meridians = {
+ effect = {
+  every_living_character = {
+   limit = {
+    NOT = { has_active_meridians = yes }
+    NOT = { has_trait = crippled_meridians }
+   }
+   jg_batch02_ensure_meridians = yes
+  }
+ }
+}
+jg_batch02_person_meridians = {
+ effect = { jg_batch02_ensure_meridians = yes }
+}

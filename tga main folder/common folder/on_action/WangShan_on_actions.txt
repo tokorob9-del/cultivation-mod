@@ -1,0 +1,585 @@
+﻿# 王灵官——灵官道 On Actions
+
+# 初始化
+
+# ============================================================
+# 年度扫描 —— 挂载到原版 yearly_playable_pulse
+# ============================================================
+
+
+WangShan_setup_load_flag = {
+	effect = {
+		if = {
+			limit = { NOT = { exists = global_var:HUNT_LGWDZ_LOAD } }
+			set_global_variable = { name = HUNT_LGWDZ_LOAD value = yes }
+		}
+	}
+}
+
+WangShan_yearly_scan = {
+	effect = {
+		# ---- 在世灵官 年龄>=120 → 飞升/偷生检测 ----
+		if = {
+			limit = {
+				has_trait = WangShan_lingguandaoguo
+				jg_lingguan_ascension_realm = yes
+				NOT = { has_variable = WangShan_tousheng_block }
+			}
+			# 检查偷生次数：>=3 → 神格腐化，<3 → 雷门洞开
+			if = {
+				limit = {
+					has_variable = WangShan_tousheng_count
+					var:WangShan_tousheng_count >= 3
+				}
+				trigger_event = {
+					id = WangShan.0004
+					days = 3
+				}
+			}
+			else = {
+				trigger_event = {
+					id = WangShan.0002
+					days = 3
+				}
+			}
+		}
+
+	}
+}
+
+# ============================================================
+# 战斗钩子
+# ============================================================
+
+
+
+
+
+# ---- 战斗胜利：斩业济世者 +虔诚 +灵官道经验 ----
+WangShan_combat_victory_effect = {
+	effect = {
+ every_side_participant = { jg_batch13_add_severance_merit = { AMOUNT = 100 } jg_batch16_court_battle_conduct = yes }
+
+		every_side_participant = {
+			limit = {
+				AND = {
+					has_character_modifier = wangshan_zhanye_jishi_modifier
+					has_trait = WangShan_lingguan_jue
+				}
+			}
+			add_piety = 20
+			add_cultivation_lifestyle_xp = 100
+            
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = WangShan_toast_combat_win.t
+				left_icon = root
+				show_as_tooltip = {
+					custom_tooltip = WangShan_toast_combat_win.desc
+				}
+			}
+		}
+	}
+}
+
+# ---- 战斗战败：斩业济世者 -虔诚 ----
+WangShan_combat_defeat_effect = {
+	effect = {
+		every_side_participant = {
+			limit = {
+				has_character_modifier = wangshan_zhanye_jishi_modifier
+			}
+			add_piety = -300
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = WangShan_toast_combat_lose.t
+				left_icon = root
+				show_as_tooltip = {
+					custom_tooltip = WangShan_toast_combat_lose.desc
+				}
+			}
+		}
+	}
+}
+
+# ============================================================
+# 血脉之道钩子
+# ============================================================
+
+
+
+
+
+# ---- 孩子出生：生父有血脉之道buff → 按孩子体质加虔诚 ----
+WangShan_xuemai_birth_effect = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:real_father
+				scope:real_father = {
+					AND = {
+						has_trait = WangShan_lingguan_jue
+						has_character_modifier = wangshan_xuemai_zhidao_modifier
+					}
+				}
+			}
+			scope:real_father = {
+				if = {
+					limit = {
+						scope:child = { has_trait = physique_good_3 }
+					}
+					add_piety = 200
+					add_cultivation_lifestyle_xp = 2000
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_good_3.desc
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						scope:child = { has_trait = physique_good_2 }
+					}
+					add_piety = 150
+					add_cultivation_lifestyle_xp = 1500
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_good_2.desc
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						scope:child = { has_trait = physique_good_1 }
+					}
+					add_piety = 100
+					add_cultivation_lifestyle_xp = 1200
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_good_1.desc
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						scope:child = { has_trait = physique_bad_1 }
+					}
+					add_piety = 50
+					add_cultivation_lifestyle_xp = 800
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_bad_1.desc
+						}
+					}
+				}
+				else = {
+					add_piety = 80
+					add_cultivation_lifestyle_xp = 1000
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth.desc
+						}
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				exists = scope:mother
+				scope:mother = {
+					AND = {
+						has_trait = WangShan_lingguan_jue
+						has_character_modifier = wangshan_xuemai_zhidao_modifier
+					}
+				}
+			}
+			scope:mother = {
+				if = {
+					limit = {
+						scope:child = { has_trait = physique_good_3 }
+					}
+					add_piety = 200
+					add_cultivation_lifestyle_xp = 2000
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_good_3.desc
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						scope:child = { has_trait = physique_good_2 }
+					}
+					add_piety = 150
+					add_cultivation_lifestyle_xp = 1500
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_good_2.desc
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						scope:child = { has_trait = physique_good_1 }
+					}
+					add_piety = 100
+					add_cultivation_lifestyle_xp = 1200
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_good_1.desc
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						scope:child = { has_trait = physique_bad_1 }
+					}
+					add_piety = 50
+					add_cultivation_lifestyle_xp = 800
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth_bad_1.desc
+						}
+					}
+				}
+				else = {
+					add_piety = 80
+					add_cultivation_lifestyle_xp = 1000
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = WangShan_toast_xuemai_birth.t
+						left_icon = scope:child
+						show_as_tooltip = {
+							custom_tooltip = WangShan_toast_xuemai_birth.desc
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ---- 后代死亡：生父有血脉之道buff → 扣虔诚 ----
+WangShan_xuemai_death_effect = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:real_father
+				scope:real_father = {
+					has_character_modifier = wangshan_xuemai_zhidao_modifier
+					is_alive = yes
+				}
+			}
+			scope:real_father = {
+				add_piety = -500
+                
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = WangShan_toast_xuemai_death.t
+					left_icon = root
+					show_as_tooltip = {
+						custom_tooltip = WangShan_toast_xuemai_death.desc
+					}
+				}
+			}
+		}
+	}
+}
+
+
+WangShan_unexpect_death_effect = 
+{
+	effect = {
+		if = {
+			limit = {
+				has_trait = WangShan_lingguandaoguo
+				is_ruler = yes
+			}
+
+			trigger_event = { id = WangShan.0066 days = 0}
+		}
+	}
+}
+
+# ============================================================
+# 开疆拓土 & 和平之道 —— 战争结束结算
+# 每场战争结束触发一次，避免 on_title_gain/lost 多级头衔重复触发
+# ============================================================
+
+on_war_won_attacker = {
+	on_actions = { WangShan_war_won_attacker_effect }
+}
+on_war_won_defender = {
+	on_actions = { WangShan_war_won_defender_effect }
+}
+on_war_white_peace = {
+	on_actions = { WangShan_war_white_peace_effect }
+}
+
+# ---- 攻击方胜利：获得土地 → 开疆拓土奖励 / 和平之道惩罚 ----
+WangShan_war_won_attacker_effect = {
+	effect = {
+ if = { limit = { exists = scope:attacker } scope:attacker = { jg_batch13_add_expansion_merit = { AMOUNT = 800 } } }
+
+		# 开疆拓土：攻击方获胜 → 奖励
+		scope:attacker = {
+			if = {
+				limit = {
+					AND = {
+						has_trait = WangShan_lingguan_jue
+						has_character_modifier = wangshan_kaijiang_tuotu_modifier
+					}
+				}
+				add_piety = 150
+				add_cultivation_lifestyle_xp = 800
+                
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = WangShan_toast_kaijiang_gain.t
+					left_icon = root
+					show_as_tooltip = {
+						custom_tooltip = WangShan_toast_kaijiang_gain.desc
+					}
+				}
+			}
+		}
+		# 开疆拓土：防御方战败 → 惩罚
+		scope:defender = {
+			if = {
+				limit = { has_character_modifier = wangshan_kaijiang_tuotu_modifier }
+				add_piety = -300
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = WangShan_toast_kaijiang_lose.t
+					left_icon = root
+					show_as_tooltip = {
+						custom_tooltip = WangShan_toast_kaijiang_lose.desc
+					}
+				}
+			}
+		}
+		# 和平之道：主动宣战 → 背弃和平（不论胜负）
+		scope:attacker = {
+			
+		}
+	}
+}
+
+# ---- 防御方胜利：击退入侵 → 开疆拓土防御奖 / 和平之道惩罚攻击方 ----
+WangShan_war_won_defender_effect = {
+	effect = {
+ if = { limit = { exists = scope:defender } scope:defender = { jg_batch13_add_expansion_merit = { AMOUNT = 200 } } }
+
+		# # 开疆拓土：防御方守住领土 → 小奖励
+		# scope:defender = {
+		# 	if = {
+		# 		limit = { has_character_modifier = wangshan_kaijiang_tuotu_modifier }
+		# 		add_piety = 200
+		# 		send_interface_toast = {
+		# 			type = event_toast_effect_good
+		# 			title = WangShan_toast_kaijiang_gain.t
+		# 			left_icon = root
+		# 			show_as_tooltip = {
+		# 				custom_tooltip = WangShan_toast_kaijiang_gain.desc
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# 开疆拓土：攻击方战败 → 重罚
+		scope:attacker = {
+			if = {
+				limit = { has_character_modifier = wangshan_kaijiang_tuotu_modifier }
+				add_piety = -300
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = WangShan_toast_kaijiang_lose.t
+					left_icon = root
+					show_as_tooltip = {
+						custom_tooltip = WangShan_toast_kaijiang_lose.desc
+					}
+				}
+			}
+		}
+		# 和平之道：主动宣战 → 背弃和平（不论胜负）
+		scope:attacker = {
+			
+		}
+	}
+}
+
+# ---- 白和平：未分胜负 → 开疆拓土扩张失败小惩 / 和平之道小罚 ----
+WangShan_war_white_peace_effect = {
+	effect = {
+		# 开疆拓土：攻击方未达成扩张 → 小惩罚
+		scope:attacker = {
+			if = {
+				limit = { has_character_modifier = wangshan_kaijiang_tuotu_modifier }
+				add_piety = -300
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = WangShan_toast_kaijiang_lose.t
+					left_icon = root
+					show_as_tooltip = {
+						custom_tooltip = WangShan_toast_kaijiang_lose.desc
+					}
+				}
+			}
+		}
+		# 和平之道：主动宣战 → 背弃和平
+		scope:attacker = {
+			
+		}
+	}
+}
+
+# ============================================================
+# 灵官飞升传奇——主头衔继承时创建传奇种子并通知继承人
+# ============================================================
+
+
+
+WangShan_legend_inheritance_effect = {
+	effect = {
+		if = {
+			limit = {
+				has_dlc_feature = legends
+				exists = scope:title.var:wangshan_legend_ancestor
+				scope:previous_holder = {
+					this = scope:title.var:wangshan_legend_ancestor
+				}
+			}
+			# 保存祖先与头衔引用，供事件读取
+			scope:title.var:wangshan_legend_ancestor = {
+				save_scope_as = ws_ancestor
+			}
+			scope:title = {
+				save_scope_as = ws_inherited_title
+			}
+			# 优先通知家族族长，无家族则通知头衔继承人
+			if = {
+				limit = {
+					scope:ws_ancestor = {
+						exists = house.house_head
+						house.house_head = {
+							is_alive = yes
+						}
+					}
+				}
+				scope:ws_ancestor.house.house_head = {
+					set_variable = {
+						name = wangshan_legend_ancestor
+						value = scope:ws_ancestor
+					}
+					set_variable = {
+						name = wangshan_legend_title
+						value = scope:ws_inherited_title
+					}
+					trigger_event = {
+						id = WangShan.0010
+						days = 1
+					}
+				}
+			}
+			else = {
+				root = {
+					set_variable = {
+						name = wangshan_legend_ancestor
+						value = scope:ws_ancestor
+					}
+					set_variable = {
+						name = wangshan_legend_title
+						value = scope:ws_inherited_title
+					}
+					trigger_event = {
+						id = WangShan.0010
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+# 获得特质时自动清理
+WangShan_not_aged = {
+    trigger = {
+		AND = {
+			OR = {
+				has_trait = WangShan_lingguandaoguo
+				has_trait = WangShan_hongchenmosha
+			}
+			OR = {
+				has_trait = faltering_heart
+				has_trait = fragile_bones
+				has_trait = withering_mind
+				has_trait = clouded_eyes
+				has_trait = infirm
+			}
+		}
+    }
+    effect = {
+		if = { limit = { has_trait = faltering_heart } remove_trait = faltering_heart }
+		if = { limit = { has_trait = fragile_bones } remove_trait = fragile_bones }
+		if = { limit = { has_trait = withering_mind } remove_trait = withering_mind }
+		if = { limit = { has_trait = clouded_eyes } remove_trait = clouded_eyes }
+		if = { limit = { has_trait = infirm } remove_trait = infirm }
+
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = WangShan_toast_not_aged.t
+			left_icon = root
+			show_as_tooltip = {
+				custom_tooltip = WangShan_toast_not_aged.desc
+			}
+		}
+    }
+}
+
+# 获得特质时自动清理
+WangShan_gongdeyuanman = {
+    trigger = {
+ jg_lingguan_attainment_realm = yes
+
+		AND = {
+			has_trait = WangShan_fenghuolun
+			has_trait = WangShan_sanguangyin
+			has_trait = WangShan_fumobian
+			has_trait = WangShan_lingguan
+			NOT = { has_trait = WangShan_lingguandaoguo }
+		}
+    }
+	effect = {
+		trigger_event = {
+			id = WangShan.0006
+			days = 3
+		}
+	}
+}

@@ -1,0 +1,10 @@
+﻿# Root = Combat at start; combat side on reinforcement and end.
+on_combat_start = {
+ effect = {
+  combat_attacker = { jg_cultivator_duel_clear_side_effect = yes }
+  combat_attacker = { enemy_side = { jg_cultivator_duel_clear_side_effect = yes } }
+  combat_attacker = { xianxia_try_cultivator_commander_duel_effect = yes }
+ }
+}
+on_combat_unit_join_side = { effect = { xianxia_try_cultivator_commander_duel_effect = yes } }
+jg_cultivator_duel_end_cleanup = { effect = { jg_cultivator_duel_clear_side_effect = yes } }

@@ -1,0 +1,18 @@
+﻿
+
+jg_integrated_start = { effect = { every_living_character = { limit = { jgasc_is_cultivator = yes } jg_integrated_init = yes } } }
+jg_integrated_yearly = {
+    trigger = { is_alive = yes jgasc_is_cultivator = yes }
+    effect = {
+        jg_integrated_init = yes
+        if = { limit = { jgasc_breakthrough_threshold = no } jgasc_earn_cultivation_xp = yes }
+        if = { limit = { jgasc_breakthrough_threshold = yes }
+            change_variable = { name = cultivation_peak_polishing_years add = jgasc_cultivation_peak_polishing_yearly_gain_value }
+            if = { limit = { var:cultivation_peak_polishing_years > var:cultivation_peak_polishing_max_years }
+                set_variable = { name = cultivation_peak_polishing_years value = var:cultivation_peak_polishing_max_years } }
+        }
+        jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+        if = { limit = { jg_batch16_court_trainee = yes } cultivation_ai_grant_next_realm_perk_effect = yes }
+    }
+    on_actions = { jgasc_handle_random_cultivation_events jgasc_check_qi_deviation }
+}

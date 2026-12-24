@@ -1,0 +1,27 @@
+
+on_game_start_after_lobby = { on_actions = { jgsm_initialize_world } }
+yearly_global_pulse = { on_actions = { jgsm_yearly_world } }
+jgsm_initialize_world = { effect = { jgsm_refresh_world = yes } }
+jgsm_yearly_world = { effect = {
+ jgsm_refresh_world = yes
+ every_living_character = { limit = { jgsm_valid_head = yes } jgsm_resolve = yes var:jg18_headquarters = { jgsm_annual_settlement = yes } jgsm_settle_compact = yes }
+} }
+
+quarterly_playable_pulse = { on_actions = { jgsm_deputy_pulse } }
+jgsm_deputy_pulse = { effect = { jgsm_sync_deputy = yes } }
+
+on_death = { on_actions = { jgsm_member_death } }
+jgsm_member_death = { effect = {
+ if = { limit = { has_variable = jgsm_offer_house } jgsm_release_offer = yes }
+ if = { limit = { has_character_flag = jgsm_lesson_pending exists = var:jgsm_lesson_house }
+  var:jgsm_lesson_house = { change_variable = { name = jgsm_treasury add = 3 } change_variable = { name = jgsm_materials add = 1 } }
+  remove_character_flag = jgsm_lesson_pending remove_variable = jgsm_lesson_house
+ }
+} }
+
+on_artifact_changed_owner = { on_actions = { jgsm_attunement_transferred } }
+jgsm_attunement_transferred = { effect = {
+ if = { limit = { exists = scope:old_owner scope:old_owner = { exists = var:jgsm_attuned_artifact var:jgsm_attuned_artifact = root } }
+  scope:old_owner = { remove_character_modifier = jgsm_artifact_bound remove_variable = jgsm_attuned_artifact }
+ }
+} }

@@ -1,0 +1,38 @@
+﻿# Cultivation holy site definitions (new religion format)
+
+chang_an = {
+	county = c_jingzhao
+	faith_character_modifier = {
+		monthly_piety_gain_mult = 0.05
+	}
+}
+
+hiei = {
+	county = c_omi
+barony = b_enryaku_ji
+	faith_character_modifier = {
+		learning_per_piety_level = 1
+	}
+}
+
+luoyang = {
+	county = c_henan
+barony = b_luoyang
+	faith_character_modifier = {
+		development_growth_factor = 0.05
+	}
+}
+
+bianliang = {
+	county = c_bianzhou
+	faith_character_modifier = {
+		same_faith_opinion = 5
+	}
+}
+
+hangzhou = {
+	county = c_hangzhou
+	faith_character_modifier = {
+		monthly_prestige_gain_mult = 0.05
+	}
+}

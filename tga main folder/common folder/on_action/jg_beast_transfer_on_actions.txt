@@ -1,0 +1,24 @@
+# Vanilla 1.20 hook: root is the transferred artifact; old_owner is the previous character owner.
+on_artifact_changed_owner = { on_actions = { jg_beast_clear_old_keeper_on_transfer } }
+jg_beast_clear_old_keeper_on_transfer = {
+ effect = {
+  if = { limit = { exists = scope:old_owner scope:old_owner = { exists = var:jg_sb_companion var:jg_sb_companion = root } }
+   scope:old_owner = {
+    remove_character_modifier = jg_sb_beast_companion_modifier
+    remove_character_modifier = jg_sb_tortoise_companion
+    remove_character_modifier = jg_sb_dragon_companion
+    remove_character_modifier = jg_sb_crane_companion
+    remove_character_modifier = jg_beast_tortoise_practice
+    remove_character_modifier = jg_beast_dragon_practice
+    remove_character_modifier = jg_beast_crane_practice
+   }
+  }
+  if = { limit = { exists = scope:old_owner scope:old_owner = { exists = var:jg_mature_practice_active_beast var:jg_mature_practice_active_beast = root } }
+   scope:old_owner = {
+    remove_character_modifier = jg_mature_practice_battle
+    remove_character_modifier = jg_mature_practice_journey
+    remove_variable = jg_mature_practice_active_beast
+   }
+  }
+ }
+}

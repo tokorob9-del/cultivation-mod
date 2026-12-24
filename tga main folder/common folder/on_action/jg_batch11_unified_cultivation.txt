@@ -1,0 +1,7 @@
+﻿jg_batch11_person_sync = { effect = {
+ jg_batch11_normalize_cultivation = yes add_character_flag = jg_batch11_migrated
+ jg_batch11_inherit_parent_sect = yes jg_batch06_sync_sect_path = yes
+} }
+jg_batch11_population_sync = { effect = { every_living_character = {
+ jg_batch11_maintenance_effect = yes
+} } }

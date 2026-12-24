@@ -1,0 +1,7 @@
+﻿doctrine_cultivation_tenets = {
+ category = jg19_cultivation
+ main_rite = yes
+ divergence = category
+ doctrine_lock = faith
+ is_available_on_create = { OR = { religion = religion:cultivation_orthodox religion = religion:cultivation_unorthodox religion = religion:cultivation_demonic religion = religion:cultivation_vagrant } }
+}
