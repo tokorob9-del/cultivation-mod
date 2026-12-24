@@ -1,0 +1,8 @@
+﻿l_simp_chinese:
+ XJ_PICK_DATE:0 "玄鉴7年1月1日"
+ XJ_PICK_YEAR:0 "玄鉴7年"
+ CURRENT_DATE:0 "玄鉴[Subtract_int32(GetCurrentDate.GetYear, '(int32)860')]年[GetCurrentDate.GetStringShortNoYear]"
+ PICK_ANY_CHARACTER:0 "扮演任一统治者，或#bold 自建一名统治者#!"
+ character_interaction_on_cooldown:0 "$INTERACTION_NAME$须等到玄鉴[Subtract_int32(DATE.GetYear, '(int32)860')]年[DATE.GetStringShortNoYear]"
+ character_interaction_against_on_cooldown:0 "对[TARGET_CHARACTER.GetShortUIName]再用$INTERACTION_NAME$，须等到玄鉴[Subtract_int32(DATE.GetYear, '(int32)860')]年[DATE.GetStringShortNoYear]"
+ DECISION_ON_COOLDOWN:0 "@warning_icon! #X $DECISION_NAME$须等到玄鉴[Subtract_int32(DATE.GetYear, '(int32)860')]年[DATE.GetStringShortNoYear]#!"
