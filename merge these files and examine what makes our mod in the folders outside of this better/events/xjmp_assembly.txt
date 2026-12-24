@@ -1,0 +1,74 @@
+﻿namespace = xjmp
+
+xjmp.0011 = {
+ type = character_event
+ theme = learning
+ title = xjmp.0011.t
+ desc = { first_valid = { triggered_desc = { trigger = { has_character_flag = xjmp_ancient } desc = xjmp.0011.d1 } triggered_desc = { trigger = { has_character_flag = xjmp_sea } desc = xjmp.0011.d2 } desc = xjmp.0011.d3 } }
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjmp_vow_body = yes has_character_flag = xjmp_step_a xjmp_vow_type = yes }
+ option = { name = xjmp.0011.a custom_tooltip = xjmp.0011.a_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_step_a xjmp_vow_type = yes  } add_stress = 22 add_character_flag = { flag = xjmp_study years = 4 } } } ai_chance = { base = 55 } }
+ option = { name = xjmp.0011.b custom_tooltip = xjmp.0011.b_tt ai_chance = { base = 45 } }
+}
+
+xjmp.0012 = {
+ type = character_event
+ theme = learning
+ title = xjmp.0012.t
+ desc = xjmp.0012.d
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjmp_vow_body = yes has_character_flag = xjmp_step_b xjmp_vow_type = yes }
+ option = { name = xjmp.0012.a trigger = { piety >= 60 } custom_tooltip = xjmp.0012.a_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_step_b xjmp_vow_type = yes piety >= 60 } add_piety = -60 add_character_flag = { flag = xjmp_teach years = 4 } } } ai_chance = { base = 65 } }
+ option = { name = xjmp.0012.b custom_tooltip = xjmp.0012.b_tt ai_chance = { base = 35 } }
+}
+
+xjmp.0013 = {
+ type = character_event
+ theme = learning
+ title = xjmp.0013.t
+ desc = { first_valid = { triggered_desc = { trigger = { has_character_flag = xjmp_ancient } desc = xjmp.0013.d1 } triggered_desc = { trigger = { has_character_flag = xjmp_sea } desc = xjmp.0013.d2 } desc = xjmp.0013.d3 } }
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjmp_vow_body = yes has_character_flag = xjmp_closing xjmp_vow_type = yes }
+ option = { name = xjmp.0013.a custom_tooltip = xjmp.0013.a_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_closing xjmp_vow_type = yes  }  add_character_flag = { flag = xjmp_decision years = 4 } } } ai_chance = { base = 100 } }
+ option = { name = xjmp.0013.b custom_tooltip = xjmp.0013.b_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_closing xjmp_vow_type = yes  }  add_character_flag = { flag = xjmp_declined years = 4 } } } ai_chance = { base = 0 } }
+}
+
+xjmp.0021 = {
+ type = character_event
+ theme = learning
+ title = xjmp.0021.t
+ desc = xjmp.0021.d
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ trigger = { xjmp_grove_body = yes has_character_flag = xjmp_step_a has_character_flag = xjmp_seven }
+ option = { name = xjmp.0021.a trigger = { var:xj_lamp >= 7 } custom_tooltip = xjmp.0021.a_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_step_a has_character_flag = xjmp_seven var:xj_lamp >= 7 } change_variable = { name = xj_lamp add = -1 } add_character_flag = { flag = xjmp_study years = 4 } } } ai_chance = { base = 50 } }
+ option = { name = xjmp.0021.b trigger = { has_character_flag = xjfs_image xjfs_active = yes } custom_tooltip = xjmp.0021.b_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_step_a has_character_flag = xjmp_seven has_character_flag = xjfs_image xjfs_active = yes } remove_character_flag = xjfs_image add_character_flag = { flag = xjmp_study years = 4 } } } ai_chance = { base = 30 } }
+ option = { name = xjmp.0021.c custom_tooltip = xjmp.0021.c_tt ai_chance = { base = 20 } }
+}
+
+xjmp.0022 = {
+ type = character_event
+ theme = learning
+ title = xjmp.0022.t
+ desc = xjmp.0022.d
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ trigger = { xjmp_grove_body = yes has_character_flag = xjmp_step_b has_character_flag = xjmp_seven }
+ option = { name = xjmp.0022.a trigger = { NOT = { has_character_modifier = xjmp_promise } } custom_tooltip = xjmp.0022.a_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_step_b has_character_flag = xjmp_seven NOT = { has_character_modifier = xjmp_promise } } add_character_modifier = { modifier = xjmp_promise years = 10 } add_character_flag = { flag = xjmp_teach years = 4 } } } ai_chance = { base = 57 } }
+ option = { name = xjmp.0022.b custom_tooltip = xjmp.0022.b_tt ai_chance = { base = 43 } }
+}
+
+xjmp.0023 = {
+ type = character_event
+ theme = learning
+ title = xjmp.0023.t
+ desc = xjmp.0023.d
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ trigger = { xjmp_grove_body = yes has_character_flag = xjmp_closing has_character_flag = xjmp_seven }
+ option = { name = xjmp.0023.a custom_tooltip = xjmp.0023.a_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_closing has_character_flag = xjmp_seven  }  add_character_flag = { flag = xjmp_decision years = 4 } } } ai_chance = { base = 100 } }
+ option = { name = xjmp.0023.b custom_tooltip = xjmp.0023.b_tt hidden_effect = { if = { limit = { has_character_flag = xjmp_closing has_character_flag = xjmp_seven  }  add_character_flag = { flag = xjmp_declined years = 4 } } } ai_chance = { base = 0 } }
+}

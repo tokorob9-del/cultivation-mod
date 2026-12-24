@@ -1,0 +1,31 @@
+﻿namespace = xjgd
+
+xjgd.0001 = {
+ type = character_event
+ title = xjgd.0001.t
+ desc = { first_valid = { triggered_desc = { trigger = { xjgd_mine = yes scope:xjgd_place ?= { has_variable = xjgd_out } } desc = xjgd.0001.d0 } triggered_desc = { trigger = { xjgd_mine = yes scope:xjgd_place ?= { has_variable = xjgd_used } } desc = xjgd.0001.d1 } triggered_desc = { trigger = { xjgd_mine = yes } desc = xjgd.0001.d2 } triggered_desc = { trigger = { xjgs_path = yes } desc = xjgd.0001.d3 } desc = xjgd.0001.d4 } }
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = { xjgd_init = yes xjgd_choose = yes }
+ option = { name = xjgd.0001.seek trigger = { xjgd_can_seek = yes } custom_tooltip = xjgd.0001.seek_tt hidden_effect = { xjgd_follow = yes } ai_chance = { base = 0 } }
+ option = { name = xjgd.0001.learn trigger = { xjgd_study = yes xjgs_path = yes } custom_tooltip = xjgd.0001.learn_tt hidden_effect = { xjgd_learn = yes } ai_chance = { base = 0 } }
+ option = { name = xjgd.0001.lamp trigger = { xjgd_study = yes xjfs_current = yes } custom_tooltip = xjgd.0001.lamp_tt hidden_effect = { xjgd_learn = yes } ai_chance = { base = 0 } }
+ option = { name = xjgd.0001.keep trigger = { xjgd_can_hide = yes } custom_tooltip = xjgd.0001.keep_tt hidden_effect = { xjgd_cover = yes } ai_chance = { base = 0 } }
+ option = { name = xjgd.0001.merge trigger = { xjgd_join = yes } custom_tooltip = xjgd.0001.merge_tt hidden_effect = { xjgd_merge = yes } ai_chance = { base = 0 } }
+ option = { name = xjgd.0001.return trigger = { xjgd_mine = yes NOT = { has_character_flag = xjgd_confronted } } custom_tooltip = xjgd.0001.return_tt hidden_effect = { xjgd_give = yes } ai_chance = { base = 0 } }
+ option = { name = xjgd.0001.end ai_chance = { base = 20 } }
+}
+xjgd.0002 = {
+ type = character_event
+ title = xjgd.0002.t
+ desc = xjgd.0002.d
+ theme = martial
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjgd_taker }
+ option = { name = xjgd.0002.pass trigger = { xjgd_survives = yes } custom_tooltip = xjgd.0002.pass_tt hidden_effect = { xjgd_confiscate = yes add_piety = 40 } ai_chance = { base = 45 } }
+ option = { name = xjgd.0002.fight trigger = { xjgd_survives = yes } custom_tooltip = xjgd.0002.fight_tt hidden_effect = { xjgd_fight = yes } ai_chance = { base = 55 } }
+ option = { name = xjgd.0002.abort trigger = { xjgd_survives = no } custom_tooltip = xjgd.0002.abort_tt ai_chance = { base = 5 } }
+ after = { remove_character_flag = xjgd_confronted }
+}

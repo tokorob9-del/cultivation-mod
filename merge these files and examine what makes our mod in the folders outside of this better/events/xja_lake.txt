@@ -1,0 +1,44 @@
+﻿namespace = xja
+xja.0001 = {
+ type = character_event
+ theme = learning
+ title = xja.0001.t
+ desc = xja.0001.d
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ right_portrait = { character = character:xja_zheyan }
+ trigger = { xja_family = yes }
+ option = {
+  name = xja.0001.a
+  trigger = { xja_family = yes }
+  custom_tooltip = xja_course_tt
+  hidden_effect = { xja_learn = yes }
+ }
+ option = {
+  name = xja.0001.b
+  trigger = { xjq_entry = yes }
+  hidden_effect = { trigger_event = { id = xjlake.0030 } }
+ }
+ option = { name = xja.0001.c custom_tooltip = xja_delay_tt }
+}
+xja.0101 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xja.0101.t
+ desc = xja.0101.d
+ option = { name = xja_full_zheyan hidden_effect = { trigger_event = { id = xja.0102 } } }
+ option = { name = xja_back hidden_effect = { trigger_event = { id = xjbook.0821 } } }
+ option = { name = xj_read_end }
+}
+
+xja.0102 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xja.0102.t
+ desc = xja.0102.d
+ option = { name = xja_full_jingming hidden_effect = { trigger_event = { id = xja.0101 } } }
+ option = { name = xja_back hidden_effect = { trigger_event = { id = xjbook.0821 } } }
+ option = { name = xj_read_end }
+}

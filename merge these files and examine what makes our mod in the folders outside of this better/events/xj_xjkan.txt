@@ -1,0 +1,576 @@
+﻿namespace = xjkan
+
+xjkan.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjkan.0001.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_kan_family = yes } desc = xjkan.0001.d_0 }
+  triggered_desc = { trigger = { xj_kan_six = yes has_global_variable = xj_kan_settled } desc = xjkan.0001.d_1 }
+  triggered_desc = { trigger = { xj_kan_six = yes has_trait = xj_path_river } desc = xjkan.0001.d_2 }
+  triggered_desc = { trigger = { var:xj_other = 1 } desc = xjkan.0001.d_3 }
+  triggered_desc = { trigger = { has_trait = xj_path_river has_global_variable = xj_kan_settled } desc = xjkan.0001.d_4 }
+  triggered_desc = { trigger = { has_trait = xj_path_river } desc = xjkan.0001.d_5 }
+  triggered_desc = { trigger = { xj_kan_six = yes } desc = xjkan.0001.d_6 }
+  triggered_desc = { trigger = { has_global_variable = xj_kan_settled } desc = xjkan.0001.d_7 }
+  triggered_desc = { trigger = { xj_kan_xiao = yes xj_daling_time = no } desc = xjkan.0001.d_8 }
+  triggered_desc = { trigger = { xj_kan_xiao = yes } desc = xjkan.0001.d_9 }
+  triggered_desc = { trigger = { xj_kan_old = yes } desc = xjkan.0001.d_10 }
+  desc = xjkan.0001.d_11
+ } }
+ left_portrait = { character = root }
+ trigger = { xj_rank = 4 xj_kan_school = yes }
+ option = {
+  name = xjkan.0001.opt_1
+  trigger = { xj_kan_family = yes }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjkan.0002 } 
+ }
+ option = {
+  name = xjkan.0001.opt_2
+  trigger = { xj_kan_play = yes xj_kan_pure = yes has_trait = xj_path_river }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjkan.0008 } 
+ }
+ option = {
+  name = xjkan.0001.opt_3
+  trigger = { xj_kan_summon_risk = yes }
+  ai_chance = { base = 10 }
+  xj_kan_storm = yes
+ }
+ option = {
+  name = xjkan.0001.opt_4
+  trigger = { xj_kan_play = yes xj_kan_six = yes has_global_variable = xj_kan_settled NOT = { has_character_flag = xj_gathering } }
+  ai_chance = { base = 10 }
+  xj_kan_return_tide = yes
+ }
+ option = {
+  name = xjkan.0001.opt_5
+  trigger = { xj_kan_play = yes xj_kan_old = yes NOT = { has_global_variable = xj_kan_settled } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjkan.0003 } 
+ }
+ option = {
+  name = xjkan.0001.opt_6
+  trigger = { xj_kan_summon_tide = yes }
+  ai_chance = { base = 10 }
+  xj_kan_tide = yes
+ }
+ option = {
+  name = xjkan.0001.opt_7
+  trigger = { xj_kan_play = yes xj_kan_six = yes var:xj_qi >= 20 xj_remaining > 5 NOR = { has_character_flag = xj_gathering has_character_flag = xj_refined } }
+  ai_chance = { base = 10 }
+  xj_kan_dismiss = yes
+ }
+ option = {
+  name = xjkan.0001.opt_8
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjlake.0109 } 
+ }
+ option = {
+  name = xjkan.0001.opt_9
+  trigger = { var:xj_ways >= 5 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjlake.0110 } 
+ }
+ option = {
+  name = xjkan.0001.opt_10
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0002.t
+ desc = xjkan.0002.d
+ trigger = { xj_kan_family = yes }
+ option = {
+  name = xjkan.0002.opt_1
+  trigger = { xj_kan_family = yes }
+  ai_chance = { base = 8 }
+  xj_kan_take = yes trigger_event = { id = xjkan.0006 } 
+ }
+ option = {
+  name = xjkan.0002.opt_2
+  trigger = { custom_tooltip = { text = xj_kan_brother_cost_tt xj_kan_alone = yes }  }
+  ai_chance = { base = 1 }
+  xj_kan_spare = yes trigger_event = { id = xjkan.0007 } 
+ }
+ option = {
+  name = xjkan.0002.opt_3
+  ai_chance = { base = 0 }
+  
+ }
+}
+
+xjkan.0006 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0006.t
+ desc = xjkan.0006.d
+ trigger = { has_character_flag = xj_kan_snow }
+ option = {
+  name = xjkan.0006.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjlake.0109 } 
+ }
+}
+
+xjkan.0007 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0007.t
+ desc = xjkan.0007.d
+ trigger = { has_character_flag = xj_kan_release }
+ option = {
+  name = xjkan.0007.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjlake.0109 } 
+ }
+}
+
+xjkan.0003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjkan.0003.t
+ desc = xjkan.0003.d
+ left_portrait = { character = root }
+ trigger = { xj_kan_play = yes xj_kan_old = yes }
+ option = {
+  name = xjkan.0003.opt_1
+  trigger = { xj_kan_can_try = yes }
+  ai_chance = { base = 10 }
+  xj_kan_undertake = yes
+ }
+ option = {
+  name = xjkan.0003.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0008 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjkan.0008.t
+ desc = xjkan.0008.d
+ left_portrait = { character = root }
+ trigger = { xj_kan_play = yes has_trait = xj_path_river xj_kan_pure = yes }
+ option = {
+  name = xjkan.0008.opt_1
+  trigger = { xj_kan_can_try = yes }
+  ai_chance = { base = 10 }
+  xj_kan_undertake = yes
+ }
+ option = {
+  name = xjkan.0008.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjkan.0004.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_trait = xj_path_river } desc = xjkan.0004.d_0 }
+  desc = xjkan.0004.d_1
+ } }
+ left_portrait = { character = root }
+ trigger = { xj_kan_six = yes }
+ option = {
+  name = xjkan.0004.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjlake.0109 } 
+ }
+}
+
+xjkan.0005 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjkan.0005.t
+ desc = xjkan.0005.d
+ left_portrait = { character = root }
+ option = {
+  name = xjkan.0005.opt_1
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0010 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0010.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_kan_release } desc = xjkan.0010.d_0 }
+  desc = xjkan.0010.d_1
+ } }
+ trigger = { xj_kan_match = yes xj_phase_1 = yes var:xj_gfirst = 0 }
+ option = {
+  name = xjkan.0010.opt_1
+  trigger = { xj_kan_offer_1_1 = yes }
+  ai_chance = { base = 14 }
+  custom_tooltip = xj_kan_choice_1_1_hint hidden_effect = { xj_kan_select_1_1 = yes } 
+ }
+ option = {
+  name = xjkan.0010.opt_2
+  trigger = { xj_kan_offer_1_2 = yes }
+  ai_chance = { base = 4 }
+  custom_tooltip = xj_kan_choice_1_2_hint hidden_effect = { xj_kan_select_1_2 = yes } 
+ }
+ option = {
+  name = xjkan.0010.opt_3
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0011 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjkan.0011.t
+ desc = xjkan.0011.d
+ trigger = { xj_kan_match = yes xj_phase_1 = yes var:xj_gfirst = 0 }
+ option = {
+  name = xjkan.0011.opt_1
+  trigger = { xj_kan_offer_1_3 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_1_3_hint hidden_effect = { xj_kan_select_1_3 = yes } 
+ }
+ option = {
+  name = xjkan.0011.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0020 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0020.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { var:xj_gfirst = 1 } desc = xjkan.0020.d_0 }
+  desc = xjkan.0020.d_1
+ } }
+ trigger = { xj_kan_match = yes xj_phase_2 = yes var:xj_gbridle = 0 }
+ option = {
+  name = xjkan.0020.opt_1
+  trigger = { xj_kan_offer_2_1 = yes }
+  ai_chance = { base = 15 }
+  custom_tooltip = xj_kan_choice_2_1_hint hidden_effect = { xj_kan_select_2_1 = yes } 
+ }
+ option = {
+  name = xjkan.0020.opt_2
+  trigger = { xj_kan_offer_2_2 = yes }
+  ai_chance = { base = 2 }
+  custom_tooltip = xj_kan_choice_2_2_hint hidden_effect = { xj_kan_select_2_2 = yes } 
+ }
+ option = {
+  name = xjkan.0020.opt_3
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0021 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjkan.0021.t
+ desc = xjkan.0021.d
+ trigger = { xj_kan_match = yes xj_phase_2 = yes var:xj_gbridle = 0 }
+ option = {
+  name = xjkan.0021.opt_1
+  trigger = { xj_kan_offer_2_3 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_2_3_hint hidden_effect = { xj_kan_select_2_3 = yes } 
+ }
+ option = {
+  name = xjkan.0021.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0030 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0030.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { var:xj_gfirst = 1 var:xj_gbridle = 1 } desc = xjkan.0030.d_0 }
+  desc = xjkan.0030.d_1
+ } }
+ trigger = { xj_kan_match = yes xj_phase_3 = yes var:xj_gdrum = 0 }
+ option = {
+  name = xjkan.0030.opt_1
+  trigger = { xj_kan_offer_3_1 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_3_1_hint hidden_effect = { xj_kan_select_3_1 = yes } 
+ }
+ option = {
+  name = xjkan.0030.opt_2
+  trigger = { xj_kan_offer_3_2 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_3_2_hint hidden_effect = { xj_kan_select_3_2 = yes } 
+ }
+ option = {
+  name = xjkan.0030.opt_3
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0031 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjkan.0031.t
+ desc = xjkan.0031.d
+ trigger = { xj_kan_match = yes xj_phase_3 = yes var:xj_gdrum = 0 }
+ option = {
+  name = xjkan.0031.opt_1
+  trigger = { xj_kan_offer_3_3 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_3_3_hint hidden_effect = { xj_kan_select_3_3 = yes } 
+ }
+ option = {
+  name = xjkan.0031.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0032 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0032.t
+ desc = xjkan.0032.d
+ trigger = { xj_kan_match = yes xj_phase_3 = yes var:xj_gdrum = 0 }
+ option = {
+  name = xjkan.0032.opt_1
+  trigger = { xj_kan_offer_3_4 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_3_4_hint hidden_effect = { xj_kan_select_3_4 = yes } 
+ }
+ option = {
+  name = xjkan.0032.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0040 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0040.t
+ desc = xjkan.0040.d
+ trigger = { xj_kan_match = yes xj_phase_4 = yes var:xj_gdecision = 0 }
+ option = {
+  name = xjkan.0040.opt_1
+  trigger = { xj_kan_offer_4_1 = yes }
+  ai_chance = { base = 12 }
+  custom_tooltip = xj_kan_choice_4_1_hint hidden_effect = { xj_kan_select_4_1 = yes } 
+ }
+ option = {
+  name = xjkan.0040.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0041 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0041.t
+ desc = xjkan.0041.d
+ trigger = { xj_kan_match = yes xj_phase_4 = yes var:xj_gdecision = 0 }
+ option = {
+  name = xjkan.0041.opt_1
+  trigger = { xj_kan_offer_4_2 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_4_2_hint hidden_effect = { xj_kan_select_4_2 = yes } 
+ }
+ option = {
+  name = xjkan.0041.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0042 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjkan.0042.t
+ desc = xjkan.0042.d
+ trigger = { xj_kan_match = yes xj_phase_4 = yes var:xj_gdecision = 0 }
+ option = {
+  name = xjkan.0042.opt_1
+  trigger = { xj_kan_offer_4_2 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_4_2_hint hidden_effect = { xj_kan_select_4_2 = yes } 
+ }
+ option = {
+  name = xjkan.0042.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0043 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0043.t
+ desc = xjkan.0043.d
+ trigger = { xj_kan_match = yes xj_phase_4 = yes var:xj_gdecision = 0 }
+ option = {
+  name = xjkan.0043.opt_1
+  trigger = { xj_kan_offer_4_3 = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xj_kan_choice_4_3_hint hidden_effect = { xj_kan_select_4_3 = yes } 
+ }
+ option = {
+  name = xjkan.0043.opt_2
+  ai_chance = { base = 1 }
+  custom_tooltip = xj_kan_withdraw_hint hidden_effect = { xj_decline_altar = yes } 
+ }
+}
+
+xjkan.0050 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjkan.0050.t
+ desc = xjkan.0050.d
+ left_portrait = { character = root }
+ option = {
+  name = xjkan.0050.opt_1
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0051 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjkan.0051.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_kan_repaid } desc = xjkan.0051.d_0 }
+  desc = xjkan.0051.d_1
+ } }
+ left_portrait = { character = root }
+ trigger = { has_title = title:e_xj_guo_waterkan }
+ option = {
+  name = xjkan.0051.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjlake.0112 } 
+ }
+ option = {
+  name = xjkan.0051.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0052 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjkan.0052.t
+ desc = xjkan.0052.d
+ left_portrait = { character = root }
+ option = {
+  name = xjkan.0052.opt_1
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0053 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0053.t
+ desc = xjkan.0053.d
+ trigger = { is_ai = no is_alive = yes }
+ option = {
+  name = xjkan.0053.opt_1
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0054 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0054.t
+ desc = xjkan.0054.d
+ trigger = { is_ai = no is_alive = yes has_global_variable = xj_daling_fallen }
+ option = {
+  name = xjkan.0054.opt_1
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0055 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjkan.0055.t
+ desc = xjkan.0055.d
+ trigger = { is_ai = no is_alive = yes }
+ option = {
+  name = xjkan.0055.opt_1
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjkan.0060 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_2 }
+ title = xjkan.0060.t
+ desc = xjkan.0060.d
+ trigger = { xj_kan_transferable = yes }
+ option = {
+  name = xjkan.0060.opt_1
+  trigger = { xj_kan_transferable = yes }
+  ai_chance = { base = 20 }
+  xj_kan_accept = yes
+ }
+ option = {
+  name = xjkan.0060.opt_2
+  trigger = { xj_kan_transferable = yes }
+  ai_chance = { base = 1 }
+  xj_kan_keep = yes
+ }
+ option = {
+  name = xjkan.0060.opt_3
+  ai_chance = { base = 0 }
+  
+ }
+}

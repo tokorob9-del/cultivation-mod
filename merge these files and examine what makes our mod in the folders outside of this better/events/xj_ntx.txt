@@ -1,0 +1,560 @@
+﻿namespace = xj_ntx
+
+xj_ntx.0001 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0001.t
+ desc = xj_ntx.0001.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 1
+ }
+ option = {
+  name = xj_ntx.0001.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0001.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   xj_ntx_mint = yes
+   if = {
+    limit = { xj_rank = 4 has_trait = xj_path_water xj_holds_power = yes xj_actual_arts < 5 NOT = { has_trait = xj_water_art_2 } }
+    add_trait = xj_water_art_2
+    xj_count_arts = yes
+    set_variable = { name = xj_ways value = xj_actual_arts }
+    xj_refresh = yes
+   }
+   add_character_modifier = { modifier = xj_ntx_dongquansheng_modifier }
+   change_variable = { name = xj_witness add = 2 }
+   change_variable = { name = xj_clue add = 2 }
+   set_variable = { name = xj_ntx_step value = 2 }
+  }
+ }
+}
+
+xj_ntx.0002 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0002.t
+ desc = xj_ntx.0002.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 2
+ }
+ option = {
+  name = xj_ntx.0002.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0002.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   add_character_modifier = { modifier = xj_ntx_pure_lotus_modifier }
+   set_variable = { name = xj_ntx_step value = 3 }
+  }
+ }
+ option = {
+  name = xj_ntx.0002.b
+  trigger = {
+   xj_ntx_dark = yes
+  }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_ntx.0002.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   remove_short_term_gold = 100
+   change_variable = { name = xj_clue add = -6 }
+   change_variable = { name = xj_witness add = -3 }
+   random_list = {
+    40 = {
+     set_variable = { name = xj_ntx_step value = 101 }
+     add_character_flag = { flag = xj_ntx_dialog days = 344 }
+     trigger_event = { id = xj_ntx.0101 days = 10 }
+    }
+    60 = {
+     change_variable = { name = xj_life add = -20 }
+     add_character_modifier = { modifier = xj_ntx_riot years = 15 }
+     add_character_modifier = { modifier = xj_ntx_pure_lotus_modifier }
+     set_variable = { name = xj_ntx_step value = 3 }
+     if = {
+      limit = { is_ai = no }
+      send_interface_message = { type = event_generic_neutral title = xj_ntx_fail_note desc = xj_ntx_fail_note_desc }
+     }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_ntx.0002.c
+  trigger = {
+   xj_ntx_power = yes
+  }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_ntx.0002.c.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   add_prestige = -400
+   change_variable = { name = xj_witness add = -4 }
+   change_variable = { name = xj_clue add = -3 }
+   set_variable = { name = xj_ntx_step value = 201 }
+   add_character_flag = { flag = xj_ntx_dialog days = 344 }
+   trigger_event = { id = xj_ntx.0201 days = 7 }
+  }
+ }
+}
+
+xj_ntx.0003 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0003.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { character:xjj_feng ?= { xj_feng_wed = yes } } } desc = xj_ntx.0003.wed }
+   desc = xj_ntx.0003.desc
+  }
+ }
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 3
+ }
+ option = {
+  name = xj_ntx.0003.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0003.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   set_global_variable = { name = xj_ntx_offer value = yes }
+   character:xjj_feng ?= {
+    if = {
+     limit = { is_alive = yes  }
+     xj_init = yes
+     change_variable = { name = xj_tuition add = 2 }
+     add_gold = 20
+    }
+   }
+   character:xjj_feng ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain25 years = 12 }
+    }
+   }
+   set_variable = { name = xj_ntx_step value = 4 }
+  }
+ }
+}
+
+xj_ntx.0004 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0004.t
+ desc = xj_ntx.0004.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 4
+ }
+ option = {
+  name = xj_ntx.0004.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0004.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   set_global_variable = { name = xj_ntx_order value = yes }
+   change_variable = { name = xj_witness add = 3 }
+   xj_ntx_wan = yes
+   set_variable = { name = xj_ntx_step value = 5 }
+  }
+ }
+ option = {
+  name = xj_ntx.0004.b
+  trigger = {
+   xj_ntx_kin = yes
+  }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_ntx.0004.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   add_prestige = -500
+   change_variable = { name = xj_witness add = -3 }
+   set_global_variable = { name = xj_ntx_pact value = yes }
+   set_variable = { name = xj_ntx_step value = 301 }
+   add_character_flag = { flag = xj_ntx_dialog days = 344 }
+   trigger_event = { id = xj_ntx.0301 days = 5 }
+  }
+ }
+}
+
+xj_ntx.0005 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0005.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { xj_ntx_end = no } desc = xj_ntx.0005.safe }
+   triggered_desc = { trigger = { NOT = { AND = { xj_ntx_feng = yes xj_ntx_holds = yes has_global_variable = xj_ntx_order } } } desc = xj_ntx.0005.quiet }
+   desc = xj_ntx.0005.desc
+  }
+ }
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 5
+ }
+ option = {
+  name = xj_ntx.0005.a
+  trigger = {
+   xj_ntx_end = yes
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0005.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   if = {
+    limit = { xj_ntx_feng = yes xj_ntx_holds = yes has_global_variable = xj_ntx_order }
+    if = {
+     limit = { xj_ntx_holds = yes xj_ntx_feng = yes }
+     random_character_artifact = { limit = { has_variable = xj_ntx_seal } set_owner = { target = character:xjj_feng generate_history = yes } }
+    }
+    set_global_variable = { name = xj_ntx_sea value = yes }
+   }
+   else = {
+    if = {
+     limit = { xj_ntx_holds = yes xj_ntx_wan = yes }
+     random_character_artifact = { limit = { has_variable = xj_ntx_seal } set_owner = { target = character:xjj_wan generate_history = yes } }
+    }
+   }
+   set_variable = { name = xj_ntx_step value = 0 }
+   death = { death_reason = death_xj_beihai_spring }
+  }
+ }
+ option = {
+  name = xj_ntx.0005.b
+  trigger = {
+   xj_ntx_end = no
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0005.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   if = {
+    limit = { xj_ntx_holds = yes xj_ntx_wan = yes }
+    random_character_artifact = { limit = { has_variable = xj_ntx_seal } set_owner = { target = character:xjj_wan generate_history = yes } }
+   }
+   xj_ntx_wan = yes
+   set_variable = { name = xj_ntx_step value = 0 }
+   xj_refresh = yes
+  }
+ }
+}
+
+xj_ntx.0101 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0101.t
+ desc = xj_ntx.0101.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 101
+ }
+ option = {
+  name = xj_ntx.0101.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0101.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   set_global_variable = { name = xj_ntx_tainted value = yes }
+   if = {
+    limit = { xj_rank = 4 has_trait = xj_path_water xj_holds_power = yes xj_actual_arts < 5 NOT = { has_trait = xj_water_art_1 } }
+    add_trait = xj_water_art_1
+    xj_count_arts = yes
+    set_variable = { name = xj_ways value = xj_actual_arts }
+    xj_refresh = yes
+   }
+   xj_cj_level_20 = yes
+   change_variable = { name = xj_life add = 60 }
+   add_character_modifier = { modifier = xj_ntx_xutu_tainted_modifier }
+   character:xjj_wan ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_loss30 years = 35 }
+    }
+   }
+   give_nickname = nick_xj_turbid_lotus
+   set_variable = { name = xj_ntx_step value = 102 }
+  }
+ }
+}
+
+xj_ntx.0102 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0102.t
+ desc = xj_ntx.0102.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 102
+ }
+ option = {
+  name = xj_ntx.0102.a
+  ai_chance = { base = 70 }
+  custom_tooltip = xj_ntx.0102.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   capital_county ?= {
+    change_county_control = 15
+   }
+   add_dread = 25
+   add_character_modifier = { modifier = xj_ntx_reform years = 20 }
+   set_variable = { name = xj_ntx_step value = 103 }
+  }
+ }
+ option = {
+  name = xj_ntx.0102.b
+  ai_chance = { base = 30 }
+  custom_tooltip = xj_ntx.0102.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   add_stress = 30
+   change_variable = { name = xj_clue add = 4 }
+   change_variable = { name = xj_witness add = 3 }
+   add_prowess_skill = 2
+   set_variable = { name = xj_ntx_step value = 103 }
+  }
+ }
+}
+
+xj_ntx.0103 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0103.t
+ desc = xj_ntx.0103.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 103
+ }
+ option = {
+  name = xj_ntx.0103.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0103.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   add_stress = 25
+   add_prestige = 200
+   set_variable = { name = xj_ntx_step value = 0 }
+   xj_refresh = yes
+  }
+ }
+}
+
+xj_ntx.0201 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0201.t
+ desc = xj_ntx.0201.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 201
+ }
+ option = {
+  name = xj_ntx.0201.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0201.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   if = {
+    limit = { xj_ntx_lords = yes xj_ntx_holds = yes xj_ntx_wan = yes NOT = { has_global_variable = xj_cbz_guard } }
+    random_list = {
+     35 = {
+      xj_ntx_change = yes
+      if = {
+       limit = { has_title = title:k_xj_chi }
+       set_global_variable = { name = xj_ntx_reform value = yes }
+       set_variable = { name = xj_ntx_step value = 202 }
+       add_character_flag = { flag = xj_ntx_dialog days = 344 }
+       trigger_event = { id = xj_ntx.0202 days = 30 }
+      }
+      else = {
+       add_character_modifier = { modifier = xj_ntx_pure_lotus_modifier }
+       set_variable = { name = xj_ntx_step value = 3 }
+      }
+     }
+     65 = {
+      add_character_modifier = { modifier = xj_ntx_riot years = 15 }
+      add_character_modifier = { modifier = xj_ntx_pure_lotus_modifier }
+      set_variable = { name = xj_ntx_step value = 3 }
+      if = {
+       limit = { is_ai = no }
+       send_interface_message = { type = event_generic_neutral title = xj_ntx_riot_note desc = xj_ntx_riot_note_desc }
+      }
+     }
+    }
+   }
+   else = {
+    add_character_modifier = { modifier = xj_ntx_riot years = 15 }
+    add_character_modifier = { modifier = xj_ntx_pure_lotus_modifier }
+    set_variable = { name = xj_ntx_step value = 3 }
+   }
+  }
+ }
+}
+
+xj_ntx.0202 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0202.t
+ desc = xj_ntx.0202.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 202
+ }
+ option = {
+  name = xj_ntx.0202.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0202.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   give_nickname = nick_xj_qingchi_reformer
+   add_character_modifier = { modifier = xj_ntx_reform }
+   xj_ntx_wan = yes
+   xj_cj_find_house = yes
+   scope:xj_cj_house ?= {
+    xj_init = yes
+    capital_county ?= {
+     change_county_control = 10
+    }
+   }
+   set_variable = { name = xj_ntx_step value = 203 }
+  }
+ }
+}
+
+xj_ntx.0301 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0301.t
+ desc = xj_ntx.0301.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 301
+ }
+ option = {
+  name = xj_ntx.0301.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0301.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   character:xjj_feng ?= {
+    if = {
+     limit = { is_alive = yes  }
+     add_stress = -30
+    }
+   }
+   if = {
+    limit = { has_global_variable = xj_cbz_ally }
+    add_prestige = 150
+   }
+   set_variable = { name = xj_ntx_step value = 302 }
+  }
+ }
+}
+
+xj_ntx.0302 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0302.t
+ desc = xj_ntx.0302.desc
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 302
+ }
+ option = {
+  name = xj_ntx.0302.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0302.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   dynasty ?= {
+    add_dynasty_modifier = { modifier = xj_ntx_dynasty_yuehu_merge years = 30 }
+   }
+   xj_cj_find_house = yes
+   scope:xj_cj_house ?= {
+    xj_init = yes
+    dynasty ?= {
+     add_dynasty_modifier = { modifier = xj_ntx_dynasty_yuehu_merge years = 30 }
+    }
+    change_variable = { name = xj_tuition add = 6 }
+    change_variable = { name = xj_witness add = 4 }
+   }
+   xj_ntx_wan = yes
+   give_nickname = nick_xj_yuehu_patriarch
+   set_variable = { name = xj_ntx_step value = 303 }
+  }
+ }
+}
+
+xj_ntx.0203 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0203.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { xj_ntx_wan = yes xj_ntx_holds = yes xj_ntx_end = yes } } } desc = xj_ntx.0203.quiet }
+   desc = xj_ntx.0203.desc
+  }
+ }
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 203
+ }
+ option = {
+  name = xj_ntx.0203.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0203.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   if = {
+    limit = { xj_ntx_holds = yes xj_ntx_wan = yes }
+    random_character_artifact = { limit = { has_variable = xj_ntx_seal } set_owner = { target = character:xjj_wan generate_history = yes } }
+   }
+   set_variable = { name = xj_ntx_step value = 0 }
+   if = {
+    limit = { OR = { is_ai = yes player_heir ?= { is_alive = yes dynasty ?= dynasty:xj_house_72 } } }
+    death = { death_reason = death_xj_ntx_home }
+   }
+   else = {
+    add_stress = -25
+   }
+  }
+ }
+}
+
+xj_ntx.0303 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1061 }
+ title = xj_ntx.0303.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { xj_ntx_wan = yes xj_ntx_holds = yes xj_ntx_end = yes xj_ntx_feng = yes } } } desc = xj_ntx.0303.quiet }
+   desc = xj_ntx.0303.desc
+  }
+ }
+ trigger = {
+  xj_ntx_hero = yes var:xj_ntx_step ?= 303
+ }
+ option = {
+  name = xj_ntx.0303.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_ntx.0303.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_ntx_dialog
+   if = {
+    limit = { xj_ntx_holds = yes xj_ntx_wan = yes }
+    random_character_artifact = { limit = { has_variable = xj_ntx_seal } set_owner = { target = character:xjj_wan generate_history = yes } }
+   }
+   set_variable = { name = xj_ntx_step value = 0 }
+   if = {
+    limit = { OR = { is_ai = yes player_heir ?= { is_alive = yes dynasty ?= dynasty:xj_house_72 } } }
+    death = { death_reason = death_xj_ntx_lake }
+   }
+   else = {
+    add_stress = -25
+   }
+  }
+ }
+}

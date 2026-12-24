@@ -1,0 +1,212 @@
+﻿namespace = xj_nw
+
+xj_nw.0010 = {
+ type = character_event
+ title = xj_nw.0010.t
+ desc = { first_valid = { triggered_desc = { trigger = { character:xj_5 ?= { is_alive = yes is_imprisoned = no } } desc = xj_nw.0010.d0 } desc = xj_nw.0010.d1 } }
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0010_can = yes }
+ option = { name = xj_nw.0010.a trigger = { xjnw_0010_can = yes  } custom_tooltip = xj_nw.0010.a_tt hidden_effect = { xjnw_0010_a = yes } ai_chance = { base = 85 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0010_can = yes } desc = xj_nw.0010.b }
+   desc = xj_nw.0010.late
+  } } }
+  ai_chance = { base = 15 }
+  if = { limit = { xjnw_0010_can = yes }
+   custom_tooltip = xj_nw.0010.b_tt
+   hidden_effect = { xjnw_0010_b = yes }
+  }
+  else = { custom_tooltip = xj_nw.0010.late_tt }
+ }
+}
+xj_nw.0011 = {
+ type = character_event
+ title = xj_nw.0011.t
+ desc = xj_nw.0011.d
+ theme = war
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0011_can = yes }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0011_can = yes } desc = xj_nw.0011.a }
+   desc = xj_nw.0011.late
+  } } }
+  ai_chance = { base = 93 }
+  if = { limit = { xjnw_0011_can = yes }
+   custom_tooltip = xj_nw.0011.a_tt
+   hidden_effect = { xjnw_0011_a = yes }
+  }
+  else = { custom_tooltip = xj_nw.0011.late_tt }
+ }
+ option = { name = xj_nw.0011.b trigger = { xjnw_0011_can = yes var:xj_power >= 2 } custom_tooltip = xj_nw.0011.b_tt hidden_effect = { xjnw_0011_b = yes } ai_chance = { base = 7 } }
+}
+xj_nw.0001 = {
+ type = character_event
+ title = xj_nw.0001.t
+ desc = { first_valid = { triggered_desc = { trigger = { character:xj_1061 ?= { is_alive = yes has_trait = xj_r19 is_imprisoned = no } } desc = xj_nw.0001.d } triggered_desc = { trigger = { character:xj_1061 ?= { is_alive = yes xj_rank >= 4 } } desc = xj_nw.0001.d1 } desc = xj_nw.0001.d2 } }
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0001_can = yes }
+ option = { name = xj_nw.0001.a trigger = { xjnw_0001_can = yes  } custom_tooltip = xj_nw.0001.a_tt hidden_effect = { xjnw_0001_a = yes } ai_chance = { base = 64 } }
+ option = { name = xj_nw.0001.b trigger = { xjnw_0001_can = yes  } custom_tooltip = xj_nw.0001.b_tt hidden_effect = { xjnw_0001_b = yes } ai_chance = { base = 26 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0001_can = yes } desc = xj_nw.0001.c }
+   desc = xj_nw.0001.late
+  } } }
+  ai_chance = { base = 10 }
+  if = { limit = { xjnw_0001_can = yes }
+   custom_tooltip = xj_nw.0001.c_tt
+   hidden_effect = { xjnw_0001_c = yes }
+  }
+  else = { custom_tooltip = xj_nw.0001.late_tt }
+ }
+}
+xj_nw.0002 = {
+ type = character_event
+ title = xj_nw.0002.t
+ desc = { first_valid = { triggered_desc = { trigger = { character:xjj_feng ?= { has_character_flag = xjxf_union } } desc = xj_nw.0002.d } desc = xj_nw.0002.d1 } }
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0002_can = yes }
+ immediate = { title:d_xj_li.holder = { save_scope_as = xjnw_li } }
+ option = { name = xj_nw.0002.a trigger = { xjnw_0002_can = yes  } custom_tooltip = xj_nw.0002.a_tt hidden_effect = { xjnw_0002_a = yes } ai_chance = { base = 62 } }
+ option = { name = xj_nw.0002.b trigger = { xjnw_0002_can = yes var:xj_power >= 2 } custom_tooltip = xj_nw.0002.b_tt hidden_effect = { xjnw_0002_b = yes } ai_chance = { base = 28 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0002_can = yes } desc = xj_nw.0002.c }
+   desc = xj_nw.0002.late
+  } } }
+  ai_chance = { base = 10 }
+  if = { limit = { xjnw_0002_can = yes }
+   custom_tooltip = xj_nw.0002.c_tt
+   hidden_effect = { xjnw_0002_c = yes }
+  }
+  else = { custom_tooltip = xj_nw.0002.late_tt }
+ }
+}
+xj_nw.0003 = {
+ type = character_event
+ title = xj_nw.0003.t
+ desc = { first_valid = { triggered_desc = { trigger = { NOT = { character:xj_1061 ?= { is_alive = yes xj_rank >= 4 } } } desc = xj_nw.0003.d } desc = xj_nw.0003.d1 } }
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0003_can = yes }
+ option = { name = xj_nw.0003.a trigger = { xjnw_0003_can = yes  } custom_tooltip = xj_nw.0003.a_tt hidden_effect = { xjnw_0003_a = yes } ai_chance = { base = 76 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0003_can = yes } desc = xj_nw.0003.b }
+   desc = xj_nw.0003.late
+  } } }
+  ai_chance = { base = 24 }
+  if = { limit = { xjnw_0003_can = yes }
+   custom_tooltip = xj_nw.0003.b_tt
+   hidden_effect = { xjnw_0003_b = yes }
+  }
+  else = { custom_tooltip = xj_nw.0003.late_tt }
+ }
+}
+xj_nw.0101 = {
+ type = character_event
+ title = xj_nw.0101.t
+ desc = { first_valid = { triggered_desc = { trigger = { NOT = { character:xj_1061 ?= { is_alive = yes xj_rank >= 4 } } title:c_xj_yuehu.holder ?= character:xjj_wan } desc = xj_nw.0101.d } desc = xj_nw.0101.d1 } }
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0101_can = yes }
+ option = { name = xj_nw.0101.a trigger = { xjnw_0101_can = yes var:xj_witness >= 2 has_variable = xjb_rare var:xjb_rare >= 1 } custom_tooltip = xj_nw.0101.a_tt hidden_effect = { xjnw_0101_a = yes } ai_chance = { base = 60 } }
+ option = { name = xj_nw.0101.b trigger = { xjnw_0101_can = yes var:xj_merits >= 3 exists = title:d_xj_qing.holder } custom_tooltip = xj_nw.0101.b_tt hidden_effect = { xjnw_0101_b = yes } ai_chance = { base = 40 } }
+ option = { name = xj_nw.0101.late fallback = yes trigger = { NOT = { AND = { xjnw_0101_can = yes OR = { AND = { var:xj_witness >= 2 has_variable = xjb_rare var:xjb_rare >= 1 } AND = { var:xj_merits >= 3 exists = title:d_xj_qing.holder } } } } } custom_tooltip = xj_nw.0101.late_tt ai_chance = { base = 100 } }
+}
+xj_nw.0013 = {
+ type = character_event
+ title = xj_nw.0013.t
+ desc = xj_nw.0013.d
+ theme = war
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0013_can = yes }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0013_can = yes } desc = xj_nw.0013.a }
+   desc = xj_nw.0013.late
+  } } }
+  ai_chance = { base = 90 }
+  if = { limit = { xjnw_0013_can = yes }
+   custom_tooltip = xj_nw.0013.a_tt
+   hidden_effect = { xjnw_0013_a = yes }
+  }
+  else = { custom_tooltip = xj_nw.0013.late_tt }
+ }
+ option = { name = xj_nw.0013.b trigger = { xjnw_0013_can = yes var:xj_power >= 4 } custom_tooltip = xj_nw.0013.b_tt hidden_effect = { xjnw_0013_b = yes } ai_chance = { base = 10 } }
+}
+xj_nw.0004 = {
+ type = character_event
+ title = xj_nw.0004.t
+ desc = { first_valid = { triggered_desc = { trigger = { has_character_flag = xjnw_sailed } desc = xj_nw.0004.d } desc = xj_nw.0004.d1 } }
+ theme = war
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0004_can = yes }
+ option = { name = xj_nw.0004.a trigger = { xjnw_0004_can = yes  } custom_tooltip = xj_nw.0004.a_tt hidden_effect = { xjnw_0004_a = yes } ai_chance = { base = 78 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0004_can = yes } desc = xj_nw.0004.b }
+   desc = xj_nw.0004.late
+  } } }
+  ai_chance = { base = 15 }
+  if = { limit = { xjnw_0004_can = yes }
+   custom_tooltip = xj_nw.0004.b_tt
+   hidden_effect = { xjnw_0004_b = yes }
+  }
+  else = { custom_tooltip = xj_nw.0004.late_tt }
+ }
+ option = { name = xj_nw.0004.c trigger = { xjnw_0004_can = yes exists = title:d_xj_qing.holder } custom_tooltip = xj_nw.0004.c_tt hidden_effect = { xjnw_0004_c = yes } ai_chance = { base = 7 } }
+}
+xj_nw.0005 = {
+ type = character_event
+ title = xj_nw.0005.t
+ desc = { first_valid = { triggered_desc = { trigger = { OR = { has_character_flag = xjnw_sailed has_character_flag = xjnw_felled } NOT = { has_character_flag = xjnw_routed } xjnw_friend = yes } desc = xj_nw.0005.d } desc = xj_nw.0005.d1 } }
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0005_can = yes }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0005_can = yes } desc = xj_nw.0005.a }
+   desc = xj_nw.0005.late
+  } } }
+  ai_chance = { base = 72 }
+  if = { limit = { xjnw_0005_can = yes }
+   custom_tooltip = xj_nw.0005.a_tt
+   hidden_effect = { xjnw_0005_a = yes }
+  }
+  else = { custom_tooltip = xj_nw.0005.late_tt }
+ }
+ option = { name = xj_nw.0005.b trigger = { xjnw_0005_can = yes xjnw_friend = yes } custom_tooltip = xj_nw.0005.b_tt hidden_effect = { xjnw_0005_b = yes } ai_chance = { base = 28 } }
+}
+xj_nw.0012 = {
+ type = character_event
+ title = xj_nw.0012.t
+ desc = xj_nw.0012.d
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjnw_0012_can = yes }
+ option = { name = xj_nw.0012.a trigger = { xjnw_0012_can = yes var:xj_rice >= 6 } custom_tooltip = xj_nw.0012.a_tt hidden_effect = { xjnw_0012_a = yes } ai_chance = { base = 96 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjnw_0012_can = yes } desc = xj_nw.0012.b }
+   desc = xj_nw.0012.late
+  } } }
+  ai_chance = { base = 4 }
+  if = { limit = { xjnw_0012_can = yes }
+   custom_tooltip = xj_nw.0012.b_tt
+   hidden_effect = { xjnw_0012_b = yes }
+  }
+  else = { custom_tooltip = xj_nw.0012.late_tt }
+ }
+}
+xj_nw.0901 = {
+ type = character_event
+ hidden = yes
+ trigger = { xjnw_person = yes has_game_rule = xjj_annals }
+ immediate = { xjnw_route = yes }
+}

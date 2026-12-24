@@ -1,0 +1,278 @@
+﻿namespace = xjg
+
+xjg.0003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0003.t
+ desc = xjg.0003.d
+ trigger = { xjg_cultivator = yes }
+ option = {
+  name = xjg.0003.next
+  trigger = { xjg_cultivator = yes }
+  hidden_effect = { trigger_event = { id = xjg.0004 } }
+ }
+ option = {
+  name = xjg.0003.study
+  hidden_effect = { trigger_event = { id = xjg.0001 } }
+ }
+ option = {
+  name = xjg.0003.back
+ }
+}
+
+xjg.0004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0004.t
+ desc = xjg.0004.d
+ trigger = { xjg_cultivator = yes }
+ option = {
+  name = xjg.0004.next
+  trigger = { xjg_cultivator = yes }
+  hidden_effect = { trigger_event = { id = xjg.0003 } }
+ }
+ option = {
+  name = xjg.0004.study
+  hidden_effect = { trigger_event = { id = xjg.0001 } }
+ }
+ option = {
+  name = xjg.0004.back
+ }
+}
+
+xjg.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0001.t
+ desc = xjg.0001.d
+ left_portrait = { character = root }
+ option = {
+  name = xjg.0001.list
+  hidden_effect = { trigger_event = { id = xjg.0003 } }
+ }
+ option = {
+  name = xjg.0001.back
+ }
+}
+
+xjg.0002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0002.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xjg_allied_five } desc = xjg.0002.d0 }
+  triggered_desc = { trigger = { xj_five_known = no } desc = xjg.0002.d1 }
+  triggered_desc = { trigger = { xj_has_manual = no } desc = xjg.0002.d2 }
+  triggered_desc = { trigger = { xjg_free = no } desc = xjg.0002.d3 }
+  desc = xjg.0002.d4
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjg.0002.a
+  trigger = { xjg_can_unite = yes }
+  custom_tooltip = xjg.0002.a_tt
+  hidden_effect = { xjg_unite = yes }
+ }
+ option = {
+  name = xjg.0002.back
+ }
+}
+
+xjg.0010 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0010.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xjg_waiting } desc = xjg.0010.d0 }
+  triggered_desc = { trigger = { has_character_flag = xj_follow_star } desc = xjg.0010.d1 }
+  triggered_desc = { trigger = { has_character_flag = xj_gathering } desc = xjg.0010.d2 }
+  triggered_desc = { trigger = { xjg_intent = yes } desc = xjg.0010.d3 }
+  triggered_desc = { trigger = { xjg_moon_known = yes } desc = xjg.0010.d4 }
+  triggered_desc = { trigger = { xjg_sun_known = yes } desc = xjg.0010.d5 }
+  triggered_desc = { trigger = { xjg_lunar = yes } desc = xjg.0010.d6 }
+  triggered_desc = { trigger = { xjg_solar = yes } desc = xjg.0010.d7 }
+  triggered_desc = { trigger = { has_character_flag = xjg_read_blade } desc = xjg.0010.d8 }
+  triggered_desc = { trigger = { xj_sought_star = yes } desc = xjg.0010.d9 }
+   triggered_desc = { trigger = { has_trait = xj_path_blade } desc = xjs_no_mark }
+   desc = xjg.0010.d10
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjg.0010.l
+  trigger = { xjq_can_read = yes }
+  custom_tooltip = xjg.0010.l_tt
+  hidden_effect = { xjq_read_classic = yes }
+ }
+ option = {
+  name = xjg.0010.s
+  trigger = { xjg_can_study_sun = yes }
+  custom_tooltip = xjg.0010.s_tt
+  hidden_effect = { xjg_study_sun = yes }
+ }
+ option = {
+  name = xjg.0010.k
+  trigger = { xjg_can_study_sword = yes }
+  custom_tooltip = xjg.0010.k_tt
+  hidden_effect = { xjg_study_blade = yes }
+ }
+ option = {
+  name = xjg.0010.m
+  trigger = { xjg_prepare = yes xjg_moon_known = yes }
+  custom_tooltip = xjg.0010.m_tt
+  hidden_effect = { xjg_plan_light = yes }
+ }
+ option = {
+  name = xjg.0010.y
+  trigger = { xjg_prepare = yes xjg_sun_known = yes }
+  custom_tooltip = xjg.0010.y_tt
+  hidden_effect = { xjg_plan_light = yes }
+ }
+ option = {
+  name = xjg.0010.r
+  trigger = { has_character_flag = xjg_depart NOR = { has_character_flag = xj_gathering has_character_flag = xj_sealing exists = involved_activity } }
+  custom_tooltip = xjg.0010.r_tt
+  hidden_effect = { xjg_return = yes }
+ }
+ option = {
+  name = xjg.0010.back
+ }
+}
+
+xjg.0020 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0020.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xjg_waiting exists = var:xjg_anchor } desc = xjg.0020.d0 }
+  triggered_desc = { trigger = { has_trait = xjg_shendan xjg_sheltered = yes } desc = xjg.0020.d1 }
+  triggered_desc = { trigger = { has_trait = xjg_shendan xjg_can_ask = no } desc = xjg.0020.d2 }
+  triggered_desc = { trigger = { has_trait = xj_r21 xjg_jammed = no } desc = xjg.0020.d3 }
+  triggered_desc = { trigger = { NOT = { has_trait = xjg_shendan } xjg_can_ask = no } desc = xjg.0020.d4 }
+  triggered_desc = { trigger = { NOT = { exists = scope:xjg_guide } } desc = xjg.0020.d5 }
+  triggered_desc = { trigger = { has_trait = xjg_shendan } desc = xjg.0020.d6 }
+  desc = xjg.0020.d7
+ } }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjg_guide trigger = { exists = scope:xjg_guide } }
+ option = {
+  name = xjg.0020.a
+  trigger = { xjg_can_ask = yes NOT = { has_trait = xjg_shendan } custom_tooltip = { text = xjg_guide_tt exists = scope:xjg_guide scope:xjg_guide ?= { xjg_willing = yes } } }
+  custom_tooltip = xjg.0020.a_tt
+  hidden_effect = { xjg_begin = yes }
+ }
+ option = {
+  name = xjg.0020.b
+  trigger = { xjg_can_ask = yes has_trait = xjg_shendan custom_tooltip = { text = xjg_guide_tt exists = scope:xjg_guide scope:xjg_guide ?= { xjg_willing = yes } } }
+  custom_tooltip = xjg.0020.b_tt
+  hidden_effect = { xjg_begin = yes }
+ }
+ option = {
+  name = xjg.0020.back
+ }
+}
+
+xjg.0021 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_character_flag = xjg_waiting }
+ immediate = { xjg_settle = yes }
+}
+
+xjg.0022 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0022.t
+ desc = xjg.0022.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjg_guide trigger = { exists = scope:xjg_guide } }
+ option = {
+  name = xjg.0022.back
+ }
+}
+
+xjg.0023 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0023.t
+ desc = xjg.0023.d
+ left_portrait = { character = root }
+ option = {
+  name = xjg.0023.back
+ }
+}
+
+xjg.0024 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0024.t
+ desc = xjg.0024.d
+ left_portrait = { character = root }
+ trigger = { has_trait = xjg_shendan xjg_sheltered = no }
+ option = {
+  name = xjg.0024.back
+ }
+}
+
+xjg.0025 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0025.t
+ desc = xjg.0025.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjg_guide trigger = { exists = scope:xjg_guide } }
+ option = {
+  name = xjg.0025.back
+ }
+}
+
+xjg.0033 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0033.t
+ desc = xjg.0033.d
+ left_portrait = { character = root }
+ option = {
+  name = xjg.0033.back
+ }
+}
+
+xjg.0030 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjg.0030.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xjg_moon_known = yes } desc = xjg.0030.d0 }
+  desc = xjg.0030.d1
+ } }
+ left_portrait = { character = root }
+ trigger = { xjg_at_second = yes }
+ option = {
+  name = xjg.0030.a
+  trigger = { xjg_at_second = yes var:xj_tuition >= 4 }
+  custom_tooltip = xjg.0030.a_tt
+  hidden_effect = { xjg_harness = yes }
+ }
+ option = {
+  name = xjg.0030.b
+  trigger = { xjg_at_second = yes }
+  custom_tooltip = xjg.0030.b_tt
+  hidden_effect = { xj_no_ink = yes }
+ }
+ option = {
+  name = xjg.0030.c
+  custom_tooltip = xjg.0030.c_tt
+  hidden_effect = { xj_decline_altar = yes }
+ }
+}

@@ -1,0 +1,3713 @@
+﻿namespace = xjfight
+
+xjfight.0101 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_mirror }
+ title = xjfight.0101.t
+ desc = xjfight.0101.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0101.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_moon_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0101.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_moon_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0101.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_moon_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0101.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_moon_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0101.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_frost_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0101.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 30 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0101.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0102 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_mirror }
+ title = xjfight.0102.t
+ desc = xjfight.0102.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0102.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_frost_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0102.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_frost_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0102.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_frost_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0102.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_frost_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0102.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_cold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 35 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0102.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_clear_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0102.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0103 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0103.t
+ desc = xjfight.0103.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0103.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_dark_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 34 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0103.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_dark_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0103.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_dark_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0103.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_dark_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0103.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_moon_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0103.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0103.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0104 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0104.t
+ desc = xjfight.0104.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0104.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_solar_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0104.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_solar_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0104.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_solar_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 21 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0104.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_solar_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0104.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 28 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0104.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_fire_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0104.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0105 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0105.t
+ desc = xjfight.0105.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0105.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_change_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0105.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_change_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0105.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_change_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0105.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_change_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0105.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_solar_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0105.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 28 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0105.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0106 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_field }
+ title = xjfight.0106.t
+ desc = xjfight.0106.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0106.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 30 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0106.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 28 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0106.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0106.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 29 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0106.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_change_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0106.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_fire_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0106.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0107 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0107.t
+ desc = xjfight.0107.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0107.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_upper_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0107.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_upper_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0107.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_upper_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0107.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_upper_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0107.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_flower_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0107.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_omen_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0107.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0108 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_mirror }
+ title = xjfight.0108.t
+ desc = xjfight.0108.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0108.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_cold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 35 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0108.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_cold_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0108.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_cold_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0108.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_cold_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0108.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_frost_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0108.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_water_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 24 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0108.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0109 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0109.t
+ desc = xjfight.0109.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0109.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_purple_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0109.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_purple_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0109.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_purple_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0109.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_purple_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0109.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_real_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0109.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_rainbow_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 22 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0109.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0110 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sword }
+ title = xjfight.0110.t
+ desc = xjfight.0110.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0110.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_gold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 31 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0110.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_gold_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0110.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_gold_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0110.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_gold_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0110.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0110.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_vault_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0110.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0111 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sword }
+ title = xjfight.0111.t
+ desc = xjfight.0111.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0111.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 32 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0111.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0111.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0111.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0111.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_freegold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0111.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_thunder_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0111.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0112 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0112.t
+ desc = xjfight.0112.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0112.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_cinnabar_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 36 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0112.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_cinnabar_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0112.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_cinnabar_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 22 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0112.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_cinnabar_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0112.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_earth_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0112.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0112.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0113 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0113.t
+ desc = xjfight.0113.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0113.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_wood_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0113.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_wood_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0113.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_wood_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0113.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_wood_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 20 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0113.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_branch_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0113.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_keep_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0113.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0114 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0114.t
+ desc = xjfight.0114.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0114.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_branch_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0114.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_branch_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0114.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_branch_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0114.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_branch_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0114.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sprout_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0114.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0114.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0115 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0115.t
+ desc = xjfight.0115.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0115.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_sprout_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0115.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_sprout_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0115.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_sprout_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0115.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_sprout_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0115.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_branch_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0115.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_reform_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0115.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0116 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0116.t
+ desc = xjfight.0116.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0116.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_mountain_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 23 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0116.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_mountain_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0116.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_mountain_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0116.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_mountain_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0116.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_wutu_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0116.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_soil_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0116.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0117 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0117.t
+ desc = xjfight.0117.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0117.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_earth_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0117.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_earth_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0117.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_earth_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0117.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_earth_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0117.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_wutu_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0117.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_keep_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0117.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0118 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0118.t
+ desc = xjfight.0118.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0118.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_wutu_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0118.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_wutu_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0118.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_wutu_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0118.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_wutu_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0118.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_earth_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0118.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_return_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0118.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0119 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_mirror }
+ title = xjfight.0119.t
+ desc = xjfight.0119.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0119.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_water_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 24 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0119.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_water_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 25 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0119.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_water_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 26 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0119.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_water_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 27 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0119.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_creek_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0119.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_0 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0119.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0120 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_mirror }
+ title = xjfight.0120.t
+ desc = xjfight.0120.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0120.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0120.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0120.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0120.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0120.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_water_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 24 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0120.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_hidden_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0120.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0121 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_river }
+ title = xjfight.0121.t
+ desc = xjfight.0121.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0121.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0121.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0121.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0121.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0121.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_creek_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0121.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_twin_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0121.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0122 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_mirror }
+ title = xjfight.0122.t
+ desc = xjfight.0122.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0122.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_creek_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0122.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_creek_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0122.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_creek_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0122.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_creek_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0122.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_water_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 25 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0122.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0122.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0123 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0123.t
+ desc = xjfight.0123.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0123.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_cloud_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0123.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_cloud_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0123.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_cloud_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0123.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_cloud_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0123.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0123.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_mystic_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0123.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0124 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0124.t
+ desc = xjfight.0124.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0124.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_verdant_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0124.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_verdant_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 21 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0124.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_verdant_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0124.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_verdant_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0124.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_soil_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0124.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0124.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0125 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_field }
+ title = xjfight.0125.t
+ desc = xjfight.0125.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0125.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_fire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0125.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_fire_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0125.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_fire_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0125.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_fire_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 21 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0125.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 28 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0125.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0125.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0126 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sword }
+ title = xjfight.0126.t
+ desc = xjfight.0126.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0126.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0126.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0126.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0126.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 22 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0126.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_vitalfire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0126.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_cinnabar_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 36 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0126.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0127 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_vigil }
+ title = xjfight.0127.t
+ desc = xjfight.0127.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0127.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_flame_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0127.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_flame_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0127.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_flame_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0127.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_flame_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0127.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 28 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0127.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_witch_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0127.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0128 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_field }
+ title = xjfight.0128.t
+ desc = xjfight.0128.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0128.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_mystic_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0128.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_mystic_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0128.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_mystic_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0128.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_mystic_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 37 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0128.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_flash_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0128.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_thunder_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0128.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0129 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_field }
+ title = xjfight.0129.t
+ desc = xjfight.0129.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0129.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_flash_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0129.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_flash_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0129.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_flash_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0129.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_flash_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0129.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_mystic_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0129.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_cloud_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0129.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0130 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_field }
+ title = xjfight.0130.t
+ desc = xjfight.0130.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0130.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_thunder_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0130.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_thunder_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0130.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_thunder_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0130.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_thunder_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0130.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 32 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0130.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_flash_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0130.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0131 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_vigil }
+ title = xjfight.0131.t
+ desc = xjfight.0131.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0131.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_witch_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0131.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_witch_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 33 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0131.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_witch_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0131.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_witch_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0131.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_shadow_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0131.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_deep_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0131.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0132 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0132.t
+ desc = xjfight.0132.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0132.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_shadow_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0132.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_shadow_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0132.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_shadow_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0132.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_shadow_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0132.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_witch_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0132.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_jade_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0132.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0133 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0133.t
+ desc = xjfight.0133.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0133.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_jade_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0133.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_jade_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0133.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_jade_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0133.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_jade_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0133.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_verdant_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0133.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0133.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0134 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0134.t
+ desc = xjfight.0134.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0134.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_paradox_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0134.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_paradox_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0134.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_paradox_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0134.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_paradox_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0134.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0134.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_flame_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0134.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0135 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0135.t
+ desc = xjfight.0135.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0135.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0135.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0135.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 20 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0135.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0135.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_paradox_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0135.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_warden_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0135.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0136 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0136.t
+ desc = xjfight.0136.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0136.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_rainbow_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 22 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0136.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_rainbow_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0136.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_rainbow_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0136.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_rainbow_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0136.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sprout_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0136.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_dawn_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0136.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0137 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0137.t
+ desc = xjfight.0137.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0137.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_vault_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0137.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_vault_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 23 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0137.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_vault_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0137.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_vault_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0137.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_collect_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0137.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_gold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 31 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0137.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0138 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sword }
+ title = xjfight.0138.t
+ desc = xjfight.0138.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0138.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_collect_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0138.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_collect_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0138.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_collect_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0138.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_collect_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0138.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_vault_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0138.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_freegold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0138.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0139 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_river }
+ title = xjfight.0139.t
+ desc = xjfight.0139.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0139.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_freegold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0139.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_freegold_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0139.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_freegold_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0139.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_freegold_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0139.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_gold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 31 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0139.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 32 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0139.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0140 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0140.t
+ desc = xjfight.0140.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0140.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_keep_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0140.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_keep_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0140.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_keep_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0140.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_keep_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0140.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sprout_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0140.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_branch_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0140.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0141 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0141.t
+ desc = xjfight.0141.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0141.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_reform_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0141.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_reform_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0141.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_reform_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0141.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_reform_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0141.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_wood_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0141.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_dawn_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0141.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0142 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_river }
+ title = xjfight.0142.t
+ desc = xjfight.0142.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0142.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_hidden_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0142.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_hidden_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0142.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_hidden_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0142.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_hidden_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0142.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0142.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_dark_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 34 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0142.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0143 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0143.t
+ desc = xjfight.0143.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0143.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_twin_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0143.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_twin_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0143.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_twin_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0143.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_twin_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 22 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0143.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0143.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_embers_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0143.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0144 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_vigil }
+ title = xjfight.0144.t
+ desc = xjfight.0144.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0144.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_embers_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0144.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_embers_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0144.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_embers_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0144.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_embers_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0144.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0144.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_soil_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0144.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0145 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_river }
+ title = xjfight.0145.t
+ desc = xjfight.0145.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0145.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_return_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0145.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_return_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0145.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_return_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0145.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_return_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0145.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_mountain_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 23 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0145.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0145.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0146 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_harvest }
+ title = xjfight.0146.t
+ desc = xjfight.0146.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0146.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_soil_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0146.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_soil_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0146.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_soil_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0146.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_soil_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0146.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_verdant_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0146.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_earth_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0146.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0147 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0147.t
+ desc = xjfight.0147.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0147.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_clear_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0147.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_clear_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0147.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_clear_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0147.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_clear_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 23 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0147.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_real_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0147.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_upper_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0147.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0148 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0148.t
+ desc = xjfight.0148.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0148.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_real_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0148.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_real_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0148.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_real_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0148.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_real_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0148.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_purple_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0148.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_clear_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0148.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0149 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0149.t
+ desc = xjfight.0149.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0149.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_dawn_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0149.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_dawn_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0149.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_dawn_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0149.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_dawn_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 21 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0149.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sun_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 28 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0149.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_change_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0149.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0150 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0150.t
+ desc = xjfight.0150.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0150.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_omen_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0150.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_omen_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 17 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0150.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_omen_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0150.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_omen_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0150.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_sky_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 15 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0150.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_flower_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0150.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0151 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_study }
+ title = xjfight.0151.t
+ desc = xjfight.0151.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0151.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_flower_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0151.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_flower_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0151.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_flower_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 20 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0151.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_flower_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0151.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_upper_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 18 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0151.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_omen_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0151.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0152 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sky }
+ title = xjfight.0152.t
+ desc = xjfight.0152.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0152.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_deep_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0152.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_deep_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0152.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_deep_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 13 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0152.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_deep_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0152.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_wrath_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0152.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_dark_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 34 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0152.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0153 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_vigil }
+ title = xjfight.0153.t
+ desc = xjfight.0153.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0153.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_lower_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0153.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_lower_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0153.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_lower_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 20 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0153.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_lower_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 12 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0153.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_deep_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0153.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_exile_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0153.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0154 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_field }
+ title = xjfight.0154.t
+ desc = xjfight.0154.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0154.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_wrath_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0154.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_wrath_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 8 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0154.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_wrath_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0154.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_wrath_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0154.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_dawn_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0154.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_fire_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0154.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0155 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_vigil }
+ title = xjfight.0155.t
+ desc = xjfight.0155.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0155.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_exile_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0155.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_exile_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0155.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_exile_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0155.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_exile_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 20 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0155.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_lower_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0155.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_real_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0155.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0156 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_field }
+ title = xjfight.0156.t
+ desc = xjfight.0156.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0156.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_warden_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0156.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_warden_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0156.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_warden_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0156.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_warden_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 6 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0156.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_flower_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0156.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_mountain_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 23 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0156.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0157 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sword }
+ title = xjfight.0157.t
+ desc = xjfight.0157.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0157.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_blade_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0157.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_blade_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0157.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_blade_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 10 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0157.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_blade_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0157.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_gold_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 31 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0157.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_metal_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 32 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0157.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0158 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_vigil }
+ title = xjfight.0158.t
+ desc = xjfight.0158.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0158.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_vitalfire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0158.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_vitalfire_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 19 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0158.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_vitalfire_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0158.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_vitalfire_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0158.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_hidden_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0158.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_truefire_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0158.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0159 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_mirror }
+ title = xjfight.0159.t
+ desc = xjfight.0159.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0159.opt_1
+  trigger = { xj_show_hand = yes has_trait = xj_river_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0159.opt_2
+  trigger = { xj_show_hand = yes has_trait = xj_river_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 14 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0159.opt_3
+  trigger = { xj_show_hand = yes has_trait = xj_river_art_3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 16 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0159.opt_4
+  trigger = { xj_show_hand = yes has_trait = xj_river_art_4 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0159.opt_5
+  trigger = { xj_show_hand = yes has_trait = xj_merge_art_2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 11 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0159.opt_6
+  trigger = { xj_show_hand = yes has_trait = xj_weak_art_1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0159.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0099 = {
+ type = character_event
+ window = xjd_duel_scroll
+ right_portrait = { character = scope:xj_enemy }
+ theme = martial
+ override_background = { reference = xj_vigil }
+ title = xjfight.0099.t
+ desc = { first_valid = { triggered_desc = { trigger = { xjgs_path = yes var:xjgs_hand ?= 1 } desc = xjgs_long_hand } triggered_desc = { trigger = { xjgs_path = yes } desc = xjgs_short_hand } desc = xjfight.0099.d } }
+ left_portrait = { character = root }
+ option = {
+  name = xjfight.0099.opt_1
+  trigger = { xj_show_hand = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0099.opt_2
+  trigger = { xj_show_hand = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 6 } set_variable = { name = xj_peruse value = 9 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0099.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  } 
+ }
+}
+
+xjfight.0007 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_sword }
+ title = xjfight.0007.t
+ desc = xjfight.0007.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0007.opt_1
+  trigger = { xj_earthbound = yes NOR = { has_character_flag = xj_duel_rest has_character_flag = xj_sword_rest } scope:xj_enemy = { xj_earthbound = yes NOT = { has_character_flag = xj_sword_rest } } }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_duel_init = yes xjl_bind = yes add_character_flag = { flag = xj_red_duel days = 31 } add_character_flag = { flag = xj_sword_rest days = 1095 } scope:xj_enemy = { add_character_flag = { flag = xj_sword_rest days = 1095 }  } trigger_event = { id = xjfight.0001 }  } 
+ }
+ option = {
+  name = xjfight.0007.opt_2
+  ai_chance = { base = 10 }
+  add_stress = 5
+ }
+}
+
+xjfight.0008 = {
+ type = character_event
+ immediate = { xjl_account = yes }
+ theme = war
+ override_background = { reference = xj_sword }
+ title = xjfight.0008.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_duel_here = no } desc = xjfight.0008.d_0 }
+  triggered_desc = { trigger = { xj_duel_up = yes } desc = xjfight.0008.d_1 }
+  triggered_desc = { trigger = { xj_escaped = yes } desc = xjfight.0008.d_2 }
+  triggered_desc = { trigger = { xj_duel_down = yes } desc = xjfight.0008.d_3 }
+  desc = xjfight.0008.d_4
+ } }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0008.opt_1
+  custom_tooltip = xjs_chase_tt
+  trigger = { xj_sword_finish = yes }
+  ai_chance = { base = 1 }
+  xj_finish_blade = yes
+ }
+ option = {
+  name = xjfight.0008.opt_2
+  trigger = { xj_duel_here = yes xj_duel_up = yes }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_hilt days = 365 } 
+ }
+ option = {
+  name = xjfight.0008.opt_3
+  trigger = { xj_duel_here = yes xj_duel_up = yes }
+  ai_chance = { base = 10 }
+  xj_strip_array = yes
+ }
+ option = {
+  name = xjfight.0008.opt_4
+  trigger = { OR = { xj_duel_here = no xj_duel_up = no } }
+  ai_chance = { base = 10 }
+  
+ }
+ after = { xj_decide_red = yes xj_duel_idle = yes }
+}
+
+xjfight.0001 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sword }
+ title = { first_valid = {
+  triggered_desc = { trigger = { scope:xjs_terms ?= flag:trial } desc = xjs_trial }
+  triggered_desc = { trigger = { scope:xjs_terms ?= flag:relic } desc = xjs_relic }
+  triggered_desc = { trigger = { scope:xjs_terms ?= flag:spar } desc = xjs_spar }
+  triggered_desc = { trigger = { exists = scope:xjs_pilot } desc = xjs_hostile_name }
+  triggered_desc = { trigger = { exists = scope:xjdc_case xjdc_pair_here = no } desc = xjdc_lapsed }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 1 } desc = xjdc_title_1 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 2 exists = scope:xjb_place } desc = xjdc_title_2 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 3 exists = scope:xjb_site } desc = xjdc_title_3 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 4 } desc = xjdc_title_4 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 5 exists = scope:xjb_place } desc = xjdc_title_5 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 6 exists = scope:xjb_place } desc = xjdc_title_6 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 7 exists = scope:xjb_foe } desc = xjdc_title_7 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 8 exists = scope:xjb_foe } desc = xjdc_title_8 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 9 exists = scope:xjb_foe } desc = xjdc_title_9 }
+  triggered_desc = { trigger = { exists = scope:xjat_step scope:xjat_step = 3 } desc = xjat_last_title }
+  triggered_desc = { trigger = { exists = scope:xjat_step } desc = xjat_first_title }
+  desc = xjfight.0001.t
+ } }
+ desc = {
+  triggered_desc = { trigger = { exists = scope:xjs_pilot } desc = xjs_round }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 1 exists = scope:xjb_foe } desc = xjdc_matter_1 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 2 exists = scope:xjb_foe exists = scope:xjb_place } desc = xjdc_matter_2 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 3 exists = scope:xjb_foe exists = scope:xjb_site } desc = xjdc_matter_3 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 4 exists = scope:xjb_foe } desc = xjdc_matter_4 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 5 exists = scope:xjb_foe exists = scope:xjb_place } desc = xjdc_matter_5 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 6 exists = scope:xjb_foe exists = scope:xjb_place } desc = xjdc_matter_6 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 7 exists = scope:xjb_foe } desc = xjdc_matter_7 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 8 exists = scope:xjb_foe } desc = xjdc_matter_8 }
+  triggered_desc = { trigger = { exists = scope:xjdc_case scope:xjdc_case = 9 exists = scope:xjb_foe } desc = xjdc_matter_9 }
+  first_valid = {
+  triggered_desc = { trigger = { exists = scope:xjdc_case xjdc_pair_here = no } desc = xjdc_lapsed_d }
+  triggered_desc = { trigger = { exists = scope:xjdc_case var:xj_read = 1 } desc = xjdc_round_read }
+  triggered_desc = { trigger = { exists = scope:xjdc_case } desc = xjdc_round_blind }
+  triggered_desc = { trigger = { exists = scope:xjat_step xjdc_pair_here = no } desc = xjat_lapsed_desc }
+  triggered_desc = { trigger = { exists = scope:xjat_step var:xj_read = 1 } desc = xjat_round_read }
+  triggered_desc = { trigger = { exists = scope:xjat_step } desc = xjat_round_blind }
+  triggered_desc = { trigger = { xjdc_pair_here = no } desc = xjfight.0001.d_0 }
+  triggered_desc = { trigger = { var:xj_read = 1 } desc = xjfight.0001.d_1 }
+  desc = xjfight.0001.d_2
+ } }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0001.opt_1
+  trigger = { xj_duel_here = yes  }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 1 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0001.opt_2
+  trigger = { xj_duel_here = yes  }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 2 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0001.opt_3
+  trigger = { xj_duel_here = yes  }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 3 } xj_duel_turn = yes } 
+ }
+ option = {
+ name = xjl_duel
+ trigger = { xjl_domain_menu = yes }
+ ai_chance = { base = 0 }
+ hidden_effect = { trigger_event = { id = xjl.0041 }  }
+ }
+
+ option = {
+ name = xjd_hot_c
+ trigger = { is_ai = no var:xjd_short ?= 1 xjwf_cast_c = yes }
+ ai_chance = { base = 0 }
+ hidden_effect = { if = { limit = { var:xjd_short ?= 1 xjwf_cast_c = yes } set_variable = { name = xj_stance value = 21  } xj_duel_turn = yes }
+ else = { trigger_event = { id = xjfight.0001 } }
+  }
+ }
+
+option = {
+ name = xjd_hot_f
+ trigger = { is_ai = no var:xjd_short ?= 2 xjwf_cast_f = yes }
+ ai_chance = { base = 0 }
+ hidden_effect = { if = { limit = { var:xjd_short ?= 2 xjwf_cast_f = yes } set_variable = { name = xj_stance value = 22  } xj_duel_turn = yes }
+ else = { trigger_event = { id = xjfight.0001 } }
+  }
+ }
+
+option = {
+ name = xjd_hot_j
+ trigger = { is_ai = no var:xjd_short ?= 3 xjwf_cast_j = yes }
+ ai_chance = { base = 0 }
+ hidden_effect = { if = { limit = { var:xjd_short ?= 3 xjwf_cast_j = yes } set_variable = { name = xj_stance value = 23  } xj_duel_turn = yes }
+ else = { trigger_event = { id = xjfight.0001 } }
+  }
+ }
+
+option = {
+  name = xjwf_open_hand
+  trigger = { xjwf_any = yes }
+  ai_chance = { base = 20 }
+  trigger_event = { id = xjsy.0210 }
+ }
+ option = {
+  name = xjfight.0001.opt_4
+  trigger = { xj_duel_here = yes xj_is_monk = no var:xj_fired = 0 xj_can_break = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjd_incense
+  trigger = { xj_duel_here = yes xj_is_monk = yes var:xj_fired = 0 xj_can_break = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 4 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0001.opt_6
+  trigger = { xj_duel_here = yes xj_defense_help = yes var:xj_ringaid = 0 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 5 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjfight.0001.opt_7
+  trigger = { xj_sword_menu = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsword.0031 }  } 
+ }
+ option = {
+  name = xjfight.0001.opt_8
+  trigger = { xj_show_hand = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_open_hand = yes } 
+ }
+ option = {
+  name = xjfight.0001.opt_9
+  trigger = { xj_duel_here = yes var:xj_gap < 0 var:xj_fold = 0 }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 7 } xj_duel_turn = yes } 
+ }
+ option = {
+  name = xjat_concede
+  trigger = { exists = scope:xjat_step xj_duel_here = yes }
+  custom_tooltip = xjat_concede_tt
+  ai_chance = { base = 0 }
+  hidden_effect = { xj_retire_duel = yes }
+ }
+ option = {
+  name = xjat_call_off
+  trigger = { exists = scope:xjat_step xj_duel_here = no }
+  ai_chance = { base = 100 }
+  hidden_effect = { xj_retire_duel = yes }
+ }
+ option = {
+  name = xjfight.0001.opt_10
+  trigger = { NOR = { has_character_flag = xj_red_duel exists = scope:xjat_step exists = scope:xjdc_case } }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_retire_duel = yes } 
+ }
+ option = {
+  name = xjdc_retire
+  trigger = { exists = scope:xjdc_case xj_duel_here = yes }
+  custom_tooltip = xjdc_retire_tt
+  if = { limit = { scope:xjdc_case = 1 } custom_tooltip = xjdc_back_1 }
+  if = { limit = { scope:xjdc_case = 2 } custom_tooltip = xjdc_back_2 }
+  if = { limit = { scope:xjdc_case = 3 } custom_tooltip = xjdc_back_3 }
+  if = { limit = { scope:xjdc_case = 4 } custom_tooltip = xjdc_back_4 }
+  if = { limit = { scope:xjdc_case = 5 } custom_tooltip = xjdc_back_5 }
+  if = { limit = { scope:xjdc_case = 6 } custom_tooltip = xjdc_back_6 }
+  if = { limit = { scope:xjdc_case = 7 } custom_tooltip = xjdc_back_7 }
+  if = { limit = { scope:xjdc_case = 8 } custom_tooltip = xjdc_back_8 }
+  if = { limit = { scope:xjdc_case = 9 } custom_tooltip = xjdc_back_9 }
+  ai_chance = { base = 0 }
+  hidden_effect = { xj_retire_duel = yes }
+ }
+ option = {
+  name = xjdc_cancel
+  trigger = { exists = scope:xjdc_case xj_duel_here = no }
+  custom_tooltip = xjdc_cancel_tt
+  ai_chance = { base = 100 }
+  hidden_effect = { xjdc_idle = yes }
+ }
+ option = {
+  name = xjs_yield
+  trigger = { exists = scope:xjs_terms exists = scope:xjs_pilot has_character_flag = xj_red_duel }
+  custom_tooltip = xjs_concede_tt
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_retire_duel = yes }
+ }
+ option = {
+  name = xjfight.0001.opt_11
+  if = { limit = { exists = scope:xjs_pilot } custom_tooltip = xjs_concede_tt }
+  trigger = { has_character_flag = xj_red_duel NOR = { exists = scope:xjdc_case exists = scope:xjs_terms } }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_retire_duel = yes } 
+ }
+}
+
+xjfight.0002 = {
+ type = character_event
+ window = xjd_duel_scroll
+ theme = martial
+ override_background = { reference = xj_sword }
+ title = xjfight.0002.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_duel_here = no } desc = xjfight.0002.d_0 }
+  triggered_desc = { trigger = { xj_escaped = yes } desc = xjfight.0002.d_1 }
+  triggered_desc = { trigger = { var:xj_gap >= 2 } desc = xjfight.0002.d_2 }
+  triggered_desc = { trigger = { xj_upset = yes } desc = xjfight.0002.d_3 }
+  triggered_desc = { trigger = { xj_duel_up = yes } desc = xjfight.0002.d_4 }
+  triggered_desc = { trigger = { xj_duel_down = yes } desc = xjfight.0002.d_5 }
+  desc = xjfight.0002.d_6
+ } }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjfight.0002.opt_1
+  trigger = { xj_duel_here = yes xj_duel_up = yes var:xj_gap <= 0 }
+  ai_chance = { base = 10 }
+  if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 4 }  } else = { change_variable = { name = xj_qi add = 4 } } add_prestige = 15 add_character_modifier = { modifier = xj_edgewise days = 210 } 
+ }
+ option = {
+  name = xjfight.0002.opt_2
+  trigger = { xj_duel_here = yes xj_duel_up = yes var:xj_gap = 1 }
+  ai_chance = { base = 10 }
+  if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 1 }  } else = { change_variable = { name = xj_qi add = 1 } } 
+ }
+ option = {
+  name = xjfight.0002.opt_3
+  trigger = { xj_duel_here = yes xj_duel_up = yes var:xj_gap >= 2 }
+  ai_chance = { base = 10 }
+  
+ }
+ option = {
+  name = xjfight.0002.opt_4
+  trigger = { xj_duel_here = yes xj_duel_down = yes xj_escaped = no }
+  ai_chance = { base = 10 }
+  if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 2 }  } else = { change_variable = { name = xj_qi add = 2 } } add_stress = 4
+ }
+ option = {
+  name = xjfight.0002.opt_5
+  trigger = { xj_duel_here = yes xj_escaped = yes }
+  ai_chance = { base = 10 }
+  if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 3 }  } else = { change_variable = { name = xj_qi add = 3 } } add_stress = -4
+ }
+ option = {
+  name = xjfight.0002.opt_6
+  trigger = { xj_duel_here = yes xj_duel_up = no xj_duel_down = no }
+  ai_chance = { base = 10 }
+  if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 3 }  } else = { change_variable = { name = xj_qi add = 3 } } 
+ }
+ option = {
+  name = xjfight.0002.opt_7
+  trigger = { xj_duel_here = no }
+  ai_chance = { base = 10 }
+  
+ }
+ after = { xj_score_spar = yes xj_duel_idle = yes }
+}
+
+xjfight.0010 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0010.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_variable = xj_last_commander has_variable = xj_last_opposite var:xj_last_side ?= 1 } desc = xjfight.0010.d_0 }
+  triggered_desc = { trigger = { has_variable = xj_last_commander has_variable = xj_last_opposite } desc = xjfight.0010.d_1 }
+  desc = xjfight.0010.d_2
+ } }
+ option = {
+  name = xjfight.0010.opt_1
+  trigger = { has_variable = xj_last_magic }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0011 } 
+ }
+ option = {
+  name = xjfight.0010.opt_2
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0012 } 
+ }
+ option = {
+  name = xjfight.0010.opt_3
+  trigger = { is_adult = yes }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0013 } 
+ }
+ option = {
+  name = xjfight.0010.opt_4
+  trigger = { xj_earthbound = yes xj_field_rank >= 3 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0009 } 
+ }
+ option = {
+  name = xjfight.0010.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjfight.0011 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0011.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { var:xj_last_magic ?= 1 } desc = xjfight.0011.d_0 }
+  triggered_desc = { trigger = { var:xj_last_magic ?= 2 } desc = xjfight.0011.d_1 }
+  triggered_desc = { trigger = { var:xj_last_magic ?= 3 } desc = xjfight.0011.d_2 }
+  triggered_desc = { trigger = { var:xj_last_magic ?= 4 } desc = xjfight.0011.d_3 }
+  triggered_desc = { trigger = { var:xj_last_magic ?= 5 } desc = xjfight.0011.d_4 }
+  triggered_desc = { trigger = { var:xj_last_magic ?= 6 } desc = xjfight.0011.d_5 }
+  triggered_desc = { trigger = { var:xj_last_formation > 0 } desc = xjfight.0011.d_6 }
+  desc = xjfight.0011.d_7
+ } }
+ option = {
+  name = xjfight.0011.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0014 } 
+ }
+ option = {
+  name = xjfight.0011.opt_2
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+ option = {
+  name = xjfight.0011.opt_3
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjfight.0012 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0012.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_enlist_reed = yes } desc = xjfight.0012.d_0 }
+  triggered_desc = { trigger = { xj_enlist_ferry = yes } desc = xjfight.0012.d_1 }
+  triggered_desc = { trigger = { xj_enlist_pass = yes } desc = xjfight.0012.d_2 }
+  triggered_desc = { trigger = { xj_enlist_plume = yes } desc = xjfight.0012.d_3 }
+  triggered_desc = { trigger = { xj_enlist_watch = yes } desc = xjfight.0012.d_4 }
+  triggered_desc = { trigger = { xj_enlist_bamboo = yes } desc = xjfight.0012.d_5 }
+  triggered_desc = { trigger = { xj_enlist_peak = yes } desc = xjfight.0012.d_6 }
+  triggered_desc = { trigger = { xj_enlist_thread = yes } desc = xjfight.0012.d_7 }
+  triggered_desc = { trigger = { xj_enlist_reef = yes } desc = xjfight.0012.d_8 }
+  triggered_desc = { trigger = { xj_enlist_blade = yes } desc = xjfight.0012.d_9 }
+  triggered_desc = { trigger = { xj_enlist_tiger = yes } desc = xjfight.0012.d_10 }
+  triggered_desc = { trigger = { xj_enlist_lotus = yes } desc = xjfight.0012.d_11 }
+  desc = xjfight.0012.d_12
+ } }
+ option = {
+  name = xjfight.0012.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0015 } 
+ }
+ option = {
+  name = xjfight.0012.opt_2
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+ option = {
+  name = xjfight.0012.opt_3
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjfight.0013 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0013.t
+ desc = xjfight.0013.d
+ option = {
+  name = xjfight.0013.opt_1
+  trigger = { NOR = { has_character_modifier = xj_wedge has_character_modifier = xj_baggage has_character_modifier = xj_saddle } var:xj_rice >= 6 xj_enlist_stake = yes gold >= 28 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -6 } remove_short_term_gold = 28 add_character_modifier = { modifier = xj_wedge days = 365 } 
+ }
+ option = {
+  name = xjfight.0013.opt_2
+  trigger = { NOR = { has_character_modifier = xj_wedge has_character_modifier = xj_baggage has_character_modifier = xj_saddle } var:xj_rice >= 6  }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -6 } add_character_modifier = { modifier = xj_baggage days = 365 } 
+ }
+ option = {
+  name = xjfight.0013.opt_3
+  trigger = { NOR = { has_character_modifier = xj_wedge has_character_modifier = xj_baggage has_character_modifier = xj_saddle } var:xj_rice >= 6 gold >= 24 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -6 } remove_short_term_gold = 24 add_character_modifier = { modifier = xj_saddle days = 365 } 
+ }
+ option = {
+  name = xjfight.0013.opt_4
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+}
+
+xjfight.0014 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0014.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { var:xj_last_formation ?= 1 } desc = xjfight.0014.d_0 }
+  triggered_desc = { trigger = { var:xj_last_formation ?= 2 } desc = xjfight.0014.d_1 }
+  triggered_desc = { trigger = { var:xj_last_formation ?= 3 } desc = xjfight.0014.d_2 }
+  desc = xjfight.0014.d_3
+ } }
+ option = {
+  name = xjfight.0014.opt_1
+  trigger = { var:xj_last_edge ?= 1 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+ option = {
+  name = xjfight.0014.opt_2
+  trigger = { var:xj_last_ward ?= 1 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+ option = {
+  name = xjfight.0014.opt_3
+  trigger = { var:xj_last_edge ?= 0 var:xj_last_ward ?= 0 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+ option = {
+  name = xjfight.0014.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjfight.0015 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0015.t
+ desc = xjfight.0015.d
+ option = {
+  name = xjfight.0015.opt_1
+  trigger = { xj_enlist_stake = yes }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0012 } 
+ }
+ option = {
+  name = xjfight.0015.opt_2
+  trigger = { xj_enlist_lamp = yes }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0012 } 
+ }
+ option = {
+  name = xjfight.0015.opt_3
+  trigger = { xj_enlist_cloud = yes }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0012 } 
+ }
+ option = {
+  name = xjfight.0015.opt_4
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+ option = {
+  name = xjfight.0015.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjfight.0005 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0005.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_skyweight } desc = xjfight.0005.d_0 }
+  triggered_desc = { trigger = { has_character_modifier = xj_holdfield } desc = xjfight.0005.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_fieldedge } desc = xjfight.0005.d_2 }
+  desc = xjfight.0005.d_3
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjfight.0005.opt_1
+  trigger = { xj_is_monk = no xj_can_break = yes xj_in_dust = yes }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_power add = -2 } add_character_modifier = { modifier = xj_arrayspell days = 180 } 
+ }
+ option = {
+  name = xjfight.0005.opt_2
+  trigger = { xj_is_monk = yes var:xj_mercy >= 3 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_mercy add = -3 } add_character_modifier = { modifier = xj_arrayspell days = 180 } 
+ }
+ option = {
+  name = xjfight.0005.opt_3
+  trigger = { xj_defense_help = yes }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_fenced days = 180 } 
+ }
+ option = {
+  name = xjfight.0005.opt_4
+  trigger = { is_ai = no }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjfight.0010 } 
+ }
+ option = {
+  name = xjfight.0005.opt_5
+  ai_chance = { base = 10 }
+  add_stress = -3
+ }
+}
+
+xjfight.0009 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjfight.0009.t
+ desc = xjfight.0009.d
+ left_portrait = { character = root }
+ option = {
+  name = xjfight.0009.opt_1
+  ai_chance = { base = 10 }
+  set_variable = { name = xj_tactic value = 1 } 
+ }
+ option = {
+  name = xjfight.0009.opt_2
+  ai_chance = { base = 10 }
+  set_variable = { name = xj_tactic value = 2 } 
+ }
+ option = {
+  name = xjfight.0009.opt_3
+  trigger = { xj_has_reaction = yes }
+  ai_chance = { base = 10 }
+  set_variable = { name = xj_tactic value = 3 } 
+ }
+ option = {
+  name = xjfight.0009.opt_4
+  ai_chance = { base = 10 }
+  set_variable = { name = xj_tactic value = 4 } 
+ }
+ option = {
+  name = xjfight.0009.opt_5
+  ai_chance = { base = 10 }
+  set_variable = { name = xj_tactic value = 0 } 
+ }
+}

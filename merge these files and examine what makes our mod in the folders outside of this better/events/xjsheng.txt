@@ -1,0 +1,253 @@
+﻿namespace = xjsheng
+
+xjsheng.0001 = {
+ type = character_event
+ title = xjsheng.0001.t
+ desc = xjsheng.0001.d
+ theme = learning
+ left_portrait = root
+ right_portrait = scope:xjq_junior
+ trigger = { is_ai = no xj8_eligible = { HEAD = scope:xj8_sponsor } }
+
+ option = {
+  name = xjsheng.0001.rice
+  trigger = { scope:xjq_junior = { xj8_get_rice = yes } xj8_rice_ok = yes }
+  show_as_unavailable = { scope:xjq_junior = { xj8_get_rice = yes } }
+  custom_tooltip = xjsheng.0001.rice_tt
+  hidden_effect = {
+   if = { limit = { xj8_eligible = { HEAD = scope:xj8_sponsor } scope:xjq_junior = { xj8_get_rice = yes } xj8_rice_ok = yes }
+    xj8_rice = yes xj8_finish = yes
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0001.copy
+  trigger = { scope:xjq_junior = { xj8_missing_book = yes } xj8_copy_here = yes var:xj_rice >= 8 var:xj_tuition >= 1 }
+  show_as_unavailable = { scope:xjq_junior = { xj8_missing_book = yes } xj8_copy_here = yes }
+  custom_tooltip = xjsheng.0001.copy_tt
+  hidden_effect = {
+   if = { limit = { xj8_eligible = { HEAD = scope:xj8_sponsor } scope:xjq_junior = { xj8_missing_book = yes } xj8_copy_here = yes var:xj_rice >= 8 var:xj_tuition >= 1 }
+    xj8_copy = yes xj8_finish = yes
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0001.commission
+  trigger = { scope:xjq_junior = { xj8_missing_book = yes } gold >= 12 var:xj_tuition >= 2 }
+  show_as_unavailable = { scope:xjq_junior = { xj8_missing_book = yes } }
+  custom_tooltip = xjsheng.0001.commission_tt
+  hidden_effect = {
+   if = { limit = { xj8_eligible = { HEAD = scope:xj8_sponsor } scope:xjq_junior = { xj8_missing_book = yes } gold >= 12 var:xj_tuition >= 2 }
+    xj8_commission = yes xj8_finish = yes
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0001.pill
+  trigger = { scope:xjq_junior = { xj8_missing_pill = yes } xj8_pill_ok = yes }
+  show_as_unavailable = { scope:xjq_junior = { xj8_missing_pill = yes } }
+  custom_tooltip = xjsheng.0001.pill_tt
+  hidden_effect = {
+   if = { limit = { xj8_eligible = { HEAD = scope:xj8_sponsor } scope:xjq_junior = { xj8_missing_pill = yes } xj8_pill_ok = yes }
+    xj8_pill = yes xj8_finish = yes
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0001.chart
+  trigger = { scope:xjq_junior = { has_trait = xj_r18 xj_has_purple = no } xj8_chart_ok = yes }
+  show_as_unavailable = { scope:xjq_junior = { has_trait = xj_r18 xj_has_purple = no } }
+  custom_tooltip = xjsheng.0001.chart_tt
+  hidden_effect = {
+   if = { limit = { xj8_eligible = { HEAD = scope:xj8_sponsor } scope:xjq_junior = { has_trait = xj_r18 xj_has_purple = no } xj8_chart_ok = yes }
+    xj8_chart = yes xj8_finish = yes
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0001.hint
+  trigger = { scope:xjq_junior = { has_trait = xj_r18 xju_clue3 > 0 } xj8_hint_ok = yes }
+  show_as_unavailable = { scope:xjq_junior = { has_trait = xj_r18 xju_clue3 > 0 } }
+  custom_tooltip = xjsheng.0001.hint_tt
+  hidden_effect = {
+   if = { limit = { xj8_eligible = { HEAD = scope:xj8_sponsor } scope:xjq_junior = { has_trait = xj_r18 xju_clue3 > 0 } xj8_hint_ok = yes }
+    xj8_hint = yes xj8_finish = yes
+   }
+  }
+ }
+ option = { name = xjsheng.0001.leave }
+}
+
+xjsheng.0002 = {
+ type = character_event
+ theme = learning
+ trigger = { is_ai = no xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } }
+ left_portrait = root
+ right_portrait = scope:xj8_guest
+ title = { first_valid = { triggered_desc = { trigger = { var:xj_master ?= scope:xj8_guest } desc = xjsheng.0002.master } triggered_desc = { trigger = { scope:xj8_guest.var:xj_master ?= root } desc = xjsheng.0002.pupil } triggered_desc = { trigger = { xj8_fellow = { OTHER = scope:xj8_guest } } desc = xjsheng.0002.fellow } desc = xjsheng.0002.guest } }
+ desc = { first_valid = { triggered_desc = { trigger = { var:xj_master ?= scope:xj8_guest } desc = xjsheng.0002.learn } triggered_desc = { trigger = { scope:xj8_guest.var:xj_master ?= root } desc = xjsheng.0002.teach } triggered_desc = { trigger = { xj8_fellow = { OTHER = scope:xj8_guest } } desc = xjsheng.0002.peer } desc = xjsheng.0002.outside } }
+
+ option = {
+  name = xjsheng.0002.listen
+  trigger = { var:xj_master ?= scope:xj8_guest var:xj_power >= 2 xj8_receive_lesson = { TUTOR = scope:xj8_guest } }
+  show_as_unavailable = { var:xj_master ?= scope:xj8_guest }
+  custom_tooltip = xjsheng.0002.listen_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } var:xj_master ?= scope:xj8_guest var:xj_power >= 2 xj8_receive_lesson = { TUTOR = scope:xj8_guest } }
+    change_variable = { name = xj_power add = -2 } xj8_lecture = yes
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0002.teach_now
+  trigger = { scope:xj8_guest.var:xj_master ?= root var:xj_power >= 2 var:xj_tuition >= 1 scope:xj8_guest = { xj8_receive_lesson = { TUTOR = root } } }
+  show_as_unavailable = { scope:xj8_guest.var:xj_master ?= root }
+  custom_tooltip = xjsheng.0002.teach_now_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } scope:xj8_guest.var:xj_master ?= root var:xj_power >= 2 var:xj_tuition >= 1 scope:xj8_guest = { xj8_receive_lesson = { TUTOR = root } } }
+    change_variable = { name = xj_power add = -2 } change_variable = { name = xj_tuition add = -1 } scope:xj8_guest = { xj8_lecture = yes }
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0002.peer_now
+  trigger = { xj8_fellow = { OTHER = scope:xj8_guest } var:xj_power >= 2 xj8_peer_discuss = { PEER = scope:xj8_guest } }
+  show_as_unavailable = { xj8_fellow = { OTHER = scope:xj8_guest } }
+  custom_tooltip = xjsheng.0002.peer_now_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } xj8_fellow = { OTHER = scope:xj8_guest } var:xj_power >= 2 xj8_peer_discuss = { PEER = scope:xj8_guest } }
+    change_variable = { name = xj_power add = -2 } xj8_discuss = yes scope:xj8_guest = { xj8_discuss = yes }
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0002.ask
+  trigger = { scope:xj8_guest = { xj_has_manual = yes } xj8_lacks_copy = { OWNER = scope:xj8_guest } xj8_schoolmate = { OTHER = scope:xj8_guest } var:xj_rice >= 8 var:xj_tuition >= 1 scope:xj8_guest = { xj8_willing = { HOST = root } } }
+  show_as_unavailable = { scope:xj8_guest = { xj_has_manual = yes } xj8_lacks_copy = { OWNER = scope:xj8_guest } xj8_schoolmate = { OTHER = scope:xj8_guest } }
+  custom_tooltip = xjsheng.0002.ask_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } scope:xj8_guest = { xj_has_manual = yes } xj8_lacks_copy = { OWNER = scope:xj8_guest } xj8_schoolmate = { OTHER = scope:xj8_guest } var:xj_rice >= 8 var:xj_tuition >= 1 scope:xj8_guest = { xj8_willing = { HOST = root } } }
+    change_variable = { name = xj_rice add = -8 } change_variable = { name = xj_tuition add = -1 } xj8_copy_from = { OWNER = scope:xj8_guest }
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0002.ask_else
+  trigger = { scope:xj8_guest = { xj_has_manual = yes } xj8_lacks_copy = { OWNER = scope:xj8_guest } NOT = { xj8_schoolmate = { OTHER = scope:xj8_guest } } gold >= 12 var:xj_tuition >= 2 scope:xj8_guest = { xj8_willing = { HOST = root } } }
+  show_as_unavailable = { scope:xj8_guest = { xj_has_manual = yes } xj8_lacks_copy = { OWNER = scope:xj8_guest } NOT = { xj8_schoolmate = { OTHER = scope:xj8_guest } } }
+  custom_tooltip = xjsheng.0002.ask_else_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } scope:xj8_guest = { xj_has_manual = yes } xj8_lacks_copy = { OWNER = scope:xj8_guest } NOT = { xj8_schoolmate = { OTHER = scope:xj8_guest } } gold >= 12 var:xj_tuition >= 2 scope:xj8_guest = { xj8_willing = { HOST = root } } }
+    pay_short_term_gold = { target = scope:xj8_guest gold = 12 } change_variable = { name = xj_tuition add = -2 } xj8_copy_from = { OWNER = scope:xj8_guest }
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0002.give
+  trigger = { scope:xj8_guest.var:xj_master ?= root xj_has_manual = yes scope:xj8_guest = { xj8_lacks_copy = { OWNER = root } } var:xj_rice >= 8 var:xj_tuition >= 1 }
+  show_as_unavailable = { scope:xj8_guest.var:xj_master ?= root xj_has_manual = yes scope:xj8_guest = { xj8_lacks_copy = { OWNER = root } } }
+  custom_tooltip = xjsheng.0002.give_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } scope:xj8_guest.var:xj_master ?= root xj_has_manual = yes scope:xj8_guest = { xj8_lacks_copy = { OWNER = root } } var:xj_rice >= 8 var:xj_tuition >= 1 }
+    change_variable = { name = xj_rice add = -8 } change_variable = { name = xj_tuition add = -1 } scope:xj8_guest = { xj8_copy_from = { OWNER = root } }
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0002.seal
+  trigger = { scope:xj8_guest.var:xj_master ?= root xj_rank >= 3 scope:xj8_guest = { xj_rank >= 2 } xj8_keep = { HEAD = root HEIR = scope:xj8_guest } var:xj_tuition >= 2 var:xj_rice >= 8 }
+  show_as_unavailable = { scope:xj8_guest.var:xj_master ?= root xj_rank >= 3 scope:xj8_guest = { xj_rank >= 2 } }
+  custom_tooltip = xjsheng.0002.seal_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } scope:xj8_guest.var:xj_master ?= root xj_rank >= 3 scope:xj8_guest = { xj_rank >= 2 } xj8_keep = { HEAD = root HEIR = scope:xj8_guest } var:xj_tuition >= 2 var:xj_rice >= 8 }
+    xj8_seal = yes
+   }
+  }
+ }
+
+ option = {
+  name = xjsheng.0002.ward
+  trigger = { xj8_fellow = { OTHER = scope:xj8_guest } exists = scope:xj8_young NOT = { var:xj8_charge ?= { is_alive = yes } } var:xj_rice >= 12 scope:xj8_young ?= { xj8_ward_candidate = { FRIEND = scope:xj8_guest } } scope:xj8_guest = { is_ai = yes xj8_mortal_teacher = yes opinion = { target = root value >= 10 } } }
+  show_as_unavailable = { xj8_fellow = { OTHER = scope:xj8_guest } exists = scope:xj8_young NOT = { var:xj8_charge ?= { is_alive = yes } } }
+  custom_tooltip = xjsheng.0002.ward_tt
+  hidden_effect = {
+   if = { limit = { xj8_converse = { HOST = scope:xj8_host GUEST = scope:xj8_guest } xj8_fellow = { OTHER = scope:xj8_guest } exists = scope:xj8_young NOT = { var:xj8_charge ?= { is_alive = yes } } var:xj_rice >= 12 scope:xj8_young ?= { xj8_ward_candidate = { FRIEND = scope:xj8_guest } } scope:xj8_guest = { is_ai = yes xj8_mortal_teacher = yes opinion = { target = root value >= 10 } } }
+    xj8_entrust = yes
+   }
+  }
+ }
+ option = { name = xjsheng.0002.leave }
+}
+
+xjsheng.0022 = {
+ type = character_event
+ theme = learning
+ title = xjsheng.0022.t
+ desc = xjsheng.0022.d
+ left_portrait = character:xj_413
+ right_portrait = character:xj_412
+ trigger = { is_ai = no xj8_peak_visit = yes }
+ option = { name = xjsheng.0022.a custom_tooltip = xjsheng.0022.a_tt hidden_effect = { xj8_peak_gifts = yes } }
+}
+
+xjsheng.0003 = {
+ type = character_event
+ theme = learning
+ title = xjsheng.0003.t
+ desc = xjsheng.0003.d
+ left_portrait = root
+ trigger = { is_ai = no is_alive = yes xj_is_monk = no xj_practices = yes }
+ immediate = { save_scope_as = xj8_host var:xj_master ?= { save_scope_as = xj8_guest } }
+ option = {
+  name = xjsheng.0003.a
+  trigger = { trigger_if = { limit = { exists = scope:xj8_guest } xj8_converse = { HOST = root GUEST = scope:xj8_guest } } trigger_else = { always = no } }
+  hidden_effect = { if = { limit = { exists = scope:xj8_guest var:xj_master ?= scope:xj8_guest } xj8_talk = yes } }
+ }
+ option = {
+  name = xjsheng.0003.b
+  trigger = { scope:xj8_guest ?= { is_alive = no } NOT = { var:xj8_mourned ?= scope:xj8_guest } }
+  custom_tooltip = xjsheng.0003.b_tt
+  hidden_effect = {
+   if = { limit = { scope:xj8_guest ?= { is_alive = no } var:xj_master ?= scope:xj8_guest NOT = { var:xj8_mourned ?= scope:xj8_guest } }
+    set_variable = { name = xj8_mourned value = scope:xj8_guest }
+    xj_init = yes change_variable = { name = xj_tuition add = 1 } add_stress = -8
+   }
+  }
+ }
+ option = { name = xjsheng.0003.c }
+}
+
+xjsheng.0580 = {
+ type = character_event
+ theme = learning
+ title = xjsheng.0580.t
+ desc = xjsheng.0580.d
+ left_portrait = root
+ right_portrait = global_var:xjnw_zhao
+ trigger = { xj8_moon_peak = yes }
+ option = {
+  name = xjsheng.0580.a
+  trigger = { xj8_moon_peak = yes var:xj_rice >= 6 }
+  custom_tooltip = xjsheng.0580.a_tt
+  hidden_effect = { xj8_take_lin = yes }
+  ai_chance = { base = 95 modifier = { factor = 0 var:xj_rice < 12 } }
+ }
+ option = {
+  name = xjsheng.0580.b
+  custom_tooltip = xjsheng.0580.b_tt
+  hidden_effect = { add_character_flag = xj8_moon_judged }
+  ai_chance = { base = 5 }
+ }
+}
+

@@ -1,0 +1,10 @@
+﻿namespace = xjcradle
+
+# 轮回寄语。点选后立即复核。查阅选项不解析尚未托生的孩子。
+xjcradle.0123 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+ if = { limit = { xjys_live_0123 = yes piety >= 160 var:xj_power >= 6 } add_piety = -160 change_variable = { name = xj_power add = -6 } set_variable = { name = xjys_host_title value = scope:xjys_b.primary_title } create_character = { age = 0 random_traits = no gender_female_chance = 50 employer = scope:xjys_b faith = scope:xjys_b.faith rite = scope:xjys_b.rite culture = scope:xjys_b.culture after_creation = { if = { limit = { xjq_door = no } add_trait = xj_root } add_character_flag = xjq_old_memory xj_init = yes root = { set_variable = { name = xjys_cradle value = prev } } } } add_character_flag = { flag = xjys_return_term years = 20 } add_character_flag = xjys_return_due var:xjys_cradle = { save_scope_as = xjys_newborn } send_interface_message = { type = event_generic_neutral title = xjys_newlife desc = xjys_newlife_d } dynasty = { remove_variable = xjys_late } if = { limit = { dynasty.var:xjys_soldier ?= scope:xjys_a } dynasty = { remove_variable = xjys_soldier } } } else = { send_interface_message = { type = event_generic_neutral title = xjys.0123.t desc = xjys_changed_tt } }
+ }
+}

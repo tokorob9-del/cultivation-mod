@@ -1,0 +1,35 @@
+﻿namespace = xjw
+xjw.0001 = {
+ type = character_event
+ title = xjw.0001.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { is_independent_ruler = yes } desc = xjw.0001.free }
+   desc = xjw.0001.d
+  }
+ }
+ theme = realm
+ trigger = {
+  is_ai = no xjw_common = yes
+  OR = { xjw_seal_open = yes xjw_rise_open = yes }
+ }
+ option = {
+  name = xjw.0001.a
+  trigger = { xjw_seal_open = yes }
+  custom_tooltip = xjw_submitted_tt
+  hidden_effect = { xjw_jurisdiction = yes }
+ }
+ option = {
+  name = xjw.0001.b
+  trigger = { xjw_rise_open = yes is_independent_ruler = no }
+  custom_tooltip = xjw_break_tt
+  hidden_effect = { xjw_unfurl = yes }
+ }
+ option = {
+  name = xjw.0001.c
+  trigger = { xjw_rise_open = yes is_independent_ruler = yes }
+  custom_tooltip = xjw_free_tt
+  hidden_effect = { xjw_unfurl = yes }
+ }
+ option = { name = xjw.0001.wait }
+}

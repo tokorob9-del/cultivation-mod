@@ -1,0 +1,76 @@
+﻿namespace = xjfs
+
+xjfs.0001 = {
+ type = character_event
+ title = xjfs.0001.t
+ desc = { first_valid = { triggered_desc = { trigger = { has_trait = xjfs_form } desc = xjfs.0001.d0 } triggered_desc = { trigger = { has_trait_with_flag = xjmt_stage_1 } desc = xjfs.0001.d1 } triggered_desc = { trigger = { xjfs_south = yes has_trait_with_flag = xjmt_stage_4 } desc = xjfs.0001.d2 } triggered_desc = { trigger = { has_trait_with_flag = xjmt_stage_4 } desc = xjfs.0001.d3 } triggered_desc = { trigger = { xjfs_south = yes } desc = xjfs.0001.d4 } triggered_desc = { trigger = { has_trait_with_flag = xjmt_stage_2 } desc = xjfs.0001.d5 } desc = xjfs.0001.d6 } }
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjfs_current = yes }
+ immediate = { xjfs_check = yes }
+ option = { name = xjfs.0001.b2 trigger = { xj_monk_ready = yes } custom_tooltip = xjfs.0001.b2_tt hidden_effect = { xj_monk_step = yes trigger_event = { id = xjfs.0001 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0001.seat trigger = { xjfs_junior = yes } custom_tooltip = xjfs.0001.seat_tt hidden_effect = { trigger_event = { id = xjfs.0002 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0001.high trigger = { xjfs_seven = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } custom_tooltip = xjfs.0001.high_tt hidden_effect = { trigger_event = { id = xjfs.0004 } } ai_chance = { base = 0 } }
+ option = { name = xjmt_south_try trigger = { xjfs_south = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } hidden_effect = { trigger_event = { id = xjmt.0011 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0001.pay trigger = { xjgs_proven = no } custom_tooltip = xjfs.0001.pay_tt hidden_effect = { trigger_event = { id = xjfs.0003 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0001.life trigger = { has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } custom_tooltip = xjfs.0001.life_tt hidden_effect = { trigger_event = { id = xjlake.0122 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0001.gift trigger = { xjgs_proven = yes } custom_tooltip = xjfs.0001.gift_tt ai_chance = { base = 0 } }
+ option = { name = xjfs.0001.out ai_chance = { base = 50 } }
+}
+xjfs.0002 = {
+ type = character_event
+ title = xjfs.0002.t
+ desc = { first_valid = { triggered_desc = { trigger = { xjfs_open = no } desc = xjfs.0002.d0 } triggered_desc = { trigger = { var:xj_karma >= 6 } desc = xjfs.0002.d1 } triggered_desc = { trigger = { xjfs_active = yes xjfs_patron = yes } desc = xjfs.0002.d2 } triggered_desc = { trigger = { xjfs_active = yes } desc = xjfs.0002.d3 } triggered_desc = { trigger = { xjfs_patron = no xjfs_has_candidate = yes } desc = xjfs.0002.d4 } triggered_desc = { trigger = { xjfs_south = yes } desc = xjfs.0002.d5 } triggered_desc = { trigger = { xjfs_has_elder = no } desc = xjfs.0002.d6 } desc = xjfs.0002.d7 } }
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjfs_junior = yes }
+ option = { name = xjfs.0002.kneel trigger = { xjfs_call = yes xjfs_has_candidate = yes var:xj_mercy >= 12 } custom_tooltip = xjfs.0002.kneel_tt hidden_effect = { xjfs_honor = yes trigger_event = { id = xjfs.0002 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0002.altar trigger = { xjfs_call = yes xjfs_seven = yes xjfs_has_elder = no var:xj_lamp >= 2 var:xj_mercy >= 20 NOT = { has_character_flag = xjfs_to_form } } custom_tooltip = xjfs.0002.altar_tt hidden_effect = { xjfs_relic = yes trigger_event = { id = xjfs.0002 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0002.advance trigger = { xjfs_junior = yes } hidden_effect = { trigger_event = { id = xjfs.0005 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0002.quit trigger = { has_variable = xjfs_lord NOT = { has_character_flag = xjfs_changed } } custom_tooltip = xjfs.0002.quit_tt hidden_effect = { xjfs_leave = yes trigger_event = { id = xjfs.0002 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0002.back hidden_effect = { trigger_event = { id = xjfs.0001 } } ai_chance = { base = 2 } }
+}
+xjfs.0003 = {
+ type = character_event
+ title = xjfs.0003.t
+ desc = xjfs.0003.d
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjfs_current = yes xjgs_proven = no }
+ option = { name = xjfs.0003.pray trigger = { NOT = { has_character_flag = xj_homily } } custom_tooltip = xjfs.0003.pray_tt hidden_effect = { xjfs_pray = yes } ai_chance = { base = 0 } }
+ option = { name = xjfs.0003.take trigger = { is_landed = yes NOR = { has_character_flag = xj_homily has_character_modifier = xjmp_promise } } custom_tooltip = xjfs.0003.take_tt hidden_effect = { xjfs_take = yes } ai_chance = { base = 0 } }
+ option = { name = xjfs.0003.release trigger = { var:xj_karma > 0 var:xj_rice >= 10 is_landed = yes } custom_tooltip = xjfs.0003.release_tt hidden_effect = { xjfs_relief = yes } ai_chance = { base = 0 } }
+ option = { name = xjfs.0003.quiet hidden_effect = { trigger_event = { id = xjlake.0121 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0003.back hidden_effect = { trigger_event = { id = xjfs.0001 } } ai_chance = { base = 2 } }
+}
+xjfs.0004 = {
+ type = character_event
+ title = xjfs.0004.t
+ desc = { first_valid = { triggered_desc = { trigger = { xjfs_open = no } desc = xjfs.0004.d0 } triggered_desc = { trigger = { faith.var:xjfs_occupant ?= { is_alive = yes has_trait = xjfs_form } } desc = xjfs.0004.d1 } triggered_desc = { trigger = { xjfs_active = yes } desc = xjfs.0004.d2 } desc = xjfs.0004.d3 } }
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjfs_seven = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no }
+ option = { name = xjfs.0004.power trigger = { xjfs_image_ok = yes } custom_tooltip = xjfs.0004.power_tt hidden_effect = { xjfs_invoke = yes } ai_chance = { base = 0 } }
+ option = { name = xjfs.0004.test trigger = { xjfs_can_succeed = yes xjmp_grove_open = yes } custom_tooltip = xjfs.0004.test_tt open_view_data = { view = activity_list_detail_host_window data = activity_type:activity_xjmp_grove player = root } ai_chance = { base = 0 } }
+ option = { name = xjmp_solo_option trigger = { xjmp_vow_open = yes xjfs_seven = yes } custom_tooltip = xjmp_solo_tt open_view_data = { view = activity_list_detail_host_window data = activity_type:activity_xjmp_vow player = root } ai_chance = { base = 0 } }
+ option = { name = xjfs.0004.gift custom_tooltip = xjfs.0004.gift_tt ai_chance = { base = 0 } }
+ option = { name = xjfs.0004.back hidden_effect = { trigger_event = { id = xjfs.0001 } } ai_chance = { base = 2 } }
+}
+xjfs.0005 = {
+ type = character_event
+ title = xjfs.0005.t
+ desc = { first_valid = { triggered_desc = { trigger = { has_trait = xj_b3 xjfs_room = no } desc = xjfs.0005.d0 } triggered_desc = { trigger = { has_trait = xj_b3 } desc = xjfs.0005.d1 } triggered_desc = { trigger = { xjfs_south = yes } desc = xjfs.0005.d2 } triggered_desc = { trigger = { xjfs_room = no } desc = xjfs.0005.d3 } desc = xjfs.0005.d4 } }
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjfs_junior = yes }
+ option = { name = xjfs.0005.low trigger = { xjfs_low = yes } custom_tooltip = xjfs.0005.low_tt hidden_effect = { xjfs_to_b3 = yes trigger_event = { id = xjfs.0001 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0005.next trigger = { xjfs_next = yes } custom_tooltip = xjfs.0005.next_tt hidden_effect = { xjfs_request = yes trigger_event = { id = xjfs.0005 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0005.rise trigger = { xjfs_rise = yes } custom_tooltip = xjfs.0005.rise_tt hidden_effect = { xjfs_to_b4 = yes trigger_event = { id = xjfs.0001 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0005.fast trigger = { xjfs_great = yes } custom_tooltip = xjfs.0005.fast_tt hidden_effect = { xjfs_direct = yes trigger_event = { id = xjfs.0001 } } ai_chance = { base = 0 } }
+ option = { name = xjfs.0005.back hidden_effect = { trigger_event = { id = xjfs.0001 } } ai_chance = { base = 2 } }
+}

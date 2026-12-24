@@ -1,0 +1,62 @@
+﻿namespace = xjj
+xjj.0801 = {
+ type = character_event
+ hidden = yes
+ trigger = {
+  has_game_rule = xjj_annals this = character:xj_2
+  xjj_parent = yes is_married = no betrothed ?= character:xjj_rou
+  character:xjj_rou ?= { xjj_parent = yes is_married = no betrothed ?= root }
+ }
+ immediate = { marry = character:xjj_rou
+  if = { limit = { is_spouse_of = character:xjj_rou is_ai = no } send_interface_message = { type = event_generic_neutral title = xj_ty.snow_t desc = xj_ty.snow_d } }
+ }
+}
+xjj.0803 = {
+ type = character_event
+ hidden = yes
+ trigger = { xjj_pair_son = yes current_date >= 869.1.1 current_date < 872.1.1 }
+ immediate = {
+  if = { limit = { xjj_ready_son = yes } xjj_birth_son = yes }
+  else = { trigger_event = { id = xjj.0803 days = 92 } }
+ }
+}
+xjj.0804 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_game_rule = xjj_annals this = character:xj_511 is_alive = yes is_landed = yes exists = house dynasty = dynasty:xj_house_12 NOT = { has_global_variable = xjj_lu } }
+ immediate = {
+  save_scope_as = xjj_sire
+  save_scope_as = xjj_home
+   create_character = {
+    name = xjj_name_lu age = 0 gender = female random_traits = no
+    dynasty_house = scope:xjj_sire.house employer = scope:xjj_home
+    faith = scope:xjj_sire.faith rite = scope:xjj_sire.rite culture = scope:xjj_sire.culture
+    ethnicity = xjj_lu
+    trait = xj_qingshi trait = xj_root
+    after_creation = {
+     add_character_flag = xjq_birth_done
+     add_character_flag = xjj_lu
+     set_global_variable = { name = xjj_lu value = this }
+    }
+   }
+ }
+}
+xjj.0805 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_game_rule = xjj_annals title:c_xj_lixia.holder ?= { is_landed = yes } NOT = { has_global_variable = xjj_yu } }
+ immediate = {
+  title:c_xj_lixia.holder = { save_scope_as = xjj_home }
+   create_character = {
+    name = xjj_name_yu age = 16 gender = female random_traits = no
+    employer = scope:xjj_home culture = culture:xjc_south faith = faith:xj_line_moon rite = rite:xj_line_moon dynasty = none
+    ethnicity = xjj_yu
+    trait = xj_qingshi trait = patient trait = diligent trait = compassionate trait = education_stewardship_1
+    after_creation = {
+     add_character_flag = xjq_birth_done
+     add_character_flag = xjj_yu
+     set_global_variable = { name = xjj_yu value = this }
+    }
+   }
+ }
+}

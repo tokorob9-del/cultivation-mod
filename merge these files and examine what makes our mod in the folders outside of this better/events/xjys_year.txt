@@ -1,0 +1,4408 @@
+﻿namespace = xjys
+
+# 0001 刃叶秋收｜胎息｜12年
+xjys.0001 = {
+ type = character_event
+ title = xjys.0001.t
+ desc = xjys.0001.d
+ theme = stewardship
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0001 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.7 OR = { culture = culture:xjc_south culture = culture:xjc_shu } }
+ }
+ immediate = { xjys_start_0001 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0001.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0001 = yes var:xj_power >= 2 } }
+  show_as_unavailable = { xjys_live_0001 = yes }
+  custom_tooltip = xjys.0001.a_tt
+  hidden_effect = { xjys_do_0001_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0001 = yes } text = xjys.0001.b }
+  name = { trigger = { NOT = { xjys_live_0001 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0001 = yes } custom_tooltip = xjys.0001.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0001_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0001.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0001 = yes gold >= 4 } }
+  show_as_unavailable = { xjys_live_0001 = yes }
+  custom_tooltip = xjys.0001.c_tt
+  hidden_effect = { xjys_do_0001_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0002 残指盐道｜练气｜12年
+xjys.0002 = {
+ type = character_event
+ title = xjys.0002.t
+ desc = xjys.0002.d
+ theme = stewardship
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0002 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.6 culture = culture:xjc_shu }
+ }
+ immediate = { xjys_start_0002 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0002.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0002 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0002 = yes }
+  custom_tooltip = xjys.0002.a_tt
+  hidden_effect = { xjys_do_0002_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0002.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0002 = yes } }
+  custom_tooltip = xjys.0002.b_tt
+  hidden_effect = { xjys_do_0002_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0002 = yes } text = xjys.0002.c }
+  name = { trigger = { NOT = { xjys_live_0002 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0002 = yes } custom_tooltip = xjys.0002.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0002_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0003 银盒砂糠｜胎息｜15年
+xjys.0003 = {
+ type = character_event
+ title = xjys.0003.t
+ desc = xjys.0003.d
+ theme = stewardship
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0003 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.6 OR = { culture = culture:xjc_south culture = culture:xjc_valley } }
+ }
+ immediate = { xjys_start_0003 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0003.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0003 = yes var:xj_rice >= 3 } }
+  show_as_unavailable = { xjys_live_0003 = yes }
+  custom_tooltip = xjys.0003.a_tt
+  hidden_effect = { xjys_do_0003_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0003.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0003 = yes xjb_n_meat >= 1 } }
+  show_as_unavailable = { xjys_live_0003 = yes }
+  custom_tooltip = xjys.0003.b_tt
+  hidden_effect = { xjys_do_0003_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0003 = yes } text = xjys.0003.c }
+  name = { trigger = { NOT = { xjys_live_0003 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0003 = yes } custom_tooltip = xjys.0003.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0003_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0004 啮袋枯骨｜胎息｜一生一次
+xjys.0004 = {
+ type = character_event
+ title = xjys.0004.t
+ desc = xjys.0004.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0004 = yes }
+ immediate = { xjys_start_0004 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0004.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0004 = yes } }
+  custom_tooltip = xjys.0004.a_tt
+  hidden_effect = { xjys_do_0004_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0004.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0004 = yes gold >= 3 any_neighboring_and_across_water_realm_owner = { xjys_opener = yes } } }
+  custom_tooltip = xjys.0004.b_tt
+  hidden_effect = { xjys_do_0004_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0004 = yes } text = xjys.0004.c }
+  name = { trigger = { NOT = { xjys_live_0004 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0004 = yes } custom_tooltip = xjys.0004.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0004_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0005 断枝白烟｜胎息｜12年
+xjys.0005 = {
+ type = character_event
+ title = xjys.0005.t
+ desc = xjys.0005.d
+ theme = learning
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0005 = yes }
+ immediate = { xjys_start_0005 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0005.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0005 = yes } }
+  custom_tooltip = xjys.0005.a_tt
+  hidden_effect = { xjys_do_0005_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0005 = yes } text = xjys.0005.b }
+  name = { trigger = { NOT = { xjys_live_0005 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0005 = yes } custom_tooltip = xjys.0005.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0005_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0005.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0005 = yes gold >= 5 } }
+  show_as_unavailable = { xjys_live_0005 = yes }
+  custom_tooltip = xjys.0005.c_tt
+  hidden_effect = { xjys_do_0005_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0006 阴风古灶｜胎息｜一生一次
+xjys.0006 = {
+ type = character_event
+ title = xjys.0006.t
+ desc = xjys.0006.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0006 = yes }
+ immediate = { xjys_start_0006 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0006.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0006 = yes gold >= 2 } }
+  show_as_unavailable = { xjys_live_0006 = yes }
+  custom_tooltip = xjys.0006.a_tt
+  hidden_effect = { xjys_do_0006_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0006.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0006 = yes var:xj_power >= 1 } }
+  show_as_unavailable = { xjys_live_0006 = yes }
+  custom_tooltip = xjys.0006.b_tt
+  hidden_effect = { xjys_do_0006_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0006 = yes } text = xjys.0006.c }
+  name = { trigger = { NOT = { xjys_live_0006 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0006 = yes } custom_tooltip = xjys.0006.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0006_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0007 青石蛇首｜胎息｜15年
+xjys.0007 = {
+ type = character_event
+ title = xjys.0007.t
+ desc = xjys.0007.d
+ theme = martial
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0007 = yes }
+ immediate = { xjys_start_0007 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0007.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0007 = yes xjb_fit = yes } }
+  show_as_unavailable = { xjys_live_0007 = yes }
+  custom_tooltip = xjys.0007.a_tt
+  hidden_effect = { xjys_do_0007_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0007.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0007 = yes var:xj_power >= 1 } }
+  show_as_unavailable = { xjys_live_0007 = yes }
+  custom_tooltip = xjys.0007.b_tt
+  hidden_effect = { xjys_do_0007_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0007 = yes } text = xjys.0007.c }
+  name = { trigger = { NOT = { xjys_live_0007 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0007 = yes } custom_tooltip = xjys.0007.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0007_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0008 暗巷半符｜练气｜12年
+xjys.0008 = {
+ type = character_event
+ title = xjys.0008.t
+ desc = xjys.0008.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0008 = yes }
+ immediate = { xjys_start_0008 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = { trigger = { xjys_live_0008 = yes gold >= 10 } text = xjys.0008.a }
+  name = { trigger = { NOT = { xjys_live_0008 = yes gold >= 10 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 1 AND = { xjys_live_0008 = yes gold >= 10 } } } }
+  if = { limit = { xjys_live_0008 = yes gold >= 10 } custom_tooltip = xjys.0008.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0008_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0008 = yes var:xj_merits >= 2 any_spouse = { xjys_present = yes xj_practices = yes xj_rank >= 1 NOT = { AND = { exists = house house = root.house } } } } text = xjys.0008.b }
+  name = { trigger = { NOT = { xjys_live_0008 = yes var:xj_merits >= 2 any_spouse = { xjys_present = yes xj_practices = yes xj_rank >= 1 NOT = { AND = { exists = house house = root.house } } } } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 2 AND = { xjys_live_0008 = yes var:xj_merits >= 2 any_spouse = { xjys_present = yes xj_practices = yes xj_rank >= 1 NOT = { AND = { exists = house house = root.house } } } } } } }
+  if = { limit = { xjys_live_0008 = yes var:xj_merits >= 2 any_spouse = { xjys_present = yes xj_practices = yes xj_rank >= 1 NOT = { AND = { exists = house house = root.house } } } } custom_tooltip = xjys.0008.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0008_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0008 = yes xjb_n_bits >= 1 } text = xjys.0008.c }
+  name = { trigger = { NOT = { xjys_live_0008 = yes xjb_n_bits >= 1 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 3 AND = { xjys_live_0008 = yes xjb_n_bits >= 1 } } } }
+  if = { limit = { xjys_live_0008 = yes xjb_n_bits >= 1 } custom_tooltip = xjys.0008.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0008_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0009 鞭落洗盏｜练气｜12年
+xjys.0009 = {
+ type = character_event
+ title = xjys.0009.t
+ desc = xjys.0009.d
+ theme = realm
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0009 = yes }
+ immediate = { xjys_start_0009 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0009.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0009 = yes } }
+  custom_tooltip = xjys.0009.a_tt
+  hidden_effect = { xjys_do_0009_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0009.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0009 = yes gold >= 3 } }
+  show_as_unavailable = { xjys_live_0009 = yes }
+  custom_tooltip = xjys.0009.b_tt
+  hidden_effect = { xjys_do_0009_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0009 = yes } text = xjys.0009.c }
+  name = { trigger = { NOT = { xjys_live_0009 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0009 = yes } custom_tooltip = xjys.0009.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0009_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0010 百岁枯刀｜练气｜一生一次
+xjys.0010 = {
+ type = character_event
+ title = xjys.0010.t
+ desc = xjys.0010.d
+ theme = martial
+ override_background = { reference = xj_sword }
+ trigger = { xjys_can_0010 = yes }
+ immediate = { xjys_start_0010 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0010.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0010 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0010 = yes }
+  custom_tooltip = xjys.0010.a_tt
+  hidden_effect = { xjys_do_0010_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0010 = yes } text = xjys.0010.b }
+  name = { trigger = { NOT = { xjys_live_0010 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0010 = yes } custom_tooltip = xjys.0010.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0010_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0010.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0010 = yes prowess >= 18 } }
+  show_as_unavailable = { xjys_live_0010 = yes }
+  custom_tooltip = xjys.0010.c_tt
+  hidden_effect = { xjys_do_0010_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0011 荒夜青狼｜胎息｜15年
+xjys.0011 = {
+ type = character_event
+ title = xjys.0011.t
+ desc = xjys.0011.d
+ theme = martial
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0011 = yes }
+ immediate = { xjys_start_0011 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0011.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0011 = yes var:xj_power >= 1 has_character_modifier = xj_ward xjb_fit = yes } }
+  custom_tooltip = xjys.0011.a_tt
+  hidden_effect = { xjys_do_0011_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0011.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0011 = yes any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes xj_practices = yes xj_rank >= 1 xj_rank <= 3 opinion = { target = root value >= 0 } is_at_war = no is_landed = yes can_add_hook = { type = favor_hook target = root } } } }
+  custom_tooltip = xjys.0011.b_tt
+  hidden_effect = { xjys_do_0011_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0011 = yes } text = xjys.0011.c }
+  name = { trigger = { NOT = { xjys_live_0011 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0011 = yes } custom_tooltip = xjys.0011.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0011_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0012 寒泉旧碑｜练气｜12年
+xjys.0012 = {
+ type = character_event
+ title = xjys.0012.t
+ desc = xjys.0012.d
+ theme = martial
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0012 = yes }
+ immediate = { xjys_start_0012 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0012.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0012 = yes xjdc_free = yes } }
+  show_as_unavailable = { xjys_live_0012 = yes }
+  custom_tooltip = xjys.0012.a_tt
+  hidden_effect = { xjys_do_0012_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0012 = yes } text = xjys.0012.b }
+  name = { trigger = { NOT = { xjys_live_0012 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0012 = yes } custom_tooltip = xjys.0012.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0012_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0012.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0012 = yes scope:xjys_a = { gold >= 12 } } }
+  custom_tooltip = xjys.0012.c_tt
+  hidden_effect = { xjys_do_0012_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0013 暮市遗弓｜胎息｜12年
+xjys.0013 = {
+ type = character_event
+ title = xjys.0013.t
+ desc = xjys.0013.d
+ theme = stewardship
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0013 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.7 OR = { culture = culture:xjc_sea culture = culture:xjc_desert } }
+ }
+ immediate = { xjys_start_0013 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0013.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0013 = yes gold >= 7 } }
+  show_as_unavailable = { xjys_live_0013 = yes }
+  custom_tooltip = xjys.0013.a_tt
+  hidden_effect = { xjys_do_0013_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0013.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0013 = yes gold >= 5 var:xj_rice >= 1 } }
+  show_as_unavailable = { xjys_live_0013 = yes }
+  custom_tooltip = xjys.0013.b_tt
+  hidden_effect = { xjys_do_0013_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0013 = yes } text = xjys.0013.c }
+  name = { trigger = { NOT = { xjys_live_0013 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0013 = yes } custom_tooltip = xjys.0013.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0013_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0014 残旗压亩｜胎息｜15年
+xjys.0014 = {
+ type = character_event
+ title = xjys.0014.t
+ desc = xjys.0014.d
+ theme = stewardship
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0014 = yes }
+ immediate = { xjys_start_0014 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0014.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0014 = yes } }
+  custom_tooltip = xjys.0014.a_tt
+  hidden_effect = { xjys_do_0014_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0014.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0014 = yes var:xj_leaf >= 2 var:xj_rice >= 6 } }
+  show_as_unavailable = { xjys_live_0014 = yes }
+  custom_tooltip = xjys.0014.b_tt
+  hidden_effect = { xjys_do_0014_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0014 = yes } text = xjys.0014.c }
+  name = { trigger = { NOT = { xjys_live_0014 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0014 = yes } custom_tooltip = xjys.0014.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0014_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0015 借猎开道｜胎息｜12年
+xjys.0015 = {
+ type = character_event
+ title = xjys.0015.t
+ desc = xjys.0015.d
+ theme = martial
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0015 = yes }
+ immediate = { xjys_start_0015 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0015.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0015 = yes } }
+  custom_tooltip = xjys.0015.a_tt
+  hidden_effect = { xjys_do_0015_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0015 = yes } text = xjys.0015.b }
+  name = { trigger = { NOT = { xjys_live_0015 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0015 = yes } custom_tooltip = xjys.0015.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0015_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0016 烟波月市｜练气｜12年
+xjys.0016 = {
+ type = character_event
+ title = xjys.0016.t
+ desc = xjys.0016.d
+ theme = martial
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0016 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.4 has_trait = xj_path_water }
+ }
+ immediate = { xjys_start_0016 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0016.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0016 = yes OR = { gold >= 2 xjb_hard_hand = yes } } }
+  show_as_unavailable = { xjys_live_0016 = yes }
+  custom_tooltip = xjys.0016.a_tt
+  hidden_effect = { xjys_do_0016_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0016.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0016 = yes gold >= 3 } }
+  show_as_unavailable = { xjys_live_0016 = yes }
+  custom_tooltip = xjys.0016.b_tt
+  hidden_effect = { xjys_do_0016_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0016 = yes } text = xjys.0016.c }
+  name = { trigger = { NOT = { xjys_live_0016 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0016 = yes } custom_tooltip = xjys.0016.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0016_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0017 秋夜焚稻｜练气｜12年
+xjys.0017 = {
+ type = character_event
+ title = xjys.0017.t
+ desc = xjys.0017.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0017 = yes }
+ immediate = { xjys_start_0017 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0017.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0017 = yes is_physically_able = yes } }
+  show_as_unavailable = { xjys_live_0017 = yes }
+  custom_tooltip = xjys.0017.a_tt
+  hidden_effect = { xjys_do_0017_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0017.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0017 = yes var:xj_rice >= 4 } }
+  show_as_unavailable = { xjys_live_0017 = yes }
+  custom_tooltip = xjys.0017.b_tt
+  hidden_effect = { xjys_do_0017_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0017 = yes } text = xjys.0017.c }
+  name = { trigger = { NOT = { xjys_live_0017 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0017 = yes } custom_tooltip = xjys.0017.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0017_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0018 荒坡古甲｜练气｜15年
+xjys.0018 = {
+ type = character_event
+ title = xjys.0018.t
+ desc = xjys.0018.d
+ theme = martial
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0018 = yes }
+ immediate = { xjys_start_0018 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0018.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0018 = yes } }
+  custom_tooltip = xjys.0018.a_tt
+  hidden_effect = { xjys_do_0018_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0018 = yes } text = xjys.0018.b }
+  name = { trigger = { NOT = { xjys_live_0018 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0018 = yes } custom_tooltip = xjys.0018.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0018_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0018.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0018 = yes liege ?= { xjys_above = yes } } }
+  custom_tooltip = xjys.0018.c_tt
+  hidden_effect = { xjys_do_0018_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0019 裂甲余生｜练气｜10年
+xjys.0019 = {
+ type = character_event
+ title = xjys.0019.t
+ desc = xjys.0019.d
+ theme = martial
+ override_background = { reference = xj_sword }
+ trigger = { xjys_can_0019 = yes }
+ immediate = { xjys_start_0019 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0019.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0019 = yes gold >= 14 } }
+  show_as_unavailable = { xjys_live_0019 = yes }
+  custom_tooltip = xjys.0019.a_tt
+  hidden_effect = { xjys_do_0019_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0019.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0019 = yes xjb_n_bits >= 1 } }
+  show_as_unavailable = { xjys_live_0019 = yes }
+  custom_tooltip = xjys.0019.b_tt
+  hidden_effect = { xjys_do_0019_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0019 = yes } text = xjys.0019.c }
+  name = { trigger = { NOT = { xjys_live_0019 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0019 = yes } custom_tooltip = xjys.0019.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0019_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0020 霜鬓分羹｜胎息｜12年
+xjys.0020 = {
+ type = character_event
+ title = xjys.0020.t
+ desc = xjys.0020.d
+ theme = family
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0020 = yes }
+ immediate = { xjys_start_0020 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0020.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0020 = yes xjb_n_meat >= 2 } }
+  show_as_unavailable = { xjys_live_0020 = yes }
+  custom_tooltip = xjys.0020.a_tt
+  hidden_effect = { xjys_do_0020_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0020 = yes xjb_n_meat >= 1 } text = xjys.0020.b }
+  name = { trigger = { NOT = { xjys_live_0020 = yes xjb_n_meat >= 1 } } text = xjys_changed }
+  if = { limit = { xjys_live_0020 = yes xjb_n_meat >= 1 } custom_tooltip = xjys.0020.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0020_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0021 瓶底遗墨｜练气｜12年
+xjys.0021 = {
+ type = character_event
+ title = xjys.0021.t
+ desc = xjys.0021.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0021 = yes }
+ immediate = { xjys_start_0021 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = { trigger = { xjys_live_0021 = yes } text = xjys.0021.a }
+  name = { trigger = { NOT = { xjys_live_0021 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0021 = yes } custom_tooltip = xjys.0021.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0021_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0021.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0021 = yes gold >= 16 } }
+  show_as_unavailable = { xjys_live_0021 = yes }
+  custom_tooltip = xjys.0021.b_tt
+  hidden_effect = { xjys_do_0021_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0021.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0021 = yes var:xj_power >= 2 } }
+  show_as_unavailable = { xjys_live_0021 = yes }
+  custom_tooltip = xjys.0021.c_tt
+  hidden_effect = { xjys_do_0021_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0022 灯下让米｜胎息｜一生一次
+xjys.0022 = {
+ type = character_event
+ title = xjys.0022.t
+ desc = xjys.0022.d
+ theme = family
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0022 = yes }
+ immediate = { xjys_start_0022 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0022.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0022 = yes var:xj_rice >= 6 } }
+  show_as_unavailable = { xjys_live_0022 = yes }
+  custom_tooltip = xjys.0022.a_tt
+  hidden_effect = { xjys_do_0022_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0022.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0022 = yes var:xj_rice >= 12 } }
+  show_as_unavailable = { xjys_live_0022 = yes }
+  custom_tooltip = xjys.0022.b_tt
+  hidden_effect = { xjys_do_0022_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0022 = yes } text = xjys.0022.c }
+  name = { trigger = { NOT = { xjys_live_0022 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0022 = yes } custom_tooltip = xjys.0022.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0022_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0023 泥履叩仙｜胎息｜12年
+xjys.0023 = {
+ type = character_event
+ title = xjys.0023.t
+ desc = xjys.0023.d
+ theme = family
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0023 = yes }
+ immediate = { xjys_start_0023 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0023.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0023 = yes var:xj_rice >= 3 } }
+  show_as_unavailable = { xjys_live_0023 = yes }
+  custom_tooltip = xjys.0023.a_tt
+  hidden_effect = { xjys_do_0023_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0023 = yes } text = xjys.0023.b }
+  name = { trigger = { NOT = { xjys_live_0023 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0023 = yes } custom_tooltip = xjys.0023.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0023_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0023.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0023 = yes gold >= 2 } }
+  show_as_unavailable = { xjys_live_0023 = yes }
+  custom_tooltip = xjys.0023.c_tt
+  hidden_effect = { xjys_do_0023_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0024 窗外故人｜胎息｜12年
+xjys.0024 = {
+ type = character_event
+ title = xjys.0024.t
+ desc = xjys.0024.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0024 = yes }
+ immediate = { xjys_start_0024 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0024.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0024 = yes } }
+  custom_tooltip = xjys.0024.a_tt
+  hidden_effect = { xjys_do_0024_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0024 = yes } text = xjys.0024.b }
+  name = { trigger = { NOT = { xjys_live_0024 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0024 = yes } custom_tooltip = xjys.0024.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0024_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0024.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0024 = yes var:xj_power >= 2 } }
+  show_as_unavailable = { xjys_live_0024 = yes }
+  custom_tooltip = xjys.0024.c_tt
+  hidden_effect = { xjys_do_0024_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0025 竹片惊锋｜练气｜15年
+xjys.0025 = {
+ type = character_event
+ title = xjys.0025.t
+ desc = xjys.0025.d
+ theme = martial
+ override_background = { reference = xj_sword }
+ trigger = { xjys_can_0025 = yes }
+ immediate = { xjys_start_0025 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0025.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0025 = yes var:xj_rice >= 6 } }
+  show_as_unavailable = { xjys_live_0025 = yes }
+  custom_tooltip = xjys.0025.a_tt
+  hidden_effect = { xjys_do_0025_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0025.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0025 = yes } }
+  custom_tooltip = xjys.0025.b_tt
+  hidden_effect = { xjys_do_0025_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0025 = yes } text = xjys.0025.c }
+  name = { trigger = { NOT = { xjys_live_0025 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0025 = yes } custom_tooltip = xjys.0025.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0025_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0026 朱指点谱｜练气｜15年
+xjys.0026 = {
+ type = character_event
+ title = xjys.0026.t
+ desc = xjys.0026.d
+ theme = family
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0026 = yes }
+ immediate = { xjys_start_0026 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0026.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0026 = yes var:xj_rice >= 6 } }
+  show_as_unavailable = { xjys_live_0026 = yes }
+  custom_tooltip = xjys.0026.a_tt
+  hidden_effect = { xjys_do_0026_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0026.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0026 = yes any_courtier = { xjys_young = yes age >= 9 age <= 21 xj_rank = 1 xj_has_master = no NOT = { xjys_talent = yes } } } }
+  custom_tooltip = xjys.0026.b_tt
+  hidden_effect = { xjys_do_0026_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0026 = yes } text = xjys.0026.c }
+  name = { trigger = { NOT = { xjys_live_0026 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0026 = yes } custom_tooltip = xjys.0026.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0026_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0027 两峰夹磨｜练气｜12年
+xjys.0027 = {
+ type = character_event
+ title = xjys.0027.t
+ desc = xjys.0027.d
+ theme = realm
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0027 = yes }
+ immediate = { xjys_start_0027 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0027.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0027 = yes gold >= 16 } }
+  show_as_unavailable = { xjys_live_0027 = yes }
+  custom_tooltip = xjys.0027.a_tt
+  hidden_effect = { xjys_do_0027_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0027 = yes } text = xjys.0027.b }
+  name = { trigger = { NOT = { xjys_live_0027 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0027 = yes } custom_tooltip = xjys.0027.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0027_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0027.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0027 = yes any_courtier = { xjys_young = yes age >= 9 age <= 21 xj_rank = 1 xj_has_master = no NOT = { xjys_talent = yes } } } }
+  custom_tooltip = xjys.0027.c_tt
+  hidden_effect = { xjys_do_0027_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0028 满壶归来｜练气｜一生一次
+xjys.0028 = {
+ type = character_event
+ title = xjys.0028.t
+ desc = xjys.0028.d
+ theme = family
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0028 = yes }
+ immediate = { xjys_start_0028 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = { trigger = { xjys_live_0028 = yes } text = xjys.0028.a }
+  name = { trigger = { NOT = { xjys_live_0028 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0028 = yes } custom_tooltip = xjys.0028.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0028_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0028.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0028 = yes var:xj_drug >= 2 } }
+  show_as_unavailable = { xjys_live_0028 = yes }
+  custom_tooltip = xjys.0028.b_tt
+  hidden_effect = { xjys_do_0028_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0029 席上冷箸｜胎息｜12年
+xjys.0029 = {
+ type = character_event
+ title = xjys.0029.t
+ desc = xjys.0029.d
+ theme = dynasty
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0029 = yes }
+ immediate = { xjys_start_0029 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0029.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0029 = yes var:xj_rice >= 1 } }
+  show_as_unavailable = { xjys_live_0029 = yes }
+  custom_tooltip = xjys.0029.a_tt
+  hidden_effect = { xjys_do_0029_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0029 = yes } text = xjys.0029.b }
+  name = { trigger = { NOT = { xjys_live_0029 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0029 = yes } custom_tooltip = xjys.0029.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0029_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0029.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0029 = yes var:xj_rice >= 4 } }
+  show_as_unavailable = { xjys_live_0029 = yes }
+  custom_tooltip = xjys.0029.c_tt
+  hidden_effect = { xjys_do_0029_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0030 稻花私约｜胎息｜15年
+xjys.0030 = {
+ type = character_event
+ title = xjys.0030.t
+ desc = xjys.0030.d
+ theme = family
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0030 = yes }
+ immediate = { xjys_start_0030 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0030.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0030 = yes gold >= 8 } }
+  show_as_unavailable = { xjys_live_0030 = yes }
+  custom_tooltip = xjys.0030.a_tt
+  hidden_effect = { xjys_do_0030_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0030.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0030 = yes } }
+  custom_tooltip = xjys.0030.b_tt
+  hidden_effect = { xjys_do_0030_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0030 = yes } text = xjys.0030.c }
+  name = { trigger = { NOT = { xjys_live_0030 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0030 = yes } custom_tooltip = xjys.0030.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0030_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0031 断谱求归｜胎息｜一生一次
+xjys.0031 = {
+ type = character_event
+ title = xjys.0031.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xjc_south } desc = xjys.0031.d_south } desc = xjys.0031.d } }
+ theme = dynasty
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0031 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.6 OR = { culture = culture:xjc_south culture = culture:xjc_shu } }
+ }
+ immediate = { xjys_start_0031 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0031.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0031 = yes } }
+  custom_tooltip = xjys.0031.a_tt
+  hidden_effect = { xjys_do_0031_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0031.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0031 = yes } }
+  custom_tooltip = xjys.0031.b_tt
+  hidden_effect = { xjys_do_0031_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0031 = yes } text = xjys.0031.c }
+  name = { trigger = { NOT = { xjys_live_0031 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0031 = yes } custom_tooltip = xjys.0031.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0031_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0032 雾锁内贼｜胎息｜一生一次
+xjys.0032 = {
+ type = character_event
+ title = xjys.0032.t
+ desc = xjys.0032.d
+ theme = family
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0032 = yes }
+ immediate = { xjys_start_0032 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0032.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0032 = yes } }
+  custom_tooltip = xjys.0032.a_tt
+  hidden_effect = { xjys_do_0032_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0032 = yes } text = xjys.0032.b }
+  name = { trigger = { NOT = { xjys_live_0032 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0032 = yes } custom_tooltip = xjys.0032.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0032_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0032.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0032 = yes var:xj_power >= 2 gold >= 4 } }
+  show_as_unavailable = { xjys_live_0032 = yes }
+  custom_tooltip = xjys.0032.c_tt
+  hidden_effect = { xjys_do_0032_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0033 寒驿雪花酒｜胎息｜12年
+xjys.0033 = {
+ type = character_event
+ title = xjys.0033.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xj_roam } desc = xjys.0033.d_roam } desc = xjys.0033.d } }
+ theme = realm
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0033 = yes }
+ immediate = { xjys_start_0033 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0033.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0033 = yes gold >= 2 } }
+  show_as_unavailable = { xjys_live_0033 = yes }
+  custom_tooltip = xjys.0033.a_tt
+  hidden_effect = { xjys_do_0033_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0033 = yes } text = xjys.0033.b }
+  name = { trigger = { NOT = { xjys_live_0033 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0033 = yes } custom_tooltip = xjys.0033.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0033_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0033.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0033 = yes var:xj_tuition >= 1 } }
+  show_as_unavailable = { xjys_live_0033 = yes }
+  custom_tooltip = xjys.0033.c_tt
+  hidden_effect = { xjys_do_0033_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0034 蛇血蛊筒｜胎息｜12年
+xjys.0034 = {
+ type = character_event
+ title = xjys.0034.t
+ desc = xjys.0034.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0034 = yes }
+ immediate = { xjys_start_0034 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0034.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0034 = yes var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0034 = yes }
+  custom_tooltip = xjys.0034.a_tt
+  hidden_effect = { xjys_do_0034_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0034 = yes } text = xjys.0034.b }
+  name = { trigger = { NOT = { xjys_live_0034 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0034 = yes } custom_tooltip = xjys.0034.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0034_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0034.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0034 = yes gold >= 8 } }
+  show_as_unavailable = { xjys_live_0034 = yes }
+  custom_tooltip = xjys.0034.c_tt
+  hidden_effect = { xjys_do_0034_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0035 素棺藏种｜胎息｜12年
+xjys.0035 = {
+ type = character_event
+ title = xjys.0035.t
+ desc = xjys.0035.d
+ theme = realm
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0035 = yes }
+ immediate = { xjys_start_0035 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0035.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0035 = yes } }
+  custom_tooltip = xjys.0035.a_tt
+  hidden_effect = { xjys_do_0035_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0035.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0035 = yes can_add_hook = { type = favor_hook target = scope:xjys_a } } }
+  custom_tooltip = xjys.0035.b_tt
+  hidden_effect = { xjys_do_0035_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0035 = yes } text = xjys.0035.c }
+  name = { trigger = { NOT = { xjys_live_0035 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0035 = yes } custom_tooltip = xjys.0035.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0035_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0036 旧瓶渡明｜练气｜一生一次
+xjys.0036 = {
+ type = character_event
+ title = xjys.0036.t
+ desc = xjys.0036.d
+ theme = realm
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0036 = yes }
+ immediate = { xjys_start_0036 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0036.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0036 = yes } }
+  custom_tooltip = xjys.0036.a_tt
+  hidden_effect = { xjys_do_0036_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0036.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0036 = yes gold >= 5 } }
+  show_as_unavailable = { xjys_live_0036 = yes }
+  custom_tooltip = xjys.0036.b_tt
+  hidden_effect = { xjys_do_0036_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0036 = yes } text = xjys.0036.c }
+  name = { trigger = { NOT = { xjys_live_0036 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0036 = yes } custom_tooltip = xjys.0036.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0036_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0037 云舟两杆秤｜练气｜12年
+xjys.0037 = {
+ type = character_event
+ title = xjys.0037.t
+ desc = xjys.0037.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0037 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.8 OR = { faith = faith:xj_line_qingchi faith = faith:xj_line_xiuyue } }
+ }
+ immediate = { xjys_start_0037 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = { trigger = { xjys_live_0037 = yes gold >= 2 } text = xjys.0037.a }
+  name = { trigger = { NOT = { xjys_live_0037 = yes gold >= 2 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 1 AND = { xjys_live_0037 = yes gold >= 2 } } } }
+  if = { limit = { xjys_live_0037 = yes gold >= 2 } custom_tooltip = xjys.0037.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0037_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0037 = yes liege ?= { any_courtier = { xjys_kin = yes xj_practices = yes xj_rank >= 1 } } } text = xjys.0037.b }
+  name = { trigger = { NOT = { xjys_live_0037 = yes liege ?= { any_courtier = { xjys_kin = yes xj_practices = yes xj_rank >= 1 } } } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 2 AND = { xjys_live_0037 = yes liege ?= { any_courtier = { xjys_kin = yes xj_practices = yes xj_rank >= 1 } } } } } }
+  if = { limit = { xjys_live_0037 = yes liege ?= { any_courtier = { xjys_kin = yes xj_practices = yes xj_rank >= 1 } } } custom_tooltip = xjys.0037.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0037_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0037 = yes var:xj_rice >= 2 } text = xjys.0037.c }
+  name = { trigger = { NOT = { xjys_live_0037 = yes var:xj_rice >= 2 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 3 AND = { xjys_live_0037 = yes var:xj_rice >= 2 } } } }
+  if = { limit = { xjys_live_0037 = yes var:xj_rice >= 2 } custom_tooltip = xjys.0037.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0037_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0038 药垢滞脉｜练气｜一生一次
+xjys.0038 = {
+ type = character_event
+ title = xjys.0038.t
+ desc = xjys.0038.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0038 = yes }
+ immediate = { xjys_start_0038 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0038.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0038 = yes } }
+  custom_tooltip = xjys.0038.a_tt
+  hidden_effect = { xjys_do_0038_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0038.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0038 = yes gold >= 15 var:xj_drug >= 2 } }
+  show_as_unavailable = { xjys_live_0038 = yes }
+  custom_tooltip = xjys.0038.b_tt
+  hidden_effect = { xjys_do_0038_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0038 = yes } text = xjys.0038.c }
+  name = { trigger = { NOT = { xjys_live_0038 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0038 = yes } custom_tooltip = xjys.0038.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0038_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0039 迟来镇守｜练气｜12年
+xjys.0039 = {
+ type = character_event
+ title = xjys.0039.t
+ desc = xjys.0039.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0039 = yes }
+ immediate = { xjys_start_0039 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0039.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0039 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0039 = yes }
+  custom_tooltip = xjys.0039.a_tt
+  hidden_effect = { xjys_do_0039_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0039 = yes } text = xjys.0039.b }
+  name = { trigger = { NOT = { xjys_live_0039 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0039 = yes } custom_tooltip = xjys.0039.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0039_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0039.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0039 = yes var:xj_merits >= 2 } }
+  show_as_unavailable = { xjys_live_0039 = yes }
+  custom_tooltip = xjys.0039.c_tt
+  hidden_effect = { xjys_do_0039_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0040 残经偏执｜练气｜一生一次
+xjys.0040 = {
+ type = character_event
+ title = xjys.0040.t
+ desc = xjys.0040.d
+ theme = martial
+ override_background = { reference = xj_sword }
+ trigger = { xjys_can_0040 = yes }
+ immediate = { xjys_start_0040 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0040.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0040 = yes } }
+  custom_tooltip = xjys.0040.a_tt
+  hidden_effect = { xjys_do_0040_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0040.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0040 = yes xjdc_free = yes } }
+  show_as_unavailable = { xjys_live_0040 = yes }
+  custom_tooltip = xjys.0040.b_tt
+  hidden_effect = { xjys_do_0040_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0040 = yes } text = xjys.0040.c }
+  name = { trigger = { NOT = { xjys_live_0040 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0040 = yes } custom_tooltip = xjys.0040.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0040_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0041 以阵换符｜练气｜12年
+xjys.0041 = {
+ type = character_event
+ title = xjys.0041.t
+ desc = xjys.0041.d
+ theme = realm
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0041 = yes }
+ immediate = { xjys_start_0041 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0041.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0041 = yes } }
+  custom_tooltip = xjys.0041.a_tt
+  hidden_effect = { xjys_do_0041_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0041.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0041 = yes var:xj_tuition >= 1 } }
+  show_as_unavailable = { xjys_live_0041 = yes }
+  custom_tooltip = xjys.0041.b_tt
+  hidden_effect = { xjys_do_0041_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0041 = yes } text = xjys.0041.c }
+  name = { trigger = { NOT = { xjys_live_0041 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0041 = yes } custom_tooltip = xjys.0041.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0041_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0042 孤鸿入赘｜练气｜一生一次
+xjys.0042 = {
+ type = character_event
+ title = xjys.0042.t
+ desc = xjys.0042.d
+ theme = family
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0042 = yes }
+ immediate = { xjys_start_0042 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0042.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0042 = yes var:xj_rice >= 16 } }
+  show_as_unavailable = { xjys_live_0042 = yes }
+  custom_tooltip = xjys.0042.a_tt
+  hidden_effect = { xjys_do_0042_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0042.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0042 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0042 = yes }
+  custom_tooltip = xjys.0042.b_tt
+  hidden_effect = { xjys_do_0042_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0042 = yes } text = xjys.0042.c }
+  name = { trigger = { NOT = { xjys_live_0042 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0042 = yes } custom_tooltip = xjys.0042.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0042_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0043 旧斗刻度｜练气｜一生一次
+xjys.0043 = {
+ type = character_event
+ title = xjys.0043.t
+ desc = xjys.0043.d
+ theme = realm
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0043 = yes }
+ immediate = { xjys_start_0043 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0043.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0043 = yes var:xj_rice >= 10 gold >= 12 can_add_hook = { type = favor_hook target = scope:xjys_a } } }
+  custom_tooltip = xjys.0043.a_tt
+  hidden_effect = { xjys_do_0043_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0043.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0043 = yes var:xj_rice >= 3 } }
+  show_as_unavailable = { xjys_live_0043 = yes }
+  custom_tooltip = xjys.0043.b_tt
+  hidden_effect = { xjys_do_0043_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0043 = yes } text = xjys.0043.c }
+  name = { trigger = { NOT = { xjys_live_0043 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0043 = yes } custom_tooltip = xjys.0043.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0043_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0044 过客丹炉｜胎息｜12年
+xjys.0044 = {
+ type = character_event
+ title = xjys.0044.t
+ desc = xjys.0044.d
+ theme = learning
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0044 = yes }
+ immediate = { xjys_start_0044 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0044.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0044 = yes var:xj_drug >= 1 } }
+  show_as_unavailable = { xjys_live_0044 = yes }
+  custom_tooltip = xjys.0044.a_tt
+  hidden_effect = { xjys_do_0044_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0044.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0044 = yes var:xj_drug >= 1 } }
+  show_as_unavailable = { xjys_live_0044 = yes }
+  custom_tooltip = xjys.0044.b_tt
+  hidden_effect = { xjys_do_0044_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0044 = yes var:xj_drug >= 1 } text = xjys.0044.c }
+  name = { trigger = { NOT = { xjys_live_0044 = yes var:xj_drug >= 1 } } text = xjys_changed }
+  if = { limit = { xjys_live_0044 = yes var:xj_drug >= 1 } custom_tooltip = xjys.0044.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0044_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0045 箸划田界｜凡人｜一生一次
+xjys.0045 = {
+ type = character_event
+ title = xjys.0045.t
+ desc = xjys.0045.d
+ theme = dynasty
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0045 = yes }
+ immediate = { xjys_start_0045 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0045.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0045 = yes gold >= 12 } }
+  show_as_unavailable = { xjys_live_0045 = yes }
+  custom_tooltip = xjys.0045.a_tt
+  hidden_effect = { xjys_do_0045_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0045 = yes } text = xjys.0045.b }
+  name = { trigger = { NOT = { xjys_live_0045 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0045 = yes } custom_tooltip = xjys.0045.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0045_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0046 青衫旧血｜凡人｜一生一次
+xjys.0046 = {
+ type = character_event
+ title = xjys.0046.t
+ desc = xjys.0046.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0046 = yes }
+ immediate = { xjys_start_0046 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0046.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0046 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0046 = yes }
+  custom_tooltip = xjys.0046.a_tt
+  hidden_effect = { xjys_do_0046_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0046.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0046 = yes can_add_hook = { type = favor_hook target = scope:xjys_a } } }
+  custom_tooltip = xjys.0046.b_tt
+  hidden_effect = { xjys_do_0046_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0046 = yes } text = xjys.0046.c }
+  name = { trigger = { NOT = { xjys_live_0046 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0046 = yes } custom_tooltip = xjys.0046.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0046_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0047 戏台肩头｜凡人｜一生一次
+xjys.0047 = {
+ type = character_event
+ title = xjys.0047.t
+ desc = xjys.0047.d
+ theme = family
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0047 = yes }
+ immediate = { xjys_start_0047 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0047.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0047 = yes } }
+  custom_tooltip = xjys.0047.a_tt
+  hidden_effect = { xjys_do_0047_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0047 = yes } text = xjys.0047.b }
+  name = { trigger = { NOT = { xjys_live_0047 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0047 = yes } custom_tooltip = xjys.0047.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0047_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0048 袋底薄契｜凡人｜12年
+xjys.0048 = {
+ type = character_event
+ title = xjys.0048.t
+ desc = xjys.0048.d
+ theme = stewardship
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0048 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.7 OR = { culture = culture:xjc_south culture = culture:xjc_shu } }
+ }
+ immediate = { xjys_start_0048 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0048.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0048 = yes gold >= 4 } }
+  show_as_unavailable = { xjys_live_0048 = yes }
+  custom_tooltip = xjys.0048.a_tt
+  hidden_effect = { xjys_do_0048_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0048.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0048 = yes gold >= 2 } }
+  show_as_unavailable = { xjys_live_0048 = yes }
+  custom_tooltip = xjys.0048.b_tt
+  hidden_effect = { xjys_do_0048_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0048 = yes } text = xjys.0048.c }
+  name = { trigger = { NOT = { xjys_live_0048 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0048 = yes } custom_tooltip = xjys.0048.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0048_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0049 残符落灰｜凡人｜12年
+xjys.0049 = {
+ type = character_event
+ title = xjys.0049.t
+ desc = xjys.0049.d
+ theme = family
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0049 = yes }
+ immediate = { xjys_start_0049 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0049.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0049 = yes gold >= 9 } }
+  show_as_unavailable = { xjys_live_0049 = yes }
+  custom_tooltip = xjys.0049.a_tt
+  hidden_effect = { xjys_do_0049_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0049.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0049 = yes } }
+  custom_tooltip = xjys.0049.b_tt
+  hidden_effect = { xjys_do_0049_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0049 = yes } text = xjys.0049.c }
+  name = { trigger = { NOT = { xjys_live_0049 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0049 = yes } custom_tooltip = xjys.0049.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0049_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0050 红轿携算盘｜凡人｜一生一次
+xjys.0050 = {
+ type = character_event
+ title = xjys.0050.t
+ desc = xjys.0050.d
+ theme = family
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0050 = yes }
+ immediate = { xjys_start_0050 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0050.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0050 = yes } }
+  custom_tooltip = xjys.0050.a_tt
+  hidden_effect = { xjys_do_0050_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0050.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0050 = yes } }
+  custom_tooltip = xjys.0050.b_tt
+  hidden_effect = { xjys_do_0050_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0050 = yes } text = xjys.0050.c }
+  name = { trigger = { NOT = { xjys_live_0050 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0050 = yes } custom_tooltip = xjys.0050.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0050_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0051 仙虹惊耕｜凡人｜12年
+xjys.0051 = {
+ type = character_event
+ title = xjys.0051.t
+ desc = xjys.0051.d
+ theme = stewardship
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0051 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.4 OR = { culture = culture:xjc_north culture = culture:xjc_shu } }
+ }
+ immediate = { xjys_start_0051 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0051.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0051 = yes } }
+  custom_tooltip = xjys.0051.a_tt
+  hidden_effect = { xjys_do_0051_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0051.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0051 = yes } }
+  custom_tooltip = xjys.0051.b_tt
+  hidden_effect = { xjys_do_0051_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0051 = yes } text = xjys.0051.c }
+  name = { trigger = { NOT = { xjys_live_0051 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0051 = yes } custom_tooltip = xjys.0051.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0051_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0052 粥碗藏锋｜凡人｜一生一次
+xjys.0052 = {
+ type = character_event
+ title = xjys.0052.t
+ desc = xjys.0052.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0052 = yes }
+ immediate = { xjys_start_0052 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0052.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0052 = yes } }
+  custom_tooltip = xjys.0052.a_tt
+  hidden_effect = { xjys_do_0052_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0052.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0052 = yes } }
+  custom_tooltip = xjys.0052.b_tt
+  hidden_effect = { xjys_do_0052_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0052 = yes } text = xjys.0052.c }
+  name = { trigger = { NOT = { xjys_live_0052 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0052 = yes } custom_tooltip = xjys.0052.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0052_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0053 铁锄悬首｜凡人｜一生一次
+xjys.0053 = {
+ type = character_event
+ title = xjys.0053.t
+ desc = xjys.0053.d
+ theme = realm
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0053 = yes }
+ immediate = { xjys_start_0053 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0053.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0053 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0053 = yes }
+  custom_tooltip = xjys.0053.a_tt
+  hidden_effect = { xjys_do_0053_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0053.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0053 = yes } }
+  custom_tooltip = xjys.0053.b_tt
+  hidden_effect = { xjys_do_0053_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0053 = yes } text = xjys.0053.c }
+  name = { trigger = { NOT = { xjys_live_0053 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0053 = yes } custom_tooltip = xjys.0053.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0053_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0054 双状同笔｜凡人｜12年
+xjys.0054 = {
+ type = character_event
+ title = xjys.0054.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xjc_shu } desc = xjys.0054.d_shu } desc = xjys.0054.d } }
+ theme = stewardship
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0054 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.6 OR = { culture = culture:xjc_south culture = culture:xjc_north culture = culture:xjc_shu } }
+ }
+ immediate = { xjys_start_0054 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0054.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0054 = yes } }
+  custom_tooltip = xjys.0054.a_tt
+  hidden_effect = { xjys_do_0054_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0054.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0054 = yes } }
+  custom_tooltip = xjys.0054.b_tt
+  hidden_effect = { xjys_do_0054_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0054 = yes } text = xjys.0054.c }
+  name = { trigger = { NOT = { xjys_live_0054 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0054 = yes } custom_tooltip = xjys.0054.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0054_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0055 赤羽焚川｜凡人｜一生一次
+xjys.0055 = {
+ type = character_event
+ title = xjys.0055.t
+ desc = xjys.0055.d
+ theme = realm
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0055 = yes }
+ immediate = { xjys_start_0055 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0055.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0055 = yes gold >= 10 var:xj_rice >= 6 } }
+  show_as_unavailable = { xjys_live_0055 = yes }
+  custom_tooltip = xjys.0055.a_tt
+  hidden_effect = { xjys_do_0055_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0055.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0055 = yes } }
+  custom_tooltip = xjys.0055.b_tt
+  hidden_effect = { xjys_do_0055_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0055 = yes } text = xjys.0055.c }
+  name = { trigger = { NOT = { xjys_live_0055 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0055 = yes } custom_tooltip = xjys.0055.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0055_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0056 夜梯问匣｜凡人｜12年
+xjys.0056 = {
+ type = character_event
+ title = xjys.0056.t
+ desc = xjys.0056.d
+ theme = intrigue
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0056 = yes }
+ immediate = { xjys_start_0056 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0056.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0056 = yes } }
+  custom_tooltip = xjys.0056.a_tt
+  hidden_effect = { xjys_do_0056_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0056.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0056 = yes gold >= 5 scope:xjys_a = { is_ruler = no is_councillor = no is_married = no is_betrothed = no NOT = { any_child = { is_alive = yes } } } } }
+  custom_tooltip = xjys.0056.b_tt
+  hidden_effect = { xjys_do_0056_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0056 = yes } text = xjys.0056.c }
+  name = { trigger = { NOT = { xjys_live_0056 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0056 = yes } custom_tooltip = xjys.0056.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0056_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0057 长凳测仙｜凡人｜12年
+xjys.0057 = {
+ type = character_event
+ title = xjys.0057.t
+ desc = xjys.0057.d
+ theme = family
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0057 = yes }
+ immediate = { xjys_start_0057 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0057.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0057 = yes gold >= 2 } }
+  show_as_unavailable = { xjys_live_0057 = yes }
+  custom_tooltip = xjys.0057.a_tt
+  hidden_effect = { xjys_do_0057_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0057 = yes } text = xjys.0057.b }
+  name = { trigger = { NOT = { xjys_live_0057 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0057 = yes } custom_tooltip = xjys.0057.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0057_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0058 断刀故卒｜凡人｜一生一次
+xjys.0058 = {
+ type = character_event
+ title = xjys.0058.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xjc_desert } desc = xjys.0058.d_desert } desc = xjys.0058.d } }
+ theme = realm
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0058 = yes }
+ immediate = { xjys_start_0058 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0058.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0058 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0058 = yes }
+  custom_tooltip = xjys.0058.a_tt
+  hidden_effect = { xjys_do_0058_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0058.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0058 = yes gold >= 2 } }
+  show_as_unavailable = { xjys_live_0058 = yes }
+  custom_tooltip = xjys.0058.b_tt
+  hidden_effect = { xjys_do_0058_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0058 = yes } text = xjys.0058.c }
+  name = { trigger = { NOT = { xjys_live_0058 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0058 = yes } custom_tooltip = xjys.0058.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0058_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0059 石桥青泥｜筑基｜12年
+xjys.0059 = {
+ type = character_event
+ title = xjys.0059.t
+ desc = xjys.0059.d
+ theme = realm
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0059 = yes }
+ immediate = { xjys_start_0059 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0059.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0059 = yes var:xj_rice >= 8 } }
+  show_as_unavailable = { xjys_live_0059 = yes }
+  custom_tooltip = xjys.0059.a_tt
+  hidden_effect = { xjys_do_0059_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0059.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0059 = yes var:xj_power >= 2 has_character_modifier = xj_ward NOT = { has_variable = xjys_rents } } }
+  custom_tooltip = xjys.0059.b_tt
+  hidden_effect = { xjys_do_0059_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0059 = yes } text = xjys.0059.c }
+  name = { trigger = { NOT = { xjys_live_0059 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0059 = yes } custom_tooltip = xjys.0059.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0059_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0060 灵粹断市｜筑基｜12年
+xjys.0060 = {
+ type = character_event
+ title = xjys.0060.t
+ desc = xjys.0060.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0060 = yes }
+ immediate = { xjys_start_0060 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = { trigger = { xjys_live_0060 = yes } text = xjys.0060.a }
+  name = { trigger = { NOT = { xjys_live_0060 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0060 = yes } custom_tooltip = xjys.0060.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0060_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0060.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0060 = yes gold >= 18 } }
+  show_as_unavailable = { xjys_live_0060 = yes }
+  custom_tooltip = xjys.0060.b_tt
+  hidden_effect = { xjys_do_0060_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0060.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0060 = yes var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0060 = yes }
+  custom_tooltip = xjys.0060.c_tt
+  hidden_effect = { xjys_do_0060_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0061 画角双髻｜筑基｜12年
+xjys.0061 = {
+ type = character_event
+ title = xjys.0061.t
+ desc = xjys.0061.d
+ theme = family
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0061 = yes }
+ immediate = { xjys_start_0061 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0061.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0061 = yes gold >= 4 } }
+  show_as_unavailable = { xjys_live_0061 = yes }
+  custom_tooltip = xjys.0061.a_tt
+  hidden_effect = { xjys_do_0061_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0061.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0061 = yes } }
+  custom_tooltip = xjys.0061.b_tt
+  hidden_effect = { xjys_do_0061_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0061 = yes } text = xjys.0061.c }
+  name = { trigger = { NOT = { xjys_live_0061 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0061 = yes } custom_tooltip = xjys.0061.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0061_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0062 退礼赐丹｜筑基｜一生一次
+xjys.0062 = {
+ type = character_event
+ title = xjys.0062.t
+ desc = xjys.0062.d
+ theme = dynasty
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0062 = yes }
+ immediate = { xjys_start_0062 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0062.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0062 = yes } }
+  custom_tooltip = xjys.0062.a_tt
+  hidden_effect = { xjys_do_0062_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0062 = yes } text = xjys.0062.b }
+  name = { trigger = { NOT = { xjys_live_0062 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0062 = yes } custom_tooltip = xjys.0062.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0062_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0063 纸背红印｜筑基｜一生一次
+xjys.0063 = {
+ type = character_event
+ title = xjys.0063.t
+ desc = xjys.0063.d
+ theme = dynasty
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0063 = yes }
+ immediate = { xjys_start_0063 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0063.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0063 = yes } }
+  custom_tooltip = xjys.0063.a_tt
+  hidden_effect = { xjys_do_0063_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0063.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0063 = yes } }
+  custom_tooltip = xjys.0063.b_tt
+  hidden_effect = { xjys_do_0063_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0063 = yes } text = xjys.0063.c }
+  name = { trigger = { NOT = { xjys_live_0063 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0063 = yes } custom_tooltip = xjys.0063.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0063_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0064 血桩封田｜筑基｜12年
+xjys.0064 = {
+ type = character_event
+ title = xjys.0064.t
+ desc = xjys.0064.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0064 = yes }
+ immediate = { xjys_start_0064 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0064.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0064 = yes gold >= 12 var:xj_rice >= 8 } }
+  show_as_unavailable = { xjys_live_0064 = yes }
+  custom_tooltip = xjys.0064.a_tt
+  hidden_effect = { xjys_do_0064_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0064.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0064 = yes } }
+  custom_tooltip = xjys.0064.b_tt
+  hidden_effect = { xjys_do_0064_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0064 = yes } text = xjys.0064.c }
+  name = { trigger = { NOT = { xjys_live_0064 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0064 = yes } custom_tooltip = xjys.0064.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0064_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0065 无灯云舟｜筑基｜12年
+xjys.0065 = {
+ type = character_event
+ title = xjys.0065.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xjc_sea } desc = xjys.0065.d_sea } desc = xjys.0065.d } }
+ theme = martial
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0065 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.7 culture = culture:xjc_sea }
+ }
+ immediate = { xjys_start_0065 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = { trigger = { xjys_live_0065 = yes gold >= 10 } text = xjys.0065.a }
+  name = { trigger = { NOT = { xjys_live_0065 = yes gold >= 10 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 1 AND = { xjys_live_0065 = yes gold >= 10 } } } }
+  if = { limit = { xjys_live_0065 = yes gold >= 10 } custom_tooltip = xjys.0065.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0065_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0065 = yes liege ?= { xjys_above = yes } } text = xjys.0065.b }
+  name = { trigger = { NOT = { xjys_live_0065 = yes liege ?= { xjys_above = yes } } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 2 AND = { xjys_live_0065 = yes liege ?= { xjys_above = yes } } } } }
+  if = { limit = { xjys_live_0065 = yes liege ?= { xjys_above = yes } } custom_tooltip = xjys.0065.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0065_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0065 = yes var:xj_power >= 3 } text = xjys.0065.c }
+  name = { trigger = { NOT = { xjys_live_0065 = yes var:xj_power >= 3 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 3 AND = { xjys_live_0065 = yes var:xj_power >= 3 } } } }
+  if = { limit = { xjys_live_0065 = yes var:xj_power >= 3 } custom_tooltip = xjys.0065.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0065_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0066 一单双印｜筑基｜一生一次
+xjys.0066 = {
+ type = character_event
+ title = xjys.0066.t
+ desc = xjys.0066.d
+ theme = realm
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0066 = yes }
+ immediate = { xjys_start_0066 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0066.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0066 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0066 = yes }
+  custom_tooltip = xjys.0066.a_tt
+  hidden_effect = { xjys_do_0066_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0066.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0066 = yes gold >= 14 } }
+  show_as_unavailable = { xjys_live_0066 = yes }
+  custom_tooltip = xjys.0066.b_tt
+  hidden_effect = { xjys_do_0066_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0066 = yes } text = xjys.0066.c }
+  name = { trigger = { NOT = { xjys_live_0066 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0066 = yes } custom_tooltip = xjys.0066.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0066_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0067 镜雪残簪｜筑基｜一生一次
+xjys.0067 = {
+ type = character_event
+ title = xjys.0067.t
+ desc = xjys.0067.d
+ theme = family
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0067 = yes }
+ immediate = { xjys_start_0067 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0067.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0067 = yes gold >= 20 xjb_n_rare >= 1 var:xj_drug >= 3 } }
+  show_as_unavailable = { xjys_live_0067 = yes }
+  custom_tooltip = xjys.0067.a_tt
+  hidden_effect = { xjys_do_0067_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0067 = yes } text = xjys.0067.b }
+  name = { trigger = { NOT = { xjys_live_0067 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0067 = yes } custom_tooltip = xjys.0067.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0067_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0068 断肢大妖｜筑基｜12年
+xjys.0068 = {
+ type = character_event
+ title = xjys.0068.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xjc_valley } desc = xjys.0068.d_valley } desc = xjys.0068.d } }
+ theme = martial
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0068 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.6 OR = { culture = culture:xjc_ridge culture = culture:xjc_valley culture = culture:xjc_south } }
+ }
+ immediate = { xjys_start_0068 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0068.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0068 = yes var:xj_power >= 3 xjb_fit = yes has_character_modifier = xj_ward } }
+  custom_tooltip = xjys.0068.a_tt
+  hidden_effect = { xjys_do_0068_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0068 = yes } text = xjys.0068.b }
+  name = { trigger = { NOT = { xjys_live_0068 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0068 = yes } custom_tooltip = xjys.0068.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0068_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0068.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0068 = yes gold >= 8 } }
+  show_as_unavailable = { xjys_live_0068 = yes }
+  custom_tooltip = xjys.0068.c_tt
+  hidden_effect = { xjys_do_0068_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0069 封洞截脉｜筑基｜一生一次
+xjys.0069 = {
+ type = character_event
+ title = xjys.0069.t
+ desc = xjys.0069.d
+ theme = dynasty
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0069 = yes }
+ immediate = { xjys_start_0069 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0069.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0069 = yes var:xj_rice >= 12 } }
+  show_as_unavailable = { xjys_live_0069 = yes }
+  custom_tooltip = xjys.0069.a_tt
+  hidden_effect = { xjys_do_0069_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0069 = yes } text = xjys.0069.b }
+  name = { trigger = { NOT = { xjys_live_0069 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0069 = yes } custom_tooltip = xjys.0069.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0069_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0070 裱底新契｜筑基｜一生一次
+xjys.0070 = {
+ type = character_event
+ title = xjys.0070.t
+ desc = xjys.0070.d
+ theme = intrigue
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0070 = yes }
+ immediate = { xjys_start_0070 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0070.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0070 = yes } }
+  custom_tooltip = xjys.0070.a_tt
+  hidden_effect = { xjys_do_0070_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0070.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0070 = yes var:xj_power >= 2 } }
+  show_as_unavailable = { xjys_live_0070 = yes }
+  custom_tooltip = xjys.0070.b_tt
+  hidden_effect = { xjys_do_0070_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0070 = yes } text = xjys.0070.c }
+  name = { trigger = { NOT = { xjys_live_0070 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0070 = yes } custom_tooltip = xjys.0070.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0070_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0071 海市孤丹｜筑基｜12年
+xjys.0071 = {
+ type = character_event
+ title = xjys.0071.t
+ desc = xjys.0071.d
+ theme = realm
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0071 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.8 culture = culture:xjc_sea }
+ }
+ immediate = { xjys_start_0071 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0071.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0071 = yes gold >= 28 } }
+  show_as_unavailable = { xjys_live_0071 = yes }
+  custom_tooltip = xjys.0071.a_tt
+  hidden_effect = { xjys_do_0071_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0071.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0071 = yes var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0071 = yes }
+  custom_tooltip = xjys.0071.b_tt
+  hidden_effect = { xjys_do_0071_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0071 = yes } text = xjys.0071.c }
+  name = { trigger = { NOT = { xjys_live_0071 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0071 = yes } custom_tooltip = xjys.0071.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0071_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0072 异气随脉｜筑基｜一生一次
+xjys.0072 = {
+ type = character_event
+ title = xjys.0072.t
+ desc = xjys.0072.d
+ theme = learning
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0072 = yes }
+ immediate = { xjys_start_0072 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0072.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0072 = yes xj_has_balm = yes } }
+  show_as_unavailable = { xjys_live_0072 = yes }
+  custom_tooltip = xjys.0072.a_tt
+  hidden_effect = { xjys_do_0072_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0072.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0072 = yes var:xj_drug >= 2 } }
+  show_as_unavailable = { xjys_live_0072 = yes }
+  custom_tooltip = xjys.0072.b_tt
+  hidden_effect = { xjys_do_0072_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0072 = yes } text = xjys.0072.c }
+  name = { trigger = { NOT = { xjys_live_0072 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0072 = yes } custom_tooltip = xjys.0072.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0072_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0073 死隘画圈｜筑基｜12年
+xjys.0073 = {
+ type = character_event
+ title = xjys.0073.t
+ desc = xjys.0073.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0073 = yes }
+ immediate = { xjys_start_0073 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0073.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0073 = yes var:xj_rice >= 6 var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0073 = yes }
+  custom_tooltip = xjys.0073.a_tt
+  hidden_effect = { xjys_do_0073_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0073.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0073 = yes gold >= 18 } }
+  show_as_unavailable = { xjys_live_0073 = yes }
+  custom_tooltip = xjys.0073.b_tt
+  hidden_effect = { xjys_do_0073_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0073 = yes } text = xjys.0073.c }
+  name = { trigger = { NOT = { xjys_live_0073 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0073 = yes } custom_tooltip = xjys.0073.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0073_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0074 门缝血诀｜筑基｜一生一次
+xjys.0074 = {
+ type = character_event
+ title = xjys.0074.t
+ desc = xjys.0074.d
+ theme = realm
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0074 = yes }
+ immediate = { xjys_start_0074 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0074.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0074 = yes var:xj_drug >= 2 } }
+  show_as_unavailable = { xjys_live_0074 = yes }
+  custom_tooltip = xjys.0074.a_tt
+  hidden_effect = { xjys_do_0074_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0074.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0074 = yes } }
+  custom_tooltip = xjys.0074.b_tt
+  hidden_effect = { xjys_do_0074_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0074 = yes } text = xjys.0074.c }
+  name = { trigger = { NOT = { xjys_live_0074 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0074 = yes } custom_tooltip = xjys.0074.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0074_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0075 阶前十七痕｜筑基｜12年
+xjys.0075 = {
+ type = character_event
+ title = xjys.0075.t
+ desc = xjys.0075.d
+ theme = martial
+ override_background = { reference = xj_sword }
+ trigger = { xjys_can_0075 = yes }
+ immediate = { xjys_start_0075 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0075.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0075 = yes xjdc_free = yes } }
+  show_as_unavailable = { xjys_live_0075 = yes }
+  custom_tooltip = xjys.0075.a_tt
+  hidden_effect = { xjys_do_0075_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0075.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0075 = yes var:xj_power >= 2 } }
+  show_as_unavailable = { xjys_live_0075 = yes }
+  custom_tooltip = xjys.0075.b_tt
+  hidden_effect = { xjys_do_0075_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0075 = yes } text = xjys.0075.c }
+  name = { trigger = { NOT = { xjys_live_0075 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0075 = yes } custom_tooltip = xjys.0075.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0075_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0076 药包旧签｜筑基｜一生一次
+xjys.0076 = {
+ type = character_event
+ title = xjys.0076.t
+ desc = xjys.0076.d
+ theme = intrigue
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0076 = yes }
+ immediate = { xjys_start_0076 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0076.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0076 = yes } }
+  custom_tooltip = xjys.0076.a_tt
+  hidden_effect = { xjys_do_0076_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0076.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0076 = yes } }
+  custom_tooltip = xjys.0076.b_tt
+  hidden_effect = { xjys_do_0076_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0076 = yes } text = xjys.0076.c }
+  name = { trigger = { NOT = { xjys_live_0076 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0076 = yes } custom_tooltip = xjys.0076.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0076_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0077 墙痕引祸｜筑基｜一生一次
+xjys.0077 = {
+ type = character_event
+ title = xjys.0077.t
+ desc = xjys.0077.d
+ theme = dynasty
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0077 = yes }
+ immediate = { xjys_start_0077 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = { trigger = { xjys_live_0077 = yes gold >= 10 liege ?= { xjys_above = yes } } text = xjys.0077.a }
+  name = { trigger = { NOT = { xjys_live_0077 = yes gold >= 10 liege ?= { xjys_above = yes } } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 1 AND = { xjys_live_0077 = yes gold >= 10 liege ?= { xjys_above = yes } } } } }
+  if = { limit = { xjys_live_0077 = yes gold >= 10 liege ?= { xjys_above = yes } } custom_tooltip = xjys.0077.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0077_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0077 = yes var:xj_rice >= 8 } text = xjys.0077.b }
+  name = { trigger = { NOT = { xjys_live_0077 = yes var:xj_rice >= 8 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 2 AND = { xjys_live_0077 = yes var:xj_rice >= 8 } } } }
+  if = { limit = { xjys_live_0077 = yes var:xj_rice >= 8 } custom_tooltip = xjys.0077.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0077_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0077 = yes scope:xjys_a = { is_adult = yes age >= 18 } scope:xjys_b = { gold >= 14 } } text = xjys.0077.c }
+  name = { trigger = { NOT = { xjys_live_0077 = yes scope:xjys_a = { is_adult = yes age >= 18 } scope:xjys_b = { gold >= 14 } } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 3 AND = { xjys_live_0077 = yes scope:xjys_a = { is_adult = yes age >= 18 } scope:xjys_b = { gold >= 14 } } } } }
+  if = { limit = { xjys_live_0077 = yes scope:xjys_a = { is_adult = yes age >= 18 } scope:xjys_b = { gold >= 14 } } custom_tooltip = xjys.0077.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0077_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0078 婚书截脉｜筑基｜一生一次
+xjys.0078 = {
+ type = character_event
+ title = xjys.0078.t
+ desc = xjys.0078.d
+ theme = family
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0078 = yes }
+ immediate = { xjys_start_0078 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0078.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0078 = yes } }
+  custom_tooltip = xjys.0078.a_tt
+  hidden_effect = { xjys_do_0078_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0078.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0078 = yes } }
+  custom_tooltip = xjys.0078.b_tt
+  hidden_effect = { xjys_do_0078_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0078 = yes } text = xjys.0078.c }
+  name = { trigger = { NOT = { xjys_live_0078 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0078 = yes } custom_tooltip = xjys.0078.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0078_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0079 灵庄托孙｜筑基｜一生一次
+xjys.0079 = {
+ type = character_event
+ title = xjys.0079.t
+ desc = xjys.0079.d
+ theme = family
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0079 = yes }
+ immediate = { xjys_start_0079 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0079.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0079 = yes } }
+  custom_tooltip = xjys.0079.a_tt
+  hidden_effect = { xjys_do_0079_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0079.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0079 = yes gold >= 6 } }
+  show_as_unavailable = { xjys_live_0079 = yes }
+  custom_tooltip = xjys.0079.b_tt
+  hidden_effect = { xjys_do_0079_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0079 = yes } text = xjys.0079.c }
+  name = { trigger = { NOT = { xjys_live_0079 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0079 = yes } custom_tooltip = xjys.0079.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0079_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0080 裂盘断泉｜筑基｜12年
+xjys.0080 = {
+ type = character_event
+ title = xjys.0080.t
+ desc = xjys.0080.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0080 = yes }
+ immediate = { xjys_start_0080 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0080.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0080 = yes gold >= 12 } }
+  show_as_unavailable = { xjys_live_0080 = yes }
+  custom_tooltip = xjys.0080.a_tt
+  hidden_effect = { xjys_do_0080_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0080 = yes } text = xjys.0080.b }
+  name = { trigger = { NOT = { xjys_live_0080 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0080 = yes } custom_tooltip = xjys.0080.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0080_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0080.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0080 = yes var:xj_leaf >= 2 } }
+  show_as_unavailable = { xjys_live_0080 = yes }
+  custom_tooltip = xjys.0080.c_tt
+  hidden_effect = { xjys_do_0080_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0081 无印真诏｜专属｜一生一次
+xjys.0081 = {
+ type = character_event
+ title = xjys.0081.t
+ desc = xjys.0081.d
+ theme = war
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0081 = yes }
+ immediate = { xjys_start_0081 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0081.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0081 = yes var:xj_rice >= 8 } }
+  show_as_unavailable = { xjys_live_0081 = yes }
+  custom_tooltip = xjys.0081.a_tt
+  hidden_effect = { xjys_do_0081_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0081.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0081 = yes } }
+  custom_tooltip = xjys.0081.b_tt
+  hidden_effect = { xjys_do_0081_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0081 = yes } text = xjys.0081.c }
+  name = { trigger = { NOT = { xjys_live_0081 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0081 = yes } custom_tooltip = xjys.0081.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0081_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0082 七户一名｜专属｜12年
+xjys.0082 = {
+ type = character_event
+ title = xjys.0082.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xjc_north } desc = xjys.0082.d_north } desc = xjys.0082.d } }
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0082 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.8 OR = { culture = culture:xjc_north culture = culture:xjc_desert } }
+ }
+ immediate = { xjys_start_0082 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0082.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0082 = yes } }
+  custom_tooltip = xjys.0082.a_tt
+  hidden_effect = { xjys_do_0082_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0082 = yes } text = xjys.0082.b }
+  name = { trigger = { NOT = { xjys_live_0082 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0082 = yes } custom_tooltip = xjys.0082.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0082_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0082.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0082 = yes var:xj_rice >= 8 any_courtier = { xjys_present = yes is_ruler = no xj_practices = yes } } }
+  custom_tooltip = xjys.0082.c_tt
+  hidden_effect = { xjys_do_0082_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0083 香火逃租｜专属｜一生一次
+xjys.0083 = {
+ type = character_event
+ title = xjys.0083.t
+ desc = xjys.0083.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0083 = yes }
+ immediate = { xjys_start_0083 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0083.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0083 = yes scope:xjys_a = { gold >= 12 } } }
+  custom_tooltip = xjys.0083.a_tt if = { limit = { scope:xjys_a ?= { xjfs_current = yes } } custom_tooltip = xjgd_tithe }
+  hidden_effect = { xjys_do_0083_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0083.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0083 = yes scope:xjys_a = { gold >= 6 } } }
+  custom_tooltip = xjys.0083.b_tt
+  hidden_effect = { xjys_do_0083_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0083 = yes } text = xjys.0083.c }
+  name = { trigger = { NOT = { xjys_live_0083 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0083 = yes } custom_tooltip = xjys.0083.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0083_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0084 供桌金阶｜专属｜15年
+xjys.0084 = {
+ type = character_event
+ title = xjys.0084.t
+ desc = { first_valid = { triggered_desc = { trigger = { xjgs_path = yes } desc = xjgd_old } triggered_desc = { trigger = { faith = faith:xj_line_lotus } desc = xjys.0084.d_lotus } desc = xjys.0084.d } }
+ theme = learning
+ override_background = { reference = xj_sky }
+ trigger = { xjys_can_0084 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.5 faith = faith:xj_line_lotus }
+ }
+ immediate = { xjys_start_0084 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0084.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0084 = yes var:xj_rice >= 12 } }
+  show_as_unavailable = { xjys_live_0084 = yes }
+  custom_tooltip = xjys.0084.a_tt if = { limit = { always = yes } custom_tooltip = xjgd_watch }
+  hidden_effect = { xjys_do_0084_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0084 = yes xjfs_seven = yes } text = xjys.0084.b }
+  name = { trigger = { xjys_live_0084 = yes xjfs_south = yes } text = xjmt_keep_map }
+  name = { trigger = { xjys_live_0084 = yes xjgs_path = yes } text = xjgd_stay }
+  name = { trigger = { NOT = { xjys_live_0084 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0084 = yes } custom_tooltip = xjys.0084.b_tt if = { limit = { xjgs_path = yes } custom_tooltip = xjgd_watch_old } else_if = { limit = { xjfs_south = yes } custom_tooltip = xjmt_keep_tt } else = { custom_tooltip = xjgd_offer } }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0084_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0084.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0084 = yes xjfs_seven = yes xjfs_open = yes any_neighboring_and_across_water_realm_owner = { xjmt_near_temple = yes } } }
+  custom_tooltip = xjys.0084.c_tt
+  hidden_effect = { xjys_do_0084_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0085 裂钵梵音｜专属｜15年
+xjys.0085 = {
+ type = character_event
+ title = xjys.0085.t
+ desc = xjys.0085.d
+ theme = martial
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0085 = yes }
+ immediate = { xjys_start_0085 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0085.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0085 = yes var:xj_mercy >= 12 } }
+  show_as_unavailable = { xjys_live_0085 = yes }
+  custom_tooltip = xjys.0085.a_tt
+  hidden_effect = { xjys_do_0085_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0085 = yes } text = xjys.0085.b }
+  name = { trigger = { NOT = { xjys_live_0085 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0085 = yes } custom_tooltip = xjys.0085.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0085_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0085.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0085 = yes scope:xjys_a = { gold >= 12 } } }
+  custom_tooltip = xjys.0085.c_tt
+  hidden_effect = { xjys_do_0085_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0086 双印寺田｜专属｜12年
+xjys.0086 = {
+ type = character_event
+ title = xjys.0086.t
+ desc = xjys.0086.d
+ theme = realm
+ override_background = { reference = xj_harvest }
+ trigger = { xjys_can_0086 = yes }
+ immediate = { xjys_start_0086 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0086.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0086 = yes } }
+  custom_tooltip = xjys.0086.a_tt
+  hidden_effect = { xjys_do_0086_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0086.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0086 = yes } }
+  custom_tooltip = xjys.0086.b_tt if = { limit = { xj_is_monk = yes } custom_tooltip = xjgd_kin }
+  hidden_effect = { xjys_do_0086_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0086 = yes } text = xjys.0086.c }
+  name = { trigger = { NOT = { xjys_live_0086 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0086 = yes } custom_tooltip = xjys.0086.c_tt if = { limit = { xj_is_monk = yes } custom_tooltip = xjgd_relieve } }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0086_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0087 陶瓮换血｜专属｜10年
+xjys.0087 = {
+ type = character_event
+ title = xjys.0087.t
+ desc = { first_valid = { triggered_desc = { trigger = { culture = culture:xjc_ridge } desc = xjys.0087.d_ridge } desc = xjys.0087.d } }
+ theme = war
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0087 = yes }
+ immediate = { xjys_start_0087 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0087.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0087 = yes any_prisoner = { xjys_captive = yes xjm_mortal = yes xj_rank = 0 xj_practices = no } } }
+  custom_tooltip = xjys.0087.a_tt
+  hidden_effect = { xjys_do_0087_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0087.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0087 = yes xjb_n_meat >= 2 } }
+  show_as_unavailable = { xjys_live_0087 = yes }
+  custom_tooltip = xjys.0087.b_tt
+  hidden_effect = { xjys_do_0087_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0087 = yes } text = xjys.0087.c }
+  name = { trigger = { NOT = { xjys_live_0087 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0087 = yes } custom_tooltip = xjys.0087.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0087_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0088 断崖末剑｜专属｜12年
+xjys.0088 = {
+ type = character_event
+ title = xjys.0088.t
+ desc = { first_valid = { triggered_desc = { trigger = { faith = faith:xj_line_wanyu } desc = xjys.0088.d_wanyu } desc = xjys.0088.d } }
+ theme = martial
+ override_background = { reference = xj_sword }
+ trigger = { xjys_can_0088 = yes }
+ immediate = { xjys_start_0088 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0088.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0088 = yes var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0088 = yes }
+  custom_tooltip = xjys.0088.a_tt
+  hidden_effect = { xjys_do_0088_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0088 = yes } text = xjys.0088.b }
+  name = { trigger = { NOT = { xjys_live_0088 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0088 = yes } custom_tooltip = xjys.0088.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0088_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0088.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0088 = yes xj_rank < 4 NOT = { has_character_flag = xjys_trace } } }
+  custom_tooltip = xjys.0088.c_tt
+  hidden_effect = { xjys_do_0088_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0089 丹香透墙｜专属｜12年
+xjys.0089 = {
+ type = character_event
+ title = xjys.0089.t
+ desc = xjys.0089.d
+ theme = intrigue
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0089 = yes }
+ immediate = { xjys_start_0089 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0089.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0089 = yes var:xj_rice >= 4 var:xj_drug >= 2 var:xj_power >= 2 has_character_modifier = xj_ward } }
+  custom_tooltip = xjys.0089.a_tt
+  hidden_effect = { xjys_do_0089_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0089 = yes var:xj_rice >= 4 var:xj_drug >= 2 } text = xjys.0089.b }
+  name = { trigger = { NOT = { xjys_live_0089 = yes var:xj_rice >= 4 var:xj_drug >= 2 } } text = xjys_changed }
+  if = { limit = { xjys_live_0089 = yes var:xj_rice >= 4 var:xj_drug >= 2 } custom_tooltip = xjys.0089.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0089_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0089.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0089 = yes var:xj_drug >= 1 } }
+  show_as_unavailable = { xjys_live_0089 = yes }
+  custom_tooltip = xjys.0089.c_tt
+  hidden_effect = { xjys_do_0089_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0090 墨点死门｜专属｜12年
+xjys.0090 = {
+ type = character_event
+ title = xjys.0090.t
+ desc = xjys.0090.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0090 = yes }
+ immediate = { xjys_start_0090 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = { trigger = { xjys_live_0090 = yes var:xj_leaf >= 1 } text = xjys.0090.a }
+  name = { trigger = { NOT = { xjys_live_0090 = yes var:xj_leaf >= 1 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 1 AND = { xjys_live_0090 = yes var:xj_leaf >= 1 } } } }
+  if = { limit = { xjys_live_0090 = yes var:xj_leaf >= 1 } custom_tooltip = xjys.0090.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0090_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0090 = yes var:xj_leaf >= 1 any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes OR = { has_relation_rival = root opinion = { target = root value <= -20 } } } } text = xjys.0090.b }
+  name = { trigger = { NOT = { xjys_live_0090 = yes var:xj_leaf >= 1 any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes OR = { has_relation_rival = root opinion = { target = root value <= -20 } } } } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 2 AND = { xjys_live_0090 = yes var:xj_leaf >= 1 any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes OR = { has_relation_rival = root opinion = { target = root value <= -20 } } } } } } }
+  if = { limit = { xjys_live_0090 = yes var:xj_leaf >= 1 any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes OR = { has_relation_rival = root opinion = { target = root value <= -20 } } } } custom_tooltip = xjys.0090.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0090_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0090 = yes var:xj_leaf >= 1 } text = xjys.0090.c }
+  name = { trigger = { NOT = { xjys_live_0090 = yes var:xj_leaf >= 1 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 3 AND = { xjys_live_0090 = yes var:xj_leaf >= 1 } } } }
+  if = { limit = { xjys_live_0090 = yes var:xj_leaf >= 1 } custom_tooltip = xjys.0090.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0090_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0091 仙城云泥｜紫府｜12年
+xjys.0091 = {
+ type = character_event
+ title = xjys.0091.t
+ desc = xjys.0091.d
+ theme = realm
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0091 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.6 OR = { culture = culture:xjc_north culture = culture:xjc_shu } }
+ }
+ immediate = { xjys_start_0091 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = { trigger = { xjys_live_0091 = yes gold >= 5 } text = xjys.0091.a }
+  name = { trigger = { NOT = { xjys_live_0091 = yes gold >= 5 } } text = xjys_changed }
+  if = { limit = { xjys_live_0091 = yes gold >= 5 } custom_tooltip = xjys.0091.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0091_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0091.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0091 = yes gold >= 15 } }
+  show_as_unavailable = { xjys_live_0091 = yes }
+  custom_tooltip = xjys.0091.b_tt
+  hidden_effect = { xjys_do_0091_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0091.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0091 = yes xjb_n_bits >= 1 } }
+  show_as_unavailable = { xjys_live_0091 = yes }
+  custom_tooltip = xjys.0091.c_tt
+  hidden_effect = { xjys_do_0091_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0092 借鼎装人｜紫府｜一生一次
+xjys.0092 = {
+ type = character_event
+ title = xjys.0092.t
+ desc = xjys.0092.d
+ theme = martial
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0092 = yes }
+ immediate = { xjys_start_0092 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0092.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0092 = yes var:xj_power >= 1 } }
+  show_as_unavailable = { xjys_live_0092 = yes }
+  custom_tooltip = xjys.0092.a_tt
+  hidden_effect = { xjys_do_0092_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0092.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0092 = yes } }
+  custom_tooltip = xjys.0092.b_tt
+  hidden_effect = { xjys_do_0092_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0092 = yes } text = xjys.0092.c }
+  name = { trigger = { NOT = { xjys_live_0092 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0092 = yes } custom_tooltip = xjys.0092.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0092_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0093 双席问姓｜紫府｜一生一次
+xjys.0093 = {
+ type = character_event
+ title = xjys.0093.t
+ desc = xjys.0093.d
+ theme = realm
+ override_background = { reference = xj_sky }
+ trigger = { xjys_can_0093 = yes }
+ immediate = { xjys_start_0093 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0093.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0093 = yes } }
+  custom_tooltip = xjys.0093.a_tt
+  hidden_effect = { xjys_do_0093_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0093.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0093 = yes } }
+  custom_tooltip = xjys.0093.b_tt
+  hidden_effect = { xjys_do_0093_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0093 = yes } text = xjys.0093.c }
+  name = { trigger = { NOT = { xjys_live_0093 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0093 = yes } custom_tooltip = xjys.0093.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0093_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0094 血蚀残印｜紫府｜12年
+xjys.0094 = {
+ type = character_event
+ title = xjys.0094.t
+ desc = xjys.0094.d
+ theme = war
+ override_background = { reference = xj_sword }
+ trigger = { xjys_can_0094 = yes }
+ immediate = { xjys_start_0094 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0094.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0094 = yes var:xj_power >= 4 xjb_n_rare >= 1 } }
+  show_as_unavailable = { xjys_live_0094 = yes }
+  custom_tooltip = xjys.0094.a_tt
+  hidden_effect = { xjys_do_0094_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0094.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0094 = yes var:xj_power >= 2 } }
+  show_as_unavailable = { xjys_live_0094 = yes }
+  custom_tooltip = xjys.0094.b_tt
+  hidden_effect = { xjys_do_0094_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0094 = yes } text = xjys.0094.c }
+  name = { trigger = { NOT = { xjys_live_0094 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0094 = yes } custom_tooltip = xjys.0094.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0094_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0095 空门寄谱｜紫府｜一生一次
+xjys.0095 = {
+ type = character_event
+ title = xjys.0095.t
+ desc = xjys.0095.d
+ theme = war
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0095 = yes }
+ immediate = { xjys_start_0095 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0095.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0095 = yes var:xj_tuition >= 2 var:xj_leaf >= 2 } }
+  show_as_unavailable = { xjys_live_0095 = yes }
+  custom_tooltip = xjys.0095.a_tt
+  hidden_effect = { xjys_do_0095_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0095 = yes } text = xjys.0095.b }
+  name = { trigger = { NOT = { xjys_live_0095 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0095 = yes } custom_tooltip = xjys.0095.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0095_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0095.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0095 = yes NOT = { xj_has_purple = yes } } }
+  show_as_unavailable = { xjys_live_0095 = yes }
+  custom_tooltip = xjys.0095.c_tt
+  hidden_effect = { xjys_do_0095_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0096 捋袖示创｜紫府｜12年
+xjys.0096 = {
+ type = character_event
+ title = xjys.0096.t
+ desc = xjys.0096.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0096 = yes }
+ immediate = { xjys_start_0096 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0096.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0096 = yes } }
+  custom_tooltip = xjys.0096.a_tt
+  hidden_effect = { xjys_do_0096_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0096 = yes } text = xjys.0096.b }
+  name = { trigger = { NOT = { xjys_live_0096 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0096 = yes } custom_tooltip = xjys.0096.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0096_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0096.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0096 = yes can_add_hook = { type = favor_hook target = scope:xjys_a } } }
+  custom_tooltip = xjys.0096.c_tt
+  hidden_effect = { xjys_do_0096_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0097 一线十旗｜紫府｜12年
+xjys.0097 = {
+ type = character_event
+ title = xjys.0097.t
+ desc = xjys.0097.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0097 = yes }
+ immediate = { xjys_start_0097 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0097.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0097 = yes } }
+  custom_tooltip = xjys.0097.a_tt
+  hidden_effect = { xjys_do_0097_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0097.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0097 = yes gold >= 18 } }
+  show_as_unavailable = { xjys_live_0097 = yes }
+  custom_tooltip = xjys.0097.b_tt
+  hidden_effect = { xjys_do_0097_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0097 = yes } text = xjys.0097.c }
+  name = { trigger = { NOT = { xjys_live_0097 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0097 = yes } custom_tooltip = xjys.0097.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0097_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0098 紫炁赎关｜紫府｜一生一次
+xjys.0098 = {
+ type = character_event
+ title = xjys.0098.t
+ desc = xjys.0098.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0098 = yes }
+ immediate = { xjys_start_0098 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0098.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0098 = yes any_character_war = { primary_attacker = root primary_defender = scope:xjys_a } } }
+  custom_tooltip = xjys.0098.a_tt
+  hidden_effect = { xjys_do_0098_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0098.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0098 = yes any_character_war = { primary_attacker = root primary_defender = scope:xjys_a } } }
+  custom_tooltip = xjys.0098.b_tt
+  hidden_effect = { xjys_do_0098_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0098 = yes var:xj_rice >= 8 } text = xjys.0098.c }
+  name = { trigger = { NOT = { xjys_live_0098 = yes var:xj_rice >= 8 } } text = xjys_changed }
+  if = { limit = { xjys_live_0098 = yes var:xj_rice >= 8 } custom_tooltip = xjys.0098.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0098_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0099 太虚第三手｜紫府｜12年
+xjys.0099 = {
+ type = character_event
+ title = xjys.0099.t
+ desc = xjys.0099.d
+ theme = war
+ override_background = { reference = xj_sky }
+ trigger = { xjys_can_0099 = yes }
+ immediate = { xjys_start_0099 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0099.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0099 = yes var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0099 = yes }
+  custom_tooltip = xjys.0099.a_tt
+  hidden_effect = { xjys_do_0099_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0099.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0099 = yes } }
+  custom_tooltip = xjys.0099.b_tt
+  hidden_effect = { xjys_do_0099_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0099 = yes } text = xjys.0099.c }
+  name = { trigger = { NOT = { xjys_live_0099 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0099 = yes } custom_tooltip = xjys.0099.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0099_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0100 空圈指天｜紫府｜一生一次
+xjys.0100 = {
+ type = character_event
+ title = xjys.0100.t
+ desc = xjys.0100.d
+ theme = learning
+ override_background = { reference = xj_sky }
+ trigger = { xjys_can_0100 = yes }
+ immediate = { xjys_start_0100 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0100.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0100 = yes gold >= 12 } }
+  show_as_unavailable = { xjys_live_0100 = yes }
+  custom_tooltip = xjys.0100.a_tt
+  hidden_effect = { xjys_do_0100_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0100 = yes } text = xjys.0100.b }
+  name = { trigger = { NOT = { xjys_live_0100 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0100 = yes } custom_tooltip = xjys.0100.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0100_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0100.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0100 = yes var:xj_tuition >= 1 } }
+  show_as_unavailable = { xjys_live_0100 = yes }
+  custom_tooltip = xjys.0100.c_tt
+  hidden_effect = { xjys_do_0100_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0101 折返卖主｜紫府｜一生一次
+xjys.0101 = {
+ type = character_event
+ title = xjys.0101.t
+ desc = xjys.0101.d
+ theme = intrigue
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0101 = yes }
+ immediate = { xjys_start_0101 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0101.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0101 = yes xjb_n_rare >= 1 } }
+  show_as_unavailable = { xjys_live_0101 = yes }
+  custom_tooltip = xjys.0101.a_tt
+  hidden_effect = { xjys_do_0101_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0101.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0101 = yes } }
+  custom_tooltip = xjys.0101.b_tt
+  hidden_effect = { xjys_do_0101_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0101 = yes } text = xjys.0101.c }
+  name = { trigger = { NOT = { xjys_live_0101 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0101 = yes } custom_tooltip = xjys.0101.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0101_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0102 借镜难还｜紫府｜一生一次
+xjys.0102 = {
+ type = character_event
+ title = xjys.0102.t
+ desc = xjys.0102.d
+ theme = war
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0102 = yes }
+ immediate = { xjys_start_0102 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0102.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0102 = yes NOT = { xj_has_mirror = yes } } }
+  show_as_unavailable = { xjys_live_0102 = yes }
+  custom_tooltip = xjys.0102.a_tt
+  hidden_effect = { xjys_do_0102_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0102 = yes } text = xjys.0102.b }
+  name = { trigger = { NOT = { xjys_live_0102 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0102 = yes } custom_tooltip = xjys.0102.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0102_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0102.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0102 = yes scope:xjys_a = { gold >= 24 } } }
+  custom_tooltip = xjys.0102.c_tt
+  hidden_effect = { xjys_do_0102_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0103 紫炁保颜｜紫府｜一生一次
+xjys.0103 = {
+ type = character_event
+ title = xjys.0103.t
+ desc = xjys.0103.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0103 = yes }
+ immediate = { xjys_start_0103 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0103.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0103 = yes } }
+  custom_tooltip = xjys.0103.a_tt
+  custom_tooltip = xjys_city_peace
+  hidden_effect = { xjys_do_0103_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0103.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0103 = yes } }
+  custom_tooltip = xjys.0103.b_tt
+  hidden_effect = { xjys_do_0103_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0103 = yes } text = xjys.0103.c }
+  name = { trigger = { NOT = { xjys_live_0103 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0103 = yes } custom_tooltip = xjys.0103.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0103_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0104 古画望门｜紫府｜15年
+xjys.0104 = {
+ type = character_event
+ title = xjys.0104.t
+ desc = xjys.0104.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0104 = yes }
+ weight_multiplier = {
+  base = 1
+  modifier = { factor = 1.5 OR = { culture = culture:xjc_shu culture = culture:xjc_north } }
+ }
+ immediate = { xjys_start_0104 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0104.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0104 = yes var:xj_drug >= 1 var:xj_rice >= 4 } }
+  show_as_unavailable = { xjys_live_0104 = yes }
+  custom_tooltip = xjys.0104.a_tt
+  hidden_effect = { xjys_do_0104_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0104.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0104 = yes } }
+  custom_tooltip = xjys.0104.b_tt
+  hidden_effect = { xjys_do_0104_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0104 = yes } text = xjys.0104.c }
+  name = { trigger = { NOT = { xjys_live_0104 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0104 = yes } custom_tooltip = xjys.0104.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0104_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0105 旧梁残符｜紫府｜12年
+xjys.0105 = {
+ type = character_event
+ title = xjys.0105.t
+ desc = xjys.0105.d
+ theme = learning
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0105 = yes }
+ immediate = { xjys_start_0105 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = { trigger = { xjys_live_0105 = yes NOT = { has_character_modifier = xj_guarded } scope:xjys_a = { can_add_hook = { type = favor_hook target = root } } } text = xjys.0105.a }
+  name = { trigger = { NOT = { xjys_live_0105 = yes NOT = { has_character_modifier = xj_guarded } scope:xjys_a = { can_add_hook = { type = favor_hook target = root } } } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 1 AND = { xjys_live_0105 = yes NOT = { has_character_modifier = xj_guarded } scope:xjys_a = { can_add_hook = { type = favor_hook target = root } } } } } }
+  if = { limit = { xjys_live_0105 = yes NOT = { has_character_modifier = xj_guarded } scope:xjys_a = { can_add_hook = { type = favor_hook target = root } } } custom_tooltip = xjys.0105.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0105_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0105 = yes gold >= 5 } text = xjys.0105.b }
+  name = { trigger = { NOT = { xjys_live_0105 = yes gold >= 5 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 2 AND = { xjys_live_0105 = yes gold >= 5 } } } }
+  if = { limit = { xjys_live_0105 = yes gold >= 5 } custom_tooltip = xjys.0105.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0105_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0105 = yes var:xj_power >= 1 } text = xjys.0105.c }
+  name = { trigger = { NOT = { xjys_live_0105 = yes var:xj_power >= 1 } } text = xjys_changed }
+  trigger = { custom_tooltip = { text = xjys_check OR = { scope:xjys_choice ?= 3 AND = { xjys_live_0105 = yes var:xj_power >= 1 } } } }
+  if = { limit = { xjys_live_0105 = yes var:xj_power >= 1 } custom_tooltip = xjys.0105.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0105_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0106 破鼎索赔｜紫府｜一生一次
+xjys.0106 = {
+ type = character_event
+ title = xjys.0106.t
+ desc = xjys.0106.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0106 = yes }
+ immediate = { xjys_start_0106 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0106.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0106 = yes gold >= 15 } }
+  show_as_unavailable = { xjys_live_0106 = yes }
+  custom_tooltip = xjys.0106.a_tt
+  hidden_effect = { xjys_do_0106_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0106 = yes } text = xjys.0106.b }
+  name = { trigger = { NOT = { xjys_live_0106 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0106 = yes } custom_tooltip = xjys.0106.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0106_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0106.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0106 = yes can_add_hook = { type = favor_hook target = scope:xjys_a } } }
+  custom_tooltip = xjys.0106.c_tt
+  hidden_effect = { xjys_do_0106_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0107 阵底劫坛｜紫府｜一生一次
+xjys.0107 = {
+ type = character_event
+ title = xjys.0107.t
+ desc = xjys.0107.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0107 = yes }
+ immediate = { xjys_start_0107 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0107.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0107 = yes } }
+  custom_tooltip = xjys.0107.a_tt
+  hidden_effect = { xjys_do_0107_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0107.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0107 = yes var:xj_rice >= 8 var:xj_power >= 4 } }
+  show_as_unavailable = { xjys_live_0107 = yes }
+  custom_tooltip = xjys.0107.b_tt
+  hidden_effect = { xjys_do_0107_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0107 = yes } text = xjys.0107.c }
+  name = { trigger = { NOT = { xjys_live_0107 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0107 = yes } custom_tooltip = xjys.0107.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0107_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0108 半纸降书｜紫府｜一生一次
+xjys.0108 = {
+ type = character_event
+ title = xjys.0108.t
+ desc = xjys.0108.d
+ theme = realm
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0108 = yes }
+ immediate = { xjys_start_0108 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0108.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0108 = yes gold >= 24 } }
+  show_as_unavailable = { xjys_live_0108 = yes }
+  custom_tooltip = xjys.0108.a_tt
+  hidden_effect = { xjys_do_0108_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0108.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0108 = yes } }
+  custom_tooltip = xjys.0108.b_tt
+  hidden_effect = { xjys_do_0108_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0108 = yes } text = xjys.0108.c }
+  name = { trigger = { NOT = { xjys_live_0108 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0108 = yes } custom_tooltip = xjys.0108.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0108_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0109 无山可砸｜紫府｜一生一次
+xjys.0109 = {
+ type = character_event
+ title = xjys.0109.t
+ desc = xjys.0109.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0109 = yes }
+ immediate = { xjys_start_0109 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0109.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0109 = yes gold >= 15 } }
+  show_as_unavailable = { xjys_live_0109 = yes }
+  custom_tooltip = xjys.0109.a_tt
+  hidden_effect = { xjys_do_0109_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0109.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0109 = yes var:xj_tuition >= 2 } }
+  show_as_unavailable = { xjys_live_0109 = yes }
+  custom_tooltip = xjys.0109.b_tt
+  hidden_effect = { xjys_do_0109_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0109 = yes } text = xjys.0109.c }
+  name = { trigger = { NOT = { xjys_live_0109 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0109 = yes } custom_tooltip = xjys.0109.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0109_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0110 轻描灭顶｜紫府｜一生一次
+xjys.0110 = {
+ type = character_event
+ title = xjys.0110.t
+ desc = xjys.0110.d
+ theme = dynasty
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0110 = yes }
+ immediate = { xjys_start_0110 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0110.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0110 = yes } }
+  custom_tooltip = xjys.0110.a_tt
+  hidden_effect = { xjys_do_0110_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0110.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0110 = yes } }
+  custom_tooltip = xjys.0110.b_tt
+  hidden_effect = { xjys_do_0110_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0110 = yes } text = xjys.0110.c }
+  name = { trigger = { NOT = { xjys_live_0110 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0110 = yes } custom_tooltip = xjys.0110.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0110_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0111 落柩辨契｜紫府｜15年
+xjys.0111 = {
+ type = character_event
+ title = xjys.0111.t
+ desc = xjys.0111.d
+ theme = dynasty
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0111 = yes }
+ immediate = { xjys_start_0111 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0111.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0111 = yes } }
+  custom_tooltip = xjys.0111.a_tt
+  hidden_effect = { xjys_do_0111_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0111 = yes } text = xjys.0111.b }
+  name = { trigger = { NOT = { xjys_live_0111 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0111 = yes } custom_tooltip = xjys.0111.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0111_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0111.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0111 = yes gold >= 5 } }
+  show_as_unavailable = { xjys_live_0111 = yes }
+  custom_tooltip = xjys.0111.c_tt
+  hidden_effect = { xjys_do_0111_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0112 残斧嵌铜｜紫府｜10年
+xjys.0112 = {
+ type = character_event
+ title = xjys.0112.t
+ desc = xjys.0112.d
+ theme = war
+ override_background = { reference = xj_field }
+ trigger = { xjys_can_0112 = yes }
+ immediate = { xjys_start_0112 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0112.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0112 = yes } }
+  custom_tooltip = xjys.0112.a_tt
+  hidden_effect = { xjys_do_0112_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0112.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0112 = yes } }
+  custom_tooltip = xjys.0112.b_tt
+  hidden_effect = { xjys_do_0112_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0112 = yes } text = xjys.0112.c }
+  name = { trigger = { NOT = { xjys_live_0112 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0112 = yes } custom_tooltip = xjys.0112.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0112_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0113 洞天三问｜金丹｜一生一次
+xjys.0113 = {
+ type = character_event
+ title = xjys.0113.t
+ desc = xjys.0113.d
+ theme = intrigue
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0113 = yes }
+ immediate = { xjys_start_0113 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0113.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0113 = yes } }
+  custom_tooltip = xjys.0113.a_tt
+  hidden_effect = { xjys_do_0113_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0113.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0113 = yes } }
+  custom_tooltip = xjys.0113.b_tt
+  hidden_effect = { xjys_do_0113_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0113 = yes } text = xjys.0113.c }
+  name = { trigger = { NOT = { xjys_live_0113 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0113 = yes } custom_tooltip = xjys.0113.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0113_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0114 负螭古碑｜金丹｜一生一次
+xjys.0114 = {
+ type = character_event
+ title = xjys.0114.t
+ desc = xjys.0114.d
+ theme = learning
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0114 = yes }
+ immediate = { xjys_start_0114 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0114.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0114 = yes var:xj_tuition >= 1 } }
+  show_as_unavailable = { xjys_live_0114 = yes }
+  custom_tooltip = xjys.0114.a_tt
+  hidden_effect = { xjys_do_0114_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0114.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0114 = yes } }
+  custom_tooltip = xjys.0114.b_tt
+  hidden_effect = { xjys_do_0114_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0114 = yes } text = xjys.0114.c }
+  name = { trigger = { NOT = { xjys_live_0114 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0114 = yes } custom_tooltip = xjys.0114.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0114_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0115 幻立妙土｜金丹｜15年
+xjys.0115 = {
+ type = character_event
+ title = xjys.0115.t
+ desc = xjys.0115.d
+ theme = intrigue
+ override_background = { reference = xj_sky }
+ trigger = { xjys_can_0115 = yes }
+ immediate = { xjys_start_0115 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0115.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0115 = yes piety >= 80 var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0115 = yes }
+  custom_tooltip = xjys.0115.a_tt
+  hidden_effect = { xjys_do_0115_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0115.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0115 = yes var:xj_power >= 1 } }
+  show_as_unavailable = { xjys_live_0115 = yes }
+  custom_tooltip = xjys.0115.b_tt
+  hidden_effect = { xjys_do_0115_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0115 = yes } text = xjys.0115.c }
+  name = { trigger = { NOT = { xjys_live_0115 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0115 = yes } custom_tooltip = xjys.0115.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0115_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0116 证闰朱圈｜金丹｜15年
+xjys.0116 = {
+ type = character_event
+ title = xjys.0116.t
+ desc = xjys.0116.d
+ theme = learning
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0116 = yes }
+ immediate = { xjys_start_0116 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0116.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0116 = yes var:xj_tuition >= 2 } }
+  show_as_unavailable = { xjys_live_0116 = yes }
+  custom_tooltip = xjys.0116.a_tt
+  hidden_effect = { xjys_do_0116_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0116 = yes } text = xjys.0116.b }
+  name = { trigger = { NOT = { xjys_live_0116 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0116 = yes } custom_tooltip = xjys.0116.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0116_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0116.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0116 = yes var:xj_witness >= 1 } }
+  show_as_unavailable = { xjys_live_0116 = yes }
+  custom_tooltip = xjys.0116.c_tt
+  hidden_effect = { xjys_do_0116_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0117 残魂乞礼｜金丹｜12年
+xjys.0117 = {
+ type = character_event
+ title = xjys.0117.t
+ desc = xjys.0117.d
+ theme = realm
+ override_background = { reference = xj_river }
+ trigger = { xjys_can_0117 = yes }
+ immediate = { xjys_start_0117 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0117.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0117 = yes var:xj_power >= 2 } }
+  show_as_unavailable = { xjys_live_0117 = yes }
+  custom_tooltip = xjys.0117.a_tt
+  hidden_effect = { xjys_do_0117_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0117.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0117 = yes } }
+  custom_tooltip = xjys.0117.b_tt
+  hidden_effect = { xjys_do_0117_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0117 = yes } text = xjys.0117.c }
+  name = { trigger = { NOT = { xjys_live_0117 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0117 = yes } custom_tooltip = xjys.0117.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0117_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0118 残甲犹锋｜金丹｜一生一次
+xjys.0118 = {
+ type = character_event
+ title = xjys.0118.t
+ desc = xjys.0118.d
+ theme = martial
+ override_background = { reference = xj_vigil }
+ trigger = { xjys_can_0118 = yes }
+ immediate = { xjys_start_0118 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0118.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0118 = yes piety >= 120 var:xj_power >= 4 dynasty = { any_dynasty_member = { is_alive = yes is_ruler = yes is_landed = yes xj_upper_body = no exists = capital_county } } } }
+  custom_tooltip = xjys.0118.a_tt
+  hidden_effect = { xjys_do_0118_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0118 = yes } text = xjys.0118.b }
+  name = { trigger = { NOT = { xjys_live_0118 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0118 = yes } custom_tooltip = xjys.0118.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0118_b = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0119 天素落子｜金丹｜一生一次
+xjys.0119 = {
+ type = character_event
+ title = xjys.0119.t
+ desc = xjys.0119.d
+ theme = intrigue
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0119 = yes }
+ immediate = { xjys_start_0119 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0119.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0119 = yes var:xj_tuition >= 1 } }
+  show_as_unavailable = { xjys_live_0119 = yes }
+  custom_tooltip = xjys.0119.a_tt
+  hidden_effect = { xjys_do_0119_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0119.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0119 = yes var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0119 = yes }
+  custom_tooltip = xjys.0119.b_tt
+  hidden_effect = { xjys_do_0119_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0119 = yes } text = xjys.0119.c }
+  name = { trigger = { NOT = { xjys_live_0119 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0119 = yes } custom_tooltip = xjys.0119.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0119_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0120 金帖拜山｜金丹｜12年
+xjys.0120 = {
+ type = character_event
+ title = xjys.0120.t
+ desc = xjys.0120.d
+ theme = realm
+ override_background = { reference = xj_sky }
+ trigger = { xjys_can_0120 = yes }
+ immediate = { xjys_start_0120 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = { trigger = { xjys_live_0120 = yes } text = xjys.0120.a }
+  name = { trigger = { NOT = { xjys_live_0120 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0120 = yes } custom_tooltip = xjys.0120.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0120_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0120.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0120 = yes var:xj_power >= 1 } }
+  show_as_unavailable = { xjys_live_0120 = yes }
+  custom_tooltip = xjys.0120.b_tt
+  hidden_effect = { xjys_do_0120_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0120.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0120 = yes var:xj_tuition >= 2 } }
+  show_as_unavailable = { xjys_live_0120 = yes }
+  custom_tooltip = xjys.0120.c_tt
+  hidden_effect = { xjys_do_0120_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0121 太阴压匣｜金丹｜一生一次
+xjys.0121 = {
+ type = character_event
+ title = xjys.0121.t
+ desc = xjys.0121.d
+ theme = learning
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0121 = yes }
+ immediate = { xjys_start_0121 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = { trigger = { xjys_live_0121 = yes } text = xjys.0121.a }
+  name = { trigger = { NOT = { xjys_live_0121 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0121 = yes } custom_tooltip = xjys.0121.a_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0121_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0121.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0121 = yes var:xj_power >= 3 xj_has_purple = yes scope:xjys_a = { NOT = { xj_has_purple = yes } } } }
+  custom_tooltip = xjys.0121.b_tt
+  hidden_effect = { xjys_do_0121_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0121.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0121 = yes var:xj_tuition >= 1 } }
+  show_as_unavailable = { xjys_live_0121 = yes }
+  custom_tooltip = xjys.0121.c_tt
+  hidden_effect = { xjys_do_0121_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0122 名宿敲打｜金丹｜10年
+xjys.0122 = {
+ type = character_event
+ title = xjys.0122.t
+ desc = xjys.0122.d
+ theme = realm
+ override_background = { reference = xj_study }
+ trigger = { xjys_can_0122 = yes }
+ immediate = { xjys_start_0122 = yes }
+ left_portrait = { character = scope:xjys_a }
+ option = {
+  name = xjys.0122.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0122 = yes } }
+  custom_tooltip = xjys.0122.a_tt
+  hidden_effect = { xjys_do_0122_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0122 = yes } text = xjys.0122.b }
+  name = { trigger = { NOT = { xjys_live_0122 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0122 = yes } custom_tooltip = xjys.0122.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0122_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0122.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0122 = yes var:xj_drug >= 3 var:xj_tuition >= 2 } }
+  show_as_unavailable = { xjys_live_0122 = yes }
+  custom_tooltip = xjys.0122.c_tt
+  hidden_effect = { xjys_do_0122_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0123 轮回寄语｜金丹｜一生一次
+xjys.0123 = {
+ type = character_event
+ title = xjys.0123.t
+ desc = xjys.0123.d
+ theme = dynasty
+ override_background = { reference = xj_sky }
+ trigger = { xjys_can_0123 = yes }
+ immediate = { xjys_start_0123 = yes }
+ left_portrait = { character = scope:xjys_a }
+ right_portrait = { character = scope:xjys_b }
+ option = {
+  name = xjys.0123.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0123 = yes piety >= 160 var:xj_power >= 6 } }
+  show_as_unavailable = { xjys_live_0123 = yes }
+  custom_tooltip = xjys.0123.a_tt
+  hidden_effect = { xjys_do_0123_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0123.b
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0123 = yes } }
+  custom_tooltip = xjys.0123.b_tt
+  hidden_effect = { xjys_do_0123_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0123 = yes } text = xjys.0123.c }
+  name = { trigger = { NOT = { xjys_live_0123 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0123 = yes } custom_tooltip = xjys.0123.c_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0123_c = yes }
+  ai_chance = { base = 35 }
+ }
+}
+
+# 0124 正始残棋｜金丹｜一生一次
+xjys.0124 = {
+ type = character_event
+ title = xjys.0124.t
+ desc = xjys.0124.d
+ theme = learning
+ override_background = { reference = xj_mirror }
+ trigger = { xjys_can_0124 = yes }
+ immediate = { xjys_start_0124 = yes }
+ left_portrait = { character = root }
+ option = {
+  name = xjys.0124.a
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0124 = yes var:xj_power >= 3 } }
+  show_as_unavailable = { xjys_live_0124 = yes }
+  custom_tooltip = xjys.0124.a_tt
+  hidden_effect = { xjys_do_0124_a = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = { trigger = { xjys_live_0124 = yes } text = xjys.0124.b }
+  name = { trigger = { NOT = { xjys_live_0124 = yes } } text = xjys_changed }
+  if = { limit = { xjys_live_0124 = yes } custom_tooltip = xjys.0124.b_tt }
+  else = { custom_tooltip = xjys_changed_tt }
+  hidden_effect = { xjys_do_0124_b = yes }
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjys.0124.c
+  trigger = { custom_tooltip = { text = xjys_check xjys_live_0124 = yes var:xj_tuition >= 1 } }
+  show_as_unavailable = { xjys_live_0124 = yes }
+  custom_tooltip = xjys.0124.c_tt
+  hidden_effect = { xjys_do_0124_c = yes }
+  ai_chance = { base = 35 }
+ }
+}

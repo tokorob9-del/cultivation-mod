@@ -1,0 +1,926 @@
+﻿namespace = xjcaves
+
+xjcaves.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.0001.t
+ desc = xjcaves.0001.d
+ option = {
+  name = xjcaves.0001.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0010 }  } 
+ }
+ option = {
+  name = xjcaves.0001.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0011 }  } 
+ }
+ option = {
+  name = xjcaves.0001.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0012 }  } 
+ }
+ option = {
+  name = xjcaves.0001.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0013 }  } 
+ }
+ option = {
+  name = xjcaves.0001.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.0001.opt_6
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0001 }  } 
+ }
+ option = {
+  name = xjcaves.0001.opt_7
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.0010 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.0010.t
+ desc = xjcaves.0010.d
+ option = {
+  name = xjcaves.0010.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1608 }  } 
+ }
+ option = {
+  name = xjcaves.0010.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1602 }  } 
+ }
+ option = {
+  name = xjcaves.0010.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1601 }  } 
+ }
+ option = {
+  name = xjcaves.0010.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1613 }  } 
+ }
+ option = {
+  name = xjcaves.0010.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0001 }  } 
+ }
+ option = {
+  name = xjcaves.0010.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1708 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjcaves.1708.t
+ desc = xjcaves.1708.d
+ option = {
+  name = xjcaves.1708.opt_1
+  trigger = { xj_hear_1608 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1608 = yes  } custom_tooltip = xj_heard_1608_hint 
+ }
+ option = {
+  name = xjcaves.1708.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1608 }  } 
+ }
+}
+
+xjcaves.1608 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjcaves.1608.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1608 character:xj_1608 = { is_alive = yes has_title = title:e_xj_run_dawn } } } desc = xjcaves.1608.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1608 character:xj_1608 = { is_alive = yes has_title = title:e_xj_run_dawn } character:xj_1608 = { xj_open_sky = yes } } } desc = xjcaves.1608.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1608 } desc = xjcaves.1608.d_2 }
+  desc = xjcaves.1608.d_3
+ } }
+ left_portrait = { character = character:xj_1608 }
+ option = {
+  name = xjcaves.1608.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1608 character:xj_1608 = { is_alive = yes has_title = title:e_xj_run_dawn } character:xj_1608 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1708 } 
+ }
+ option = {
+  name = xjcaves.1608.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1609 }  } 
+ }
+ option = {
+  name = xjcaves.1608.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0010 }  } 
+ }
+ option = {
+  name = xjcaves.1608.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1608.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1702 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjcaves.1702.t
+ desc = xjcaves.1702.d
+ option = {
+  name = xjcaves.1702.opt_1
+  trigger = { xj_hear_1602 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1602 = yes  } custom_tooltip = xj_heard_1602_hint 
+ }
+ option = {
+  name = xjcaves.1702.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1602 }  } 
+ }
+}
+
+xjcaves.1602 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjcaves.1602.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1602 character:xj_1602 = { is_alive = yes has_title = title:e_xj_guo_merge } } } desc = xjcaves.1602.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1602 character:xj_1602 = { is_alive = yes has_title = title:e_xj_guo_merge } character:xj_1602 = { xj_open_sky = yes } } } desc = xjcaves.1602.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1602 } desc = xjcaves.1602.d_2 }
+  desc = xjcaves.1602.d_3
+ } }
+ left_portrait = { character = character:xj_1602 }
+ option = {
+  name = xjcaves.1602.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1602 character:xj_1602 = { is_alive = yes has_title = title:e_xj_guo_merge } character:xj_1602 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1702 } 
+ }
+ option = {
+  name = xjcaves.1602.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1603 }  } 
+ }
+ option = {
+  name = xjcaves.1602.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0010 }  } 
+ }
+ option = {
+  name = xjcaves.1602.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1602.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1701 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjcaves.1701.t
+ desc = xjcaves.1701.d
+ option = {
+  name = xjcaves.1701.opt_1
+  trigger = { xj_hear_1601 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1601 = yes  } custom_tooltip = xj_heard_1601_hint 
+ }
+ option = {
+  name = xjcaves.1701.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1601 }  } 
+ }
+}
+
+xjcaves.1601 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjcaves.1601.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1601 character:xj_1601 = { is_alive = yes has_title = title:e_xj_guo_hidden } } } desc = xjcaves.1601.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1601 character:xj_1601 = { is_alive = yes has_title = title:e_xj_guo_hidden } character:xj_1601 = { xj_open_sky = yes } } } desc = xjcaves.1601.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1601 } desc = xjcaves.1601.d_2 }
+  desc = xjcaves.1601.d_3
+ } }
+ left_portrait = { character = character:xj_1601 }
+ option = {
+  name = xjcaves.1601.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1601 character:xj_1601 = { is_alive = yes has_title = title:e_xj_guo_hidden } character:xj_1601 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1701 } 
+ }
+ option = {
+  name = xjcaves.1601.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1602 }  } 
+ }
+ option = {
+  name = xjcaves.1601.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0010 }  } 
+ }
+ option = {
+  name = xjcaves.1601.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1601.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1613 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjcaves.1613.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1613 character:xj_1613 = { is_alive = yes has_title = title:e_xj_run_waterkan } } } desc = xjcaves.1613.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1613 character:xj_1613 = { is_alive = yes has_title = title:e_xj_run_waterkan } character:xj_1613 = { xj_open_sky = yes } } } desc = xjcaves.1613.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1613 } desc = xjcaves.1613.d_2 }
+  desc = xjcaves.1613.d_3
+ } }
+ left_portrait = { character = character:xj_1613 }
+ option = {
+  name = xjcaves.1613.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1614 }  } 
+ }
+ option = {
+  name = xjcaves.1613.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0010 }  } 
+ }
+ option = {
+  name = xjcaves.1613.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1613.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.0011 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.0011.t
+ desc = xjcaves.0011.d
+ option = {
+  name = xjcaves.0011.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1609 }  } 
+ }
+ option = {
+  name = xjcaves.0011.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1610 }  } 
+ }
+ option = {
+  name = xjcaves.0011.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1607 }  } 
+ }
+ option = {
+  name = xjcaves.0011.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1614 }  } 
+ }
+ option = {
+  name = xjcaves.0011.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0001 }  } 
+ }
+ option = {
+  name = xjcaves.0011.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1709 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjcaves.1709.t
+ desc = xjcaves.1709.d
+ option = {
+  name = xjcaves.1709.opt_1
+  trigger = { xj_hear_1609 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1609 = yes  } custom_tooltip = xj_heard_1609_hint 
+ }
+ option = {
+  name = xjcaves.1709.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1609 }  } 
+ }
+}
+
+xjcaves.1609 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjcaves.1609.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1609 character:xj_1609 = { is_alive = yes has_title = title:e_xj_cave_beiyao } } } desc = xjcaves.1609.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1609 character:xj_1609 = { is_alive = yes has_title = title:e_xj_cave_beiyao } character:xj_1609 = { xj_open_sky = yes } } } desc = xjcaves.1609.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1609 } desc = xjcaves.1609.d_2 }
+  desc = xjcaves.1609.d_3
+ } }
+ left_portrait = { character = character:xj_1609 }
+ option = {
+  name = xjcaves.1609.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1609 character:xj_1609 = { is_alive = yes has_title = title:e_xj_cave_beiyao } character:xj_1609 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1709 } 
+ }
+ option = {
+  name = xjcaves.1609.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1610 }  } 
+ }
+ option = {
+  name = xjcaves.1609.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0011 }  } 
+ }
+ option = {
+  name = xjcaves.1609.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1609.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1610 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sword }
+ title = xjcaves.1610.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1610 character:xj_1610 = { is_alive = yes has_title = title:e_xj_cave_xiyan } } } desc = xjcaves.1610.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1610 character:xj_1610 = { is_alive = yes has_title = title:e_xj_cave_xiyan } character:xj_1610 = { xj_open_sky = yes } } } desc = xjcaves.1610.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1610 } desc = xjcaves.1610.d_2 }
+  desc = xjcaves.1610.d_3
+ } }
+ left_portrait = { character = character:xj_1610 }
+ option = {
+  name = xjcaves.1610.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1611 }  } 
+ }
+ option = {
+  name = xjcaves.1610.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0011 }  } 
+ }
+ option = {
+  name = xjcaves.1610.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1610.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1707 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.1707.t
+ desc = xjcaves.1707.d
+ option = {
+  name = xjcaves.1707.opt_1
+  trigger = { xj_hear_1607 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1607 = yes  } custom_tooltip = xj_heard_1607_hint 
+ }
+ option = {
+  name = xjcaves.1707.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1607 }  } 
+ }
+}
+
+xjcaves.1607 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.1607.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1607 character:xj_1607 = { is_alive = yes has_title = title:e_xj_cave_yangmi } } } desc = xjcaves.1607.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1607 character:xj_1607 = { is_alive = yes has_title = title:e_xj_cave_yangmi } character:xj_1607 = { xj_open_sky = yes } } } desc = xjcaves.1607.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1607 } desc = xjcaves.1607.d_2 }
+  desc = xjcaves.1607.d_3
+ } }
+ left_portrait = { character = character:xj_1607 }
+ option = {
+  name = xjcaves.1607.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1607 character:xj_1607 = { is_alive = yes has_title = title:e_xj_cave_yangmi } character:xj_1607 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1707 } 
+ }
+ option = {
+  name = xjcaves.1607.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1608 }  } 
+ }
+ option = {
+  name = xjcaves.1607.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0011 }  } 
+ }
+ option = {
+  name = xjcaves.1607.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1607.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1614 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjcaves.1614.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1614 character:xj_1614 = { is_alive = yes has_title = title:e_xj_cave_xuanan } } } desc = xjcaves.1614.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1614 character:xj_1614 = { is_alive = yes has_title = title:e_xj_cave_xuanan } character:xj_1614 = { xj_open_sky = yes } } } desc = xjcaves.1614.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1614 } desc = xjcaves.1614.d_2 }
+  desc = xjcaves.1614.d_3
+ } }
+ left_portrait = { character = character:xj_1614 }
+ option = {
+  name = xjcaves.1614.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1615 }  } 
+ }
+ option = {
+  name = xjcaves.1614.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0011 }  } 
+ }
+ option = {
+  name = xjcaves.1614.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1614.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.0012 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.0012.t
+ desc = xjcaves.0012.d
+ option = {
+  name = xjcaves.0012.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1603 }  } 
+ }
+ option = {
+  name = xjcaves.0012.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1604 }  } 
+ }
+ option = {
+  name = xjcaves.0012.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1605 }  } 
+ }
+ option = {
+  name = xjcaves.0012.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1612 }  } 
+ }
+ option = {
+  name = xjcaves.0012.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0001 }  } 
+ }
+ option = {
+  name = xjcaves.0012.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1703 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sword }
+ title = xjcaves.1703.t
+ desc = xjcaves.1703.d
+ option = {
+  name = xjcaves.1703.opt_1
+  trigger = { xj_hear_1603 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1603 = yes  } custom_tooltip = xj_heard_1603_hint 
+ }
+ option = {
+  name = xjcaves.1703.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1603 }  } 
+ }
+}
+
+xjcaves.1603 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sword }
+ title = xjcaves.1603.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1603 character:xj_1603 = { is_alive = yes has_title = title:e_xj_guo_freegold } } } desc = xjcaves.1603.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1603 character:xj_1603 = { is_alive = yes has_title = title:e_xj_guo_freegold } character:xj_1603 = { xj_open_sky = yes } } } desc = xjcaves.1603.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1603 } desc = xjcaves.1603.d_2 }
+  desc = xjcaves.1603.d_3
+ } }
+ left_portrait = { character = character:xj_1603 }
+ option = {
+  name = xjcaves.1603.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1603 character:xj_1603 = { is_alive = yes has_title = title:e_xj_guo_freegold } character:xj_1603 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1703 } 
+ }
+ option = {
+  name = xjcaves.1603.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1604 }  } 
+ }
+ option = {
+  name = xjcaves.1603.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0012 }  } 
+ }
+ option = {
+  name = xjcaves.1603.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1603.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1604 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjcaves.1604.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1604 character:xj_1604 = { is_alive = yes has_title = title:e_xj_guo_flame } } } desc = xjcaves.1604.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1604 character:xj_1604 = { is_alive = yes has_title = title:e_xj_guo_flame } character:xj_1604 = { xj_open_sky = yes } } } desc = xjcaves.1604.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1604 } desc = xjcaves.1604.d_2 }
+  desc = xjcaves.1604.d_3
+ } }
+ left_portrait = { character = character:xj_1604 }
+ option = {
+  name = xjcaves.1604.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1605 }  } 
+ }
+ option = {
+  name = xjcaves.1604.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0012 }  } 
+ }
+ option = {
+  name = xjcaves.1604.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1604.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1705 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjcaves.1705.t
+ desc = xjcaves.1705.d
+ option = {
+  name = xjcaves.1705.opt_1
+  trigger = { xj_hear_1605 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1605 = yes  } custom_tooltip = xj_heard_1605_hint 
+ }
+ option = {
+  name = xjcaves.1705.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1605 }  } 
+ }
+}
+
+xjcaves.1605 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjcaves.1605.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1605 character:xj_1605 = { is_alive = yes has_title = title:e_xj_cave_taiyi } } } desc = xjcaves.1605.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1605 character:xj_1605 = { is_alive = yes has_title = title:e_xj_cave_taiyi } character:xj_1605 = { xj_open_sky = yes } } } desc = xjcaves.1605.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1605 } desc = xjcaves.1605.d_2 }
+  desc = xjcaves.1605.d_3
+ } }
+ left_portrait = { character = character:xj_1605 }
+ option = {
+  name = xjcaves.1605.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1605 character:xj_1605 = { is_alive = yes has_title = title:e_xj_cave_taiyi } character:xj_1605 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1705 } 
+ }
+ option = {
+  name = xjcaves.1605.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1606 }  } 
+ }
+ option = {
+  name = xjcaves.1605.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0012 }  } 
+ }
+ option = {
+  name = xjcaves.1605.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1605.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1612 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjcaves.1612.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1612 character:xj_1612 = { is_alive = yes has_title = title:e_xj_yu_wutu } } } desc = xjcaves.1612.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1612 character:xj_1612 = { is_alive = yes has_title = title:e_xj_yu_wutu } character:xj_1612 = { xj_open_sky = yes } } } desc = xjcaves.1612.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1612 } desc = xjcaves.1612.d_2 }
+  desc = xjcaves.1612.d_3
+ } }
+ left_portrait = { character = character:xj_1612 }
+ option = {
+  name = xjcaves.1612.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1613 }  } 
+ }
+ option = {
+  name = xjcaves.1612.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0012 }  } 
+ }
+ option = {
+  name = xjcaves.1612.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1612.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.0013 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.0013.t
+ desc = xjcaves.0013.d
+ option = {
+  name = xjcaves.0013.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1606 }  } 
+ }
+ option = {
+  name = xjcaves.0013.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1611 }  } 
+ }
+ option = {
+  name = xjcaves.0013.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1615 }  } 
+ }
+ option = {
+  name = xjcaves.0013.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0001 }  } 
+ }
+ option = {
+  name = xjcaves.0013.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1706 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.1706.t
+ desc = xjcaves.1706.d
+ option = {
+  name = xjcaves.1706.opt_1
+  trigger = { xj_hear_1606 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1606 = yes  } custom_tooltip = xj_heard_1606_hint 
+ }
+ option = {
+  name = xjcaves.1706.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1606 }  } 
+ }
+}
+
+xjcaves.1606 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.1606.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1606 character:xj_1606 = { is_alive = yes has_title = title:e_xj_cave_zhencui } } } desc = xjcaves.1606.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1606 character:xj_1606 = { is_alive = yes has_title = title:e_xj_cave_zhencui } character:xj_1606 = { xj_open_sky = yes } } } desc = xjcaves.1606.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1606 } desc = xjcaves.1606.d_2 }
+  desc = xjcaves.1606.d_3
+ } }
+ left_portrait = { character = character:xj_1606 }
+ option = {
+  name = xjcaves.1606.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1606 character:xj_1606 = { is_alive = yes has_title = title:e_xj_cave_zhencui } character:xj_1606 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1706 } 
+ }
+ option = {
+  name = xjcaves.1606.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1607 }  } 
+ }
+ option = {
+  name = xjcaves.1606.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0013 }  } 
+ }
+ option = {
+  name = xjcaves.1606.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1606.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1711 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjcaves.1711.t
+ desc = xjcaves.1711.d
+ option = {
+  name = xjcaves.1711.opt_1
+  trigger = { xj_hear_1611 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_heard_1611 = yes  } custom_tooltip = xj_heard_1611_hint 
+ }
+ option = {
+  name = xjcaves.1711.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1611 }  } 
+ }
+}
+
+xjcaves.1611 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjcaves.1611.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1611 character:xj_1611 = { is_alive = yes has_title = title:h_xj_cave_nether } } } desc = xjcaves.1611.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1611 character:xj_1611 = { is_alive = yes has_title = title:h_xj_cave_nether } character:xj_1611 = { xj_open_sky = yes } } } desc = xjcaves.1611.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1611 } desc = xjcaves.1611.d_2 }
+  desc = xjcaves.1611.d_3
+ } }
+ left_portrait = { character = character:xj_1611 }
+ option = {
+  name = xjcaves.1611.opt_1
+  trigger = { xj_rank >= 1 xj_rank < 5 exists = character:xj_1611 character:xj_1611 = { is_alive = yes has_title = title:h_xj_cave_nether } character:xj_1611 = { xj_open_sky = yes } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjcaves.1711 } 
+ }
+ option = {
+  name = xjcaves.1611.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1612 }  } 
+ }
+ option = {
+  name = xjcaves.1611.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0013 }  } 
+ }
+ option = {
+  name = xjcaves.1611.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1611.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjcaves.1615 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjcaves.1615.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1615 character:xj_1615 = { is_alive = yes has_title = title:h_xj_cave_weidi } } } desc = xjcaves.1615.d_0 }
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1615 character:xj_1615 = { is_alive = yes has_title = title:h_xj_cave_weidi } character:xj_1615 = { xj_open_sky = yes } } } desc = xjcaves.1615.d_1 }
+  triggered_desc = { trigger = { xj_source_alive = yes var:xj_inspiration = character:xj_1615 } desc = xjcaves.1615.d_2 }
+  desc = xjcaves.1615.d_3
+ } }
+ left_portrait = { character = character:xj_1615 }
+ option = {
+  name = xjcaves.1615.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1601 }  } 
+ }
+ option = {
+  name = xjcaves.1615.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0013 }  } 
+ }
+ option = {
+  name = xjcaves.1615.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjlake.0920 }  } 
+ }
+ option = {
+  name = xjcaves.1615.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}

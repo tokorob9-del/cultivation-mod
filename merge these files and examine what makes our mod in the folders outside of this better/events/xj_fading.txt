@@ -1,0 +1,7 @@
+﻿namespace = xjend
+xjend.0001 = {
+ type = character_event
+ hidden = yes
+ trigger = { has_character_flag = xj_collapsing }
+ immediate = { death = { death_reason = death_xj_dawn } }
+}

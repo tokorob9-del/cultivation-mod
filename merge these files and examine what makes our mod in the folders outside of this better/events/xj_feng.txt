@@ -1,0 +1,1066 @@
+﻿namespace = xj_feng
+
+xj_feng.0001 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0001.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { NOT = { character:xj_2 ?= { is_alive = yes } } } } desc = xj_feng.0001.alone }
+   desc = xj_feng.0001.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 1 }
+ }
+ option = {
+  name = xj_feng.0001.a
+  trigger = {
+   character:xjj_feng ?= { xj_feng_siege = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0001.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 1 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     if = {
+      limit = { xj_feng_siege = yes }
+      xj_feng_lost = yes
+     }
+     else = {
+      set_variable = { name = xj_feng_step value = 3 }
+     }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0001.b
+  trigger = {
+   character:xjj_feng ?= { xj_feng_aid = yes }
+  }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_feng.0001.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 1 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_save = yes
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0001.c
+  trigger = {
+   character:xjj_feng ?= { xj_feng_siege = no }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0001.c.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 1 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     set_variable = { name = xj_feng_step value = 3 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0002 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0002.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { xjxf_riders = yes character:xj_4 ?= { is_alive = yes } has_global_variable = xj_xp_fallen } } desc = xj_feng.0002.full }
+   desc = xj_feng.0002.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 2 }
+ }
+ option = {
+  name = xj_feng.0002.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0002.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 2 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     if = {
+      limit = { has_character_flag = xj_feng_lost }
+      if = {
+       limit = { xjxf_riders = yes character:xj_4 ?= { is_alive = yes } has_global_variable = xj_xp_fallen }
+       save_scope_as = xj_feng_shot
+       character:xj_612 ?= {
+        if = {
+         limit = { is_alive = yes }
+         xj_init = yes
+         death = { death_reason = death_battle killer = scope:xj_feng_shot }
+        }
+       }
+      }
+      save_scope_as = xj_family_host
+      create_artifact = {
+       type = xj_jade name = xj_artifact_wooden_goose description = xj_artifact_wooden_goose_desc visuals = xj_vessel_jade
+       template = xj_study_template modifier = xj_feng_goose quality = 36 wealth = 22 decaying = no
+       save_scope_as = xj_family_piece
+       history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+      }
+      scope:xj_family_piece ?= {
+       set_variable = xj_feng_goose
+      }
+      add_character_modifier = { modifier = xj_feng_arrow_intent_modifier }
+     }
+     set_variable = { name = xj_feng_step value = 3 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0101 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0101.t
+ desc = xj_feng.0101.desc
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 101 }
+ }
+ option = {
+  name = xj_feng.0101.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0101.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 101 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     save_scope_as = xj_family_host
+     create_artifact = {
+      type = xj_jade name = xj_artifact_wooden_goose description = xj_artifact_wooden_goose_desc visuals = xj_vessel_jade
+      template = xj_study_template modifier = xj_feng_goose quality = 36 wealth = 22 decaying = no
+      save_scope_as = xj_family_piece
+      history = { type = created actor = scope:xj_family_host recipient = scope:xj_family_host location = scope:xj_family_host.location }
+     }
+     scope:xj_family_piece ?= {
+      set_variable = xj_feng_goose
+     }
+     if = {
+      limit = { xjj_available = yes global_var:xjj_yu ?= { xjj_available = yes is_ai = yes is_ruler = no } }
+      marry = global_var:xjj_yu
+     }
+     add_stress = -30
+     set_variable = { name = xj_feng_step value = 102 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0102 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0102.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { OR = { xj_feng_child = no xjxf_mother = no } } } desc = xj_feng.0102.alone }
+   desc = xj_feng.0102.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 102 }
+ }
+ option = {
+  name = xj_feng.0102.a
+  trigger = {
+   character:xjj_feng ?= { xj_feng_child = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0102.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 102 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_teach = yes
+     add_character_modifier = { modifier = xj_feng_arrow_intent_modifier }
+     set_variable = { name = xj_feng_step value = 103 }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0102.b
+  trigger = {
+   character:xjj_feng ?= { xj_feng_child = no }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0102.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 102 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     change_variable = { name = xj_tuition add = 2 }
+     set_variable = { name = xj_feng_step value = 5 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0103 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0103.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_married = no } } desc = xj_feng.0103.alone }
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_pledge = no } } desc = xj_feng.0103.nogift }
+   desc = xj_feng.0103.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 103 }
+ }
+ option = {
+  name = xj_feng.0103.a
+  trigger = {
+   character:xjj_feng ?= { xj_feng_married = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0103.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 103 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_return_pledge = yes
+     give_nickname = nick_xj_returning_goose
+     add_prowess_skill = 2
+     global_var:xjxf_yan ?= {
+      if = {
+       limit = { is_alive = yes }
+       add_prowess_skill = 2
+      }
+     }
+     dynasty ?= {
+      add_dynasty_modifier = { modifier = xj_feng_merit years = 10 }
+     }
+     set_variable = { name = xj_feng_step value = 0 }
+     xj_refresh = yes
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0103.b
+  trigger = {
+   character:xjj_feng ?= { xj_feng_married = no }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0103.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 103 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_return_pledge = yes
+     give_nickname = nick_xj_returning_goose
+     add_prowess_skill = 2
+     global_var:xjxf_yan ?= {
+      if = {
+       limit = { is_alive = yes }
+       add_prowess_skill = 2
+      }
+     }
+     dynasty ?= {
+      add_dynasty_modifier = { modifier = xj_feng_merit years = 10 }
+     }
+     set_variable = { name = xj_feng_step value = 0 }
+     xj_refresh = yes
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0003 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0003.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_wed = no } } desc = xj_feng.0003.nomatch }
+   desc = xj_feng.0003.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 3 }
+ }
+ option = {
+  name = xj_feng.0003.a
+  trigger = {
+   character:xjj_feng ?= { xj_feng_wed = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0003.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 3 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xjxf_match = yes
+     add_character_flag = xjxf_0007_done
+     character:xj_1061 ?= {
+      if = {
+       limit = { is_alive = yes NOT = { this = prev } }
+       add_opinion = { target = prev modifier = xjnw_op_gain20 years = 12 }
+      }
+     }
+     change_variable = { name = xj_merits add = 3 }
+     change_variable = { name = xj_tuition add = 3 }
+     add_character_modifier = { modifier = xj_feng_tianjin_armor_modifier }
+     set_global_variable = { name = xj_feng_serves value = yes }
+     set_variable = { name = xj_feng_step value = 4 }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0003.b
+  trigger = {
+   character:xjj_feng ?= { xj_feng_wed = no }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0003.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 3 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     add_character_flag = xjxf_0007_done
+     character:xj_1061 ?= {
+      if = {
+       limit = { is_alive = yes NOT = { this = prev } }
+       add_opinion = { target = prev modifier = xjnw_op_gain20 years = 12 }
+      }
+     }
+     change_variable = { name = xj_merits add = 3 }
+     change_variable = { name = xj_tuition add = 3 }
+     add_character_modifier = { modifier = xj_feng_tianjin_armor_modifier }
+     set_global_variable = { name = xj_feng_serves value = yes }
+     set_variable = { name = xj_feng_step value = 4 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0004 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0004.t
+ desc = xj_feng.0004.desc
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 4 }
+ }
+ option = {
+  name = xj_feng.0004.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0004.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 4 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     add_character_modifier = { modifier = xj_feng_east_sea_blood_debt years = 20 }
+     add_prowess_skill = 2
+     change_variable = { name = xj_merits add = 4 }
+     set_global_variable = { name = xj_feng_debt value = yes }
+     set_variable = { name = xj_feng_step value = 5 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0005 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = { first_valid = { triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_print = no } } desc = xj_feng.0005.title_river } desc = xj_feng.0005.t } }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_owe = yes xj_feng_print = no } } desc = xj_feng.0005.griver }
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_owe = yes } } desc = xj_feng.0005.grudge }
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_print = no } } desc = xj_feng.0005.river }
+   desc = xj_feng.0005.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 5 }
+ }
+ option = {
+  name = xj_feng.0005.a
+  trigger = {
+   character:xjj_feng ?= { xj_feng_print = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0005.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 5 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_trail = yes
+     change_variable = { name = xj_witness add = 2 }
+     change_variable = { name = xj_clue add = 2 }
+     add_character_flag = xj_feng_shot
+     set_variable = { name = xj_feng_step value = 6 }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0005.b
+  trigger = {
+   character:xjj_feng ?= { xj_feng_print = no }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0005.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 5 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_trail = yes
+     change_variable = { name = xj_witness add = 2 }
+     change_variable = { name = xj_clue add = 2 }
+     add_character_flag = xj_feng_shot
+     set_variable = { name = xj_feng_step value = 6 }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0005.c
+  trigger = {
+   character:xjj_feng ?= { xj_feng_owe = yes var:xj_merits >= 3 }
+  }
+  ai_chance = { base = 150 }
+  custom_tooltip = xj_feng.0005.c.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 5 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_convoy = yes
+     change_variable = { name = xj_witness add = 2 }
+     change_variable = { name = xj_clue add = 2 }
+     add_character_flag = xj_feng_shot
+     set_variable = { name = xj_feng_step value = 6 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0006 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0006.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { any_character_artifact = { has_variable = xj_ntx_seal } } } desc = xj_feng.0006.shatter }
+   desc = xj_feng.0006.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 6 }
+ }
+ option = {
+  name = xj_feng.0006.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0006.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 6 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     if = {
+      limit = { any_character_artifact = { has_variable = xj_ntx_seal } }
+      random_character_artifact = { limit = { has_variable = xj_ntx_seal } destroy_artifact = this }
+     }
+     set_variable = { name = xj_feng_step value = 7 }
+     add_character_flag = { flag = xj_feng_dialog days = 344 }
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0007 days = 2 }
+     }
+     else = {
+      title:d_xj_li.holder ?= {
+       if = {
+        limit = { xjxf_speaker = yes }
+        trigger_event = { id = xj_feng.0007 days = 2 }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0006.b
+  trigger = {
+   character:xjj_feng ?= { xj_feng_resist = yes }
+  }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_feng.0006.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 6 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     if = {
+      limit = { any_character_artifact = { has_variable = xj_ntx_seal } }
+      random_character_artifact = { limit = { has_variable = xj_ntx_seal } destroy_artifact = this }
+     }
+     change_variable = { name = xj_power add = -6 }
+     change_variable = { name = xj_clue add = -4 }
+     if = {
+      limit = { has_character_flag = xj_feng_shot }
+      random_list = {
+       50 = {
+        set_variable = { name = xj_feng_step value = 201 }
+        add_character_flag = { flag = xj_feng_dialog days = 344 }
+        if = {
+         limit = { xjxf_speaker = yes }
+         trigger_event = { id = xj_feng.0201 days = 2 }
+        }
+        else = {
+         title:d_xj_li.holder ?= {
+          if = {
+           limit = { xjxf_speaker = yes }
+           trigger_event = { id = xj_feng.0201 days = 2 }
+          }
+         }
+        }
+       }
+       50 = {
+        set_variable = { name = xj_feng_step value = 7 }
+        add_character_flag = { flag = xj_feng_dialog days = 344 }
+        if = {
+         limit = { xjxf_speaker = yes }
+         trigger_event = { id = xj_feng.0007 days = 2 }
+        }
+        else = {
+         title:d_xj_li.holder ?= {
+          if = {
+           limit = { xjxf_speaker = yes }
+           trigger_event = { id = xj_feng.0007 days = 2 }
+          }
+         }
+        }
+       }
+      }
+     }
+     else = {
+      random_list = {
+       40 = {
+        set_variable = { name = xj_feng_step value = 201 }
+        add_character_flag = { flag = xj_feng_dialog days = 344 }
+        if = {
+         limit = { xjxf_speaker = yes }
+         trigger_event = { id = xj_feng.0201 days = 2 }
+        }
+        else = {
+         title:d_xj_li.holder ?= {
+          if = {
+           limit = { xjxf_speaker = yes }
+           trigger_event = { id = xj_feng.0201 days = 2 }
+          }
+         }
+        }
+       }
+       60 = {
+        set_variable = { name = xj_feng_step value = 7 }
+        add_character_flag = { flag = xj_feng_dialog days = 344 }
+        if = {
+         limit = { xjxf_speaker = yes }
+         trigger_event = { id = xj_feng.0007 days = 2 }
+        }
+        else = {
+         title:d_xj_li.holder ?= {
+          if = {
+           limit = { xjxf_speaker = yes }
+           trigger_event = { id = xj_feng.0007 days = 2 }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0006.c
+  trigger = {
+   character:xjj_feng ?= { xj_feng_fall = yes }
+  }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_feng.0006.c.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 6 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     if = {
+      limit = { any_character_artifact = { has_variable = xj_ntx_seal } }
+      random_character_artifact = { limit = { has_variable = xj_ntx_seal } destroy_artifact = this }
+     }
+     change_variable = { name = xj_witness add = -3 }
+     change_variable = { name = xj_power add = -4 }
+     set_variable = { name = xj_feng_step value = 301 }
+     add_character_flag = { flag = xj_feng_dialog days = 344 }
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0301 days = 2 }
+     }
+     else = {
+      title:d_xj_li.holder ?= {
+       if = {
+        limit = { xjxf_speaker = yes }
+        trigger_event = { id = xj_feng.0301 days = 2 }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0007 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0007.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { xjxf_sealed = no } } desc = xj_feng.0007.empty }
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_heir = no } } desc = xj_feng.0007.clan }
+   desc = xj_feng.0007.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 7 }
+ }
+ option = {
+  name = xj_feng.0007.a
+  trigger = {
+   character:xjj_feng ?= { xjxf_sealed = yes xj_feng_heir = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0007.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 7 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_hand = yes
+     set_variable = { name = xj_feng_step value = 8 }
+     add_character_flag = { flag = xj_feng_dialog days = 344 }
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0008 days = 2 }
+     }
+     else = {
+      title:d_xj_li.holder ?= {
+       if = {
+        limit = { xjxf_speaker = yes }
+        trigger_event = { id = xj_feng.0008 days = 2 }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0007.b
+  trigger = {
+   character:xjj_feng ?= { xjxf_sealed = yes xj_feng_heir = no }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0007.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 7 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_store = yes
+     set_variable = { name = xj_feng_step value = 8 }
+     add_character_flag = { flag = xj_feng_dialog days = 344 }
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0008 days = 2 }
+     }
+     else = {
+      title:d_xj_li.holder ?= {
+       if = {
+        limit = { xjxf_speaker = yes }
+        trigger_event = { id = xj_feng.0008 days = 2 }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0007.c
+  trigger = {
+   character:xjj_feng ?= { xjxf_sealed = no }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0007.c.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 7 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     set_variable = { name = xj_feng_step value = 8 }
+     add_character_flag = { flag = xj_feng_dialog days = 344 }
+     if = {
+      limit = { xjxf_speaker = yes }
+      trigger_event = { id = xj_feng.0008 days = 2 }
+     }
+     else = {
+      title:d_xj_li.holder ?= {
+       if = {
+        limit = { xjxf_speaker = yes }
+        trigger_event = { id = xj_feng.0008 days = 2 }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0008 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0008.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { NOT = { character:xj_4 ?= { is_alive = yes } } } } desc = xj_feng.0008.alone }
+   desc = xj_feng.0008.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 8 }
+ }
+ option = {
+  name = xj_feng.0008.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0008.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 8 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     set_global_variable = { name = xj_feng_white value = yes }
+     dynasty ?= {
+      add_dynasty_modifier = { modifier = xj_feng_merit years = 20 }
+     }
+     set_variable = { name = xj_feng_step value = 0 }
+     if = {
+      limit = { OR = { is_ai = yes player_heir ?= { is_alive = yes dynasty ?= dynasty:xj_house_1 } } }
+      death = { death_reason = death_xj_jiang_eighteen_monks }
+     }
+     else = {
+      change_variable = { name = xj_life add = -40 }
+      xj_refresh = yes
+     }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0201 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0201.t
+ desc = xj_feng.0201.desc
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 201 }
+ }
+ option = {
+  name = xj_feng.0201.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0201.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 201 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     add_character_modifier = { modifier = xj_feng_hurt years = 20 }
+     change_variable = { name = xj_clue add = 4 }
+     xj_cj_level_18 = yes
+     add_character_flag = { flag = xj_feng_rest years = 20 }
+     set_variable = { name = xj_feng_step value = 202 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0202 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0202.t
+ desc = xj_feng.0202.desc
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 202 }
+ }
+ option = {
+  name = xj_feng.0202.a
+  trigger = {
+   character:xjj_feng ?= { has_trait = xj_r18 xjxf_sealed = yes var:xj_clue >= 4 var:xj_power >= 4 }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0202.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 202 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     change_variable = { name = xj_clue add = -4 }
+     change_variable = { name = xj_power add = -4 }
+     random_list = {
+      30 = {
+       xj_cj_level_19 = yes
+       if = {
+        limit = { has_trait = xj_r19 }
+        set_variable = { name = xj_feng_step value = 203 }
+        add_character_flag = { flag = xj_feng_dialog days = 344 }
+        if = {
+         limit = { xjxf_speaker = yes }
+         trigger_event = { id = xj_feng.0203 days = 2 }
+        }
+        else = {
+         title:d_xj_li.holder ?= {
+          if = {
+           limit = { xjxf_speaker = yes }
+           trigger_event = { id = xj_feng.0203 days = 2 }
+          }
+         }
+        }
+       }
+       else = {
+        set_variable = { name = xj_feng_step value = 0 }
+        xj_refresh = yes
+       }
+      }
+      70 = {
+       add_character_modifier = { modifier = xj_feng_hurt years = 10 }
+       change_variable = { name = xj_life add = -30 }
+       set_variable = { name = xj_feng_step value = 0 }
+       xj_refresh = yes
+       if = {
+        limit = { is_ai = no }
+        send_interface_message = { type = event_generic_neutral title = xj_feng_failed_note desc = xj_feng_failed_note_desc }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_feng.0202.b
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_feng.0202.b.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 202 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     set_variable = { name = xj_feng_step value = 0 }
+     xj_refresh = yes
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0203 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0203.t
+ desc = xj_feng.0203.desc
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 203 }
+ }
+ option = {
+  name = xj_feng.0203.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0203.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 203 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     give_nickname = nick_xj_xuanfeng_fierce
+     add_prowess_skill = 3
+     remove_character_modifier = xj_feng_tianjin_armor_modifier
+     if = {
+      limit = { has_trait = xj_path_metal xj_actual_arts < 5 NOT = { has_trait = xj_metal_art_1 } }
+      add_trait = xj_metal_art_1
+      xj_count_arts = yes
+      set_variable = { name = xj_ways value = xj_actual_arts }
+     }
+     set_variable = { name = xj_feng_step value = 0 }
+     xj_refresh = yes
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0301 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0301.t
+ desc = xj_feng.0301.desc
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 301 }
+ }
+ option = {
+  name = xj_feng.0301.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0301.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 301 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     if = {
+      limit = { xj_feng_fit = yes }
+      xj_feng_turn = yes
+      set_variable = { name = xj_feng_step value = 302 }
+      add_character_flag = { flag = xj_feng_dialog days = 344 }
+      if = {
+       limit = { xjxf_speaker = yes }
+       trigger_event = { id = xj_feng.0302 days = 2 }
+      }
+      else = {
+       title:d_xj_li.holder ?= {
+        if = {
+         limit = { xjxf_speaker = yes }
+         trigger_event = { id = xj_feng.0302 days = 2 }
+        }
+       }
+      }
+     }
+     else = {
+      set_variable = { name = xj_feng_step value = 0 }
+      xj_refresh = yes
+     }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0302 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0302.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { NOT = { character:xj_4 ?= { is_alive = yes } } } } desc = xj_feng.0302.orphan }
+   desc = xj_feng.0302.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 302 }
+ }
+ option = {
+  name = xj_feng.0302.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0302.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 302 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     add_dread = 25
+     set_variable = { name = xj_feng_step value = 303 }
+    }
+   }
+  }
+ }
+}
+
+xj_feng.0303 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xjj_feng }
+ title = xj_feng.0303.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { character:xjj_feng ?= { xj_feng_home = no } } desc = xj_feng.0303.apart }
+   desc = xj_feng.0303.desc
+  }
+ }
+ trigger = {
+  xjxf_speaker = yes character:xjj_feng ?= { xj_feng_hero = yes var:xj_feng_step ?= 303 }
+ }
+ option = {
+  name = xj_feng.0303.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_feng.0303.a.tt
+  hidden_effect = {
+   character:xjj_feng ?= {
+    if = {
+     limit = { var:xj_feng_step ?= 303 is_alive = yes }
+     remove_character_flag = xj_feng_dialog
+     xj_feng_gift = yes
+     add_prestige = 200
+     add_stress = -20
+     set_variable = { name = xj_feng_step value = 0 }
+     xj_refresh = yes
+    }
+   }
+  }
+ }
+}
