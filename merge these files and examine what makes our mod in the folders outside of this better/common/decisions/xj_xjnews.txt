@@ -1,0 +1,36 @@
+﻿xj_bai_office_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_bai_office_decision_desc
+ selection_tooltip = xj_bai_office_decision_tooltip
+ confirm_text = xj_bai_office_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes current_date >= 976.1.1 has_global_variable = xj_cave_fu has_global_variable = xj_cave_mi NOT = { has_global_variable = xj_bai_office } xj_can_unite_caves = yes }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjnews.0036 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_huai_pass_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_huai_pass_decision_desc
+ selection_tooltip = xj_huai_pass_decision_tooltip
+ confirm_text = xj_huai_pass_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes OR = { AND = { has_title = title:d_xj_cheng has_global_variable = xj_huai_signed_cheng } AND = { has_title = title:d_xj_du has_global_variable = xj_huai_signed_du } AND = { has_title = title:c_xj_bulling has_global_variable = xj_huai_signed_hai } } current_date < 1015.1.1  }
+ is_valid = {  }
+ effect = { xj_food_init = yes trigger_event = { id = xjnews.0056 }  }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 24 }
+}
+
+xj_tides_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_tides_decision_desc
+ selection_tooltip = xj_tides_decision_tooltip
+ confirm_text = xj_tides_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes  }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjnews.0029 }  }
+ ai_will_do = { base = 0 }
+}

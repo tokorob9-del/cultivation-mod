@@ -1,0 +1,24 @@
+﻿XjmtVessel = {
+ type = character
+ text = { trigger = { xjbt_chosen = yes var:xj_vessel ?= { age >= 14 } } localization_key = xjbt_xjmtvessel_0 }
+ text = { trigger = { xjbt_chosen = yes } localization_key = xjbt_xjmtvessel_1 }
+ text = { trigger = { var:xj_vessel ?= { is_alive = no } } localization_key = xjbt_xjmtvessel_2 }
+ text = { trigger = { var:xj_vessel ?= { age >= 16 } } localization_key = xjbt_xjmtvessel_3 }
+ text = { trigger = { var:xj_vessel ?= { OR = { xj_beginner = no has_trait_with_flag = xj_cultivated_body } } } localization_key = xjbt_xjmtvessel_4 }
+ text = { trigger = { has_variable = xj_vessel } localization_key = xjbt_xjmtvessel_5 }
+ text = { trigger = { xjbt_in_house = yes } localization_key = xjbt_xjmtvessel_6 }
+ text = { trigger = { has_perk = xj_bowl_perk } localization_key = xjbt_xjmtvessel_7 }
+ text = { localization_key = xjbt_xjmtvessel_8 }
+}
+XjmtReserve = {
+ type = character
+ text = { trigger = { xjbt_in_house = yes } localization_key = xjbt_xjmtreserve_0 }
+ text = { trigger = { has_character_flag = xjbt_visited } localization_key = xjbt_xjmtreserve_1 }
+ text = { localization_key = xjbt_xjmtreserve_2 }
+}
+XjmtNextLife = {
+ type = character
+ text = { trigger = { xjbt_chosen = yes } localization_key = xjbt_xjmtnextlife_0 }
+ text = { trigger = { OR = { has_perk = xj_bowl_perk has_variable = xj_vessel } } localization_key = xjbt_xjmtnextlife_1 }
+ text = { localization_key = xjbt_xjmtnextlife_2 }
+}

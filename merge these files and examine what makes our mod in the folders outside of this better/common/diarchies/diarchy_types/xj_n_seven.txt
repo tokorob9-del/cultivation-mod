@@ -1,0 +1,31 @@
+﻿# 【推演补写】A32143、A49567、A85290、A144568。七道非一寺，不授摄政者联帝、夺号的权力。
+xj_n_guard = {
+ start = { xj_n_needs_council = yes }
+ end = { xj_n_needs_council = no }
+ end_interaction = xj_n_recall_interaction
+ succession = yes
+ mandate = fill_coffers
+ mandate = swell_armies
+ mandate = promote_authority
+ aptitude_score = {
+  add = mandate_type_qualification:fill_coffers
+  add = mandate_type_qualification:swell_armies
+  add = mandate_type_qualification:promote_authority
+ }
+ candidate_score = { add = xj_n_voice }
+ loyalty_score = { add = diarch_loyalty_score_type_regency_value }
+ power_level = { swing = 0 hidden_parameter = mandate_tempo_slow parameter = xj_n_temple_voice }
+ power_level = { swing = 20 parameter = xj_n_temple_call }
+ power_level = { swing = 40 parameter = liege_pays_currency_surcharge_for_mundane_interactions_mild }
+ power_level = { swing = 60 parameter = liege_pays_currency_surcharge_for_mundane_interactions_medium }
+ power_level = { swing = 80 parameter = liege_pays_currency_surcharge_for_mundane_interactions_major }
+ power_level = { swing = 95 parameter = liege_pays_currency_surcharge_for_mundane_interactions_massive }
+ swing_balance = {
+  value = 68
+  if = { limit = { liege ?= { employs_court_position = xj_n_guoshi_court_position } } subtract = 14 }
+  if = { limit = { liege ?= { employs_court_position = xj_n_neishi_court_position } } add = 7 }
+  if = { limit = { liege ?= { xj_practices = yes xj_rank >= 4 } } subtract = 15 }
+ }
+ liege_modifier = { name = xj_n_temple_hold monthly_influence = -0.18 }
+ diarch_modifier = { name = xj_n_temple_senior monthly_piety = 0.25 }
+}

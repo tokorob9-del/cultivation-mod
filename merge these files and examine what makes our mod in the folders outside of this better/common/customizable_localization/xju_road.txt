@@ -1,0 +1,276 @@
+﻿XjuForm = {
+ type = character
+ text = { trigger = { has_trait = xjg_yuyi } localization_key = xjg_yuyi_form }
+ text = { trigger = { has_trait = xjg_changgeng } localization_key = xjg_changgeng_form }
+ text = { trigger = { has_trait = xjg_shendan } localization_key = xjg_shendan_form }
+ text = { trigger = { has_trait = xj_jielin } localization_key = xju_form_0 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_4 } localization_key = xju_form_1 }
+ text = { trigger = { has_trait = xj_b3 } localization_key = xju_form_2 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_2 } localization_key = xju_form_3 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_1 } localization_key = xju_form_4 }
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xju_form_5 }
+ text = { trigger = { has_trait = xj_r23 } localization_key = xju_form_6 }
+ text = { trigger = { has_trait = xj_r22 } localization_key = xju_form_7 }
+ text = { trigger = { has_trait = xj_r21 } localization_key = xju_form_8 }
+ text = { trigger = { has_trait = xj_r20 } localization_key = xju_form_9 }
+ text = { trigger = { has_trait = xj_r19 } localization_key = xju_form_10 }
+ text = { trigger = { has_trait = xj_r18 } localization_key = xju_form_11 }
+ text = { trigger = { has_trait = xj_r17 } localization_key = xju_form_12 }
+ text = { trigger = { has_trait = xj_r16 } localization_key = xju_form_13 }
+ text = { trigger = { has_trait = xj_r15 } localization_key = xju_form_14 }
+ text = { trigger = { has_trait = xj_r14 } localization_key = xju_form_15 }
+ text = { trigger = { has_trait = xj_r13 } localization_key = xju_form_16 }
+ text = { trigger = { has_trait = xj_r12 } localization_key = xju_form_17 }
+ text = { trigger = { has_trait = xj_r11 } localization_key = xju_form_18 }
+ text = { trigger = { has_trait = xj_r10 } localization_key = xju_form_19 }
+ text = { trigger = { has_trait = xj_r9 } localization_key = xju_form_20 }
+ text = { trigger = { has_trait = xj_r8 } localization_key = xju_form_21 }
+ text = { trigger = { has_trait = xj_r7 } localization_key = xju_form_22 }
+ text = { trigger = { has_trait = xj_r6 } localization_key = xju_form_23 }
+ text = { trigger = { has_trait = xj_r5 } localization_key = xju_form_24 }
+ text = { trigger = { has_trait = xj_r4 } localization_key = xju_form_25 }
+ text = { trigger = { has_trait = xj_r3 } localization_key = xju_form_26 }
+ text = { trigger = { has_trait = xj_r2 } localization_key = xju_form_27 }
+ text = { trigger = { has_trait = xj_r1 } localization_key = xju_form_28 }
+ text = { localization_key = xju_form_29 }
+}
+
+XjuGap = {
+ type = character
+ text = { trigger = { xj_is_monk = yes } localization_key = xju_gap_0 }
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xju_gap_1 }
+ text = { trigger = { has_trait = xj_r23 } localization_key = xju_gap_2 }
+ text = { trigger = { has_trait = xjg_shendan } localization_key = xjg_borrowed }
+ text = { trigger = { has_character_flag = xj_unplaced } localization_key = xju_gap_3 }
+ text = { trigger = { xj_practices = no } localization_key = xju_gap_4 }
+ text = { trigger = { NOT = { has_variable = xj_qi } } localization_key = xju_gap_5 }
+ text = { trigger = { has_character_modifier = xj_burn } localization_key = xju_gap_6 }
+ text = { trigger = { xju_gap > 0 } localization_key = xju_gap_7 }
+ text = { localization_key = xju_gap_8 }
+}
+
+XjuPace = {
+ type = character
+ text = { trigger = { has_trait_with_flag = xjmt_stage_4 } localization_key = xju_pace_0 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_1 xju_grace1 > 0 } localization_key = xju_pace_1 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_2 xju_grace2 > 0 } localization_key = xju_pace_2 }
+ text = { trigger = { has_trait = xj_b3 xju_grace3 > 0 } localization_key = xju_pace_3 }
+ text = { trigger = { xj_is_monk = yes } localization_key = xju_pace_4 }
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xju_pace_5 }
+ text = { trigger = { has_trait = xj_r23 } localization_key = xju_pace_6 }
+ text = { trigger = { has_character_flag = xj_unplaced } localization_key = xju_pace_7 }
+ text = { trigger = { xj_practices = no xjq_door = yes } localization_key = xju_pace_8 }
+ text = { trigger = { xj_practices = no } localization_key = xju_pace_9 }
+ text = { trigger = { NOT = { has_variable = xj_qi } } localization_key = xju_pace_10 }
+ text = { localization_key = xju_pace_11 }
+}
+
+XjuAdvice = {
+ type = character
+ text = { trigger = { has_trait_with_flag = xjmt_stage_4 } localization_key = xju_advice_0 }
+ text = { trigger = { has_trait = xj_b3 var:xj_karma >= 3 } localization_key = xju_advice_1 }
+ text = { trigger = { xj_is_monk = yes xj_monk_ready = yes } localization_key = xju_advice_2 }
+ text = { trigger = { xj_is_monk = yes } localization_key = xju_advice_3 }
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xju_advice_4 }
+ text = { trigger = { xj_practices = no age < 7 } localization_key = xju_advice_5 }
+ text = { trigger = { xj_practices = no xjq_door = yes } localization_key = xju_advice_6 }
+ text = { trigger = { xj_practices = no } localization_key = xju_advice_7 }
+ text = { trigger = { has_character_flag = xj_collapsing } localization_key = xju_advice_8 }
+ text = { trigger = { has_trait = xj_r23 } localization_key = xju_advice_9 }
+ text = { trigger = { has_trait = xjg_shendan xjg_sheltered = no } localization_key = xjg_adrift }
+ text = { trigger = { has_character_flag = xj_unplaced } localization_key = xju_advice_10 }
+ text = { trigger = { NOT = { has_variable = xj_qi } } localization_key = xju_advice_11 }
+ text = { trigger = { has_character_modifier = xj_burn } localization_key = xju_advice_12 }
+ text = { trigger = { has_trait = xj_r22 NOT = { var:xj_route = 1 } } localization_key = xju_advice_13 }
+ text = { trigger = { has_trait = xj_r22 xj_seat_mine = no } localization_key = xju_advice_14 }
+ text = { trigger = { has_trait = xj_r22 xj_tai_free = no } localization_key = xju_advice_15 }
+ text = { trigger = { has_trait = xj_r22 xj_open_sky = no } localization_key = xju_advice_16 }
+ text = { trigger = { has_trait = xj_r22 NOT = { has_perk = xj_echo_perk } } localization_key = xju_advice_17 }
+ text = { trigger = { has_trait = xj_r22 var:xj_mixed < 3 } localization_key = xju_advice_18 }
+ text = { trigger = { has_trait = xj_r22 var:xj_deeds < 3 } localization_key = xju_advice_19 }
+ text = { trigger = { has_trait = xj_r21 has_character_flag = xj_gathering } localization_key = xju_advice_20 }
+ text = { trigger = { has_trait = xj_r21 xj_prove_visible = no } localization_key = xju_advice_21 }
+ text = { trigger = { has_trait = xj_r21 xj_kan_school = yes var:xj_other = 0 has_global_variable = xj_kan_settled xj_kan_six = yes } localization_key = xju_advice_22 }
+ text = { trigger = { has_trait = xj_r21 xj_kan_pilgrimage = yes xj_kan_resolve = no } localization_key = xju_advice_23 }
+ text = { trigger = { has_trait = xj_r21 xj_five_known = no } localization_key = xju_advice_24 }
+ text = { trigger = { has_trait = xj_r21 has_character_flag = xj_follow_star xj_can_turn_star = no } localization_key = xju_advice_25 }
+ text = { trigger = { has_trait = xj_r21 xjg_chosen = no } localization_key = xju_advice_26 }
+ text = { trigger = { has_trait = xj_r21 xj_has_gold = no } localization_key = xju_advice_27 }
+ text = { trigger = { has_trait = xj_r21 var:xj_power < 8 } localization_key = xju_advice_28 }
+ text = { trigger = { has_trait = xj_r21 var:xj_clue < 5 } localization_key = xju_advice_29 }
+ text = { trigger = { has_trait = xj_r21 OR = { has_character_modifier = xj_silence has_character_modifier = xj_fault has_character_modifier = xj_golden_scar } } localization_key = xju_advice_30 }
+ text = { trigger = { has_trait = xj_r20 xj_five_arts = no } localization_key = xju_advice_31 }
+ text = { trigger = { has_trait = xj_r19 var:xj_other > 0 } localization_key = xju_advice_32 }
+ text = { trigger = { has_trait = xj_r19 xj_kan_school = yes xj_kan_threshold = no } localization_key = xju_advice_33 }
+ text = { trigger = { has_trait = xj_r19 var:xj_ways < 3 } localization_key = xju_advice_34 }
+ text = { trigger = { has_trait = xj_r18 xj_own_base = no } localization_key = xju_advice_35 }
+ text = { trigger = { OR = { AND = { has_trait = xj_r15 xja_jade_path = no } has_trait = xj_r18 } xj_has_manual = no } localization_key = xju_advice_36 }
+ text = { trigger = { has_trait = xj_r18 xj_has_purple = no } localization_key = xju_advice_37 }
+ text = { trigger = { has_trait = xj_r18 var:xj_clue < 3 } localization_key = xju_advice_38 }
+ text = { trigger = { xju_rice_gap > 0 } localization_key = xju_advice_39 }
+ text = { trigger = { has_trait = xj_r15 xj_has_pill = no } localization_key = xju_advice_40 }
+ text = { trigger = { has_trait = xj_r18 xj_has_mirror = no } localization_key = xju_advice_41 }
+ text = { trigger = { has_trait = xj_r21 xj_ready = no } localization_key = xju_advice_42 }
+ text = { trigger = { has_trait = xj_r21 gold < 85 } localization_key = xju_advice_43 }
+ text = { trigger = { has_trait = xj_r21 is_at_war = yes } localization_key = xju_advice_44 }
+ text = { trigger = { has_trait = xj_r21 xju_can_kan = yes } localization_key = xju_advice_45 }
+ text = { trigger = { has_trait = xj_r21 xju_can_gold = yes } localization_key = xju_advice_46 }
+ text = { trigger = { has_trait = xj_r21 xj_kan_pilgrimage = yes } localization_key = xju_advice_47 }
+ text = { trigger = { has_trait = xj_r21 } localization_key = xju_advice_48 }
+ text = { trigger = { xj_ready = no has_character_flag = xj_hidden_court } localization_key = xju_advice_49 }
+ text = { trigger = { xj_ready = no var:xj_rice >= 6 } localization_key = xju_advice_50 }
+ text = { trigger = { xj_ready = no age >= 8 } localization_key = xju_advice_51 }
+ text = { trigger = { xj_ready = no } localization_key = xju_advice_52 }
+ text = { trigger = { xj_can_step = no } localization_key = xju_advice_53 }
+ text = { trigger = { has_trait = xj_r22 } localization_key = xju_advice_54 }
+ text = { trigger = { xj_covered = yes } localization_key = xju_advice_55 }
+ text = { trigger = { xj_gate = yes } localization_key = xju_advice_56 }
+ text = { localization_key = xju_advice_57 }
+}
+
+XjuSide = {
+ type = character
+ text = { trigger = { has_character_modifier = xjq_hiding } localization_key = xju_side_0 }
+ text = { trigger = { has_variable = xjb_oath } localization_key = xju_side_1 }
+ text = { trigger = { has_character_modifier = xjq_entangled } localization_key = xju_side_2 }
+ text = { trigger = { has_character_flag = xjb_sealed } localization_key = xju_side_3 }
+ text = { trigger = { has_variable = xjb_owner } localization_key = xju_side_4 }
+ text = { trigger = { has_character_flag = xjq_paid_school } localization_key = xju_side_5 }
+ text = { trigger = { has_character_flag = xj_court_busy } localization_key = xju_side_6 }
+ text = { trigger = { xj_is_monk = yes } localization_key = xju_side_7 }
+ text = { trigger = { has_character_flag = xj_follow_star } localization_key = xjg_star_note }
+ text = { trigger = { has_character_flag = xjg_waiting } localization_key = xjg_wait_note }
+ text = { trigger = { xjg_intent = yes xjg_sun_known = yes } localization_key = xjg_to_sun }
+ text = { trigger = { xjg_intent = yes xjg_moon_known = yes } localization_key = xjg_to_moon }
+ text = { trigger = { has_trait = xj_r21 xjg_sun_known = yes } localization_key = xjg_s_unpledged }
+ text = { trigger = { has_trait = xj_r21 xjg_moon_known = yes } localization_key = xju_side_8 }
+ text = { trigger = { has_trait = xj_r21 } localization_key = xju_side_9 }
+ text = { trigger = { xj_gate = yes } localization_key = xju_side_10 }
+ text = { localization_key = xju_side_11 }
+}
+
+XjuDetail = {
+ type = character
+ text = { trigger = { xj_is_monk = yes } localization_key = xju_detail_0 }
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xju_detail_1 }
+ text = { trigger = { xj_practices = no } localization_key = xju_detail_2 }
+ text = { trigger = { has_trait = xj_r23 } localization_key = xju_detail_3 }
+ text = { trigger = { has_character_flag = xj_unplaced } localization_key = xju_detail_4 }
+ text = { trigger = { has_trait = xj_r22 } localization_key = xju_detail_5 }
+ text = { trigger = { has_trait = xj_r21 xj_kan_pilgrimage = yes } localization_key = xju_detail_6 }
+ text = { trigger = { has_trait = xj_r21 } localization_key = xju_detail_7 }
+ text = { trigger = { has_trait = xj_r20 } localization_key = xju_detail_8 }
+ text = { trigger = { has_trait = xj_r19 xj_kan_school = yes } localization_key = xju_detail_9 }
+ text = { trigger = { has_trait = xj_r19 } localization_key = xju_detail_10 }
+ text = { trigger = { has_trait = xj_r18 } localization_key = xju_detail_11 }
+ text = { trigger = { has_trait = xj_r15 } localization_key = xju_detail_12 }
+ text = { trigger = { has_trait = xj_r6 } localization_key = xju_detail_13 }
+ text = { trigger = { xj_gate = yes } localization_key = xju_detail_14 }
+ text = { localization_key = xju_detail_15 }
+}
+
+XjuNote = {
+ type = character
+ text = { trigger = { is_alive = no } localization_key = xju_note_0 }
+ text = { trigger = { has_character_flag = xj_collapsing } localization_key = xju_note_1 }
+ text = { trigger = { has_character_modifier = xj_burn } localization_key = xju_note_2 }
+ text = { trigger = { is_imprisoned = yes xj_practices = yes is_ai = yes } localization_key = xj8_n_prison }
+ text = { trigger = { has_trait = xj_r6 xj8_short = yes } localization_key = xju_note_3 }
+ text = { trigger = { has_trait = xj_r6 is_ai = yes xj_can_step = yes } localization_key = xj8_n_six }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 xj8_missing_book = yes xj_has_pill = no } localization_key = xj8_n_build7 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 xj8_missing_book = yes } localization_key = xj8_n_build6 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 xj_has_pill = no } localization_key = xj8_n_build5 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes xj8_missing_book = yes xj_has_pill = no } localization_key = xju_note_4 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 } localization_key = xj8_n_build4 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes xj8_missing_book = yes } localization_key = xj8_n_build2 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes xj_has_pill = no } localization_key = xj8_n_build1 }
+ text = { trigger = { has_trait = xj_r15 xj_can_step = yes xj_has_pill = yes } localization_key = xj8_n_step }
+ text = { trigger = { has_trait = xj_r18 has_character_modifier = xjys_moon_vow } localization_key = xj8_n_vow }
+ text = { trigger = { has_trait = xj_r18 xj_own_base = no } localization_key = xj8_n_base }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes xj_has_manual = no } localization_key = xj8_n_tome }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes xj_has_purple = no } localization_key = xj8_n_scroll }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes var:xj_clue < 3 } localization_key = xj8_n_light }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes var:xj_rice < 45 } localization_key = xj8_n_grain }
+ text = { trigger = { has_trait = xj_r18 xj_can_step = yes } localization_key = xj8_n_tower }
+ text = { trigger = { has_trait = xj_r19 xj_ready = yes var:xj_other > 0 } localization_key = xj8_n_other }
+ text = { trigger = { xj8_old_pages = yes xj_has_manual = no } localization_key = xj8_n_homebook }
+ text = { trigger = { xj8_old_pages = yes var:xj_tuition < 3 } localization_key = xj8_n_power }
+ text = { trigger = { has_trait = xj_r19 xj_kan_school = yes xj_ready = yes xj_kan_threshold = no } localization_key = xj8_n_kan }
+ text = { trigger = { xj8_old_pages = yes } localization_key = xj8_n_arts }
+ text = { trigger = { has_trait = xj_r21 xj8_no_harvest = yes } localization_key = xj8_n_county }
+ text = { trigger = { has_trait = xj_r21 xj_ready = yes } localization_key = xj8_n_gold }
+ text = { trigger = { has_trait = xj_r22 } localization_key = xj8_n_void }
+ text = { trigger = { xj_beginner = yes age < 6 } localization_key = xju_note_5 }
+ text = { trigger = { xj_beginner = yes age < 7 has_trait = xj_seed } localization_key = xju_note_6 }
+ text = { trigger = { xj_beginner = yes age < 7 } localization_key = xju_note_7 }
+ text = { trigger = { xj_beginner = yes has_trait = xj_seed } localization_key = xju_note_8 }
+ text = { trigger = { xjq_entry = yes } localization_key = xju_note_9 }
+ text = { trigger = { xj_beginner = yes } localization_key = xju_note_10 }
+ text = { trigger = { xj_is_monk = yes xj_monk_ready = yes } localization_key = xju_note_11 }
+ text = { trigger = { xj_is_monk = yes } localization_key = xju_note_12 }
+ text = { trigger = { xj_upper_body = yes } localization_key = xju_note_13 }
+ text = { trigger = { has_character_flag = xj_gathering } localization_key = xju_note_14 }
+ text = { trigger = { xj_practices = yes xj_ready = yes } localization_key = xju_note_15 }
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xju_note_16 }
+ text = { localization_key = xju_note_17 }
+}
+
+XjuMemberTip = {
+ type = character
+ text = { trigger = { is_alive = no } localization_key = xju_membertip_0 }
+ text = { trigger = { has_character_flag = xj_collapsing } localization_key = xju_membertip_1 }
+ text = { trigger = { has_character_modifier = xj_burn } localization_key = xju_membertip_2 }
+ text = { trigger = { is_imprisoned = yes xj_practices = yes is_ai = yes } localization_key = xj8_h_prison }
+ text = { trigger = { has_trait = xj_r6 xj8_short = yes } localization_key = xju_membertip_3 }
+ text = { trigger = { has_trait = xj_r6 is_ai = yes xj_can_step = yes } localization_key = xj8_h_six }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 xj8_missing_book = yes xj_has_pill = no } localization_key = xj8_h_build7 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 xj8_missing_book = yes } localization_key = xj8_h_build6 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 xj_has_pill = no } localization_key = xj8_h_build5 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes xj8_missing_book = yes xj_has_pill = no } localization_key = xju_membertip_4 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes var:xj_rice < 20 } localization_key = xj8_h_build4 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes xj8_missing_book = yes } localization_key = xj8_h_build2 }
+ text = { trigger = { has_trait = xj_r15 xj_ready = yes xj_has_pill = no } localization_key = xj8_h_build1 }
+ text = { trigger = { has_trait = xj_r15 xj_can_step = yes xj_has_pill = yes } localization_key = xj8_h_step }
+ text = { trigger = { has_trait = xj_r18 has_character_modifier = xjys_moon_vow } localization_key = xj8_h_vow }
+ text = { trigger = { has_trait = xj_r18 xj_own_base = no } localization_key = xj8_h_base }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes xj_has_manual = no } localization_key = xj8_h_tome }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes xj_has_purple = no } localization_key = xj8_h_scroll }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes var:xj_clue < 3 } localization_key = xj8_h_light }
+ text = { trigger = { has_trait = xj_r18 xj_ready = yes var:xj_rice < 45 } localization_key = xj8_h_grain }
+ text = { trigger = { has_trait = xj_r18 xj_can_step = yes } localization_key = xj8_h_tower }
+ text = { trigger = { has_trait = xj_r19 xj_ready = yes var:xj_other > 0 } localization_key = xj8_h_other }
+ text = { trigger = { xj8_old_pages = yes xj_has_manual = no } localization_key = xj8_h_homebook }
+ text = { trigger = { xj8_old_pages = yes var:xj_tuition < 3 } localization_key = xj8_h_power }
+ text = { trigger = { has_trait = xj_r19 xj_kan_school = yes xj_ready = yes xj_kan_threshold = no } localization_key = xj8_h_kan }
+ text = { trigger = { xj8_old_pages = yes } localization_key = xj8_h_arts }
+ text = { trigger = { has_trait = xj_r21 xj8_no_harvest = yes } localization_key = xj8_h_county }
+ text = { trigger = { has_trait = xj_r21 xj_ready = yes } localization_key = xj8_h_gold }
+ text = { trigger = { has_trait = xj_r22 } localization_key = xj8_h_void }
+ text = { trigger = { xj_beginner = yes age < 6 } localization_key = xju_membertip_5 }
+ text = { trigger = { xj_beginner = yes age < 7 } localization_key = xju_membertip_6 }
+ text = { trigger = { xjq_entry = yes } localization_key = xju_membertip_7 }
+ text = { trigger = { xj_beginner = yes } localization_key = xju_membertip_8 }
+ text = { trigger = { xj_is_monk = yes } localization_key = xju_membertip_9 }
+ text = { trigger = { xj_upper_body = yes } localization_key = xju_membertip_10 }
+ text = { trigger = { xj_practices = yes xj_ready = yes } localization_key = xju_membertip_11 }
+ text = { trigger = { xj_practices = yes } localization_key = xju_membertip_12 }
+ text = { localization_key = xju_membertip_13 }
+}
+
+XjuFamilyTab = {
+ type = character
+ text = { trigger = { xjq_in_heaven = yes } localization_key = xju_familytab_0 }
+ text = { localization_key = xju_familytab_1 }
+}
+
+XjuFamilyBrow = {
+ type = character
+ text = { trigger = { xjq_in_heaven = yes } localization_key = xju_familybrow_0 }
+ text = { localization_key = xju_familybrow_1 }
+}
+
+XjuFamilyTabHelp = {
+ type = character
+ text = { trigger = { xjq_in_heaven = yes } localization_key = xju_familytabhelp_0 }
+ text = { localization_key = xju_familytabhelp_1 }
+}

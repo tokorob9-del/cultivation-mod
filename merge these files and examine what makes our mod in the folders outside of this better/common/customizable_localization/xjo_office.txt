@@ -1,0 +1,85 @@
+﻿XjoCouncil = {
+	type = character
+	text = { trigger = { has_government = xj_three_government primary_title ?= title:k_xj_chi } localization_key = xjo_chi_council }
+	text = { trigger = { has_government = xj_three_government highest_held_title_tier < tier_kingdom } localization_key = xjo_branch_council }
+	text = { trigger = { has_government = xj_three_government } localization_key = xjo_three_council }
+	text = { trigger = { has_government = xj_gate_government } localization_key = xjo_gate_council }
+	text = { trigger = { has_government = xj_clans_government highest_held_title_tier < tier_duchy } localization_key = xjo_house_council }
+	text = { trigger = { has_government = xj_clans_government } localization_key = xjo_clans_council }
+	text = { trigger = { has_government = xj_abbey_government } localization_key = xjo_abbey_council }
+	text = { trigger = { has_government = xj_court_government } localization_key = xjo_court_council }
+	text = { trigger = { has_government = xj_valley_government } localization_key = xjo_valley_council }
+	text = { trigger = { has_government = xj_sea_government } localization_key = xjo_sea_council }
+	text = { trigger = { xj_n_sovereign = yes } localization_key = xjo_zhao_council }
+	text = { trigger = { has_government = xj_n_celestial_government } localization_key = xjo_n_celestial_council }
+	text = { trigger = { has_government = xj_cave_government } localization_key = xjo_cave_council }
+	text = { localization_key = xjo_default_council }
+}
+
+XjoCourt = {
+	type = character
+	text = { trigger = { has_government = xj_three_government primary_title ?= title:k_xj_chi } localization_key = xjo_chi_court }
+	text = { trigger = { has_government = xj_three_government highest_held_title_tier < tier_kingdom } localization_key = xjo_branch_court }
+	text = { trigger = { has_government = xj_three_government } localization_key = xjo_three_court }
+	text = { trigger = { has_government = xj_gate_government } localization_key = xjo_gate_court }
+	text = { trigger = { has_government = xj_clans_government highest_held_title_tier < tier_duchy } localization_key = xjo_house_court }
+	text = { trigger = { has_government = xj_clans_government } localization_key = xjo_clans_court }
+	text = { trigger = { has_government = xj_abbey_government } localization_key = xjo_abbey_court }
+	text = { trigger = { has_government = xj_court_government } localization_key = xjo_court_court }
+	text = { trigger = { has_government = xj_valley_government } localization_key = xjo_valley_court }
+	text = { trigger = { has_government = xj_sea_government } localization_key = xjo_sea_court }
+	text = { trigger = { xj_n_sovereign = yes } localization_key = xjo_zhao_court }
+	text = { trigger = { has_government = xj_n_celestial_government } localization_key = xjo_n_celestial_court }
+	text = { trigger = { has_government = xj_cave_government } localization_key = xjo_cave_court }
+	text = { localization_key = xjo_default_court }
+}
+
+XjoOffices = {
+	type = character
+	text = { trigger = { has_government = xj_three_government primary_title ?= title:k_xj_chi } localization_key = xjo_chi_offices }
+	text = { trigger = { has_government = xj_three_government highest_held_title_tier < tier_kingdom } localization_key = xjo_branch_offices }
+	text = { trigger = { has_government = xj_three_government } localization_key = xjo_three_offices }
+	text = { trigger = { has_government = xj_gate_government } localization_key = xjo_gate_offices }
+	text = { trigger = { has_government = xj_clans_government highest_held_title_tier < tier_duchy } localization_key = xjo_house_offices }
+	text = { trigger = { has_government = xj_clans_government } localization_key = xjo_clans_offices }
+	text = { trigger = { has_government = xj_abbey_government } localization_key = xjo_abbey_offices }
+	text = { trigger = { has_government = xj_court_government } localization_key = xjo_court_offices }
+	text = { trigger = { has_government = xj_valley_government } localization_key = xjo_valley_offices }
+	text = { trigger = { has_government = xj_sea_government } localization_key = xjo_sea_offices }
+	text = { trigger = { xj_n_sovereign = yes } localization_key = xjo_zhao_offices }
+	text = { trigger = { has_government = xj_n_celestial_government } localization_key = xjo_n_celestial_offices }
+	text = { trigger = { has_government = xj_cave_government } localization_key = xjo_cave_offices }
+	text = { localization_key = xjo_default_offices }
+}
+
+XjoFolk = {
+	type = character
+	text = { trigger = { has_government = xj_three_government primary_title ?= title:k_xj_chi } localization_key = xjo_chi_folk }
+	text = { trigger = { has_government = xj_three_government highest_held_title_tier < tier_kingdom } localization_key = xjo_branch_folk }
+	text = { trigger = { has_government = xj_three_government } localization_key = xjo_three_folk }
+	text = { trigger = { has_government = xj_gate_government } localization_key = xjo_gate_folk }
+	text = { trigger = { has_government = xj_clans_government highest_held_title_tier < tier_duchy } localization_key = xjo_house_folk }
+	text = { trigger = { has_government = xj_clans_government } localization_key = xjo_clans_folk }
+	text = { trigger = { has_government = xj_abbey_government } localization_key = xjo_abbey_folk }
+	text = { trigger = { has_government = xj_court_government } localization_key = xjo_court_folk }
+	text = { trigger = { has_government = xj_valley_government } localization_key = xjo_valley_folk }
+	text = { trigger = { has_government = xj_sea_government } localization_key = xjo_sea_folk }
+	text = { trigger = { xj_n_sovereign = yes } localization_key = xjo_zhao_folk }
+	text = { trigger = { has_government = xj_n_celestial_government } localization_key = xjo_n_celestial_folk }
+	text = { trigger = { has_government = xj_cave_government } localization_key = xjo_cave_folk }
+	text = { localization_key = xjo_default_folk }
+}
+
+XjoSuperior = {
+	type = character
+	text = { trigger = { has_government = xj_three_government } localization_key = xjo_three_superior }
+	text = { trigger = { has_government = xj_gate_government } localization_key = xjo_gate_superior }
+	text = { trigger = { has_government = xj_clans_government } localization_key = xjo_clans_superior }
+	text = { trigger = { has_government = xj_abbey_government } localization_key = xjo_abbey_superior }
+	text = { trigger = { has_government = xj_valley_government } localization_key = xjo_valley_superior }
+	text = { trigger = { has_government = xj_sea_government } localization_key = xjo_sea_superior }
+	text = { trigger = { has_government = xj_court_government } localization_key = xjo_court_superior }
+	text = { trigger = { has_government = xj_n_celestial_government } localization_key = xjo_n_celestial_superior }
+	text = { trigger = { has_government = xj_cave_government } localization_key = xjo_cave_superior }
+	text = { localization_key = xjo_default_superior }
+}

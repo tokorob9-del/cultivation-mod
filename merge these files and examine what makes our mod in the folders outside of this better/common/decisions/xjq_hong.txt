@@ -1,0 +1,26 @@
+﻿xjq_vermilion_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xjq_vermilion_decision_desc
+ selection_tooltip = xjq_vermilion_decision_tooltip
+ confirm_text = xjq_vermilion_decision_confirm
+ ai_check_interval = 36
+ is_shown = {
+  is_ruler = yes has_trait = xj_seed
+  has_dynasty = yes dynasty = dynasty:xj_house_1
+  xj_rank >= 3 xj_rank < 5 xj_practices = yes
+  NOT = { has_trait = xjq_red }
+ }
+ is_valid = {
+  custom_tooltip = { text = xjq_rain_cost var:xj_rice >= 30 var:xj_clue >= 2 }
+ }
+ effect = {
+  change_variable = { name = xj_rice add = -30 }
+  change_variable = { name = xj_clue add = -2 }
+  add_trait = xjq_red
+  change_variable = { name = xj_power add = 2 }
+ }
+ ai_will_do = {
+  base = 0
+  modifier = { add = 55 var:xj_rice >= 90 var:xj_clue >= 5 is_at_war = no }
+ }
+}

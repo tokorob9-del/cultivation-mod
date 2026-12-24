@@ -1,0 +1,40 @@
+﻿xj_decision_nw_boat = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_decision_nw_boat_desc selection_tooltip = xj_decision_nw_boat_tooltip confirm_text = xj_decision_nw_boat_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjnw_person = yes xj_rank = 4 has_trait = xj_cold_art_1 }
+ is_valid = { custom_tooltip = { text = xjnw_boat_ok xjnw_boat_allowed = yes } }
+ effect = { custom_tooltip = xjnw_boat_tip hidden_effect = { xjnw_boat_use = yes } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 5 }
+}
+xj_decision_nw_hunt = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_decision_nw_hunt_desc selection_tooltip = xj_decision_nw_hunt_tooltip confirm_text = xj_decision_nw_hunt_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjnw_person = yes xj_rank = 4 has_trait = xj_cold_art_1 }
+ is_valid = { custom_tooltip = { text = xjnw_hunt_ok xjnw_hunt_allowed = yes } }
+ effect = { custom_tooltip = xjnw_hunt_tip hidden_effect = { xjnw_hunt_use = yes } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 6 }
+}
+xj_decision_nw_teach = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_decision_nw_teach_desc selection_tooltip = xj_decision_nw_teach_tooltip confirm_text = xj_decision_nw_teach_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjnw_person = yes xj_rank >= 3 }
+ is_valid = { custom_tooltip = { text = xjnw_teach_ok xjnw_teach_allowed = yes } }
+ effect = { custom_tooltip = xjnw_teach_tip hidden_effect = { xjnw_teach_use = yes } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 5 }
+}
+xj_decision_nw_legacy = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_decision_nw_legacy_desc selection_tooltip = xj_decision_nw_legacy_tooltip confirm_text = xj_decision_nw_legacy_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjnw_person = yes has_character_flag = xjnw_0001_done }
+ is_valid = { custom_tooltip = { text = xjnw_legacy_ok xjnw_legacy_allowed = yes } }
+ effect = { custom_tooltip = xjnw_legacy_tip hidden_effect = { xjnw_legacy_use = yes } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 12 }
+}

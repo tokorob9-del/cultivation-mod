@@ -1,0 +1,401 @@
+﻿XjmtRank = {
+ type = character
+ text = { trigger = { has_trait = xj_zhibei_faxiang } localization_key = xjmt_rank_0 }
+ text = { trigger = { has_trait_with_flag = xjmt_form } localization_key = xjmt_rank_1 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } localization_key = xjmt_rank_2 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 } localization_key = xjmt_rank_3 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_2 } localization_key = xjmt_rank_4 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_1 } localization_key = xjmt_rank_5 }
+ text = { localization_key = xjmt_rank_6 }
+}
+
+XjmtLine = {
+ type = character
+ text = { trigger = { xjmt_unassigned = yes } localization_key = xjmt_line_0 }
+ text = { trigger = { faith = faith:xj_line_lotus } localization_key = xjmt_line_1 }
+ text = { trigger = { faith = faith:xj_line_precept } localization_key = xjmt_line_2 }
+ text = { trigger = { faith = faith:xj_line_wrath } localization_key = xjmt_line_3 }
+ text = { trigger = { faith = faith:xj_line_desire } localization_key = xjmt_line_4 }
+ text = { trigger = { faith = faith:xj_line_void } localization_key = xjmt_line_5 }
+ text = { trigger = { faith = faith:xj_line_mercy } localization_key = xjmt_line_6 }
+ text = { trigger = { faith = faith:xj_line_mu } localization_key = xjmt_line_7 }
+ text = { trigger = { faith = faith:xj_line_konghai } localization_key = xjmt_line_8 }
+ text = { trigger = { faith = faith:xj_line_liao } localization_key = xjmt_line_9 }
+ text = { localization_key = xjmt_line_10 }
+}
+
+XjmtKind = {
+ type = character
+ text = { trigger = { xjgs_path = yes } localization_key = xjmt_kind_0 }
+ text = { trigger = { xjfs_current = yes } localization_key = xjmt_kind_1 }
+ text = { localization_key = xjmt_kind_2 }
+}
+
+XjmtSteps = {
+ type = character
+ text = { trigger = { xjgs_path = yes } localization_key = xjmt_steps_0 }
+ text = { trigger = { xjfs_current = yes } localization_key = xjmt_steps_1 }
+ text = { localization_key = xjmt_steps_2 }
+}
+
+XjmtRoad = {
+ type = character
+ text = { trigger = { var:xjgs_hand ?= 1 } localization_key = xjmt_road_0 }
+ text = { trigger = { var:xjgs_hand ?= 2 } localization_key = xjmt_road_1 }
+ text = { trigger = { var:xjgs_hand ?= 3 } localization_key = xjmt_road_2 }
+ text = { trigger = { var:xjgs_hand ?= 4 } localization_key = xjmt_road_3 }
+ text = { localization_key = xjmt_road_4 }
+}
+
+XjmtBond = {
+ type = character
+ text = { trigger = { has_character_flag = xjgs_bond } localization_key = xjmt_bond_0 }
+ text = { localization_key = xjmt_bond_1 }
+}
+
+XjmtSoil = {
+ type = character
+ text = { trigger = { has_character_flag = xj_land } localization_key = xjmt_soil_0 }
+ text = { localization_key = xjmt_soil_1 }
+}
+
+XjmtSeat = {
+ type = character
+ text = { trigger = { xjgs_proven = yes } localization_key = xjmt_seat_0 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } localization_key = xjmt_seat_1 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 } localization_key = xjmt_seat_2 }
+ text = { localization_key = xjmt_seat_3 }
+}
+
+XjmtPower = {
+ type = character
+ text = { trigger = { xjfs_south = yes } localization_key = xjmt_power_0 }
+ text = { trigger = { xjgs_proven = yes } localization_key = xjmt_power_1 }
+ text = { trigger = { xjfs_open = no } localization_key = xjmt_power_2 }
+ text = { trigger = { xjfs_active = yes } localization_key = xjmt_power_3 }
+ text = { localization_key = xjmt_power_4 }
+}
+
+XjmtProvider = {
+ type = character
+ text = { trigger = { xjgs_proven = yes } localization_key = xjmt_provider_0 }
+ text = { trigger = { xjfs_south = yes } localization_key = xjmt_provider_1 }
+ text = { trigger = { xjfs_patron = yes } localization_key = xjmt_provider_2 }
+ text = { trigger = { has_character_flag = xjfs_to_form xjfs_has_elder = no } localization_key = xjmt_provider_3 }
+ text = { trigger = { xjfs_has_elder = no } localization_key = xjmt_provider_4 }
+ text = { localization_key = xjmt_provider_5 }
+}
+
+XjmtWait = {
+ type = character
+ text = { trigger = { xjgs_proven = yes has_character_flag = xjmt_spoken } localization_key = xjmt_wait_0 }
+ text = { trigger = { xjgs_proven = yes } localization_key = xjmt_wait_1 }
+ text = { trigger = { has_character_flag = xjfs_wait } localization_key = xjmt_wait_2 }
+ text = { localization_key = xjmt_wait_3 }
+}
+
+XjmtLand = {
+ type = character
+ text = { trigger = { xjgs_proven = yes xjmt_seated = yes } localization_key = xjmt_land_0 }
+ text = { localization_key = xjmt_land_1 }
+}
+
+XjmtSecluded = {
+ type = character
+ text = { trigger = { xjmt_still = yes has_character_flag = xjmp_independent } localization_key = xjmt_secluded_0 }
+ text = { trigger = { xjmt_still = yes xjgs_path = yes } localization_key = xjmt_secluded_1 }
+ text = { trigger = { xjmt_still = yes xjfs_south = yes } localization_key = xjmt_secluded_2 }
+ text = { trigger = { xjmt_still = yes } localization_key = xjmt_secluded_3 }
+ text = { trigger = { xjmt_seated = yes } localization_key = xjmt_secluded_4 }
+ text = { localization_key = xjmt_secluded_5 }
+}
+
+XjmtHome = {
+ type = character
+ text = { trigger = { var:xjq_successor ?= { is_alive = yes } } localization_key = xjmt_home_0 }
+ text = { trigger = { var:xjq_home.holder ?= { is_alive = yes } } localization_key = xjmt_home_1 }
+ text = { localization_key = xjmt_home_2 }
+}
+
+XjmtForecast = {
+ type = character
+ text = { trigger = { xjgs_special = yes } localization_key = xjmt_forecast_0 }
+ text = { trigger = { xjgs_last = yes } localization_key = xjmt_forecast_1 }
+ text = { localization_key = xjmt_forecast_2 }
+}
+
+XjmtAim = {
+ type = character
+ text = { trigger = { xjmt_unassigned = yes } localization_key = xjmt_aim_0 }
+ text = { trigger = { xjgs_proven = yes } localization_key = xjmt_aim_1 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_1 } localization_key = xjmt_aim_2 }
+ text = { trigger = { xjgs_path = yes has_trait_with_flag = xjmt_stage_2 } localization_key = xjmt_aim_3 }
+ text = { trigger = { xjgs_path = yes xjgs_special = yes } localization_key = xjmt_aim_4 }
+ text = { trigger = { xjgs_path = yes } localization_key = xjmt_aim_5 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_2 } localization_key = xjmt_aim_6 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 var:xjfs_rank < 3 } localization_key = xjmt_aim_7 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 } localization_key = xjmt_aim_8 }
+ text = { trigger = { xjfs_south = yes } localization_key = xjmt_aim_9 }
+ text = { trigger = { xjmp_own_course = yes } localization_key = xjmt_aim_10 }
+ text = { trigger = { xjmp_vow_open = yes xjmp_grove_open = yes } localization_key = xjmt_aim_11 }
+ text = { localization_key = xjmt_aim_12 }
+}
+
+XjmtGoal = {
+ type = character
+ text = { trigger = { xjmt_unassigned = yes } localization_key = xjmt_goal_0 }
+ text = { trigger = { xjgs_proven = yes } localization_key = xjmt_goal_1 }
+ text = { trigger = { xjgs_path = yes has_trait_with_flag = xjmt_stage_1 } localization_key = xjmt_goal_2 }
+ text = { trigger = { xjgs_path = yes has_trait_with_flag = xjmt_stage_2 } localization_key = xjmt_goal_3 }
+ text = { trigger = { xjgs_path = yes xjgs_special = yes } localization_key = xjmt_goal_4 }
+ text = { trigger = { xjgs_path = yes } localization_key = xjmt_goal_5 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_1 } localization_key = xjmt_goal_6 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_2 } localization_key = xjmt_goal_7 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 var:xjfs_rank < 3 } localization_key = xjmt_goal_8 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 xjfs_sworn = yes xjfs_patron = no } localization_key = xjmt_goal_9 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 } localization_key = xjmt_goal_10 }
+ text = { trigger = { xjmp_own_course = yes } localization_key = xjmt_goal_11 }
+ text = { trigger = { xjmp_vow_open = yes xjmp_grove_open = yes } localization_key = xjmt_goal_12 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_4 xjgs_proven = no NOT = { has_character_flag = xj_land } } localization_key = xjmt_goal_13 }
+ text = { localization_key = xjmt_goal_14 }
+}
+
+XjmtGuide = {
+ type = character
+ text = { trigger = { xjmt_unassigned = yes } localization_key = xjmt_guide_0 }
+ text = { trigger = { xjgs_proven = yes xjmt_still = no } localization_key = xjmt_guide_1 }
+ text = { trigger = { xjgs_proven = yes has_character_flag = xjmt_spoken } localization_key = xjmt_guide_2 }
+ text = { trigger = { xjgs_proven = yes } localization_key = xjmt_guide_3 }
+ text = { trigger = { has_character_flag = xjmp_awaiting } localization_key = xjmt_guide_4 }
+ text = { trigger = { xjgs_safe = no } localization_key = xjmt_guide_5 }
+ text = { trigger = { xjgs_first = yes } localization_key = xjmt_guide_6 }
+ text = { trigger = { xjgs_second = yes } localization_key = xjmt_guide_7 }
+ text = { trigger = { xjgs_focus = yes } localization_key = xjmt_guide_8 }
+ text = { trigger = { xjgs_path = yes xjgs_special = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no } localization_key = xjmt_guide_9 }
+ text = { trigger = { xjmp_vow_open = yes xjmp_grove_open = yes } localization_key = xjmt_guide_10 }
+ text = { trigger = { xjmp_vow_open = yes xjfs_seven = yes } localization_key = xjmt_guide_11 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_4 xjgs_proven = no has_character_modifier = xjgs_veil } localization_key = xjmt_guide_12 }
+ text = { trigger = { xjmp_prayer_ready = yes is_activity_type_on_cooldown = activity_xjmp_vow } localization_key = xjmt_guide_13 }
+ text = { trigger = { xjmp_vow_open = yes xjgs_path = yes } localization_key = xjmt_guide_14 }
+ text = { trigger = { xjgs_path = yes has_character_flag = xjgs_maturing } localization_key = xjmt_guide_15 }
+ text = { trigger = { xjgs_path = yes has_trait_with_flag = xjmt_stage_2 NOT = { has_character_flag = xjgs_bond } } localization_key = xjmt_guide_16 }
+ text = { trigger = { xjgs_path = yes xjgs_is_free = no } localization_key = xjmt_guide_17 }
+ text = { trigger = { xjgs_path = yes } localization_key = xjmt_guide_18 }
+ text = { trigger = { xj_monk_ready = yes } localization_key = xjmt_guide_19 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_1 } localization_key = xjmt_guide_20 }
+ text = { trigger = { xjmp_own_course = yes xjgd_owner = no } localization_key = xjmt_guide_21 }
+ text = { trigger = { xjmp_own_course = yes xjmp_free_place = no } localization_key = xjmt_guide_22 }
+ text = { trigger = { xjmp_own_course = yes is_activity_type_on_cooldown = activity_xjmp_vow } localization_key = xjmt_guide_23 }
+ text = { trigger = { xjmp_own_course = yes } localization_key = xjmt_guide_24 }
+ text = { trigger = { xjfs_open = no } localization_key = xjmt_guide_25 }
+ text = { trigger = { xjfs_great = yes } localization_key = xjmt_guide_26 }
+ text = { trigger = { xjfs_low = yes } localization_key = xjmt_guide_27 }
+ text = { trigger = { xjfs_next = yes } localization_key = xjmt_guide_28 }
+ text = { trigger = { xjfs_rise = yes } localization_key = xjmt_guide_29 }
+ text = { trigger = { xjfs_can_succeed = yes xjfs_south = yes is_activity_type_on_cooldown = activity_xjmp_vow } localization_key = xjmt_guide_30 }
+ text = { trigger = { xjfs_can_succeed = yes xjfs_seven = yes is_activity_type_on_cooldown = activity_xjmp_grove } localization_key = xjmt_guide_31 }
+ text = { trigger = { xjfs_can_succeed = yes xjfs_south = yes } localization_key = xjmt_guide_32 }
+ text = { trigger = { xjfs_can_succeed = yes } localization_key = xjmt_guide_33 }
+ text = { trigger = { xjfs_junior = yes var:xj_karma >= 6 } localization_key = xjmt_guide_34 }
+ text = { trigger = { xjfs_junior = yes xjfs_sworn = no xjfs_southern_help = no xjfs_has_elder = yes xjfs_has_candidate = no } localization_key = xjmt_guide_35 }
+ text = { trigger = { xjfs_junior = yes xjfs_sworn = no xjfs_southern_help = no xjfs_has_elder = yes } localization_key = xjmt_guide_36 }
+ text = { trigger = { xjfs_junior = yes xjfs_southern_help = no xjfs_south = yes } localization_key = xjmt_guide_37 }
+ text = { trigger = { xjfs_junior = yes faith = faith:xj_line_lotus xjfs_sworn = no xjfs_has_elder = no var:xj_lamp < 2 } localization_key = xjmt_guide_38 }
+ text = { trigger = { xjfs_junior = yes faith = faith:xj_line_precept xjfs_sworn = no xjfs_has_elder = no var:xj_lamp < 2 } localization_key = xjmt_guide_39 }
+ text = { trigger = { xjfs_junior = yes faith = faith:xj_line_wrath xjfs_sworn = no xjfs_has_elder = no var:xj_lamp < 2 } localization_key = xjmt_guide_40 }
+ text = { trigger = { xjfs_junior = yes faith = faith:xj_line_desire xjfs_sworn = no xjfs_has_elder = no var:xj_lamp < 2 } localization_key = xjmt_guide_41 }
+ text = { trigger = { xjfs_junior = yes faith = faith:xj_line_void xjfs_sworn = no xjfs_has_elder = no var:xj_lamp < 2 } localization_key = xjmt_guide_42 }
+ text = { trigger = { xjfs_junior = yes faith = faith:xj_line_mercy xjfs_sworn = no xjfs_has_elder = no var:xj_lamp < 2 } localization_key = xjmt_guide_43 }
+ text = { trigger = { xjfs_junior = yes faith = faith:xj_line_mu xjfs_sworn = no xjfs_has_elder = no var:xj_lamp < 2 } localization_key = xjmt_guide_44 }
+ text = { trigger = { xjfs_junior = yes xjfs_sworn = no xjfs_has_elder = no } localization_key = xjmt_guide_45 }
+ text = { trigger = { has_character_flag = xjfs_wait has_trait_with_flag = xjmt_stage_3 } localization_key = xjmt_guide_46 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 var:xjfs_rank >= 3 xjfs_room = no } localization_key = xjmt_guide_47 }
+ text = { trigger = { xjfs_junior = yes var:xj_lamp < 1 has_trait_with_flag = xjmt_stage_3 } localization_key = xjmt_guide_48 }
+ text = { trigger = { has_trait_with_flag = xjmt_stage_3 var:xjfs_rank >= 3 var:xj_karma >= 3 } localization_key = xjmt_guide_49 }
+ text = { trigger = { xjfs_junior = yes } localization_key = xjmt_guide_50 }
+ text = { trigger = { var:xj_turn < 6 } localization_key = xjmt_guide_51 }
+ text = { trigger = { NOT = { has_character_flag = xj_land } } localization_key = xjmt_guide_52 }
+ text = { trigger = { var:xj_turn < 9 } localization_key = xjmt_guide_53 }
+ text = { trigger = { faith.var:xjfs_occupant ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_guide_54 }
+ text = { trigger = { xjfs_south = yes NOT = { has_title = title:c_xj_konghai } xjgd_owner = no } localization_key = xjmt_guide_55 }
+ text = { trigger = { var:xj_karma >= 3 } localization_key = xjmt_guide_56 }
+ text = { localization_key = xjmt_guide_57 }
+}
+
+XjmtGatelotus = {
+ type = character
+ text = { trigger = { faith:xj_line_lotus = { has_variable = xjfs_silent } } localization_key = xjmt_gatelotus_0 }
+ text = { trigger = { var:xjmt_lord_lotus ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gatelotus_1 }
+ text = { localization_key = xjmt_gatelotus_2 }
+}
+
+XjmtSeatlotus = {
+ type = character
+ text = { trigger = { faith:xj_line_lotus = { has_variable = xjfs_expanded } } localization_key = xjmt_seatlotus_0 }
+ text = { localization_key = xjmt_seatlotus_1 }
+}
+
+XjmtElderlotus = {
+ type = character
+ text = { trigger = { var:xjmt_lord_lotus ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_elderlotus_0 }
+ text = { localization_key = xjmt_elderlotus_1 }
+}
+
+XjmtGateprecept = {
+ type = character
+ text = { trigger = { faith:xj_line_precept = { has_variable = xjfs_silent } } localization_key = xjmt_gateprecept_0 }
+ text = { trigger = { var:xjmt_lord_precept ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gateprecept_1 }
+ text = { localization_key = xjmt_gateprecept_2 }
+}
+
+XjmtSeatprecept = {
+ type = character
+ text = { trigger = { faith:xj_line_precept = { has_variable = xjfs_expanded } } localization_key = xjmt_seatprecept_0 }
+ text = { localization_key = xjmt_seatprecept_1 }
+}
+
+XjmtElderprecept = {
+ type = character
+ text = { trigger = { var:xjmt_lord_precept ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_elderprecept_0 }
+ text = { localization_key = xjmt_elderprecept_1 }
+}
+
+XjmtGatewrath = {
+ type = character
+ text = { trigger = { faith:xj_line_wrath = { has_variable = xjfs_silent } } localization_key = xjmt_gatewrath_0 }
+ text = { trigger = { var:xjmt_lord_wrath ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gatewrath_1 }
+ text = { localization_key = xjmt_gatewrath_2 }
+}
+
+XjmtSeatwrath = {
+ type = character
+ text = { trigger = { faith:xj_line_wrath = { has_variable = xjfs_expanded } } localization_key = xjmt_seatwrath_0 }
+ text = { localization_key = xjmt_seatwrath_1 }
+}
+
+XjmtElderwrath = {
+ type = character
+ text = { trigger = { var:xjmt_lord_wrath ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_elderwrath_0 }
+ text = { localization_key = xjmt_elderwrath_1 }
+}
+
+XjmtGatedesire = {
+ type = character
+ text = { trigger = { faith:xj_line_desire = { has_variable = xjfs_silent } } localization_key = xjmt_gatedesire_0 }
+ text = { trigger = { var:xjmt_lord_desire ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gatedesire_1 }
+ text = { localization_key = xjmt_gatedesire_2 }
+}
+
+XjmtSeatdesire = {
+ type = character
+ text = { trigger = { faith:xj_line_desire = { has_variable = xjfs_expanded } } localization_key = xjmt_seatdesire_0 }
+ text = { localization_key = xjmt_seatdesire_1 }
+}
+
+XjmtElderdesire = {
+ type = character
+ text = { trigger = { var:xjmt_lord_desire ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_elderdesire_0 }
+ text = { localization_key = xjmt_elderdesire_1 }
+}
+
+XjmtGatevoid = {
+ type = character
+ text = { trigger = { faith:xj_line_void = { has_variable = xjfs_silent } } localization_key = xjmt_gatevoid_0 }
+ text = { trigger = { var:xjmt_lord_void ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gatevoid_1 }
+ text = { localization_key = xjmt_gatevoid_2 }
+}
+
+XjmtSeatvoid = {
+ type = character
+ text = { trigger = { faith:xj_line_void = { has_variable = xjfs_expanded } } localization_key = xjmt_seatvoid_0 }
+ text = { localization_key = xjmt_seatvoid_1 }
+}
+
+XjmtEldervoid = {
+ type = character
+ text = { trigger = { var:xjmt_lord_void ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_eldervoid_0 }
+ text = { localization_key = xjmt_eldervoid_1 }
+}
+
+XjmtGatemercy = {
+ type = character
+ text = { trigger = { faith:xj_line_mercy = { has_variable = xjfs_silent } } localization_key = xjmt_gatemercy_0 }
+ text = { trigger = { var:xjmt_lord_mercy ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gatemercy_1 }
+ text = { localization_key = xjmt_gatemercy_2 }
+}
+
+XjmtSeatmercy = {
+ type = character
+ text = { trigger = { faith:xj_line_mercy = { has_variable = xjfs_expanded } } localization_key = xjmt_seatmercy_0 }
+ text = { localization_key = xjmt_seatmercy_1 }
+}
+
+XjmtEldermercy = {
+ type = character
+ text = { trigger = { var:xjmt_lord_mercy ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_eldermercy_0 }
+ text = { localization_key = xjmt_eldermercy_1 }
+}
+
+XjmtGatemu = {
+ type = character
+ text = { trigger = { faith:xj_line_mu = { has_variable = xjfs_silent } } localization_key = xjmt_gatemu_0 }
+ text = { trigger = { var:xjmt_lord_mu ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gatemu_1 }
+ text = { localization_key = xjmt_gatemu_2 }
+}
+
+XjmtSeatmu = {
+ type = character
+ text = { trigger = { faith:xj_line_mu = { has_variable = xjfs_expanded } } localization_key = xjmt_seatmu_0 }
+ text = { localization_key = xjmt_seatmu_1 }
+}
+
+XjmtEldermu = {
+ type = character
+ text = { trigger = { var:xjmt_lord_mu ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_eldermu_0 }
+ text = { localization_key = xjmt_eldermu_1 }
+}
+
+XjmtGatekonghai = {
+ type = character
+ text = { trigger = { faith:xj_line_konghai = { has_variable = xjfs_silent } } localization_key = xjmt_gatekonghai_0 }
+ text = { trigger = { var:xjmt_lord_konghai ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_gatekonghai_1 }
+ text = { localization_key = xjmt_gatekonghai_2 }
+}
+
+XjmtSeatkonghai = {
+ type = character
+ text = { trigger = { faith:xj_line_konghai = { has_variable = xjfs_expanded } } localization_key = xjmt_seatkonghai_0 }
+ text = { localization_key = xjmt_seatkonghai_1 }
+}
+
+XjmtElderkonghai = {
+ type = character
+ text = { trigger = { var:xjmt_lord_konghai ?= { is_alive = yes has_trait = xjfs_form } } localization_key = xjmt_elderkonghai_0 }
+ text = { localization_key = xjmt_elderkonghai_1 }
+}
+
+XjmtGroundStatus = {
+ type = landed_title
+ text = { trigger = { xjmp_bound_ground = yes } localization_key = xjmt_groundstatus_0 }
+ text = { trigger = { has_variable = xjgd_out } localization_key = xjmt_groundstatus_1 }
+ text = { localization_key = xjmt_groundstatus_2 }
+}
+
+XjmtGroundCool = {
+ type = landed_title
+ text = { trigger = { xjmp_bound_ground = yes } localization_key = xjmt_groundcool_0 }
+ text = { trigger = { has_variable = xjgd_used } localization_key = xjmt_groundcool_1 }
+ text = { localization_key = xjmt_groundcool_2 }
+}
+
+XjmtTransmission = {
+ type = character
+ text = { trigger = { var:xjmt_teacher ?= { is_alive = yes xjgs_proven = yes } } localization_key = xjmt_transmission_0 }
+ text = { localization_key = xjmt_transmission_1 }
+}
+
+XjmtSuccession = {
+ type = character
+ text = { trigger = { var:xjq_home.holder ?= { is_alive = yes } } localization_key = xjmt_succession_0 }
+ text = { localization_key = xjmt_succession_1 }
+}

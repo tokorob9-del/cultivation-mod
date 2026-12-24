@@ -1,0 +1,7 @@
+﻿xj_gold_aim = {
+ type = character
+ text = { trigger = { has_character_flag = xj_follow_star } localization_key = xj_gold_aim_l0 }
+ text = { trigger = { xjg_intent = yes xjg_moon_known = yes } localization_key = xjg_to_moon }
+ text = { trigger = { xjg_intent = yes xjg_sun_known = yes } localization_key = xjg_to_sun }
+ text = { localization_key = xj_gold_aim_l1 }
+}

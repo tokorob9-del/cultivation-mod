@@ -1,0 +1,12 @@
+﻿xjb_goods_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xjb_goods_decision_desc
+ selection_tooltip = xjb_goods_decision_tooltip
+ confirm_text = xjb_goods_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjb_inventory = yes }
+ is_valid = { is_imprisoned = no }
+ effect = { xjb_put_aside = yes }
+ ai_will_do = { base = 0 }
+ 
+}

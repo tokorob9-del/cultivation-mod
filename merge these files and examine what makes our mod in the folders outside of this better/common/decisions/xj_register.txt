@@ -1,0 +1,10 @@
+﻿xj_register_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_register_decision_desc
+ selection_tooltip = xj_register_decision_tooltip
+ confirm_text = xj_register_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no }
+ effect = { trigger_event = { id = xjbook.9901 } }
+ ai_will_do = { base = 0 }
+}

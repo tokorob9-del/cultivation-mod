@@ -1,0 +1,226 @@
+﻿learning_oath_1_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oaths
+
+	widget = {
+		controller = create_holy_order
+		title_valid = {
+			trigger_if = {
+				limit = {
+					scope:ruler = {
+						has_variable = learning_oath_1_university_exists
+						any_realm_province = { has_university_building_trigger = yes }
+					}
+				}
+				title_province = { has_university_building_trigger = yes }
+			}
+			trigger_else = {
+				title_province = {
+					has_special_district_slot = no
+					is_county_capital = yes
+				}
+				holder = scope:ruler
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	cost = {
+		gold = {
+			value = 100
+			if = {
+				limit = {
+					exists = var:learning_oath_cost
+				}
+				value = var:learning_oath_cost
+			}
+			if = {
+				limit = {
+					scope:barony.county.title_province ?= {
+						has_university_building_trigger = yes
+					}
+				}
+				divide = 4
+			}
+		}
+	}
+
+	is_shown = {
+		highest_held_title_tier >= tier_kingdom
+		has_variable = learning_oath_1_timer
+		has_variable = learning_oath_1
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = busy_in_coronation_tooltip
+			NOT = {
+				involved_activity ?= {
+					activity_host = root
+					has_activity_type = activity_coronation
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		OR = {
+			has_trait = education_diplomacy_5
+			has_trait = education_martial_5
+			has_trait = education_stewardship_5
+			has_trait = education_intrigue_5
+			has_trait = education_learning_5
+			AND = {
+				trigger_if = {
+					limit = {
+						has_free_council_slot = yes
+					}
+					has_free_council_slot = no
+				}
+				trigger_if = {
+					limit = {
+						exists = cp:councillor_kurultai_1
+					}
+					cp:councillor_kurultai_1 = {
+						OR = {
+							diplomacy >= 20
+							martial >= 20
+							stewardship >= 20
+							learning >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						exists = cp:councillor_kurultai_2
+					}
+					cp:councillor_kurultai_2 = {
+						OR = {
+							diplomacy >= 20
+							martial >= 20
+							stewardship >= 20
+							learning >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						exists = cp:councillor_kurultai_3
+					}
+					cp:councillor_kurultai_3 = {
+						OR = {
+							diplomacy >= 20
+							martial >= 20
+							stewardship >= 20
+							learning >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						exists = cp:councillor_kurultai_4
+					}
+					cp:councillor_kurultai_4 = {
+						OR = {
+							diplomacy >= 20
+							martial >= 20
+							stewardship >= 20
+							learning >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						any_diplomacy_councillor = {
+							count >= 1
+						}
+					}
+					custom_tooltip = {
+						text = learning_oath_1_diplomacy_councillor
+						any_diplomacy_councillor = {
+							count = all
+							diplomacy >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						any_martial_councillor = {
+							count >= 1
+						}
+					}
+					custom_tooltip = {
+						text = learning_oath_1_martial_councillor
+						any_martial_councillor = {
+							count = all
+							martial >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						any_stewardship_councillor = {
+							count >= 1
+						}
+					}
+					custom_tooltip = {
+						text = learning_oath_1_stewardship_councillor
+						any_stewardship_councillor = {
+							count = all
+							stewardship >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						any_intrigue_councillor = {
+							count >= 1
+						}
+					}
+					custom_tooltip = {
+						text = learning_oath_1_intrigue_councillor
+						any_intrigue_councillor = {
+							count = all
+							intrigue >= 20
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						any_learning_councillor = {
+							count >= 1
+						}
+					}
+					custom_tooltip = {
+						text = learning_oath_1_learning_councillor
+						any_learning_councillor = {
+							count = all
+							learning >= 20
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		coronation_oath_success_effect = { OATH = learning_oath_1 }
+
+		scope:barony.county ?= { add_county_modifier = oath_university_county }
+		hidden_effect = {
+			remove_variable = learning_oath_1_timer
+		}
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

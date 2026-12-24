@@ -1,0 +1,11 @@
+﻿xj_ledger_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_ledger_decision_desc
+ selection_tooltip = xj_ledger_decision_tooltip
+ confirm_text = xj_ledger_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes is_landed = yes xj_rank < 5 }
+ is_valid = { is_available = yes }
+ effect = { xj_food_init = yes trigger_event = { id = xjport.0002 }  }
+ ai_will_do = { base = 0 }
+}

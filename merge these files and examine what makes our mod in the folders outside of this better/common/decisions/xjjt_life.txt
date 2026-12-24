@@ -1,0 +1,85 @@
+﻿xj_decision_jt_seed = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_decision_jt_seed_desc
+ selection_tooltip = xj_decision_jt_seed_tooltip
+ confirm_text = xj_decision_jt_seed_confirm
+ ai_check_interval = 0
+ is_shown = {
+  is_ai = no xjjt_head = yes
+  global_var:xjj_tian ?= { is_alive = yes has_character_flag = xjjt_dream var:xjjt_path ?= 0 age < 16 }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_decision_jt_seed_gate xjjt_seed_open = yes }
+  custom_tooltip = { text = xjjt_resolve xjjt_idle = yes }
+ }
+ effect = { xjjt_petition_for_seed = yes }
+ ai_will_do = { base = 0 }
+}
+xj_decision_jt_heterodox = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_decision_jt_heterodox_desc
+ selection_tooltip = xj_decision_jt_heterodox_tooltip
+ confirm_text = xj_decision_jt_heterodox_confirm
+ ai_check_interval = 0
+ is_shown = {
+  is_ai = no xjjt_head = yes
+  global_var:xjj_tian ?= { is_alive = yes has_character_flag = xjjt_dream var:xjjt_path ?= 0 age >= 10 age < 16 }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_decision_jt_heterodox_gate xjjt_alt_open = yes }
+  custom_tooltip = { text = xjjt_resolve xjjt_idle = yes }
+ }
+ effect = { if = { limit = { xjjt_idle = yes xjjt_alt_open = yes } trigger_event = { id = xj_jt.0201 } } }
+ ai_will_do = { base = 0 }
+}
+xj_decision_jt_history = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_decision_jt_history_desc
+ selection_tooltip = xj_decision_jt_history_tooltip
+ confirm_text = xj_decision_jt_history_confirm
+ ai_check_interval = 0
+ is_shown = {
+  is_ai = no xjjt_head = yes
+  global_var:xjj_tian ?= { is_alive = yes has_character_flag = xjjt_dream var:xjjt_path ?= 1 has_character_flag = xjjt_archive age < 50 NOT = { has_character_flag = xjjt_book } }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_decision_jt_history_gate xjjt_dark_room = yes gold >= 6 }
+  custom_tooltip = { text = xjjt_resolve xjjt_idle = yes }
+ }
+ effect = { if = { limit = { xjjt_idle = yes xjjt_dark_room = yes gold >= 6 } xjjt_open_book = yes } }
+ ai_will_do = { base = 0 }
+}
+xj_decision_jt_desert = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_decision_jt_desert_desc
+ selection_tooltip = xj_decision_jt_desert_tooltip
+ confirm_text = xj_decision_jt_desert_confirm
+ ai_check_interval = 0
+ is_shown = {
+  is_ai = no xjjt_head = yes
+  global_var:xjj_tian ?= { is_alive = yes has_character_flag = xjjt_dream var:xjjt_path ?= 1 has_character_flag = xjjt_ink age >= 45 NOT = { has_character_flag = xjjt_west } NOT = { has_character_flag = xjjt_end } xjjt_couple = yes }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_decision_jt_desert_gate xjjt_can_ride = yes var:xj_rice >= 6 }
+  custom_tooltip = { text = xjjt_resolve xjjt_idle = yes }
+ }
+ effect = { if = { limit = { xjjt_idle = yes xjjt_can_ride = yes var:xj_rice >= 6 } xjjt_depart = yes } }
+ ai_will_do = { base = 0 }
+}
+xj_decision_jt_zhibei = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_decision_jt_zhibei_desc
+ selection_tooltip = xj_decision_jt_zhibei_tooltip
+ confirm_text = xj_decision_jt_zhibei_confirm
+ ai_check_interval = 0
+ is_shown = {
+  is_ai = no xjjt_head = yes
+  global_var:xjj_tian ?= { is_alive = yes has_character_flag = xjjt_dream has_character_flag = xjjt_will NOT = { has_character_flag = xjjt_venerated } OR = { AND = { var:xjjt_path ?= 2 has_character_flag = xjjt_thunder xjjt_revelation = yes } AND = { var:xjjt_path ?= 3 has_character_flag = xjjt_great } } }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_decision_jt_zhibei_gate xjjt_final_ready = yes }
+  custom_tooltip = { text = xjjt_resolve xjjt_idle = yes }
+ }
+ effect = { if = { limit = { xjjt_idle = yes xjjt_final_ready = yes } trigger_event = { id = xj_jt.0301 } } }
+ ai_will_do = { base = 0 }
+}

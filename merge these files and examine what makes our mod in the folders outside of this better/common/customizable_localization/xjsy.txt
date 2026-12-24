@@ -1,0 +1,1529 @@
+﻿xjsy_wan_label = {
+ type = character
+ text = { trigger = { this ?= character:xjj_wan } localization_key = xjsy_wan_snow }
+ text = { localization_key = xjsy_wan_hear }
+}
+
+xjsy_direction = {
+ type = character
+ text = { trigger = { xjsy_door = no } localization_key = xjsy_delay }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjsy_story_dark }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjsy_story_sun }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjsy_story_gold }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjsy_story_metal }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjsy_story_cinnabar }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjsy_story_water }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjsy_story_creek }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjsy_story_cloud }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjsy_story_fire }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjsy_story_paradox }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjsy_story_reform }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjsy_story_embers }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjsy_story_soil }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjsy_story_vitalfire }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjsy_story_river }
+ text = { localization_key = xjsy_hint }
+}
+
+xjsy_title_art = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon var:xjsy_slot = 1 } localization_key = xjsy_opt_moon_0 }
+ text = { trigger = { has_trait = xj_path_moon var:xjsy_slot = 2 } localization_key = xjsy_opt_moon_1 }
+ text = { trigger = { has_trait = xj_path_moon var:xjsy_slot = 3 } localization_key = xjsy_opt_moon_2 }
+ text = { trigger = { has_trait = xj_path_moon var:xjsy_slot = 4 } localization_key = xjsy_opt_moon_3 }
+ text = { trigger = { has_trait = xj_path_moon var:xjsy_slot = 5 } localization_key = xjsy_opt_moon_4 }
+ text = { trigger = { has_trait = xj_path_moon var:xjsy_slot = 6 } localization_key = xjsy_opt_moon_5 }
+ text = { trigger = { has_trait = xj_path_frost var:xjsy_slot = 1 } localization_key = xjsy_opt_frost_0 }
+ text = { trigger = { has_trait = xj_path_frost var:xjsy_slot = 2 } localization_key = xjsy_opt_frost_1 }
+ text = { trigger = { has_trait = xj_path_frost var:xjsy_slot = 3 } localization_key = xjsy_opt_frost_2 }
+ text = { trigger = { has_trait = xj_path_frost var:xjsy_slot = 4 } localization_key = xjsy_opt_frost_3 }
+ text = { trigger = { has_trait = xj_path_frost var:xjsy_slot = 5 } localization_key = xjsy_opt_frost_4 }
+ text = { trigger = { has_trait = xj_path_frost var:xjsy_slot = 6 } localization_key = xjsy_opt_frost_5 }
+ text = { trigger = { has_trait = xj_path_dark var:xjsy_slot = 1 } localization_key = xjsy_opt_dark_0 }
+ text = { trigger = { has_trait = xj_path_dark var:xjsy_slot = 2 } localization_key = xjsy_opt_dark_1 }
+ text = { trigger = { has_trait = xj_path_dark var:xjsy_slot = 3 } localization_key = xjsy_opt_dark_2 }
+ text = { trigger = { has_trait = xj_path_dark var:xjsy_slot = 4 } localization_key = xjsy_opt_dark_3 }
+ text = { trigger = { has_trait = xj_path_dark var:xjsy_slot = 5 } localization_key = xjsy_opt_dark_4 }
+ text = { trigger = { has_trait = xj_path_dark var:xjsy_slot = 6 } localization_key = xjsy_opt_dark_5 }
+ text = { trigger = { has_trait = xj_path_solar var:xjsy_slot = 1 } localization_key = xjsy_opt_solar_0 }
+ text = { trigger = { has_trait = xj_path_solar var:xjsy_slot = 2 } localization_key = xjsy_opt_solar_1 }
+ text = { trigger = { has_trait = xj_path_solar var:xjsy_slot = 3 } localization_key = xjsy_opt_solar_2 }
+ text = { trigger = { has_trait = xj_path_solar var:xjsy_slot = 4 } localization_key = xjsy_opt_solar_3 }
+ text = { trigger = { has_trait = xj_path_solar var:xjsy_slot = 5 } localization_key = xjsy_opt_solar_4 }
+ text = { trigger = { has_trait = xj_path_solar var:xjsy_slot = 6 } localization_key = xjsy_opt_solar_5 }
+ text = { trigger = { has_trait = xj_path_change var:xjsy_slot = 1 } localization_key = xjsy_opt_change_0 }
+ text = { trigger = { has_trait = xj_path_change var:xjsy_slot = 2 } localization_key = xjsy_opt_change_1 }
+ text = { trigger = { has_trait = xj_path_change var:xjsy_slot = 3 } localization_key = xjsy_opt_change_2 }
+ text = { trigger = { has_trait = xj_path_change var:xjsy_slot = 4 } localization_key = xjsy_opt_change_3 }
+ text = { trigger = { has_trait = xj_path_change var:xjsy_slot = 5 } localization_key = xjsy_opt_change_4 }
+ text = { trigger = { has_trait = xj_path_change var:xjsy_slot = 6 } localization_key = xjsy_opt_change_5 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 1 } localization_key = xjsy_opt_sun_0 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 2 } localization_key = xjsy_opt_sun_1 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 3 } localization_key = xjsy_opt_sun_2 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 4 } localization_key = xjsy_opt_sun_3 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 5 } localization_key = xjsy_opt_sun_4 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 6 } localization_key = xjsy_opt_sun_5 }
+ text = { trigger = { has_trait = xj_path_upper var:xjsy_slot = 1 } localization_key = xjsy_opt_upper_0 }
+ text = { trigger = { has_trait = xj_path_upper var:xjsy_slot = 2 } localization_key = xjsy_opt_upper_1 }
+ text = { trigger = { has_trait = xj_path_upper var:xjsy_slot = 3 } localization_key = xjsy_opt_upper_2 }
+ text = { trigger = { has_trait = xj_path_upper var:xjsy_slot = 4 } localization_key = xjsy_opt_upper_3 }
+ text = { trigger = { has_trait = xj_path_upper var:xjsy_slot = 5 } localization_key = xjsy_opt_upper_4 }
+ text = { trigger = { has_trait = xj_path_upper var:xjsy_slot = 6 } localization_key = xjsy_opt_upper_5 }
+ text = { trigger = { has_trait = xj_path_cold var:xjsy_slot = 1 } localization_key = xjsy_opt_cold_0 }
+ text = { trigger = { has_trait = xj_path_cold var:xjsy_slot = 2 } localization_key = xjsy_opt_cold_1 }
+ text = { trigger = { has_trait = xj_path_cold var:xjsy_slot = 3 } localization_key = xjsy_opt_cold_2 }
+ text = { trigger = { has_trait = xj_path_cold var:xjsy_slot = 4 } localization_key = xjsy_opt_cold_3 }
+ text = { trigger = { has_trait = xj_path_cold var:xjsy_slot = 5 } localization_key = xjsy_opt_cold_4 }
+ text = { trigger = { has_trait = xj_path_cold var:xjsy_slot = 6 } localization_key = xjsy_opt_cold_5 }
+ text = { trigger = { has_trait = xj_path_purple var:xjsy_slot = 1 } localization_key = xjsy_opt_purple_0 }
+ text = { trigger = { has_trait = xj_path_purple var:xjsy_slot = 2 } localization_key = xjsy_opt_purple_1 }
+ text = { trigger = { has_trait = xj_path_purple var:xjsy_slot = 3 } localization_key = xjsy_opt_purple_2 }
+ text = { trigger = { has_trait = xj_path_purple var:xjsy_slot = 4 } localization_key = xjsy_opt_purple_3 }
+ text = { trigger = { has_trait = xj_path_purple var:xjsy_slot = 5 } localization_key = xjsy_opt_purple_4 }
+ text = { trigger = { has_trait = xj_path_purple var:xjsy_slot = 6 } localization_key = xjsy_opt_purple_5 }
+ text = { trigger = { has_trait = xj_path_gold var:xjsy_slot = 1 } localization_key = xjsy_opt_gold_0 }
+ text = { trigger = { has_trait = xj_path_gold var:xjsy_slot = 2 } localization_key = xjsy_opt_gold_1 }
+ text = { trigger = { has_trait = xj_path_gold var:xjsy_slot = 3 } localization_key = xjsy_opt_gold_2 }
+ text = { trigger = { has_trait = xj_path_gold var:xjsy_slot = 4 } localization_key = xjsy_opt_gold_3 }
+ text = { trigger = { has_trait = xj_path_gold var:xjsy_slot = 5 } localization_key = xjsy_opt_gold_4 }
+ text = { trigger = { has_trait = xj_path_gold var:xjsy_slot = 6 } localization_key = xjsy_opt_gold_5 }
+ text = { trigger = { has_trait = xj_path_gold var:xjsy_slot = 7 } localization_key = xjsy_opt_gold_6 }
+ text = { trigger = { has_trait = xj_path_metal var:xjsy_slot = 1 } localization_key = xjsy_opt_metal_0 }
+ text = { trigger = { has_trait = xj_path_metal var:xjsy_slot = 2 } localization_key = xjsy_opt_metal_1 }
+ text = { trigger = { has_trait = xj_path_metal var:xjsy_slot = 3 } localization_key = xjsy_opt_metal_2 }
+ text = { trigger = { has_trait = xj_path_metal var:xjsy_slot = 4 } localization_key = xjsy_opt_metal_3 }
+ text = { trigger = { has_trait = xj_path_metal var:xjsy_slot = 5 } localization_key = xjsy_opt_metal_4 }
+ text = { trigger = { has_trait = xj_path_metal var:xjsy_slot = 6 } localization_key = xjsy_opt_metal_5 }
+ text = { trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 1 } localization_key = xjsy_opt_cinnabar_0 }
+ text = { trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 2 } localization_key = xjsy_opt_cinnabar_1 }
+ text = { trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 3 } localization_key = xjsy_opt_cinnabar_2 }
+ text = { trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 4 } localization_key = xjsy_opt_cinnabar_3 }
+ text = { trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 5 } localization_key = xjsy_opt_cinnabar_4 }
+ text = { trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 6 } localization_key = xjsy_opt_cinnabar_5 }
+ text = { trigger = { has_trait = xj_path_wood var:xjsy_slot = 1 } localization_key = xjsy_opt_wood_0 }
+ text = { trigger = { has_trait = xj_path_wood var:xjsy_slot = 2 } localization_key = xjsy_opt_wood_1 }
+ text = { trigger = { has_trait = xj_path_wood var:xjsy_slot = 3 } localization_key = xjsy_opt_wood_2 }
+ text = { trigger = { has_trait = xj_path_wood var:xjsy_slot = 4 } localization_key = xjsy_opt_wood_3 }
+ text = { trigger = { has_trait = xj_path_wood var:xjsy_slot = 5 } localization_key = xjsy_opt_wood_4 }
+ text = { trigger = { has_trait = xj_path_wood var:xjsy_slot = 6 } localization_key = xjsy_opt_wood_5 }
+ text = { trigger = { has_trait = xj_path_branch var:xjsy_slot = 1 } localization_key = xjsy_opt_branch_0 }
+ text = { trigger = { has_trait = xj_path_branch var:xjsy_slot = 2 } localization_key = xjsy_opt_branch_1 }
+ text = { trigger = { has_trait = xj_path_branch var:xjsy_slot = 3 } localization_key = xjsy_opt_branch_2 }
+ text = { trigger = { has_trait = xj_path_branch var:xjsy_slot = 4 } localization_key = xjsy_opt_branch_3 }
+ text = { trigger = { has_trait = xj_path_branch var:xjsy_slot = 5 } localization_key = xjsy_opt_branch_4 }
+ text = { trigger = { has_trait = xj_path_branch var:xjsy_slot = 6 } localization_key = xjsy_opt_branch_5 }
+ text = { trigger = { has_trait = xj_path_sprout var:xjsy_slot = 1 } localization_key = xjsy_opt_sprout_0 }
+ text = { trigger = { has_trait = xj_path_sprout var:xjsy_slot = 2 } localization_key = xjsy_opt_sprout_1 }
+ text = { trigger = { has_trait = xj_path_sprout var:xjsy_slot = 3 } localization_key = xjsy_opt_sprout_2 }
+ text = { trigger = { has_trait = xj_path_sprout var:xjsy_slot = 4 } localization_key = xjsy_opt_sprout_3 }
+ text = { trigger = { has_trait = xj_path_sprout var:xjsy_slot = 5 } localization_key = xjsy_opt_sprout_4 }
+ text = { trigger = { has_trait = xj_path_sprout var:xjsy_slot = 6 } localization_key = xjsy_opt_sprout_5 }
+ text = { trigger = { has_trait = xj_path_mountain var:xjsy_slot = 1 } localization_key = xjsy_opt_mountain_0 }
+ text = { trigger = { has_trait = xj_path_mountain var:xjsy_slot = 2 } localization_key = xjsy_opt_mountain_1 }
+ text = { trigger = { has_trait = xj_path_mountain var:xjsy_slot = 3 } localization_key = xjsy_opt_mountain_2 }
+ text = { trigger = { has_trait = xj_path_mountain var:xjsy_slot = 4 } localization_key = xjsy_opt_mountain_3 }
+ text = { trigger = { has_trait = xj_path_mountain var:xjsy_slot = 5 } localization_key = xjsy_opt_mountain_4 }
+ text = { trigger = { has_trait = xj_path_mountain var:xjsy_slot = 6 } localization_key = xjsy_opt_mountain_5 }
+ text = { trigger = { has_trait = xj_path_earth var:xjsy_slot = 1 } localization_key = xjsy_opt_earth_0 }
+ text = { trigger = { has_trait = xj_path_earth var:xjsy_slot = 2 } localization_key = xjsy_opt_earth_1 }
+ text = { trigger = { has_trait = xj_path_earth var:xjsy_slot = 3 } localization_key = xjsy_opt_earth_2 }
+ text = { trigger = { has_trait = xj_path_earth var:xjsy_slot = 4 } localization_key = xjsy_opt_earth_3 }
+ text = { trigger = { has_trait = xj_path_earth var:xjsy_slot = 5 } localization_key = xjsy_opt_earth_4 }
+ text = { trigger = { has_trait = xj_path_earth var:xjsy_slot = 6 } localization_key = xjsy_opt_earth_5 }
+ text = { trigger = { has_trait = xj_path_wutu var:xjsy_slot = 1 } localization_key = xjsy_opt_wutu_0 }
+ text = { trigger = { has_trait = xj_path_wutu var:xjsy_slot = 2 } localization_key = xjsy_opt_wutu_1 }
+ text = { trigger = { has_trait = xj_path_wutu var:xjsy_slot = 3 } localization_key = xjsy_opt_wutu_2 }
+ text = { trigger = { has_trait = xj_path_wutu var:xjsy_slot = 4 } localization_key = xjsy_opt_wutu_3 }
+ text = { trigger = { has_trait = xj_path_wutu var:xjsy_slot = 5 } localization_key = xjsy_opt_wutu_4 }
+ text = { trigger = { has_trait = xj_path_wutu var:xjsy_slot = 6 } localization_key = xjsy_opt_wutu_5 }
+ text = { trigger = { has_trait = xj_path_water var:xjsy_slot = 1 } localization_key = xjsy_opt_water_0 }
+ text = { trigger = { has_trait = xj_path_water var:xjsy_slot = 2 } localization_key = xjsy_opt_water_1 }
+ text = { trigger = { has_trait = xj_path_water var:xjsy_slot = 3 } localization_key = xjsy_opt_water_2 }
+ text = { trigger = { has_trait = xj_path_water var:xjsy_slot = 4 } localization_key = xjsy_opt_water_3 }
+ text = { trigger = { has_trait = xj_path_water var:xjsy_slot = 5 } localization_key = xjsy_opt_water_4 }
+ text = { trigger = { has_trait = xj_path_water var:xjsy_slot = 6 } localization_key = xjsy_opt_water_5 }
+ text = { trigger = { has_trait = xj_path_weak var:xjsy_slot = 1 } localization_key = xjsy_opt_weak_0 }
+ text = { trigger = { has_trait = xj_path_weak var:xjsy_slot = 2 } localization_key = xjsy_opt_weak_1 }
+ text = { trigger = { has_trait = xj_path_weak var:xjsy_slot = 3 } localization_key = xjsy_opt_weak_2 }
+ text = { trigger = { has_trait = xj_path_weak var:xjsy_slot = 4 } localization_key = xjsy_opt_weak_3 }
+ text = { trigger = { has_trait = xj_path_weak var:xjsy_slot = 5 } localization_key = xjsy_opt_weak_4 }
+ text = { trigger = { has_trait = xj_path_weak var:xjsy_slot = 6 } localization_key = xjsy_opt_weak_5 }
+ text = { trigger = { has_trait = xj_path_merge var:xjsy_slot = 1 } localization_key = xjsy_opt_merge_0 }
+ text = { trigger = { has_trait = xj_path_merge var:xjsy_slot = 2 } localization_key = xjsy_opt_merge_1 }
+ text = { trigger = { has_trait = xj_path_merge var:xjsy_slot = 3 } localization_key = xjsy_opt_merge_2 }
+ text = { trigger = { has_trait = xj_path_merge var:xjsy_slot = 4 } localization_key = xjsy_opt_merge_3 }
+ text = { trigger = { has_trait = xj_path_merge var:xjsy_slot = 5 } localization_key = xjsy_opt_merge_4 }
+ text = { trigger = { has_trait = xj_path_merge var:xjsy_slot = 6 } localization_key = xjsy_opt_merge_5 }
+ text = { trigger = { has_trait = xj_path_creek var:xjsy_slot = 1 } localization_key = xjsy_opt_creek_0 }
+ text = { trigger = { has_trait = xj_path_creek var:xjsy_slot = 2 } localization_key = xjsy_opt_creek_1 }
+ text = { trigger = { has_trait = xj_path_creek var:xjsy_slot = 3 } localization_key = xjsy_opt_creek_2 }
+ text = { trigger = { has_trait = xj_path_creek var:xjsy_slot = 4 } localization_key = xjsy_opt_creek_3 }
+ text = { trigger = { has_trait = xj_path_cloud var:xjsy_slot = 1 } localization_key = xjsy_opt_cloud_0 }
+ text = { trigger = { has_trait = xj_path_cloud var:xjsy_slot = 2 } localization_key = xjsy_opt_cloud_1 }
+ text = { trigger = { has_trait = xj_path_cloud var:xjsy_slot = 3 } localization_key = xjsy_opt_cloud_2 }
+ text = { trigger = { has_trait = xj_path_cloud var:xjsy_slot = 4 } localization_key = xjsy_opt_cloud_3 }
+ text = { trigger = { has_trait = xj_path_verdant var:xjsy_slot = 1 } localization_key = xjsy_opt_verdant_0 }
+ text = { trigger = { has_trait = xj_path_verdant var:xjsy_slot = 2 } localization_key = xjsy_opt_verdant_1 }
+ text = { trigger = { has_trait = xj_path_verdant var:xjsy_slot = 3 } localization_key = xjsy_opt_verdant_2 }
+ text = { trigger = { has_trait = xj_path_verdant var:xjsy_slot = 4 } localization_key = xjsy_opt_verdant_3 }
+ text = { trigger = { has_trait = xj_path_verdant var:xjsy_slot = 5 } localization_key = xjsy_opt_verdant_4 }
+ text = { trigger = { has_trait = xj_path_verdant var:xjsy_slot = 6 } localization_key = xjsy_opt_verdant_5 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 1 } localization_key = xjsy_opt_fire_0 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 2 } localization_key = xjsy_opt_fire_1 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 3 } localization_key = xjsy_opt_fire_2 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 4 } localization_key = xjsy_opt_fire_3 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 5 } localization_key = xjsy_opt_fire_4 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 6 } localization_key = xjsy_opt_fire_5 }
+ text = { trigger = { has_trait = xj_path_truefire var:xjsy_slot = 1 } localization_key = xjsy_opt_truefire_0 }
+ text = { trigger = { has_trait = xj_path_truefire var:xjsy_slot = 2 } localization_key = xjsy_opt_truefire_1 }
+ text = { trigger = { has_trait = xj_path_truefire var:xjsy_slot = 3 } localization_key = xjsy_opt_truefire_2 }
+ text = { trigger = { has_trait = xj_path_truefire var:xjsy_slot = 4 } localization_key = xjsy_opt_truefire_3 }
+ text = { trigger = { has_trait = xj_path_truefire var:xjsy_slot = 5 } localization_key = xjsy_opt_truefire_4 }
+ text = { trigger = { has_trait = xj_path_truefire var:xjsy_slot = 6 } localization_key = xjsy_opt_truefire_5 }
+ text = { trigger = { has_trait = xj_path_flame var:xjsy_slot = 1 } localization_key = xjsy_opt_flame_0 }
+ text = { trigger = { has_trait = xj_path_flame var:xjsy_slot = 2 } localization_key = xjsy_opt_flame_1 }
+ text = { trigger = { has_trait = xj_path_flame var:xjsy_slot = 3 } localization_key = xjsy_opt_flame_2 }
+ text = { trigger = { has_trait = xj_path_flame var:xjsy_slot = 4 } localization_key = xjsy_opt_flame_3 }
+ text = { trigger = { has_trait = xj_path_flame var:xjsy_slot = 5 } localization_key = xjsy_opt_flame_4 }
+ text = { trigger = { has_trait = xj_path_flame var:xjsy_slot = 6 } localization_key = xjsy_opt_flame_5 }
+ text = { trigger = { has_trait = xj_path_mystic var:xjsy_slot = 1 } localization_key = xjsy_opt_mystic_0 }
+ text = { trigger = { has_trait = xj_path_mystic var:xjsy_slot = 2 } localization_key = xjsy_opt_mystic_1 }
+ text = { trigger = { has_trait = xj_path_mystic var:xjsy_slot = 3 } localization_key = xjsy_opt_mystic_2 }
+ text = { trigger = { has_trait = xj_path_mystic var:xjsy_slot = 4 } localization_key = xjsy_opt_mystic_3 }
+ text = { trigger = { has_trait = xj_path_mystic var:xjsy_slot = 5 } localization_key = xjsy_opt_mystic_4 }
+ text = { trigger = { has_trait = xj_path_mystic var:xjsy_slot = 6 } localization_key = xjsy_opt_mystic_5 }
+ text = { trigger = { has_trait = xj_path_flash var:xjsy_slot = 1 } localization_key = xjsy_opt_flash_0 }
+ text = { trigger = { has_trait = xj_path_flash var:xjsy_slot = 2 } localization_key = xjsy_opt_flash_1 }
+ text = { trigger = { has_trait = xj_path_flash var:xjsy_slot = 3 } localization_key = xjsy_opt_flash_2 }
+ text = { trigger = { has_trait = xj_path_flash var:xjsy_slot = 4 } localization_key = xjsy_opt_flash_3 }
+ text = { trigger = { has_trait = xj_path_flash var:xjsy_slot = 5 } localization_key = xjsy_opt_flash_4 }
+ text = { trigger = { has_trait = xj_path_flash var:xjsy_slot = 6 } localization_key = xjsy_opt_flash_5 }
+ text = { trigger = { has_trait = xj_path_thunder var:xjsy_slot = 1 } localization_key = xjsy_opt_thunder_0 }
+ text = { trigger = { has_trait = xj_path_thunder var:xjsy_slot = 2 } localization_key = xjsy_opt_thunder_1 }
+ text = { trigger = { has_trait = xj_path_thunder var:xjsy_slot = 3 } localization_key = xjsy_opt_thunder_2 }
+ text = { trigger = { has_trait = xj_path_thunder var:xjsy_slot = 4 } localization_key = xjsy_opt_thunder_3 }
+ text = { trigger = { has_trait = xj_path_thunder var:xjsy_slot = 5 } localization_key = xjsy_opt_thunder_4 }
+ text = { trigger = { has_trait = xj_path_thunder var:xjsy_slot = 6 } localization_key = xjsy_opt_thunder_5 }
+ text = { trigger = { has_trait = xj_path_witch var:xjsy_slot = 1 } localization_key = xjsy_opt_witch_0 }
+ text = { trigger = { has_trait = xj_path_witch var:xjsy_slot = 2 } localization_key = xjsy_opt_witch_1 }
+ text = { trigger = { has_trait = xj_path_witch var:xjsy_slot = 3 } localization_key = xjsy_opt_witch_2 }
+ text = { trigger = { has_trait = xj_path_witch var:xjsy_slot = 4 } localization_key = xjsy_opt_witch_3 }
+ text = { trigger = { has_trait = xj_path_witch var:xjsy_slot = 5 } localization_key = xjsy_opt_witch_4 }
+ text = { trigger = { has_trait = xj_path_witch var:xjsy_slot = 6 } localization_key = xjsy_opt_witch_5 }
+ text = { trigger = { has_trait = xj_path_shadow var:xjsy_slot = 1 } localization_key = xjsy_opt_shadow_0 }
+ text = { trigger = { has_trait = xj_path_shadow var:xjsy_slot = 2 } localization_key = xjsy_opt_shadow_1 }
+ text = { trigger = { has_trait = xj_path_shadow var:xjsy_slot = 3 } localization_key = xjsy_opt_shadow_2 }
+ text = { trigger = { has_trait = xj_path_shadow var:xjsy_slot = 4 } localization_key = xjsy_opt_shadow_3 }
+ text = { trigger = { has_trait = xj_path_shadow var:xjsy_slot = 5 } localization_key = xjsy_opt_shadow_4 }
+ text = { trigger = { has_trait = xj_path_shadow var:xjsy_slot = 6 } localization_key = xjsy_opt_shadow_5 }
+ text = { trigger = { has_trait = xj_path_jade var:xjsy_slot = 1 } localization_key = xjsy_opt_jade_0 }
+ text = { trigger = { has_trait = xj_path_jade var:xjsy_slot = 2 } localization_key = xjsy_opt_jade_1 }
+ text = { trigger = { has_trait = xj_path_jade var:xjsy_slot = 3 } localization_key = xjsy_opt_jade_2 }
+ text = { trigger = { has_trait = xj_path_jade var:xjsy_slot = 4 } localization_key = xjsy_opt_jade_3 }
+ text = { trigger = { has_trait = xj_path_jade var:xjsy_slot = 5 } localization_key = xjsy_opt_jade_4 }
+ text = { trigger = { has_trait = xj_path_jade var:xjsy_slot = 6 } localization_key = xjsy_opt_jade_5 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 1 } localization_key = xjsy_opt_paradox_0 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 2 } localization_key = xjsy_opt_paradox_1 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 3 } localization_key = xjsy_opt_paradox_2 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 4 } localization_key = xjsy_opt_paradox_3 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 5 } localization_key = xjsy_opt_paradox_4 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 6 } localization_key = xjsy_opt_paradox_5 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 7 } localization_key = xjsy_opt_paradox_6 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 8 } localization_key = xjsy_opt_paradox_7 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 9 } localization_key = xjsy_opt_paradox_8 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 10 } localization_key = xjsy_opt_paradox_9 }
+ text = { trigger = { has_trait = xj_path_paradox var:xjsy_slot = 11 } localization_key = xjsy_opt_paradox_10 }
+ text = { trigger = { has_trait = xj_path_sky var:xjsy_slot = 1 } localization_key = xjsy_opt_sky_0 }
+ text = { trigger = { has_trait = xj_path_sky var:xjsy_slot = 2 } localization_key = xjsy_opt_sky_1 }
+ text = { trigger = { has_trait = xj_path_sky var:xjsy_slot = 3 } localization_key = xjsy_opt_sky_2 }
+ text = { trigger = { has_trait = xj_path_sky var:xjsy_slot = 4 } localization_key = xjsy_opt_sky_3 }
+ text = { trigger = { has_trait = xj_path_sky var:xjsy_slot = 5 } localization_key = xjsy_opt_sky_4 }
+ text = { trigger = { has_trait = xj_path_sky var:xjsy_slot = 6 } localization_key = xjsy_opt_sky_5 }
+ text = { trigger = { has_trait = xj_path_rainbow var:xjsy_slot = 1 } localization_key = xjsy_opt_rainbow_0 }
+ text = { trigger = { has_trait = xj_path_rainbow var:xjsy_slot = 2 } localization_key = xjsy_opt_rainbow_1 }
+ text = { trigger = { has_trait = xj_path_rainbow var:xjsy_slot = 3 } localization_key = xjsy_opt_rainbow_2 }
+ text = { trigger = { has_trait = xj_path_rainbow var:xjsy_slot = 4 } localization_key = xjsy_opt_rainbow_3 }
+ text = { trigger = { has_trait = xj_path_rainbow var:xjsy_slot = 5 } localization_key = xjsy_opt_rainbow_4 }
+ text = { trigger = { has_trait = xj_path_rainbow var:xjsy_slot = 6 } localization_key = xjsy_opt_rainbow_5 }
+ text = { trigger = { has_trait = xj_path_vault var:xjsy_slot = 1 } localization_key = xjsy_opt_vault_0 }
+ text = { trigger = { has_trait = xj_path_vault var:xjsy_slot = 2 } localization_key = xjsy_opt_vault_1 }
+ text = { trigger = { has_trait = xj_path_vault var:xjsy_slot = 3 } localization_key = xjsy_opt_vault_2 }
+ text = { trigger = { has_trait = xj_path_vault var:xjsy_slot = 4 } localization_key = xjsy_opt_vault_3 }
+ text = { trigger = { has_trait = xj_path_vault var:xjsy_slot = 5 } localization_key = xjsy_opt_vault_4 }
+ text = { trigger = { has_trait = xj_path_vault var:xjsy_slot = 6 } localization_key = xjsy_opt_vault_5 }
+ text = { trigger = { has_trait = xj_path_collect var:xjsy_slot = 1 } localization_key = xjsy_opt_collect_0 }
+ text = { trigger = { has_trait = xj_path_collect var:xjsy_slot = 2 } localization_key = xjsy_opt_collect_1 }
+ text = { trigger = { has_trait = xj_path_collect var:xjsy_slot = 3 } localization_key = xjsy_opt_collect_2 }
+ text = { trigger = { has_trait = xj_path_collect var:xjsy_slot = 4 } localization_key = xjsy_opt_collect_3 }
+ text = { trigger = { has_trait = xj_path_collect var:xjsy_slot = 5 } localization_key = xjsy_opt_collect_4 }
+ text = { trigger = { has_trait = xj_path_collect var:xjsy_slot = 6 } localization_key = xjsy_opt_collect_5 }
+ text = { trigger = { has_trait = xj_path_freegold var:xjsy_slot = 1 } localization_key = xjsy_opt_freegold_0 }
+ text = { trigger = { has_trait = xj_path_freegold var:xjsy_slot = 2 } localization_key = xjsy_opt_freegold_1 }
+ text = { trigger = { has_trait = xj_path_freegold var:xjsy_slot = 3 } localization_key = xjsy_opt_freegold_2 }
+ text = { trigger = { has_trait = xj_path_freegold var:xjsy_slot = 4 } localization_key = xjsy_opt_freegold_3 }
+ text = { trigger = { has_trait = xj_path_freegold var:xjsy_slot = 5 } localization_key = xjsy_opt_freegold_4 }
+ text = { trigger = { has_trait = xj_path_freegold var:xjsy_slot = 6 } localization_key = xjsy_opt_freegold_5 }
+ text = { trigger = { has_trait = xj_path_keep var:xjsy_slot = 1 } localization_key = xjsy_opt_keep_0 }
+ text = { trigger = { has_trait = xj_path_keep var:xjsy_slot = 2 } localization_key = xjsy_opt_keep_1 }
+ text = { trigger = { has_trait = xj_path_keep var:xjsy_slot = 3 } localization_key = xjsy_opt_keep_2 }
+ text = { trigger = { has_trait = xj_path_keep var:xjsy_slot = 4 } localization_key = xjsy_opt_keep_3 }
+ text = { trigger = { has_trait = xj_path_keep var:xjsy_slot = 5 } localization_key = xjsy_opt_keep_4 }
+ text = { trigger = { has_trait = xj_path_keep var:xjsy_slot = 6 } localization_key = xjsy_opt_keep_5 }
+ text = { trigger = { has_trait = xj_path_reform var:xjsy_slot = 1 } localization_key = xjsy_opt_reform_0 }
+ text = { trigger = { has_trait = xj_path_reform var:xjsy_slot = 2 } localization_key = xjsy_opt_reform_1 }
+ text = { trigger = { has_trait = xj_path_reform var:xjsy_slot = 3 } localization_key = xjsy_opt_reform_2 }
+ text = { trigger = { has_trait = xj_path_reform var:xjsy_slot = 4 } localization_key = xjsy_opt_reform_3 }
+ text = { trigger = { has_trait = xj_path_reform var:xjsy_slot = 5 } localization_key = xjsy_opt_reform_4 }
+ text = { trigger = { has_trait = xj_path_reform var:xjsy_slot = 6 } localization_key = xjsy_opt_reform_5 }
+ text = { trigger = { has_trait = xj_path_hidden var:xjsy_slot = 1 } localization_key = xjsy_opt_hidden_0 }
+ text = { trigger = { has_trait = xj_path_hidden var:xjsy_slot = 2 } localization_key = xjsy_opt_hidden_1 }
+ text = { trigger = { has_trait = xj_path_hidden var:xjsy_slot = 3 } localization_key = xjsy_opt_hidden_2 }
+ text = { trigger = { has_trait = xj_path_hidden var:xjsy_slot = 4 } localization_key = xjsy_opt_hidden_3 }
+ text = { trigger = { has_trait = xj_path_hidden var:xjsy_slot = 5 } localization_key = xjsy_opt_hidden_4 }
+ text = { trigger = { has_trait = xj_path_hidden var:xjsy_slot = 6 } localization_key = xjsy_opt_hidden_5 }
+ text = { trigger = { has_trait = xj_path_twin var:xjsy_slot = 1 } localization_key = xjsy_opt_twin_0 }
+ text = { trigger = { has_trait = xj_path_twin var:xjsy_slot = 2 } localization_key = xjsy_opt_twin_1 }
+ text = { trigger = { has_trait = xj_path_twin var:xjsy_slot = 3 } localization_key = xjsy_opt_twin_2 }
+ text = { trigger = { has_trait = xj_path_twin var:xjsy_slot = 4 } localization_key = xjsy_opt_twin_3 }
+ text = { trigger = { has_trait = xj_path_twin var:xjsy_slot = 5 } localization_key = xjsy_opt_twin_4 }
+ text = { trigger = { has_trait = xj_path_twin var:xjsy_slot = 6 } localization_key = xjsy_opt_twin_5 }
+ text = { trigger = { has_trait = xj_path_embers var:xjsy_slot = 1 } localization_key = xjsy_opt_embers_0 }
+ text = { trigger = { has_trait = xj_path_embers var:xjsy_slot = 2 } localization_key = xjsy_opt_embers_1 }
+ text = { trigger = { has_trait = xj_path_embers var:xjsy_slot = 3 } localization_key = xjsy_opt_embers_2 }
+ text = { trigger = { has_trait = xj_path_embers var:xjsy_slot = 4 } localization_key = xjsy_opt_embers_3 }
+ text = { trigger = { has_trait = xj_path_embers var:xjsy_slot = 5 } localization_key = xjsy_opt_embers_4 }
+ text = { trigger = { has_trait = xj_path_embers var:xjsy_slot = 6 } localization_key = xjsy_opt_embers_5 }
+ text = { trigger = { has_trait = xj_path_return var:xjsy_slot = 1 } localization_key = xjsy_opt_return_0 }
+ text = { trigger = { has_trait = xj_path_return var:xjsy_slot = 2 } localization_key = xjsy_opt_return_1 }
+ text = { trigger = { has_trait = xj_path_return var:xjsy_slot = 3 } localization_key = xjsy_opt_return_2 }
+ text = { trigger = { has_trait = xj_path_return var:xjsy_slot = 4 } localization_key = xjsy_opt_return_3 }
+ text = { trigger = { has_trait = xj_path_return var:xjsy_slot = 5 } localization_key = xjsy_opt_return_4 }
+ text = { trigger = { has_trait = xj_path_return var:xjsy_slot = 6 } localization_key = xjsy_opt_return_5 }
+ text = { trigger = { has_trait = xj_path_soil var:xjsy_slot = 1 } localization_key = xjsy_opt_soil_0 }
+ text = { trigger = { has_trait = xj_path_soil var:xjsy_slot = 2 } localization_key = xjsy_opt_soil_1 }
+ text = { trigger = { has_trait = xj_path_soil var:xjsy_slot = 3 } localization_key = xjsy_opt_soil_2 }
+ text = { trigger = { has_trait = xj_path_soil var:xjsy_slot = 4 } localization_key = xjsy_opt_soil_3 }
+ text = { trigger = { has_trait = xj_path_soil var:xjsy_slot = 5 } localization_key = xjsy_opt_soil_4 }
+ text = { trigger = { has_trait = xj_path_soil var:xjsy_slot = 6 } localization_key = xjsy_opt_soil_5 }
+ text = { trigger = { has_trait = xj_path_clear var:xjsy_slot = 1 } localization_key = xjsy_opt_clear_0 }
+ text = { trigger = { has_trait = xj_path_clear var:xjsy_slot = 2 } localization_key = xjsy_opt_clear_1 }
+ text = { trigger = { has_trait = xj_path_clear var:xjsy_slot = 3 } localization_key = xjsy_opt_clear_2 }
+ text = { trigger = { has_trait = xj_path_clear var:xjsy_slot = 4 } localization_key = xjsy_opt_clear_3 }
+ text = { trigger = { has_trait = xj_path_clear var:xjsy_slot = 5 } localization_key = xjsy_opt_clear_4 }
+ text = { trigger = { has_trait = xj_path_clear var:xjsy_slot = 6 } localization_key = xjsy_opt_clear_5 }
+ text = { trigger = { has_trait = xj_path_real var:xjsy_slot = 1 } localization_key = xjsy_opt_real_0 }
+ text = { trigger = { has_trait = xj_path_real var:xjsy_slot = 2 } localization_key = xjsy_opt_real_1 }
+ text = { trigger = { has_trait = xj_path_real var:xjsy_slot = 3 } localization_key = xjsy_opt_real_2 }
+ text = { trigger = { has_trait = xj_path_real var:xjsy_slot = 4 } localization_key = xjsy_opt_real_3 }
+ text = { trigger = { has_trait = xj_path_real var:xjsy_slot = 5 } localization_key = xjsy_opt_real_4 }
+ text = { trigger = { has_trait = xj_path_real var:xjsy_slot = 6 } localization_key = xjsy_opt_real_5 }
+ text = { trigger = { has_trait = xj_path_dawn var:xjsy_slot = 1 } localization_key = xjsy_opt_dawn_0 }
+ text = { trigger = { has_trait = xj_path_dawn var:xjsy_slot = 2 } localization_key = xjsy_opt_dawn_1 }
+ text = { trigger = { has_trait = xj_path_dawn var:xjsy_slot = 3 } localization_key = xjsy_opt_dawn_2 }
+ text = { trigger = { has_trait = xj_path_dawn var:xjsy_slot = 4 } localization_key = xjsy_opt_dawn_3 }
+ text = { trigger = { has_trait = xj_path_dawn var:xjsy_slot = 5 } localization_key = xjsy_opt_dawn_4 }
+ text = { trigger = { has_trait = xj_path_dawn var:xjsy_slot = 6 } localization_key = xjsy_opt_dawn_5 }
+ text = { trigger = { has_trait = xj_path_omen var:xjsy_slot = 1 } localization_key = xjsy_opt_omen_0 }
+ text = { trigger = { has_trait = xj_path_omen var:xjsy_slot = 2 } localization_key = xjsy_opt_omen_1 }
+ text = { trigger = { has_trait = xj_path_omen var:xjsy_slot = 3 } localization_key = xjsy_opt_omen_2 }
+ text = { trigger = { has_trait = xj_path_omen var:xjsy_slot = 4 } localization_key = xjsy_opt_omen_3 }
+ text = { trigger = { has_trait = xj_path_omen var:xjsy_slot = 5 } localization_key = xjsy_opt_omen_4 }
+ text = { trigger = { has_trait = xj_path_omen var:xjsy_slot = 6 } localization_key = xjsy_opt_omen_5 }
+ text = { trigger = { has_trait = xj_path_flower var:xjsy_slot = 1 } localization_key = xjsy_opt_flower_0 }
+ text = { trigger = { has_trait = xj_path_flower var:xjsy_slot = 2 } localization_key = xjsy_opt_flower_1 }
+ text = { trigger = { has_trait = xj_path_flower var:xjsy_slot = 3 } localization_key = xjsy_opt_flower_2 }
+ text = { trigger = { has_trait = xj_path_flower var:xjsy_slot = 4 } localization_key = xjsy_opt_flower_3 }
+ text = { trigger = { has_trait = xj_path_flower var:xjsy_slot = 5 } localization_key = xjsy_opt_flower_4 }
+ text = { trigger = { has_trait = xj_path_flower var:xjsy_slot = 6 } localization_key = xjsy_opt_flower_5 }
+ text = { trigger = { has_trait = xj_path_deep var:xjsy_slot = 1 } localization_key = xjsy_opt_deep_0 }
+ text = { trigger = { has_trait = xj_path_deep var:xjsy_slot = 2 } localization_key = xjsy_opt_deep_1 }
+ text = { trigger = { has_trait = xj_path_deep var:xjsy_slot = 3 } localization_key = xjsy_opt_deep_2 }
+ text = { trigger = { has_trait = xj_path_deep var:xjsy_slot = 4 } localization_key = xjsy_opt_deep_3 }
+ text = { trigger = { has_trait = xj_path_deep var:xjsy_slot = 5 } localization_key = xjsy_opt_deep_4 }
+ text = { trigger = { has_trait = xj_path_deep var:xjsy_slot = 6 } localization_key = xjsy_opt_deep_5 }
+ text = { trigger = { has_trait = xj_path_lower var:xjsy_slot = 1 } localization_key = xjsy_opt_lower_0 }
+ text = { trigger = { has_trait = xj_path_lower var:xjsy_slot = 2 } localization_key = xjsy_opt_lower_1 }
+ text = { trigger = { has_trait = xj_path_lower var:xjsy_slot = 3 } localization_key = xjsy_opt_lower_2 }
+ text = { trigger = { has_trait = xj_path_lower var:xjsy_slot = 4 } localization_key = xjsy_opt_lower_3 }
+ text = { trigger = { has_trait = xj_path_lower var:xjsy_slot = 5 } localization_key = xjsy_opt_lower_4 }
+ text = { trigger = { has_trait = xj_path_lower var:xjsy_slot = 6 } localization_key = xjsy_opt_lower_5 }
+ text = { trigger = { has_trait = xj_path_wrath var:xjsy_slot = 1 } localization_key = xjsy_opt_wrath_0 }
+ text = { trigger = { has_trait = xj_path_wrath var:xjsy_slot = 2 } localization_key = xjsy_opt_wrath_1 }
+ text = { trigger = { has_trait = xj_path_wrath var:xjsy_slot = 3 } localization_key = xjsy_opt_wrath_2 }
+ text = { trigger = { has_trait = xj_path_wrath var:xjsy_slot = 4 } localization_key = xjsy_opt_wrath_3 }
+ text = { trigger = { has_trait = xj_path_wrath var:xjsy_slot = 5 } localization_key = xjsy_opt_wrath_4 }
+ text = { trigger = { has_trait = xj_path_wrath var:xjsy_slot = 6 } localization_key = xjsy_opt_wrath_5 }
+ text = { trigger = { has_trait = xj_path_exile var:xjsy_slot = 1 } localization_key = xjsy_opt_exile_0 }
+ text = { trigger = { has_trait = xj_path_exile var:xjsy_slot = 2 } localization_key = xjsy_opt_exile_1 }
+ text = { trigger = { has_trait = xj_path_exile var:xjsy_slot = 3 } localization_key = xjsy_opt_exile_2 }
+ text = { trigger = { has_trait = xj_path_exile var:xjsy_slot = 4 } localization_key = xjsy_opt_exile_3 }
+ text = { trigger = { has_trait = xj_path_exile var:xjsy_slot = 5 } localization_key = xjsy_opt_exile_4 }
+ text = { trigger = { has_trait = xj_path_exile var:xjsy_slot = 6 } localization_key = xjsy_opt_exile_5 }
+ text = { trigger = { has_trait = xj_path_warden var:xjsy_slot = 1 } localization_key = xjsy_opt_warden_0 }
+ text = { trigger = { has_trait = xj_path_warden var:xjsy_slot = 2 } localization_key = xjsy_opt_warden_1 }
+ text = { trigger = { has_trait = xj_path_warden var:xjsy_slot = 3 } localization_key = xjsy_opt_warden_2 }
+ text = { trigger = { has_trait = xj_path_warden var:xjsy_slot = 4 } localization_key = xjsy_opt_warden_3 }
+ text = { trigger = { has_trait = xj_path_warden var:xjsy_slot = 5 } localization_key = xjsy_opt_warden_4 }
+ text = { trigger = { has_trait = xj_path_warden var:xjsy_slot = 6 } localization_key = xjsy_opt_warden_5 }
+ text = { trigger = { has_trait = xj_path_blade var:xjsy_slot = 1 } localization_key = xjsy_opt_blade_0 }
+ text = { trigger = { has_trait = xj_path_blade var:xjsy_slot = 2 } localization_key = xjsy_opt_blade_1 }
+ text = { trigger = { has_trait = xj_path_blade var:xjsy_slot = 3 } localization_key = xjsy_opt_blade_2 }
+ text = { trigger = { has_trait = xj_path_blade var:xjsy_slot = 4 } localization_key = xjsy_opt_blade_3 }
+ text = { trigger = { has_trait = xj_path_blade var:xjsy_slot = 5 } localization_key = xjsy_opt_blade_4 }
+ text = { trigger = { has_trait = xj_path_blade var:xjsy_slot = 6 } localization_key = xjsy_opt_blade_5 }
+ text = { trigger = { has_trait = xj_path_vitalfire var:xjsy_slot = 1 } localization_key = xjsy_opt_vitalfire_0 }
+ text = { trigger = { has_trait = xj_path_vitalfire var:xjsy_slot = 2 } localization_key = xjsy_opt_vitalfire_1 }
+ text = { trigger = { has_trait = xj_path_vitalfire var:xjsy_slot = 3 } localization_key = xjsy_opt_vitalfire_2 }
+ text = { trigger = { has_trait = xj_path_vitalfire var:xjsy_slot = 4 } localization_key = xjsy_opt_vitalfire_3 }
+ text = { trigger = { has_trait = xj_path_vitalfire var:xjsy_slot = 5 } localization_key = xjsy_opt_vitalfire_4 }
+ text = { trigger = { has_trait = xj_path_vitalfire var:xjsy_slot = 6 } localization_key = xjsy_opt_vitalfire_5 }
+ text = { trigger = { has_trait = xj_path_river var:xjsy_slot = 1 } localization_key = xjsy_opt_river_0 }
+ text = { trigger = { has_trait = xj_path_river var:xjsy_slot = 2 } localization_key = xjsy_opt_river_1 }
+ text = { trigger = { has_trait = xj_path_river var:xjsy_slot = 3 } localization_key = xjsy_opt_river_2 }
+ text = { trigger = { has_trait = xj_path_river var:xjsy_slot = 4 } localization_key = xjsy_opt_river_3 }
+ text = { localization_key = xjsy_name_none }
+}
+
+xjsy_method = {
+ type = character
+ text = { trigger = { var:xj_method = 1 } localization_key = xjsy_m1 }
+ text = { trigger = { var:xj_method = 2 } localization_key = xjsy_m2 }
+ text = { localization_key = xjsy_m0 }
+}
+
+xjsy_charge = {
+ type = character
+ text = { trigger = { xjsy_pledge = yes xjsy_copy = yes } localization_key = xjsy_pg }
+ text = { trigger = { xjsy_pledge = yes } localization_key = xjsy_pg1 }
+ text = { trigger = { xjsy_copy = yes } localization_key = xjsy_pg2 }
+ text = { localization_key = xjsy_pg3 }
+}
+
+xjsy_outcome = {
+ type = character
+ text = { trigger = { var:xj_passed = 1 xj_kan_school = yes } localization_key = xjsy_pass_kan }
+ text = { trigger = { var:xj_passed = 1 } localization_key = xjsy_pass }
+ text = { localization_key = xjsy_fail }
+}
+
+xjsy_sign = {
+ type = character
+ text = { trigger = { var:xjsy_delta > 0 } localization_key = xjsy_up }
+ text = { localization_key = xjsy_minus }
+}
+
+xjsy_volume = {
+ type = character
+ text = { trigger = { has_trait = xj_path_cold this ?= character:xjj_wan } localization_key = xjsy_vol_wan }
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjsy_vol_moon }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjsy_vol_frost }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjsy_vol_dark }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjsy_vol_solar }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjsy_vol_change }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjsy_vol_sun }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjsy_vol_upper }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjsy_vol_cold }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjsy_vol_purple }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjsy_vol_gold }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjsy_vol_metal }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjsy_vol_cinnabar }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjsy_vol_wood }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjsy_vol_branch }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjsy_vol_sprout }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjsy_vol_mountain }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjsy_vol_earth }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjsy_vol_wutu }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjsy_vol_water }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjsy_vol_weak }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjsy_vol_merge }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjsy_vol_creek }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjsy_vol_cloud }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjsy_vol_verdant }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjsy_vol_fire }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjsy_vol_truefire }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjsy_vol_flame }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjsy_vol_mystic }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjsy_vol_flash }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjsy_vol_thunder }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjsy_vol_witch }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjsy_vol_shadow }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjsy_vol_jade }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjsy_vol_paradox }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjsy_vol_sky }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjsy_vol_rainbow }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjsy_vol_vault }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjsy_vol_collect }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjsy_vol_freegold }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjsy_vol_keep }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjsy_vol_reform }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjsy_vol_hidden }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjsy_vol_twin }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjsy_vol_embers }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjsy_vol_return }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjsy_vol_soil }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjsy_vol_clear }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjsy_vol_real }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjsy_vol_dawn }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjsy_vol_omen }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjsy_vol_flower }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjsy_vol_deep }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjsy_vol_lower }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjsy_vol_wrath }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjsy_vol_exile }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjsy_vol_warden }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjsy_vol_blade }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjsy_vol_vitalfire }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjsy_vol_river }
+ text = { localization_key = xjsy_vol_none }
+}
+
+xjsy_recipe = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjsy_breath_moon }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjsy_breath_frost }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjsy_breath_upper }
+ text = { trigger = { has_trait = xj_path_cold NOT = { this ?= character:xjj_wan } } localization_key = xjsy_breath_cold }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjsy_breath_purple }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjsy_breath_gold }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjsy_breath_metal }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjsy_breath_cinnabar }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjsy_breath_fire }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjsy_breath_truefire }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjsy_breath_rainbow }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjsy_breath_vault }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjsy_breath_river }
+ text = { trigger = { has_trait = xj_path_cold this ?= character:xjj_wan } localization_key = xjsy_breath_wan }
+ text = { localization_key = xjsy_quiet }
+}
+
+xjsy_wait = {
+ type = character
+ text = { trigger = { xjsy_stored = yes } localization_key = xjsy_full }
+ text = { trigger = { xjsy_own_stock = yes } localization_key = xjsy_pending }
+ text = { localization_key = xjsy_blank }
+}
+
+xjsy_term = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjsy_days_moon }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjsy_days_frost }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjsy_days_upper }
+ text = { trigger = { has_trait = xj_path_cold NOT = { this ?= character:xjj_wan } } localization_key = xjsy_days_cold }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjsy_days_purple }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjsy_days_gold }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjsy_days_metal }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjsy_days_cinnabar }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjsy_days_fire }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjsy_days_truefire }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjsy_days_rainbow }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjsy_days_vault }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjsy_days_river }
+ text = { trigger = { has_trait = xj_path_cold this ?= character:xjj_wan } localization_key = xjsy_days_wan }
+ text = { localization_key = xjsy_none }
+}
+
+xjsy_source = {
+ type = character
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 1 } localization_key = xjsy_more_1 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 2 } localization_key = xjsy_more_2 }
+ text = { trigger = { has_trait = xj_path_sun var:xjsy_slot = 3 } localization_key = xjsy_more_3 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 1 } localization_key = xjsy_more_4 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 2 } localization_key = xjsy_more_5 }
+ text = { trigger = { has_trait = xj_path_fire var:xjsy_slot = 3 } localization_key = xjsy_more_6 }
+ text = { trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 1 } localization_key = xjsy_more_7 }
+ text = { trigger = { has_trait = xj_path_cold var:xjsy_slot = 1 NOT = { this ?= character:xjj_wan } } localization_key = xjsy_more_8 }
+ text = { trigger = { has_trait = xj_path_water var:xjsy_slot = 2 } localization_key = xjsy_more_9 }
+ text = { trigger = { has_trait = xj_path_upper var:xjsy_slot = 1 } localization_key = xjsy_more_10 }
+ text = { trigger = { has_trait = xj_path_jade var:xjsy_slot = 3 } localization_key = xjsy_more_11 }
+ text = { trigger = { has_trait = xj_path_dark var:xjsy_slot = 2 } localization_key = xjsy_more_12 }
+ text = { localization_key = xjsy_no_formula }
+}
+
+xjsy_jar_note = {
+ type = character
+ text = { trigger = { xjsy_spare = yes } localization_key = xjsy_spare_note }
+ text = { trigger = { xjsy_reserve = yes } localization_key = xjsy_wait_note }
+ text = { trigger = { has_variable = xjsy_jar } localization_key = xjsy_other_note }
+ text = { localization_key = xjsy_none_note }
+}
+
+xjsy_cost_note = {
+ type = character
+ text = { trigger = { xjsy_spare = yes } localization_key = xjsy_cost_yes }
+ text = { trigger = { has_variable = xjsy_jar } localization_key = xjsy_cost_lost }
+ text = { localization_key = xjsy_cost_nil }
+}
+
+xjsy_provenance = {
+ type = character
+ text = { trigger = { has_trait = xj_sun_art_4 var:xjsy_sunbook ?= 1 } localization_key = xjsy_from_1 }
+ text = { trigger = { has_trait = xj_sun_art_4 var:xjsy_sunbook ?= 2 } localization_key = xjsy_from_2 }
+ text = { trigger = { has_trait = xj_sun_art_4 var:xjsy_sunbook ?= 3 } localization_key = xjsy_from_3 }
+ text = { trigger = { has_trait = xj_sun_art_4 } localization_key = xjsy_old_sun }
+ text = { localization_key = xjsy_notyet }
+}
+
+xjsy_sword_state = {
+ type = character
+ text = { trigger = { xjsy_complete = yes } localization_key = xjsy_sword_ready }
+ text = { trigger = { has_character_flag = xjsy_sword_wait } localization_key = xjsy_sword_busy }
+ text = { localization_key = xjsy_sword_now }
+}
+
+xjsy_card = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjsy_card_moon }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjsy_card_frost }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjsy_card_dark }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjsy_card_solar }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjsy_card_change }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjsy_card_sun }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjsy_card_gold }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjsy_card_wood }
+ text = { trigger = { xj_kan_school = yes } localization_key = xjsy_card_river }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjsy_card_fire }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjsy_card_mountain }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjsy_card_collect }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjsy_card_branch }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjsy_card_merge }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjsy_card_twin }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjsy_card_return }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjsy_card_freegold }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjsy_card_keep }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjsy_card_weak }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjsy_card_truefire }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjsy_card_wutu }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjsy_card_metal }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjsy_card_reform }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjsy_card_water }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjsy_card_embers }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjsy_card_soil }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjsy_card_vault }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjsy_card_sprout }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjsy_card_hidden }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjsy_card_vitalfire }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjsy_card_earth }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjsy_card_clear }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjsy_card_deep }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjsy_card_omen }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjsy_card_wrath }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjsy_card_cold }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjsy_card_dawn }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjsy_card_real }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjsy_card_purple }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjsy_card_upper }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjsy_card_lower }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjsy_card_exile }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjsy_card_flower }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjsy_card_mystic }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjsy_card_flash }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjsy_card_thunder }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjsy_card_shadow }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjsy_card_witch }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjsy_card_jade }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjsy_card_flame }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjsy_card_warden }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjsy_card_cinnabar }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjsy_card_sky }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjsy_card_paradox }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjsy_card_verdant }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjsy_card_rainbow }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjsy_card_blade }
+ text = { localization_key = xjsy_basic }
+}
+
+xjsy_canon = {
+ type = character
+ text = { trigger = { xj_kan_school = yes } localization_key = xjsy_knote }
+ text = { localization_key = xjsy_nnote }
+}
+
+xjwf_name_c = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_name_c_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_name_c_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_name_c_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_name_c_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_name_c_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_name_c_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_name_c_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_name_c_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_name_c_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_name_c_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_name_c_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_name_c_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_name_c_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_name_c_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_name_c_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_name_c_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_name_c_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_name_c_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_name_c_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_name_c_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_name_c_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_name_c_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_name_c_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_name_c_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_name_c_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_name_c_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_name_c_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_name_c_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_name_c_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_name_c_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_name_c_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_name_c_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_name_c_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_name_c_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_name_c_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_name_c_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_name_c_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_name_c_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_name_c_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_name_c_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_name_c_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_name_c_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_name_c_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_name_c_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_name_c_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_name_c_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_name_c_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_name_c_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_name_c_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_name_c_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_name_c_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_name_c_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_name_c_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_name_c_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_name_c_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_name_c_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_name_c_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_name_c_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_name_c_58 }
+ text = { localization_key = xjwf_name_c_x }
+}
+
+xjwf_tip_c = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_tip_c_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_tip_c_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_tip_c_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_tip_c_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_tip_c_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_tip_c_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_tip_c_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_tip_c_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_tip_c_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_tip_c_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_tip_c_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_tip_c_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_tip_c_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_tip_c_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_tip_c_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_tip_c_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_tip_c_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_tip_c_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_tip_c_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_tip_c_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_tip_c_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_tip_c_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_tip_c_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_tip_c_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_tip_c_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_tip_c_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_tip_c_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_tip_c_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_tip_c_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_tip_c_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_tip_c_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_tip_c_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_tip_c_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_tip_c_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_tip_c_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_tip_c_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_tip_c_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_tip_c_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_tip_c_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_tip_c_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_tip_c_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_tip_c_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_tip_c_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_tip_c_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_tip_c_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_tip_c_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_tip_c_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_tip_c_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_tip_c_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_tip_c_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_tip_c_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_tip_c_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_tip_c_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_tip_c_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_tip_c_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_tip_c_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_tip_c_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_tip_c_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_tip_c_58 }
+ text = { localization_key = xjwf_tip_c_x }
+}
+
+xjwf_list_c = {
+ type = character
+ text = { trigger = { xjwf_has_c = yes } localization_key = xjwf_list_c_0 }
+ text = { localization_key = xjwf_list_c_x }
+}
+
+xjwf_name_f = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_name_f_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_name_f_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_name_f_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_name_f_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_name_f_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_name_f_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_name_f_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_name_f_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_name_f_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_name_f_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_name_f_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_name_f_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_name_f_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_name_f_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_name_f_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_name_f_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_name_f_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_name_f_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_name_f_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_name_f_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_name_f_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_name_f_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_name_f_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_name_f_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_name_f_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_name_f_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_name_f_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_name_f_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_name_f_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_name_f_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_name_f_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_name_f_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_name_f_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_name_f_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_name_f_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_name_f_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_name_f_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_name_f_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_name_f_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_name_f_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_name_f_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_name_f_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_name_f_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_name_f_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_name_f_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_name_f_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_name_f_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_name_f_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_name_f_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_name_f_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_name_f_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_name_f_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_name_f_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_name_f_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_name_f_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_name_f_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_name_f_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_name_f_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_name_f_58 }
+ text = { localization_key = xjwf_name_f_x }
+}
+
+xjwf_tip_f = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_tip_f_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_tip_f_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_tip_f_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_tip_f_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_tip_f_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_tip_f_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_tip_f_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_tip_f_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_tip_f_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_tip_f_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_tip_f_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_tip_f_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_tip_f_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_tip_f_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_tip_f_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_tip_f_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_tip_f_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_tip_f_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_tip_f_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_tip_f_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_tip_f_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_tip_f_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_tip_f_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_tip_f_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_tip_f_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_tip_f_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_tip_f_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_tip_f_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_tip_f_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_tip_f_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_tip_f_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_tip_f_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_tip_f_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_tip_f_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_tip_f_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_tip_f_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_tip_f_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_tip_f_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_tip_f_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_tip_f_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_tip_f_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_tip_f_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_tip_f_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_tip_f_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_tip_f_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_tip_f_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_tip_f_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_tip_f_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_tip_f_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_tip_f_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_tip_f_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_tip_f_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_tip_f_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_tip_f_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_tip_f_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_tip_f_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_tip_f_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_tip_f_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_tip_f_58 }
+ text = { localization_key = xjwf_tip_f_x }
+}
+
+xjwf_list_f = {
+ type = character
+ text = { trigger = { xjwf_has_f = yes } localization_key = xjwf_list_f_0 }
+ text = { localization_key = xjwf_list_f_x }
+}
+
+xjwf_name_j = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_name_j_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_name_j_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_name_j_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_name_j_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_name_j_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_name_j_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_name_j_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_name_j_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_name_j_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_name_j_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_name_j_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_name_j_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_name_j_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_name_j_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_name_j_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_name_j_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_name_j_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_name_j_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_name_j_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_name_j_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_name_j_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_name_j_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_name_j_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_name_j_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_name_j_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_name_j_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_name_j_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_name_j_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_name_j_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_name_j_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_name_j_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_name_j_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_name_j_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_name_j_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_name_j_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_name_j_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_name_j_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_name_j_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_name_j_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_name_j_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_name_j_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_name_j_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_name_j_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_name_j_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_name_j_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_name_j_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_name_j_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_name_j_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_name_j_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_name_j_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_name_j_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_name_j_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_name_j_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_name_j_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_name_j_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_name_j_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_name_j_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_name_j_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_name_j_58 }
+ text = { localization_key = xjwf_name_j_x }
+}
+
+xjwf_tip_j = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_tip_j_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_tip_j_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_tip_j_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_tip_j_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_tip_j_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_tip_j_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_tip_j_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_tip_j_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_tip_j_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_tip_j_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_tip_j_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_tip_j_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_tip_j_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_tip_j_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_tip_j_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_tip_j_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_tip_j_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_tip_j_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_tip_j_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_tip_j_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_tip_j_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_tip_j_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_tip_j_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_tip_j_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_tip_j_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_tip_j_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_tip_j_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_tip_j_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_tip_j_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_tip_j_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_tip_j_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_tip_j_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_tip_j_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_tip_j_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_tip_j_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_tip_j_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_tip_j_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_tip_j_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_tip_j_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_tip_j_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_tip_j_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_tip_j_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_tip_j_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_tip_j_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_tip_j_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_tip_j_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_tip_j_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_tip_j_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_tip_j_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_tip_j_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_tip_j_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_tip_j_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_tip_j_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_tip_j_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_tip_j_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_tip_j_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_tip_j_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_tip_j_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_tip_j_58 }
+ text = { localization_key = xjwf_tip_j_x }
+}
+
+xjwf_list_j = {
+ type = character
+ text = { trigger = { xjwf_has_j = yes } localization_key = xjwf_list_j_0 }
+ text = { localization_key = xjwf_list_j_x }
+}
+
+xjwf_last_name = {
+ type = character
+ text = { trigger = { var:xjwf_last ?= 10 } localization_key = xjwf_last_name_0 }
+ text = { trigger = { var:xjwf_last ?= 20 } localization_key = xjwf_last_name_1 }
+ text = { trigger = { var:xjwf_last ?= 30 } localization_key = xjwf_last_name_2 }
+ text = { trigger = { var:xjwf_last ?= 40 } localization_key = xjwf_last_name_3 }
+ text = { trigger = { var:xjwf_last ?= 50 } localization_key = xjwf_last_name_4 }
+ text = { trigger = { var:xjwf_last ?= 60 } localization_key = xjwf_last_name_5 }
+ text = { trigger = { var:xjwf_last ?= 70 } localization_key = xjwf_last_name_6 }
+ text = { trigger = { var:xjwf_last ?= 80 } localization_key = xjwf_last_name_7 }
+ text = { trigger = { var:xjwf_last ?= 90 } localization_key = xjwf_last_name_8 }
+ text = { trigger = { var:xjwf_last ?= 100 } localization_key = xjwf_last_name_9 }
+ text = { trigger = { var:xjwf_last ?= 110 } localization_key = xjwf_last_name_10 }
+ text = { trigger = { var:xjwf_last ?= 120 } localization_key = xjwf_last_name_11 }
+ text = { trigger = { var:xjwf_last ?= 130 } localization_key = xjwf_last_name_12 }
+ text = { trigger = { var:xjwf_last ?= 140 } localization_key = xjwf_last_name_13 }
+ text = { trigger = { var:xjwf_last ?= 150 } localization_key = xjwf_last_name_14 }
+ text = { trigger = { var:xjwf_last ?= 160 } localization_key = xjwf_last_name_15 }
+ text = { trigger = { var:xjwf_last ?= 170 } localization_key = xjwf_last_name_16 }
+ text = { trigger = { var:xjwf_last ?= 180 } localization_key = xjwf_last_name_17 }
+ text = { trigger = { var:xjwf_last ?= 190 } localization_key = xjwf_last_name_18 }
+ text = { trigger = { var:xjwf_last ?= 200 } localization_key = xjwf_last_name_19 }
+ text = { trigger = { var:xjwf_last ?= 210 } localization_key = xjwf_last_name_20 }
+ text = { trigger = { var:xjwf_last ?= 220 } localization_key = xjwf_last_name_21 }
+ text = { trigger = { var:xjwf_last ?= 230 } localization_key = xjwf_last_name_22 }
+ text = { trigger = { var:xjwf_last ?= 240 } localization_key = xjwf_last_name_23 }
+ text = { trigger = { var:xjwf_last ?= 250 } localization_key = xjwf_last_name_24 }
+ text = { trigger = { var:xjwf_last ?= 260 } localization_key = xjwf_last_name_25 }
+ text = { trigger = { var:xjwf_last ?= 270 } localization_key = xjwf_last_name_26 }
+ text = { trigger = { var:xjwf_last ?= 280 } localization_key = xjwf_last_name_27 }
+ text = { trigger = { var:xjwf_last ?= 290 } localization_key = xjwf_last_name_28 }
+ text = { trigger = { var:xjwf_last ?= 300 } localization_key = xjwf_last_name_29 }
+ text = { trigger = { var:xjwf_last ?= 310 } localization_key = xjwf_last_name_30 }
+ text = { trigger = { var:xjwf_last ?= 320 } localization_key = xjwf_last_name_31 }
+ text = { trigger = { var:xjwf_last ?= 330 } localization_key = xjwf_last_name_32 }
+ text = { trigger = { var:xjwf_last ?= 340 } localization_key = xjwf_last_name_33 }
+ text = { trigger = { var:xjwf_last ?= 350 } localization_key = xjwf_last_name_34 }
+ text = { trigger = { var:xjwf_last ?= 360 } localization_key = xjwf_last_name_35 }
+ text = { trigger = { var:xjwf_last ?= 370 } localization_key = xjwf_last_name_36 }
+ text = { trigger = { var:xjwf_last ?= 380 } localization_key = xjwf_last_name_37 }
+ text = { trigger = { var:xjwf_last ?= 390 } localization_key = xjwf_last_name_38 }
+ text = { trigger = { var:xjwf_last ?= 400 } localization_key = xjwf_last_name_39 }
+ text = { trigger = { var:xjwf_last ?= 410 } localization_key = xjwf_last_name_40 }
+ text = { trigger = { var:xjwf_last ?= 420 } localization_key = xjwf_last_name_41 }
+ text = { trigger = { var:xjwf_last ?= 430 } localization_key = xjwf_last_name_42 }
+ text = { trigger = { var:xjwf_last ?= 440 } localization_key = xjwf_last_name_43 }
+ text = { trigger = { var:xjwf_last ?= 450 } localization_key = xjwf_last_name_44 }
+ text = { trigger = { var:xjwf_last ?= 460 } localization_key = xjwf_last_name_45 }
+ text = { trigger = { var:xjwf_last ?= 470 } localization_key = xjwf_last_name_46 }
+ text = { trigger = { var:xjwf_last ?= 480 } localization_key = xjwf_last_name_47 }
+ text = { trigger = { var:xjwf_last ?= 490 } localization_key = xjwf_last_name_48 }
+ text = { trigger = { var:xjwf_last ?= 500 } localization_key = xjwf_last_name_49 }
+ text = { trigger = { var:xjwf_last ?= 510 } localization_key = xjwf_last_name_50 }
+ text = { trigger = { var:xjwf_last ?= 520 } localization_key = xjwf_last_name_51 }
+ text = { trigger = { var:xjwf_last ?= 530 } localization_key = xjwf_last_name_52 }
+ text = { trigger = { var:xjwf_last ?= 540 } localization_key = xjwf_last_name_53 }
+ text = { trigger = { var:xjwf_last ?= 550 } localization_key = xjwf_last_name_54 }
+ text = { trigger = { var:xjwf_last ?= 560 } localization_key = xjwf_last_name_55 }
+ text = { trigger = { var:xjwf_last ?= 570 } localization_key = xjwf_last_name_56 }
+ text = { trigger = { var:xjwf_last ?= 580 } localization_key = xjwf_last_name_57 }
+ text = { trigger = { var:xjwf_last ?= 590 } localization_key = xjwf_last_name_58 }
+ text = { trigger = { var:xjwf_last ?= 11 } localization_key = xjwf_last_name_59 }
+ text = { trigger = { var:xjwf_last ?= 21 } localization_key = xjwf_last_name_60 }
+ text = { trigger = { var:xjwf_last ?= 31 } localization_key = xjwf_last_name_61 }
+ text = { trigger = { var:xjwf_last ?= 41 } localization_key = xjwf_last_name_62 }
+ text = { trigger = { var:xjwf_last ?= 51 } localization_key = xjwf_last_name_63 }
+ text = { trigger = { var:xjwf_last ?= 61 } localization_key = xjwf_last_name_64 }
+ text = { trigger = { var:xjwf_last ?= 71 } localization_key = xjwf_last_name_65 }
+ text = { trigger = { var:xjwf_last ?= 81 } localization_key = xjwf_last_name_66 }
+ text = { trigger = { var:xjwf_last ?= 91 } localization_key = xjwf_last_name_67 }
+ text = { trigger = { var:xjwf_last ?= 101 } localization_key = xjwf_last_name_68 }
+ text = { trigger = { var:xjwf_last ?= 111 } localization_key = xjwf_last_name_69 }
+ text = { trigger = { var:xjwf_last ?= 121 } localization_key = xjwf_last_name_70 }
+ text = { trigger = { var:xjwf_last ?= 131 } localization_key = xjwf_last_name_71 }
+ text = { trigger = { var:xjwf_last ?= 141 } localization_key = xjwf_last_name_72 }
+ text = { trigger = { var:xjwf_last ?= 151 } localization_key = xjwf_last_name_73 }
+ text = { trigger = { var:xjwf_last ?= 161 } localization_key = xjwf_last_name_74 }
+ text = { trigger = { var:xjwf_last ?= 171 } localization_key = xjwf_last_name_75 }
+ text = { trigger = { var:xjwf_last ?= 181 } localization_key = xjwf_last_name_76 }
+ text = { trigger = { var:xjwf_last ?= 191 } localization_key = xjwf_last_name_77 }
+ text = { trigger = { var:xjwf_last ?= 201 } localization_key = xjwf_last_name_78 }
+ text = { trigger = { var:xjwf_last ?= 211 } localization_key = xjwf_last_name_79 }
+ text = { trigger = { var:xjwf_last ?= 221 } localization_key = xjwf_last_name_80 }
+ text = { trigger = { var:xjwf_last ?= 231 } localization_key = xjwf_last_name_81 }
+ text = { trigger = { var:xjwf_last ?= 241 } localization_key = xjwf_last_name_82 }
+ text = { trigger = { var:xjwf_last ?= 251 } localization_key = xjwf_last_name_83 }
+ text = { trigger = { var:xjwf_last ?= 261 } localization_key = xjwf_last_name_84 }
+ text = { trigger = { var:xjwf_last ?= 271 } localization_key = xjwf_last_name_85 }
+ text = { trigger = { var:xjwf_last ?= 281 } localization_key = xjwf_last_name_86 }
+ text = { trigger = { var:xjwf_last ?= 291 } localization_key = xjwf_last_name_87 }
+ text = { trigger = { var:xjwf_last ?= 301 } localization_key = xjwf_last_name_88 }
+ text = { trigger = { var:xjwf_last ?= 311 } localization_key = xjwf_last_name_89 }
+ text = { trigger = { var:xjwf_last ?= 321 } localization_key = xjwf_last_name_90 }
+ text = { trigger = { var:xjwf_last ?= 331 } localization_key = xjwf_last_name_91 }
+ text = { trigger = { var:xjwf_last ?= 341 } localization_key = xjwf_last_name_92 }
+ text = { trigger = { var:xjwf_last ?= 351 } localization_key = xjwf_last_name_93 }
+ text = { trigger = { var:xjwf_last ?= 361 } localization_key = xjwf_last_name_94 }
+ text = { trigger = { var:xjwf_last ?= 371 } localization_key = xjwf_last_name_95 }
+ text = { trigger = { var:xjwf_last ?= 381 } localization_key = xjwf_last_name_96 }
+ text = { trigger = { var:xjwf_last ?= 391 } localization_key = xjwf_last_name_97 }
+ text = { trigger = { var:xjwf_last ?= 401 } localization_key = xjwf_last_name_98 }
+ text = { trigger = { var:xjwf_last ?= 411 } localization_key = xjwf_last_name_99 }
+ text = { trigger = { var:xjwf_last ?= 421 } localization_key = xjwf_last_name_100 }
+ text = { trigger = { var:xjwf_last ?= 431 } localization_key = xjwf_last_name_101 }
+ text = { trigger = { var:xjwf_last ?= 441 } localization_key = xjwf_last_name_102 }
+ text = { trigger = { var:xjwf_last ?= 451 } localization_key = xjwf_last_name_103 }
+ text = { trigger = { var:xjwf_last ?= 461 } localization_key = xjwf_last_name_104 }
+ text = { trigger = { var:xjwf_last ?= 471 } localization_key = xjwf_last_name_105 }
+ text = { trigger = { var:xjwf_last ?= 481 } localization_key = xjwf_last_name_106 }
+ text = { trigger = { var:xjwf_last ?= 491 } localization_key = xjwf_last_name_107 }
+ text = { trigger = { var:xjwf_last ?= 501 } localization_key = xjwf_last_name_108 }
+ text = { trigger = { var:xjwf_last ?= 511 } localization_key = xjwf_last_name_109 }
+ text = { trigger = { var:xjwf_last ?= 521 } localization_key = xjwf_last_name_110 }
+ text = { trigger = { var:xjwf_last ?= 531 } localization_key = xjwf_last_name_111 }
+ text = { trigger = { var:xjwf_last ?= 541 } localization_key = xjwf_last_name_112 }
+ text = { trigger = { var:xjwf_last ?= 551 } localization_key = xjwf_last_name_113 }
+ text = { trigger = { var:xjwf_last ?= 561 } localization_key = xjwf_last_name_114 }
+ text = { trigger = { var:xjwf_last ?= 571 } localization_key = xjwf_last_name_115 }
+ text = { trigger = { var:xjwf_last ?= 581 } localization_key = xjwf_last_name_116 }
+ text = { trigger = { var:xjwf_last ?= 591 } localization_key = xjwf_last_name_117 }
+ text = { trigger = { var:xjwf_last ?= 12 } localization_key = xjwf_last_name_118 }
+ text = { trigger = { var:xjwf_last ?= 22 } localization_key = xjwf_last_name_119 }
+ text = { trigger = { var:xjwf_last ?= 32 } localization_key = xjwf_last_name_120 }
+ text = { trigger = { var:xjwf_last ?= 42 } localization_key = xjwf_last_name_121 }
+ text = { trigger = { var:xjwf_last ?= 52 } localization_key = xjwf_last_name_122 }
+ text = { trigger = { var:xjwf_last ?= 62 } localization_key = xjwf_last_name_123 }
+ text = { trigger = { var:xjwf_last ?= 72 } localization_key = xjwf_last_name_124 }
+ text = { trigger = { var:xjwf_last ?= 82 } localization_key = xjwf_last_name_125 }
+ text = { trigger = { var:xjwf_last ?= 92 } localization_key = xjwf_last_name_126 }
+ text = { trigger = { var:xjwf_last ?= 102 } localization_key = xjwf_last_name_127 }
+ text = { trigger = { var:xjwf_last ?= 112 } localization_key = xjwf_last_name_128 }
+ text = { trigger = { var:xjwf_last ?= 122 } localization_key = xjwf_last_name_129 }
+ text = { trigger = { var:xjwf_last ?= 132 } localization_key = xjwf_last_name_130 }
+ text = { trigger = { var:xjwf_last ?= 142 } localization_key = xjwf_last_name_131 }
+ text = { trigger = { var:xjwf_last ?= 152 } localization_key = xjwf_last_name_132 }
+ text = { trigger = { var:xjwf_last ?= 162 } localization_key = xjwf_last_name_133 }
+ text = { trigger = { var:xjwf_last ?= 172 } localization_key = xjwf_last_name_134 }
+ text = { trigger = { var:xjwf_last ?= 182 } localization_key = xjwf_last_name_135 }
+ text = { trigger = { var:xjwf_last ?= 192 } localization_key = xjwf_last_name_136 }
+ text = { trigger = { var:xjwf_last ?= 202 } localization_key = xjwf_last_name_137 }
+ text = { trigger = { var:xjwf_last ?= 212 } localization_key = xjwf_last_name_138 }
+ text = { trigger = { var:xjwf_last ?= 222 } localization_key = xjwf_last_name_139 }
+ text = { trigger = { var:xjwf_last ?= 232 } localization_key = xjwf_last_name_140 }
+ text = { trigger = { var:xjwf_last ?= 242 } localization_key = xjwf_last_name_141 }
+ text = { trigger = { var:xjwf_last ?= 252 } localization_key = xjwf_last_name_142 }
+ text = { trigger = { var:xjwf_last ?= 262 } localization_key = xjwf_last_name_143 }
+ text = { trigger = { var:xjwf_last ?= 272 } localization_key = xjwf_last_name_144 }
+ text = { trigger = { var:xjwf_last ?= 282 } localization_key = xjwf_last_name_145 }
+ text = { trigger = { var:xjwf_last ?= 292 } localization_key = xjwf_last_name_146 }
+ text = { trigger = { var:xjwf_last ?= 302 } localization_key = xjwf_last_name_147 }
+ text = { trigger = { var:xjwf_last ?= 312 } localization_key = xjwf_last_name_148 }
+ text = { trigger = { var:xjwf_last ?= 322 } localization_key = xjwf_last_name_149 }
+ text = { trigger = { var:xjwf_last ?= 332 } localization_key = xjwf_last_name_150 }
+ text = { trigger = { var:xjwf_last ?= 342 } localization_key = xjwf_last_name_151 }
+ text = { trigger = { var:xjwf_last ?= 352 } localization_key = xjwf_last_name_152 }
+ text = { trigger = { var:xjwf_last ?= 362 } localization_key = xjwf_last_name_153 }
+ text = { trigger = { var:xjwf_last ?= 372 } localization_key = xjwf_last_name_154 }
+ text = { trigger = { var:xjwf_last ?= 382 } localization_key = xjwf_last_name_155 }
+ text = { trigger = { var:xjwf_last ?= 392 } localization_key = xjwf_last_name_156 }
+ text = { trigger = { var:xjwf_last ?= 402 } localization_key = xjwf_last_name_157 }
+ text = { trigger = { var:xjwf_last ?= 412 } localization_key = xjwf_last_name_158 }
+ text = { trigger = { var:xjwf_last ?= 422 } localization_key = xjwf_last_name_159 }
+ text = { trigger = { var:xjwf_last ?= 432 } localization_key = xjwf_last_name_160 }
+ text = { trigger = { var:xjwf_last ?= 442 } localization_key = xjwf_last_name_161 }
+ text = { trigger = { var:xjwf_last ?= 452 } localization_key = xjwf_last_name_162 }
+ text = { trigger = { var:xjwf_last ?= 462 } localization_key = xjwf_last_name_163 }
+ text = { trigger = { var:xjwf_last ?= 472 } localization_key = xjwf_last_name_164 }
+ text = { trigger = { var:xjwf_last ?= 482 } localization_key = xjwf_last_name_165 }
+ text = { trigger = { var:xjwf_last ?= 492 } localization_key = xjwf_last_name_166 }
+ text = { trigger = { var:xjwf_last ?= 502 } localization_key = xjwf_last_name_167 }
+ text = { trigger = { var:xjwf_last ?= 512 } localization_key = xjwf_last_name_168 }
+ text = { trigger = { var:xjwf_last ?= 522 } localization_key = xjwf_last_name_169 }
+ text = { trigger = { var:xjwf_last ?= 532 } localization_key = xjwf_last_name_170 }
+ text = { trigger = { var:xjwf_last ?= 542 } localization_key = xjwf_last_name_171 }
+ text = { trigger = { var:xjwf_last ?= 552 } localization_key = xjwf_last_name_172 }
+ text = { trigger = { var:xjwf_last ?= 562 } localization_key = xjwf_last_name_173 }
+ text = { trigger = { var:xjwf_last ?= 572 } localization_key = xjwf_last_name_174 }
+ text = { trigger = { var:xjwf_last ?= 582 } localization_key = xjwf_last_name_175 }
+ text = { trigger = { var:xjwf_last ?= 592 } localization_key = xjwf_last_name_176 }
+ text = { localization_key = xjwf_last_name_x }
+}
+
+xjwf_counter = {
+ type = character
+ text = { trigger = { var:xjwf_edge ?= 250 } localization_key = xjwf_counter_0 }
+ text = { trigger = { var:xjwf_edge ?= 111 } localization_key = xjwf_counter_1 }
+ text = { trigger = { var:xjwf_edge ?= 461 } localization_key = xjwf_counter_2 }
+ text = { trigger = { var:xjwf_edge ?= 561 } localization_key = xjwf_counter_3 }
+ text = { trigger = { var:xjwf_edge ?= 182 } localization_key = xjwf_counter_4 }
+ text = { trigger = { var:xjwf_edge ?= 192 } localization_key = xjwf_counter_5 }
+ text = { trigger = { var:xjwf_edge ?= 202 } localization_key = xjwf_counter_6 }
+ text = { trigger = { var:xjwf_edge ?= 362 } localization_key = xjwf_counter_7 }
+ text = { trigger = { var:xjwf_edge ?= 432 } localization_key = xjwf_counter_8 }
+ text = { localization_key = xjwf_counter_x }
+}
+
+xjwf_recap = {
+ type = character
+ text = { trigger = { var:xjwf_last > 0 } localization_key = xjwf_recap_0 }
+ text = { trigger = { var:xjwf_reply ?= 1 } localization_key = xjwf_recap_1 }
+ text = { trigger = { var:xjwf_tail ?= 1 } localization_key = xjwf_recap_2 }
+ text = { localization_key = xjwf_recap_x }
+}
+
+xjwf_flask = {
+ type = character
+ text = { trigger = { var:xjsy_flask ?= 59 } localization_key = xjwf_flask_0 }
+ text = { trigger = { var:xjsy_flask ?= 8 } localization_key = xjwf_flask_1 }
+ text = { trigger = { var:xjsy_flask ?= 2 } localization_key = xjwf_flask_2 }
+ text = { trigger = { var:xjsy_flask ?= 1 } localization_key = xjwf_flask_3 }
+ text = { trigger = { var:xjsy_flask ?= 25 } localization_key = xjwf_flask_4 }
+ text = { trigger = { var:xjsy_flask ?= 7 } localization_key = xjwf_flask_5 }
+ text = { trigger = { var:xjsy_flask ?= 36 } localization_key = xjwf_flask_6 }
+ text = { trigger = { var:xjsy_flask ?= 37 } localization_key = xjwf_flask_7 }
+ text = { trigger = { var:xjsy_flask ?= 12 } localization_key = xjwf_flask_8 }
+ text = { trigger = { var:xjsy_flask ?= 11 } localization_key = xjwf_flask_9 }
+ text = { trigger = { var:xjsy_flask ?= 9 } localization_key = xjwf_flask_10 }
+ text = { trigger = { var:xjsy_flask ?= 26 } localization_key = xjwf_flask_11 }
+ text = { trigger = { var:xjsy_flask ?= 10 } localization_key = xjwf_flask_12 }
+ text = { trigger = { var:xjsy_flask ?= 88 } localization_key = xjwf_flask_13 }
+ text = { localization_key = xjwf_flask_x }
+}
+
+xjwf_jar = {
+ type = character
+ text = { trigger = { var:xjsy_jar ?= 1 } localization_key = xjwf_jar_0 }
+ text = { trigger = { var:xjsy_jar ?= 2 } localization_key = xjwf_jar_1 }
+ text = { trigger = { var:xjsy_jar ?= 3 } localization_key = xjwf_jar_2 }
+ text = { trigger = { var:xjsy_jar ?= 4 } localization_key = xjwf_jar_3 }
+ text = { trigger = { var:xjsy_jar ?= 5 } localization_key = xjwf_jar_4 }
+ text = { trigger = { var:xjsy_jar ?= 6 } localization_key = xjwf_jar_5 }
+ text = { trigger = { var:xjsy_jar ?= 7 } localization_key = xjwf_jar_6 }
+ text = { trigger = { var:xjsy_jar ?= 8 } localization_key = xjwf_jar_7 }
+ text = { trigger = { var:xjsy_jar ?= 9 } localization_key = xjwf_jar_8 }
+ text = { trigger = { var:xjsy_jar ?= 10 } localization_key = xjwf_jar_9 }
+ text = { trigger = { var:xjsy_jar ?= 11 } localization_key = xjwf_jar_10 }
+ text = { trigger = { var:xjsy_jar ?= 12 } localization_key = xjwf_jar_11 }
+ text = { localization_key = xjwf_jar_x }
+}
+
+xjwf_school = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_school_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_school_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_school_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_school_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_school_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_school_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_school_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_school_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_school_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_school_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_school_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_school_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_school_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_school_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_school_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_school_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_school_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_school_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_school_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_school_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_school_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_school_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_school_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_school_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_school_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_school_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_school_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_school_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_school_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_school_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_school_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_school_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_school_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_school_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_school_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_school_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_school_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_school_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_school_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_school_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_school_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_school_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_school_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_school_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_school_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_school_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_school_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_school_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_school_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_school_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_school_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_school_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_school_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_school_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_school_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_school_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_school_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_school_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_school_58 }
+ text = { localization_key = xjwf_school_x }
+}
+
+xjwf_jar_guide = {
+ type = character
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_jar_guide_0 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_jar_guide_1 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_jar_guide_2 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_jar_guide_3 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_jar_guide_4 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_jar_guide_5 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_jar_guide_6 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_jar_guide_7 }
+ text = { localization_key = xjwf_jar_guide_x }
+}
+
+xjwf_stock = {
+ type = character
+ text = { trigger = { xjwf_pour = yes NOT = { has_variable = xjsy_flask } NOT = { has_variable = xjsy_jar } } localization_key = xjwf_pot_ready }
+ text = { trigger = { has_variable = xjsy_jar has_character_flag = xjsy_fetching } localization_key = xjwf_stock_0 }
+ text = { trigger = { has_variable = xjsy_jar } localization_key = xjwf_stock_1 }
+ text = { trigger = { xjsy_stored = yes } localization_key = xjwf_stock_2 }
+ text = { trigger = { xjsy_own_stock = yes } localization_key = xjwf_stock_3 }
+ text = { trigger = { has_variable = xjsy_flask } localization_key = xjwf_stock_4 }
+ text = { trigger = { has_trait = xj_r19 } localization_key = xjwf_stock_5 }
+ text = { trigger = { xjsy_complete = yes } localization_key = xjwf_stock_6 }
+ text = { trigger = { xjsy_blade = yes } localization_key = xjwf_stock_7 }
+ text = { trigger = { xjsy_young = yes xjsy_known = yes } localization_key = xjwf_stock_8 }
+ text = { localization_key = xjwf_stock_x }
+}
+
+xjwf_road = {
+ type = character
+ text = { trigger = { xj_ntx_stay = yes } localization_key = xjwf_road_0 }
+ text = { trigger = { xj_xx_keep = yes } localization_key = xjwf_road_1 }
+ text = { trigger = { has_character_modifier = xj_burn } localization_key = xjwf_road_2 }
+ text = { trigger = { xjsy_blade = yes } localization_key = xjwf_road_3 }
+ text = { trigger = { xjsy_young = yes xjsy_known = yes } localization_key = xjwf_road_4 }
+ text = { trigger = { xjsy_young = yes } localization_key = xjwf_road_5 }
+ text = { trigger = { has_trait = xj_r19 xjsy_door = yes } localization_key = xjwf_road_6 }
+ text = { trigger = { has_trait = xj_r19 xj_kan_school = yes } localization_key = xjwf_road_7 }
+ text = { trigger = { has_trait = xj_r19 } localization_key = xjwf_road_8 }
+ text = { trigger = { xj_rank >= 4 } localization_key = xjwf_road_9 }
+ text = { localization_key = xjwf_road_x }
+}
+
+xjwf_sunpath = {
+ type = character
+ text = { trigger = { var:xjsy_sunbook ?= 1 } localization_key = xjwf_sunpath_0 }
+ text = { trigger = { var:xjsy_sunbook ?= 2 } localization_key = xjwf_sunpath_1 }
+ text = { trigger = { var:xjsy_sunbook ?= 3 } localization_key = xjwf_sunpath_2 }
+ text = { localization_key = xjwf_sunpath_x }
+}
+
+xjwf_more = {
+ type = character
+ text = { trigger = { has_trait = xj_path_blade has_variable = xjsy_jianqi has_variable = xjsy_jianyi } localization_key = xjwf_more_0 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_more_1 }
+ text = { localization_key = xjwf_more_x }
+}
+
+xjwf_math = {
+ type = character
+ text = { trigger = { xjwf_has_i = yes } localization_key = xjwf_math_0 }
+ text = { localization_key = xjwf_math_x }
+}
+
+xjwf_mat = {
+ type = character
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjwf_mat_0 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjwf_mat_1 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjwf_mat_2 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjwf_mat_3 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjwf_mat_4 }
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjwf_mat_5 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjwf_mat_6 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjwf_mat_7 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjwf_mat_8 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjwf_mat_9 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjwf_mat_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjwf_mat_11 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjwf_mat_12 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjwf_mat_13 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjwf_mat_14 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjwf_mat_15 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjwf_mat_16 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjwf_mat_17 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjwf_mat_18 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjwf_mat_19 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjwf_mat_20 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjwf_mat_21 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjwf_mat_22 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjwf_mat_23 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_mat_24 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjwf_mat_25 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjwf_mat_26 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjwf_mat_27 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjwf_mat_28 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjwf_mat_29 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjwf_mat_30 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjwf_mat_31 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjwf_mat_32 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjwf_mat_33 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjwf_mat_34 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjwf_mat_35 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjwf_mat_36 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjwf_mat_37 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjwf_mat_38 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjwf_mat_39 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjwf_mat_40 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjwf_mat_41 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjwf_mat_42 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjwf_mat_43 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjwf_mat_44 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjwf_mat_45 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjwf_mat_46 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjwf_mat_47 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjwf_mat_48 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjwf_mat_49 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjwf_mat_50 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjwf_mat_51 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjwf_mat_52 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjwf_mat_53 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjwf_mat_54 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjwf_mat_55 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjwf_mat_56 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjwf_mat_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_mat_58 }
+ text = { localization_key = xjwf_mat_x }
+}
+
+xjwf_guide = {
+ type = character
+ text = { trigger = { this ?= character:xjj_wan has_trait = xj_path_cold } localization_key = xjwf_guide_0 }
+ text = { localization_key = xjwf_guide_x }
+}
+
+xjwf_who1 = {
+ type = character
+ text = { trigger = { exists = scope:xjwf_who1 } localization_key = xjwf_who1_0 }
+ text = { localization_key = xjwf_who1_x }
+}
+
+xjwf_who2 = {
+ type = character
+ text = { trigger = { exists = scope:xjwf_who2 } localization_key = xjwf_who2_0 }
+ text = { localization_key = xjwf_who2_x }
+}
+
+xjwf_who3 = {
+ type = character
+ text = { trigger = { exists = scope:xjwf_who3 } localization_key = xjwf_who3_0 }
+ text = { localization_key = xjwf_who3_x }
+}
+
+xjwf_drops = {
+ type = character
+ text = { trigger = { xjwf_ten = yes xjsy_stored = yes } localization_key = xjwf_drops_0 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop1 } localization_key = xjwf_drops_1 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop2 } localization_key = xjwf_drops_2 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop3 } localization_key = xjwf_drops_3 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop4 } localization_key = xjwf_drops_4 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop5 } localization_key = xjwf_drops_5 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop6 } localization_key = xjwf_drops_6 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop7 } localization_key = xjwf_drops_7 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop8 } localization_key = xjwf_drops_8 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_drop9 } localization_key = xjwf_drops_9 }
+ text = { trigger = { xjwf_ten = yes has_character_flag = xjwf_started } localization_key = xjwf_drops_10 }
+ text = { localization_key = xjwf_drops_x }
+}
+
+xjwf_vessel_status = {
+ type = character
+ text = { trigger = { xjwf_pour = yes } localization_key = xjwf_vessel_status_0 }
+ text = { trigger = { xjwf_pot = yes } localization_key = xjwf_vessel_status_1 }
+ text = { trigger = { has_character_flag = xjwf_acquired } localization_key = xjwf_vessel_status_2 }
+ text = { localization_key = xjwf_vessel_status_x }
+}
+
+xjwf_verses = {
+ type = character
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjwf_verses_0 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjwf_verses_1 }
+ text = { localization_key = xjwf_verses_x }
+}
+

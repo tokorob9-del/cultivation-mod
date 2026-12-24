@@ -1,0 +1,20 @@
+﻿xjw_restore_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xjw_restore_decision_desc
+ selection_tooltip = xjw_restore_decision_tooltip
+ confirm_text = xjw_restore_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no xjw_covets_return = yes }
+ is_valid = {
+  custom_tooltip = { text = xjw_restore_token_tt xjw_credential = yes }
+  custom_tooltip = { text = xjw_restore_counties_tt xjw_in_shu = yes xjw_territory = yes }
+  custom_tooltip = { text = xjw_restore_influence_tt influence >= 150 }
+  custom_tooltip = { text = xjw_restore_status_tt xjw_authority = yes }
+ }
+ effect = {
+  custom_tooltip = xjw_restore_result
+  hidden_effect = { trigger_event = { id = xjw.0001 } }
+ }
+ ai_will_do = { base = 0 }
+}

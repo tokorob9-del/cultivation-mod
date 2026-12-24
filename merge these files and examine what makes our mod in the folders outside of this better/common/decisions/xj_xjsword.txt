@@ -1,0 +1,207 @@
+﻿xj_blade_forge_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_forge_decision_desc
+ selection_tooltip = xj_blade_forge_decision_tooltip
+ confirm_text = xj_blade_forge_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_sword_hand = yes xj_blade_in_hand = no }
+ is_valid = { custom_tooltip = { text = xj_fund_iron_tt OR = { gold >= 12 any_character_artifact = { artifact_type = sword } } }  }
+ effect = { if = { limit = { NOT = { any_character_artifact = { artifact_type = sword } } } remove_short_term_gold = 12 } xj_take_training_sword = yes }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_nurse_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_nurse_decision_desc
+ selection_tooltip = xj_blade_nurse_decision_tooltip
+ confirm_text = xj_blade_nurse_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_sword_hand = yes }
+ is_valid = { custom_tooltip = { text = xj_needblade_tt xj_blade_in_hand = yes } custom_tooltip = { text = xj_fond_tt gold >= 4 } custom_tooltip = { text = xj_swordwhole_tt any_equipped_character_artifact = { artifact_type = sword  OR = { NOT = { has_variable = xj_honed_twice } artifact_durability < artifact_max_durability } } }  }
+ effect = { remove_short_term_gold = 4 add_stress = 6 xj_temper_blade = yes trigger_event = { id = xjsword.0012 }  }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 12 }
+}
+
+xj_blade_will_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_will_decision_desc
+ selection_tooltip = xj_blade_will_decision_tooltip
+ confirm_text = xj_blade_will_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_sword_yuan = yes xj_sword_hand = yes NOT = { has_character_flag = xj_sword_lost } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjsword.0013 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_practice_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_practice_decision_desc
+ selection_tooltip = xj_blade_practice_decision_tooltip
+ confirm_text = xj_blade_practice_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_sword_hand = yes has_trait_xp = { trait = xuanjian_sword_dao value < 59 } }
+ is_valid = { custom_tooltip = { text = xj_practice_more_tt xj_sword_next = yes }  }
+ effect = { xj_sword_training = yes }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 12 }
+}
+
+xj_blade_spur_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_spur_decision_desc
+ selection_tooltip = xj_blade_spur_decision_tooltip
+ confirm_text = xj_blade_spur_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_choose_style = yes }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjsword.0005 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_study_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_study_decision_desc
+ selection_tooltip = xj_blade_study_decision_tooltip
+ confirm_text = xj_blade_study_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_sword_candidate = yes }
+ is_valid = { custom_tooltip = { text = xj_findvol_tt xj_sword_shelf = yes } custom_tooltip = { text = xj_readagain_tt NOT = { has_character_flag = xj_read_repose } }  }
+ effect = { xj_read_blades = yes }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 120 }
+}
+
+xj_blade_shop_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_shop_decision_desc
+ selection_tooltip = xj_blade_shop_decision_tooltip
+ confirm_text = xj_blade_shop_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes OR = { xj_sword_candidate = yes xj_sword_hand = yes } xj_sword_shelf = no }
+ is_valid = { custom_tooltip = { text = xj_shopcash_tt gold >= 20 }  }
+ effect = { remove_short_term_gold = 20 random = { chance = xj_scroll_trade xj_make_jian_common = yes  } trigger_event = { id = xjsword.0003 }  }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 60 }
+}
+
+xj_blade_school_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_school_decision_desc
+ selection_tooltip = xj_blade_school_decision_tooltip
+ confirm_text = xj_blade_school_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_sword_hand = yes has_trait = sword_prodigy xj_sword_peak = no }
+ is_valid = { custom_tooltip = { text = xj_tuition_steel_tt is_adult = yes gold >= 30 }  }
+ effect = { remove_short_term_gold = 30 xj_make_jian_peak = yes add_character_modifier = { modifier = xj_sword_oath days = 5475 } add_character_flag = { flag = xj_summoned days = 365 }  }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 180 }
+}
+
+xj_blade_reveal_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_reveal_decision_desc
+ selection_tooltip = xj_blade_reveal_decision_tooltip
+ confirm_text = xj_blade_reveal_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes has_character_flag = xj_sword_veiled xj_sword_intent = yes }
+ is_valid = {  }
+ effect = { xj_show_intent = yes }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_star_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_star_decision_desc
+ selection_tooltip = xj_blade_star_decision_tooltip
+ confirm_text = xj_blade_star_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjs_purple = yes xj_is_monk = no OR = { has_trait = xj_path_blade xj_sword_intent = yes } NOT = { has_character_flag = xj_follow_star } }
+ is_valid = {
+  custom_tooltip = { text = xjs_intent_tt xj_live_intent = yes }
+  custom_tooltip = { text = xjs_mark_tt has_character_flag = xj_cut_zifu }
+  custom_tooltip = { text = xjq_needs_jielin xjg_sword_known = yes }
+  custom_tooltip = { text = xjs_stage_tt xj_prove_visible = yes }
+  custom_tooltip = { text = xjs_five_tt xj_five_known = yes }
+  custom_tooltip = { text = xjs_sword_tt xj_blade_whole = yes }
+  custom_tooltip = { text = xj_star_place_tt xjs_can_vow = yes }
+ }
+ effect = { trigger_event = { id = xjsword.0071 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_return_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_return_decision_desc
+ selection_tooltip = xj_blade_return_decision_tooltip
+ confirm_text = xj_blade_return_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes has_character_flag = xj_follow_star }
+ is_valid = { custom_tooltip = { text = xj_star_out_tt NOT = { has_character_flag = xj_gathering } }  }
+ effect = { remove_character_flag = xj_follow_star  }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_white_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1510.dds" }
+ desc = xj_blade_white_decision_desc
+ selection_tooltip = xj_blade_white_decision_tooltip
+ confirm_text = xj_blade_white_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_read_white = yes }
+ is_valid = { custom_tooltip = { text = xj_no_prison_tt xj_sword_hand = yes }  }
+ effect = { trigger_event = { id = xjsword.0041 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_red_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1511.dds" }
+ desc = xj_blade_red_decision_desc
+ selection_tooltip = xj_blade_red_decision_tooltip
+ confirm_text = xj_blade_red_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes this = character:xj_1511 is_alive = yes xj_earthbound = yes xj_live_intent = yes  }
+ is_valid = { custom_tooltip = { text = xj_has_strength_tt xj_blade_whole = yes var:xj_power >= 3 }  }
+ effect = { trigger_event = { id = xjsword.0051 }  }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 24 }
+}
+
+xj_blade_marsh_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1512.dds" }
+ desc = xj_blade_marsh_decision_desc
+ selection_tooltip = xj_blade_marsh_decision_tooltip
+ confirm_text = xj_blade_marsh_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes this = character:xj_1512 is_alive = yes xj_earthbound = yes xj_live_intent = yes  }
+ is_valid = { NOT = { has_character_modifier = xj_marsh_gate } }
+ effect = { trigger_event = { id = xjsword.0053 }  }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 120 }
+}
+
+xj_blade_guest_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1512.dds" }
+ desc = xj_blade_guest_decision_desc
+ selection_tooltip = xj_blade_guest_decision_tooltip
+ confirm_text = xj_blade_guest_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_marsh_reader = yes }
+ is_valid = { custom_tooltip = { text = xj_marsh_silver_tt gold >= 24 }  }
+ effect = { trigger_event = { id = xjsword.0054 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_blade_jade_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xj_blade_jade_decision_desc
+ selection_tooltip = xj_blade_jade_decision_tooltip
+ confirm_text = xj_blade_jade_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes this = character:xj_1501 is_alive = yes xj_earthbound = yes xj_live_intent = yes has_trait = xj_path_jade  }
+ is_valid = { custom_tooltip = { text = xj_jade_wood_tt xj_wooden_jade = yes var:xj_power >= 3 }  }
+ effect = { trigger_event = { id = xjsword.0055 }  }
+ ai_will_do = { base = 0 }
+ cooldown = { months = 36 }
+}

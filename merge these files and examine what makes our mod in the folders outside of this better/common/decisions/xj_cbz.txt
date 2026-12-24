@@ -1,0 +1,63 @@
+﻿xj_cbz_lure_first_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1057.dds" }
+ desc = xj_cbz_lure_first_decision_desc
+ selection_tooltip = xj_cbz_lure_first_decision_tooltip
+ confirm_text = xj_cbz_lure_first_decision_confirm
+ decision_group_type = major ai_check_interval = 0
+ is_shown = {
+  xj_cbz_first = yes
+ }
+ is_valid = {
+  custom_description = { text = xj_cbz_ready_tt xj_cbz_idle = yes }
+ }
+ effect = {
+  hidden_effect = {
+   xj_cbz_prepare = yes
+  }
+ }
+ ai_will_do = {
+  base = 0
+ }
+}
+xj_cbz_lure_second_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1057.dds" }
+ desc = xj_cbz_lure_second_decision_desc
+ selection_tooltip = xj_cbz_lure_second_decision_tooltip
+ confirm_text = xj_cbz_lure_second_decision_confirm
+ decision_group_type = major ai_check_interval = 0
+ is_shown = {
+  xj_cbz_second = yes
+ }
+ is_valid = {
+  custom_description = { text = xj_cbz_ready_tt xj_cbz_idle = yes }
+ }
+ effect = {
+  hidden_effect = {
+   xj_cbz_prepare = yes
+  }
+ }
+ ai_will_do = {
+  base = 0
+ }
+}
+xj_cbz_volume_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1057.dds" }
+ desc = xj_cbz_volume_decision_desc
+ selection_tooltip = xj_cbz_volume_decision_tooltip
+ confirm_text = xj_cbz_volume_decision_confirm
+ decision_group_type = major ai_check_interval = 12
+ is_shown = {
+  xj_cbz_hero = yes has_character_modifier = xj_cbz_heaven_chess_modifier xj_cbz_balance >= 40 has_trait = xj_path_water xj_rank = 4
+ }
+ is_valid = {
+  always = yes
+ }
+ effect = {
+  hidden_effect = {
+   xj_cbz_volume = yes
+  }
+ }
+ ai_will_do = {
+  base = 65
+ }
+}

@@ -1,0 +1,118 @@
+﻿xj_hand = {
+ type = character
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xj_hand_l0 }
+ text = { trigger = { xj_is_monk = yes } localization_key = xj_hand_l1 }
+ text = { trigger = { OR = { has_trait = xj_path_gold } } localization_key = xj_hand_l2 }
+ text = { trigger = { OR = { has_trait = xj_path_metal } } localization_key = xj_hand_l3 }
+ text = { trigger = { OR = { has_trait = xj_path_truefire } } localization_key = xj_hand_l4 }
+ text = { trigger = { OR = { has_trait = xj_path_fire } } localization_key = xj_hand_l5 }
+ text = { trigger = { OR = { has_trait = xj_path_mystic } } localization_key = xj_hand_l6 }
+ text = { trigger = { OR = { has_trait = xj_path_flash } } localization_key = xj_hand_l7 }
+ text = { trigger = { OR = { has_trait = xj_path_solar } } localization_key = xj_hand_l8 }
+ text = { trigger = { OR = { has_trait = xj_path_freegold } } localization_key = xj_hand_l9 }
+ text = { trigger = { OR = { has_trait = xj_path_wrath } } localization_key = xj_hand_l10 }
+ text = { trigger = { OR = { has_trait = xj_path_blade } } localization_key = xj_hand_l11 }
+ text = { trigger = { OR = { has_trait = xj_path_flower } } localization_key = xj_hand_l12 }
+ text = { trigger = { OR = { has_trait = xj_path_water } } localization_key = xj_hand_l13 }
+ text = { trigger = { OR = { has_trait = xj_path_creek } } localization_key = xj_hand_l14 }
+ text = { trigger = { OR = { has_trait = xj_path_weak } } localization_key = xj_hand_l15 }
+ text = { trigger = { OR = { has_trait = xj_path_witch } } localization_key = xj_hand_l16 }
+ text = { trigger = { OR = { has_trait = xj_path_thunder } } localization_key = xj_hand_l17 }
+ text = { trigger = { OR = { has_trait = xj_path_deep } } localization_key = xj_hand_l18 }
+ text = { trigger = { OR = { has_trait = xj_path_clear } } localization_key = xj_hand_l19 }
+ text = { trigger = { OR = { has_trait = xj_path_cold } } localization_key = xj_hand_l20 }
+ text = { trigger = { OR = { has_trait = xj_path_dark } } localization_key = xj_hand_l21 }
+ text = { trigger = { OR = { has_trait = xj_path_warden } } localization_key = xj_hand_l22 }
+ text = { trigger = { OR = { has_trait = xj_path_dawn } } localization_key = xj_hand_l23 }
+ text = { trigger = { OR = { has_trait = xj_path_lower } } localization_key = xj_hand_l24 }
+ text = { trigger = { OR = { has_trait = xj_path_rainbow } } localization_key = xj_hand_l25 }
+ text = { trigger = { OR = { has_trait = xj_path_shadow } } localization_key = xj_hand_l26 }
+ text = { trigger = { OR = { has_trait = xj_path_jade } } localization_key = xj_hand_l27 }
+ text = { trigger = { OR = { has_trait = xj_path_change } } localization_key = xj_hand_l28 }
+ text = { trigger = { OR = { has_trait = xj_path_purple } } localization_key = xj_hand_l29 }
+ text = { trigger = { OR = { has_trait = xj_path_upper } } localization_key = xj_hand_l30 }
+ text = { trigger = { OR = { has_trait = xj_path_sky } } localization_key = xj_hand_l31 }
+ text = { trigger = { OR = { has_trait = xj_path_real } } localization_key = xj_hand_l32 }
+ text = { trigger = { OR = { has_trait = xj_path_paradox } } localization_key = xj_hand_l33 }
+ text = { trigger = { OR = { has_trait = xj_path_omen } } localization_key = xj_hand_l34 }
+ text = { trigger = { OR = { has_trait = xj_path_exile } } localization_key = xj_hand_l35 }
+ text = { trigger = { OR = { has_trait = xj_path_cloud } } localization_key = xj_hand_l36 }
+ text = { trigger = { OR = { has_trait = xj_path_earth } } localization_key = xj_hand_l37 }
+ text = { trigger = { OR = { has_trait = xj_path_mountain } } localization_key = xj_hand_l38 }
+ text = { trigger = { OR = { has_trait = xj_path_wutu } } localization_key = xj_hand_l39 }
+ text = { trigger = { OR = { has_trait = xj_path_sun } } localization_key = xj_hand_l40 }
+ text = { trigger = { OR = { has_trait = xj_path_verdant } } localization_key = xj_hand_l41 }
+ text = { trigger = { OR = { has_trait = xj_path_river } } localization_key = xj_hand_l42 }
+ text = { trigger = { OR = { has_trait = xj_path_flame } } localization_key = xj_hand_l43 }
+ text = { trigger = { OR = { has_trait = xj_path_soil } } localization_key = xj_hand_l44 }
+ text = { trigger = { OR = { has_trait = xj_path_vault } } localization_key = xj_hand_l45 }
+ text = { trigger = { OR = { has_trait = xj_path_return } } localization_key = xj_hand_l46 }
+ text = { trigger = { OR = { has_trait = xj_path_twin } } localization_key = xj_hand_l47 }
+ text = { trigger = { OR = { has_trait = xj_path_moon } } localization_key = xj_hand_l48 }
+ text = { trigger = { OR = { has_trait = xj_path_frost } } localization_key = xj_hand_l49 }
+ text = { trigger = { OR = { has_trait = xj_path_wood } } localization_key = xj_hand_l50 }
+ text = { trigger = { OR = { has_trait = xj_path_sprout } } localization_key = xj_hand_l51 }
+ text = { trigger = { OR = { has_trait = xj_path_branch } } localization_key = xj_hand_l52 }
+ text = { trigger = { OR = { has_trait = xj_path_keep } } localization_key = xj_hand_l53 }
+ text = { trigger = { OR = { has_trait = xj_path_reform } } localization_key = xj_hand_l54 }
+ text = { trigger = { OR = { has_trait = xj_path_hidden } } localization_key = xj_hand_l55 }
+ text = { trigger = { OR = { has_trait = xj_path_merge } } localization_key = xj_hand_l56 }
+ text = { trigger = { OR = { has_trait = xj_path_collect } } localization_key = xj_hand_l57 }
+ text = { trigger = { OR = { has_trait = xj_path_embers } } localization_key = xj_hand_l58 }
+ text = { trigger = { OR = { has_trait = xj_path_cinnabar } } localization_key = xj_hand_l59 }
+ text = { trigger = { OR = { has_trait = xj_path_vitalfire } } localization_key = xj_hand_l60 }
+ text = { localization_key = xj_hand_l61 }
+}
+
+xj_handrule = {
+ type = character
+ text = { trigger = { var:xj_fired = 1 } localization_key = xj_handrule_l0 }
+ text = { trigger = { xj_can_break = no } localization_key = xj_handrule_l1 }
+ text = { trigger = { has_trait = xj_wu_body } localization_key = xj_handrule_l2 }
+ text = { trigger = { xj_is_monk = yes } localization_key = xj_handrule_l3 }
+ text = { trigger = { OR = { has_trait = xj_path_gold has_trait = xj_path_metal has_trait = xj_path_truefire has_trait = xj_path_fire has_trait = xj_path_mystic has_trait = xj_path_flash has_trait = xj_path_solar has_trait = xj_path_freegold has_trait = xj_path_wrath has_trait = xj_path_blade has_trait = xj_path_flower } } localization_key = xj_handrule_l4 }
+ text = { trigger = { OR = { has_trait = xj_path_water has_trait = xj_path_creek has_trait = xj_path_weak has_trait = xj_path_witch has_trait = xj_path_thunder has_trait = xj_path_deep has_trait = xj_path_clear has_trait = xj_path_cold has_trait = xj_path_dark has_trait = xj_path_warden has_trait = xj_path_dawn has_trait = xj_path_lower } } localization_key = xj_handrule_l5 }
+ text = { trigger = { OR = { has_trait = xj_path_rainbow has_trait = xj_path_shadow has_trait = xj_path_jade has_trait = xj_path_change has_trait = xj_path_purple has_trait = xj_path_upper has_trait = xj_path_sky has_trait = xj_path_real has_trait = xj_path_paradox has_trait = xj_path_omen has_trait = xj_path_exile has_trait = xj_path_cloud } } localization_key = xj_handrule_l6 }
+ text = { trigger = { OR = { has_trait = xj_path_earth has_trait = xj_path_mountain has_trait = xj_path_wutu has_trait = xj_path_sun has_trait = xj_path_verdant has_trait = xj_path_river has_trait = xj_path_flame has_trait = xj_path_soil has_trait = xj_path_vault has_trait = xj_path_return has_trait = xj_path_twin } } localization_key = xj_handrule_l7 }
+ text = { trigger = { OR = { has_trait = xj_path_moon has_trait = xj_path_frost has_trait = xj_path_wood has_trait = xj_path_sprout has_trait = xj_path_branch has_trait = xj_path_keep has_trait = xj_path_reform has_trait = xj_path_hidden has_trait = xj_path_merge has_trait = xj_path_collect has_trait = xj_path_embers has_trait = xj_path_cinnabar has_trait = xj_path_vitalfire } } localization_key = xj_handrule_l8 }
+ text = { localization_key = xj_handrule_l9 }
+}
+
+xj_edge = {
+ type = character
+ text = { trigger = { exists = var:xj_foe var:xj_foe = { save_temporary_scope_as = xj_enemy } xj_edge_enemy = yes xj_weak_enemy = yes } localization_key = xj_edge_l0 }
+ text = { trigger = { exists = var:xj_foe var:xj_foe = { save_temporary_scope_as = xj_enemy } xj_edge_enemy = yes } localization_key = xj_edge_l1 }
+ text = { trigger = { exists = var:xj_foe var:xj_foe = { save_temporary_scope_as = xj_enemy } xj_weak_enemy = yes } localization_key = xj_edge_l2 }
+ text = { localization_key = xj_edge_l3 }
+}
+
+xj_lead = {
+ type = character
+ text = { trigger = { var:xj_gap <= -2 } localization_key = xj_lead_l0 }
+ text = { trigger = { var:xj_gap >= 2 } localization_key = xj_lead_l1 }
+ text = { trigger = { var:xj_gap = -1 } localization_key = xj_lead_l2 }
+ text = { trigger = { var:xj_gap = 1 } localization_key = xj_lead_l3 }
+ text = { localization_key = xj_lead_l4 }
+}
+
+xj_read_move = {
+ type = character
+ text = { trigger = { var:xj_intent = 1 } localization_key = xj_read_move_l0 }
+ text = { trigger = { var:xj_intent = 2 } localization_key = xj_read_move_l1 }
+ text = { trigger = { var:xj_intent = 3 } localization_key = xj_read_move_l2 }
+ text = { trigger = { var:xj_intent = 6 } localization_key = xj_read_move_l3 }
+ text = { trigger = { var:xj_intent = 4 } localization_key = xj_read_move_l4 }
+ text = { localization_key = xj_read_move_l5 }
+}
+
+xj_last_move = {
+ type = character
+ text = { trigger = { var:xj_mark = 0 } localization_key = xj_last_move_l0 }
+ text = { trigger = { var:xj_mark = 1 } localization_key = xj_last_move_l1 }
+ text = { trigger = { var:xj_mark = 2 } localization_key = xj_last_move_l2 }
+ text = { trigger = { var:xj_mark = 3 } localization_key = xj_last_move_l3 }
+ text = { trigger = { var:xj_mark = 6 } localization_key = xj_last_move_l4 }
+ text = { trigger = { var:xj_mark = 4 } localization_key = xj_last_move_l5 }
+ text = { trigger = { var:xj_mark = 5 } localization_key = xj_last_move_l6 }
+ text = { localization_key = xj_last_move_l7 }
+}

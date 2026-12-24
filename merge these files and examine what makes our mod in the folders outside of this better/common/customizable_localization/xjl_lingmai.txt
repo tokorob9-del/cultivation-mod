@@ -1,0 +1,541 @@
+﻿
+xjl_cross_you = {
+ type = character
+ text = { trigger = { has_trait = xj_metal_art_3 scope:xj_enemy ?= { has_trait = xj_sun_art_2 } } localization_key = xjl_cross_you_0 }
+ text = { trigger = { has_trait = xj_rainbow_art_1 scope:xj_enemy ?= { has_trait = xj_power_sun } } localization_key = xjl_cross_you_1 }
+ text = { trigger = { has_trait = xj_water_art_1 scope:xj_enemy ?= { has_trait = xj_power_frost } } localization_key = xjl_cross_you_2 }
+ text = { trigger = { has_trait = xj_weak_art_2 scope:xj_enemy ?= { has_trait = xj_water_art_3 } } localization_key = xjl_cross_you_3 }
+ text = { trigger = { has_trait = xj_power_fire scope:xj_enemy ?= { has_trait = xj_merge_art_1 } } localization_key = xjl_cross_you_4 }
+ text = { trigger = { has_trait = xj_warden_art_3 scope:xj_enemy ?= { has_trait = xj_wrath_art_1 } } localization_key = xjl_cross_you_5 }
+ text = { trigger = { has_trait = xj_power_twin scope:xj_enemy ?= { has_trait = xj_sun_art_1 } } localization_key = xjl_cross_you_6 }
+ text = { trigger = { has_trait = xj_twin_art_1 scope:xj_enemy ?= { has_trait = xj_power_embers } } localization_key = xjl_cross_you_7 }
+ text = { trigger = { has_trait = xj_power_wutu scope:xj_enemy ?= { has_trait = xj_gold_art_2 } } localization_key = xjl_cross_you_8 }
+ text = { trigger = { has_trait = xj_power_frost scope:xj_enemy ?= { has_trait = xj_purple_art_2 } } localization_key = xjl_cross_you_9 }
+ text = { localization_key = xjl_cross_you_fallback }
+}
+
+
+xjl_cross_them = {
+ type = character
+ text = { trigger = { has_trait = xj_sun_art_2 scope:xj_enemy ?= { has_trait = xj_metal_art_3 } } localization_key = xjl_cross_them_0 }
+ text = { trigger = { has_trait = xj_power_sun scope:xj_enemy ?= { has_trait = xj_rainbow_art_1 } } localization_key = xjl_cross_them_1 }
+ text = { trigger = { has_trait = xj_power_frost scope:xj_enemy ?= { has_trait = xj_water_art_1 } } localization_key = xjl_cross_them_2 }
+ text = { trigger = { has_trait = xj_water_art_3 scope:xj_enemy ?= { has_trait = xj_weak_art_2 } } localization_key = xjl_cross_them_3 }
+ text = { trigger = { has_trait = xj_merge_art_1 scope:xj_enemy ?= { has_trait = xj_power_fire } } localization_key = xjl_cross_them_4 }
+ text = { trigger = { has_trait = xj_wrath_art_1 scope:xj_enemy ?= { has_trait = xj_warden_art_3 } } localization_key = xjl_cross_them_5 }
+ text = { trigger = { has_trait = xj_sun_art_1 scope:xj_enemy ?= { has_trait = xj_power_twin } } localization_key = xjl_cross_them_6 }
+ text = { trigger = { has_trait = xj_power_embers scope:xj_enemy ?= { has_trait = xj_twin_art_1 } } localization_key = xjl_cross_them_7 }
+ text = { trigger = { has_trait = xj_gold_art_2 scope:xj_enemy ?= { has_trait = xj_power_wutu } } localization_key = xjl_cross_them_8 }
+ text = { trigger = { has_trait = xj_purple_art_2 scope:xj_enemy ?= { has_trait = xj_power_frost } } localization_key = xjl_cross_them_9 }
+ text = { localization_key = xjl_cross_them_fallback }
+}
+
+
+xjl_pair = {
+ type = character
+ text = { trigger = { xjl_pair1 = yes } localization_key = xjl_pair_0 }
+ text = { trigger = { xjl_pair2 = yes } localization_key = xjl_pair_1 }
+ text = { trigger = { xjl_pair3 = yes } localization_key = xjl_pair_2 }
+ text = { trigger = { xjl_pair4 = yes } localization_key = xjl_pair_3 }
+ text = { trigger = { xjl_pair5 = yes } localization_key = xjl_pair_4 }
+ text = { trigger = { xjl_pair6 = yes } localization_key = xjl_pair_5 }
+ text = { trigger = { xjl_pair7 = yes } localization_key = xjl_pair_6 }
+ text = { trigger = { xjl_pair8 = yes } localization_key = xjl_pair_7 }
+ text = { trigger = { xjl_pair9 = yes } localization_key = xjl_pair_8 }
+ text = { trigger = { xjl_pair10 = yes } localization_key = xjl_pair_9 }
+ text = { trigger = { xjl_pair11 = yes } localization_key = xjl_pair_10 }
+ text = { trigger = { xjl_pair12 = yes } localization_key = xjl_pair_11 }
+ text = { trigger = { xjl_pair13 = yes } localization_key = xjl_pair_12 }
+ text = { trigger = { xjl_pair14 = yes } localization_key = xjl_pair_13 }
+ text = { trigger = { xjl_pair15 = yes } localization_key = xjl_pair_14 }
+ text = { trigger = { xjl_pair16 = yes } localization_key = xjl_pair_15 }
+ text = { trigger = { xjl_pair17 = yes } localization_key = xjl_pair_16 }
+ text = { trigger = { xjl_pair18 = yes } localization_key = xjl_pair_17 }
+ text = { trigger = { xjl_pair19 = yes } localization_key = xjl_pair_18 }
+ text = { trigger = { xjl_pair20 = yes } localization_key = xjl_pair_19 }
+ text = { trigger = { xjl_pair21 = yes } localization_key = xjl_pair_20 }
+ text = { trigger = { xjl_pair22 = yes } localization_key = xjl_pair_21 }
+ text = { trigger = { xjl_pair23 = yes } localization_key = xjl_pair_22 }
+ text = { trigger = { xjl_pair24 = yes } localization_key = xjl_pair_23 }
+ text = { trigger = { xjl_pair25 = yes } localization_key = xjl_pair_24 }
+ text = { trigger = { xjl_pair26 = yes } localization_key = xjl_pair_25 }
+ text = { trigger = { xjl_pair27 = yes } localization_key = xjl_pair_26 }
+ text = { trigger = { xjl_pair28 = yes } localization_key = xjl_pair_27 }
+ text = { trigger = { xjl_pair29 = yes } localization_key = xjl_pair_28 }
+ text = { trigger = { xjl_pair30 = yes } localization_key = xjl_pair_29 }
+ text = { trigger = { xjl_pair31 = yes } localization_key = xjl_pair_30 }
+ text = { trigger = { xjl_pair32 = yes } localization_key = xjl_pair_31 }
+ text = { trigger = { xjl_pair33 = yes } localization_key = xjl_pair_32 }
+ text = { trigger = { xjl_pair34 = yes } localization_key = xjl_pair_33 }
+ text = { trigger = { xjl_pair35 = yes } localization_key = xjl_pair_34 }
+ text = { trigger = { xjl_pair36 = yes } localization_key = xjl_pair_35 }
+ text = { trigger = { xjl_pair37 = yes } localization_key = xjl_pair_36 }
+ text = { trigger = { xjl_pair38 = yes } localization_key = xjl_pair_37 }
+ text = { trigger = { xjl_pair39 = yes } localization_key = xjl_pair_38 }
+ text = { trigger = { xjl_pair40 = yes } localization_key = xjl_pair_39 }
+ text = { trigger = { xjl_pair41 = yes } localization_key = xjl_pair_40 }
+ text = { trigger = { xjl_pair42 = yes } localization_key = xjl_pair_41 }
+ text = { trigger = { xjl_pair43 = yes } localization_key = xjl_pair_42 }
+ text = { trigger = { xjl_pair44 = yes } localization_key = xjl_pair_43 }
+ text = { trigger = { xjl_pair45 = yes } localization_key = xjl_pair_44 }
+ text = { trigger = { xjl_pair46 = yes } localization_key = xjl_pair_45 }
+ text = { trigger = { xjl_pair47 = yes } localization_key = xjl_pair_46 }
+ text = { trigger = { xjl_pair48 = yes } localization_key = xjl_pair_47 }
+ text = { trigger = { xjl_pair49 = yes } localization_key = xjl_pair_48 }
+ text = { trigger = { xjl_pair50 = yes } localization_key = xjl_pair_49 }
+ text = { trigger = { xjl_pair51 = yes } localization_key = xjl_pair_50 }
+ text = { trigger = { xjl_pair52 = yes } localization_key = xjl_pair_51 }
+ text = { trigger = { xjl_pair53 = yes } localization_key = xjl_pair_52 }
+ text = { trigger = { xjl_pair54 = yes } localization_key = xjl_pair_53 }
+ text = { trigger = { xjl_pair55 = yes } localization_key = xjl_pair_54 }
+ text = { trigger = { xjl_pair56 = yes } localization_key = xjl_pair_55 }
+ text = { trigger = { xjl_pair57 = yes } localization_key = xjl_pair_56 }
+ text = { trigger = { xjl_pair58 = yes } localization_key = xjl_pair_57 }
+ text = { trigger = { xjl_pair59 = yes } localization_key = xjl_pair_58 }
+ text = { trigger = { xjl_pair60 = yes } localization_key = xjl_pair_59 }
+ text = { localization_key = xjl_pair_fallback }
+}
+
+
+xjl_title = {
+ type = character
+ text = { trigger = { xjl_pair1 = yes } localization_key = xjl_title_0 }
+ text = { trigger = { xjl_pair2 = yes } localization_key = xjl_title_1 }
+ text = { trigger = { xjl_pair3 = yes } localization_key = xjl_title_2 }
+ text = { trigger = { xjl_pair4 = yes } localization_key = xjl_title_3 }
+ text = { trigger = { xjl_pair5 = yes } localization_key = xjl_title_4 }
+ text = { trigger = { xjl_pair6 = yes } localization_key = xjl_title_5 }
+ text = { trigger = { xjl_pair7 = yes } localization_key = xjl_title_6 }
+ text = { trigger = { xjl_pair8 = yes } localization_key = xjl_title_7 }
+ text = { trigger = { xjl_pair9 = yes } localization_key = xjl_title_8 }
+ text = { trigger = { xjl_pair10 = yes } localization_key = xjl_title_9 }
+ text = { trigger = { xjl_pair11 = yes } localization_key = xjl_title_10 }
+ text = { trigger = { xjl_pair12 = yes } localization_key = xjl_title_11 }
+ text = { trigger = { xjl_pair13 = yes } localization_key = xjl_title_12 }
+ text = { trigger = { xjl_pair14 = yes } localization_key = xjl_title_13 }
+ text = { trigger = { xjl_pair15 = yes } localization_key = xjl_title_14 }
+ text = { trigger = { xjl_pair16 = yes } localization_key = xjl_title_15 }
+ text = { trigger = { xjl_pair17 = yes } localization_key = xjl_title_16 }
+ text = { trigger = { xjl_pair18 = yes } localization_key = xjl_title_17 }
+ text = { trigger = { xjl_pair19 = yes } localization_key = xjl_title_18 }
+ text = { trigger = { xjl_pair20 = yes } localization_key = xjl_title_19 }
+ text = { trigger = { xjl_pair21 = yes } localization_key = xjl_title_20 }
+ text = { trigger = { xjl_pair22 = yes } localization_key = xjl_title_21 }
+ text = { trigger = { xjl_pair23 = yes } localization_key = xjl_title_22 }
+ text = { trigger = { xjl_pair24 = yes } localization_key = xjl_title_23 }
+ text = { trigger = { xjl_pair25 = yes } localization_key = xjl_title_24 }
+ text = { trigger = { xjl_pair26 = yes } localization_key = xjl_title_25 }
+ text = { trigger = { xjl_pair27 = yes } localization_key = xjl_title_26 }
+ text = { trigger = { xjl_pair28 = yes } localization_key = xjl_title_27 }
+ text = { trigger = { xjl_pair29 = yes } localization_key = xjl_title_28 }
+ text = { trigger = { xjl_pair30 = yes } localization_key = xjl_title_29 }
+ text = { trigger = { xjl_pair31 = yes } localization_key = xjl_title_30 }
+ text = { trigger = { xjl_pair32 = yes } localization_key = xjl_title_31 }
+ text = { trigger = { xjl_pair33 = yes } localization_key = xjl_title_32 }
+ text = { trigger = { xjl_pair34 = yes } localization_key = xjl_title_33 }
+ text = { trigger = { xjl_pair35 = yes } localization_key = xjl_title_34 }
+ text = { trigger = { xjl_pair36 = yes } localization_key = xjl_title_35 }
+ text = { trigger = { xjl_pair37 = yes } localization_key = xjl_title_36 }
+ text = { trigger = { xjl_pair38 = yes } localization_key = xjl_title_37 }
+ text = { trigger = { xjl_pair39 = yes } localization_key = xjl_title_38 }
+ text = { trigger = { xjl_pair40 = yes } localization_key = xjl_title_39 }
+ text = { trigger = { xjl_pair41 = yes } localization_key = xjl_title_40 }
+ text = { trigger = { xjl_pair42 = yes } localization_key = xjl_title_41 }
+ text = { trigger = { xjl_pair43 = yes } localization_key = xjl_title_42 }
+ text = { trigger = { xjl_pair44 = yes } localization_key = xjl_title_43 }
+ text = { trigger = { xjl_pair45 = yes } localization_key = xjl_title_44 }
+ text = { trigger = { xjl_pair46 = yes } localization_key = xjl_title_45 }
+ text = { trigger = { xjl_pair47 = yes } localization_key = xjl_title_46 }
+ text = { trigger = { xjl_pair48 = yes } localization_key = xjl_title_47 }
+ text = { trigger = { xjl_pair49 = yes } localization_key = xjl_title_48 }
+ text = { trigger = { xjl_pair50 = yes } localization_key = xjl_title_49 }
+ text = { trigger = { xjl_pair51 = yes } localization_key = xjl_title_50 }
+ text = { trigger = { xjl_pair52 = yes } localization_key = xjl_title_51 }
+ text = { trigger = { xjl_pair53 = yes } localization_key = xjl_title_52 }
+ text = { trigger = { xjl_pair54 = yes } localization_key = xjl_title_53 }
+ text = { trigger = { xjl_pair55 = yes } localization_key = xjl_title_54 }
+ text = { trigger = { xjl_pair56 = yes } localization_key = xjl_title_55 }
+ text = { trigger = { xjl_pair57 = yes } localization_key = xjl_title_56 }
+ text = { trigger = { xjl_pair58 = yes } localization_key = xjl_title_57 }
+ text = { trigger = { xjl_pair59 = yes } localization_key = xjl_title_58 }
+ text = { trigger = { xjl_pair60 = yes } localization_key = xjl_title_59 }
+ text = { localization_key = xjl_title_fallback }
+}
+
+
+xjl_partner = {
+ type = character
+ text = { trigger = { has_trait = xj_path_sun } localization_key = xjl_partner_0 }
+ text = { trigger = { has_trait = xj_path_merge } localization_key = xjl_partner_1 }
+ text = { trigger = { has_trait = xj_path_jade } localization_key = xjl_partner_2 }
+ text = { trigger = { has_trait = xj_path_dark } localization_key = xjl_partner_3 }
+ text = { trigger = { has_trait = xj_path_purple } localization_key = xjl_partner_4 }
+ text = { trigger = { has_trait = xj_path_twin } localization_key = xjl_partner_5 }
+ text = { trigger = { has_trait = xj_path_wrath } localization_key = xjl_partner_6 }
+ text = { trigger = { has_trait = xj_path_metal } localization_key = xjl_partner_7 }
+ text = { trigger = { has_trait = xj_path_frost } localization_key = xjl_partner_8 }
+ text = { trigger = { has_trait = xj_path_creek } localization_key = xjl_partner_9 }
+ text = { trigger = { has_trait = xj_path_cloud } localization_key = xjl_partner_10 }
+ text = { trigger = { has_trait = xj_path_cinnabar } localization_key = xjl_partner_11 }
+ text = { trigger = { has_trait = xj_path_upper } localization_key = xjl_partner_12 }
+ text = { trigger = { has_trait = xj_path_embers } localization_key = xjl_partner_13 }
+ text = { trigger = { has_trait = xj_path_moon } localization_key = xjl_partner_14 }
+ text = { trigger = { has_trait = xj_path_warden } localization_key = xjl_partner_15 }
+ text = { trigger = { has_trait = xj_path_gold } localization_key = xjl_partner_16 }
+ text = { trigger = { has_trait = xj_path_truefire } localization_key = xjl_partner_17 }
+ text = { trigger = { has_trait = xj_path_vitalfire } localization_key = xjl_partner_18 }
+ text = { trigger = { has_trait = xj_path_water } localization_key = xjl_partner_19 }
+ text = { trigger = { has_trait = xj_path_hidden } localization_key = xjl_partner_20 }
+ text = { trigger = { has_trait = xj_path_sky } localization_key = xjl_partner_21 }
+ text = { trigger = { has_trait = xj_path_fire } localization_key = xjl_partner_22 }
+ text = { trigger = { has_trait = xj_path_rainbow } localization_key = xjl_partner_23 }
+ text = { trigger = { has_trait = xj_path_solar } localization_key = xjl_partner_24 }
+ text = { trigger = { has_trait = xj_path_change } localization_key = xjl_partner_25 }
+ text = { trigger = { has_trait = xj_path_cold } localization_key = xjl_partner_26 }
+ text = { trigger = { has_trait = xj_path_wood } localization_key = xjl_partner_27 }
+ text = { trigger = { has_trait = xj_path_branch } localization_key = xjl_partner_28 }
+ text = { trigger = { has_trait = xj_path_sprout } localization_key = xjl_partner_29 }
+ text = { trigger = { has_trait = xj_path_mountain } localization_key = xjl_partner_30 }
+ text = { trigger = { has_trait = xj_path_earth } localization_key = xjl_partner_31 }
+ text = { trigger = { has_trait = xj_path_wutu } localization_key = xjl_partner_32 }
+ text = { trigger = { has_trait = xj_path_weak } localization_key = xjl_partner_33 }
+ text = { trigger = { has_trait = xj_path_verdant } localization_key = xjl_partner_34 }
+ text = { trigger = { has_trait = xj_path_flame } localization_key = xjl_partner_35 }
+ text = { trigger = { has_trait = xj_path_mystic } localization_key = xjl_partner_36 }
+ text = { trigger = { has_trait = xj_path_flash } localization_key = xjl_partner_37 }
+ text = { trigger = { has_trait = xj_path_thunder } localization_key = xjl_partner_38 }
+ text = { trigger = { has_trait = xj_path_witch } localization_key = xjl_partner_39 }
+ text = { trigger = { has_trait = xj_path_shadow } localization_key = xjl_partner_40 }
+ text = { trigger = { has_trait = xj_path_paradox } localization_key = xjl_partner_41 }
+ text = { trigger = { has_trait = xj_path_vault } localization_key = xjl_partner_42 }
+ text = { trigger = { has_trait = xj_path_collect } localization_key = xjl_partner_43 }
+ text = { trigger = { has_trait = xj_path_freegold } localization_key = xjl_partner_44 }
+ text = { trigger = { has_trait = xj_path_keep } localization_key = xjl_partner_45 }
+ text = { trigger = { has_trait = xj_path_reform } localization_key = xjl_partner_46 }
+ text = { trigger = { has_trait = xj_path_return } localization_key = xjl_partner_47 }
+ text = { trigger = { has_trait = xj_path_soil } localization_key = xjl_partner_48 }
+ text = { trigger = { has_trait = xj_path_clear } localization_key = xjl_partner_49 }
+ text = { trigger = { has_trait = xj_path_real } localization_key = xjl_partner_50 }
+ text = { trigger = { has_trait = xj_path_dawn } localization_key = xjl_partner_51 }
+ text = { trigger = { has_trait = xj_path_omen } localization_key = xjl_partner_52 }
+ text = { trigger = { has_trait = xj_path_flower } localization_key = xjl_partner_53 }
+ text = { trigger = { has_trait = xj_path_deep } localization_key = xjl_partner_54 }
+ text = { trigger = { has_trait = xj_path_lower } localization_key = xjl_partner_55 }
+ text = { trigger = { has_trait = xj_path_exile } localization_key = xjl_partner_56 }
+ text = { trigger = { has_trait = xj_path_blade } localization_key = xjl_partner_57 }
+ text = { trigger = { has_trait = xj_path_river } localization_key = xjl_partner_58 }
+ text = { localization_key = xjl_partner_fallback }
+}
+
+
+xjl_status = {
+ type = character
+ text = { trigger = { var:xjl_side ?= 1 } localization_key = xjl_status_0 }
+ text = { trigger = { var:xjl_side ?= -1 } localization_key = xjl_status_1 }
+ text = { localization_key = xjl_status_fallback }
+}
+
+
+xjl_last = {
+ type = character
+ text = { trigger = { var:xjl_last ?= 1 } localization_key = xjl_last_0 }
+ text = { trigger = { var:xjl_last ?= 2 } localization_key = xjl_last_1 }
+ text = { trigger = { var:xjl_last ?= 3 } localization_key = xjl_last_2 }
+ text = { trigger = { var:xjl_last ?= 4 } localization_key = xjl_last_3 }
+ text = { trigger = { var:xjl_last ?= 5 } localization_key = xjl_last_4 }
+ text = { trigger = { var:xjl_last ?= 6 } localization_key = xjl_last_5 }
+ text = { trigger = { var:xjl_last ?= 7 } localization_key = xjl_last_6 }
+ text = { trigger = { var:xjl_last ?= 8 } localization_key = xjl_last_7 }
+ text = { trigger = { var:xjl_last ?= 9 } localization_key = xjl_last_8 }
+ text = { trigger = { var:xjl_last ?= 10 } localization_key = xjl_last_9 }
+ text = { trigger = { var:xjl_last ?= 11 } localization_key = xjl_last_10 }
+ text = { localization_key = xjl_last_fallback }
+}
+
+
+xjl_cost = {
+ type = character
+ text = { trigger = { xjl_breaker = yes } localization_key = xjl_cost_0 }
+ text = { localization_key = xjl_cost_fallback }
+}
+
+
+xjl_enemy = {
+ type = character
+ text = { trigger = { OR = { scope:xj_enemy ?= { xjl_pierce = yes } xjl_cross_them = yes } } localization_key = xjl_enemy_0 }
+ text = { trigger = { scope:xj_enemy ?= { xjl_formed = yes } } localization_key = xjl_enemy_1 }
+ text = { localization_key = xjl_enemy_fallback }
+}
+
+
+xjl_holding = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_baijiang } localization_key = xjl_holding_0 }
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_newch } localization_key = xjl_holding_1 }
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_feitang } localization_key = xjl_holding_2 }
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_newby } localization_key = xjl_holding_3 }
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_newdb } localization_key = xjl_holding_4 }
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_yuehu } localization_key = xjl_holding_5 }
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_qingsui } localization_key = xjl_holding_6 }
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_qingpeak } localization_key = xjl_holding_7 }
+ text = { localization_key = xjl_holding_fallback }
+}
+
+
+xjl_flow = {
+ type = character
+ text = { trigger = { xjl_ready_spring = yes } localization_key = xjl_flow_0 }
+ text = { trigger = { xjl_inherited = yes } localization_key = xjl_flow_1 }
+ text = { localization_key = xjl_flow_fallback }
+}
+
+
+xjl_story = {
+ type = character
+ text = { trigger = { scope:xjl_site ?= title:c_xj_baijiang } localization_key = xjl_story_0 }
+ text = { trigger = { scope:xjl_site ?= title:c_xj_newch } localization_key = xjl_story_1 }
+ text = { trigger = { scope:xjl_site ?= title:c_xj_feitang } localization_key = xjl_story_2 }
+ text = { trigger = { scope:xjl_site ?= title:c_xj_newby } localization_key = xjl_story_3 }
+ text = { trigger = { scope:xjl_site ?= title:c_xj_newdb } localization_key = xjl_story_4 }
+ text = { trigger = { scope:xjl_site ?= title:c_xj_yuehu } localization_key = xjl_story_5 }
+ text = { trigger = { scope:xjl_site ?= title:c_xj_qingsui } localization_key = xjl_story_6 }
+ text = { trigger = { scope:xjl_site ?= title:c_xj_qingpeak } localization_key = xjl_story_7 }
+ text = { localization_key = xjl_story_fallback }
+}
+
+
+xjl_seat = {
+ type = character
+ text = { trigger = { xjl_our_site = yes } localization_key = xjl_seat_0 }
+ text = { trigger = { scope:xjl_site ?= { xjl_lease = yes } } localization_key = xjl_seat_1 }
+ text = { trigger = { exists = scope:xj_enemy } localization_key = xjl_seat_2 }
+ text = { localization_key = xjl_seat_fallback }
+}
+
+
+xjl_exhaust = {
+ type = character
+ text = { trigger = { scope:xjl_site ?= { has_variable = xjl_exhausted } } localization_key = xjl_exhaust_0 }
+ text = { localization_key = xjl_exhaust_fallback }
+}
+
+
+xjl_proven = {
+ type = character
+ text = { trigger = { var:xjl_outcome ?= 1 } localization_key = xjl_proven_0 }
+ text = { trigger = { var:xjl_outcome ?= 2 } localization_key = xjl_proven_1 }
+ text = { trigger = { var:xjl_outcome ?= 3 } localization_key = xjl_proven_2 }
+ text = { localization_key = xjl_proven_fallback }
+}
+
+
+xjl_site0 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_baijiang } localization_key = xjl_site0_0 }
+ text = { trigger = { title:c_xj_baijiang = { xjl_lease = yes } } localization_key = xjl_site0_1 }
+ text = { trigger = { title:c_xj_baijiang.holder.house ?= house } localization_key = xjl_site0_2 }
+ text = { localization_key = xjl_site0_fallback }
+}
+
+
+xjl_site1 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_newch } localization_key = xjl_site1_0 }
+ text = { trigger = { title:c_xj_newch = { xjl_lease = yes } } localization_key = xjl_site1_1 }
+ text = { trigger = { title:c_xj_newch.holder.house ?= house } localization_key = xjl_site1_2 }
+ text = { localization_key = xjl_site1_fallback }
+}
+
+
+xjl_site2 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_feitang } localization_key = xjl_site2_0 }
+ text = { trigger = { title:c_xj_feitang = { xjl_lease = yes } } localization_key = xjl_site2_1 }
+ text = { trigger = { title:c_xj_feitang.holder.house ?= house } localization_key = xjl_site2_2 }
+ text = { localization_key = xjl_site2_fallback }
+}
+
+
+xjl_site3 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_newby } localization_key = xjl_site3_0 }
+ text = { trigger = { title:c_xj_newby = { xjl_lease = yes } } localization_key = xjl_site3_1 }
+ text = { trigger = { title:c_xj_newby.holder.house ?= house } localization_key = xjl_site3_2 }
+ text = { localization_key = xjl_site3_fallback }
+}
+
+
+xjl_site4 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_newdb } localization_key = xjl_site4_0 }
+ text = { trigger = { title:c_xj_newdb = { xjl_lease = yes } } localization_key = xjl_site4_1 }
+ text = { trigger = { title:c_xj_newdb.holder.house ?= house } localization_key = xjl_site4_2 }
+ text = { localization_key = xjl_site4_fallback }
+}
+
+
+xjl_site5 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_yuehu } localization_key = xjl_site5_0 }
+ text = { trigger = { title:c_xj_yuehu = { xjl_lease = yes } } localization_key = xjl_site5_1 }
+ text = { trigger = { title:c_xj_yuehu.holder.house ?= house } localization_key = xjl_site5_2 }
+ text = { localization_key = xjl_site5_fallback }
+}
+
+
+xjl_site6 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_qingsui } localization_key = xjl_site6_0 }
+ text = { trigger = { title:c_xj_qingsui = { xjl_lease = yes } } localization_key = xjl_site6_1 }
+ text = { trigger = { title:c_xj_qingsui.holder.house ?= house } localization_key = xjl_site6_2 }
+ text = { localization_key = xjl_site6_fallback }
+}
+
+
+xjl_site7 = {
+ type = character
+ text = { trigger = { xjl_inherited = yes house.var:xjl_lease = title:c_xj_qingpeak } localization_key = xjl_site7_0 }
+ text = { trigger = { title:c_xj_qingpeak = { xjl_lease = yes } } localization_key = xjl_site7_1 }
+ text = { trigger = { title:c_xj_qingpeak.holder.house ?= house } localization_key = xjl_site7_2 }
+ text = { localization_key = xjl_site7_fallback }
+}
+
+
+xjl_canon = {
+ type = character
+ text = { trigger = { house.var:xjl_canon ?= 1 } localization_key = xjl_canon_0 }
+ text = { trigger = { house.var:xjl_canon ?= 2 } localization_key = xjl_canon_1 }
+ text = { trigger = { house.var:xjl_canon ?= 3 } localization_key = xjl_canon_2 }
+ text = { trigger = { house.var:xjl_canon ?= 4 } localization_key = xjl_canon_3 }
+ text = { trigger = { house.var:xjl_canon ?= 5 } localization_key = xjl_canon_4 }
+ text = { trigger = { house.var:xjl_canon ?= 6 } localization_key = xjl_canon_5 }
+ text = { trigger = { house.var:xjl_canon ?= 7 } localization_key = xjl_canon_6 }
+ text = { trigger = { house.var:xjl_canon ?= 8 } localization_key = xjl_canon_7 }
+ text = { trigger = { house.var:xjl_canon ?= 9 } localization_key = xjl_canon_8 }
+ text = { trigger = { house.var:xjl_canon ?= 10 } localization_key = xjl_canon_9 }
+ text = { trigger = { house.var:xjl_canon ?= 11 } localization_key = xjl_canon_10 }
+ text = { trigger = { house.var:xjl_canon ?= 12 } localization_key = xjl_canon_11 }
+ text = { trigger = { house.var:xjl_canon ?= 13 } localization_key = xjl_canon_12 }
+ text = { trigger = { house.var:xjl_canon ?= 14 } localization_key = xjl_canon_13 }
+ text = { trigger = { house.var:xjl_canon ?= 15 } localization_key = xjl_canon_14 }
+ text = { trigger = { house.var:xjl_canon ?= 16 } localization_key = xjl_canon_15 }
+ text = { trigger = { house.var:xjl_canon ?= 17 } localization_key = xjl_canon_16 }
+ text = { trigger = { house.var:xjl_canon ?= 18 } localization_key = xjl_canon_17 }
+ text = { trigger = { house.var:xjl_canon ?= 19 } localization_key = xjl_canon_18 }
+ text = { trigger = { house.var:xjl_canon ?= 20 } localization_key = xjl_canon_19 }
+ text = { trigger = { house.var:xjl_canon ?= 21 } localization_key = xjl_canon_20 }
+ text = { trigger = { house.var:xjl_canon ?= 22 } localization_key = xjl_canon_21 }
+ text = { trigger = { house.var:xjl_canon ?= 23 } localization_key = xjl_canon_22 }
+ text = { trigger = { house.var:xjl_canon ?= 24 } localization_key = xjl_canon_23 }
+ text = { trigger = { house.var:xjl_canon ?= 25 } localization_key = xjl_canon_24 }
+ text = { trigger = { house.var:xjl_canon ?= 26 } localization_key = xjl_canon_25 }
+ text = { trigger = { house.var:xjl_canon ?= 27 } localization_key = xjl_canon_26 }
+ text = { trigger = { house.var:xjl_canon ?= 28 } localization_key = xjl_canon_27 }
+ text = { trigger = { house.var:xjl_canon ?= 29 } localization_key = xjl_canon_28 }
+ text = { trigger = { house.var:xjl_canon ?= 30 } localization_key = xjl_canon_29 }
+ text = { trigger = { house.var:xjl_canon ?= 31 } localization_key = xjl_canon_30 }
+ text = { trigger = { house.var:xjl_canon ?= 32 } localization_key = xjl_canon_31 }
+ text = { trigger = { house.var:xjl_canon ?= 33 } localization_key = xjl_canon_32 }
+ text = { trigger = { house.var:xjl_canon ?= 34 } localization_key = xjl_canon_33 }
+ text = { trigger = { house.var:xjl_canon ?= 35 } localization_key = xjl_canon_34 }
+ text = { trigger = { house.var:xjl_canon ?= 36 } localization_key = xjl_canon_35 }
+ text = { trigger = { house.var:xjl_canon ?= 37 } localization_key = xjl_canon_36 }
+ text = { trigger = { house.var:xjl_canon ?= 38 } localization_key = xjl_canon_37 }
+ text = { trigger = { house.var:xjl_canon ?= 39 } localization_key = xjl_canon_38 }
+ text = { trigger = { house.var:xjl_canon ?= 40 } localization_key = xjl_canon_39 }
+ text = { trigger = { house.var:xjl_canon ?= 41 } localization_key = xjl_canon_40 }
+ text = { trigger = { house.var:xjl_canon ?= 42 } localization_key = xjl_canon_41 }
+ text = { trigger = { house.var:xjl_canon ?= 43 } localization_key = xjl_canon_42 }
+ text = { trigger = { house.var:xjl_canon ?= 44 } localization_key = xjl_canon_43 }
+ text = { trigger = { house.var:xjl_canon ?= 45 } localization_key = xjl_canon_44 }
+ text = { trigger = { house.var:xjl_canon ?= 46 } localization_key = xjl_canon_45 }
+ text = { trigger = { house.var:xjl_canon ?= 47 } localization_key = xjl_canon_46 }
+ text = { trigger = { house.var:xjl_canon ?= 48 } localization_key = xjl_canon_47 }
+ text = { trigger = { house.var:xjl_canon ?= 49 } localization_key = xjl_canon_48 }
+ text = { trigger = { house.var:xjl_canon ?= 50 } localization_key = xjl_canon_49 }
+ text = { trigger = { house.var:xjl_canon ?= 51 } localization_key = xjl_canon_50 }
+ text = { trigger = { house.var:xjl_canon ?= 52 } localization_key = xjl_canon_51 }
+ text = { trigger = { house.var:xjl_canon ?= 53 } localization_key = xjl_canon_52 }
+ text = { trigger = { house.var:xjl_canon ?= 54 } localization_key = xjl_canon_53 }
+ text = { trigger = { house.var:xjl_canon ?= 55 } localization_key = xjl_canon_54 }
+ text = { trigger = { house.var:xjl_canon ?= 56 } localization_key = xjl_canon_55 }
+ text = { trigger = { house.var:xjl_canon ?= 57 } localization_key = xjl_canon_56 }
+ text = { trigger = { house.var:xjl_canon ?= 58 } localization_key = xjl_canon_57 }
+ text = { trigger = { house.var:xjl_canon ?= 59 } localization_key = xjl_canon_58 }
+ text = { localization_key = xjl_canon_fallback }
+}
+
+
+xjl_copies = {
+ type = character
+ text = { trigger = { house.var:xjl_copies ?= 0 } localization_key = xjl_copies_0 }
+ text = { trigger = { house.var:xjl_copies ?= 1 } localization_key = xjl_copies_1 }
+ text = { trigger = { house.var:xjl_copies ?= 2 } localization_key = xjl_copies_2 }
+ text = { trigger = { house.var:xjl_copies ?= 3 } localization_key = xjl_copies_3 }
+ text = { trigger = { house.var:xjl_copies ?= 4 } localization_key = xjl_copies_4 }
+ text = { localization_key = xjl_copies_fallback }
+}
+
+
+xjl_tutor = {
+ type = character
+ text = { trigger = { xjl_reserved_ward = yes } localization_key = xjl_tutor_0 }
+ text = { trigger = { has_variable = xjl_teacher } localization_key = xjl_tutor_1 }
+ text = { localization_key = xjl_tutor_fallback }
+}
+
+
+xjl_founder = {
+ type = character
+ text = { trigger = { house.var:xjl_founder ?= { is_alive = yes } } localization_key = xjl_founder_0 }
+ text = { trigger = { xjl_kin = yes } localization_key = xjl_founder_1 }
+ text = { localization_key = xjl_founder_fallback }
+}
+
+
+xjl_sharing = {
+ type = character
+ text = { trigger = { xjl_protected = yes } localization_key = xjl_sharing_0 }
+ text = { localization_key = xjl_sharing_fallback }
+}
+
+
+xjl_deed = {
+ type = character
+ text = { trigger = { has_character_flag = xjl_caught } localization_key = xjl_deed_0 }
+ text = { trigger = { has_character_flag = xjl_poured_late } localization_key = xjl_deed_1 }
+ text = { trigger = { has_character_flag = xjl_poured } localization_key = xjl_deed_2 }
+ text = { trigger = { has_character_flag = xjl_studied } localization_key = xjl_deed_3 }
+ text = { localization_key = xjl_deed_fallback }
+}
+
+
+xjl_studies = {
+ type = character
+ text = { trigger = { scope:xjl_heir ?= { xjl_reserved_ward = yes } } localization_key = xjl_studies_0 }
+ text = { trigger = { scope:xjl_heir ?= { xjl_needy = yes } } localization_key = xjl_studies_1 }
+ text = { localization_key = xjl_studies_fallback }
+}
+
+
+xjl_needs = {
+ type = character
+ text = { trigger = { xjl_canpick = no } localization_key = xjl_needs_0 }
+ text = { trigger = { scope:xjl_heir ?= { xj_has_manual = yes } } localization_key = xjl_needs_1 }
+ text = { trigger = { xjl_kin = no } localization_key = xjl_needs_2 }
+ text = { trigger = { scope:xjl_heir ?= { xjl_same = no } } localization_key = xjl_needs_3 }
+ text = { trigger = { scope:xjl_heir ?= { xjl_scribe = yes } } localization_key = xjl_needs_4 }
+ text = { localization_key = xjl_needs_fallback }
+}
+
+
+xjl_needs_qi = {
+ type = character
+ text = { trigger = { xjl_canpick = no } localization_key = xjl_needs_qi_0 }
+ text = { trigger = { scope:xjl_heir ?= { xjl_finishable = yes } } localization_key = xjl_needs_qi_1 }
+ text = { trigger = { xjl_inherited = no } localization_key = xjl_needs_qi_2 }
+ text = { trigger = { xjl_ready_spring = no } localization_key = xjl_needs_qi_3 }
+ text = { trigger = { scope:xjl_heir ?= { xjl_attuned = no } } localization_key = xjl_needs_qi_4 }
+ text = { localization_key = xjl_needs_qi_fallback }
+}
+

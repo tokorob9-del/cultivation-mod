@@ -1,0 +1,23 @@
+﻿xj_muster_roll_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_muster_roll_decision_desc
+ selection_tooltip = xj_muster_roll_decision_tooltip
+ confirm_text = xj_muster_roll_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_rank < 5 }
+ is_valid = { is_imprisoned = no }
+ effect = { xj_init = yes xj_food_init = yes trigger_event = { id = xjfight.0010 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_mobilize_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_mobilize_decision_desc
+ selection_tooltip = xj_mobilize_decision_tooltip
+ confirm_text = xj_mobilize_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_earthbound = yes xj_field_rank >= 3 }
+ is_valid = { is_imprisoned = no }
+ effect = { xj_init = yes trigger_event = { id = xjfight.0009 }  }
+ ai_will_do = { base = 0 }
+}

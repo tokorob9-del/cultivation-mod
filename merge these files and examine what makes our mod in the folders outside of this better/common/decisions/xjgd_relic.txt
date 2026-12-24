@@ -1,0 +1,10 @@
+﻿xjgd_relic_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xjgd_relic_decision_desc selection_tooltip = xjgd_relic_decision_tooltip confirm_text = xjgd_relic_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes OR = { xjgd_manual = yes xjgd_owner = yes } }
+ is_valid = { custom_tooltip = { text = xjgs_wait xjgs_safe = yes } }
+ effect = { xj_init = yes xjgd_init = yes trigger_event = { id = xjgd.0001 } }
+ ai_will_do = { base = 0 }
+ 
+}

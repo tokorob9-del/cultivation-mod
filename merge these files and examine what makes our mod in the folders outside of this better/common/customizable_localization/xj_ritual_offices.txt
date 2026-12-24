@@ -1,0 +1,11 @@
+﻿XjRitesOffice = {
+ type = character
+ text = { trigger = { religion = religion:xj_north_religion } localization_key = xj_ritual_office_lotus }
+ text = { trigger = { religion = religion:xj_old_religion } localization_key = xj_ritual_office_old }
+ text = { trigger = { faith = faith:xj_line_tide } localization_key = xj_ritual_office_tide }
+ text = { trigger = { religion = religion:xj_shaman_religion } localization_key = xj_ritual_office_hill }
+ text = { trigger = { exists = liege liege = { has_government = xj_clans_government } } localization_key = xj_ritual_office_ancestral }
+ text = { trigger = { exists = liege liege = { OR = { OR = { has_government = xj_court_government has_government = xj_n_celestial_government } has_government = meritocratic_government has_government = celestial_government } } } localization_key = xj_ritual_office_ceremony }
+ text = { trigger = { exists = liege liege = { highest_held_title_tier >= tier_kingdom } } localization_key = xj_ritual_office_high }
+ text = { localization_key = xj_ritual_office_gate }
+}

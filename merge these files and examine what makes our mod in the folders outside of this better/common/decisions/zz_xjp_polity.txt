@@ -1,0 +1,132 @@
+﻿xjp_kin_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xjp_kin_decision_desc
+ selection_tooltip = xjp_kin_decision_tooltip
+ confirm_text = xjp_kin_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_kin = yes exists = house }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjpol.0001 } }
+ ai_will_do = { base = 0 }
+}
+
+xjp_peak_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xjp_peak_decision_desc
+ selection_tooltip = xjp_peak_decision_tooltip
+ confirm_text = xjp_peak_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_peak = yes  }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjpol.0002 } }
+ ai_will_do = { base = 0 }
+}
+
+xjp_court_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xjp_court_decision_desc
+ selection_tooltip = xjp_court_decision_tooltip
+ confirm_text = xjp_court_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_court = yes  }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjpol.0003 } }
+ ai_will_do = { base = 0 }
+}
+
+xjp_monk_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xjp_monk_decision_desc
+ selection_tooltip = xjp_monk_decision_tooltip
+ confirm_text = xjp_monk_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_monk = yes  }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjpol.0004 } }
+ ai_will_do = { base = 0 }
+}
+
+xjp_tribe_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xjp_tribe_decision_desc
+ selection_tooltip = xjp_tribe_decision_tooltip
+ confirm_text = xjp_tribe_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_tribe = yes  }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjpol.0005 } }
+ ai_will_do = { base = 0 }
+}
+
+xjp_recall_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjp_recall_decision_desc
+ selection_tooltip = xjp_recall_decision_tooltip
+ confirm_text = xjp_recall_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no OR = { xjp_peak = yes xjp_court = yes } xjp_serving = yes }
+ is_valid = {  }
+ effect = { if = { limit = { xjp_serving = yes }
+   var:xjp_deputy = {
+    if = { limit = { has_character_modifier = xjp_watch } remove_character_modifier = xjp_watch }
+    if = { limit = { has_character_modifier = xjp_supply } remove_character_modifier = xjp_supply }
+   }
+   remove_variable = xjp_deputy
+   remove_character_flag = xjp_sent
+  } }
+ ai_will_do = { base = 0 }
+}
+
+xjp_seal_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xjp_seal_decision_desc
+ selection_tooltip = xjp_seal_decision_tooltip
+ confirm_text = xjp_seal_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no has_variable = xjp_county NOT = { has_variable = xjp_used } }
+ is_valid = {  }
+ effect = { xjp_forget = yes }
+ ai_will_do = { base = 0 }
+}
+
+xjp_elect_peak_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjp_elect_peak_decision_desc
+ selection_tooltip = xjp_elect_peak_decision_tooltip
+ confirm_text = xjp_elect_peak_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_peak_rule = yes }
+ is_valid = { custom_tooltip = { text = xjp_peak_two any_vassal = { count >= 2 xjp_peak_fit = yes } } is_at_war = no is_imprisoned = no prestige >= 100 }
+ effect = { add_prestige = -100 xjp_law_peak = yes }
+ ai_will_do = { base = 0 }
+}
+
+xjp_elect_monk_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjp_elect_monk_decision_desc
+ selection_tooltip = xjp_elect_monk_decision_tooltip
+ confirm_text = xjp_elect_monk_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_monk_rule = yes }
+ is_valid = { custom_tooltip = { text = xjp_monk_two any_vassal = { count >= 2 xjp_monk_fit = yes } } is_at_war = no is_imprisoned = no prestige >= 100 }
+ effect = { add_prestige = -100 xjp_law_monk = yes }
+ ai_will_do = { base = 0 }
+}
+
+xjp_elect_tribe_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjp_elect_tribe_decision_desc
+ selection_tooltip = xjp_elect_tribe_decision_tooltip
+ confirm_text = xjp_elect_tribe_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjp_landed = yes is_ai = no xjp_tribe_rule = yes }
+ is_valid = { custom_tooltip = { text = xjp_tribe_two any_vassal = { count >= 2 xjp_tribe_fit = yes } } is_at_war = no is_imprisoned = no prestige >= 100 }
+ effect = { add_prestige = -100 xjp_law_tribe = yes }
+ ai_will_do = { base = 0 }
+}
+

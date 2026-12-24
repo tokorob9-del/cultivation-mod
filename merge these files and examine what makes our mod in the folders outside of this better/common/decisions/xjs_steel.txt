@@ -1,0 +1,14 @@
+﻿xjs_recall_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_jianbook.dds" }
+ desc = xjs_recall_decision_desc
+ selection_tooltip = xjs_recall_decision_tooltip
+ confirm_text = xjs_recall_decision_confirm
+ ai_check_interval = 0
+ is_shown = { xjs_recall_ok = yes }
+ is_valid = { custom_tooltip = { text = xjs_old_tt OR = { xj_blade_in_hand = yes has_trait = sword_style_spell } } }
+ effect = { if = { limit = { xjs_recall_ok = yes OR = { xj_blade_in_hand = yes has_trait = sword_style_spell } }
+  custom_tooltip = xjs_recall_tt
+  hidden_effect = { xjs_award = yes }
+ } }
+ ai_will_do = { base = 0 }
+}

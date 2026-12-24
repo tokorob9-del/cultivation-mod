@@ -1,0 +1,7 @@
+﻿xjb_address = {
+ type = character
+ text = { trigger = { has_title = title:k_xj_chi } localization_key = xjb_addr_chi }
+ text = { trigger = { xj_upper_body = yes } localization_key = xjb_addr_immortal }
+ text = { trigger = { is_landed = yes exists = primary_title } localization_key = xjb_addr_landed }
+ text = { localization_key = xjb_addr_person }
+}

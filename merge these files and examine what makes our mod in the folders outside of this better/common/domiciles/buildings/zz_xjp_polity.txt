@@ -1,0 +1,76 @@
+﻿xjp_hall_01 = {
+ slot_type = main
+ allowed_domicile_types = { xjp_ancestral_estate }
+ internal_slots = 2
+ construction_time = 360
+ cost = { gold = 0 }
+ ai_value = { value = 10 }
+ asset = {
+  icon = "gfx/interface/icons/domicile_building/domicile_building_manor_01.dds"
+  texture = "gfx/interface/window_domiciles/estate_building_villa_chinese.dds"
+  intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_chinese_mask.png"
+ }
+}
+
+xjp_school_01 = {
+ slot_type = internal
+ allowed_domicile_types = { xjp_ancestral_estate }
+ previous_building = xjp_hall_01
+ construction_time = 180
+ cost = { gold = 24 }
+ ai_value = { value = 10 }
+ asset = {
+  icon = "gfx/interface/icons/domicile_building/east_asian_estate_study.dds"
+  texture = "gfx/interface/window_domiciles/estate_building_villa_chinese.dds"
+  intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_chinese_mask.png"
+ }
+}
+
+xjp_records_01 = {
+ slot_type = internal
+ allowed_domicile_types = { xjp_ancestral_estate }
+ previous_building = xjp_hall_01
+ construction_time = 210
+ cost = { gold = 22 }
+ ai_value = { value = 10 }
+ character_modifier = {
+  stewardship = 1
+ }
+ asset = {
+  icon = "gfx/interface/icons/domicile_building/east_asian_estate_archive.dds"
+  texture = "gfx/interface/window_domiciles/estate_building_villa_chinese.dds"
+  intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_chinese_mask.png"
+ }
+}
+
+xjp_field_01 = {
+ slot_type = external
+ allowed_domicile_types = { xjp_ancestral_estate }
+ 
+ construction_time = 360
+ cost = { gold = 34 }
+ ai_value = { value = 10 }
+ asset = {
+  icon = "gfx/interface/icons/domicile_building/domicile_building_rice.dds"
+  texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian.dds"
+  intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_rice_paddies_asian_mask.png"
+ }
+}
+
+xjp_shrine_01 = {
+ slot_type = external
+ allowed_domicile_types = { xjp_ancestral_estate }
+ 
+ construction_time = 360
+ cost = { gold = 36 }
+ ai_value = { value = 10 }
+ character_modifier = {
+  monthly_prestige = 0.20
+ }
+ asset = {
+  icon = "gfx/interface/icons/domicile_building/domicile_building_ancestral_shrine.dds"
+  texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese.dds"
+  intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_ancestral_shrine_chinese_mask.png"
+ }
+}
+

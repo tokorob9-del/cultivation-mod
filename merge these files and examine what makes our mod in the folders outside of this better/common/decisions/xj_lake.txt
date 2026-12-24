@@ -1,0 +1,1820 @@
+﻿xj_pact_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_pact_decision_desc
+ selection_tooltip = xj_pact_decision_tooltip
+ confirm_text = xj_pact_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes xj_river_renew = yes }
+ is_valid = { custom_tooltip = { text = xj_foundation_tt xj_rank >= 3 } custom_tooltip = { text = xj_sixty_tt var:xj_rice >= 60 } }
+ effect = { trigger_event = { id = xjlake.0004 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_book_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_book_decision_desc
+ selection_tooltip = xj_book_decision_tooltip
+ confirm_text = xj_book_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes  }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0010 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_learn_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_learn_decision_desc
+ selection_tooltip = xj_learn_decision_tooltip
+ confirm_text = xj_learn_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_beginner = yes }
+ is_valid = { age >= 7 custom_tooltip = { text = xj_begin_tt xjq_door = yes } }
+ effect = { if = { limit = { xjq_entry = yes } xj_init = yes trigger_event = { id = xjlake.0030 } } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_retreat_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_retreat_decision_desc
+ selection_tooltip = xj_retreat_decision_tooltip
+ confirm_text = xj_retreat_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_practices = yes NOT = { has_trait = xj_r23 } NOT = { has_character_flag = xj_hidden_court } }
+ is_valid = { custom_tooltip = { text = xj_six_tt var:xj_rice >= 6 } NOT = { has_character_modifier = xj_burn } }
+ effect = { change_variable = { name = xj_rice add = -6 } change_variable = { name = xj_qi add = 3 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_field_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xj_field_decision_desc
+ selection_tooltip = xj_field_decision_tooltip
+ confirm_text = xj_field_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes NOT = { has_character_modifier = xj_ward } }
+ is_valid = { age >= 12 }
+ effect = { add_character_modifier = { modifier = xj_ward years = 4 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+ cost = { gold = 18 }
+}
+
+xj_market_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_market_decision_desc
+ selection_tooltip = xj_market_decision_tooltip
+ confirm_text = xj_market_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes  }
+ is_valid = { age >= 8 }
+ effect = { change_variable = { name = xj_rice add = 12 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 1 }
+ cost = { gold = 20 }
+}
+
+xj_life_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_life_decision_desc
+ selection_tooltip = xj_life_decision_tooltip
+ confirm_text = xj_life_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes  }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0100 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_invoke_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_invoke_decision_desc
+ selection_tooltip = xj_invoke_decision_tooltip
+ confirm_text = xj_invoke_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_rank >= 3 xj_practices = yes }
+ is_valid = { xj_can_invoke = yes }
+ effect = { trigger_event = { id = xjlake.0105 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_rites_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_rites_decision_desc
+ selection_tooltip = xj_rites_decision_tooltip
+ confirm_text = xj_rites_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_practices = yes }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0106 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_altar_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_altar_decision_desc
+ selection_tooltip = xj_altar_decision_tooltip
+ confirm_text = xj_altar_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_rank = 4 xj_practices = yes }
+ is_valid = {  }
+ effect = { xj_refresh = yes trigger_event = { id = xjlake.0109 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_vest_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_vest_decision_desc
+ selection_tooltip = xj_vest_decision_tooltip
+ confirm_text = xj_vest_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_beginner = yes xjgs_protected = no }
+ is_valid = { age >= 8 }
+ effect = { trigger_event = { id = xjlake.0351 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_sutra_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_sutra_decision_desc
+ selection_tooltip = xj_sutra_decision_tooltip
+ confirm_text = xj_sutra_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_is_monk = yes xjgs_path = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0120 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_rule_three_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_rule_three_decision_desc
+ selection_tooltip = xj_rule_three_decision_tooltip
+ confirm_text = xj_rule_three_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_government = xj_three_government }
+ is_valid = { gold >= 30 }
+ effect = { remove_short_term_gold = 30 every_vassal = { limit = { is_landed = yes } xj_init = yes change_variable = { name = xj_rice add = 5 } add_prestige = 15 } change_variable = { name = xj_qi add = 4 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_rule_gate_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_rule_gate_decision_desc
+ selection_tooltip = xj_rule_gate_decision_tooltip
+ confirm_text = xj_rule_gate_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_government = xj_gate_government }
+ is_valid = { var:xj_rice >= 8 OR = { any_child = { is_alive = yes xj_new_student = yes } any_courtier = { xj_new_student = yes } } }
+ effect = { change_variable = { name = xj_rice add = -8 } if = { limit = { any_child = { is_alive = yes xj_new_student = yes } } random_child = { limit = { is_alive = yes xj_new_student = yes } xjq_sponsor = yes } } else = { random_courtier = { limit = { xj_new_student = yes } xjq_sponsor = yes } } add_prestige = 20 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_rule_clans_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xj_rule_clans_decision_desc
+ selection_tooltip = xj_rule_clans_decision_tooltip
+ confirm_text = xj_rule_clans_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_government = xj_clans_government }
+ is_valid = { var:xj_rice >= 12 exists = dynasty }
+ effect = { change_variable = { name = xj_rice add = -12 } dynasty = { add_dynasty_prestige = 15 } every_child = { limit = { is_alive = yes } xj_init = yes change_variable = { name = xj_rice add = 3 } } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_rule_abbey_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_rule_abbey_decision_desc
+ selection_tooltip = xj_rule_abbey_decision_tooltip
+ confirm_text = xj_rule_abbey_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_government = xj_abbey_government }
+ is_valid = { var:xj_rice >= 10 xj_is_monk = yes }
+ effect = { change_variable = { name = xj_rice add = -10 } change_variable = { name = xj_mercy add = 8 } capital_county = { change_county_control = 5 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_rule_court_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_rule_court_decision_desc
+ selection_tooltip = xj_rule_court_decision_tooltip
+ confirm_text = xj_rule_court_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes OR = { has_government = xj_court_government has_government = xj_n_celestial_government } }
+ is_valid = { gold >= 15 }
+ effect = { remove_short_term_gold = 15 add_prestige = 25 if = { limit = { learning >= 12 } change_variable = { name = xj_qi add = 5 } } else = { add_learning_lifestyle_xp = 150 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_rule_valley_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_rule_valley_decision_desc
+ selection_tooltip = xj_rule_valley_decision_tooltip
+ confirm_text = xj_rule_valley_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_government = xj_valley_government }
+ is_valid = { var:xj_rice >= 8 }
+ effect = { change_variable = { name = xj_rice add = -8 } capital_county = { change_county_control = 6 } add_stress = -12 add_piety = 30 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_rule_sea_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_rule_sea_decision_desc
+ selection_tooltip = xj_rule_sea_decision_tooltip
+ confirm_text = xj_rule_sea_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_government = xj_sea_government }
+ is_valid = { gold >= 20 }
+ effect = { remove_short_term_gold = 20 random_list = { 65 = { add_gold = 50 } 35 = { change_variable = { name = xj_rice add = 8 } } } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_renown_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_renown_decision_desc
+ selection_tooltip = xj_renown_decision_tooltip
+ confirm_text = xj_renown_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes OR = { OR = { has_government = xj_court_government has_government = xj_n_celestial_government } has_government = xj_gate_government government_has_flag = government_has_merit } }
+ is_valid = { age >= 16 }
+ effect = { trigger_event = { id = xjlake.0140 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_magistrate_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_magistrate_decision_desc
+ selection_tooltip = xj_magistrate_decision_tooltip
+ confirm_text = xj_magistrate_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes OR = { has_government = xj_court_government has_government = xj_n_celestial_government } is_independent_ruler = yes has_tgp_dlc_trigger = yes highest_held_title_tier >= tier_kingdom NOT = { has_character_flag = xjc_roll } }
+ is_valid = { prestige >= 250 gold >= 80 }
+ effect = { remove_short_term_gold = 80 add_prestige = -250 add_character_flag = xjc_roll custom_tooltip = xj_magistrate_decision_tooltip }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_heaven_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_heaven_decision_desc
+ selection_tooltip = xj_heaven_decision_tooltip
+ confirm_text = xj_heaven_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_tgp_dlc_trigger = yes is_independent_ruler = yes OR = { has_government = xj_court_government has_government = xj_n_celestial_government } has_character_flag = xjc_roll NOT = { has_character_flag = xjc_bureau } any_held_title = { tier >= tier_empire xj_sacred_title = no } OR = { xjc_gold_seat = yes xjc_tai_seat = yes } }
+ is_valid = { prestige >= 1200 }
+ effect = { add_prestige = -1200 add_character_flag = xjc_bureau custom_tooltip = xj_heaven_decision_tooltip }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_road_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_road_decision_desc
+ selection_tooltip = xj_road_decision_tooltip
+ confirm_text = xj_road_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes government_has_flag = government_is_landless_adventurer }
+ is_valid = { gold >= 10 }
+ effect = { xj_init = yes remove_short_term_gold = 10 change_variable = { name = xj_rice add = 5 }change_variable = { name = xj_qi add = 6 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 1 }
+}
+
+xj_maritime_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_maritime_decision_desc
+ selection_tooltip = xj_maritime_decision_tooltip
+ confirm_text = xj_maritime_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes government_has_flag = government_is_merchant }
+ is_valid = { var:xj_rice >= 12 }
+ effect = { change_variable = { name = xj_rice add = -12 } add_gold = 18 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 1 }
+}
+
+xj_hall_qingchi_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_hall_qingchi_decision_desc
+ selection_tooltip = xj_hall_qingchi_decision_tooltip
+ confirm_text = xj_hall_qingchi_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_qingchi }
+ is_valid = { province:256 = { province_has_district = xj_qingchi_district } }
+ effect = { xj_init = yes set_variable = { name = xj_power value = xj_capacity } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_jinfeng_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_hall_jinfeng_decision_desc
+ selection_tooltip = xj_hall_jinfeng_decision_tooltip
+ confirm_text = xj_hall_jinfeng_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_jinfeng }
+ is_valid = { province:214 = { province_has_district = xj_jinfeng_district } }
+ effect = { xj_init = yes remove_character_modifier = xj_burn add_character_modifier = { modifier = xj_repose years = 2 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_hanbei_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_hall_hanbei_decision_desc
+ selection_tooltip = xj_hall_hanbei_decision_tooltip
+ confirm_text = xj_hall_hanbei_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_hanbei }
+ is_valid = { province:126 = { province_has_district = xj_hanbei_district } }
+ effect = { xj_init = yes change_variable = { name = xj_qi add = 5 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_lianhua_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_hall_lianhua_decision_desc
+ selection_tooltip = xj_hall_lianhua_decision_tooltip
+ confirm_text = xj_hall_lianhua_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_lianhua }
+ is_valid = { province:100 = { province_has_district = xj_lianhua_district } }
+ effect = { xj_init = yes add_piety = 30 if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 6 } } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_lijing_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_hall_lijing_decision_desc
+ selection_tooltip = xj_hall_lijing_decision_tooltip
+ confirm_text = xj_hall_lijing_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_lijing }
+ is_valid = { province:1 = { province_has_district = xj_lijing_district } }
+ effect = { xj_init = yes dynasty = { add_dynasty_prestige = 7 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_lixia_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_hall_lixia_decision_desc
+ selection_tooltip = xj_hall_lixia_decision_tooltip
+ confirm_text = xj_hall_lixia_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_lixia }
+ is_valid = { province:36 = { province_has_district = xj_lixia_district } }
+ effect = { xj_init = yes remove_character_modifier = xj_burn add_character_modifier = { modifier = xj_repose years = 2 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_huaqian_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xj_hall_huaqian_decision_desc
+ selection_tooltip = xj_hall_huaqian_decision_tooltip
+ confirm_text = xj_hall_huaqian_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_huaqian }
+ is_valid = { province:15 = { province_has_district = xj_huaqian_district } }
+ effect = { xj_init = yes change_variable = { name = xj_rice add = 8 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_newax_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_hall_newax_decision_desc
+ selection_tooltip = xj_hall_newax_decision_tooltip
+ confirm_text = xj_hall_newax_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_newax }
+ is_valid = { province:456 = { province_has_district = xj_newax_district } }
+ effect = { xj_init = yes add_gold = 15 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_linhai_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_hall_linhai_decision_desc
+ selection_tooltip = xj_hall_linhai_decision_tooltip
+ confirm_text = xj_hall_linhai_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_linhai }
+ is_valid = { province:313 = { province_has_district = xj_linhai_district } }
+ effect = { xj_init = yes add_stress = -16 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_shanji_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_hall_shanji_decision_desc
+ selection_tooltip = xj_hall_shanji_decision_tooltip
+ confirm_text = xj_hall_shanji_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_shanji }
+ is_valid = { province:277 = { province_has_district = xj_shanji_district } }
+ effect = { xj_init = yes change_variable = { name = xj_rice add = 8 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_jingchuan_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_hall_jingchuan_decision_desc
+ selection_tooltip = xj_hall_jingchuan_decision_tooltip
+ confirm_text = xj_hall_jingchuan_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_jingchuan }
+ is_valid = { province:301 = { province_has_district = xj_jingchuan_district } }
+ effect = { xj_init = yes add_character_modifier = { modifier = xj_guarded years = 4 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_ziyan_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_hall_ziyan_decision_desc
+ selection_tooltip = xj_hall_ziyan_decision_tooltip
+ confirm_text = xj_hall_ziyan_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_ziyan }
+ is_valid = { province:292 = { province_has_district = xj_ziyan_district } }
+ effect = { xj_init = yes change_variable = { name = xj_qi add = 5 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_helin_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xj_hall_helin_decision_desc
+ selection_tooltip = xj_hall_helin_decision_tooltip
+ confirm_text = xj_hall_helin_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_helin }
+ is_valid = { province:232 = { province_has_district = xj_helin_district } }
+ effect = { xj_init = yes add_piety = 30 if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 6 } } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_newaz_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_hall_newaz_decision_desc
+ selection_tooltip = xj_hall_newaz_decision_tooltip
+ confirm_text = xj_hall_newaz_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_newaz }
+ is_valid = { province:458 = { province_has_district = xj_newaz_district } }
+ effect = { xj_init = yes trigger_event = { id = xjnews.0021 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_xiaoshi_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_hall_xiaoshi_decision_desc
+ selection_tooltip = xj_hall_xiaoshi_decision_tooltip
+ confirm_text = xj_hall_xiaoshi_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_xiaoshi }
+ is_valid = { province:148 = { province_has_district = xj_xiaoshi_district } }
+ effect = { xj_init = yes trigger_event = { id = xjnews.0022 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_newba_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_hall_newba_decision_desc
+ selection_tooltip = xj_hall_newba_decision_tooltip
+ confirm_text = xj_hall_newba_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_newba }
+ is_valid = { province:459 = { province_has_district = xj_newba_district } }
+ effect = { xj_init = yes trigger_event = { id = xjnews.0023 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_luoxia_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_hall_luoxia_decision_desc
+ selection_tooltip = xj_hall_luoxia_decision_tooltip
+ confirm_text = xj_hall_luoxia_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_luoxia }
+ is_valid = { province:88 = { province_has_district = xj_luoxia_district } }
+ effect = { xj_init = yes add_learning_lifestyle_xp = 100 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_chongzhou_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_hall_chongzhou_decision_desc
+ selection_tooltip = xj_hall_chongzhou_decision_tooltip
+ confirm_text = xj_hall_chongzhou_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_chongzhou }
+ is_valid = { province:385 = { province_has_district = xj_chongzhou_district } }
+ effect = { xj_init = yes add_gold = 18 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_guanhua_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_hall_guanhua_decision_desc
+ selection_tooltip = xj_hall_guanhua_decision_tooltip
+ confirm_text = xj_hall_guanhua_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_guanhua }
+ is_valid = { province:112 = { province_has_district = xj_guanhua_district } }
+ effect = { xj_init = yes change_variable = { name = xj_qi add = 5 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_wuguo_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_hall_wuguo_decision_desc
+ selection_tooltip = xj_hall_wuguo_decision_tooltip
+ confirm_text = xj_hall_wuguo_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_wuguo }
+ is_valid = { province:346 = { province_has_district = xj_wuguo_district } }
+ effect = { xj_init = yes dynasty = { add_dynasty_prestige = 7 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_xiping_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_hall_xiping_decision_desc
+ selection_tooltip = xj_hall_xiping_decision_tooltip
+ confirm_text = xj_hall_xiping_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_xiping }
+ is_valid = { province:70 = { province_has_district = xj_xiping_district } }
+ effect = { xj_init = yes set_variable = { name = xj_power value = xj_capacity } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_xueji_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_hall_xueji_decision_desc
+ selection_tooltip = xj_hall_xueji_decision_tooltip
+ confirm_text = xj_hall_xueji_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_xueji }
+ is_valid = { province:325 = { province_has_district = xj_xueji_district } }
+ effect = { xj_init = yes change_variable = { name = xj_rice add = 8 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_hengdong_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_hall_hengdong_decision_desc
+ selection_tooltip = xj_hall_hengdong_decision_tooltip
+ confirm_text = xj_hall_hengdong_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_hengdong }
+ is_valid = { province:334 = { province_has_district = xj_hengdong_district } }
+ effect = { xj_init = yes dynasty = { add_dynasty_prestige = 7 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_tongmo_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_hall_tongmo_decision_desc
+ selection_tooltip = xj_hall_tongmo_decision_tooltip
+ confirm_text = xj_hall_tongmo_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_tongmo }
+ is_valid = { province:223 = { province_has_district = xj_tongmo_district } }
+ effect = { xj_init = yes dynasty = { add_dynasty_prestige = 7 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_newag_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_hall_newag_decision_desc
+ selection_tooltip = xj_hall_newag_decision_tooltip
+ confirm_text = xj_hall_newag_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_newag }
+ is_valid = { province:439 = { province_has_district = xj_newag_district } }
+ effect = { xj_init = yes add_piety = 30 if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 6 } } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_chijiao_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_hall_chijiao_decision_desc
+ selection_tooltip = xj_hall_chijiao_decision_tooltip
+ confirm_text = xj_hall_chijiao_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_chijiao }
+ is_valid = { province:376 = { province_has_district = xj_chijiao_district } }
+ effect = { xj_init = yes change_variable = { name = xj_qi add = 5 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_jiaoshi_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_hall_jiaoshi_decision_desc
+ selection_tooltip = xj_hall_jiaoshi_decision_tooltip
+ confirm_text = xj_hall_jiaoshi_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_jiaoshi }
+ is_valid = { province:382 = { province_has_district = xj_jiaoshi_district } }
+ effect = { xj_init = yes change_variable = { name = xj_qi add = 5 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_shiqi_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_hall_shiqi_decision_desc
+ selection_tooltip = xj_hall_shiqi_decision_tooltip
+ confirm_text = xj_hall_shiqi_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_shiqi }
+ is_valid = { province:388 = { province_has_district = xj_shiqi_district } }
+ effect = { xj_init = yes add_stress = -16 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_qianwan_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_hall_qianwan_decision_desc
+ selection_tooltip = xj_hall_qianwan_decision_tooltip
+ confirm_text = xj_hall_qianwan_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_qianwan }
+ is_valid = { province:415 = { province_has_district = xj_qianwan_district } }
+ effect = { xj_init = yes add_gold = 18 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_ting_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_hall_ting_decision_desc
+ selection_tooltip = xj_hall_ting_decision_tooltip
+ confirm_text = xj_hall_ting_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_ting }
+ is_valid = { province:394 = { province_has_district = xj_ting_district } }
+ effect = { xj_init = yes change_variable = { name = xj_qi add = 5 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_song_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_hall_song_decision_desc
+ selection_tooltip = xj_hall_song_decision_tooltip
+ confirm_text = xj_hall_song_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_song }
+ is_valid = { province:397 = { province_has_district = xj_song_district } }
+ effect = { xj_init = yes dynasty = { add_dynasty_prestige = 7 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_konghai_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_hall_konghai_decision_desc
+ selection_tooltip = xj_hall_konghai_decision_tooltip
+ confirm_text = xj_hall_konghai_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_konghai }
+ is_valid = { province:398 = { province_has_district = xj_konghai_district } }
+ effect = { xj_init = yes add_piety = 30 if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 6 } } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_xuann_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_hall_xuann_decision_desc
+ selection_tooltip = xj_hall_xuann_decision_tooltip
+ confirm_text = xj_hall_xuann_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_xuann }
+ is_valid = { province:406 = { province_has_district = xj_xuann_district } }
+ effect = { xj_init = yes add_stress = -16 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_heaven_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_hall_heaven_decision_desc
+ selection_tooltip = xj_hall_heaven_decision_tooltip
+ confirm_text = xj_hall_heaven_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_heaven }
+ is_valid = { province:409 = { province_has_district = xj_heaven_district } }
+ effect = { xj_init = yes set_variable = { name = xj_power value = xj_capacity } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_li_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_hall_li_decision_desc
+ selection_tooltip = xj_hall_li_decision_tooltip
+ confirm_text = xj_hall_li_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_li }
+ is_valid = { province:418 = { province_has_district = xj_li_district } }
+ effect = { xj_init = yes add_gold = 18 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_hall_jiuqiu_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_hall_jiuqiu_decision_desc
+ selection_tooltip = xj_hall_jiuqiu_decision_tooltip
+ confirm_text = xj_hall_jiuqiu_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:c_xj_jiuqiu }
+ is_valid = { province:430 = { province_has_district = xj_jiuqiu_district } }
+ effect = { xj_init = yes add_learning_lifestyle_xp = 100 }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_tale_601_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_601.dds" }
+ desc = xj_tale_601_decision_desc
+ selection_tooltip = xj_tale_601_decision_tooltip
+ confirm_text = xj_tale_601_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_601 NOT = { has_character_flag = xj_tale_601 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0200 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1099_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1099.dds" }
+ desc = xj_tale_1099_decision_desc
+ selection_tooltip = xj_tale_1099_decision_tooltip
+ confirm_text = xj_tale_1099_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1099 NOT = { has_character_flag = xj_tale_1099 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0201 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1358_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1358.dds" }
+ desc = xj_tale_1358_decision_desc
+ selection_tooltip = xj_tale_1358_decision_tooltip
+ confirm_text = xj_tale_1358_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1358 NOT = { has_character_flag = xj_tale_1358 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0202 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1115_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1115.dds" }
+ desc = xj_tale_1115_decision_desc
+ selection_tooltip = xj_tale_1115_decision_tooltip
+ confirm_text = xj_tale_1115_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1115 NOT = { has_character_flag = xj_tale_1115 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0203 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1309_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1309.dds" }
+ desc = xj_tale_1309_decision_desc
+ selection_tooltip = xj_tale_1309_decision_tooltip
+ confirm_text = xj_tale_1309_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1309 NOT = { has_character_flag = xj_tale_1309 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0204 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1376_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1376.dds" }
+ desc = xj_tale_1376_decision_desc
+ selection_tooltip = xj_tale_1376_decision_tooltip
+ confirm_text = xj_tale_1376_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1376 NOT = { has_character_flag = xj_tale_1376 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0205 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1057_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1057.dds" }
+ desc = xj_tale_1057_decision_desc
+ selection_tooltip = xj_tale_1057_decision_tooltip
+ confirm_text = xj_tale_1057_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1057 NOT = { has_character_flag = xj_tale_1057 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0206 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1043_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1043.dds" }
+ desc = xj_tale_1043_decision_desc
+ selection_tooltip = xj_tale_1043_decision_tooltip
+ confirm_text = xj_tale_1043_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1043 NOT = { has_character_flag = xj_tale_1043 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0207 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1064_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1064.dds" }
+ desc = xj_tale_1064_decision_desc
+ selection_tooltip = xj_tale_1064_decision_tooltip
+ confirm_text = xj_tale_1064_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1064 NOT = { has_character_flag = xj_tale_1064 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0208 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1100_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1100.dds" }
+ desc = xj_tale_1100_decision_desc
+ selection_tooltip = xj_tale_1100_decision_tooltip
+ confirm_text = xj_tale_1100_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1100 NOT = { has_character_flag = xj_tale_1100 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0209 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1005_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1005.dds" }
+ desc = xj_tale_1005_decision_desc
+ selection_tooltip = xj_tale_1005_decision_tooltip
+ confirm_text = xj_tale_1005_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1005 NOT = { has_character_flag = xj_tale_1005 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0210 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1094_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1094.dds" }
+ desc = xj_tale_1094_decision_desc
+ selection_tooltip = xj_tale_1094_decision_tooltip
+ confirm_text = xj_tale_1094_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1094 NOT = { has_character_flag = xj_tale_1094 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0211 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_801_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_801.dds" }
+ desc = xj_tale_801_decision_desc
+ selection_tooltip = xj_tale_801_decision_tooltip
+ confirm_text = xj_tale_801_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_801 NOT = { has_character_flag = xj_tale_801 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0212 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_901_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_901.dds" }
+ desc = xj_tale_901_decision_desc
+ selection_tooltip = xj_tale_901_decision_tooltip
+ confirm_text = xj_tale_901_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_901 NOT = { has_character_flag = xj_tale_901 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0213 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_201_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_201.dds" }
+ desc = xj_tale_201_decision_desc
+ selection_tooltip = xj_tale_201_decision_tooltip
+ confirm_text = xj_tale_201_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_201 NOT = { has_character_flag = xj_tale_201 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0214 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_501_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_501.dds" }
+ desc = xj_tale_501_decision_desc
+ selection_tooltip = xj_tale_501_decision_tooltip
+ confirm_text = xj_tale_501_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_501 NOT = { has_character_flag = xj_tale_501 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0215 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_101_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_101.dds" }
+ desc = xj_tale_101_decision_desc
+ selection_tooltip = xj_tale_101_decision_tooltip
+ confirm_text = xj_tale_101_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_101 NOT = { has_character_flag = xj_tale_101 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0216 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_401_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_401.dds" }
+ desc = xj_tale_401_decision_desc
+ selection_tooltip = xj_tale_401_decision_tooltip
+ confirm_text = xj_tale_401_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_401 NOT = { has_character_flag = xj_tale_401 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0217 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1307_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1307.dds" }
+ desc = xj_tale_1307_decision_desc
+ selection_tooltip = xj_tale_1307_decision_tooltip
+ confirm_text = xj_tale_1307_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1307 NOT = { has_character_flag = xj_tale_1307 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0218 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1044_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1044.dds" }
+ desc = xj_tale_1044_decision_desc
+ selection_tooltip = xj_tale_1044_decision_tooltip
+ confirm_text = xj_tale_1044_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1044 NOT = { has_character_flag = xj_tale_1044 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0219 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1076_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1076.dds" }
+ desc = xj_tale_1076_decision_desc
+ selection_tooltip = xj_tale_1076_decision_tooltip
+ confirm_text = xj_tale_1076_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1076 NOT = { has_character_flag = xj_tale_1076 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0220 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1201_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1201.dds" }
+ desc = xj_tale_1201_decision_desc
+ selection_tooltip = xj_tale_1201_decision_tooltip
+ confirm_text = xj_tale_1201_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_title = title:k_xj_chi NOT = { has_global_variable = xj_qing_letter } }
+ is_valid = { xj_qing_receives = yes }
+ effect = { trigger_event = { id = xjlake.0221 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1202_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1202.dds" }
+ desc = xj_tale_1202_decision_desc
+ selection_tooltip = xj_tale_1202_decision_tooltip
+ confirm_text = xj_tale_1202_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1202 NOT = { has_character_flag = xj_tale_1202 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0222 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1203_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1203.dds" }
+ desc = xj_tale_1203_decision_desc
+ selection_tooltip = xj_tale_1203_decision_tooltip
+ confirm_text = xj_tale_1203_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1203 NOT = { has_character_flag = xj_tale_1203 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0223 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_2_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_2.dds" }
+ desc = xj_tale_2_decision_desc
+ selection_tooltip = xj_tale_2_decision_tooltip
+ confirm_text = xj_tale_2_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_2 NOT = { has_character_flag = xj_tale_2 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0224 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_tale_1204_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1204.dds" }
+ desc = xj_tale_1204_decision_desc
+ selection_tooltip = xj_tale_1204_decision_tooltip
+ confirm_text = xj_tale_1204_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes this = character:xj_1204 NOT = { has_character_flag = xj_tale_1204 } }
+ is_valid = {  }
+ effect = { trigger_event = { id = xjlake.0225 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_sky_span_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_sky_span_decision_desc
+ selection_tooltip = xj_sky_span_decision_tooltip
+ confirm_text = xj_sky_span_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes has_trait = xj_path_sky xj_rank >= 3 xj_rank < 6 NOT = { has_character_flag = xj_sky_used } }
+ is_valid = { xj_can_weave = yes var:xj_qi >= 20 var:xj_power >= 5 }
+ effect = { xj_sky_span = yes trigger_event = { id = xjlake.0100 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_powers_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_powers_decision_desc
+ selection_tooltip = xj_powers_decision_tooltip
+ confirm_text = xj_powers_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_rank >= 4 var:xj_ways >= 2 }
+ is_valid = {  }
+ effect = { xj_page_use = yes }
+ ai_will_do = { base = 0 }
+}
+
+xj_yield_seat_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_yield_seat_decision_desc
+ selection_tooltip = xj_yield_seat_decision_tooltip
+ confirm_text = xj_yield_seat_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } has_trait = xj_r23 xj_seat_mine = yes }
+ is_valid = { highest_held_title_tier = tier_hegemony }
+ effect = { trigger_event = { id = xjlake.0901 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_annex_yu_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_annex_yu_decision_desc
+ selection_tooltip = xj_annex_yu_decision_tooltip
+ confirm_text = xj_annex_yu_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } has_trait = xj_r22 var:xj_route = 1 var:xj_mixed >= 3 NOT = { has_character_flag = xj_holds_two } }
+ is_valid = { xj_can_annex = yes var:xj_clue >= 12 var:xj_tuition >= 6 }
+ effect = { change_variable = { name = xj_clue add = -12 }change_variable = { name = xj_tuition add = -6 } xj_hold_two = yes }
+ ai_will_do = { base = 0 }
+}
+
+xj_exalt_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_exalt_decision_desc
+ selection_tooltip = xj_exalt_decision_tooltip
+ confirm_text = xj_exalt_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } has_trait = xj_r22 has_trait = xj_path_sun xj_seat_mine = yes NOT = { has_character_flag = xj_exalted } }
+ is_valid = { var:xj_mixed >= 3 var:xj_deeds >= 3 prestige >= 150 }
+ effect = { add_prestige = -150 add_character_flag = xj_exalted trigger_event = { id = xjlake.0902 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_firmament_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_firmament_decision_desc
+ selection_tooltip = xj_firmament_decision_tooltip
+ confirm_text = xj_firmament_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } xj_beyond = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0904 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_step_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_step_decision_desc
+ selection_tooltip = xj_step_decision_tooltip
+ confirm_text = xj_step_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_practices = yes NOT = { has_trait = xj_r23 } }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0400 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}
+
+xj_unite_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_unite_decision_desc
+ selection_tooltip = xj_unite_decision_tooltip
+ confirm_text = xj_unite_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } has_trait = xj_r22 var:xj_route = 1 var:xj_mixed < 3 }
+ is_valid = { has_perk = xj_echo_perk xj_open_sky = yes var:xj_deeds > var:xj_mixed var:xj_power >= 6 var:xj_clue >= 2 xj_seat_mine = yes }
+ effect = { change_variable = { name = xj_mixed add = 1 }change_variable = { name = xj_power add = -6 }change_variable = { name = xj_clue add = -2 }change_variable = { name = xj_qi add = 12 }trigger_event = { id = xjlake.0431 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 4 }
+}
+
+xj_stores_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xj_stores_decision_desc
+ selection_tooltip = xj_stores_decision_tooltip
+ confirm_text = xj_stores_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_practices = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0370 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_line_qingchi_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_line_qingchi_decision_desc
+ selection_tooltip = xj_line_qingchi_decision_tooltip
+ confirm_text = xj_line_qingchi_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_qingchi xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0310 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_ziyan_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_ziyan_decision_desc
+ selection_tooltip = xj_line_ziyan_decision_tooltip
+ confirm_text = xj_line_ziyan_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_ziyan xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0311 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_wanyu_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_line_wanyu_decision_desc
+ selection_tooltip = xj_line_wanyu_decision_tooltip
+ confirm_text = xj_line_wanyu_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_wanyu xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0312 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_hengzhu_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_line_hengzhu_decision_desc
+ selection_tooltip = xj_line_hengzhu_decision_tooltip
+ confirm_text = xj_line_hengzhu_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_hengzhu xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0313 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_xiuyue_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_line_xiuyue_decision_desc
+ selection_tooltip = xj_line_xiuyue_decision_tooltip
+ confirm_text = xj_line_xiuyue_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_xiuyue xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0314 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_changhuai_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_changhuai_decision_desc
+ selection_tooltip = xj_line_changhuai_decision_tooltip
+ confirm_text = xj_line_changhuai_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_changhuai xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0315 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_kui_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_kui_decision_desc
+ selection_tooltip = xj_line_kui_decision_tooltip
+ confirm_text = xj_line_kui_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_kui xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0316 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_moon_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_mirror.dds" }
+ desc = xj_line_moon_decision_desc
+ selection_tooltip = xj_line_moon_decision_tooltip
+ confirm_text = xj_line_moon_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_moon xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0317 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_lei_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_line_lei_decision_desc
+ selection_tooltip = xj_line_lei_decision_tooltip
+ confirm_text = xj_line_lei_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_lei xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0318 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_stars_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_line_stars_decision_desc
+ selection_tooltip = xj_line_stars_decision_tooltip
+ confirm_text = xj_line_stars_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_stars xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0319 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_mi_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_mi_decision_desc
+ selection_tooltip = xj_line_mi_decision_tooltip
+ confirm_text = xj_line_mi_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_mi xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0320 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_weir_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_weir_decision_desc
+ selection_tooltip = xj_line_weir_decision_tooltip
+ confirm_text = xj_line_weir_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_weir xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0321 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_lieyang_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_line_lieyang_decision_desc
+ selection_tooltip = xj_line_lieyang_decision_tooltip
+ confirm_text = xj_line_lieyang_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_lieyang xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0322 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_observe_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_line_observe_decision_desc
+ selection_tooltip = xj_line_observe_decision_tooltip
+ confirm_text = xj_line_observe_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_observe xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0323 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_luoxia_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_line_luoxia_decision_desc
+ selection_tooltip = xj_line_luoxia_decision_tooltip
+ confirm_text = xj_line_luoxia_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_luoxia xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0324 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_lingbao_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xj_line_lingbao_decision_desc
+ selection_tooltip = xj_line_lingbao_decision_tooltip
+ confirm_text = xj_line_lingbao_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_lingbao xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0325 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_shaoyang_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_line_shaoyang_decision_desc
+ selection_tooltip = xj_line_shaoyang_decision_tooltip
+ confirm_text = xj_line_shaoyang_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_shaoyang xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0326 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_xuanyue_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_xuanyue_decision_desc
+ selection_tooltip = xj_line_xuanyue_decision_tooltip
+ confirm_text = xj_line_xuanyue_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_xuanyue xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0327 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_jin_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_jin_decision_desc
+ selection_tooltip = xj_line_jin_decision_tooltip
+ confirm_text = xj_line_jin_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_jin xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0328 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_tang_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ desc = xj_line_tang_decision_desc
+ selection_tooltip = xj_line_tang_decision_tooltip
+ confirm_text = xj_line_tang_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_tang xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0329 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_ming_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_line_ming_decision_desc
+ selection_tooltip = xj_line_ming_decision_tooltip
+ confirm_text = xj_line_ming_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_ming xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0330 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_zhen_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_zhen_decision_desc
+ selection_tooltip = xj_line_zhen_decision_tooltip
+ confirm_text = xj_line_zhen_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_zhen xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0331 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_loose_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_line_loose_decision_desc
+ selection_tooltip = xj_line_loose_decision_tooltip
+ confirm_text = xj_line_loose_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_loose xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0332 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_lotus_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_lotus_decision_desc
+ selection_tooltip = xj_line_lotus_decision_tooltip
+ confirm_text = xj_line_lotus_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_lotus xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0333 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_precept_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_precept_decision_desc
+ selection_tooltip = xj_line_precept_decision_tooltip
+ confirm_text = xj_line_precept_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_precept xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0334 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_wrath_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_line_wrath_decision_desc
+ selection_tooltip = xj_line_wrath_decision_tooltip
+ confirm_text = xj_line_wrath_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_wrath xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0335 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_desire_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_desire_decision_desc
+ selection_tooltip = xj_line_desire_decision_tooltip
+ confirm_text = xj_line_desire_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_desire xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0336 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_void_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_void_decision_desc
+ selection_tooltip = xj_line_void_decision_tooltip
+ confirm_text = xj_line_void_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_void xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0337 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_mercy_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_mercy_decision_desc
+ selection_tooltip = xj_line_mercy_decision_tooltip
+ confirm_text = xj_line_mercy_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_mercy xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0338 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_mu_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_line_mu_decision_desc
+ selection_tooltip = xj_line_mu_decision_tooltip
+ confirm_text = xj_line_mu_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_mu xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0339 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_liao_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_line_liao_decision_desc
+ selection_tooltip = xj_line_liao_decision_tooltip
+ confirm_text = xj_line_liao_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_liao xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0340 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_hill_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ desc = xj_line_hill_decision_desc
+ selection_tooltip = xj_line_hill_decision_tooltip
+ confirm_text = xj_line_hill_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_hill xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0341 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_tide_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_line_tide_decision_desc
+ selection_tooltip = xj_line_tide_decision_tooltip
+ confirm_text = xj_line_tide_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_tide xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0342 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_reef_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1097.dds" }
+ desc = xj_line_reef_decision_desc
+ selection_tooltip = xj_line_reef_decision_tooltip
+ confirm_text = xj_line_reef_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_reef xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0355 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_chunyi_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1504.dds" }
+ desc = xj_line_chunyi_decision_desc
+ selection_tooltip = xj_line_chunyi_decision_tooltip
+ confirm_text = xj_line_chunyi_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_chunyi xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0356 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_thundersea_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1103.dds" }
+ desc = xj_line_thundersea_decision_desc
+ selection_tooltip = xj_line_thundersea_decision_tooltip
+ confirm_text = xj_line_thundersea_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_thundersea xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0357 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_penglai_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1108.dds" }
+ desc = xj_line_penglai_decision_desc
+ selection_tooltip = xj_line_penglai_decision_tooltip
+ confirm_text = xj_line_penglai_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_penglai xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0358 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_jiuqiu_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1503.dds" }
+ desc = xj_line_jiuqiu_decision_desc
+ selection_tooltip = xj_line_jiuqiu_decision_tooltip
+ confirm_text = xj_line_jiuqiu_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_jiuqiu xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0359 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_konghai_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1502.dds" }
+ desc = xj_line_konghai_decision_desc
+ selection_tooltip = xj_line_konghai_decision_tooltip
+ confirm_text = xj_line_konghai_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes age >= 12 xjgs_proven = no faith = faith:xj_line_konghai xj_is_monk = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0360 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_demonsea_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1112.dds" }
+ desc = xj_line_demonsea_decision_desc
+ selection_tooltip = xj_line_demonsea_decision_tooltip
+ confirm_text = xj_line_demonsea_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_demonsea xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0361 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_line_nanshun_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_1104.dds" }
+ desc = xj_line_nanshun_decision_desc
+ selection_tooltip = xj_line_nanshun_decision_tooltip
+ confirm_text = xj_line_nanshun_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_nanshun xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0362 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+
+xj_linebook_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_linebook_decision_desc
+ selection_tooltip = xj_linebook_decision_tooltip
+ confirm_text = xj_linebook_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_is_lineage = yes }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0350 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_land_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ desc = xj_land_decision_desc
+ selection_tooltip = xj_land_decision_tooltip
+ confirm_text = xj_land_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjfs_current = yes has_trait_with_flag = xjmt_stage_4 xjgs_proven = no NOT = { has_character_flag = xj_land } }
+ is_valid = { var:xj_lamp >= 3 var:xj_turn >= 6 var:xj_mercy >= 50 var:xj_karma < 12 }
+ effect = { trigger_event = { id = xjlake.0353 } }
+ ai_will_do = { base = 0 }
+}
+
+xj_give_light_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_sky.dds" }
+ desc = xj_give_light_decision_desc
+ selection_tooltip = xj_give_light_decision_tooltip
+ confirm_text = xj_give_light_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjfs_current = yes has_character_flag = xj_land }
+ is_valid = { var:xj_mercy >= 15 }
+ effect = { trigger_event = { id = xjlake.0354 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+xj_line_shengle_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_shengle_decision_desc
+ selection_tooltip = xj_line_shengle_decision_tooltip
+ confirm_text = xj_line_shengle_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_shengle xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0363 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}
+xj_line_helian_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_line_helian_decision_desc
+ selection_tooltip = xj_line_helian_decision_tooltip
+ confirm_text = xj_line_helian_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_landed = yes age >= 12 faith = faith:xj_line_helian xj_is_monk = no }
+ is_valid = {  }
+ effect = { xj_init = yes trigger_event = { id = xjlake.0364 } }
+ ai_will_do = { base = 0 }
+ cooldown = { years = 3 }
+}

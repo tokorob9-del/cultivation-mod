@@ -1,0 +1,33 @@
+﻿xjn_register_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjn_register_decision_desc
+ selection_tooltip = xjn_register_decision_tooltip
+ confirm_text = xjn_register_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no xjn_dao_student = yes xjn_fit = yes }
+ is_valid = { is_imprisoned = no is_incapable = no }
+ effect = { hidden_effect = { xjn_player = yes } }
+ ai_will_do = { base = 0 }
+}
+xjn_ordain_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjn_ordain_decision_desc
+ selection_tooltip = xjn_ordain_decision_tooltip
+ confirm_text = xjn_ordain_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no xjn_follower = yes NOT = { faith = faith:xj_line_liao } xjn_fit = yes }
+ is_valid = { is_imprisoned = no is_incapable = no }
+ effect = { hidden_effect = { xjn_player = yes } }
+ ai_will_do = { base = 0 }
+}
+xjn_liao_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjn_liao_decision_desc
+ selection_tooltip = xjn_liao_decision_tooltip
+ confirm_text = xjn_liao_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no xjn_path_liao = yes xjn_fit = yes }
+ is_valid = { is_imprisoned = no is_incapable = no }
+ effect = { hidden_effect = { xjn_player = yes } }
+ ai_will_do = { base = 0 }
+}

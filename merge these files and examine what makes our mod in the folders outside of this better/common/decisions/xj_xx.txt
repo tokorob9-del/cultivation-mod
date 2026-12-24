@@ -1,0 +1,23 @@
+﻿xj_xx_work_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_2.dds" }
+ desc = xj_xx_work_decision_desc
+ selection_tooltip = xj_xx_work_decision_tooltip
+ confirm_text = xj_xx_work_decision_confirm
+ decision_group_type = major ai_check_interval = 36
+ is_shown = { is_landed = yes xj_is_monk = no xj_rank >= 1 OR = { has_character_modifier = xj_xx_chiying_baotai_modifier any_character_artifact = { has_variable = xj_xx_notes } } }
+ is_valid = { var:xj_power >= 1 var:xj_rice >= 4 NOT = { has_character_flag = xj_xx_rest } }
+ effect = { xj_xx_work = yes }
+ ai_will_do = { base = 35 modifier = { factor = 0 var:xj_rice < 30 } }
+}
+
+xj_xx_read_lots_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_2.dds" }
+ desc = xj_xx_read_lots_decision_desc
+ selection_tooltip = xj_xx_read_lots_decision_tooltip
+ confirm_text = xj_xx_read_lots_decision_confirm
+ decision_group_type = major ai_check_interval = 12
+ is_shown = { xj_xx_pieces = yes }
+ is_valid = { is_imprisoned = no is_incapable = no is_adult = yes }
+ effect = { if = { limit = { xj_xx_readable = yes } trigger_event = { id = xj_xx.0401 } } }
+ ai_will_do = { base = 75 }
+}

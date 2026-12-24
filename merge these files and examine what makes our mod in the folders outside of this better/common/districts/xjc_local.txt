@@ -1,0 +1,44 @@
+﻿xjc_farm_district = {
+ type = regular
+ primary_building = xjc_farm_01
+ buildings = { xjc_south_01 xjc_shu_01 xjc_north_01 xjc_desert_01 xjc_ridge_01 xjc_valley_01 xjc_sea_01 }
+ color = district_economy
+ can_be_replaced = yes
+ background = { reference = "gfx/interface/illustrations/decisions/xj_field.dds" }
+ can_construct_potential = { OR = { terrain = farmlands terrain = plains terrain = wetlands } }
+ can_construct_showing_failures_only = {  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 62 is_at_war = no } } }
+}
+xjc_forest_district = {
+ type = regular
+ primary_building = xjc_forest_01
+ buildings = { xjc_south_01 xjc_shu_01 xjc_north_01 xjc_desert_01 xjc_ridge_01 xjc_valley_01 xjc_sea_01 }
+ color = district_economy
+ can_be_replaced = yes
+ background = { reference = "gfx/interface/illustrations/decisions/xj_harvest.dds" }
+ can_construct_potential = { OR = { terrain = forest terrain = hills terrain = mountains terrain = desert } }
+ can_construct_showing_failures_only = {  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 62 is_at_war = no } } }
+}
+xjc_fair_district = {
+ type = regular
+ primary_building = xjc_fair_01
+ 
+ color = district_economy
+ can_be_replaced = yes
+ background = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ 
+ can_construct_showing_failures_only = {  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 71 is_at_war = no } } }
+}
+xjc_drill_district = {
+ type = regular
+ primary_building = xjc_drill_01
+ 
+ color = district_military
+ can_be_replaced = yes
+ background = { reference = "gfx/interface/illustrations/decisions/xj_sword.dds" }
+ 
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_levy } }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 70 is_at_war = no } } }
+}

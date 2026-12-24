@@ -1,0 +1,20 @@
+﻿xjc_found_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjc_found_decision_desc
+ selection_tooltip = xjc_found_decision_tooltip
+ confirm_text = xjc_found_decision_confirm
+ ai_check_interval = 0
+ is_shown = {
+  is_ai = no OR = { xjp_landed = yes AND = { xjq_in_heaven = yes exists = var:xjq_home xj_beyond = yes } }
+  OR = { has_trait = xj_r22 has_trait = xj_r23 }
+ }
+ is_valid = {
+  custom_tooltip = { text = xjc_real_domain_tt OR = { xjc_real_domain = yes xjq_own_domain = yes } }
+  custom_tooltip = { text = xjc_dignity_tt OR = { xjc_can_name_empire = yes xjc_can_name_hegemony = yes xjq_proclaim_empire = yes xjq_proclaim_hegemony = yes } }
+ }
+ effect = {
+  custom_tooltip = xjc_found_tt
+  hidden_effect = { xjc_found = yes }
+ }
+}

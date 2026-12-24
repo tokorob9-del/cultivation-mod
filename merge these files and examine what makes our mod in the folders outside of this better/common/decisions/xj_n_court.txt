@@ -1,0 +1,46 @@
+﻿xj_n_session_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xj_n_session_decision_desc
+ selection_tooltip = xj_n_session_decision_tooltip
+ confirm_text = xj_n_session_decision_confirm
+ decision_group_type = major
+ is_shown = { xj_n_sovereign = yes has_diarchy_type = xj_n_guard }
+ is_valid = {
+  is_adult = yes is_imprisoned = no
+  custom_tooltip = { text = xj_n_ready NOT = { has_character_flag = xj_n_sat } }
+  custom_tooltip = {
+   text = xj_n_have_officer
+   OR = {
+    AND = { employs_court_position = xj_n_guoshi_court_position influence >= 36 }
+    AND = { employs_court_position = xj_n_neishi_court_position prestige >= 90 }
+   }
+  }
+ }
+ effect = { trigger_event = { id = xjn.0001 } }
+ ai_check_interval = 18
+ ai_potential = { has_title = title:e_xj_zhao }
+ ai_will_do = { base = 45 }
+}
+xj_n_rescind_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xj_n_rescind_decision_desc
+ selection_tooltip = xj_n_rescind_decision_tooltip
+ confirm_text = xj_n_rescind_decision_confirm
+ decision_group_type = major
+ is_shown = { xj_n_sovereign = yes title:e_xj_zhao = { NOT = { has_variable = xj_n_restored } } }
+ is_valid = {
+  is_at_war = no is_imprisoned = no is_adult = yes prestige >= 500 influence >= 100
+  custom_tooltip = { text = xj_n_zi xj_practices = yes xj_rank >= 4 }
+  custom_tooltip = {
+   text = xj_n_scales
+   OR = {
+    AND = { has_diarchy_type = xj_n_guard diarchy_swing <= 30 }
+    AND = { has_active_diarchy = no xj_n_needs_council = no }
+   }
+  }
+ }
+ effect = { hidden_effect = { xj_n_return_authority = yes } custom_tooltip = xj_n_reclaim }
+ ai_check_interval = 6
+ ai_potential = { has_title = title:e_xj_zhao }
+ ai_will_do = { base = 100 }
+}

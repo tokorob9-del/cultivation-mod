@@ -1,0 +1,23 @@
+﻿xj_kan_river_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xj_kan_river_decision_desc
+ selection_tooltip = xj_kan_river_decision_tooltip
+ confirm_text = xj_kan_river_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_rank = 4 xj_kan_school = yes }
+ is_valid = {  }
+ effect = { xj_refresh = yes trigger_event = { id = xjkan.0001 }  }
+ ai_will_do = { base = 0 }
+}
+
+xj_kan_transfer_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_v_2.dds" }
+ desc = xj_kan_transfer_decision_desc
+ selection_tooltip = xj_kan_transfer_decision_tooltip
+ confirm_text = xj_kan_transfer_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xj_kan_transferable = yes }
+ is_valid = { is_imprisoned = no }
+ effect = { trigger_event = { id = xjkan.0060 }  }
+ ai_will_do = { base = 0 }
+}

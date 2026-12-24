@@ -1,0 +1,23 @@
+﻿# 【推演补写】传本与代价。此法需另外修习，不以五法、剑意、结璘章或家传根骨代替。
+xjq_classic_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjq_classic_decision_desc
+ selection_tooltip = xjq_classic_decision_tooltip
+ confirm_text = xjq_classic_decision_confirm
+ ai_check_interval = 24
+ is_shown = {
+  is_ruler = yes xj_rank = 4 xj_practices = yes xj_is_monk = no xjg_lunar = yes xjg_moon_known = no
+  OR = { is_ai = no xjq_see_classic = yes }
+ }
+ is_valid = {
+  custom_tooltip = { text = xjq_lineage_hint xjq_see_classic = yes }
+  custom_tooltip = { text = xjq_see_manual xj_has_manual = yes }
+  custom_tooltip = { text = xjq_read_fee var:xj_qi >= 20 var:xj_tuition >= 3 var:xj_leaf >= 2 }
+  custom_tooltip = { text = xjq_before_altar xjg_free = yes NOR = { has_character_flag = xj_gathering has_character_modifier = xj_burn has_character_modifier = xj_fault has_character_flag = xj_sealing is_imprisoned = yes } }
+ }
+ effect = { xjq_read_classic = yes }
+ ai_will_do = {
+  base = 0
+  modifier = { add = 65 is_at_war = no var:xj_leaf >= 5 var:xj_tuition >= 6 var:xj_qi >= 40 }
+ }
+}

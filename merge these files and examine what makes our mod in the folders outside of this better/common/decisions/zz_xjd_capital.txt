@@ -1,0 +1,322 @@
+﻿set_de_jure_capital_decision = {
+	picture = {
+		trigger = {
+			government_has_flag = government_is_nomadic
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_city_steppe.dds"
+	}
+	picture = {
+		trigger = {
+			OR = {
+				government_has_flag = government_is_celestial
+				government_has_flag = government_is_meritocratic
+			}
+		}
+		reference = "gfx/interface/illustrations/holding_types/tgp_city_china.dds"
+	}
+	picture = {
+		trigger = {
+			government_is_japanese_trigger = yes
+		}
+		reference = "gfx/interface/illustrations/holding_types/tgp_city_japan.dds"
+	}
+	picture = {
+		trigger = {
+			OR = {
+				government_has_flag = government_is_mandala
+				culture = { has_graphical_india_culture_group_trigger = yes }
+			}
+		}
+		reference = "gfx/interface/illustrations/holding_types/city_india.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_city.dds"
+	}
+	decision_group_type = realm
+	sort_order = 20
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 240
+		kingdom = 240
+		empire = 240
+		hegemony = 0
+	}
+
+	cooldown = { years = 10 }
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SET_DE_JURE_CAPITAL_CHOOSE_TYPE"
+		show_from_start = yes
+
+		item = { # Duchy
+			value = set_duchy_capital
+			is_valid = {
+
+			}
+			current_description = set_de_jure_capital_decision
+			localization = set_de_jure_capital_duchy
+			icon = "gfx/interface/icons/duchy_crown.dds"
+			ai_chance = { value = 100 }
+		}
+
+		item = { # Kingdom
+			value = set_kingdom_capital
+			is_shown = {
+				root = {
+					highest_held_title_tier >= tier_kingdom
+				}
+			}
+			current_description = set_de_jure_capital_decision
+			localization = set_de_jure_capital_kingdom
+			icon = "gfx/interface/icons/kingdom_crown.dds"
+			ai_chance = { value = 100 }
+		}
+
+		item = { # Empire
+			value = set_empire_capital
+			is_shown = {
+				root = {
+					highest_held_title_tier >= tier_empire
+				}
+			}
+			current_description = set_de_jure_capital_decision
+			localization = set_de_jure_capital_empire
+			icon = "gfx/interface/icons/empire_crown.dds"
+			ai_chance = { value = 100 }
+		}
+
+		item = { # Hegemony
+			value = set_hegemony_capital
+			is_shown = {
+				root = {
+					highest_held_title_tier >= tier_hegemony
+				}
+			}
+			current_description = set_de_jure_capital_decision
+			localization = set_de_jure_capital_hegemony
+			icon = "gfx/interface/icons/hegemony_crown.dds"
+			ai_chance = { value = 100 }
+		}
+	}
+
+	is_shown = {
+		highest_held_title_tier >= tier_duchy
+		any_held_title = {
+			tier >= tier_duchy
+			NOR = {
+				is_landless_type_title = yes
+				is_noble_family_title = yes
+			}
+		}
+		OR = {
+			AND = {
+				highest_held_title_tier >= tier_duchy
+				NOT = { root.capital_county = root.capital_county.duchy.title_capital_county }
+			}
+			AND = {
+				highest_held_title_tier >= tier_kingdom
+				NOT = { root.capital_county = root.capital_county.kingdom.title_capital_county }
+			}
+			AND = {
+				highest_held_title_tier >= tier_empire
+				NOT = { root.capital_county = root.capital_county.empire.title_capital_county }
+			}
+			AND = {
+				highest_held_title_tier >= tier_hegemony
+				NOT = { root.capital_county = root.capital_county.hegemony.title_capital_county }
+			}
+		}
+	}
+
+	is_valid = {
+		root.capital_county = {
+			save_temporary_scope_as = current_capital
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					AND = {
+						highest_held_title_tier = tier_duchy
+						scope:set_duchy_capital = yes
+					}
+					AND = {
+						highest_held_title_tier = tier_kingdom
+						scope:set_kingdom_capital = yes
+					}
+					AND = {
+						highest_held_title_tier = tier_empire
+						scope:set_empire_capital = yes
+					}
+					AND = {
+						highest_held_title_tier = tier_hegemony
+						scope:set_hegemony_capital = yes
+					}
+				}
+			}
+			root.primary_title = {
+				save_temporary_scope_as = current_de_jure
+			}
+		}
+		trigger_else = {
+			switch = {
+				trigger = yes
+				scope:set_duchy_capital = {
+					root.capital_county.duchy = { save_temporary_scope_as = current_de_jure }
+				}
+				scope:set_kingdom_capital = {
+					root.capital_county.kingdom = { save_temporary_scope_as = current_de_jure }
+				}
+				scope:set_empire_capital = {
+					root.capital_county.empire = { save_temporary_scope_as = current_de_jure }
+				}
+				scope:set_hegemony_capital = {
+					root.capital_county.hegemony = { save_temporary_scope_as = current_de_jure }
+				}
+			}
+		}
+
+		scope:current_de_jure.title_capital_county = {
+			save_temporary_scope_as = title_check
+		}
+
+		has_title = scope:current_de_jure
+		custom_tooltip = {
+			text = set_de_jure_not_de_jure_tooltip
+			scope:current_de_jure = {
+				is_de_jure_liege_or_above_target = scope:current_capital
+			}
+		}
+		custom_tooltip = {
+			text = set_de_jure_capital_already_done_tooltip
+			NOT = {
+				scope:title_check = scope:current_capital
+			}
+		}
+		custom_tooltip = {
+			text = set_de_jure_capital_hold_current_capital_tooltip
+			any_sub_realm_county = { this = scope:title_check }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		prestige = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				switch = {
+					trigger = yes
+					scope:set_duchy_capital = { value = 500 }
+					scope:set_kingdom_capital = { value = 750 }
+					scope:set_empire_capital = { value = 1000 }
+					scope:set_hegemony_capital = { value = 1500 }
+				}
+			}
+			else = {
+				value = 250
+			}
+		}
+	}
+
+	effect = {
+		root.capital_county = {
+			save_scope_as = current_capital_scope
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						highest_held_title_tier = tier_duchy
+						scope:set_duchy_capital = yes
+					}
+					AND = {
+						highest_held_title_tier = tier_kingdom
+						scope:set_kingdom_capital = yes
+					}
+					AND = {
+						highest_held_title_tier = tier_empire
+						scope:set_empire_capital = yes
+					}
+					AND = {
+						highest_held_title_tier = tier_hegemony
+						scope:set_hegemony_capital = yes
+					}
+				}
+			}
+			root.primary_title = {
+				title_capital_county = { save_scope_as = old_capital }
+				save_scope_as = current_de_jure_scope
+			}
+		}
+		else = {
+			switch = {
+				trigger = yes
+				scope:set_duchy_capital = {
+					root.capital_county.duchy = {
+						title_capital_county = { save_scope_as = old_capital }
+						save_scope_as = current_de_jure_scope
+					}
+				}
+				scope:set_kingdom_capital = {
+					root.capital_county.kingdom = {
+						title_capital_county = { save_scope_as = old_capital }
+						save_scope_as = current_de_jure_scope
+					}
+				}
+				scope:set_empire_capital = {
+					root.capital_county.empire = {
+						title_capital_county = { save_scope_as = old_capital }
+						save_scope_as = current_de_jure_scope
+					}
+				}
+				scope:set_hegemony_capital = {
+					root.capital_county.hegemony = {
+						title_capital_county = { save_scope_as = old_capital }
+						save_scope_as = current_de_jure_scope
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				scope:set_duchy_capital = yes
+			}
+			custom_tooltip = { text = set_de_jure_capital_warning }
+		}
+		else = {
+			custom_tooltip = {
+				text = set_de_jure_capital_effect_tooltip
+			}
+		}
+		hidden_effect = {
+			scope:current_de_jure_scope ?= {
+				set_capital_county = root.capital_county
+			}
+			if = {
+				limit = {
+					scope:set_duchy_capital = yes exists = root.capital_province root.capital_province = { has_duchy_capital_district_slot = no }
+				}
+				root.capital_barony = {
+					set_as_duchy_capital = yes
+				}
+			}
+		}
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

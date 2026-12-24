@@ -1,0 +1,10 @@
+﻿xjgs_practice_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_vigil.dds" }
+ desc = xjgs_practice_decision_desc selection_tooltip = xjgs_practice_decision_tooltip confirm_text = xjgs_practice_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_ai = no is_ruler = yes xjgs_path = yes }
+ is_valid = { custom_tooltip = { text = xjgs_wait xjgs_safe = yes } }
+ effect = { xjgs_enter = yes trigger_event = { id = xjgs.0001 } }
+ ai_will_do = { base = 0 }
+ decision_group_type = major
+}

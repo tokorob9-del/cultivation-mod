@@ -1,0 +1,33 @@
+﻿xjm_study_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_study.dds" }
+ desc = xjm_study_decision_desc
+ selection_tooltip = xjm_study_decision_tooltip
+ confirm_text = xjm_study_decision_confirm
+ ai_check_interval = 12
+ is_shown = { is_landed = yes xjm_mortal = no NOT = { has_character_flag = xj_hidden_court } NOT = { has_character_flag = xjm_learned } }
+ is_valid = { custom_tooltip = { text = xjm_gate xjm_artist = yes } custom_tooltip = { text = xjm_rice var:xj_rice >= 2 } trigger_if = { limit = { is_ai = yes } var:xj_rice >= 20 age >= 16 } }
+ effect = { change_variable = { name = xj_rice add = -2 } add_character_flag = xjm_learned }
+ ai_will_do = { base = 25 }
+}
+xjm_self_water_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xjm_self_water_decision_desc
+ selection_tooltip = xjm_self_water_decision_tooltip
+ confirm_text = xjm_self_water_decision_confirm
+ ai_check_interval = 12
+ is_shown = { is_landed = yes xjm_mortal = no NOT = { has_character_flag = xj_hidden_court } has_character_flag = xjm_learned xjm_simple = yes }
+ is_valid = { custom_tooltip = { text = xjm_water_ok xjm_water_ready = yes } }
+ effect = { save_scope_as = xjm_patient xjm_infuse = yes }
+ ai_will_do = { base = 90 }
+}
+xjm_self_art_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/xj_river.dds" }
+ desc = xjm_self_art_decision_desc
+ selection_tooltip = xjm_self_art_decision_tooltip
+ confirm_text = xjm_self_art_decision_confirm
+ ai_check_interval = 0
+ is_shown = { is_landed = yes xjm_mortal = no NOT = { has_character_flag = xj_hidden_court } is_ai = no xjm_doctor = yes xjm_injured = { HEALER = root } }
+ is_valid = { custom_tooltip = { text = xjm_strong_ok xjm_strong_ready = yes } }
+ effect = { save_scope_as = xjm_patient xjm_restore = yes }
+ ai_will_do = { base = 0 }
+}

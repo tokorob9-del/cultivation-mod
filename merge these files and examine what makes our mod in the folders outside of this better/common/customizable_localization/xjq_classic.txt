@@ -1,0 +1,7 @@
+﻿xjq_refuge_hint = {
+ type = character
+ text = { trigger = { xjg_sun_known = yes } localization_key = xjg_sun_fallback }
+ text = { trigger = { xjg_moon_known = yes } localization_key = xjq_refuge_ready }
+ text = { trigger = { xjg_lunar = no xjg_solar = no } localization_key = xjg_no_fallback }
+ text = { localization_key = xjq_refuge_none }
+}
