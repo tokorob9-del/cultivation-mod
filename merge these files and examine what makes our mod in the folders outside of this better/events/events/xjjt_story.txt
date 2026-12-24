@@ -1,0 +1,428 @@
+﻿namespace = xj_jt
+xj_jt.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xj_jt.0001.t
+ desc = xj_jt.0001.d
+ right_portrait = { character = scope:xjjt_girl animation = personality_rational }
+ trigger = { NOT = { has_character_flag = xj8_wait_xj_jt_0001 } xjjt_scene_0001 = yes xjjt_idle = yes }
+ immediate = { add_character_flag = { flag = xj8_wait_xj_jt_0001 years = 2 } set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0001.a
+  trigger = { xjjt_scene_0001 = yes gold >= 6 }
+  custom_tooltip = xj_jt.0001.a_tt
+  ai_chance = { base = 70 }
+  hidden_effect = { xjjt_do_0001a = yes }
+ }
+ option = {
+  name = xj_jt.0001.b
+  trigger = { xjjt_scene_0001 = yes }
+  custom_tooltip = xj_jt.0001.b_tt
+  ai_chance = { base = 24 }
+  hidden_effect = { xjjt_do_0001b = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0001 = yes } desc = xj_jt.0001.c }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 6 }
+  if = { limit = { xjjt_scene_0001 = yes }
+   custom_tooltip = xj_jt.0001.c_tt
+   hidden_effect = { xjjt_do_0001c = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+ after = { remove_character_flag = xj8_wait_xj_jt_0001 }
+}
+xj_jt.0002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_tian }
+ title = xj_jt.0002.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { this ?= character:xj_1 } desc = xj_jt.0002.father }
+  triggered_desc = { trigger = { NOT = { this ?= character:xj_4 character:xj_1 ?= { is_alive = no } } } desc = xj_jt.0002.family }
+  triggered_desc = { trigger = { character:xjj_dong ?= { xj_rank != 2 } } desc = xj_jt.0002.youth }
+  desc = xj_jt.0002.d
+ } }
+ trigger = { xjjt_scene_0002 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = { trigger = { NOT = { this ?= character:xj_4 character:xj_1 ?= { is_alive = no } } } text = xj_jt.0002.a_alt }
+  name = { trigger = { NOT = { NOT = { this ?= character:xj_4 character:xj_1 ?= { is_alive = no } } } } text = xj_jt.0002.a }
+  trigger = { xjjt_scene_0002 = yes }
+  custom_tooltip = xj_jt.0002.a_tt
+  ai_chance = { base = 32 }
+  hidden_effect = { xjjt_do_0002a = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0002 = yes } desc = xj_jt.0002.b }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 64 }
+  if = { limit = { xjjt_scene_0002 = yes }
+   custom_tooltip = xj_jt.0002.b_tt
+   hidden_effect = { xjjt_do_0002b = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+ option = {
+  name = { trigger = { NOT = { this ?= character:xj_4 character:xj_1 ?= { is_alive = no } } } text = xj_jt.0002.c_alt }
+  name = { trigger = { NOT = { NOT = { this ?= character:xj_4 character:xj_1 ?= { is_alive = no } } } } text = xj_jt.0002.c }
+  trigger = { xjjt_scene_0002 = yes }
+  custom_tooltip = xj_jt.0002.c_tt
+  ai_chance = { base = 4 }
+  hidden_effect = { xjjt_do_0002c = yes }
+ }
+}
+xj_jt.0003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_tian }
+ title = xj_jt.0003.t
+ desc = xj_jt.0003.d
+ trigger = { xjjt_scene_0003 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0003.a
+  trigger = { xjjt_scene_0003 = yes }
+  custom_tooltip = xj_jt.0003.a_tt
+  ai_chance = { base = 75 }
+  hidden_effect = { xjjt_do_0003a = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0003 = yes } desc = xj_jt.0003.b }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 20 }
+  if = { limit = { xjjt_scene_0003 = yes }
+   custom_tooltip = xj_jt.0003.b_tt
+   hidden_effect = { xjjt_do_0003b = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+ option = {
+  name = xj_jt.0003.c
+  trigger = { xjjt_scene_0003 = yes exists = capital_county }
+  custom_tooltip = xj_jt.0003.c_tt
+  ai_chance = { base = 5 }
+  hidden_effect = { xjjt_do_0003c = yes }
+ }
+}
+xj_jt.0004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_desert }
+ title = xj_jt.0004.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { character:xjj_dong ?= { xj_rank < 3 } } desc = xj_jt.0004.older }
+  desc = xj_jt.0004.d
+ } }
+ trigger = { xjjt_scene_0004 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0004.a
+  trigger = { xjjt_scene_0004 = yes }
+  custom_tooltip = xj_jt.0004.a_tt
+  ai_chance = { base = 62 }
+  hidden_effect = { xjjt_do_0004a = yes }
+ }
+ option = {
+  name = xj_jt.0004.b
+  trigger = { xjjt_scene_0004 = yes xjb_n_rare >= 1 var:xj_drug >= 2 }
+  custom_tooltip = xj_jt.0004.b_tt
+  ai_chance = { base = 13 }
+  hidden_effect = { xjjt_do_0004b = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0004 = yes } desc = xj_jt.0004.c }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 25 }
+  if = { limit = { xjjt_scene_0004 = yes }
+   custom_tooltip = xj_jt.0004.c_tt
+   hidden_effect = { xjjt_do_0004c = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+}
+xj_jt.0005 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xj_jt.0005.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { has_global_variable = xjjt_west_memory } } desc = xj_jt.0005.home }
+  desc = xj_jt.0005.d
+ } }
+ trigger = { xjjt_scene_0005 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0005.a
+  trigger = { xjjt_scene_0005 = yes piety >= 120 var:xj_power >= 4 }
+  custom_tooltip = xj_jt.0005.a_tt
+  ai_chance = { base = 32 }
+  hidden_effect = { xjjt_do_0005a = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0005 = yes } desc = xj_jt.0005.b }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 68 }
+  if = { limit = { xjjt_scene_0005 = yes }
+   custom_tooltip = xj_jt.0005.b_tt
+   hidden_effect = { xjjt_do_0005b = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+}
+xj_jt.0101 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xj_jt.0101.t
+ desc = xj_jt.0101.d
+ right_portrait = { character = scope:xjjt_girl animation = personality_rational }
+ trigger = { xjjt_scene_0101 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0101.a
+  trigger = { xjjt_scene_0101 = yes }
+  custom_tooltip = xj_jt.0101.a_tt
+  ai_chance = { base = 60 }
+  hidden_effect = { xjjt_do_0101a = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0101 = yes } desc = xj_jt.0101.b }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 30 }
+  if = { limit = { xjjt_scene_0101 = yes }
+   custom_tooltip = xj_jt.0101.b_tt
+   hidden_effect = { xjjt_do_0101b = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+ option = {
+  name = xj_jt.0101.c
+  show_as_unavailable = { xjjt_scene_0101 = yes }
+  trigger = { xjjt_scene_0101 = yes custom_tooltip = { text = xjjt_seed_old_path gold >= 200 var:xj_tuition >= 1 } }
+  custom_tooltip = xj_jt.0101.c_tt
+  ai_chance = { base = 10 }
+  hidden_effect = { xjjt_do_0101c = yes }
+ }
+}
+xj_jt.0102 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_tian }
+ title = xj_jt.0102.t
+ desc = xj_jt.0102.d
+ trigger = { xjjt_scene_0102 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0102.a
+  trigger = { xjjt_scene_0102 = yes }
+  custom_tooltip = xj_jt.0102.a_tt
+  ai_chance = { base = 50 }
+  hidden_effect = { xjjt_do_0102a = yes }
+ }
+ option = {
+  name = xj_jt.0102.b
+  trigger = { xjjt_scene_0102 = yes }
+  custom_tooltip = xj_jt.0102.b_tt
+  ai_chance = { base = 40 }
+  hidden_effect = { xjjt_do_0102b = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0102 = yes } desc = xj_jt.0102.c }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 10 }
+  if = { limit = { xjjt_scene_0102 = yes }
+   custom_tooltip = xj_jt.0102.c_tt
+   hidden_effect = { xjjt_do_0102c = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+}
+xj_jt.0103 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xj_jt.0103.t
+ desc = xj_jt.0103.d
+ right_portrait = { character = scope:xjjt_girl animation = personality_rational }
+ trigger = { xjjt_scene_0103 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0103.a
+  trigger = { xjjt_scene_0103 = yes }
+  custom_tooltip = xj_jt.0103.a_tt
+  ai_chance = { base = 45 }
+  hidden_effect = { xjjt_do_0103a = yes }
+ }
+ option = {
+  name = xj_jt.0103.b
+  show_as_unavailable = { xjjt_scene_0103 = yes }
+  trigger = { xjjt_scene_0103 = yes gold >= 200 var:xj_tuition >= 2 global_var:xjj_tian ?= { xjjt_can_switch = yes } }
+  custom_tooltip = xj_jt.0103.b_tt
+  ai_chance = { base = 30 }
+  hidden_effect = { xjjt_do_0103b = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0103 = yes } desc = xj_jt.0103.c }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 25 }
+  if = { limit = { xjjt_scene_0103 = yes }
+   custom_tooltip = xj_jt.0103.c_tt
+   hidden_effect = { xjjt_do_0103c = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+}
+xj_jt.0201 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xj_jt.0201.t
+ desc = xj_jt.0201.d
+ right_portrait = { character = scope:xjjt_girl animation = personality_rational }
+ trigger = { xjjt_scene_0201 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0201.a
+  trigger = { xjjt_scene_0201 = yes gold >= 8 }
+  custom_tooltip = xj_jt.0201.a_tt
+  ai_chance = { base = 50 }
+  hidden_effect = { xjjt_do_0201a = yes }
+ }
+ option = {
+  name = xj_jt.0201.b
+  trigger = { xjjt_scene_0201 = yes gold >= 10 }
+  custom_tooltip = xj_jt.0201.b_tt
+  ai_chance = { base = 25 }
+  hidden_effect = { xjjt_do_0201b = yes }
+ }
+ option = {
+  name = xj_jt.0201.c
+  trigger = { xjjt_scene_0201 = yes piety >= 60 }
+  custom_tooltip = xj_jt.0201.c_tt
+  ai_chance = { base = 25 }
+  hidden_effect = { xjjt_do_0201c = yes }
+ }
+ option = { name = xjjt_recheck fallback = yes trigger = { NOT = { xjjt_scene_0201 = yes } } hidden_effect = { remove_global_variable = xjjt_busy } }
+}
+xj_jt.0202 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_tian }
+ title = xj_jt.0202.t
+ desc = xj_jt.0202.d
+ trigger = { xjjt_scene_0202 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = xj_jt.0202.a
+  trigger = { xjjt_scene_0202 = yes }
+  custom_tooltip = xj_jt.0202.a_tt
+  ai_chance = { base = 55 }
+  hidden_effect = { xjjt_do_0202a = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0202 = yes } desc = xj_jt.0202.b }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 25 }
+  if = { limit = { xjjt_scene_0202 = yes }
+   custom_tooltip = xj_jt.0202.b_tt
+   hidden_effect = { xjjt_do_0202b = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+ option = {
+  name = xj_jt.0202.c
+  trigger = { xjjt_scene_0202 = yes xjb_n_rare >= 1 gold >= 12 }
+  custom_tooltip = xj_jt.0202.c_tt
+  ai_chance = { base = 20 }
+  hidden_effect = { xjjt_do_0202c = yes }
+ }
+}
+xj_jt.0301 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xj_jt.0301.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } desc = xj_jt.0301.lotus }
+  triggered_desc = { trigger = { global_var:xjj_tian ?= { xjjt_ready_paradox = yes xj_way2 = yes } } desc = xj_jt.0301.yu }
+  triggered_desc = { trigger = { global_var:xjj_tian ?= { xjjt_ready_paradox = yes xj_guest1 = yes } } desc = xj_jt.0301.sky }
+  triggered_desc = { trigger = { global_var:xjj_tian ?= { xjjt_ready_paradox = yes xj_guest2 = yes } } desc = xj_jt.0301.flame }
+  desc = xj_jt.0301.d
+ } }
+ right_portrait = { character = scope:xjjt_girl animation = personality_rational }
+ trigger = { xjjt_scene_0301 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = { trigger = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } text = xj_jt.0301.a_lotus }
+  name = { trigger = { NOT = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } } text = xj_jt.0301.a }
+  trigger = { xjjt_scene_0301 = yes xjjt_can_aid = yes }
+  custom_tooltip = xj_jt.0301.a_tt
+  custom_tooltip = xjjt_rate_a
+  ai_chance = { base = 70 }
+  hidden_effect = { xjjt_do_0301a = yes }
+ }
+ option = {
+  name = { trigger = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } text = xj_jt.0301.b_lotus }
+  name = { trigger = { NOT = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } } text = xj_jt.0301.b }
+  trigger = { xjjt_scene_0301 = yes }
+  custom_tooltip = xj_jt.0301.b_tt
+  custom_tooltip = xjjt_rate_b
+  ai_chance = { base = 30 }
+  hidden_effect = { xjjt_do_0301b = yes }
+ }
+ option = { name = xjjt_recheck fallback = yes trigger = { NOT = { xjjt_scene_0301 = yes } } hidden_effect = { remove_global_variable = xjjt_busy } }
+}
+xj_jt.0302 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xj_jt.0302.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } desc = xj_jt.0302.lotus }
+  desc = xj_jt.0302.d
+ } }
+ right_portrait = { character = scope:xjjt_girl animation = personality_rational }
+ trigger = { xjjt_scene_0302 = yes xjjt_idle = yes }
+ immediate = { set_global_variable = { name = xjjt_busy value = 1 days = 90 } global_var:xjj_tian = { save_scope_as = xjjt_girl } }
+ option = {
+  name = { trigger = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } text = xj_jt.0302.a_lotus }
+  name = { trigger = { NOT = { global_var:xjj_tian ?= { var:xjjt_path ?= 3 } } } text = xj_jt.0302.a }
+  trigger = { xjjt_scene_0302 = yes }
+  custom_tooltip = xj_jt.0302.a_tt
+  ai_chance = { base = 65 }
+  hidden_effect = { xjjt_do_0302a = yes }
+ }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjjt_scene_0302 = yes } desc = xj_jt.0302.b }
+   desc = xjjt_recheck
+  } } }
+  ai_chance = { base = 35 }
+  if = { limit = { xjjt_scene_0302 = yes }
+   custom_tooltip = xj_jt.0302.b_tt
+   hidden_effect = { xjjt_do_0302b = yes }
+  }
+  else = { custom_tooltip = xj8_no_charge hidden_effect = { remove_global_variable = xjjt_busy } }
+ }
+}

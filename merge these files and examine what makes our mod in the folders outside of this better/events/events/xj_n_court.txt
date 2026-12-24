@@ -1,0 +1,55 @@
+﻿namespace = xjn
+xjn.0001 = {
+ type = character_event
+ theme = realm
+ title = xjn.0001.t
+ desc = xjn.0001.d
+ trigger = { xj_n_sovereign = yes has_diarchy_type = xj_n_guard exists = diarch }
+ left_portrait = { character = root }
+ right_portrait = { character = root.diarch }
+ option = {
+  name = xjn.0001.a
+  trigger = { employs_court_position = xj_n_guoshi_court_position influence >= 36 has_diarchy_type = xj_n_guard }
+  xj_n_back_guoshi = yes
+  ai_chance = { base = 55 modifier = { factor = 3 xj_rank >= 4 } }
+ }
+ option = {
+  name = xjn.0001.b
+  trigger = { employs_court_position = xj_n_neishi_court_position prestige >= 90 has_diarchy_type = xj_n_guard }
+  xj_n_back_neishi = yes
+  ai_chance = { base = 32 modifier = { factor = 0.15 influence >= 170 } }
+ }
+ option = { name = xjn.0001.c ai_chance = { base = 4 } }
+}
+xjn.0002 = {
+ type = character_event
+ theme = realm
+ title = xjn.0002.t
+ desc = xjn.0002.d
+ trigger = { xj_n_eligible = yes liege ?= { xj_n_sovereign = yes } }
+ left_portrait = { character = root }
+ right_portrait = { character = root.liege }
+ option = {
+  name = xjn.0002.a
+  trigger = { var:xj_rice >= 5 liege ?= { xj_n_sovereign = yes } }
+  xj_n_assent = yes
+  custom_tooltip = xj_n_aid
+  ai_chance = {
+   base = 60
+   modifier = { factor = 2 faith = faith:xj_line_mu }
+   modifier = { factor = 0.25 var:xj_rice < 12 }
+  }
+ }
+ option = {
+  name = xjn.0002.b
+  trigger = { liege ?= { xj_n_sovereign = yes } }
+  xj_n_abstain = yes
+  custom_tooltip = xj_n_wait
+  ai_chance = {
+   base = 28
+   modifier = { factor = 4 faith = faith:xj_line_lotus }
+   modifier = { factor = 2 faith = faith:xj_line_wrath }
+  }
+ }
+ option = { name = xjn.0002.c trigger = { NOT = { liege ?= { xj_n_sovereign = yes } } } ai_chance = { base = 1 } }
+}

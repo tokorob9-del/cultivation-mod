@@ -1,0 +1,193 @@
+﻿namespace = xjmeet
+
+xjmeet.0001 = {
+ type = character_event
+ theme = stewardship
+ override_background = { reference = xj_river }
+ title = xjmeet.0001.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_government = xj_sea_government } desc = xjmeet.0001.d_0 }
+  triggered_desc = { trigger = { has_government = xj_clans_government } desc = xjmeet.0001.d_1 }
+  triggered_desc = { trigger = { has_government = xj_abbey_government } desc = xjmeet.0001.d_2 }
+  triggered_desc = { trigger = { has_government = xj_valley_government } desc = xjmeet.0001.d_3 }
+  desc = xjmeet.0001.d_4
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjmeet.0001.opt_1
+  ai_chance = { base = 10 }
+  xj_commission = yes
+ }
+ option = {
+  name = xjmeet.0001.opt_2
+  custom_tooltip = xjmeet.0001.opt_2_tt
+  trigger = { OR = { has_government = xj_sea_government xj_has_caravan = yes } }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_ship days = 740 } xj_receipt = yes
+ }
+ option = {
+  name = xjmeet.0001.opt_3
+  custom_tooltip = xjmeet.0001.opt_3_tt
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = 8 } add_character_modifier = { modifier = xj_credit days = 580 } 
+ }
+ option = {
+  name = xjmeet.0001.opt_4
+  custom_tooltip = xjmeet.0001.opt_4_tt
+  trigger = { xj_is_monk = yes }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_mercy add = 6 } add_piety = 15
+ }
+}
+
+xjmeet.0002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjmeet.0002.t
+ immediate = {
+  random_courtier = { limit = { xj_new_student = yes } save_scope_as = xja_newcomer }
+ }
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_port_chi = yes } desc = xjmeet.0002.d_0 }
+  triggered_desc = { trigger = { xj_port_yu = yes } desc = xjmeet.0002.d_1 }
+  triggered_desc = { trigger = { xj_port_xiuyue = yes } desc = xjmeet.0002.d_2 }
+  triggered_desc = { trigger = { OR = { has_government = xj_court_government has_government = xj_n_celestial_government } } desc = xjmeet.0002.d_3 }
+  desc = xjmeet.0002.d_4
+ }
+ first_valid = {
+  triggered_desc = { trigger = { exists = scope:xja_newcomer } desc = xja_apprentice }
+  desc = xja_no_apprentice
+ }
+ }
+ left_portrait = { character = root }
+ option = {
+  name = xjmeet.0002.opt_1
+  trigger = { exists = scope:xja_newcomer scope:xja_newcomer = { xj_new_student = yes employer ?= root } }
+  custom_tooltip = xja_newcomer_tt
+  ai_chance = { base = 10 }
+  if = { limit = { exists = scope:xja_newcomer scope:xja_newcomer = { xj_new_student = yes employer ?= root } }
+   scope:xja_newcomer = { xjq_sponsor = yes add_prestige = 8 } add_piety = 9
+  }
+ }
+ option = {
+  name = xjmeet.0002.opt_2
+  custom_tooltip = xja_six_tt
+  trigger = { xj_rank >= 1 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 6 } 
+ }
+ option = {
+  name = xjmeet.0002.opt_3
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_examined days = 885 } 
+ }
+ option = {
+  name = xjmeet.0002.opt_4
+  custom_tooltip = xja_aid_tt
+  trigger = { var:xj_rice >= 6 }
+  ai_chance = { base = 10 }
+  if = { limit = { var:xj_rice >= 6 } change_variable = { name = xj_rice add = -6 } add_character_modifier = { modifier = xj_aid days = 970 } } 
+ }
+}
+
+xjmeet.0003 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_sword }
+ title = xjmeet.0003.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_port_jian = yes } desc = xjmeet.0003.d_0 }
+  triggered_desc = { trigger = { xj_port_zi = yes } desc = xjmeet.0003.d_1 }
+  triggered_desc = { trigger = { xj_port_xuan = yes } desc = xjmeet.0003.d_2 }
+  desc = xjmeet.0003.d_3
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjmeet.0003.opt_1
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_watchsword days = 1100 } 
+ }
+ option = {
+  name = xjmeet.0003.opt_2
+  trigger = { OR = { xj_port_jian = yes xj_port_yu = yes gold >= 10 } }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_temper days = 1100 } 
+ }
+ option = {
+  name = xjmeet.0003.opt_3
+  trigger = { OR = { xj_port_zi = yes xj_port_xuan = yes has_trait = xj_base_mountain } }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_ward days = 920 } 
+ }
+ option = {
+  name = xjmeet.0003.opt_4
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_aid days = 900 } 
+ }
+}
+
+xjmeet.0004 = {
+ type = character_event
+ theme = dynasty
+ override_background = { reference = xj_vigil }
+ title = xjmeet.0004.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_is_monk = yes } desc = xjmeet.0004.d_0 }
+  triggered_desc = { trigger = { has_government = xj_valley_government } desc = xjmeet.0004.d_1 }
+  desc = xjmeet.0004.d_2
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjmeet.0004.opt_1
+  custom_tooltip = xjmeet.0004.opt_1_tt
+  trigger = { xj_is_monk = yes }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_mercy add = 8 } if = { limit = { var:xj_karma >= 2 } change_variable = { name = xj_karma add = -2 }  } 
+ }
+ option = {
+  name = xjmeet.0004.opt_2
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_lamps days = 932 } 
+ }
+ option = {
+  name = xjmeet.0004.opt_3
+  ai_chance = { base = 10 }
+  add_prestige = 16 add_stress = -10
+ }
+ option = {
+  name = xjmeet.0004.opt_4
+  custom_tooltip = xjmeet.0004.opt_4_tt
+  trigger = { var:xj_rice >= 6 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -6 } capital_county = { change_county_control = 7 } add_piety = 16
+ }
+}
+
+xjmeet.0009 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjmeet.0009.t
+ desc = xjmeet.0009.d
+ left_portrait = { character = root }
+ option = {
+  name = xjmeet.0009.opt_1
+  custom_tooltip = xjmeet.0009.opt_1_tt
+  trigger = { xj_rank >= 1 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 3 } 
+ }
+ option = {
+  name = xjmeet.0009.opt_2
+  trigger = { var:xj_bills < 6 }
+  custom_tooltip = xjmeet.0009.opt_2_tt
+  ai_chance = { base = 10 }
+  xj_receipt = yes
+ }
+ option = {
+  name = xjmeet.0009.opt_3
+  ai_chance = { base = 10 }
+  add_stress = -7
+ }
+}

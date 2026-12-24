@@ -1,0 +1,1699 @@
+﻿namespace = xjbook
+
+xjbook.9901 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.9901.t
+ desc = xjbook.9901.desc
+ option = { name = xj_book_1 hidden_effect = { trigger_event = { id = xjbook.0810 } } }
+ option = { name = xj_book_2 hidden_effect = { trigger_event = { id = xjbook.0820 } } }
+ option = { name = xj_book_3 hidden_effect = { trigger_event = { id = xjbook.0830 } } }
+ option = { name = xj_book_4 hidden_effect = { trigger_event = { id = xjbook.0840 } } }
+ option = { name = xj_verse_index hidden_effect = { trigger_event = { id = xjbook.7000 } } }
+ option = { name = xj_read_back hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.9902 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.9902.t
+ desc = xjbook.9902.desc
+ option = { name = xj_book_5 hidden_effect = { trigger_event = { id = xjbook.0850 } } }
+ option = { name = xj_book_6 hidden_effect = { trigger_event = { id = xjbook.0860 } } }
+ option = { name = xj_book_7 hidden_effect = { trigger_event = { id = xjbook.0870 } } }
+ option = { name = xj_read_far hidden_effect = { trigger_event = { id = xjbook.9903 } } }
+ option = { name = xj_read_start hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_sky_register hidden_effect = { trigger_event = { id = xjsky.0001 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.9903 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.9903.t
+ desc = xjbook.9903.desc
+ option = { name = xj_book_8 hidden_effect = { trigger_event = { id = xjbook.0880 } } }
+ option = { name = xj_book_9 hidden_effect = { trigger_event = { id = xjbook.0890 } } }
+ option = { name = xj_book_10 hidden_effect = { trigger_event = { id = xjbook.0900 } } }
+ option = { name = xj_read_back hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_start hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_sky_register hidden_effect = { trigger_event = { id = xjsky.0001 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0810 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0810.t
+ desc = xjbook.0810.desc
+ option = { name = xj_subject_3 hidden_effect = { trigger_event = { id = xjbook.0003 } } }
+ option = { name = xj_subject_6 hidden_effect = { trigger_event = { id = xjbook.0006 } } }
+ option = { name = xj_subject_2 hidden_effect = { trigger_event = { id = xjbook.0002 } } }
+ option = { name = xj_subject_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0811 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_3 }
+ title = xjbook.0003.t
+ desc = xjbook.0003.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7102 } } }
+ option = { name = xj_follow_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_follow_6 hidden_effect = { trigger_event = { id = xjbook.0006 } } }
+ option = { name = xj_back_3 hidden_effect = { trigger_event = { id = xjbook.0810 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0006 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_6 }
+ title = xjbook.0006.t
+ desc = xjbook.0006.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7103 } } }
+ option = { name = xj_follow_8 hidden_effect = { trigger_event = { id = xjbook.0008 } } }
+ option = { name = xj_follow_4 hidden_effect = { trigger_event = { id = xjbook.0004 } } }
+ option = { name = xj_back_6 hidden_effect = { trigger_event = { id = xjbook.0810 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_2 }
+ title = xjbook.0002.t
+ desc = xjbook.0002.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7104 } } }
+ option = { name = xj_follow_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_follow_211 hidden_effect = { trigger_event = { id = xjbook.0211 } } }
+ option = { name = xj_back_2 hidden_effect = { trigger_event = { id = xjbook.0810 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1 }
+ title = xjbook.0001.t
+ desc = xjbook.0001.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7105 } } }
+ option = { name = xj_follow_3 hidden_effect = { trigger_event = { id = xjbook.0003 } } }
+ option = { name = xj_follow_7 hidden_effect = { trigger_event = { id = xjbook.0007 } } }
+ option = { name = xj_back_1 hidden_effect = { trigger_event = { id = xjbook.0810 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0811 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjbook.0811.t
+ desc = xjbook.0811.desc
+ option = { name = xj_subject_5 hidden_effect = { trigger_event = { id = xjbook.0005 } } }
+ option = { name = xj_subject_7 hidden_effect = { trigger_event = { id = xjbook.0007 } } }
+ option = { name = xj_subject_8 hidden_effect = { trigger_event = { id = xjbook.0008 } } }
+ option = { name = xj_subject_4 hidden_effect = { trigger_event = { id = xjbook.0004 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0005 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_5 }
+ title = xjbook.0005.t
+ desc = xjbook.0005.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7106 } } }
+ option = { name = xj_follow_411 hidden_effect = { trigger_event = { id = xjbook.0411 } } }
+ option = { name = xj_follow_413 hidden_effect = { trigger_event = { id = xjbook.0413 } } }
+ option = { name = xj_back_5 hidden_effect = { trigger_event = { id = xjbook.0811 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0007 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_7 }
+ title = xjbook.0007.t
+ desc = xjbook.0007.desc
+ option = { name = xj_follow_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_follow_8 hidden_effect = { trigger_event = { id = xjbook.0008 } } }
+ option = { name = xj_back_7 hidden_effect = { trigger_event = { id = xjbook.0811 } } }
+ option = { name = xjj_link_tian trigger_event = { id = xjj.0010 } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0008 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_8 }
+ title = xjbook.0008.t
+ desc = xjbook.0008.desc
+ option = { name = xj_follow_6 hidden_effect = { trigger_event = { id = xjbook.0006 } } }
+ option = { name = xj_follow_4 hidden_effect = { trigger_event = { id = xjbook.0004 } } }
+ option = { name = xj_back_8 hidden_effect = { trigger_event = { id = xjbook.0811 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_4 }
+ title = xjbook.0004.t
+ desc = xjbook.0004.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7107 } } }
+ option = { name = xj_follow_8 hidden_effect = { trigger_event = { id = xjbook.0008 } } }
+ option = { name = xj_follow_3 hidden_effect = { trigger_event = { id = xjbook.0003 } } }
+ option = { name = xj_back_4 hidden_effect = { trigger_event = { id = xjbook.0811 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0820 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0820.t
+ desc = xjbook.0820.desc
+ option = { name = xj_subject_101 hidden_effect = { trigger_event = { id = xjbook.0101 } } }
+ option = { name = xj_subject_102 hidden_effect = { trigger_event = { id = xjbook.0102 } } }
+ option = { name = xj_subject_103 hidden_effect = { trigger_event = { id = xjbook.0103 } } }
+ option = { name = xj_subject_201 hidden_effect = { trigger_event = { id = xjbook.0201 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0821 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0101 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_101 }
+ title = xjbook.0101.t
+ desc = xjbook.0101.desc
+ option = { name = xj_follow_102 hidden_effect = { trigger_event = { id = xjbook.0102 } } }
+ option = { name = xj_follow_201 hidden_effect = { trigger_event = { id = xjbook.0201 } } }
+ option = { name = xj_back_101 hidden_effect = { trigger_event = { id = xjbook.0820 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0102 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_102 }
+ title = xjbook.0102.t
+ desc = xjbook.0102.desc
+ option = { name = xj_follow_101 hidden_effect = { trigger_event = { id = xjbook.0101 } } }
+ option = { name = xj_follow_103 hidden_effect = { trigger_event = { id = xjbook.0103 } } }
+ option = { name = xj_back_102 hidden_effect = { trigger_event = { id = xjbook.0820 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0103 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_103 }
+ title = xjbook.0103.t
+ desc = xjbook.0103.desc
+ option = { name = xj_follow_102 hidden_effect = { trigger_event = { id = xjbook.0102 } } }
+ option = { name = xj_follow_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_back_103 hidden_effect = { trigger_event = { id = xjbook.0820 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0201 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_201 }
+ title = xjbook.0201.t
+ desc = xjbook.0201.desc
+ option = { name = xj_follow_101 hidden_effect = { trigger_event = { id = xjbook.0101 } } }
+ option = { name = xj_follow_511 hidden_effect = { trigger_event = { id = xjbook.0511 } } }
+ option = { name = xj_back_201 hidden_effect = { trigger_event = { id = xjbook.0820 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0821 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0821.t
+ desc = xjbook.0821.desc
+ option = { name = xj_subject_211 hidden_effect = { trigger_event = { id = xjbook.0211 } } }
+ option = { name = xj_subject_511 hidden_effect = { trigger_event = { id = xjbook.0511 } } }
+ option = { name = xj_subject_901 hidden_effect = { trigger_event = { id = xjbook.0901 } } }
+ option = { name = xj_subject_902 hidden_effect = { trigger_event = { id = xjbook.0902 } } }
+ option = { name = xja_full_jingming hidden_effect = { trigger_event = { id = xja.0101 } } }
+ option = { name = xja_full_zheyan hidden_effect = { trigger_event = { id = xja.0102 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0211 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_211 }
+ title = xjbook.0211.t
+ desc = xjbook.0211.desc
+ option = { name = xj_follow_2 hidden_effect = { trigger_event = { id = xjbook.0002 } } }
+ option = { name = xj_follow_501 hidden_effect = { trigger_event = { id = xjbook.0501 } } }
+ option = { name = xj_back_211 hidden_effect = { trigger_event = { id = xjbook.0821 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0511 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_511 }
+ title = xjbook.0511.t
+ desc = xjbook.0511.desc
+ option = { name = xj_follow_2 hidden_effect = { trigger_event = { id = xjbook.0002 } } }
+ option = { name = xj_follow_201 hidden_effect = { trigger_event = { id = xjbook.0201 } } }
+ option = { name = xj_back_511 hidden_effect = { trigger_event = { id = xjbook.0821 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0901 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_901 }
+ title = xjbook.0901.t
+ desc = xjbook.0901.desc
+ option = { name = xj_follow_902 hidden_effect = { trigger_event = { id = xjbook.0902 } } }
+ option = { name = xj_follow_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_back_901 hidden_effect = { trigger_event = { id = xjbook.0821 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0902 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_902 }
+ title = xjbook.0902.t
+ desc = xjbook.0902.desc
+ option = { name = xj_follow_901 hidden_effect = { trigger_event = { id = xjbook.0901 } } }
+ option = { name = xj_follow_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_back_902 hidden_effect = { trigger_event = { id = xjbook.0821 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0830 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0830.t
+ desc = xjbook.0830.desc
+ option = { name = xj_subject_401 hidden_effect = { trigger_event = { id = xjbook.0401 } } }
+ option = { name = xj_subject_1057 hidden_effect = { trigger_event = { id = xjbook.1057 } } }
+ option = { name = xj_subject_1058 hidden_effect = { trigger_event = { id = xjbook.1058 } } }
+ option = { name = xj_subject_1061 hidden_effect = { trigger_event = { id = xjbook.1061 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0831 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0401 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_401 }
+ title = xjbook.0401.t
+ desc = xjbook.0401.desc
+ option = { name = xj_follow_1057 hidden_effect = { trigger_event = { id = xjbook.1057 } } }
+ option = { name = xj_follow_1201 hidden_effect = { trigger_event = { id = xjbook.1201 } } }
+ option = { name = xj_back_401 hidden_effect = { trigger_event = { id = xjbook.0830 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1057 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1057 }
+ title = xjbook.1057.t
+ desc = xjbook.1057.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7123 } } }
+ option = { name = xj_follow_401 hidden_effect = { trigger_event = { id = xjbook.0401 } } }
+ option = { name = xj_follow_1201 hidden_effect = { trigger_event = { id = xjbook.1201 } } }
+ option = { name = xj_back_1057 hidden_effect = { trigger_event = { id = xjbook.0830 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1058 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1058 }
+ title = xjbook.1058.t
+ desc = xjbook.1058.desc
+ option = { name = xj_follow_411 hidden_effect = { trigger_event = { id = xjbook.0411 } } }
+ option = { name = xj_follow_1056 hidden_effect = { trigger_event = { id = xjbook.1056 } } }
+ option = { name = xj_back_1058 hidden_effect = { trigger_event = { id = xjbook.0830 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1061 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1061 }
+ title = xjbook.1061.t
+ desc = xjbook.1061.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7122 } } }
+ option = { name = xj_follow_501 hidden_effect = { trigger_event = { id = xjbook.0501 } } }
+ option = { name = xj_follow_401 hidden_effect = { trigger_event = { id = xjbook.0401 } } }
+ option = { name = xj_back_1061 hidden_effect = { trigger_event = { id = xjbook.0830 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0831 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0831.t
+ desc = xjbook.0831.desc
+ option = { name = xj_subject_1056 hidden_effect = { trigger_event = { id = xjbook.1056 } } }
+ option = { name = xj_subject_1059 hidden_effect = { trigger_event = { id = xjbook.1059 } } }
+ option = { name = xj_subject_411 hidden_effect = { trigger_event = { id = xjbook.0411 } } }
+ option = { name = xj_subject_413 hidden_effect = { trigger_event = { id = xjbook.0413 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0832 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1056 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1056 }
+ title = xjbook.1056.t
+ desc = xjbook.1056.desc
+ option = { name = xj_follow_1059 hidden_effect = { trigger_event = { id = xjbook.1059 } } }
+ option = { name = xj_follow_211 hidden_effect = { trigger_event = { id = xjbook.0211 } } }
+ option = { name = xj_back_1056 hidden_effect = { trigger_event = { id = xjbook.0831 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1059 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1059 }
+ title = xjbook.1059.t
+ desc = xjbook.1059.desc
+ option = { name = xj_follow_1056 hidden_effect = { trigger_event = { id = xjbook.1056 } } }
+ option = { name = xj_follow_413 hidden_effect = { trigger_event = { id = xjbook.0413 } } }
+ option = { name = xj_back_1059 hidden_effect = { trigger_event = { id = xjbook.0831 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0411 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_411 }
+ title = xjbook.0411.t
+ desc = xjbook.0411.desc
+ option = { name = xj_follow_5 hidden_effect = { trigger_event = { id = xjbook.0005 } } }
+ option = { name = xj_follow_1058 hidden_effect = { trigger_event = { id = xjbook.1058 } } }
+ option = { name = xj_back_411 hidden_effect = { trigger_event = { id = xjbook.0831 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0413 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_413 }
+ title = xjbook.0413.t
+ desc = xjbook.0413.desc
+ option = { name = xj_follow_412 hidden_effect = { trigger_event = { id = xjbook.0412 } } }
+ option = { name = xj_follow_5 hidden_effect = { trigger_event = { id = xjbook.0005 } } }
+ option = { name = xj_back_413 hidden_effect = { trigger_event = { id = xjbook.0831 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0832 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0832.t
+ desc = xjbook.0832.desc
+ option = { name = xj_subject_412 hidden_effect = { trigger_event = { id = xjbook.0412 } } }
+ option = { name = xj_subject_1053 hidden_effect = { trigger_event = { id = xjbook.1053 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0412 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_412 }
+ title = xjbook.0412.t
+ desc = xjbook.0412.desc
+ option = { name = xj_follow_413 hidden_effect = { trigger_event = { id = xjbook.0413 } } }
+ option = { name = xj_follow_1053 hidden_effect = { trigger_event = { id = xjbook.1053 } } }
+ option = { name = xj_back_412 hidden_effect = { trigger_event = { id = xjbook.0832 } } }
+ option = { name = xjj_link_wan trigger_event = { id = xjj.0001 } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1053 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1053 }
+ title = xjbook.1053.t
+ desc = xjbook.1053.desc
+ option = { name = xj_follow_412 hidden_effect = { trigger_event = { id = xjbook.0412 } } }
+ option = { name = xj_follow_1057 hidden_effect = { trigger_event = { id = xjbook.1057 } } }
+ option = { name = xj_back_1053 hidden_effect = { trigger_event = { id = xjbook.0832 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0840 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0840.t
+ desc = xjbook.0840.desc
+ option = { name = xj_subject_501 hidden_effect = { trigger_event = { id = xjbook.0501 } } }
+ option = { name = xj_subject_502 hidden_effect = { trigger_event = { id = xjbook.0502 } } }
+ option = { name = xj_subject_601 hidden_effect = { trigger_event = { id = xjbook.0601 } } }
+ option = { name = xj_subject_611 hidden_effect = { trigger_event = { id = xjbook.0611 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0841 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0501 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjbook.0501.t
+ desc = xjbook.0501.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7120 } } }
+ option = { name = xj_follow_502 hidden_effect = { trigger_event = { id = xjbook.0502 } } }
+ option = { name = xj_follow_1061 hidden_effect = { trigger_event = { id = xjbook.1061 } } }
+ option = { name = xj_back_501 hidden_effect = { trigger_event = { id = xjbook.0840 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0502 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_502 }
+ title = xjbook.0502.t
+ desc = xjbook.0502.desc
+ option = { name = xj_follow_501 hidden_effect = { trigger_event = { id = xjbook.0501 } } }
+ option = { name = xj_follow_102 hidden_effect = { trigger_event = { id = xjbook.0102 } } }
+ option = { name = xj_back_502 hidden_effect = { trigger_event = { id = xjbook.0840 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0601 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_601 }
+ title = xjbook.0601.t
+ desc = xjbook.0601.desc
+ option = { name = xj_follow_611 hidden_effect = { trigger_event = { id = xjbook.0611 } } }
+ option = { name = xj_follow_401 hidden_effect = { trigger_event = { id = xjbook.0401 } } }
+ option = { name = xj_back_601 hidden_effect = { trigger_event = { id = xjbook.0840 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0611 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_611 }
+ title = xjbook.0611.t
+ desc = xjbook.0611.desc
+ option = { name = xj_follow_612 hidden_effect = { trigger_event = { id = xjbook.0612 } } }
+ option = { name = xj_follow_101 hidden_effect = { trigger_event = { id = xjbook.0101 } } }
+ option = { name = xj_back_611 hidden_effect = { trigger_event = { id = xjbook.0840 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0841 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0841.t
+ desc = xjbook.0841.desc
+ option = { name = xj_subject_612 hidden_effect = { trigger_event = { id = xjbook.0612 } } }
+ option = { name = xj_subject_613 hidden_effect = { trigger_event = { id = xjbook.0613 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0612 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_612 }
+ title = xjbook.0612.t
+ desc = xjbook.0612.desc
+ option = { name = xj_follow_611 hidden_effect = { trigger_event = { id = xjbook.0611 } } }
+ option = { name = xj_follow_601 hidden_effect = { trigger_event = { id = xjbook.0601 } } }
+ option = { name = xj_back_612 hidden_effect = { trigger_event = { id = xjbook.0841 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0613 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_613 }
+ title = xjbook.0613.t
+ desc = xjbook.0613.desc
+ option = { name = xj_follow_2 hidden_effect = { trigger_event = { id = xjbook.0002 } } }
+ option = { name = xj_follow_211 hidden_effect = { trigger_event = { id = xjbook.0211 } } }
+ option = { name = xj_back_613 hidden_effect = { trigger_event = { id = xjbook.0841 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0850 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0850.t
+ desc = xjbook.0850.desc
+ option = { name = xj_subject_801 hidden_effect = { trigger_event = { id = xjbook.0801 } } }
+ option = { name = xj_subject_1019 hidden_effect = { trigger_event = { id = xjbook.1019 } } }
+ option = { name = xj_subject_1043 hidden_effect = { trigger_event = { id = xjbook.1043 } } }
+ option = { name = xj_subject_1044 hidden_effect = { trigger_event = { id = xjbook.1044 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0851 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0801 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_801 }
+ title = xjbook.0801.t
+ desc = xjbook.0801.desc
+ option = { name = xj_follow_1019 hidden_effect = { trigger_event = { id = xjbook.1019 } } }
+ option = { name = xj_follow_1045 hidden_effect = { trigger_event = { id = xjbook.1045 } } }
+ option = { name = xj_back_801 hidden_effect = { trigger_event = { id = xjbook.0850 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1019 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1019 }
+ title = xjbook.1019.t
+ desc = xjbook.1019.desc
+ option = { name = xj_follow_801 hidden_effect = { trigger_event = { id = xjbook.0801 } } }
+ option = { name = xj_follow_1069 hidden_effect = { trigger_event = { id = xjbook.1069 } } }
+ option = { name = xj_back_1019 hidden_effect = { trigger_event = { id = xjbook.0850 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1043 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1043 }
+ title = xjbook.1043.t
+ desc = xjbook.1043.desc
+ option = { name = xj_follow_1045 hidden_effect = { trigger_event = { id = xjbook.1045 } } }
+ option = { name = xj_follow_1005 hidden_effect = { trigger_event = { id = xjbook.1005 } } }
+ option = { name = xj_back_1043 hidden_effect = { trigger_event = { id = xjbook.0850 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1044 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1044 }
+ title = xjbook.1044.t
+ desc = xjbook.1044.desc
+ option = { name = xj_follow_801 hidden_effect = { trigger_event = { id = xjbook.0801 } } }
+ option = { name = xj_follow_1 hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_back_1044 hidden_effect = { trigger_event = { id = xjbook.0850 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0851 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0851.t
+ desc = xjbook.0851.desc
+ option = { name = xj_subject_1045 hidden_effect = { trigger_event = { id = xjbook.1045 } } }
+ option = { name = xj_subject_1049 hidden_effect = { trigger_event = { id = xjbook.1049 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1045 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1045 }
+ title = xjbook.1045.t
+ desc = xjbook.1045.desc
+ option = { name = xj_follow_1043 hidden_effect = { trigger_event = { id = xjbook.1043 } } }
+ option = { name = xj_follow_801 hidden_effect = { trigger_event = { id = xjbook.0801 } } }
+ option = { name = xj_back_1045 hidden_effect = { trigger_event = { id = xjbook.0851 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1049 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1049 }
+ title = xjbook.1049.t
+ desc = xjbook.1049.desc
+ option = { name = xj_follow_1057 hidden_effect = { trigger_event = { id = xjbook.1057 } } }
+ option = { name = xj_follow_501 hidden_effect = { trigger_event = { id = xjbook.0501 } } }
+ option = { name = xj_back_1049 hidden_effect = { trigger_event = { id = xjbook.0851 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0860 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0860.t
+ desc = xjbook.0860.desc
+ option = { name = xj_subject_1064 hidden_effect = { trigger_event = { id = xjbook.1064 } } }
+ option = { name = xj_subject_1065 hidden_effect = { trigger_event = { id = xjbook.1065 } } }
+ option = { name = xj_subject_1068 hidden_effect = { trigger_event = { id = xjbook.1068 } } }
+ option = { name = xj_subject_1069 hidden_effect = { trigger_event = { id = xjbook.1069 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0861 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1064 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1064 }
+ title = xjbook.1064.t
+ desc = xjbook.1064.desc
+ option = { name = xj_follow_1065 hidden_effect = { trigger_event = { id = xjbook.1065 } } }
+ option = { name = xj_follow_1068 hidden_effect = { trigger_event = { id = xjbook.1068 } } }
+ option = { name = xj_back_1064 hidden_effect = { trigger_event = { id = xjbook.0860 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1065 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1065 }
+ title = xjbook.1065.t
+ desc = xjbook.1065.desc
+ option = { name = xj_follow_1064 hidden_effect = { trigger_event = { id = xjbook.1064 } } }
+ option = { name = xj_follow_1068 hidden_effect = { trigger_event = { id = xjbook.1068 } } }
+ option = { name = xj_back_1065 hidden_effect = { trigger_event = { id = xjbook.0860 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1068 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1068 }
+ title = xjbook.1068.t
+ desc = xjbook.1068.desc
+ option = { name = xj_follow_1069 hidden_effect = { trigger_event = { id = xjbook.1069 } } }
+ option = { name = xj_follow_1064 hidden_effect = { trigger_event = { id = xjbook.1064 } } }
+ option = { name = xj_back_1068 hidden_effect = { trigger_event = { id = xjbook.0860 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1069 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1069 }
+ title = xjbook.1069.t
+ desc = xjbook.1069.desc
+ option = { name = xj_follow_1019 hidden_effect = { trigger_event = { id = xjbook.1019 } } }
+ option = { name = xj_follow_1077 hidden_effect = { trigger_event = { id = xjbook.1077 } } }
+ option = { name = xj_back_1069 hidden_effect = { trigger_event = { id = xjbook.0860 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0861 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0861.t
+ desc = xjbook.0861.desc
+ option = { name = xj_subject_1072 hidden_effect = { trigger_event = { id = xjbook.1072 } } }
+ option = { name = xj_subject_1073 hidden_effect = { trigger_event = { id = xjbook.1073 } } }
+ option = { name = xj_subject_1076 hidden_effect = { trigger_event = { id = xjbook.1076 } } }
+ option = { name = xj_subject_1077 hidden_effect = { trigger_event = { id = xjbook.1077 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0862 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1072 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1072 }
+ title = xjbook.1072.t
+ desc = xjbook.1072.desc
+ option = { name = xj_follow_1073 hidden_effect = { trigger_event = { id = xjbook.1073 } } }
+ option = { name = xj_follow_1049 hidden_effect = { trigger_event = { id = xjbook.1049 } } }
+ option = { name = xj_back_1072 hidden_effect = { trigger_event = { id = xjbook.0861 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1073 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1073 }
+ title = xjbook.1073.t
+ desc = xjbook.1073.desc
+ option = { name = xj_follow_1072 hidden_effect = { trigger_event = { id = xjbook.1072 } } }
+ option = { name = xj_follow_601 hidden_effect = { trigger_event = { id = xjbook.0601 } } }
+ option = { name = xj_back_1073 hidden_effect = { trigger_event = { id = xjbook.0861 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1076 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1076 }
+ title = xjbook.1076.t
+ desc = xjbook.1076.desc
+ option = { name = xj_follow_1077 hidden_effect = { trigger_event = { id = xjbook.1077 } } }
+ option = { name = xj_follow_1049 hidden_effect = { trigger_event = { id = xjbook.1049 } } }
+ option = { name = xj_back_1076 hidden_effect = { trigger_event = { id = xjbook.0861 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1077 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1077 }
+ title = xjbook.1077.t
+ desc = xjbook.1077.desc
+ option = { name = xj_follow_1076 hidden_effect = { trigger_event = { id = xjbook.1076 } } }
+ option = { name = xj_follow_1069 hidden_effect = { trigger_event = { id = xjbook.1069 } } }
+ option = { name = xj_back_1077 hidden_effect = { trigger_event = { id = xjbook.0861 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0862 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0862.t
+ desc = xjbook.0862.desc
+ option = { name = xj_subject_1100 hidden_effect = { trigger_event = { id = xjbook.1100 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1100 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1100 }
+ title = xjbook.1100.t
+ desc = xjbook.1100.desc
+ option = { name = xj_follow_1072 hidden_effect = { trigger_event = { id = xjbook.1072 } } }
+ option = { name = xj_follow_1076 hidden_effect = { trigger_event = { id = xjbook.1076 } } }
+ option = { name = xj_back_1100 hidden_effect = { trigger_event = { id = xjbook.0862 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0870 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0870.t
+ desc = xjbook.0870.desc
+ option = { name = xj_subject_1002 hidden_effect = { trigger_event = { id = xjbook.1002 } } }
+ option = { name = xj_subject_1005 hidden_effect = { trigger_event = { id = xjbook.1005 } } }
+ option = { name = xj_subject_1307 hidden_effect = { trigger_event = { id = xjbook.1307 } } }
+ option = { name = xj_subject_1007 hidden_effect = { trigger_event = { id = xjbook.1007 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0871 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1002 }
+ title = xjbook.1002.t
+ desc = xjbook.1002.desc
+ option = { name = xj_follow_1007 hidden_effect = { trigger_event = { id = xjbook.1007 } } }
+ option = { name = xj_follow_1049 hidden_effect = { trigger_event = { id = xjbook.1049 } } }
+ option = { name = xj_back_1002 hidden_effect = { trigger_event = { id = xjbook.0870 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1005 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1005 }
+ title = xjbook.1005.t
+ desc = xjbook.1005.desc
+ option = { name = xj_follow_1307 hidden_effect = { trigger_event = { id = xjbook.1307 } } }
+ option = { name = xj_follow_1043 hidden_effect = { trigger_event = { id = xjbook.1043 } } }
+ option = { name = xj_back_1005 hidden_effect = { trigger_event = { id = xjbook.0870 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1307 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1307 }
+ title = xjbook.1307.t
+ desc = xjbook.1307.desc
+ option = { name = xj_follow_1005 hidden_effect = { trigger_event = { id = xjbook.1005 } } }
+ option = { name = xj_follow_2 hidden_effect = { trigger_event = { id = xjbook.0002 } } }
+ option = { name = xj_back_1307 hidden_effect = { trigger_event = { id = xjbook.0870 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1007 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1007 }
+ title = xjbook.1007.t
+ desc = xjbook.1007.desc
+ option = { name = xj_follow_1002 hidden_effect = { trigger_event = { id = xjbook.1002 } } }
+ option = { name = xj_follow_1049 hidden_effect = { trigger_event = { id = xjbook.1049 } } }
+ option = { name = xj_back_1007 hidden_effect = { trigger_event = { id = xjbook.0870 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0871 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0871.t
+ desc = xjbook.0871.desc
+ option = { name = xj_subject_1088 hidden_effect = { trigger_event = { id = xjbook.1088 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9902 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1088 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1088 }
+ title = xjbook.1088.t
+ desc = xjbook.1088.desc
+ option = { name = xj_follow_901 hidden_effect = { trigger_event = { id = xjbook.0901 } } }
+ option = { name = xj_follow_2 hidden_effect = { trigger_event = { id = xjbook.0002 } } }
+ option = { name = xj_back_1088 hidden_effect = { trigger_event = { id = xjbook.0871 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0880 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0880.t
+ desc = xjbook.0880.desc
+ option = { name = xj_subject_1501 hidden_effect = { trigger_event = { id = xjbook.1501 } } }
+ option = { name = xj_subject_1201 hidden_effect = { trigger_event = { id = xjbook.1201 } } }
+ option = { name = xj_subject_1205 hidden_effect = { trigger_event = { id = xjbook.1205 } } }
+ option = { name = xj_subject_1202 hidden_effect = { trigger_event = { id = xjbook.1202 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0881 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9903 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1501 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1501 }
+ title = xjbook.1501.t
+ desc = xjbook.1501.desc
+ option = { name = xj_read_verse hidden_effect = { trigger_event = { id = xjbook.7124 } } }
+ option = { name = xj_follow_1203 hidden_effect = { trigger_event = { id = xjbook.1203 } } }
+ option = { name = xj_follow_1201 hidden_effect = { trigger_event = { id = xjbook.1201 } } }
+ option = { name = xj_back_1501 hidden_effect = { trigger_event = { id = xjbook.0880 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1201 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1201 }
+ title = xjbook.1201.t
+ desc = xjbook.1201.desc
+ option = { name = xj_follow_401 hidden_effect = { trigger_event = { id = xjbook.0401 } } }
+ option = { name = xj_follow_1205 hidden_effect = { trigger_event = { id = xjbook.1205 } } }
+ option = { name = xj_back_1201 hidden_effect = { trigger_event = { id = xjbook.0880 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1205 = {
+ type = character_event
+ theme = learning
+ left_portrait = { character = character:xj_1205 }
+ override_background = { reference = xj_v_1205 }
+ title = xjbook.1205.t
+ desc = xjbook.1205.desc
+ option = { name = xj_follow_1201 hidden_effect = { trigger_event = { id = xjbook.1201 } } }
+ option = { name = xj_follow_1057 hidden_effect = { trigger_event = { id = xjbook.1057 } } }
+ option = { name = xj_back_1205 hidden_effect = { trigger_event = { id = xjbook.0880 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1202 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1202 }
+ title = xjbook.1202.t
+ desc = xjbook.1202.desc
+ option = { name = xj_follow_1043 hidden_effect = { trigger_event = { id = xjbook.1043 } } }
+ option = { name = xj_follow_1204 hidden_effect = { trigger_event = { id = xjbook.1204 } } }
+ option = { name = xj_back_1202 hidden_effect = { trigger_event = { id = xjbook.0880 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0881 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0881.t
+ desc = xjbook.0881.desc
+ option = { name = xj_subject_1203 hidden_effect = { trigger_event = { id = xjbook.1203 } } }
+ option = { name = xj_subject_1204 hidden_effect = { trigger_event = { id = xjbook.1204 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9903 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1203 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1203 }
+ title = xjbook.1203.t
+ desc = xjbook.1203.desc
+ option = { name = xj_follow_1076 hidden_effect = { trigger_event = { id = xjbook.1076 } } }
+ option = { name = xj_follow_1201 hidden_effect = { trigger_event = { id = xjbook.1201 } } }
+ option = { name = xj_back_1203 hidden_effect = { trigger_event = { id = xjbook.0881 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1204 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1204 }
+ title = xjbook.1204.t
+ desc = xjbook.1204.desc
+ option = { name = xj_follow_1202 hidden_effect = { trigger_event = { id = xjbook.1202 } } }
+ option = { name = xj_follow_1203 hidden_effect = { trigger_event = { id = xjbook.1203 } } }
+ option = { name = xj_back_1204 hidden_effect = { trigger_event = { id = xjbook.0881 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0890 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0890.t
+ desc = xjbook.0890.desc
+ option = { name = xj_subject_1097 hidden_effect = { trigger_event = { id = xjbook.1097 } } }
+ option = { name = xj_subject_1507 hidden_effect = { trigger_event = { id = xjbook.1507 } } }
+ option = { name = xj_subject_1504 hidden_effect = { trigger_event = { id = xjbook.1504 } } }
+ option = { name = xj_subject_1108 hidden_effect = { trigger_event = { id = xjbook.1108 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0891 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9903 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1097 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1097 }
+ title = xjbook.1097.t
+ desc = xjbook.1097.desc
+ option = { name = xj_follow_1507 hidden_effect = { trigger_event = { id = xjbook.1507 } } }
+ option = { name = xj_follow_1049 hidden_effect = { trigger_event = { id = xjbook.1049 } } }
+ option = { name = xj_back_1097 hidden_effect = { trigger_event = { id = xjbook.0890 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1507 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1507 }
+ title = xjbook.1507.t
+ desc = xjbook.1507.desc
+ option = { name = xj_follow_1097 hidden_effect = { trigger_event = { id = xjbook.1097 } } }
+ option = { name = xj_follow_1045 hidden_effect = { trigger_event = { id = xjbook.1045 } } }
+ option = { name = xj_back_1507 hidden_effect = { trigger_event = { id = xjbook.0890 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1504 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1504 }
+ title = xjbook.1504.t
+ desc = xjbook.1504.desc
+ option = { name = xj_follow_1108 hidden_effect = { trigger_event = { id = xjbook.1108 } } }
+ option = { name = xj_follow_1057 hidden_effect = { trigger_event = { id = xjbook.1057 } } }
+ option = { name = xj_back_1504 hidden_effect = { trigger_event = { id = xjbook.0890 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1108 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1108 }
+ title = xjbook.1108.t
+ desc = xjbook.1108.desc
+ option = { name = xj_follow_1056 hidden_effect = { trigger_event = { id = xjbook.1056 } } }
+ option = { name = xj_follow_1061 hidden_effect = { trigger_event = { id = xjbook.1061 } } }
+ option = { name = xj_back_1108 hidden_effect = { trigger_event = { id = xjbook.0890 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0891 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0891.t
+ desc = xjbook.0891.desc
+ option = { name = xj_subject_1103 hidden_effect = { trigger_event = { id = xjbook.1103 } } }
+ option = { name = xj_subject_1104 hidden_effect = { trigger_event = { id = xjbook.1104 } } }
+ option = { name = xj_subject_1502 hidden_effect = { trigger_event = { id = xjbook.1502 } } }
+ option = { name = xj_subject_1503 hidden_effect = { trigger_event = { id = xjbook.1503 } } }
+ option = { name = xj_read_next hidden_effect = { trigger_event = { id = xjbook.0892 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9903 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1103 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1103 }
+ title = xjbook.1103.t
+ desc = xjbook.1103.desc
+ option = { name = xj_follow_1104 hidden_effect = { trigger_event = { id = xjbook.1104 } } }
+ option = { name = xj_follow_1502 hidden_effect = { trigger_event = { id = xjbook.1502 } } }
+ option = { name = xj_back_1103 hidden_effect = { trigger_event = { id = xjbook.0891 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1104 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1104 }
+ title = xjbook.1104.t
+ desc = xjbook.1104.desc
+ option = { name = xj_follow_1103 hidden_effect = { trigger_event = { id = xjbook.1103 } } }
+ option = { name = xj_follow_1502 hidden_effect = { trigger_event = { id = xjbook.1502 } } }
+ option = { name = xj_back_1104 hidden_effect = { trigger_event = { id = xjbook.0891 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1502 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1502 }
+ title = xjbook.1502.t
+ desc = xjbook.1502.desc
+ option = { name = xj_follow_1104 hidden_effect = { trigger_event = { id = xjbook.1104 } } }
+ option = { name = xj_follow_1005 hidden_effect = { trigger_event = { id = xjbook.1005 } } }
+ option = { name = xj_back_1502 hidden_effect = { trigger_event = { id = xjbook.0891 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1503 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1503 }
+ title = xjbook.1503.t
+ desc = xjbook.1503.desc
+ option = { name = xj_follow_1504 hidden_effect = { trigger_event = { id = xjbook.1504 } } }
+ option = { name = xj_follow_1058 hidden_effect = { trigger_event = { id = xjbook.1058 } } }
+ option = { name = xj_back_1503 hidden_effect = { trigger_event = { id = xjbook.0891 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0892 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0892.t
+ desc = xjbook.0892.desc
+ option = { name = xj_subject_1112 hidden_effect = { trigger_event = { id = xjbook.1112 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9903 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1112 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1112 }
+ title = xjbook.1112.t
+ desc = xjbook.1112.desc
+ option = { name = xj_follow_1307 hidden_effect = { trigger_event = { id = xjbook.1307 } } }
+ option = { name = xj_follow_1100 hidden_effect = { trigger_event = { id = xjbook.1100 } } }
+ option = { name = xj_back_1112 hidden_effect = { trigger_event = { id = xjbook.0892 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.0900 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.0900.t
+ desc = xjbook.0900.desc
+ option = { name = xj_subject_1510 hidden_effect = { trigger_event = { id = xjbook.1510 } } }
+ option = { name = xj_subject_1511 hidden_effect = { trigger_event = { id = xjbook.1511 } } }
+ option = { name = xj_subject_1512 hidden_effect = { trigger_event = { id = xjbook.1512 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9903 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1510 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1510 }
+ title = xjbook.1510.t
+ desc = xjbook.1510.desc
+ option = { name = xj_follow_1072 hidden_effect = { trigger_event = { id = xjbook.1072 } } }
+ option = { name = xj_follow_5 hidden_effect = { trigger_event = { id = xjbook.0005 } } }
+ option = { name = xj_back_1510 hidden_effect = { trigger_event = { id = xjbook.0900 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1511 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1511 }
+ title = xjbook.1511.t
+ desc = xjbook.1511.desc
+ option = { name = xj_follow_1076 hidden_effect = { trigger_event = { id = xjbook.1076 } } }
+ option = { name = xj_follow_1512 hidden_effect = { trigger_event = { id = xjbook.1512 } } }
+ option = { name = xj_back_1511 hidden_effect = { trigger_event = { id = xjbook.0900 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.1512 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1512 }
+ title = xjbook.1512.t
+ desc = xjbook.1512.desc
+ option = { name = xj_follow_1511 hidden_effect = { trigger_event = { id = xjbook.1511 } } }
+ option = { name = xj_follow_1501 hidden_effect = { trigger_event = { id = xjbook.1501 } } }
+ option = { name = xj_back_1512 hidden_effect = { trigger_event = { id = xjbook.0900 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7000 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7000.t
+ desc = xjbook.7000.desc
+ option = { name = xj_verse_01_button hidden_effect = { trigger_event = { id = xjbook.7101 } } }
+ option = { name = xj_verse_02_button hidden_effect = { trigger_event = { id = xjbook.7102 } } }
+ option = { name = xj_verse_03_button hidden_effect = { trigger_event = { id = xjbook.7103 } } }
+ option = { name = xj_verse_04_button hidden_effect = { trigger_event = { id = xjbook.7104 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_verse_next hidden_effect = { trigger_event = { id = xjbook.7001 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7001.t
+ desc = xjbook.7001.desc
+ option = { name = xj_verse_05_button hidden_effect = { trigger_event = { id = xjbook.7105 } } }
+ option = { name = xj_verse_06_button hidden_effect = { trigger_event = { id = xjbook.7106 } } }
+ option = { name = xj_verse_07_button hidden_effect = { trigger_event = { id = xjbook.7107 } } }
+ option = { name = xj_verse_08_button hidden_effect = { trigger_event = { id = xjbook.7108 } } }
+ option = { name = xj_verse_prev hidden_effect = { trigger_event = { id = xjbook.7000 } } }
+ option = { name = xj_verse_next hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7002.t
+ desc = xjbook.7002.desc
+ option = { name = xj_verse_09_button hidden_effect = { trigger_event = { id = xjbook.7109 } } }
+ option = { name = xj_verse_10_button hidden_effect = { trigger_event = { id = xjbook.7110 } } }
+ option = { name = xj_verse_11_button hidden_effect = { trigger_event = { id = xjbook.7111 } } }
+ option = { name = xj_verse_12_button hidden_effect = { trigger_event = { id = xjbook.7112 } } }
+ option = { name = xj_verse_prev hidden_effect = { trigger_event = { id = xjbook.7001 } } }
+ option = { name = xj_verse_next hidden_effect = { trigger_event = { id = xjbook.7003 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7003.t
+ desc = xjbook.7003.desc
+ option = { name = xj_verse_13_button hidden_effect = { trigger_event = { id = xjbook.7113 } } }
+ option = { name = xj_verse_14_button hidden_effect = { trigger_event = { id = xjbook.7114 } } }
+ option = { name = xj_verse_15_button hidden_effect = { trigger_event = { id = xjbook.7115 } } }
+ option = { name = xj_verse_16_button hidden_effect = { trigger_event = { id = xjbook.7116 } } }
+ option = { name = xj_verse_prev hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xj_verse_next hidden_effect = { trigger_event = { id = xjbook.7004 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7004.t
+ desc = xjbook.7004.desc
+ option = { name = xj_verse_17_button hidden_effect = { trigger_event = { id = xjbook.7117 } } }
+ option = { name = xj_verse_18_button hidden_effect = { trigger_event = { id = xjbook.7118 } } }
+ option = { name = xj_verse_19_button hidden_effect = { trigger_event = { id = xjbook.7119 } } }
+ option = { name = xj_verse_20_button hidden_effect = { trigger_event = { id = xjbook.7120 } } }
+ option = { name = xj_verse_prev hidden_effect = { trigger_event = { id = xjbook.7003 } } }
+ option = { name = xj_verse_next hidden_effect = { trigger_event = { id = xjbook.7005 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7005 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7005.t
+ desc = xjbook.7005.desc
+ option = { name = xj_verse_21_button hidden_effect = { trigger_event = { id = xjbook.7121 } } }
+ option = { name = xj_verse_22_button hidden_effect = { trigger_event = { id = xjbook.7122 } } }
+ option = { name = xj_verse_23_button hidden_effect = { trigger_event = { id = xjbook.7123 } } }
+ option = { name = xj_verse_24_button hidden_effect = { trigger_event = { id = xjbook.7124 } } }
+ option = { name = xj_verse_prev hidden_effect = { trigger_event = { id = xjbook.7004 } } }
+ option = { name = xj_read_home hidden_effect = { trigger_event = { id = xjbook.9901 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7101 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7101.t
+ desc = xjbook.7101.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7000 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7102 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_3 }
+ title = xjbook.7102.t
+ desc = xjbook.7102.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.0003 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7000 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7103 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_6 }
+ title = xjbook.7103.t
+ desc = xjbook.7103.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.0006 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7000 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7104 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_2 }
+ title = xjbook.7104.t
+ desc = xjbook.7104.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.0002 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7000 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7105 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1 }
+ title = xjbook.7105.t
+ desc = xjbook.7105.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.0001 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7001 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7106 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_5 }
+ title = xjbook.7106.t
+ desc = xjbook.7106.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.0005 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7001 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7107 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_xuan }
+ title = xjbook.7107.t
+ desc = xjbook.7107.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.0004 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7001 } } }
+ option = { name = xjj_link_feng trigger_event = { id = xjj.0009 } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7108 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_ling }
+ title = xjbook.7108.t
+ desc = xjbook.7108.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7001 } } }
+ option = { name = xjj_link_ling trigger_event = { id = xjj.0011 } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7209 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_feng }
+ title = xjbook.7209.t
+ desc = xjbook.7209.desc
+ option = { name = xj_verse_after hidden_effect = { trigger_event = { id = xjbook.7309 } } }
+ option = { name = xj_verse_one hidden_effect = { trigger_event = { id = xjbook.7109 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7309 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_feng }
+ title = xjbook.7309.t
+ desc = xjbook.7309.desc
+ option = { name = xj_verse_before hidden_effect = { trigger_event = { id = xjbook.7209 } } }
+ option = { name = xj_verse_one hidden_effect = { trigger_event = { id = xjbook.7109 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7109 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_feng }
+ title = xjbook.7109.t
+ desc = xjbook.7109.desc
+ option = { name = xj_verse_two hidden_effect = { trigger_event = { id = xjbook.7209 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xjj_link_feng trigger_event = { id = xjj.0009 } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7110 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7110.t
+ desc = xjbook.7110.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7111 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7111.t
+ desc = xjbook.7111.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7112 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7112.t
+ desc = xjbook.7112.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7002 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7113 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7113.t
+ desc = xjbook.7113.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7003 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7114 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7114.t
+ desc = xjbook.7114.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7003 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7115 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7115.t
+ desc = xjbook.7115.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7003 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7116 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7116.t
+ desc = xjbook.7116.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7003 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7117 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7117.t
+ desc = xjbook.7117.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7004 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7118 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7118.t
+ desc = xjbook.7118.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7004 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7119 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7119.t
+ desc = xjbook.7119.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7004 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7120 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_501 }
+ title = xjbook.7120.t
+ desc = xjbook.7120.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.0501 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7004 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7121 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjbook.7121.t
+ desc = xjbook.7121.desc
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7005 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7122 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1061 }
+ title = xjbook.7122.t
+ desc = xjbook.7122.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.1061 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7005 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7123 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1057 }
+ title = xjbook.7123.t
+ desc = xjbook.7123.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.1057 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7005 } } }
+ option = { name = xj_read_end }
+}
+
+xjbook.7124 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1501 }
+ title = xjbook.7124.t
+ desc = xjbook.7124.desc
+ option = { name = xj_verse_bio hidden_effect = { trigger_event = { id = xjbook.1501 } } }
+ option = { name = xj_verse_return hidden_effect = { trigger_event = { id = xjbook.7005 } } }
+ option = { name = xj_read_end }
+}
+xjbook.1701 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1701.t
+ desc = xjbook.1701.desc
+ option = { name = xj_follow_1704 hidden_effect = { trigger_event = { id = xjbook.1704 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1704 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1704.t
+ desc = xjbook.1704.desc
+ option = { name = xj_follow_1701 hidden_effect = { trigger_event = { id = xjbook.1701 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1855 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1855.t
+ desc = xjbook.1855.desc
+ option = { name = xj_follow_1856 hidden_effect = { trigger_event = { id = xjbook.1856 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1856 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1856.t
+ desc = xjbook.1856.desc
+ option = { name = xj_follow_1857 hidden_effect = { trigger_event = { id = xjbook.1857 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1857 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1857.t
+ desc = xjbook.1857.desc
+ option = { name = xj_follow_1803 hidden_effect = { trigger_event = { id = xjbook.1803 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1803 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1803.t
+ desc = xjbook.1803.desc
+ option = { name = xj_follow_1809 hidden_effect = { trigger_event = { id = xjbook.1809 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1809 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1809.t
+ desc = xjbook.1809.desc
+ option = { name = xj_follow_1811 hidden_effect = { trigger_event = { id = xjbook.1811 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1811 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1811.t
+ desc = xjbook.1811.desc
+ option = { name = xj_follow_1816 hidden_effect = { trigger_event = { id = xjbook.1816 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1816 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1816.t
+ desc = xjbook.1816.desc
+ option = { name = xj_follow_1832 hidden_effect = { trigger_event = { id = xjbook.1832 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1832 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1832.t
+ desc = xjbook.1832.desc
+ option = { name = xj_follow_1847 hidden_effect = { trigger_event = { id = xjbook.1847 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1847 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1847.t
+ desc = xjbook.1847.desc
+ option = { name = xj_follow_1848 hidden_effect = { trigger_event = { id = xjbook.1848 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1848 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1848.t
+ desc = xjbook.1848.desc
+ option = { name = xj_follow_1851 hidden_effect = { trigger_event = { id = xjbook.1851 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1851 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1851.t
+ desc = xjbook.1851.desc
+ option = { name = xj_follow_1852 hidden_effect = { trigger_event = { id = xjbook.1852 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1852 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1852.t
+ desc = xjbook.1852.desc
+ option = { name = xj_follow_1853 hidden_effect = { trigger_event = { id = xjbook.1853 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1853 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1853.t
+ desc = xjbook.1853.desc
+ option = { name = xj_follow_1854 hidden_effect = { trigger_event = { id = xjbook.1854 } } }
+ option = { name = xj_shu_back }
+}
+xjbook.1854 = {
+ type = character_event
+ theme = learning
+ title = xjbook.1854.t
+ desc = xjbook.1854.desc
+ option = { name = xj_follow_1855 hidden_effect = { trigger_event = { id = xjbook.1855 } } }
+ option = { name = xj_shu_back }
+}

@@ -1,0 +1,533 @@
+﻿namespace = xjl
+
+xjl.0901 = {
+ type = character_event hidden = yes immediate = { scope:xjl_war ?= { if = { limit = { exists = primary_attacker exists = primary_defender has_variable = xjl_net xj_forbidden_war = no } if = { limit = { has_variable = xjl_watch } remove_variable = xjl_watch }
+ xjl_judge = yes } } }
+}
+
+
+xjl.0902 = {
+ type = character_event
+ title = xjl_t902
+ desc = xjl_d902
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = { if = { limit = { exists = scope:xjl_war } set_variable = { name = xjl_share value = scope:xjl_war.var:xjl_net  } if = { limit = { scope:xjl_war.primary_attacker = this } set_variable = { name = xjl_base value = scope:xjl_war.attacker_war_score  } set_variable = { name = xjl_sum value = scope:xjl_war.xjl_combined  }  }
+ else = { change_variable = { name = xjl_share multiply = -1 } set_variable = { name = xjl_base value = scope:xjl_war.defender_war_score  } set_variable = { name = xjl_sum value = scope:xjl_war.xjl_def_total  }  }
+  }
+  }
+ option = {
+  name = xjl_warclosea
+  trigger = { has_variable = xjl_base var:xjl_sum >= 100 xjl_lead_a = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xjl_warclosea_tip
+  hidden_effect = { xjl_close_a = yes }
+ }
+ option = {
+  name = xjl_warclosed
+  trigger = { has_variable = xjl_base var:xjl_sum >= 100 xjl_lead_d = yes }
+  ai_chance = { base = 10 }
+  custom_tooltip = xjl_warclosed_tip
+  hidden_effect = { xjl_close_d = yes }
+ }
+ option = {
+  name = xjl_warstill
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0041 = {
+ type = character_event
+ window = xjd_duel_scroll
+ title = xjl_t41
+ desc = xjl_d41
+ theme = learning
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ option = {
+  name = xjl_do_open
+  trigger = { xjl_open = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { if = { limit = { xjl_open = yes } set_variable = { name = xj_stance value = 31  } xj_duel_turn = yes }
+  else = { trigger_event = { id = xjfight.0001 }  }
+   }
+ }
+ option = {
+  name = xjl_do_break
+  trigger = { xjl_break = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { if = { limit = { xjl_break = yes } set_variable = { name = xj_stance value = 32  } xj_duel_turn = yes }
+  else = { trigger_event = { id = xjfight.0001 }  }
+   }
+ }
+ option = {
+  name = xjl_do_link
+  trigger = { xjl_link = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { if = { limit = { xjl_link = yes } set_variable = { name = xj_stance value = 33  } xj_duel_turn = yes }
+  else = { trigger_event = { id = xjfight.0001 }  }
+   }
+ }
+ option = {
+  name = xjl_do_quit
+  trigger = { xjl_quit = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { if = { limit = { xjl_quit = yes } set_variable = { name = xj_stance value = 34  } xj_duel_turn = yes }
+  else = { trigger_event = { id = xjfight.0001 }  }
+   }
+ }
+ option = {
+  name = xjl_return_duel
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjfight.0001 }  }
+ }
+}
+
+
+xjl.0042 = {
+ type = character_event
+ title = xjl_t42
+ desc = xjl_d42
+ theme = learning
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ option = {
+  name = xjl_back1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0001 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0024 = {
+ type = character_event
+ title = xjl_t24
+ desc = xjl_d24
+ theme = learning
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ option = {
+  name = xjl_back1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0001 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0020 = {
+ type = character_event
+ title = xjl_t20
+ desc = xjl_d20
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjl_gosite0
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_baijiang = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_gosite1
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_newch = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_gosite2
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_feitang = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_gosite3
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_newby = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_next0
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0021 }  }
+ }
+ option = {
+  name = xjl_back1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0001 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0021 = {
+ type = character_event
+ title = xjl_t21
+ desc = xjl_d21
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjl_gosite4
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_newdb = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_gosite5
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_yuehu = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_gosite6
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_qingsui = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_gosite7
+  ai_chance = { base = 10 }
+  hidden_effect = { title:c_xj_qingpeak = { save_scope_as = xjl_site } xjl_host = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_next1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0020 }  }
+ }
+ option = {
+  name = xjl_back1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0001 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0022 = {
+ type = character_event
+ title = xjl_t22
+ desc = xjl_d22
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjl_natural
+  trigger = { xjl_native = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_native = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_lease
+  trigger = { xjl_rent = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_rent = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_take
+  trigger = { xjl_contest = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_challenge = yes }
+ }
+ option = {
+  name = xjl_draw
+  trigger = { xjl_our_site = yes xjl_finishable = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_draw = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_grains
+  trigger = { xjl_ready_spring = yes xjl_our_site = yes xjl_mobile = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_gather = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_cut
+  trigger = { xjl_ready_spring = yes xjl_our_site = yes xjl_caretaker = yes var:xj_merits >= 1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_overdraw = yes trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_law
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0023 }  }
+ }
+ option = {
+  name = xjl_back20
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0020 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0023 = {
+ type = character_event
+ title = xjl_t23
+ desc = xjl_d23
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjl_back22
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0022 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0031 = {
+ type = character_event
+ title = xjl_t31
+ desc = xjl_d31
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjl_write
+  trigger = { xjl_author = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_record = yes trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_make_copy
+  trigger = { xjl_scribe = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_copy = yes trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_supply
+  trigger = { xjl_feed = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_deposit = yes trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_appoint
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0032 }  }
+ }
+ option = {
+  name = xjl_seal
+  trigger = { xjl_protected = no xjl_mobile = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { house = { set_variable = { name = xjl_reserved value = 1  }  } trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_release
+  trigger = { xjl_protected = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { house = { if = { limit = { has_variable = xjl_reserved } remove_variable = xjl_reserved }
+   } trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_back1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0001 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0032 = {
+ type = character_event
+ title = xjl_t32
+ desc = xjl_d32
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ immediate = { ordered_child = { limit = { xjl_junior = yes } order_by = age position = 0 check_range_bounds = no save_scope_as = xjl_son0 }
+ ordered_child = { limit = { xjl_junior = yes } order_by = age position = 1 check_range_bounds = no save_scope_as = xjl_son1 }
+ ordered_child = { limit = { xjl_junior = yes } order_by = age position = 2 check_range_bounds = no save_scope_as = xjl_son2 }
+ ordered_child = { limit = { xjl_junior = yes } order_by = age position = 3 check_range_bounds = no save_scope_as = xjl_son3 }
+  }
+ option = {
+  name = xjl_son0
+  trigger = { exists = scope:xjl_son0 }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_son0 = { save_scope_as = xjl_heir } trigger_event = { id = xjl.0033 }  }
+ }
+ option = {
+  name = xjl_son1
+  trigger = { exists = scope:xjl_son1 }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_son1 = { save_scope_as = xjl_heir } trigger_event = { id = xjl.0033 }  }
+ }
+ option = {
+  name = xjl_son2
+  trigger = { exists = scope:xjl_son2 }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_son2 = { save_scope_as = xjl_heir } trigger_event = { id = xjl.0033 }  }
+ }
+ option = {
+  name = xjl_son3
+  trigger = { exists = scope:xjl_son3 }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_son3 = { save_scope_as = xjl_heir } trigger_event = { id = xjl.0033 }  }
+ }
+ option = {
+  name = xjl_back31
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0033 = {
+ type = character_event
+ title = xjl_t33
+ desc = xjl_d33
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjl_heir }
+ option = {
+  name = xjl_teach
+  trigger = { xjl_canpick = yes scope:xjl_heir = { xjl_scribe = yes } }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_give_book = yes trigger_event = { id = xjl.0033 }  }
+ }
+ option = {
+  name = xjl_pour
+  trigger = { xjl_canpick = yes scope:xjl_heir = { xjl_finishable = yes } }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_give_spring = yes trigger_event = { id = xjl.0033 }  }
+ }
+ option = {
+  name = xjl_promise
+  trigger = { xjl_allows = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xjl_vow = yes trigger_event = { id = xjl.0033 }  }
+ }
+ option = {
+  name = xjl_back31
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0001 = {
+ type = character_event
+ title = xjl_t1
+ desc = xjl_d1
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = { xj_init = yes }
+ option = {
+  name = xjl_to20
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0020 }  }
+ }
+ option = {
+  name = xjl_to31
+  trigger = { exists = house }
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0031 }  }
+ }
+ option = {
+  name = xjl_to42
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0042 }  }
+ }
+ option = {
+  name = xjl_to43
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0043 }  }
+ }
+ option = {
+  name = xjl_to230
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsy.0230 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+
+
+xjl.0043 = {
+ type = character_event
+ title = xjl_t43
+ desc = xjl_d43
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  ordered_character_war = { limit = { has_variable = xjl_net OR = { primary_attacker = prev primary_defender = prev } } order_by = xjl_combined position = 0 check_range_bounds = no save_scope_as = xjl_army0 }
+  scope:xjl_army0 ?= { primary_attacker ?= { save_scope_as = xjl_army0a } primary_defender ?= { save_scope_as = xjl_army0d } }
+  ordered_character_war = { limit = { has_variable = xjl_net OR = { primary_attacker = prev primary_defender = prev } } order_by = xjl_combined position = 1 check_range_bounds = no save_scope_as = xjl_army1 }
+  scope:xjl_army1 ?= { primary_attacker ?= { save_scope_as = xjl_army1a } primary_defender ?= { save_scope_as = xjl_army1d } }
+  ordered_character_war = { limit = { has_variable = xjl_net OR = { primary_attacker = prev primary_defender = prev } } order_by = xjl_combined position = 2 check_range_bounds = no save_scope_as = xjl_army2 }
+  scope:xjl_army2 ?= { primary_attacker ?= { save_scope_as = xjl_army2a } primary_defender ?= { save_scope_as = xjl_army2d } }
+  ordered_character_war = { limit = { has_variable = xjl_net OR = { primary_attacker = prev primary_defender = prev } } order_by = xjl_combined position = 3 check_range_bounds = no save_scope_as = xjl_army3 }
+  scope:xjl_army3 ?= { primary_attacker ?= { save_scope_as = xjl_army3a } primary_defender ?= { save_scope_as = xjl_army3d } }
+ }
+ 
+ option = {
+  name = xjl_war0
+  trigger = { scope:xjl_army0 ?= { exists = primary_attacker exists = primary_defender } }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_army0 = { save_scope_as = xjl_war } trigger_event = { id = xjl.0902 }  }
+ }
+ 
+ option = {
+  name = xjl_war1
+  trigger = { scope:xjl_army1 ?= { exists = primary_attacker exists = primary_defender } }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_army1 = { save_scope_as = xjl_war } trigger_event = { id = xjl.0902 }  }
+ }
+ 
+ option = {
+  name = xjl_war2
+  trigger = { scope:xjl_army2 ?= { exists = primary_attacker exists = primary_defender } }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_army2 = { save_scope_as = xjl_war } trigger_event = { id = xjl.0902 }  }
+ }
+ 
+ option = {
+  name = xjl_war3
+  trigger = { scope:xjl_army3 ?= { exists = primary_attacker exists = primary_defender } }
+  ai_chance = { base = 10 }
+  hidden_effect = { scope:xjl_army3 = { save_scope_as = xjl_war } trigger_event = { id = xjl.0902 }  }
+ }
+ 
+ option = {
+  name = xjl_back1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjl.0001 }  }
+ }
+ option = {
+  name = xjl_leave
+  ai_chance = { base = 10 }
+ }
+}
+

@@ -1,0 +1,138 @@
+﻿namespace = xjj
+xjj.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_wan }
+ title = xjj.0001.t
+ desc = xjj.0001.d
+ option = { name = xjj_link_0412 trigger_event = { id = xjbook.0412 } }
+ option = { name = xjj_link_1061 trigger_event = { id = xjbook.1061 } }
+ option = { name = xjj_link_feng trigger_event = { id = xjj.0009 } }
+ option = { name = xj_read_end }
+}
+xjj.0002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0002.t
+ desc = xjj.0002.d
+ option = { name = xjj_link_0002 trigger_event = { id = xjbook.0002 } }
+ option = { name = xjj_link_ling trigger_event = { id = xjj.0011 } }
+ option = { name = xj_read_end }
+}
+xjj.0003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0003.t
+ desc = xjj.0003.d
+ option = { name = xjj_link_qiu trigger_event = { id = xjj.0004 } }
+ option = { name = xjj_link_ye trigger_event = { id = xjj.0005 } }
+ option = { name = xj_read_end }
+}
+xjj.0004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0004.t
+ desc = xjj.0004.d
+ option = { name = xjj_link_fu trigger_event = { id = xjj.0003 } }
+ option = { name = xjj_link_xie trigger_event = { id = xjj.0006 } }
+ option = { name = xj_read_end }
+}
+xjj.0005 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0005.t
+ desc = xjj.0005.d
+ option = { name = xjj_link_xie trigger_event = { id = xjj.0006 } }
+ option = { name = xjj_link_fu trigger_event = { id = xjj.0003 } }
+ option = { name = xj_read_end }
+}
+xjj.0006 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0006.t
+ desc = xjj.0006.d
+ option = { name = xjj_link_ye trigger_event = { id = xjj.0005 } }
+ option = { name = xjj_link_0004 trigger_event = { id = xjbook.0004 } }
+ option = { name = xj_read_end }
+}
+xjj.0007 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0007.t
+ desc = xjj.0007.d
+ option = { name = xjj_link_dong trigger_event = { id = xjj.0008 } }
+ option = { name = xjj_link_tian trigger_event = { id = xjj.0010 } }
+ option = { name = xj_read_end }
+}
+xjj.0008 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0008.t
+ desc = xjj.0008.d
+ option = { name = xjj_link_tian trigger_event = { id = xjj.0010 } }
+ option = { name = xjj_link_er trigger_event = { id = xjj.0007 } }
+ option = { name = xj_read_end }
+}
+xjj.0009 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_feng }
+ title = xjj.0009.t
+ desc = xjj.0009.d
+ option = { name = xjj_link_7109 trigger_event = { id = xjbook.7109 } }
+ option = { name = xjj_link_tian trigger_event = { id = xjj.0010 } }
+ option = { name = xjj_link_ling trigger_event = { id = xjj.0011 } }
+ option = { name = xjj_link_yu trigger_event = { id = xjj.0013 } }
+ option = { name = xj_read_end }
+}
+xjj.0010 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_tian }
+ title = xjj.0010.t
+ desc = xjj.0010.d
+ option = { name = xjj_link_feng trigger_event = { id = xjj.0009 } }
+ option = { name = xjj_link_dong trigger_event = { id = xjj.0008 } }
+ option = { name = xjj_link_0007 trigger_event = { id = xjbook.0007 } }
+ option = { name = xjj_link_0004 trigger_event = { id = xjbook.0004 } }
+ option = { name = xj_read_end }
+}
+xjj.0011 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xjj_ling }
+ title = xjj.0011.t
+ desc = xjj.0011.d
+ option = { name = xjj_link_7108 trigger_event = { id = xjbook.7108 } }
+ option = { name = xjj_link_rou trigger_event = { id = xjj.0002 } }
+ option = { name = xjj_link_lu trigger_event = { id = xjj.0012 } }
+ option = { name = xjj_link_feng trigger_event = { id = xjj.0009 } }
+ option = { name = xj_read_end }
+}
+xjj.0012 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0012.t
+ desc = xjj.0012.d
+ option = { name = xjj_link_ling trigger_event = { id = xjj.0011 } }
+ option = { name = xjj_link_rou trigger_event = { id = xjj.0002 } }
+ option = { name = xj_read_end }
+}
+xjj.0013 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjj.0013.t
+ desc = xjj.0013.d
+ option = { name = xjj_link_feng trigger_event = { id = xjj.0009 } }
+ option = { name = xjj_link_7109 trigger_event = { id = xjbook.7109 } }
+ option = { name = xj_read_end }
+}

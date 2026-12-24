@@ -1,0 +1,253 @@
+﻿namespace = xj_xf
+
+xj_xf.0903 = {
+ type = character_event
+ hidden = yes
+ trigger = { this ?= character:xjj_feng is_alive = yes NOT = { has_global_variable = xjxf_made } }
+ immediate = { xjxf_cast_now = yes }
+}
+xj_xf.0902 = {
+ type = character_event
+ hidden = yes
+ trigger = { this ?= character:xjj_feng is_alive = yes }
+ immediate = { xjxf_born = yes }
+}
+xj_xf.0001 = {
+ type = character_event
+ title = xj_xf.0001.t
+ desc = xj_xf.0001.d
+ theme = learning
+ override_background = { reference = xjj_feng }
+ trigger = { NOT = { has_character_flag = xj8_wait_xj_xf_0001 } xjxf_0001_can = yes }
+ immediate = { add_character_flag = { flag = xj8_wait_xj_xf_0001 years = 2 } }
+ option = { name = xj_xf.0001.a trigger = { xjxf_0001_can = yes gold >= 6 } custom_tooltip = xj_xf.0001.a_tt hidden_effect = { xjxf_0001_a = yes } ai_chance = { base = 86 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0001_can = yes } desc = xj_xf.0001.b }
+   desc = xj_xf.0001.late
+  } } }
+  ai_chance = { base = 14 }
+  if = { limit = { xjxf_0001_can = yes }
+   custom_tooltip = xj_xf.0001.b_tt
+   hidden_effect = { xjxf_0001_b = yes }
+  }
+  else = { custom_tooltip = xj_xf.0001.late_tt }
+ }
+ after = { remove_character_flag = xj8_wait_xj_xf_0001 }
+}
+xj_xf.0002 = {
+ type = character_event
+ title = xj_xf.0002.t
+ desc = xj_xf.0002.d
+ theme = learning
+ override_background = { reference = xjj_feng }
+ trigger = { NOT = { has_character_flag = xj8_wait_xj_xf_0002 } xjxf_0002_can = yes }
+ immediate = { add_character_flag = { flag = xj8_wait_xj_xf_0002 years = 2 } }
+ option = { name = xj_xf.0002.a trigger = { xjxf_0002_can = yes var:xj_rice >= 6 } custom_tooltip = xj_xf.0002.a_tt hidden_effect = { xjxf_0002_a = yes } ai_chance = { base = 92 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0002_can = yes } desc = xj_xf.0002.b }
+   desc = xj_xf.0002.late
+  } } }
+  ai_chance = { base = 8 }
+  if = { limit = { xjxf_0002_can = yes }
+   custom_tooltip = xj_xf.0002.b_tt
+   hidden_effect = { xjxf_0002_b = yes }
+  }
+  else = { custom_tooltip = xj_xf.0002.late_tt }
+ }
+ after = { remove_character_flag = xj8_wait_xj_xf_0002 }
+}
+xj_xf.0003 = {
+ type = character_event
+ title = xj_xf.0003.t
+ desc = xj_xf.0003.d
+ theme = learning
+ override_background = { reference = xjj_feng }
+ trigger = { NOT = { has_character_flag = xj8_wait_xj_xf_0003 } xjxf_0003_can = yes }
+ immediate = { add_character_flag = { flag = xj8_wait_xj_xf_0003 years = 2 } global_var:xjj_yu = { save_scope_as = xjxf_girl } }
+ option = { name = xj_xf.0003.a trigger = { xjxf_0003_can = yes gold >= 5 } custom_tooltip = xj_xf.0003.a_tt hidden_effect = { xjxf_0003_a = yes } ai_chance = { base = 87 } }
+ option = { name = xj_xf.0003.b trigger = { xjxf_0003_can = yes gold >= 15 } custom_tooltip = xj_xf.0003.b_tt hidden_effect = { xjxf_0003_b = yes } ai_chance = { base = 10 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0003_can = yes } desc = xj_xf.0003.c }
+   desc = xj_xf.0003.late
+  } } }
+  ai_chance = { base = 3 }
+  if = { limit = { xjxf_0003_can = yes }
+   custom_tooltip = xj_xf.0003.c_tt
+   hidden_effect = { xjxf_0003_c = yes }
+  }
+  else = { custom_tooltip = xj_xf.0003.late_tt }
+ }
+ after = { remove_character_flag = xj8_wait_xj_xf_0003 }
+}
+xj_xf.0004 = {
+ type = character_event
+ title = xj_xf.0004.t
+ desc = xj_xf.0004.d
+ theme = war
+ override_background = { reference = xjj_feng }
+ trigger = { xjxf_0004_can = yes }
+ option = { name = xj_xf.0004.a trigger = { xjxf_0004_can = yes gold >= 50 } custom_tooltip = xj_xf.0004.a_tt hidden_effect = { xjxf_0004_a = yes } ai_chance = { base = 90 } }
+ option = { name = xj_xf.0004.b trigger = { xjxf_0004_can = yes gold >= 20 has_variable = xjb_rare var:xjb_rare >= 1 } custom_tooltip = xj_xf.0004.b_tt hidden_effect = { xjxf_0004_b = yes } ai_chance = { base = 8 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0004_can = yes } desc = xj_xf.0004.c }
+   desc = xj_xf.0004.late
+  } } }
+  ai_chance = { base = 2 }
+  if = { limit = { xjxf_0004_can = yes }
+   custom_tooltip = xj_xf.0004.c_tt
+   hidden_effect = { xjxf_0004_c = yes }
+  }
+  else = { custom_tooltip = xj_xf.0004.late_tt }
+ }
+}
+xj_xf.0005 = {
+ type = character_event
+ title = xj_xf.0005.t
+ desc = { first_valid = { triggered_desc = { trigger = { character:xjj_feng ?= { has_character_flag = xjxf_open } } desc = xj_xf.0005.d0 } triggered_desc = { trigger = { character:xjj_feng ?= { has_character_flag = xjxf_pass } } desc = xj_xf.0005.d1 } desc = xj_xf.0005.d2 } }
+ theme = war
+ override_background = { reference = xjj_feng }
+ trigger = { xjxf_0005_can = yes }
+ option = { name = xj_xf.0005.a trigger = { xjxf_0005_can = yes character:xjj_feng ?= { NOT = { has_character_flag = xjxf_open } xjxf_sealed = yes } xjxf_riders = yes } custom_tooltip = xj_xf.0005.a_tt hidden_effect = { xjxf_0005_a = yes } ai_chance = { base = 78 } }
+ option = { name = xj_xf.0005.b trigger = { xjxf_0005_can = yes character:xjj_feng ?= { NOT = { has_character_flag = xjxf_open } var:xj_power >= 4 } } custom_tooltip = xj_xf.0005.b_tt hidden_effect = { xjxf_0005_b = yes } ai_chance = { base = 12 } }
+ option = { name = xj_xf.0005.c trigger = { xjxf_0005_can = yes character:xjj_feng ?= { NOT = { has_character_flag = xjxf_open } } } custom_tooltip = xj_xf.0005.c_tt hidden_effect = { xjxf_0005_c = yes } ai_chance = { base = 5 } }
+ option = { name = xj_xf.0005.e trigger = { xjxf_0005_can = yes character:xjj_feng ?= { has_character_flag = xjxf_open } } custom_tooltip = xj_xf.0005.e_tt hidden_effect = { xjxf_0005_e = yes } ai_chance = { base = 100 } }
+ option = { name = xj_xf.0005.late fallback = yes trigger = { NOT = { AND = { xjxf_0005_can = yes OR = { AND = { character:xjj_feng ?= { NOT = { has_character_flag = xjxf_open } xjxf_sealed = yes } xjxf_riders = yes } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_open } var:xj_power >= 4 } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_open } } character:xjj_feng ?= { has_character_flag = xjxf_open } } } } } custom_tooltip = xj_xf.0005.late_tt ai_chance = { base = 100 } }
+}
+xj_xf.0006 = {
+ type = character_event
+ title = xj_xf.0006.t
+ desc = xj_xf.0006.d
+ theme = learning
+ override_background = { reference = xjj_feng }
+ trigger = { xjxf_0006_can = yes }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0006_can = yes } desc = xj_xf.0006.a }
+   desc = xj_xf.0006.late
+  } } }
+  ai_chance = { base = 87 }
+  if = { limit = { xjxf_0006_can = yes }
+   custom_tooltip = xj_xf.0006.a_tt
+   hidden_effect = { xjxf_0006_a = yes }
+  }
+  else = { custom_tooltip = xj_xf.0006.late_tt }
+ }
+ option = { name = xj_xf.0006.b trigger = { xjxf_0006_can = yes gold >= 8 } custom_tooltip = xj_xf.0006.b_tt hidden_effect = { xjxf_0006_b = yes } ai_chance = { base = 13 } }
+}
+xj_xf.0007 = {
+ type = character_event
+ title = xj_xf.0007.t
+ desc = { first_valid = { triggered_desc = { trigger = { character:xj_1061 ?= { is_alive = yes xj_rank >= 4 } } desc = xj_xf.0007.d0 } desc = xj_xf.0007.d1 } }
+ theme = learning
+ override_background = { reference = xjj_feng }
+ trigger = { xjxf_0007_can = yes }
+ option = { name = xj_xf.0007.a trigger = { xjxf_0007_can = yes  } custom_tooltip = xj_xf.0007.a_tt hidden_effect = { xjxf_0007_a = yes } ai_chance = { base = 91 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0007_can = yes } desc = xj_xf.0007.b }
+   desc = xj_xf.0007.late
+  } } }
+  ai_chance = { base = 9 }
+  if = { limit = { xjxf_0007_can = yes }
+   custom_tooltip = xj_xf.0007.b_tt
+   hidden_effect = { xjxf_0007_b = yes }
+  }
+  else = { custom_tooltip = xj_xf.0007.late_tt }
+ }
+}
+xj_xf.0008 = {
+ type = character_event
+ title = xj_xf.0008.t
+ desc = { first_valid = { triggered_desc = { trigger = { global_var:xjxf_qin ?= { is_alive = yes age <= 12 } } desc = xj_xf.0008.d0 } desc = xj_xf.0008.d1 } }
+ theme = learning
+ override_background = { reference = xjj_wan }
+ trigger = { xjxf_0008_can = yes }
+ option = { name = xj_xf.0008.a trigger = { xjxf_0008_can = yes character:xjj_feng ?= { var:xj_power >= 4 } } custom_tooltip = xj_xf.0008.a_tt hidden_effect = { xjxf_0008_a = yes } ai_chance = { base = 86 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0008_can = yes } desc = xj_xf.0008.b }
+   desc = xj_xf.0008.late
+  } } }
+  ai_chance = { base = 14 }
+  if = { limit = { xjxf_0008_can = yes }
+   custom_tooltip = xj_xf.0008.b_tt
+   hidden_effect = { xjxf_0008_b = yes }
+  }
+  else = { custom_tooltip = xj_xf.0008.late_tt }
+ }
+}
+xj_xf.0009 = {
+ type = character_event
+ title = xj_xf.0009.t
+ desc = xj_xf.0009.d
+ theme = learning
+ override_background = { reference = xjj_feng }
+ trigger = { xjxf_0009_can = yes }
+ immediate = { global_var:xjxf_yan = { save_scope_as = xjxf_traveler } }
+ option = { name = xj_xf.0009.a trigger = { xjxf_0009_can = yes  } custom_tooltip = xj_xf.0009.a_tt hidden_effect = { xjxf_0009_a = yes } ai_chance = { base = 65 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0009_can = yes } desc = xj_xf.0009.b }
+   desc = xj_xf.0009.late
+  } } }
+  ai_chance = { base = 35 }
+  if = { limit = { xjxf_0009_can = yes }
+   custom_tooltip = xj_xf.0009.b_tt
+   hidden_effect = { xjxf_0009_b = yes }
+  }
+  else = { custom_tooltip = xj_xf.0009.late_tt }
+ }
+}
+xj_xf.0010 = {
+ type = character_event
+ title = xj_xf.0010.t
+ desc = xj_xf.0010.d
+ theme = war
+ override_background = { reference = xjj_feng }
+ trigger = { xjxf_0010_can = yes }
+ option = { name = xj_xf.0010.a trigger = { xjxf_0010_can = yes character:xjj_feng ?= { is_ai = yes is_ruler = no xjxf_sealed = yes has_character_flag = xjxf_union } } custom_tooltip = xj_xf.0010.a_tt hidden_effect = { xjxf_0010_a = yes } ai_chance = { base = 76 } }
+ option = { name = xj_xf.0010.b trigger = { xjxf_0010_can = yes var:xj_merits >= 3 character:xjj_wan ?= { is_alive = yes is_imprisoned = no xj_rank >= 3 } } custom_tooltip = xj_xf.0010.b_tt hidden_effect = { xjxf_0010_b = yes } ai_chance = { base = 16 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0010_can = yes } desc = xj_xf.0010.c }
+   desc = xj_xf.0010.late
+  } } }
+  ai_chance = { base = 8 }
+  if = { limit = { xjxf_0010_can = yes }
+   custom_tooltip = xj_xf.0010.c_tt
+   hidden_effect = { xjxf_0010_c = yes }
+  }
+  else = { custom_tooltip = xj_xf.0010.late_tt }
+ }
+}
+xj_xf.0011 = {
+ type = character_event
+ title = xj_xf.0011.t
+ desc = { first_valid = { triggered_desc = { trigger = { character:xjj_feng ?= { has_character_flag = xjxf_known } } desc = xj_xf.0011.d0 } triggered_desc = { trigger = { has_global_variable = xjxf_bo } desc = xj_xf.0011.d1 } desc = xj_xf.0011.d2 } }
+ theme = learning
+ override_background = { reference = xjj_feng }
+ trigger = { xjxf_0011_can = yes }
+ option = { name = xj_xf.0011.a trigger = { xjxf_0011_can = yes xjxf_recipient = yes character:xjj_feng ?= { xjxf_sealed = yes } } custom_tooltip = xj_xf.0011.a_tt hidden_effect = { xjxf_0011_a = yes } ai_chance = { base = 98 } }
+ option = {
+  name = { text = { first_valid = {
+   triggered_desc = { trigger = { xjxf_0011_can = yes } desc = xj_xf.0011.b }
+   desc = xj_xf.0011.late
+  } } }
+  ai_chance = { base = 2 }
+  if = { limit = { xjxf_0011_can = yes }
+   custom_tooltip = xj_xf.0011.b_tt
+   hidden_effect = { xjxf_0011_b = yes }
+  }
+  else = { custom_tooltip = xj_xf.0011.late_tt }
+ }
+}
+xj_xf.0901 = {
+ type = character_event
+ hidden = yes
+ trigger = { this ?= character:xjj_feng has_game_rule = xjj_annals is_alive = yes }
+ immediate = { xjxf_year = yes }
+}

@@ -1,0 +1,647 @@
+﻿namespace = xjb
+
+xjb.0001 = {
+ type = character_event
+ title = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_first ?= { has_trait = xj_r15 } } desc = xjb.0001.pill_t }
+  desc = xjb.0001.t
+ } }
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_first = { has_trait = xj_r15 } } desc = xjb.0001.d0 }
+  desc = xjb.0001.d1
+ } }
+ theme = stewardship
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = scope:xjb_first }
+ right_portrait = { character = scope:xjb_second }
+
+ option = {
+  name = xjb.0001.a
+  trigger = { xjb_pair_live = yes }
+  ai_chance = { base = 50 }
+  if = { limit = { scope:xjb_first ?= { has_trait = xj_r15 } } custom_tooltip = xjb.0001.pill_tt } else = { custom_tooltip = xjb.0001.a_tt }
+  if = { limit = { xjb_pair_live = yes } scope:xjb_first = { save_scope_as = xjq_junior } xjq_support = yes } 
+ }
+
+ option = {
+  name = xjb.0001.b
+  trigger = { xjb_pair_live = yes }
+  ai_chance = { base = 50 }
+  if = { limit = { scope:xjb_first ?= { has_trait = xj_r15 } } custom_tooltip = xjb.0001.pill_tt } else = { custom_tooltip = xjb.0001.b_tt }
+  if = { limit = { xjb_pair_live = yes } scope:xjb_second = { save_scope_as = xjq_junior } xjq_support = yes } 
+ }
+
+ option = {
+  name = xjb.0001.c
+  trigger = { xjb_pair_live = no }
+  ai_chance = { base = 1 }
+  
+ }
+
+}
+
+xjb.0010 = {
+ type = character_event
+ title = xjb.0010.t
+ desc = xjb.0010.desc
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_seeker }
+ trigger = { scope:xjb_seeker ?= { is_alive = yes has_character_flag = xj_gathering } }
+
+ option = {
+  name = xjb.0010.a
+  trigger = { scope:xjb_seeker ?= { xjb_may_guard = yes var:xjb_oath ?= root } }
+  ai_chance = { base = 80 }
+  custom_tooltip = xjb.0010.a_tt
+  if = { limit = { scope:xjb_seeker = { xjb_may_guard = yes var:xjb_oath ?= root } } set_variable = { name = xjb_guarding value = scope:xjb_seeker years = 6 } scope:xjb_seeker = { send_interface_message = { type = event_generic_neutral title = xjb_yes left_icon = root } }  } 
+ }
+
+ option = {
+  name = xjb.0010.b
+  ai_chance = { base = 20 }
+  scope:xjb_seeker = { send_interface_message = { type = event_generic_neutral title = xjb_no left_icon = root } } 
+ }
+
+}
+
+xjb.0011 = {
+ type = character_event
+ title = xjb.0011.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_foe = { OR = { var:xj_master ?= root.var:xjb_owner root.var:xjb_owner.var:xjq_successor ?= this AND = { exists = house root.var:xjb_owner.house ?= house } } } } desc = xjb.0011.d0 }
+  desc = xjb.0011.d1
+ } }
+ theme = martial
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_foe }
+ trigger = { xjb_bottle_live = yes }
+ immediate = { xjb_find_elder = yes }
+
+ option = {
+  name = xjb.0011.a
+  trigger = { xjb_bottle_live = yes }
+  ai_chance = { base = 46 }
+  xjb_return_bottle = yes
+ }
+
+ option = {
+  name = xjb.0011.b
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_bottle_live = yes xjb_fit = yes scope:xjb_foe = { xjb_fit = yes } }
+  ai_chance = { base = 29 }
+  custom_tooltip = xjb.0011.b_tt
+  hidden_effect = { xjb_defend_bottle = yes }
+ }
+
+ option = {
+  name = xjb.0011.c
+  trigger = { xjb_bottle_live = yes var:xj_rice >= 12 scope:xjb_elder ?= { xjb_has_standing = yes this != scope:xjb_foe xj_rank >= scope:xjb_foe.xj_rank } }
+  ai_chance = { base = 65 }
+  custom_tooltip = xjb.0011.c_tt
+  if = { limit = { xjb_bottle_live = yes var:xj_rice >= 12 scope:xjb_elder ?= { xjb_has_standing = yes this != scope:xjb_foe xj_rank >= scope:xjb_foe.xj_rank } } change_variable = { name = xj_rice add = -12 } xjb_discharge = yes } 
+ }
+
+ option = {
+  name = xjb.0011.d
+  trigger = { xjb_bottle_live = no }
+  ai_chance = { base = 1 }
+  
+ }
+
+}
+
+xjb.0020 = {
+ type = character_event
+ title = xjb.0020.t
+ desc = xjb.0020.desc
+ theme = stewardship
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+
+ option = {
+  name = xjb.0020.a
+  custom_tooltip = xjb.0020.a_tt
+  trigger = { xjb_n_meat > 0 xjb_eats = yes }
+  ai_chance = { base = 20 }
+  if = { limit = { xjb_n_meat > 0 xjb_eats = yes } change_variable = { name = xjb_meat add = -1 } xjb_feed = yes } 
+ }
+
+ option = {
+  name = xjb.0020.b
+  custom_tooltip = xjb.0020.b_tt
+  trigger = { xjb_n_meat > 0 scope:xjb_child ?= { xjb_mouth = yes employer ?= root } }
+  ai_chance = { base = 20 }
+  if = { limit = { xjb_n_meat > 0 scope:xjb_child ?= { xjb_mouth = yes employer ?= root } } change_variable = { name = xjb_meat add = -1 } scope:xjb_child = { xjb_feed = yes }  } 
+ }
+
+ option = {
+  name = xjb.0020.c
+  custom_tooltip = xjb.0020.c_tt
+  trigger = { xjb_n_core > 0 }
+  ai_chance = { base = 20 }
+  xjb_sell_core = yes
+ }
+
+ option = {
+  name = xjb.0020.d
+  custom_tooltip = xjb.0020.d_tt
+  trigger = { xjb_n_bits > 0 }
+  ai_chance = { base = 20 }
+  xjb_sell_bits = yes
+ }
+
+ option = {
+  name = xjb.0020.e
+  custom_tooltip = xjb.0020.e_tt
+  trigger = { xjb_n_great > 0 }
+  ai_chance = { base = 20 }
+  xjb_refine_great = yes
+ }
+
+ option = {
+  name = xjb.0020.f
+  custom_tooltip = xjb.0020.f_tt
+  trigger = { xjb_n_rare > 0 }
+  ai_chance = { base = 20 }
+  xjb_refine_rare = yes
+ }
+
+ option = {
+  name = xjb.0020.g
+  ai_chance = { base = 20 }
+  
+ }
+
+}
+
+xjb.0030 = {
+ type = character_event
+ title = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xjb_grand_hunt } desc = xjb.0030.t_big }
+  desc = xjb.0030.t
+ } }
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xjb_grand_hunt } desc = xjb.0030.d0 }
+  triggered_desc = { trigger = { scope:xjb_site = { xjb_south = yes } } desc = xjb.0030.d1 }
+  triggered_desc = { trigger = { scope:xjb_site = { xjb_lakeshore = yes } } desc = xjb.0030.d2 }
+  triggered_desc = { trigger = { scope:xjb_site = { xjb_island = yes } } desc = xjb.0030.d3 }
+  triggered_desc = { trigger = { scope:xjb_site = { xjb_waters = yes } } desc = xjb.0030.d4 }
+  desc = xjb.0030.d5
+ } }
+ theme = martial
+ override_background = { reference = xj_field }
+ left_portrait = { character = root }
+ trigger = { xjb_arrived = yes }
+
+ option = {
+  name = xjb.0030.a
+  trigger = { xjb_arrived = yes }
+  ai_chance = { base = 68 }
+  custom_tooltip = xjb.0030.a_tt
+  xjb_personal = yes
+ }
+
+ option = {
+  name = xjb.0030.b
+  trigger = { xjb_can_send = yes }
+  ai_chance = { base = 23 }
+  custom_tooltip = xjb.0030.b_tt
+  xjb_delegate = yes
+ }
+
+ option = {
+  name = xjb.0030.c
+  ai_chance = { base = 16 }
+  custom_tooltip = xjb.0030.c_tt
+  xjb_hunt_done = yes
+ }
+
+}
+
+xjb.0040 = {
+ type = character_event
+ title = xjb.0040.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_site = { OR = { xjb_waters = yes xjb_island = yes } } } desc = xjb.0040.d0 }
+  triggered_desc = { trigger = { scope:xjb_site = { OR = { xjb_south = yes county ?= { OR = { this = title:c_xj_dalishan this = title:c_xj_quang } } } } } desc = xjb.0040.d1 }
+  desc = xjb.0040.d2
+ } }
+ theme = war
+ override_background = { reference = xj_field }
+ left_portrait = { character = root }
+ trigger = { xjb_local_risk = yes }
+
+ option = {
+  name = xjb.0040.a
+  trigger = { xjb_local_risk = yes }
+  ai_chance = { base = 60 }
+  custom_tooltip = xjb.0040.a_tt
+  if = { limit = { xjb_local_risk = yes } xjb_field_sortie = yes } 
+ }
+
+ option = {
+  name = xjb.0040.b
+  trigger = { xjb_local_risk = yes custom_tooltip = { text = xj8_field_assistant scope:xjb_helper ?= { xjb_young = yes xjb_free = yes employer ?= root xjb_helper_ok = yes } } }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0040.b_tt
+  if = { limit = { xjb_local_risk = yes scope:xjb_helper ?= { xjb_young = yes xjb_free = yes employer ?= root xjb_helper_ok = yes } } scope:xjb_helper = { xjb_field_sortie = yes }  } 
+ }
+
+ option = {
+  name = xjb.0040.c
+  trigger = { xjb_local_risk = yes }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0040.c_tt
+  if = { limit = { xjb_local_risk = yes } xjb_retreat = yes } 
+ }
+
+ option = {
+  name = xjb.0040.d
+  fallback = yes
+  trigger = { xjb_local_risk = no }
+  ai_chance = { base = 1 }
+  
+ }
+
+}
+
+xjb.0041 = {
+ type = character_event
+ title = xjb.0041.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_place = { xjb_wet_land = yes } } desc = xjb.0041.d1 }
+  desc = xjb.0041.d2
+ } }
+ theme = martial
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_hirer }
+ trigger = { xjb_eligible_job = yes }
+ option = {
+  name = xjb.0041.a
+  trigger = { xjb_eligible_job = yes }
+  ai_chance = { base = 50 }
+  custom_tooltip = xjb.0041.a_tt
+  hidden_effect = { xjb_post_accept = { ELIGIBLE = xjb_eligible_job ISSUER = xjb_hirer } }
+ }
+ option = {
+  name = xjb.0041.b
+  trigger = { xjb_eligible_job = yes xjb_good_sword = yes var:xj_power >= 3 }
+  ai_chance = { base = 32 }
+  custom_tooltip = xjb.0041.b_tt
+  hidden_effect = { xjb_post_blade = { ELIGIBLE = xjb_eligible_job ISSUER = xjb_hirer } }
+ }
+ option = {
+  name = xjb.0041.c
+  trigger = { xjb_eligible_job = yes prowess >= 20 }
+  ai_chance = { base = 26 }
+  custom_tooltip = xjb.0041.c_tt
+  hidden_effect = { xjb_post_rush = { ELIGIBLE = xjb_eligible_job ISSUER = xjb_hirer } }
+ }
+ option = {
+  name = xjb.0041.d
+  trigger = { xjb_eligible_job = yes }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0041.d_tt
+ }
+ option = {
+  name = xjb.0041.e
+  trigger = { xjb_eligible_job = no }
+  ai_chance = { base = 1 }
+ }
+}
+
+xjb.0044 = {
+ type = character_event
+ title = xjb.0044.t
+ desc = xjb.0044.d0
+ theme = war
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_hirer }
+ trigger = { xjb_external_war = yes }
+ option = {
+  name = xjb.0044.a
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_external_war = yes }
+  ai_chance = { base = 50 }
+  custom_tooltip = xjb.0044.a_tt
+  hidden_effect = { xjb_post_accept = { ELIGIBLE = xjb_external_war ISSUER = xjb_hirer } }
+ }
+ option = {
+  name = xjb.0044.b
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_external_war = yes xjb_good_sword = yes var:xj_power >= 3 }
+  ai_chance = { base = 32 }
+  custom_tooltip = xjb.0044.b_tt
+  hidden_effect = { xjb_post_blade = { ELIGIBLE = xjb_external_war ISSUER = xjb_hirer } }
+ }
+ option = {
+  name = xjb.0044.c
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_external_war = yes prowess >= 20 }
+  ai_chance = { base = 26 }
+  custom_tooltip = xjb.0044.c_tt
+  hidden_effect = { xjb_post_rush = { ELIGIBLE = xjb_external_war ISSUER = xjb_hirer } }
+ }
+ option = {
+  name = xjb.0044.d
+  trigger = { xjb_external_war = yes }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0044.d_tt
+ }
+ option = {
+  name = xjb.0044.e
+  trigger = { xjb_external_war = no }
+  ai_chance = { base = 1 }
+ }
+}
+
+xjb.0045 = {
+ type = character_event
+ title = xjb.0045.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_place = { xjb_wet_land = yes } } desc = xjb.0045.d1 }
+  desc = xjb.0045.d2
+ } }
+ theme = martial
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_caller }
+ trigger = { xjb_own_cave = yes }
+ option = {
+  name = xjb.0045.a
+  trigger = { xjb_own_cave = yes }
+  ai_chance = { base = 50 }
+  custom_tooltip = xjb.0045.a_tt
+  hidden_effect = { xjb_post_accept = { ELIGIBLE = xjb_own_cave ISSUER = xjb_caller } }
+ }
+ option = {
+  name = xjb.0045.b
+  trigger = { xjb_own_cave = yes xjb_good_sword = yes var:xj_power >= 3 }
+  ai_chance = { base = 32 }
+  custom_tooltip = xjb.0045.b_tt
+  hidden_effect = { xjb_post_blade = { ELIGIBLE = xjb_own_cave ISSUER = xjb_caller } }
+ }
+ option = {
+  name = xjb.0045.c
+  trigger = { xjb_own_cave = yes prowess >= 20 }
+  ai_chance = { base = 26 }
+  custom_tooltip = xjb.0045.c_tt
+  hidden_effect = { xjb_post_rush = { ELIGIBLE = xjb_own_cave ISSUER = xjb_caller } }
+ }
+ option = {
+  name = xjb.0045.d
+  trigger = { xjb_own_cave = yes }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0045.d_tt
+  hidden_effect = { if = { limit = { xjb_own_cave = yes } scope:xjb_caller = { add_opinion = { target = scope:xjb_leader modifier = xjb_called_off } } } }
+ }
+ option = {
+  name = xjb.0045.e
+  trigger = { xjb_own_cave = no }
+  ai_chance = { base = 1 }
+ }
+}
+
+xjb.0046 = {
+ type = character_event
+ title = xjb.0046.t
+ desc = xjb.0046.d0
+ theme = war
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_caller }
+ trigger = { xjb_own_war = yes }
+ option = {
+  name = xjb.0046.a
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_own_war = yes }
+  ai_chance = { base = 50 }
+  custom_tooltip = xjb.0046.a_tt
+  hidden_effect = { xjb_post_accept = { ELIGIBLE = xjb_own_war ISSUER = xjb_caller } }
+ }
+ option = {
+  name = xjb.0046.b
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_own_war = yes xjb_good_sword = yes var:xj_power >= 3 }
+  ai_chance = { base = 32 }
+  custom_tooltip = xjb.0046.b_tt
+  hidden_effect = { xjb_post_blade = { ELIGIBLE = xjb_own_war ISSUER = xjb_caller } }
+ }
+ option = {
+  name = xjb.0046.c
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_own_war = yes prowess >= 20 }
+  ai_chance = { base = 26 }
+  custom_tooltip = xjb.0046.c_tt
+  hidden_effect = { xjb_post_rush = { ELIGIBLE = xjb_own_war ISSUER = xjb_caller } }
+ }
+ option = {
+  name = xjb.0046.d
+  trigger = { xjb_own_war = yes }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0046.d_tt
+  hidden_effect = { if = { limit = { xjb_own_war = yes } scope:xjb_caller = { add_opinion = { target = scope:xjb_leader modifier = xjb_called_off } } } }
+ }
+ option = {
+  name = xjb.0046.e
+  trigger = { xjb_own_war = no }
+  ai_chance = { base = 1 }
+ }
+}
+
+xjb.0042 = {
+ type = character_event
+ title = { first_valid = {
+  triggered_desc = { trigger = { exists = scope:xjb_loot } desc = xjb.0042.t_pill }
+  desc = xjb.0042.t
+ } }
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_loot ?= { has_variable = xj_obj_pill } } desc = xjb.0042.d0 }
+  triggered_desc = { trigger = { exists = scope:xjb_loot } desc = xjb.0042.d1 }
+  desc = xjb.0042.d2
+ } }
+ theme = martial
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_foe }
+ trigger = { xjb_land_ambush = yes }
+
+ option = {
+  name = xjb.0042.a
+  ai_chance = { base = 20 }
+  
+ }
+
+ option = {
+  name = xjb.0042.b
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_land_ambush = yes }
+  ai_chance = { base = 0 }
+  custom_tooltip = xjb.0042.b_tt
+  hidden_effect = { xjb_robbery = yes }
+ }
+
+}
+
+xjb.0043 = {
+ type = character_event
+ title = xjb.0043.t
+ desc = xjb.0043.desc
+ theme = martial
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_collector }
+ trigger = { xjb_at_home = yes has_character_flag = xjb_debt xj_rank < 5 scope:xjb_collector ?= { xjb_family_can_act = yes } exists = capital_province }
+
+ option = {
+  name = xjb.0043.a
+  trigger = { var:xj_rice >= 24 scope:xjb_collector ?= { xjb_family_can_act = yes } }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0043.a_tt
+  if = { limit = { var:xj_rice >= 24 scope:xjb_collector ?= { xjb_family_can_act = yes } } change_variable = { name = xj_rice add = -24 } scope:xjb_collector = { xj_init = yes change_variable = { name = xj_rice add = 24 } remove_opinion = { target = root modifier = xjb_harm } }  } 
+ }
+
+ option = {
+  name = xjb.0043.b
+  trigger = { xjdc_free = yes scope:xjb_collector ?= { xjdc_free = yes } xjb_fit = yes scope:xjb_collector ?= { xjb_family_can_act = yes xjb_fit = yes } }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0043.b_tt
+  hidden_effect = { if = { limit = { xjb_fit = yes scope:xjb_collector ?= { xjb_family_can_act = yes xjb_fit = yes } } xjb_again = yes } }
+ }
+
+ option = {
+  name = xjb.0043.c
+  trigger = { scope:xjb_collector ?= { xjb_family_can_act = yes } }
+  ai_chance = { base = 5 }
+  custom_tooltip = xjb.0043.c_tt
+  if = { limit = { scope:xjb_collector ?= { xjb_family_can_act = yes } } add_prestige = -90 }
+ }
+ option = { name = xjb.0043.d trigger = { NOT = { scope:xjb_collector ?= { xjb_family_can_act = yes } } } ai_chance = { base = 1 } }
+ after = { remove_character_flag = xjb_debt }
+
+}
+
+xjb.0050 = {
+ type = character_event
+ title = xjb.0050.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_caller = { xj_upper_body = yes } } desc = xjb.0050.d1 }
+  triggered_desc = { trigger = { scope:xjb_caller = { is_liege_or_above_of = scope:xjb_leader } } desc = xjb.0050.d2 }
+  desc = xjb.0050.d0
+ } }
+ theme = war
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_caller }
+ trigger = { xjb_call_live = yes exists = scope:xjb_foe }
+ option = {
+  name = xjb.0050.answer_a
+  trigger = { xjdc_free = yes scope:xjb_foe ?= { xjdc_free = yes } xjb_call_live = yes exists = scope:xjb_foe }
+  ai_chance = { base = 60 }
+  custom_tooltip = xjb.0050.answer_a_tt
+  hidden_effect = { if = { limit = { xjb_call_live = yes exists = scope:xjb_foe } xjb_accepted = yes } }
+ }
+ option = {
+  name = xjb.0050.answer_b
+  trigger = { xjb_call_live = yes exists = scope:xjb_foe }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0050.answer_b_tt
+  hidden_effect = { if = { limit = { xjb_call_live = yes exists = scope:xjb_foe } xjb_refused = yes } }
+ }
+ option = {
+  name = xjb.0050.answer_c
+  trigger = { NOT = { xjb_call_live = yes exists = scope:xjb_foe } }
+  ai_chance = { base = 1 }
+ }
+}
+
+xjb.0052 = {
+ type = character_event
+ title = xjb.0052.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xjb_caller = { xj_upper_body = yes } } desc = xjb.0052.d1 }
+  triggered_desc = { trigger = { scope:xjb_caller = { is_liege_or_above_of = scope:xjb_leader } } desc = xjb.0052.d2 }
+  desc = xjb.0052.d0
+ } }
+ theme = martial
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_caller }
+ trigger = { xjb_call_live = yes NOT = { exists = scope:xjb_foe } }
+ option = {
+  name = xjb.0052.answer_a
+  trigger = { xjb_call_live = yes NOT = { exists = scope:xjb_foe } }
+  ai_chance = { base = 60 }
+  custom_tooltip = xjb.0052.answer_a_tt
+  hidden_effect = { if = { limit = { xjb_call_live = yes NOT = { exists = scope:xjb_foe } } xjb_accepted = yes } }
+ }
+ option = {
+  name = xjb.0052.answer_b
+  trigger = { xjb_call_live = yes NOT = { exists = scope:xjb_foe } }
+  ai_chance = { base = 20 }
+  custom_tooltip = xjb.0052.answer_b_tt
+  hidden_effect = { if = { limit = { xjb_call_live = yes NOT = { exists = scope:xjb_foe } } xjb_refused = yes } }
+ }
+ option = {
+  name = xjb.0052.answer_c
+  trigger = { NOT = { xjb_call_live = yes NOT = { exists = scope:xjb_foe } } }
+  ai_chance = { base = 1 }
+ }
+}
+
+xjb.0051 = {
+ type = character_event
+ title = xjb.0051.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { exists = scope:xjb_guide } desc = xjb.0051.d0 }
+  triggered_desc = { trigger = { scope:xjb_place = title:c_xj_quang } desc = xjb.0051.d1 }
+  triggered_desc = { trigger = { scope:xjb_place = title:c_xj_yufu } desc = xjb.0051.d2 }
+  triggered_desc = { trigger = { scope:xjb_place = { is_coastal_county = yes } } desc = xjb.0051.d3 }
+  desc = xjb.0051.d4
+ } }
+ theme = martial
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjb_fellow }
+ trigger = { xjb_ruin_live = yes }
+
+ option = {
+  name = xjb.0051.a
+  trigger = { xjb_ruin_live = yes }
+  ai_chance = { base = 51 }
+  custom_tooltip = xjb.0051.a_tt
+  xjb_ruin_split = yes
+ }
+
+ option = {
+  name = xjb.0051.b
+  trigger = { xjdc_free = yes scope:xjb_fellow ?= { xjdc_free = yes } xjb_ruin_live = yes }
+  ai_chance = { base = 15 }
+  custom_tooltip = xjb.0051.b_tt
+  hidden_effect = { xjb_ruin_battle = yes }
+ }
+
+ option = {
+  name = xjb.0051.c
+  ai_chance = { base = 28 }
+  custom_tooltip = xjb.0051.c_tt
+  
+ }
+
+}
+
+# 致命一击已由 xjdc_resolve 算过。只执行一次，不再移动物品。
+xjb.0059 = {
+ type = character_event
+ hidden = yes
+ trigger = { is_alive = yes }
+ immediate = {
+  if = {
+   limit = { exists = scope:xjb_last_opponent }
+   save_scope_as = xjs_defeated
+    add_character_flag = { flag = xjs_resolved days = 2 }
+    if = { limit = { exists = scope:xjs_used }
+     scope:xjb_last_opponent = { xjs_cut = { FOE = xjs_defeated } }
+    }
+    death = { death_reason = death_duel killer = scope:xjb_last_opponent }
+  }
+  else = { death = { death_reason = death_duel } }
+ }
+}

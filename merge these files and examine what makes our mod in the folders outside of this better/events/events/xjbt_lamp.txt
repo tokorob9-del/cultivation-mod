@@ -1,0 +1,17 @@
+﻿namespace = xjbt
+xjbt.0001 = {
+ type = character_event
+ title = xjbt.0001.t
+ desc = xjbt.0001.d
+ theme = learning
+ override_background = { reference = xj_vigil }
+ trigger = { xjbt_in_house = yes is_ai = no }
+ left_portrait = { character = root }
+ right_portrait = { character = var:xjbt_guest }
+ option = {
+  name = xjbt.0001.a trigger = { xjbt_bind_guest = yes }
+  custom_tooltip = xjbt.0001.a_tt
+  hidden_effect = { xjbt_choose_guest = yes }
+ }
+ option = { name = xjbt.0001.b custom_tooltip = xjbt.0001.b_tt }
+}

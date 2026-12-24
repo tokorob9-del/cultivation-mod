@@ -1,0 +1,927 @@
+﻿namespace = xj_xp
+
+xj_xp.0001 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0001.t
+ desc = xj_xp.0001.desc
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 1
+ }
+ option = {
+  name = xj_xp.0001.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0001.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   add_stress = -6
+   set_variable = { name = xj_xp_step value = 2 }
+  }
+ }
+}
+
+xj_xp.0002 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0002.t
+ desc = xj_xp.0002.desc
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 2
+ }
+ option = {
+  name = xj_xp.0002.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0002.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 3 }
+   add_character_modifier = { modifier = xj_xp_ruthless_founder_modifier }
+   add_character_flag = xj_xp_trusted
+   character:xjj_ye ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain20 years = 12 }
+    }
+   }
+   if = {
+    limit = { is_ai = no character:xjj_ye ?= { is_alive = yes  } }
+    send_interface_message = { type = event_generic_neutral title = xj_xp.0002.aftermath_t desc = xj_xp.0002.aftermath_d }
+   }
+  }
+ }
+ option = {
+  name = xj_xp.0002.b
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_xp.0002.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 3 }
+   add_prestige = 25
+   add_character_flag = xj_xp_exile
+  }
+ }
+}
+
+xj_xp.0003 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0003.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_tian ?= { is_alive = yes  } character:xjj_feng ?= { is_alive = yes  } character:xj_5 ?= { is_alive = yes } } } } desc = xj_xp.0003.quiet }
+   desc = xj_xp.0003.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 3
+ }
+ option = {
+  name = xj_xp.0003.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0003.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 37 }
+   add_stewardship_skill = 1
+   title:c_xj_lijing ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = 5
+    }
+   }
+   title:c_xj_lichuan ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = 5
+    }
+   }
+   title:c_xj_jingyang ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = 5
+    }
+   }
+   title:c_xj_lidao ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = 5
+    }
+   }
+  }
+ }
+}
+
+xj_xp.0037 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0037.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { character:xj_4 ?= { is_alive = yes } } } desc = xj_xp.0037.alone }
+   desc = xj_xp.0037.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 37
+ }
+ option = {
+  name = xj_xp.0037.a
+  trigger = {
+   character:xj_4 ?= { is_alive = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0037.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 4 }
+   character:xj_4 ?= {
+    if = {
+     limit = { is_alive = yes }
+     xj_init = yes
+     add_stewardship_skill = 1
+    }
+   }
+   character:xj_4 ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain15 years = 12 }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_xp.0037.b
+  trigger = {
+   NOT = { character:xj_4 ?= { is_alive = yes } }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0037.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 4 }
+   capital_county ?= {
+    change_county_control = 3
+   }
+  }
+ }
+}
+
+xj_xp.0004 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_arc104 }
+ title = xj_xp.0004.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xj_2 ?= { is_alive = yes } character:xj_103 ?= { is_alive = yes } character:xj_101 ?= { is_alive = yes } } } } desc = xj_xp.0004.alone }
+   desc = xj_xp.0004.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 4
+ }
+ option = {
+  name = xj_xp.0004.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0004.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   add_prestige = 40
+   title:c_xj_lichuan ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = 10
+    }
+   }
+   add_character_modifier = { modifier = xj_xp_guard years = 5 }
+   character:xjj_er ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain15 years = 12 }
+    }
+   }
+   set_variable = { name = xj_xp_step value = 5 }
+  }
+ }
+}
+
+xj_xp.0005 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0005.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { character:xj_101 ?= { is_alive = yes } } } desc = xj_xp.0005.alt }
+   desc = xj_xp.0005.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 5
+ }
+ option = {
+  name = xj_xp.0005.a
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_xp.0005.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 82 }
+   add_character_modifier = { modifier = xj_xp_satchel }
+   change_variable = { name = xj_drug add = 2 }
+   add_prowess_skill = 1
+   add_intrigue_skill = 1
+   add_gold = 25
+  }
+ }
+ option = {
+  name = xj_xp.0005.b
+  trigger = {
+   character:xj_2 ?= { is_alive = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0005.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 82 }
+   add_character_modifier = { modifier = xj_xp_satchel }
+   change_variable = { name = xj_drug add = 2 }
+   add_prowess_skill = 1
+   add_intrigue_skill = 1
+   character:xj_2 ?= {
+    if = {
+     limit = { is_alive = yes }
+     xj_init = yes
+     add_character_flag = xj_xp_funded
+    }
+   }
+   character:xj_2 ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain20 years = 12 }
+    }
+   }
+  }
+ }
+}
+
+xj_xp.0082 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0082.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xj_2 ?= { is_alive = yes } character:xjj_feng ?= { is_alive = yes  } character:xjj_tian ?= { is_alive = yes  } character:xj_4 ?= { is_alive = yes } } } } desc = xj_xp.0082.little }
+   triggered_desc = { trigger = { character:xj_3 ?= { is_alive = yes } } desc = xj_xp.0082.live }
+   desc = xj_xp.0082.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 82
+ }
+ option = {
+  name = xj_xp.0082.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0082.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 6 }
+   add_stress = 10
+   add_stewardship_skill = 1
+  }
+ }
+}
+
+xj_xp.0006 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0006.t
+ desc = xj_xp.0006.desc
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 6
+ }
+ option = {
+  name = xj_xp.0006.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0006.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 7 }
+   add_character_modifier = { modifier = xj_xp_bisi_yansheng_modifier }
+   xj_cj_level_6 = yes
+  }
+ }
+}
+
+xj_xp.0007 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_arc104 }
+ title = xj_xp.0007.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xj_901 ?= { is_alive = yes } character:xjj_dong ?= { is_alive = yes  } } } } desc = xj_xp.0007.quiet }
+   desc = xj_xp.0007.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 7
+ }
+ option = {
+  name = xj_xp.0007.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0007.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   add_prestige = 30
+   set_variable = { name = xj_xp_step value = 8 }
+  }
+ }
+ option = {
+  name = xj_xp.0007.b
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_xp.0007.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 201 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0201 days = 3 }
+  }
+ }
+}
+
+xj_xp.0008 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_arc106 }
+ title = xj_xp.0008.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_ye ?= { is_alive = yes  } character:xjj_qiu ?= { is_alive = yes  } character:xjj_dong ?= { is_alive = yes  } character:xj_902 ?= { is_alive = yes } character:xj_901 ?= { is_alive = yes } has_trait = xj_seed } } } desc = xj_xp.0008.few }
+   desc = xj_xp.0008.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 8
+ }
+ immediate = {
+  xj_xp_prepare = yes
+ }
+ option = {
+  name = xj_xp.0008.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0008.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 9 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0009 days = 1 }
+  }
+ }
+ option = {
+  name = xj_xp.0008.b
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_xp.0008.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   xj_xp_attack = yes
+  }
+ }
+}
+
+xj_xp.0009 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_arc106 }
+ title = xj_xp.0009.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { has_character_flag = xj_xp_lost } desc = xj_xp.0009.failed }
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_dong ?= { is_alive = yes  } character:xj_2 ?= { is_alive = yes } } } } desc = xj_xp.0009.few }
+   triggered_desc = { trigger = { NOT = { character:xjj_tian ?= { is_alive = yes OR = { is_spouse_of = character:xjj_dong AND = { is_married = no is_betrothed = no } } } character:xjj_dong ?= { is_alive = yes  } } } desc = xj_xp.0009.silent }
+   desc = xj_xp.0009.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 9
+ }
+ option = {
+  name = xj_xp.0009.a
+  trigger = {
+   xj_xp_heir = yes
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0009.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 10 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0010 }
+  }
+ }
+ option = {
+  name = xj_xp.0009.b
+  trigger = {
+   xj_xp_swallow = yes
+  }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_xp.0009.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   xj_xp_swallow = yes
+  }
+ }
+ option = {
+  name = xj_xp.0009.c
+  trigger = {
+   OR = { has_character_flag = xj_scouts has_character_flag = xj_westguard xj_xp_heir = no }
+  }
+  ai_chance = { base = 1 modifier = { factor = 0 xj_xp_heir = yes } }
+  custom_tooltip = xj_xp.0009.c.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   xj_xp_withdraw = yes
+  }
+ }
+}
+
+xj_xp.0010 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_arc106 }
+ title = xj_xp.0010.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { xj_xp_loyal = no } desc = xj_xp.0010.few }
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_dong ?= { is_alive = yes  } character:xj_2 ?= { is_alive = yes } } } } desc = xj_xp.0010.ye }
+   triggered_desc = { trigger = { NOT = { AND = { character:xj_4 ?= { is_alive = yes } character:xj_4 ?= { any_child = { has_first_name = xj_xx_xiu is_alive = yes } } } } } desc = xj_xp.0010.alone }
+   desc = xj_xp.0010.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 10
+ }
+ option = {
+  name = xj_xp.0010.a
+  trigger = {
+   xj_xp_heir = yes age = 39
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0010.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   xj_xp_demise = yes
+  }
+ }
+ option = {
+  name = xj_xp.0010.late
+  trigger = {
+   xj_xp_heir = yes NOT = { age = 39 }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0010.late.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   xj_xp_demise = yes
+  }
+ }
+ option = {
+  name = xj_xp.0010.b
+  trigger = {
+   xj_xp_heir = no
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0010.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   xj_xp_withdraw = yes
+  }
+ }
+}
+
+xj_xp.0011 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0011.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_tian ?= { is_alive = yes  } has_global_variable = xj_xp_dated } } } desc = xj_xp.0011.few }
+   triggered_desc = { trigger = { NOT = { character:xj_2 ?= { has_character_modifier = xj_ty_changhai_talisman_modifier } } } desc = xj_xp.0011.retell }
+   triggered_desc = { trigger = { NOT = { character:xjj_dong ?= { is_alive = yes  } } } desc = xj_xp.0011.retell }
+   desc = xj_xp.0011.desc
+  }
+ }
+ trigger = {
+  is_alive = yes dynasty ?= dynasty:xj_house_1 has_game_rule = xjj_annals has_global_variable = xj_xp_fallen NOT = { has_global_variable = xj_xp_recalled }
+ }
+ option = {
+  name = xj_xp.0011.a
+  trigger = {
+   any_character_artifact = { has_variable = xj_xp_bow }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0011.a.tt
+  hidden_effect = {
+   xj_xp_legacy = yes
+  }
+ }
+ option = {
+  name = xj_xp.0011.b
+  trigger = {
+   NOT = { any_character_artifact = { has_variable = xj_xp_bow } }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0011.b.tt
+  hidden_effect = {
+   xj_xp_legacy = yes
+  }
+ }
+}
+
+xj_xp.0101 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_arc104 }
+ title = xj_xp.0101.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { any_character_artifact = { has_variable = xj_xp_bow } character:xj_902 ?= { is_alive = yes } character:xjj_qiu ?= { is_alive = yes  } character:xjj_dong ?= { is_alive = yes  } } } } desc = xj_xp.0101.few }
+   desc = xj_xp.0101.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 101
+ }
+ option = {
+  name = xj_xp.0101.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0101.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   add_character_modifier = { modifier = xj_xp_wound years = 3 }
+   add_prestige = 65
+   set_variable = { name = xj_xp_step value = 102 }
+   add_character_flag = { flag = xj_xp_dialog days = 344 }
+   trigger_event = { id = xj_xp.0102 days = 9 }
+  }
+ }
+}
+
+xj_xp.0102 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0102.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xj_901 ?= { is_alive = yes } character:xj_902 ?= { is_alive = yes } } } } desc = xj_xp.0102.few }
+   desc = xj_xp.0102.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 102
+ }
+ option = {
+  name = xj_xp.0102.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0102.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 103 }
+   xj_xp_pearl = yes
+   add_character_flag = xj_returned
+   add_gold = 14
+   change_variable = { name = xj_drug add = 2 }
+   add_prestige = 40
+  }
+ }
+ option = {
+  name = xj_xp.0102.b
+  ai_chance = { base = 70 }
+  custom_tooltip = xj_xp.0102.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 103 }
+   xj_xp_pearl = yes
+   add_character_flag = xj_returned
+   dynasty ?= {
+    add_dynasty_modifier = { modifier = xj_xp_dynasty_west_vassal years = 20 }
+   }
+  }
+ }
+}
+
+xj_xp.0103 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0103.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_tian ?= { is_alive = yes  } character:xjj_feng ?= { is_alive = yes xj_rank >= 2 } } } } desc = xj_xp.0103.few }
+   desc = xj_xp.0103.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 103
+ }
+ option = {
+  name = xj_xp.0103.a
+  trigger = {
+   character:xj_2 ?= { is_alive = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0103.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 0 }
+   give_nickname = nick_xj_dawang_xiangping
+   add_character_modifier = { modifier = xj_xp_dali_king_modifier }
+   character:xj_2 ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain20 years = 12 }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_xp.0103.b
+  trigger = {
+   NOT = { character:xj_2 ?= { is_alive = yes } }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0103.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 0 }
+   give_nickname = nick_xj_dawang_xiangping
+   add_character_modifier = { modifier = xj_xp_dali_king_modifier }
+   add_prestige = 15
+  }
+ }
+}
+
+xj_xp.0201 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0201.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_ye ?= { is_alive = yes  } character:xjj_dong ?= { is_alive = yes  } character:xj_901 ?= { is_alive = yes } } } } desc = xj_xp.0201.few }
+   desc = xj_xp.0201.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 201
+ }
+ option = {
+  name = xj_xp.0201.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0201.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 202 }
+   title:c_xj_lichuan ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = -15
+    }
+   }
+   title:c_xj_lidao ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = -15
+    }
+   }
+   title:c_xj_lijing ?= {
+    if = {
+     limit = { holder ?= { dynasty ?= dynasty:xj_house_1 } }
+     change_county_control = 8
+    }
+   }
+   add_character_modifier = { modifier = xj_xp_guard years = 10 }
+  }
+ }
+}
+
+xj_xp.0202 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0202.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { xj_rank >= 2 } desc = xj_xp.0202.other }
+   triggered_desc = { trigger = { NOT = { AND = { character:xj_2 ?= { is_alive = yes is_spouse_of = character:xjj_rou } character:xjj_rou ?= { is_alive = yes  } } } } desc = xj_xp.0202.solo }
+   desc = xj_xp.0202.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 202
+ }
+ option = {
+  name = xj_xp.0202.a
+  trigger = {
+   character:xj_2 ?= { is_alive = yes is_spouse_of = character:xjj_rou } character:xjj_rou ?= { is_alive = yes  } xj_rank < 2
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0202.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 203 }
+   xj_xp_reading = yes
+   character:xj_2 ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain20 years = 12 }
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_xp.0202.b
+  trigger = {
+   xj_rank >= 2
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0202.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 203 }
+   change_variable = { name = xj_tuition add = 2 }
+   capital_county ?= {
+    change_county_control = 5
+   }
+  }
+ }
+ option = {
+  name = xj_xp.0202.c
+  trigger = {
+   NOT = { AND = { character:xj_2 ?= { is_alive = yes is_spouse_of = character:xjj_rou } character:xjj_rou ?= { is_alive = yes  } } } xj_rank < 2
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0202.c.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 203 }
+   xj_xp_reading = yes
+  }
+ }
+}
+
+xj_xp.0203 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0203.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xj_4 ?= { is_alive = yes } character:xjj_feng ?= { is_alive = yes  } character:xjj_er ?= { is_alive = yes  } character:xjj_ye ?= { is_alive = yes  } } } } desc = xj_xp.0203.few }
+   desc = xj_xp.0203.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 203
+ }
+ option = {
+  name = xj_xp.0203.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0203.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 0 }
+   give_nickname = nick_xj_iron_patriarch
+   add_character_modifier = { modifier = xj_xp_regent }
+   character:xj_4 ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain15 years = 12 }
+    }
+   }
+   character:xjj_feng ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain15 years = 12 }
+    }
+   }
+  }
+ }
+}
+
+xj_xp.0301 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_arc106 }
+ title = xj_xp.0301.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_dong ?= { is_alive = yes  } character:xj_902 ?= { is_alive = yes } } } } desc = xj_xp.0301.few }
+   desc = xj_xp.0301.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 301
+ }
+ option = {
+  name = xj_xp.0301.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0301.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 302 }
+   if = {
+    limit = { has_character_modifier = xj_xp_bisi_yansheng_modifier }
+    remove_character_modifier = xj_xp_bisi_yansheng_modifier
+   }
+   add_character_modifier = { modifier = xj_xp_locust_curse_body_modifier }
+   xj_xp_pearl = yes
+  }
+ }
+}
+
+xj_xp.0302 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0302.t
+ desc = xj_xp.0302.desc
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 302
+ }
+ option = {
+  name = xj_xp.0302.a
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0302.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 303 }
+   add_prestige = 90
+   add_stress = 20
+   add_character_flag = xj_xp_shadow
+  }
+ }
+}
+
+xj_xp.0303 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xj_xp.0303.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { NOT = { AND = { character:xjj_tian ?= { is_alive = yes  } character:xj_2 ?= { is_alive = yes } character:xj_4 ?= { is_alive = yes } } } } desc = xj_xp.0303.few }
+   desc = xj_xp.0303.desc
+  }
+ }
+ trigger = {
+  xj_xp_hero = yes var:xj_xp_step ?= 303
+ }
+ option = {
+  name = xj_xp.0303.a
+  trigger = {
+   character:xj_2 ?= { is_alive = yes } character:xj_4 ?= { is_alive = yes }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0303.a.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 0 }
+   give_nickname = nick_xj_locust_ghost
+   dynasty ?= {
+    add_dynasty_modifier = { modifier = xj_xp_dynasty_shadow_locust years = 20 }
+   }
+   character:xj_4 ?= {
+    if = {
+     limit = { is_alive = yes }
+     xj_init = yes
+     add_stewardship_skill = 1
+    }
+   }
+  }
+ }
+ option = {
+  name = xj_xp.0303.b
+  trigger = {
+   NOT = { AND = { character:xj_2 ?= { is_alive = yes } character:xj_4 ?= { is_alive = yes } } }
+  }
+  ai_chance = { base = 100 }
+  custom_tooltip = xj_xp.0303.b.tt
+  hidden_effect = {
+   remove_character_flag = xj_xp_dialog
+   set_variable = { name = xj_xp_step value = 0 }
+   give_nickname = nick_xj_locust_ghost
+   dynasty ?= {
+    add_dynasty_modifier = { modifier = xj_xp_dynasty_shadow_locust years = 20 }
+   }
+   add_prestige = 10
+  }
+ }
+}

@@ -1,0 +1,976 @@
+﻿namespace = xjsky
+
+xjsky.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjsky.0001.t
+ desc = xjsky.0001.d
+ option = {
+  name = xjsky.0001.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.0001 }  } 
+ }
+ option = {
+  name = xjsky.0001.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0010 }  } 
+ }
+ option = {
+  name = xjsky.0001.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0011 }  } 
+ }
+ option = {
+  name = xjsky.0001.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0012 }  } 
+ }
+ option = {
+  name = xjsky.0001.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0013 }  } 
+ }
+ option = {
+  name = xjsky.0001.opt_6
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0014 }  } 
+ }
+ option = {
+  name = xjsky.0001.opt_7
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjbook.9902 }  } 
+ }
+ option = {
+  name = xjsky.0001.opt_8
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0010 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjsky.0010.t
+ desc = xjsky.0010.d
+ option = {
+  name = xjsky.0010.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0101 }  } 
+ }
+ option = {
+  name = xjsky.0010.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0102 }  } 
+ }
+ option = {
+  name = xjsky.0010.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0103 }  } 
+ }
+ option = {
+  name = xjsky.0010.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0104 }  } 
+ }
+ option = {
+  name = xjsky.0010.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0001 }  } 
+ }
+ option = {
+  name = xjsky.0010.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0011 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjsky.0011.t
+ desc = xjsky.0011.d
+ option = {
+  name = xjsky.0011.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0105 }  } 
+ }
+ option = {
+  name = xjsky.0011.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0106 }  } 
+ }
+ option = {
+  name = xjsky.0011.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0107 }  } 
+ }
+ option = {
+  name = xjsky.0011.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0108 }  } 
+ }
+ option = {
+  name = xjsky.0011.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0001 }  } 
+ }
+ option = {
+  name = xjsky.0011.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0012 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjsky.0012.t
+ desc = xjsky.0012.d
+ option = {
+  name = xjsky.0012.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0109 }  } 
+ }
+ option = {
+  name = xjsky.0012.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0110 }  } 
+ }
+ option = {
+  name = xjsky.0012.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0111 }  } 
+ }
+ option = {
+  name = xjsky.0012.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0112 }  } 
+ }
+ option = {
+  name = xjsky.0012.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0001 }  } 
+ }
+ option = {
+  name = xjsky.0012.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0013 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjsky.0013.t
+ desc = xjsky.0013.d
+ option = {
+  name = xjsky.0013.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0113 }  } 
+ }
+ option = {
+  name = xjsky.0013.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0114 }  } 
+ }
+ option = {
+  name = xjsky.0013.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0115 }  } 
+ }
+ option = {
+  name = xjsky.0013.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0116 }  } 
+ }
+ option = {
+  name = xjsky.0013.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0001 }  } 
+ }
+ option = {
+  name = xjsky.0013.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0014 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjsky.0014.t
+ desc = xjsky.0014.d
+ option = {
+  name = xjsky.0014.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0117 }  } 
+ }
+ option = {
+  name = xjsky.0014.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0118 }  } 
+ }
+ option = {
+  name = xjsky.0014.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0119 }  } 
+ }
+ option = {
+  name = xjsky.0014.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0120 }  } 
+ }
+ option = {
+  name = xjsky.0014.opt_5
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0001 }  } 
+ }
+ option = {
+  name = xjsky.0014.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0101 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1201 }
+ title = xjsky.0101.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1201 character:xj_1201 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0101.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_0 } desc = xjsky.0101.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0101.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0101.d_3 }
+  triggered_desc = { trigger = { xj_trace_0 = yes character:xj_1201 = { has_character_modifier = xj_shade } } desc = xjsky.0101.d_4 }
+  triggered_desc = { trigger = { xj_trace_0 = yes } desc = xjsky.0101.d_5 }
+  desc = xjsky.0101.d_6
+ } }
+ option = {
+  name = xjsky.0101.opt_1
+  trigger = { xj_trace_0 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_0 = yes } custom_tooltip = xj_trace_0_hint 
+ }
+ option = {
+  name = xjsky.0101.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0102 }  } 
+ }
+ option = {
+  name = xjsky.0101.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0010 }  } 
+ }
+ option = {
+  name = xjsky.0101.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0102 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1202 }
+ title = xjsky.0102.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1202 character:xj_1202 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0102.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_1 } desc = xjsky.0102.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0102.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0102.d_3 }
+  triggered_desc = { trigger = { xj_trace_1 = yes character:xj_1202 = { has_character_modifier = xj_shade } } desc = xjsky.0102.d_4 }
+  triggered_desc = { trigger = { xj_trace_1 = yes } desc = xjsky.0102.d_5 }
+  desc = xjsky.0102.d_6
+ } }
+ option = {
+  name = xjsky.0102.opt_1
+  trigger = { xj_trace_1 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_1 = yes } custom_tooltip = xj_trace_1_hint 
+ }
+ option = {
+  name = xjsky.0102.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0103 }  } 
+ }
+ option = {
+  name = xjsky.0102.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0010 }  } 
+ }
+ option = {
+  name = xjsky.0102.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0103 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1203 }
+ title = xjsky.0103.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1203 character:xj_1203 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0103.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_2 } desc = xjsky.0103.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0103.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0103.d_3 }
+  triggered_desc = { trigger = { xj_trace_2 = yes character:xj_1203 = { has_character_modifier = xj_shade } } desc = xjsky.0103.d_4 }
+  triggered_desc = { trigger = { xj_trace_2 = yes } desc = xjsky.0103.d_5 }
+  desc = xjsky.0103.d_6
+ } }
+ option = {
+  name = xjsky.0103.opt_1
+  trigger = { xj_trace_2 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_2 = yes } custom_tooltip = xj_trace_2_hint 
+ }
+ option = {
+  name = xjsky.0103.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0104 }  } 
+ }
+ option = {
+  name = xjsky.0103.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0010 }  } 
+ }
+ option = {
+  name = xjsky.0103.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0104 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_v_1204 }
+ title = xjsky.0104.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1204 character:xj_1204 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0104.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_3 } desc = xjsky.0104.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0104.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0104.d_3 }
+  triggered_desc = { trigger = { xj_trace_3 = yes character:xj_1204 = { has_character_modifier = xj_shade } } desc = xjsky.0104.d_4 }
+  triggered_desc = { trigger = { xj_trace_3 = yes } desc = xjsky.0104.d_5 }
+  desc = xjsky.0104.d_6
+ } }
+ option = {
+  name = xjsky.0104.opt_1
+  trigger = { xj_trace_3 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_3 = yes } custom_tooltip = xj_trace_3_hint 
+ }
+ option = {
+  name = xjsky.0104.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0105 }  } 
+ }
+ option = {
+  name = xjsky.0104.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0010 }  } 
+ }
+ option = {
+  name = xjsky.0104.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0105 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjsky.0105.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1601 character:xj_1601 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0105.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_4 } desc = xjsky.0105.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0105.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0105.d_3 }
+  triggered_desc = { trigger = { xj_trace_4 = yes character:xj_1601 = { has_character_modifier = xj_shade } } desc = xjsky.0105.d_4 }
+  triggered_desc = { trigger = { xj_trace_4 = yes } desc = xjsky.0105.d_5 }
+  desc = xjsky.0105.d_6
+ } }
+ option = {
+  name = xjsky.0105.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1601 }  } 
+ }
+ option = {
+  name = xjsky.0105.opt_2
+  trigger = { xj_trace_4 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_4 = yes } custom_tooltip = xj_trace_4_hint 
+ }
+ option = {
+  name = xjsky.0105.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0106 }  } 
+ }
+ option = {
+  name = xjsky.0105.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0011 }  } 
+ }
+ option = {
+  name = xjsky.0105.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0106 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjsky.0106.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1605 character:xj_1605 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0106.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_5 } desc = xjsky.0106.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0106.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0106.d_3 }
+  triggered_desc = { trigger = { xj_trace_5 = yes character:xj_1605 = { has_character_modifier = xj_shade } } desc = xjsky.0106.d_4 }
+  triggered_desc = { trigger = { xj_trace_5 = yes } desc = xjsky.0106.d_5 }
+  desc = xjsky.0106.d_6
+ } }
+ option = {
+  name = xjsky.0106.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1605 }  } 
+ }
+ option = {
+  name = xjsky.0106.opt_2
+  trigger = { xj_trace_5 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_5 = yes } custom_tooltip = xj_trace_5_hint 
+ }
+ option = {
+  name = xjsky.0106.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0107 }  } 
+ }
+ option = {
+  name = xjsky.0106.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0011 }  } 
+ }
+ option = {
+  name = xjsky.0106.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0107 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjsky.0107.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1603 character:xj_1603 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0107.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_6 } desc = xjsky.0107.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0107.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0107.d_3 }
+  triggered_desc = { trigger = { var:xj_bills >= 6 } desc = xjsky.0107.d_4 }
+  triggered_desc = { trigger = { xj_trace_6 = yes character:xj_1603 = { has_character_modifier = xj_shade } } desc = xjsky.0107.d_5 }
+  triggered_desc = { trigger = { xj_trace_6 = yes } desc = xjsky.0107.d_6 }
+  desc = xjsky.0107.d_7
+ } }
+ option = {
+  name = xjsky.0107.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1603 }  } 
+ }
+ option = {
+  name = xjsky.0107.opt_2
+  trigger = { xj_trace_6 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_6 = yes } custom_tooltip = xj_trace_6_hint 
+ }
+ option = {
+  name = xjsky.0107.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0108 }  } 
+ }
+ option = {
+  name = xjsky.0107.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0011 }  } 
+ }
+ option = {
+  name = xjsky.0107.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0108 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjsky.0108.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = character:xj_1606 character:xj_1606 = { is_alive = yes xj_open_sky = yes } } } desc = xjsky.0108.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_traced_7 } desc = xjsky.0108.d_1 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0108.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0108.d_3 }
+  triggered_desc = { trigger = { xj_trace_7 = yes character:xj_1606 = { has_character_modifier = xj_shade } } desc = xjsky.0108.d_4 }
+  triggered_desc = { trigger = { xj_trace_7 = yes } desc = xjsky.0108.d_5 }
+  desc = xjsky.0108.d_6
+ } }
+ option = {
+  name = xjsky.0108.opt_1
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjcaves.1606 }  } 
+ }
+ option = {
+  name = xjsky.0108.opt_2
+  trigger = { xj_trace_7 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_7 = yes } custom_tooltip = xj_trace_7_hint 
+ }
+ option = {
+  name = xjsky.0108.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0109 }  } 
+ }
+ option = {
+  name = xjsky.0108.opt_4
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0011 }  } 
+ }
+ option = {
+  name = xjsky.0108.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0109 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjsky.0109.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_8 } desc = xjsky.0109.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0109.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0109.d_2 }
+  triggered_desc = { trigger = { xj_trace_8 = yes } desc = xjsky.0109.d_3 }
+  desc = xjsky.0109.d_4
+ } }
+ option = {
+  name = xjsky.0109.opt_1
+  trigger = { xj_trace_8 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_8 = yes } custom_tooltip = xj_trace_8_hint 
+ }
+ option = {
+  name = xjsky.0109.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0110 }  } 
+ }
+ option = {
+  name = xjsky.0109.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0012 }  } 
+ }
+ option = {
+  name = xjsky.0109.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0110 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjsky.0110.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_9 } desc = xjsky.0110.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0110.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0110.d_2 }
+  triggered_desc = { trigger = { xj_trace_9 = yes } desc = xjsky.0110.d_3 }
+  desc = xjsky.0110.d_4
+ } }
+ option = {
+  name = xjsky.0110.opt_1
+  trigger = { xj_trace_9 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_9 = yes } custom_tooltip = xj_trace_9_hint 
+ }
+ option = {
+  name = xjsky.0110.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0111 }  } 
+ }
+ option = {
+  name = xjsky.0110.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0012 }  } 
+ }
+ option = {
+  name = xjsky.0110.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0111 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjsky.0111.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_10 } desc = xjsky.0111.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0111.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0111.d_2 }
+  triggered_desc = { trigger = { xj_trace_10 = yes } desc = xjsky.0111.d_3 }
+  desc = xjsky.0111.d_4
+ } }
+ option = {
+  name = xjsky.0111.opt_1
+  trigger = { xj_trace_10 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_10 = yes } custom_tooltip = xj_trace_10_hint 
+ }
+ option = {
+  name = xjsky.0111.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0112 }  } 
+ }
+ option = {
+  name = xjsky.0111.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0012 }  } 
+ }
+ option = {
+  name = xjsky.0111.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0112 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjsky.0112.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_11 } desc = xjsky.0112.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0112.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0112.d_2 }
+  triggered_desc = { trigger = { xj_trace_11 = yes } desc = xjsky.0112.d_3 }
+  desc = xjsky.0112.d_4
+ } }
+ option = {
+  name = xjsky.0112.opt_1
+  trigger = { xj_trace_11 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_11 = yes } custom_tooltip = xj_trace_11_hint 
+ }
+ option = {
+  name = xjsky.0112.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0113 }  } 
+ }
+ option = {
+  name = xjsky.0112.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0012 }  } 
+ }
+ option = {
+  name = xjsky.0112.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0113 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjsky.0113.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_12 } desc = xjsky.0113.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0113.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0113.d_2 }
+  triggered_desc = { trigger = { xj_trace_12 = yes } desc = xjsky.0113.d_3 }
+  desc = xjsky.0113.d_4
+ } }
+ option = {
+  name = xjsky.0113.opt_1
+  trigger = { xj_trace_12 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_12 = yes } custom_tooltip = xj_trace_12_hint 
+ }
+ option = {
+  name = xjsky.0113.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0114 }  } 
+ }
+ option = {
+  name = xjsky.0113.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0013 }  } 
+ }
+ option = {
+  name = xjsky.0113.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0114 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjsky.0114.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_13 } desc = xjsky.0114.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0114.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0114.d_2 }
+  triggered_desc = { trigger = { xj_trace_13 = yes } desc = xjsky.0114.d_3 }
+  desc = xjsky.0114.d_4
+ } }
+ option = {
+  name = xjsky.0114.opt_1
+  trigger = { xj_trace_13 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_13 = yes } custom_tooltip = xj_trace_13_hint 
+ }
+ option = {
+  name = xjsky.0114.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0115 }  } 
+ }
+ option = {
+  name = xjsky.0114.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0013 }  } 
+ }
+ option = {
+  name = xjsky.0114.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0115 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjsky.0115.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_14 } desc = xjsky.0115.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0115.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0115.d_2 }
+  triggered_desc = { trigger = { xj_trace_14 = yes } desc = xjsky.0115.d_3 }
+  desc = xjsky.0115.d_4
+ } }
+ option = {
+  name = xjsky.0115.opt_1
+  trigger = { xj_trace_14 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_14 = yes } custom_tooltip = xj_trace_14_hint 
+ }
+ option = {
+  name = xjsky.0115.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0116 }  } 
+ }
+ option = {
+  name = xjsky.0115.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0013 }  } 
+ }
+ option = {
+  name = xjsky.0115.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0116 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjsky.0116.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_15 } desc = xjsky.0116.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0116.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0116.d_2 }
+  triggered_desc = { trigger = { xj_trace_15 = yes } desc = xjsky.0116.d_3 }
+  desc = xjsky.0116.d_4
+ } }
+ option = {
+  name = xjsky.0116.opt_1
+  trigger = { xj_trace_15 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_15 = yes } custom_tooltip = xj_trace_15_hint 
+ }
+ option = {
+  name = xjsky.0116.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0117 }  } 
+ }
+ option = {
+  name = xjsky.0116.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0013 }  } 
+ }
+ option = {
+  name = xjsky.0116.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0117 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjsky.0117.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_16 } desc = xjsky.0117.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0117.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0117.d_2 }
+  triggered_desc = { trigger = { xj_trace_16 = yes } desc = xjsky.0117.d_3 }
+  desc = xjsky.0117.d_4
+ } }
+ option = {
+  name = xjsky.0117.opt_1
+  trigger = { xj_trace_16 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_16 = yes } custom_tooltip = xj_trace_16_hint 
+ }
+ option = {
+  name = xjsky.0117.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0118 }  } 
+ }
+ option = {
+  name = xjsky.0117.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0014 }  } 
+ }
+ option = {
+  name = xjsky.0117.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0118 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjsky.0118.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_17 } desc = xjsky.0118.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0118.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0118.d_2 }
+  triggered_desc = { trigger = { xj_trace_17 = yes } desc = xjsky.0118.d_3 }
+  desc = xjsky.0118.d_4
+ } }
+ option = {
+  name = xjsky.0118.opt_1
+  trigger = { xj_trace_17 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_17 = yes } custom_tooltip = xj_trace_17_hint 
+ }
+ option = {
+  name = xjsky.0118.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0119 }  } 
+ }
+ option = {
+  name = xjsky.0118.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0014 }  } 
+ }
+ option = {
+  name = xjsky.0118.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0119 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjsky.0119.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_18 } desc = xjsky.0119.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0119.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0119.d_2 }
+  triggered_desc = { trigger = { xj_trace_18 = yes } desc = xjsky.0119.d_3 }
+  desc = xjsky.0119.d_4
+ } }
+ option = {
+  name = xjsky.0119.opt_1
+  trigger = { xj_trace_18 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_18 = yes } custom_tooltip = xj_trace_18_hint 
+ }
+ option = {
+  name = xjsky.0119.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0120 }  } 
+ }
+ option = {
+  name = xjsky.0119.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0014 }  } 
+ }
+ option = {
+  name = xjsky.0119.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjsky.0120 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sword }
+ title = xjsky.0120.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_traced_19 } desc = xjsky.0120.d_0 }
+  triggered_desc = { trigger = { xj_rank >= 5 } desc = xjsky.0120.d_1 }
+  triggered_desc = { trigger = { has_character_modifier = xj_sky_wait } desc = xjsky.0120.d_2 }
+  triggered_desc = { trigger = { xj_trace_19 = yes } desc = xjsky.0120.d_3 }
+  desc = xjsky.0120.d_4
+ } }
+ option = {
+  name = xjsky.0120.opt_1
+  trigger = { xj_trace_19 = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_take_trace_19 = yes } custom_tooltip = xj_trace_19_hint 
+ }
+ option = {
+  name = xjsky.0120.opt_2
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0101 }  } 
+ }
+ option = {
+  name = xjsky.0120.opt_3
+  ai_chance = { base = 10 }
+  hidden_effect = { trigger_event = { id = xjsky.0014 }  } 
+ }
+ option = {
+  name = xjsky.0120.opt_4
+  ai_chance = { base = 10 }
+  
+ }
+}

@@ -1,0 +1,9 @@
+﻿namespace = xjward
+xjward.0001 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  # Another participant may already have closed it, or its parties may have changed.
+  scope:xjw_war_to_review ?= { xj_close_illegal_war = yes }
+ }
+}

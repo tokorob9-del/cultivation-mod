@@ -1,0 +1,59 @@
+﻿namespace = xjmt
+xjmt.0001 = {
+ type = character_event
+ title = xjmt.0001.t desc = xjmt.0001.d theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjmt_unassigned = yes }
+ option = { name = xjmt_take_vows_lotus trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = lotus } }
+ option = { name = xjmt_take_vows_precept trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = precept } }
+ option = { name = xjmt_take_vows_wrath trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = wrath } }
+ option = { name = xjmt_take_vows_desire trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = desire } }
+ option = { name = xjmt.0001.more trigger_event = { id = xjmt.0002 } }
+ option = { name = xjmt_later }
+}
+xjmt.0002 = {
+ type = character_event
+ title = xjmt.0002.t desc = xjmt.0002.d theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { xjmt_unassigned = yes }
+ option = { name = xjmt_take_vows_void trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = void } }
+ option = { name = xjmt_take_vows_mercy trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = mercy } }
+ option = { name = xjmt_take_vows_mu trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = mu } }
+ option = { name = xjmt_take_vows_konghai trigger = { xjmt_unassigned = yes } xjmt_recover = { LINE = konghai } }
+ option = { name = xjmt_take_vows_liao trigger = { xjmt_may_recover_old = yes } xjmt_recover = { LINE = liao } }
+ option = { name = xjmt.0002.more trigger_event = { id = xjmt.0001 } }
+ option = { name = xjmt_later }
+}
+
+xjmt.0010 = {
+ type = character_event
+ title = xjmt.0010.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { NOT = { exists = scope:xjmt_envoy } } desc = xjmt.0010.none }
+  triggered_desc = { trigger = { xjgs_path = yes } desc = xjmt.0010.old }
+  triggered_desc = { trigger = { xjfs_south = yes } desc = xjmt.0010.south }
+  triggered_desc = { trigger = { has_character_flag = xjmp_independent } desc = xjmp.0010.solo }
+  desc = xjmt.0010.now
+ } }
+ trigger = { xjmt_still = yes }
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjmt_envoy trigger = { exists = scope:xjmt_envoy } }
+ immediate = { xjmt_pick = yes }
+ option = { name = xjmt.0010.a trigger = { xjgs_path = yes xjmt_can_teach = yes } custom_tooltip = xjmt.0010.a_tt hidden_effect = { xjmt_pass = yes } }
+ option = { name = xjmt.0010.b trigger = { xjfs_current = yes xjmt_can_teach = yes } custom_tooltip = xjmt.0010.b_tt hidden_effect = { xjmt_pass = yes } }
+ option = { name = xjmt.0010.c trigger = { xjmt_can_guard = yes } custom_tooltip = xjmt.0010.c_tt hidden_effect = { xjmt_guard = yes } }
+ option = { name = xjmt.0010.e trigger = { xjmt_can_aid = yes } custom_tooltip = xjmt.0010.e_tt hidden_effect = { xjmt_aid = yes } }
+ option = { name = xjmt.0010.back }
+}
+xjmt.0011 = {
+ type = character_event
+ title = xjmt_south_try desc = xjmt.0011.d
+ theme = learning override_background = { reference = xj_vigil } left_portrait = { character = root }
+ trigger = { xjfs_south = yes has_trait = xj_b4 xjgs_proven = no }
+ option = { name = xjmt.0011.a trigger = { xjfs_can_succeed = yes xjmp_vow_open = yes } custom_tooltip = xjmp_sea_tt open_view_data = { view = activity_list_detail_host_window data = activity_type:activity_xjmp_vow player = root } }
+ option = { name = xjmt.0011.b }
+}

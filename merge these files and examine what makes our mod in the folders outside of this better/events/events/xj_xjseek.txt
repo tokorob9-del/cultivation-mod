@@ -1,0 +1,592 @@
+﻿namespace = xjseek
+
+xjseek.0030 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjseek.0030.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_keeps_east = yes } desc = xjseek.0030.d_0 }
+  triggered_desc = { trigger = { exists = global_var:xj_cache_east exists = global_var:xj_cache_east.artifact_owner } desc = xjseek.0030.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_found_east } desc = xjseek.0030.d_2 }
+  desc = xjseek.0030.d_3
+ } }
+ left_portrait = { character = root }
+ immediate = { if = { limit = { exists = global_var:xj_cache_east exists = global_var:xj_cache_east.artifact_owner } global_var:xj_cache_east.artifact_owner = { save_scope_as = xj_keeper } }  }
+ option = {
+  name = xjseek.0030.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0030.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0031 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjseek.0031.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_keeps_hill = yes } desc = xjseek.0031.d_0 }
+  triggered_desc = { trigger = { exists = global_var:xj_cache_hill exists = global_var:xj_cache_hill.artifact_owner } desc = xjseek.0031.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_found_hill } desc = xjseek.0031.d_2 }
+  desc = xjseek.0031.d_3
+ } }
+ left_portrait = { character = root }
+ immediate = { if = { limit = { exists = global_var:xj_cache_hill exists = global_var:xj_cache_hill.artifact_owner } global_var:xj_cache_hill.artifact_owner = { save_scope_as = xj_keeper } }  }
+ option = {
+  name = xjseek.0031.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0031.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0032 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjseek.0032.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_keeps_tide = yes } desc = xjseek.0032.d_0 }
+  triggered_desc = { trigger = { exists = global_var:xj_cache_tide exists = global_var:xj_cache_tide.artifact_owner } desc = xjseek.0032.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_found_tide } desc = xjseek.0032.d_2 }
+  desc = xjseek.0032.d_3
+ } }
+ left_portrait = { character = root }
+ immediate = { if = { limit = { exists = global_var:xj_cache_tide exists = global_var:xj_cache_tide.artifact_owner } global_var:xj_cache_tide.artifact_owner = { save_scope_as = xj_keeper } }  }
+ option = {
+  name = xjseek.0032.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0032.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0033 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjseek.0033.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_keeps_booklet = yes } desc = xjseek.0033.d_0 }
+  triggered_desc = { trigger = { exists = global_var:xj_cache_booklet exists = global_var:xj_cache_booklet.artifact_owner } desc = xjseek.0033.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_found_booklet } desc = xjseek.0033.d_2 }
+  desc = xjseek.0033.d_3
+ } }
+ left_portrait = { character = root }
+ immediate = { if = { limit = { exists = global_var:xj_cache_booklet exists = global_var:xj_cache_booklet.artifact_owner } global_var:xj_cache_booklet.artifact_owner = { save_scope_as = xj_keeper } }  }
+ option = {
+  name = xjseek.0033.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0033.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0034 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjseek.0034.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_keeps_dew = yes } desc = xjseek.0034.d_0 }
+  triggered_desc = { trigger = { exists = global_var:xj_cache_dew exists = global_var:xj_cache_dew.artifact_owner } desc = xjseek.0034.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_found_dew } desc = xjseek.0034.d_2 }
+  desc = xjseek.0034.d_3
+ } }
+ left_portrait = { character = root }
+ immediate = { if = { limit = { exists = global_var:xj_cache_dew exists = global_var:xj_cache_dew.artifact_owner } global_var:xj_cache_dew.artifact_owner = { save_scope_as = xj_keeper } }  }
+ option = {
+  name = xjseek.0034.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0034.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0029 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjseek.0029.t
+ desc = xjseek.0029.d
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0029.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0030 } 
+ }
+ option = {
+  name = xjseek.0029.opt_2
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0031 } 
+ }
+ option = {
+  name = xjseek.0029.opt_3
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0032 } 
+ }
+ option = {
+  name = xjseek.0029.opt_4
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0033 } 
+ }
+ option = {
+  name = xjseek.0029.opt_5
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0034 } 
+ }
+ option = {
+  name = xjseek.0029.opt_6
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0001 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjseek.0001.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_carries_yuan = yes  } desc = xjseek.0001.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_found_east } desc = xjseek.0001.d_1 }
+  desc = xjseek.0001.d_2
+ } }
+ left_portrait = { character = root }
+ trigger = { xj_on_quay = yes var:xj_dock = 1 }
+ option = {
+  name = xjseek.0001.opt_1
+  trigger = { NOR = { has_global_variable = xj_found_east exists = global_var:xj_cache_east }xj_carries_yuan = no var:xj_bills >= 3 xj_sea_house = no }
+  ai_chance = { base = 60 }
+  change_variable = { name = xj_bills add = -3 } xj_take_1 = yes 
+ }
+ option = {
+  name = xjseek.0001.opt_2
+  trigger = { NOR = { has_global_variable = xj_found_east exists = global_var:xj_cache_east }xj_carries_yuan = no var:xj_bills >= 2 xj_sea_house = yes }
+  ai_chance = { base = 70 }
+  change_variable = { name = xj_bills add = -2 } xj_take_1 = yes 
+ }
+ option = {
+  name = xjseek.0001.opt_3
+  trigger = { NOR = { has_global_variable = xj_found_east exists = global_var:xj_cache_east }xj_carries_yuan = no gold >= 35 }
+  ai_chance = { base = 16 }
+  remove_short_term_gold = 35 add_character_flag = xj_owed random_list = { 35 = { xj_take_1 = yes  } 65 = { add_character_flag = xj_taken add_character_flag = xj_empty_jar add_character_modifier = { modifier = xj_residue days = 730 } add_stress = 15 } } 
+ }
+ option = {
+  name = xjseek.0001.opt_4
+  ai_chance = { base = 2 }
+  add_character_flag = xj_taken add_stress = -8
+ }
+}
+
+xjseek.0002 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjseek.0002.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_found_hill } desc = xjseek.0002.d_0 }
+  desc = xjseek.0002.d_1
+ } }
+ left_portrait = { character = root }
+ trigger = { xj_on_quay = yes var:xj_dock = 2 }
+ option = {
+  name = xjseek.0002.opt_1
+  trigger = { NOR = { has_global_variable = xj_found_hill exists = global_var:xj_cache_hill }xj_carries_yuan = no var:xj_merits >= 8 var:xj_witness >= 3 }
+  ai_chance = { base = 55 }
+  change_variable = { name = xj_merits add = -8 } change_variable = { name = xj_witness add = -3 } xj_take_2 = yes 
+ }
+ option = {
+  name = xjseek.0002.opt_2
+  trigger = { NOR = { has_global_variable = xj_found_hill exists = global_var:xj_cache_hill }xj_carries_yuan = no var:xj_tuition >= 3 }
+  ai_chance = { base = 19 }
+  change_variable = { name = xj_tuition add = -3 } random_list = { 40 = { xj_take_2 = yes  } 60 = { add_character_flag = xj_taken add_character_flag = xj_empty_jar add_character_modifier = { modifier = xj_residue days = 730 } add_stress = 15 } } 
+ }
+ option = {
+  name = xjseek.0002.opt_3
+  trigger = { NOR = { has_global_variable = xj_found_booklet exists = global_var:xj_cache_booklet }var:xj_leaf >= 4 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_leaf add = -4 } add_character_flag = xj_taken add_character_flag = xj_ask_booklet 
+ }
+ option = {
+  name = xjseek.0002.opt_4
+  ai_chance = { base = 2 }
+  add_character_flag = xj_taken add_stress = -8
+ }
+}
+
+xjseek.0003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjseek.0003.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_new_dew = no  } desc = xjseek.0003.d_0 }
+  desc = xjseek.0003.d_1
+ } }
+ left_portrait = { character = root }
+ trigger = { xj_on_quay = yes var:xj_dock = 3 }
+ option = {
+  name = xjseek.0003.opt_1
+  trigger = { xj_new_dew = yes xj_carries_yuan = no var:xj_drug >= 6 var:xj_leaf >= 4 gold >= 40 }
+  ai_chance = { base = 55 }
+  change_variable = { name = xj_drug add = -6 } change_variable = { name = xj_leaf add = -4 } remove_short_term_gold = 40 xj_take_3 = yes 
+ }
+ option = {
+  name = xjseek.0003.opt_2
+  trigger = { xj_new_dew = yes xj_carries_yuan = no xj_forge_doctor = yes var:xj_drug >= 6 var:xj_leaf >= 3 var:xj_power >= 6 }
+  ai_chance = { base = 80 }
+  change_variable = { name = xj_drug add = -6 } change_variable = { name = xj_leaf add = -3 } change_variable = { name = xj_power add = -6 } xj_take_3 = yes 
+ }
+ option = {
+  name = xjseek.0003.opt_3
+  trigger = { xj_keeps_elixir = no var:xj_drug >= 4 gold >= 20 }
+  ai_chance = { base = 9 }
+  change_variable = { name = xj_drug add = -4 } remove_short_term_gold = 20 add_character_flag = xj_taken add_character_flag = xj_ask_elixir 
+ }
+ option = {
+  name = xjseek.0003.opt_4
+  ai_chance = { base = 2 }
+  add_character_flag = xj_taken add_stress = -8
+ }
+}
+
+xjseek.0004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjseek.0004.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_empty_jar } desc = xjseek.0004.d_0 }
+  triggered_desc = { trigger = { xj_wind_window = yes } desc = xjseek.0004.d_1 }
+  desc = xjseek.0004.d_2
+ } }
+ left_portrait = { character = root }
+ trigger = { xj_before_lake = yes }
+ option = {
+  name = xjseek.0004.opt_1
+  trigger = { var:xj_clue >= 6 var:xj_witness >= 4 }
+  ai_chance = { base = 60 }
+  change_variable = { name = xj_clue add = -6 } change_variable = { name = xj_witness add = -4 } set_variable = { name = xj_mist value = 2 } add_character_flag = xj_watched 
+ }
+ option = {
+  name = xjseek.0004.opt_2
+  trigger = { var:xj_clue >= 4 OR = { xj_keeps_booklet = yes xj_keeps_tide = yes } }
+  ai_chance = { base = 80 }
+  change_variable = { name = xj_clue add = -4 } set_variable = { name = xj_mist value = 2 } add_character_flag = xj_watched 
+ }
+ option = {
+  name = xjseek.0004.opt_3
+  trigger = { xj_wind_window = yes xj_wind_hand = yes var:xj_power >= 4 var:xj_clue >= 3 }
+  ai_chance = { base = 55 }
+  change_variable = { name = xj_power add = -4 } change_variable = { name = xj_clue add = -3 } set_variable = { name = xj_mist value = 2 } add_character_flag = xj_watched 
+ }
+ option = {
+  name = xjseek.0004.opt_4
+  trigger = { var:xj_power >= 3 xj_wind_window = yes }
+  ai_chance = { base = 20 }
+  change_variable = { name = xj_power add = -3 } random_list = { 65 = { set_variable = { name = xj_mist value = 1 } add_character_flag = xj_watched  } 35 = { set_variable = { name = xj_mist value = 0 } add_character_flag = xj_watched  add_stress = 13 } } 
+ }
+ option = {
+  name = xjseek.0004.opt_5
+  trigger = { var:xj_power >= 3 xj_wind_window = no }
+  ai_chance = { base = 15 }
+  change_variable = { name = xj_power add = -3 } random_list = { 30 = { set_variable = { name = xj_mist value = 1 } add_character_flag = xj_watched  } 70 = { set_variable = { name = xj_mist value = 0 } add_character_flag = xj_watched  add_stress = 13 } } 
+ }
+ option = {
+  name = xjseek.0004.opt_6
+  ai_chance = { base = 2 }
+  set_variable = { name = xj_mist value = 0 } add_character_flag = xj_watched add_piety = 20
+ }
+}
+
+xjseek.0005 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjseek.0005.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { var:xj_mist = 2 } desc = xjseek.0005.d_0 }
+  triggered_desc = { trigger = { var:xj_mist = 1 } desc = xjseek.0005.d_1 }
+  desc = xjseek.0005.d_2
+ } }
+ left_portrait = { character = root }
+ trigger = { has_character_flag = xj_seeking var:xj_leg = 3 }
+ option = {
+  name = xjseek.0005.opt_1
+  trigger = { NOR = { has_global_variable = xj_found_tide exists = global_var:xj_cache_tide }var:xj_mist = 2 var:xj_clue >= 8 }
+  ai_chance = { base = 6 }
+  change_variable = { name = xj_clue add = -8 } add_character_flag = xj_ask_tide 
+ }
+ option = {
+  name = xjseek.0005.opt_2
+  ai_chance = { base = 10 }
+  add_stress = -6
+ }
+}
+
+xjseek.0006 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjseek.0006.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_outbid } desc = xjseek.0006.d_0 }
+  triggered_desc = { trigger = { xj_carries_yuan = yes has_character_modifier = xj_lake_mist } desc = xjseek.0006.d_1 }
+  triggered_desc = { trigger = { xj_carries_yuan = yes } desc = xjseek.0006.d_2 }
+  triggered_desc = { trigger = { has_character_modifier = xj_lake_mist } desc = xjseek.0006.d_3 }
+  desc = xjseek.0006.d_4
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0006.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0006.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+ after = { remove_character_flag = xj_outbid  }
+}
+
+xjseek.0090 = {
+ type = character_event
+ hidden = yes
+ immediate = { xj_put_to_bed = yes }
+}
+
+xjseek.0014 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjseek.0014.t
+ desc = xjseek.0014.d
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0014.opt_1
+  ai_chance = { base = 10 }
+  add_stress = -10
+ }
+}
+
+xjseek.0015 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjseek.0015.t
+ desc = xjseek.0015.d
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0015.opt_1
+  ai_chance = { base = 10 }
+  add_stress = 18
+ }
+}
+
+xjseek.0016 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjseek.0016.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { scope:xj_little = { has_character_modifier = xj_unquiet } } desc = xjseek.0016.d_0 }
+  desc = xjseek.0016.d_1
+ } }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_little }
+ option = {
+  name = xjseek.0016.opt_1
+  trigger = { xj_keeps_elixir = yes }
+  ai_chance = { base = 10 }
+  xj_heal_womb = yes
+ }
+ option = {
+  name = xjseek.0016.opt_2
+  ai_chance = { base = 10 }
+  add_prestige = 10
+ }
+}
+
+xjseek.0017 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjseek.0017.t
+ desc = xjseek.0017.d
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_little }
+ option = {
+  name = xjseek.0017.opt_1
+  ai_chance = { base = 10 }
+  add_stress = -14
+ }
+}
+
+xjseek.0018 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjseek.0018.t
+ desc = xjseek.0018.d
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0018.opt_1
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0010 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjseek.0010.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_cradle } desc = xjseek.0010.d_0 }
+  triggered_desc = { trigger = { has_character_modifier = xj_spent_body } desc = xjseek.0010.d_1 }
+  triggered_desc = { trigger = { has_character_flag = xj_heir_done } desc = xjseek.0010.d_2 }
+  triggered_desc = { trigger = { has_character_flag = xj_resting } desc = xjseek.0010.d_3 }
+  triggered_desc = { trigger = { xj_may_conceive = yes  } desc = xjseek.0010.d_4 }
+  desc = xjseek.0010.d_5
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0010.opt_1
+  trigger = { xj_may_conceive = yes  }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0011 } 
+ }
+ option = {
+  name = xjseek.0010.opt_2
+  trigger = { exists = primary_spouse primary_spouse = { is_ai = no } NOT = { var:xj_vowed_to ?= primary_spouse } }
+  ai_chance = { base = 10 }
+  set_variable = { name = xj_vowed_to value = primary_spouse days = 365 } 
+ }
+ option = {
+  name = xjseek.0010.opt_3
+  trigger = { has_variable = xj_vowed_to }
+  ai_chance = { base = 10 }
+  remove_variable = xj_vowed_to 
+ }
+ option = {
+  name = xjseek.0010.opt_4
+  trigger = { xj_keeps_elixir = yes has_character_modifier = xj_spent_body }
+  ai_chance = { base = 10 }
+  xj_heal_womb = yes 
+ }
+ option = {
+  name = xjseek.0010.opt_5
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0012 } 
+ }
+ option = {
+  name = xjseek.0010.opt_6
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0010.opt_7
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0011 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjseek.0011.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_warm_yang = yes } desc = xjseek.0011.d_0 }
+  desc = xjseek.0011.d_1
+ } }
+ left_portrait = { character = root }
+ right_portrait = { character = root.primary_spouse }
+ trigger = { exists = primary_spouse }
+ option = {
+  name = xjseek.0011.opt_1
+  trigger = { xj_may_conceive = yes  }
+  ai_chance = { base = 10 }
+  xj_kindling = yes 
+ }
+ option = {
+  name = xjseek.0011.opt_2
+  trigger = { xj_may_conceive = yes xj_cold_yin = yes  }
+  ai_chance = { base = 10 }
+  add_character_flag = { flag = xj_force_yin days = 1 } xj_kindling = yes 
+ }
+ option = {
+  name = xjseek.0011.opt_3
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjseek.0012 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjseek.0012.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_parents_ready = no } desc = xjseek.0012.d_0 }
+  triggered_desc = { trigger = { primary_spouse = { is_ai = no NOT = { var:xj_vowed_to ?= prev } } } desc = xjseek.0012.d_1 }
+  triggered_desc = { trigger = { xj_carries_yuan = no  } desc = xjseek.0012.d_2 }
+  triggered_desc = { trigger = { NOT = { has_character_modifier = xj_lake_mist } } desc = xjseek.0012.d_3 }
+  triggered_desc = { trigger = { var:xj_power < 6 } desc = xjseek.0012.d_4 }
+  desc = xjseek.0012.d_5
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0012.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0013 } 
+ }
+ option = {
+  name = xjseek.0012.opt_2
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0010 } 
+ }
+}
+
+xjseek.0013 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjseek.0013.t
+ desc = xjseek.0013.d
+ left_portrait = { character = root }
+ option = {
+  name = xjseek.0013.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjseek.0029 } 
+ }
+ option = {
+  name = xjseek.0013.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}

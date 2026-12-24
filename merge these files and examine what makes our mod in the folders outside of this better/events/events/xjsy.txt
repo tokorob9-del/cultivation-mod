@@ -1,0 +1,4089 @@
+﻿namespace = xjsy
+
+xjsy.0101 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 1 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_moon_0
+  trigger = { xjsy_door = yes xjsy_can_moon_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_moon_1
+  trigger = { xjsy_door = yes xjsy_can_moon_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_moon_2
+  trigger = { xjsy_door = yes xjsy_can_moon_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_moon_3
+  trigger = { xjsy_door = yes xjsy_can_moon_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_moon_4
+  trigger = { xjsy_door = yes xjsy_can_moon_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_moon_5
+  trigger = { xjsy_door = yes xjsy_can_moon_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0102 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 2 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_frost_0
+  trigger = { xjsy_door = yes xjsy_can_frost_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_frost_1
+  trigger = { xjsy_door = yes xjsy_can_frost_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_frost_2
+  trigger = { xjsy_door = yes xjsy_can_frost_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_frost_3
+  trigger = { xjsy_door = yes xjsy_can_frost_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_frost_4
+  trigger = { xjsy_door = yes xjsy_can_frost_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_frost_5
+  trigger = { xjsy_door = yes xjsy_can_frost_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0103 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 3 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_dark_0
+  trigger = { xjsy_door = yes xjsy_can_dark_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dark_1
+  trigger = { xjsy_door = yes xjsy_can_dark_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dark_2
+  trigger = { xjsy_door = yes xjsy_can_dark_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dark_3
+  trigger = { xjsy_door = yes xjsy_can_dark_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dark_4
+  trigger = { xjsy_door = yes xjsy_can_dark_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dark_5
+  trigger = { xjsy_door = yes xjsy_can_dark_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0104 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 4 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_solar_0
+  trigger = { xjsy_door = yes xjsy_can_solar_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_solar_1
+  trigger = { xjsy_door = yes xjsy_can_solar_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_solar_2
+  trigger = { xjsy_door = yes xjsy_can_solar_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_solar_3
+  trigger = { xjsy_door = yes xjsy_can_solar_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_solar_4
+  trigger = { xjsy_door = yes xjsy_can_solar_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_solar_5
+  trigger = { xjsy_door = yes xjsy_can_solar_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0105 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 5 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_change_0
+  trigger = { xjsy_door = yes xjsy_can_change_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_change_1
+  trigger = { xjsy_door = yes xjsy_can_change_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_change_2
+  trigger = { xjsy_door = yes xjsy_can_change_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_change_3
+  trigger = { xjsy_door = yes xjsy_can_change_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_change_4
+  trigger = { xjsy_door = yes xjsy_can_change_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_change_5
+  trigger = { xjsy_door = yes xjsy_can_change_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0106 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 6 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_sun_0
+  trigger = { xjsy_door = yes xjsy_can_sun_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sun_1
+  trigger = { xjsy_door = yes xjsy_can_sun_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sun_2
+  trigger = { xjsy_door = yes xjsy_can_sun_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sun_3
+  trigger = { xjsy_door = yes xjsy_can_sun_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sun_4
+  trigger = { xjsy_door = yes xjsy_can_sun_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sun_5
+  trigger = { xjsy_door = yes xjsy_can_sun_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0107 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 7 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_upper_0
+  trigger = { xjsy_door = yes xjsy_can_upper_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_upper_1
+  trigger = { xjsy_door = yes xjsy_can_upper_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_upper_2
+  trigger = { xjsy_door = yes xjsy_can_upper_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_upper_3
+  trigger = { xjsy_door = yes xjsy_can_upper_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_upper_4
+  trigger = { xjsy_door = yes xjsy_can_upper_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_upper_5
+  trigger = { xjsy_door = yes xjsy_can_upper_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0108 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 8 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_cold_0
+  trigger = { xjsy_door = yes xjsy_can_cold_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cold_1
+  trigger = { xjsy_door = yes xjsy_can_cold_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cold_2
+  trigger = { xjsy_door = yes xjsy_can_cold_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cold_3
+  trigger = { xjsy_door = yes xjsy_can_cold_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cold_4
+  trigger = { xjsy_door = yes xjsy_can_cold_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cold_5
+  trigger = { xjsy_door = yes xjsy_can_cold_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0109 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 9 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_purple_0
+  trigger = { xjsy_door = yes xjsy_can_purple_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_purple_1
+  trigger = { xjsy_door = yes xjsy_can_purple_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_purple_2
+  trigger = { xjsy_door = yes xjsy_can_purple_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_purple_3
+  trigger = { xjsy_door = yes xjsy_can_purple_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_purple_4
+  trigger = { xjsy_door = yes xjsy_can_purple_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_purple_5
+  trigger = { xjsy_door = yes xjsy_can_purple_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0110 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 10 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_gold_0
+  trigger = { xjsy_door = yes xjsy_can_gold_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_gold_1
+  trigger = { xjsy_door = yes xjsy_can_gold_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_gold_2
+  trigger = { xjsy_door = yes xjsy_can_gold_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_gold_3
+  trigger = { xjsy_door = yes xjsy_can_gold_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_gold_4
+  trigger = { xjsy_door = yes xjsy_can_gold_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_gold_5
+  trigger = { xjsy_door = yes xjsy_can_gold_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_gold_6
+  trigger = { xjsy_door = yes xjsy_can_gold_6 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 7 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0111 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 11 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_metal_0
+  trigger = { xjsy_door = yes xjsy_can_metal_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_metal_1
+  trigger = { xjsy_door = yes xjsy_can_metal_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_metal_2
+  trigger = { xjsy_door = yes xjsy_can_metal_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_metal_3
+  trigger = { xjsy_door = yes xjsy_can_metal_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_metal_4
+  trigger = { xjsy_door = yes xjsy_can_metal_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_metal_5
+  trigger = { xjsy_door = yes xjsy_can_metal_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0112 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 12 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_cinnabar_0
+  trigger = { xjsy_door = yes xjsy_can_cinnabar_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cinnabar_1
+  trigger = { xjsy_door = yes xjsy_can_cinnabar_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cinnabar_2
+  trigger = { xjsy_door = yes xjsy_can_cinnabar_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cinnabar_3
+  trigger = { xjsy_door = yes xjsy_can_cinnabar_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cinnabar_4
+  trigger = { xjsy_door = yes xjsy_can_cinnabar_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cinnabar_5
+  trigger = { xjsy_door = yes xjsy_can_cinnabar_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0113 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 13 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_wood_0
+  trigger = { xjsy_door = yes xjsy_can_wood_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wood_1
+  trigger = { xjsy_door = yes xjsy_can_wood_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wood_2
+  trigger = { xjsy_door = yes xjsy_can_wood_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wood_3
+  trigger = { xjsy_door = yes xjsy_can_wood_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wood_4
+  trigger = { xjsy_door = yes xjsy_can_wood_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wood_5
+  trigger = { xjsy_door = yes xjsy_can_wood_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0114 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 14 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_branch_0
+  trigger = { xjsy_door = yes xjsy_can_branch_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_branch_1
+  trigger = { xjsy_door = yes xjsy_can_branch_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_branch_2
+  trigger = { xjsy_door = yes xjsy_can_branch_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_branch_3
+  trigger = { xjsy_door = yes xjsy_can_branch_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_branch_4
+  trigger = { xjsy_door = yes xjsy_can_branch_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_branch_5
+  trigger = { xjsy_door = yes xjsy_can_branch_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0115 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 15 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_sprout_0
+  trigger = { xjsy_door = yes xjsy_can_sprout_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sprout_1
+  trigger = { xjsy_door = yes xjsy_can_sprout_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sprout_2
+  trigger = { xjsy_door = yes xjsy_can_sprout_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sprout_3
+  trigger = { xjsy_door = yes xjsy_can_sprout_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sprout_4
+  trigger = { xjsy_door = yes xjsy_can_sprout_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sprout_5
+  trigger = { xjsy_door = yes xjsy_can_sprout_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0116 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 16 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_mountain_0
+  trigger = { xjsy_door = yes xjsy_can_mountain_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mountain_1
+  trigger = { xjsy_door = yes xjsy_can_mountain_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mountain_2
+  trigger = { xjsy_door = yes xjsy_can_mountain_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mountain_3
+  trigger = { xjsy_door = yes xjsy_can_mountain_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mountain_4
+  trigger = { xjsy_door = yes xjsy_can_mountain_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mountain_5
+  trigger = { xjsy_door = yes xjsy_can_mountain_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0117 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 17 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_earth_0
+  trigger = { xjsy_door = yes xjsy_can_earth_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_earth_1
+  trigger = { xjsy_door = yes xjsy_can_earth_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_earth_2
+  trigger = { xjsy_door = yes xjsy_can_earth_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_earth_3
+  trigger = { xjsy_door = yes xjsy_can_earth_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_earth_4
+  trigger = { xjsy_door = yes xjsy_can_earth_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_earth_5
+  trigger = { xjsy_door = yes xjsy_can_earth_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0118 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 18 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_wutu_0
+  trigger = { xjsy_door = yes xjsy_can_wutu_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wutu_1
+  trigger = { xjsy_door = yes xjsy_can_wutu_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wutu_2
+  trigger = { xjsy_door = yes xjsy_can_wutu_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wutu_3
+  trigger = { xjsy_door = yes xjsy_can_wutu_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wutu_4
+  trigger = { xjsy_door = yes xjsy_can_wutu_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wutu_5
+  trigger = { xjsy_door = yes xjsy_can_wutu_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0119 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 19 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_water_0
+  trigger = { xjsy_door = yes xjsy_can_water_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_water_1
+  trigger = { xjsy_door = yes xjsy_can_water_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_water_2
+  trigger = { xjsy_door = yes xjsy_can_water_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_water_3
+  trigger = { xjsy_door = yes xjsy_can_water_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_water_4
+  trigger = { xjsy_door = yes xjsy_can_water_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_water_5
+  trigger = { xjsy_door = yes xjsy_can_water_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0120 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 20 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_weak_0
+  trigger = { xjsy_door = yes xjsy_can_weak_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_weak_1
+  trigger = { xjsy_door = yes xjsy_can_weak_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_weak_2
+  trigger = { xjsy_door = yes xjsy_can_weak_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_weak_3
+  trigger = { xjsy_door = yes xjsy_can_weak_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_weak_4
+  trigger = { xjsy_door = yes xjsy_can_weak_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_weak_5
+  trigger = { xjsy_door = yes xjsy_can_weak_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0121 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 21 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_merge_0
+  trigger = { xjsy_door = yes xjsy_can_merge_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_merge_1
+  trigger = { xjsy_door = yes xjsy_can_merge_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_merge_2
+  trigger = { xjsy_door = yes xjsy_can_merge_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_merge_3
+  trigger = { xjsy_door = yes xjsy_can_merge_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_merge_4
+  trigger = { xjsy_door = yes xjsy_can_merge_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_merge_5
+  trigger = { xjsy_door = yes xjsy_can_merge_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0122 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 22 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_creek_0
+  trigger = { xjsy_door = yes xjsy_can_creek_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_creek_1
+  trigger = { xjsy_door = yes xjsy_can_creek_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_creek_2
+  trigger = { xjsy_door = yes xjsy_can_creek_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_creek_3
+  trigger = { xjsy_door = yes xjsy_can_creek_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0123 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 23 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_cloud_0
+  trigger = { xjsy_door = yes xjsy_can_cloud_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cloud_1
+  trigger = { xjsy_door = yes xjsy_can_cloud_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cloud_2
+  trigger = { xjsy_door = yes xjsy_can_cloud_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_cloud_3
+  trigger = { xjsy_door = yes xjsy_can_cloud_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0124 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 24 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_verdant_0
+  trigger = { xjsy_door = yes xjsy_can_verdant_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_verdant_1
+  trigger = { xjsy_door = yes xjsy_can_verdant_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_verdant_2
+  trigger = { xjsy_door = yes xjsy_can_verdant_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_verdant_3
+  trigger = { xjsy_door = yes xjsy_can_verdant_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_verdant_4
+  trigger = { xjsy_door = yes xjsy_can_verdant_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_verdant_5
+  trigger = { xjsy_door = yes xjsy_can_verdant_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0125 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 25 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_fire_0
+  trigger = { xjsy_door = yes xjsy_can_fire_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_fire_1
+  trigger = { xjsy_door = yes xjsy_can_fire_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_fire_2
+  trigger = { xjsy_door = yes xjsy_can_fire_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_fire_3
+  trigger = { xjsy_door = yes xjsy_can_fire_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_fire_4
+  trigger = { xjsy_door = yes xjsy_can_fire_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_fire_5
+  trigger = { xjsy_door = yes xjsy_can_fire_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0126 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 26 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_truefire_0
+  trigger = { xjsy_door = yes xjsy_can_truefire_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_truefire_1
+  trigger = { xjsy_door = yes xjsy_can_truefire_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_truefire_2
+  trigger = { xjsy_door = yes xjsy_can_truefire_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_truefire_3
+  trigger = { xjsy_door = yes xjsy_can_truefire_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_truefire_4
+  trigger = { xjsy_door = yes xjsy_can_truefire_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_truefire_5
+  trigger = { xjsy_door = yes xjsy_can_truefire_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0127 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 27 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_flame_0
+  trigger = { xjsy_door = yes xjsy_can_flame_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flame_1
+  trigger = { xjsy_door = yes xjsy_can_flame_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flame_2
+  trigger = { xjsy_door = yes xjsy_can_flame_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flame_3
+  trigger = { xjsy_door = yes xjsy_can_flame_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flame_4
+  trigger = { xjsy_door = yes xjsy_can_flame_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flame_5
+  trigger = { xjsy_door = yes xjsy_can_flame_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0128 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 28 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_mystic_0
+  trigger = { xjsy_door = yes xjsy_can_mystic_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mystic_1
+  trigger = { xjsy_door = yes xjsy_can_mystic_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mystic_2
+  trigger = { xjsy_door = yes xjsy_can_mystic_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mystic_3
+  trigger = { xjsy_door = yes xjsy_can_mystic_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mystic_4
+  trigger = { xjsy_door = yes xjsy_can_mystic_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_mystic_5
+  trigger = { xjsy_door = yes xjsy_can_mystic_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0129 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 29 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_flash_0
+  trigger = { xjsy_door = yes xjsy_can_flash_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flash_1
+  trigger = { xjsy_door = yes xjsy_can_flash_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flash_2
+  trigger = { xjsy_door = yes xjsy_can_flash_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flash_3
+  trigger = { xjsy_door = yes xjsy_can_flash_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flash_4
+  trigger = { xjsy_door = yes xjsy_can_flash_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flash_5
+  trigger = { xjsy_door = yes xjsy_can_flash_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0130 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 30 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_thunder_0
+  trigger = { xjsy_door = yes xjsy_can_thunder_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_thunder_1
+  trigger = { xjsy_door = yes xjsy_can_thunder_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_thunder_2
+  trigger = { xjsy_door = yes xjsy_can_thunder_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_thunder_3
+  trigger = { xjsy_door = yes xjsy_can_thunder_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_thunder_4
+  trigger = { xjsy_door = yes xjsy_can_thunder_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_thunder_5
+  trigger = { xjsy_door = yes xjsy_can_thunder_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0131 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 31 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_witch_0
+  trigger = { xjsy_door = yes xjsy_can_witch_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_witch_1
+  trigger = { xjsy_door = yes xjsy_can_witch_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_witch_2
+  trigger = { xjsy_door = yes xjsy_can_witch_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_witch_3
+  trigger = { xjsy_door = yes xjsy_can_witch_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_witch_4
+  trigger = { xjsy_door = yes xjsy_can_witch_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_witch_5
+  trigger = { xjsy_door = yes xjsy_can_witch_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0132 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 32 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_shadow_0
+  trigger = { xjsy_door = yes xjsy_can_shadow_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_shadow_1
+  trigger = { xjsy_door = yes xjsy_can_shadow_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_shadow_2
+  trigger = { xjsy_door = yes xjsy_can_shadow_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_shadow_3
+  trigger = { xjsy_door = yes xjsy_can_shadow_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_shadow_4
+  trigger = { xjsy_door = yes xjsy_can_shadow_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_shadow_5
+  trigger = { xjsy_door = yes xjsy_can_shadow_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0133 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 33 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_jade_0
+  trigger = { xjsy_door = yes xjsy_can_jade_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_jade_1
+  trigger = { xjsy_door = yes xjsy_can_jade_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_jade_2
+  trigger = { xjsy_door = yes xjsy_can_jade_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_jade_3
+  trigger = { xjsy_door = yes xjsy_can_jade_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_jade_4
+  trigger = { xjsy_door = yes xjsy_can_jade_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_jade_5
+  trigger = { xjsy_door = yes xjsy_can_jade_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0134 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 34 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_paradox_0
+  trigger = { xjsy_door = yes xjsy_can_paradox_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_1
+  trigger = { xjsy_door = yes xjsy_can_paradox_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_2
+  trigger = { xjsy_door = yes xjsy_can_paradox_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_3
+  trigger = { xjsy_door = yes xjsy_can_paradox_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_4
+  trigger = { xjsy_door = yes xjsy_can_paradox_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_5
+  trigger = { xjsy_door = yes xjsy_can_paradox_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_6
+  trigger = { xjsy_door = yes xjsy_can_paradox_6 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 7 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_7
+  trigger = { xjsy_door = yes xjsy_can_paradox_7 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 8 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_8
+  trigger = { xjsy_door = yes xjsy_can_paradox_8 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 9 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_9
+  trigger = { xjsy_door = yes xjsy_can_paradox_9 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 10 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_paradox_10
+  trigger = { xjsy_door = yes xjsy_can_paradox_10 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 11 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0135 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 35 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_sky_0
+  trigger = { xjsy_door = yes xjsy_can_sky_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sky_1
+  trigger = { xjsy_door = yes xjsy_can_sky_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sky_2
+  trigger = { xjsy_door = yes xjsy_can_sky_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sky_3
+  trigger = { xjsy_door = yes xjsy_can_sky_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sky_4
+  trigger = { xjsy_door = yes xjsy_can_sky_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_sky_5
+  trigger = { xjsy_door = yes xjsy_can_sky_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0136 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 36 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_rainbow_0
+  trigger = { xjsy_door = yes xjsy_can_rainbow_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_rainbow_1
+  trigger = { xjsy_door = yes xjsy_can_rainbow_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_rainbow_2
+  trigger = { xjsy_door = yes xjsy_can_rainbow_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_rainbow_3
+  trigger = { xjsy_door = yes xjsy_can_rainbow_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_rainbow_4
+  trigger = { xjsy_door = yes xjsy_can_rainbow_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_rainbow_5
+  trigger = { xjsy_door = yes xjsy_can_rainbow_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0137 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 37 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_vault_0
+  trigger = { xjsy_door = yes xjsy_can_vault_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vault_1
+  trigger = { xjsy_door = yes xjsy_can_vault_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vault_2
+  trigger = { xjsy_door = yes xjsy_can_vault_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vault_3
+  trigger = { xjsy_door = yes xjsy_can_vault_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vault_4
+  trigger = { xjsy_door = yes xjsy_can_vault_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vault_5
+  trigger = { xjsy_door = yes xjsy_can_vault_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0138 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 38 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_collect_0
+  trigger = { xjsy_door = yes xjsy_can_collect_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_collect_1
+  trigger = { xjsy_door = yes xjsy_can_collect_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_collect_2
+  trigger = { xjsy_door = yes xjsy_can_collect_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_collect_3
+  trigger = { xjsy_door = yes xjsy_can_collect_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_collect_4
+  trigger = { xjsy_door = yes xjsy_can_collect_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_collect_5
+  trigger = { xjsy_door = yes xjsy_can_collect_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0139 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 39 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_freegold_0
+  trigger = { xjsy_door = yes xjsy_can_freegold_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_freegold_1
+  trigger = { xjsy_door = yes xjsy_can_freegold_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_freegold_2
+  trigger = { xjsy_door = yes xjsy_can_freegold_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_freegold_3
+  trigger = { xjsy_door = yes xjsy_can_freegold_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_freegold_4
+  trigger = { xjsy_door = yes xjsy_can_freegold_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_freegold_5
+  trigger = { xjsy_door = yes xjsy_can_freegold_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0140 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 40 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_keep_0
+  trigger = { xjsy_door = yes xjsy_can_keep_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_keep_1
+  trigger = { xjsy_door = yes xjsy_can_keep_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_keep_2
+  trigger = { xjsy_door = yes xjsy_can_keep_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_keep_3
+  trigger = { xjsy_door = yes xjsy_can_keep_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_keep_4
+  trigger = { xjsy_door = yes xjsy_can_keep_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_keep_5
+  trigger = { xjsy_door = yes xjsy_can_keep_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0141 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 41 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_reform_0
+  trigger = { xjsy_door = yes xjsy_can_reform_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_reform_1
+  trigger = { xjsy_door = yes xjsy_can_reform_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_reform_2
+  trigger = { xjsy_door = yes xjsy_can_reform_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_reform_3
+  trigger = { xjsy_door = yes xjsy_can_reform_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_reform_4
+  trigger = { xjsy_door = yes xjsy_can_reform_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_reform_5
+  trigger = { xjsy_door = yes xjsy_can_reform_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0142 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 42 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_hidden_0
+  trigger = { xjsy_door = yes xjsy_can_hidden_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_hidden_1
+  trigger = { xjsy_door = yes xjsy_can_hidden_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_hidden_2
+  trigger = { xjsy_door = yes xjsy_can_hidden_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_hidden_3
+  trigger = { xjsy_door = yes xjsy_can_hidden_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_hidden_4
+  trigger = { xjsy_door = yes xjsy_can_hidden_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_hidden_5
+  trigger = { xjsy_door = yes xjsy_can_hidden_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0143 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 43 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_twin_0
+  trigger = { xjsy_door = yes xjsy_can_twin_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_twin_1
+  trigger = { xjsy_door = yes xjsy_can_twin_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_twin_2
+  trigger = { xjsy_door = yes xjsy_can_twin_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_twin_3
+  trigger = { xjsy_door = yes xjsy_can_twin_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_twin_4
+  trigger = { xjsy_door = yes xjsy_can_twin_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_twin_5
+  trigger = { xjsy_door = yes xjsy_can_twin_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0144 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 44 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_embers_0
+  trigger = { xjsy_door = yes xjsy_can_embers_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_embers_1
+  trigger = { xjsy_door = yes xjsy_can_embers_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_embers_2
+  trigger = { xjsy_door = yes xjsy_can_embers_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_embers_3
+  trigger = { xjsy_door = yes xjsy_can_embers_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_embers_4
+  trigger = { xjsy_door = yes xjsy_can_embers_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_embers_5
+  trigger = { xjsy_door = yes xjsy_can_embers_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0145 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 45 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_return_0
+  trigger = { xjsy_door = yes xjsy_can_return_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_return_1
+  trigger = { xjsy_door = yes xjsy_can_return_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_return_2
+  trigger = { xjsy_door = yes xjsy_can_return_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_return_3
+  trigger = { xjsy_door = yes xjsy_can_return_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_return_4
+  trigger = { xjsy_door = yes xjsy_can_return_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_return_5
+  trigger = { xjsy_door = yes xjsy_can_return_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0146 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 46 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_soil_0
+  trigger = { xjsy_door = yes xjsy_can_soil_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_soil_1
+  trigger = { xjsy_door = yes xjsy_can_soil_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_soil_2
+  trigger = { xjsy_door = yes xjsy_can_soil_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_soil_3
+  trigger = { xjsy_door = yes xjsy_can_soil_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_soil_4
+  trigger = { xjsy_door = yes xjsy_can_soil_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_soil_5
+  trigger = { xjsy_door = yes xjsy_can_soil_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0147 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 47 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_clear_0
+  trigger = { xjsy_door = yes xjsy_can_clear_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_clear_1
+  trigger = { xjsy_door = yes xjsy_can_clear_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_clear_2
+  trigger = { xjsy_door = yes xjsy_can_clear_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_clear_3
+  trigger = { xjsy_door = yes xjsy_can_clear_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_clear_4
+  trigger = { xjsy_door = yes xjsy_can_clear_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_clear_5
+  trigger = { xjsy_door = yes xjsy_can_clear_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0148 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 48 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_real_0
+  trigger = { xjsy_door = yes xjsy_can_real_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_real_1
+  trigger = { xjsy_door = yes xjsy_can_real_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_real_2
+  trigger = { xjsy_door = yes xjsy_can_real_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_real_3
+  trigger = { xjsy_door = yes xjsy_can_real_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_real_4
+  trigger = { xjsy_door = yes xjsy_can_real_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_real_5
+  trigger = { xjsy_door = yes xjsy_can_real_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0149 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 49 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_dawn_0
+  trigger = { xjsy_door = yes xjsy_can_dawn_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dawn_1
+  trigger = { xjsy_door = yes xjsy_can_dawn_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dawn_2
+  trigger = { xjsy_door = yes xjsy_can_dawn_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dawn_3
+  trigger = { xjsy_door = yes xjsy_can_dawn_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dawn_4
+  trigger = { xjsy_door = yes xjsy_can_dawn_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_dawn_5
+  trigger = { xjsy_door = yes xjsy_can_dawn_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0150 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 50 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_omen_0
+  trigger = { xjsy_door = yes xjsy_can_omen_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_omen_1
+  trigger = { xjsy_door = yes xjsy_can_omen_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_omen_2
+  trigger = { xjsy_door = yes xjsy_can_omen_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_omen_3
+  trigger = { xjsy_door = yes xjsy_can_omen_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_omen_4
+  trigger = { xjsy_door = yes xjsy_can_omen_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_omen_5
+  trigger = { xjsy_door = yes xjsy_can_omen_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0151 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 51 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_flower_0
+  trigger = { xjsy_door = yes xjsy_can_flower_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flower_1
+  trigger = { xjsy_door = yes xjsy_can_flower_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flower_2
+  trigger = { xjsy_door = yes xjsy_can_flower_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flower_3
+  trigger = { xjsy_door = yes xjsy_can_flower_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flower_4
+  trigger = { xjsy_door = yes xjsy_can_flower_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_flower_5
+  trigger = { xjsy_door = yes xjsy_can_flower_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0152 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 52 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_deep_0
+  trigger = { xjsy_door = yes xjsy_can_deep_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_deep_1
+  trigger = { xjsy_door = yes xjsy_can_deep_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_deep_2
+  trigger = { xjsy_door = yes xjsy_can_deep_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_deep_3
+  trigger = { xjsy_door = yes xjsy_can_deep_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_deep_4
+  trigger = { xjsy_door = yes xjsy_can_deep_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_deep_5
+  trigger = { xjsy_door = yes xjsy_can_deep_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0153 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 53 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_lower_0
+  trigger = { xjsy_door = yes xjsy_can_lower_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_lower_1
+  trigger = { xjsy_door = yes xjsy_can_lower_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_lower_2
+  trigger = { xjsy_door = yes xjsy_can_lower_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_lower_3
+  trigger = { xjsy_door = yes xjsy_can_lower_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_lower_4
+  trigger = { xjsy_door = yes xjsy_can_lower_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_lower_5
+  trigger = { xjsy_door = yes xjsy_can_lower_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0154 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 54 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_wrath_0
+  trigger = { xjsy_door = yes xjsy_can_wrath_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wrath_1
+  trigger = { xjsy_door = yes xjsy_can_wrath_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wrath_2
+  trigger = { xjsy_door = yes xjsy_can_wrath_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wrath_3
+  trigger = { xjsy_door = yes xjsy_can_wrath_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wrath_4
+  trigger = { xjsy_door = yes xjsy_can_wrath_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_wrath_5
+  trigger = { xjsy_door = yes xjsy_can_wrath_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0155 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 55 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_exile_0
+  trigger = { xjsy_door = yes xjsy_can_exile_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_exile_1
+  trigger = { xjsy_door = yes xjsy_can_exile_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_exile_2
+  trigger = { xjsy_door = yes xjsy_can_exile_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_exile_3
+  trigger = { xjsy_door = yes xjsy_can_exile_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_exile_4
+  trigger = { xjsy_door = yes xjsy_can_exile_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_exile_5
+  trigger = { xjsy_door = yes xjsy_can_exile_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0156 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 56 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_warden_0
+  trigger = { xjsy_door = yes xjsy_can_warden_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_warden_1
+  trigger = { xjsy_door = yes xjsy_can_warden_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_warden_2
+  trigger = { xjsy_door = yes xjsy_can_warden_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_warden_3
+  trigger = { xjsy_door = yes xjsy_can_warden_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_warden_4
+  trigger = { xjsy_door = yes xjsy_can_warden_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_warden_5
+  trigger = { xjsy_door = yes xjsy_can_warden_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0157 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 57 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_blade_0
+  trigger = { xjsy_door = yes xjsy_can_blade_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_blade_1
+  trigger = { xjsy_door = yes xjsy_can_blade_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_blade_2
+  trigger = { xjsy_door = yes xjsy_can_blade_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_blade_3
+  trigger = { xjsy_door = yes xjsy_can_blade_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_blade_4
+  trigger = { xjsy_door = yes xjsy_can_blade_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_blade_5
+  trigger = { xjsy_door = yes xjsy_can_blade_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0158 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 58 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_vitalfire_0
+  trigger = { xjsy_door = yes xjsy_can_vitalfire_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vitalfire_1
+  trigger = { xjsy_door = yes xjsy_can_vitalfire_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vitalfire_2
+  trigger = { xjsy_door = yes xjsy_can_vitalfire_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vitalfire_3
+  trigger = { xjsy_door = yes xjsy_can_vitalfire_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vitalfire_4
+  trigger = { xjsy_door = yes xjsy_can_vitalfire_4 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 5 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_vitalfire_5
+  trigger = { xjsy_door = yes xjsy_can_vitalfire_5 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 6 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0159 = {
+ type = character_event
+ title = xjsy_title
+ desc = xjsy_intro
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xjsy_owner value = 59 } set_variable = { name = xjsy_slot value = 0 }
+ }
+ option = {
+  name = xjsy_opt_river_0
+  trigger = { xjsy_door = yes xjsy_can_river_0 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 1 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_river_1
+  trigger = { xjsy_door = yes xjsy_can_river_1 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 2 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_river_2
+  trigger = { xjsy_door = yes xjsy_can_river_2 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 3 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_opt_river_3
+  trigger = { xjsy_door = yes xjsy_can_river_3 = yes }
+  ai_chance = { base = 1 }
+  set_variable = { name = xjsy_slot value = 4 } trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_ask
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0010 = {
+ type = character_event
+ title = xjsy_finish
+ desc = xjsy_finish_d
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjsy_view
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_go
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0014 = {
+ type = character_event
+ title = xjsy_math
+ desc = {
+  desc = xjsy_math_d
+  triggered_desc = {
+   trigger = { OR = { has_trait = xj_sun_art_3 has_trait = xj_fire_art_4 has_trait = xj_gold_art_4 has_trait = xj_wood_art_3 has_trait = xj_creek_art_4 has_trait = xj_cloud_art_4 } } desc = xjsy_bit_0
+  }
+  triggered_desc = {
+   trigger = { OR = { has_trait = xj_path_metal has_trait = xj_path_reform has_trait = xj_path_water has_trait = xj_path_embers has_trait = xj_path_soil } } desc = xjsy_bit_1
+  }
+  triggered_desc = {
+   trigger = { xjsy_guest = yes } desc = xjsy_bit_2
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_gold var:xjsy_slot = 7 } desc = xjsy_bit_3
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_paradox var:xjsy_slot >= 7 } desc = xjsy_bit_4
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_water var:xjsy_slot = 6 has_trait = xj_water_art_3 } desc = xjsy_bit_5
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_cinnabar has_trait = xj_cinnabar_art_1 } desc = xjsy_bit_6
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_cinnabar NOT = { has_trait = xj_cinnabar_art_1 } } desc = xjsy_bit_7
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_cinnabar var:xjsy_slot = 1 } desc = xjsy_bit_8
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_fire var:xjsy_slot = 4 } desc = xjsy_bit_9
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_fire var:xjsy_slot = 2 } desc = xjsy_bit_10
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_sun var:xjsy_slot = 3 } desc = xjsy_bit_11
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_dark var:xjsy_slot = 2 } desc = xjsy_bit_12
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_path_vitalfire var:xjsy_slot = 1 xj_has_manual = yes } desc = xjsy_bit_13
+  }
+  triggered_desc = {
+   trigger = { OR = { AND = { has_trait = xj_path_moon var:xjsy_slot = 4 } AND = { has_trait = xj_path_frost var:xjsy_slot = 4 } AND = { has_trait = xj_path_dark var:xjsy_slot = 2 } AND = { has_trait = xj_path_solar var:xjsy_slot = 3 } AND = { has_trait = xj_path_change var:xjsy_slot = 4 } AND = { has_trait = xj_path_sun var:xjsy_slot = 4 } AND = { has_trait = xj_path_upper var:xjsy_slot = 4 } AND = { has_trait = xj_path_cold var:xjsy_slot = 1 NOT = { this ?= character:xjj_wan } } AND = { has_trait = xj_path_purple var:xjsy_slot = 4 } AND = { has_trait = xj_path_gold var:xjsy_slot = 4 } AND = { has_trait = xj_path_metal var:xjsy_slot = 3 } AND = { has_trait = xj_path_cinnabar var:xjsy_slot = 1 } AND = { has_trait = xj_path_cinnabar var:xjsy_slot = 2 } AND = { has_trait = xj_path_wood var:xjsy_slot = 2 } AND = { has_trait = xj_path_wood var:xjsy_slot = 3 } AND = { has_trait = xj_path_branch var:xjsy_slot = 2 } AND = { has_trait = xj_path_branch var:xjsy_slot = 3 } AND = { has_trait = xj_path_sprout var:xjsy_slot = 4 } AND = { has_trait = xj_path_mountain var:xjsy_slot = 4 } AND = { has_trait = xj_path_earth var:xjsy_slot = 4 } AND = { has_trait = xj_path_wutu var:xjsy_slot = 2 } AND = { has_trait = xj_path_weak var:xjsy_slot = 4 } AND = { has_trait = xj_path_merge var:xjsy_slot = 1 } AND = { has_trait = xj_path_creek var:xjsy_slot = 4 } AND = { has_trait = xj_path_cloud var:xjsy_slot = 2 } AND = { has_trait = xj_path_cloud var:xjsy_slot = 4 } AND = { has_trait = xj_path_verdant var:xjsy_slot = 4 } AND = { has_trait = xj_path_fire var:xjsy_slot = 3 } AND = { has_trait = xj_path_fire var:xjsy_slot = 4 } AND = { has_trait = xj_path_truefire var:xjsy_slot = 3 } AND = { has_trait = xj_path_flame var:xjsy_slot = 4 } AND = { has_trait = xj_path_flash var:xjsy_slot = 1 } AND = { has_trait = xj_path_thunder var:xjsy_slot = 4 } AND = { has_trait = xj_path_witch var:xjsy_slot = 2 } AND = { has_trait = xj_path_witch var:xjsy_slot = 3 } AND = { has_trait = xj_path_shadow var:xjsy_slot = 4 } AND = { has_trait = xj_path_paradox var:xjsy_slot = 4 } AND = { has_trait = xj_path_sky var:xjsy_slot = 1 } AND = { has_trait = xj_path_rainbow var:xjsy_slot = 4 } AND = { has_trait = xj_path_vault var:xjsy_slot = 4 } AND = { has_trait = xj_path_collect var:xjsy_slot = 1 } AND = { has_trait = xj_path_freegold var:xjsy_slot = 4 } AND = { has_trait = xj_path_keep var:xjsy_slot = 4 } AND = { has_trait = xj_path_reform var:xjsy_slot = 4 } AND = { has_trait = xj_path_hidden var:xjsy_slot = 2 } AND = { has_trait = xj_path_twin var:xjsy_slot = 2 } AND = { has_trait = xj_path_embers var:xjsy_slot = 4 } AND = { has_trait = xj_path_return var:xjsy_slot = 4 } AND = { has_trait = xj_path_soil var:xjsy_slot = 4 } AND = { has_trait = xj_path_clear var:xjsy_slot = 2 } AND = { has_trait = xj_path_real var:xjsy_slot = 3 } AND = { has_trait = xj_path_dawn var:xjsy_slot = 4 } AND = { has_trait = xj_path_omen var:xjsy_slot = 4 } AND = { has_trait = xj_path_flower var:xjsy_slot = 4 } AND = { has_trait = xj_path_deep var:xjsy_slot = 3 } AND = { has_trait = xj_path_lower var:xjsy_slot = 4 } AND = { has_trait = xj_path_wrath var:xjsy_slot = 4 } AND = { has_trait = xj_path_exile var:xjsy_slot = 4 } AND = { has_trait = xj_path_warden var:xjsy_slot = 4 } AND = { has_trait = xj_path_blade var:xjsy_slot = 2 } AND = { has_trait = xj_path_vitalfire var:xjsy_slot = 2 } AND = { has_trait = xj_path_river var:xjsy_slot = 4 } } } desc = xjsy_bit_14
+  }
+  triggered_desc = {
+   trigger = { xjsy_spare = yes } desc = xjsy_bit_15
+  }
+  triggered_desc = {
+   trigger = { var:xj_method = 1 } desc = xjsy_bit_16
+  }
+  triggered_desc = {
+   trigger = { var:xj_method = 2 } desc = xjsy_bit_17
+  }
+  triggered_desc = {
+   trigger = { has_trait = xjq_insight } desc = xjsy_bit_18
+  }
+  triggered_desc = {
+   trigger = { has_character_flag = xjq_veiled } desc = xjsy_bit_19
+  }
+  triggered_desc = {
+   trigger = { has_trait = xj_r19 xjq_baoshu_water = yes } desc = xjsy_bit_20
+  }
+ }
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  set_variable = { name = xj_chance value = xj_triple_chance }
+ }
+ option = {
+  name = xjsy_math_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0421 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0001 = {
+ type = character_event
+ title = xjsy_first_t
+ desc = xjsy_book_d
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_detail_0001
+  trigger = { is_ai = no }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0241 }
+ }
+ option = {
+  name = xjsy_prepare_a
+  trigger = { xjsy_order = yes }
+  ai_chance = { base = 1 }
+  xjsy_prepare = yes trigger_event = { id = xjsy.0001 }
+ }
+ option = {
+  name = xjsy_enter_xjsy_swallow
+  trigger = { xjsy_first = yes xjsy_stored = yes }
+  ai_chance = { base = 1 }
+  if = { limit = { xjsy_first = yes xjsy_stored = yes } xjsy_swallow = yes trigger_event = { id = xjlake.0026 } }
+ }
+ option = {
+  name = xjsy_enter_xj_plain_step
+  trigger = { xjsy_first = yes xjsy_stored = no }
+  ai_chance = { base = 1 }
+  if = { limit = { xjsy_first = yes xjsy_stored = no } xj_plain_step = yes trigger_event = { id = xjlake.0026 } }
+ }
+ option = {
+  name = xjsy_enter_xj_cover_step
+  trigger = { xjsy_first = yes xjsy_stored = no xj_covered = yes }
+  ai_chance = { base = 1 }
+  if = { limit = { xjsy_first = yes xjsy_stored = no xj_covered = yes } xj_cover_step = yes trigger_event = { id = xjlake.0026 } }
+ }
+ option = {
+  name = xjsy_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0400 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0011 = {
+ type = character_event
+ title = xjsy_ext_t
+ desc = xjsy_ext_d
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjsy_extra_fetch
+  trigger = { xjsy_can_fetch = yes }
+  ai_chance = { base = 1 }
+  xjsy_fetch = yes trigger_event = { id = xjsy.0011 }
+ }
+ option = {
+  name = xjsy_extra_give
+  trigger = { has_variable = xjsy_jar xjsy_reserve = no }
+  ai_chance = { base = 1 }
+  xjsy_open_jar = yes trigger_event = { id = xjsy.0011 }
+ }
+ option = {
+  name = xjsy_return
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0420 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0012 = {
+ type = character_event
+ title = xjsy_three
+ desc = xjsy_three_d
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjsy_sun_1_a
+  trigger = { xj_read_sun_3 = yes  }
+  ai_chance = { base = 1 }
+  xjsy_sun_1 = yes trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_sun_2_a
+  trigger = { xj_read_sun_3 = yes var:xj_merits >= 2 }
+  ai_chance = { base = 1 }
+  xjsy_sun_2 = yes trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_sun_3_a
+  trigger = { xj_read_sun_3 = yes var:xj_witness >= 2 }
+  ai_chance = { base = 1 }
+  xjsy_sun_3 = yes trigger_event = { id = xjlake.0109 }
+ }
+ option = {
+  name = xjsy_look_again
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0605 }
+ }
+}
+
+xjsy.0013 = {
+ type = character_event
+ title = xjsy_sword
+ desc = xjsy_sword_d
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ immediate = {
+  xjsy_sword_init = yes
+ }
+ option = {
+  name = xjsy_collect_qi_a
+  trigger = { xjsy_blade = yes NOT = { has_character_flag = xjsy_sword_wait } xjsy_less_qi = yes var:xj_rice >= 2 }
+  ai_chance = { base = 1 }
+  xjsy_collect_qi = yes trigger_event = { id = xjsy.0013 }
+ }
+ option = {
+  name = xjsy_collect_yi_a
+  trigger = { xjsy_blade = yes NOT = { has_character_flag = xjsy_sword_wait } xjsy_less_yi = yes var:xj_witness >= 1 }
+  ai_chance = { base = 1 }
+  xjsy_collect_yi = yes trigger_event = { id = xjsy.0013 }
+ }
+ option = {
+  name = xjsy_sword_leave
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0400 }
+ }
+}
+
+xjsy.0015 = {
+ type = character_event
+ title = xjsy_chapter
+ desc = xjsy_entry_d
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjsy_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0400 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0210 = {
+ type = character_event
+ window = xjd_duel_scroll
+ right_portrait = { character = scope:xj_enemy }
+ title = xjwf_battle
+ desc = xjwf_round
+ theme = learning
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_opt_c
+  trigger = { xjwf_cast_c = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 21 } xj_duel_turn = yes }
+ }
+ option = {
+  name = xjwf_opt_f
+  trigger = { xjwf_cast_f = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 22 } xj_duel_turn = yes }
+ }
+ option = {
+  name = xjwf_opt_j
+  trigger = { xjwf_cast_j = yes }
+  ai_chance = { base = 10 }
+  hidden_effect = { set_variable = { name = xj_stance value = 23 } xj_duel_turn = yes }
+ }
+ option = {
+  name = xjwf_turnback
+  trigger = { is_ai = no xj_duel_here = yes }
+  ai_chance = { base = 0 }
+  trigger_event = { id = xjfight.0001 }
+ }
+ option = {
+  name = xjwf_stale
+  trigger = { xjwf_any = no }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjfight.0001 }
+ }
+}
+
+xjsy.0221 = {
+ type = character_event
+ title = xjwf_title_1
+ desc = xjwf_letter_1
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_send_0
+  trigger = { xjwf_give_0 = yes }
+  ai_chance = { base = 1 }
+  xjwf_send_0 = yes
+ }
+ option = {
+  name = xjwf_quiet
+  ai_chance = { base = 1 }
+  if = { limit = { is_alive = yes } add_character_flag = xjwf_mute }
+
+ }
+ option = {
+  name = xjwf_close_letter
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0222 = {
+ type = character_event
+ title = xjwf_title_2
+ desc = xjwf_letter_2
+ theme = learning
+ override_background = { reference = xj_sky }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_send_1
+  trigger = { xjwf_give_1 = yes }
+  ai_chance = { base = 1 }
+  xjwf_send_1 = yes
+ }
+ option = {
+  name = xjwf_send_2
+  trigger = { xjwf_give_2 = yes }
+  ai_chance = { base = 1 }
+  xjwf_send_2 = yes
+ }
+ option = {
+  name = xjwf_send_3
+  trigger = { xjwf_give_3 = yes }
+  ai_chance = { base = 1 }
+  xjwf_send_3 = yes
+ }
+ option = {
+  name = xjwf_quiet
+  ai_chance = { base = 1 }
+  if = { limit = { is_alive = yes } add_character_flag = xjwf_mute }
+
+ }
+ option = {
+  name = xjwf_close_letter
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0230 = {
+ type = character_event
+ title = xjwf_t0
+ desc = xjwf_d0
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+ name = xjl_back_book
+ trigger = { is_ai = no }
+ ai_chance = { base = 10 }
+ hidden_effect = { trigger_event = { id = xjl.0001 }  }
+ }
+
+ option = {
+  name = xjwf_detail_0230
+  trigger = { is_ai = no }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0241 }
+ }
+ option = {
+  name = xjwf_seeking
+  trigger = { xjsy_young = yes }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0001 }
+ }
+ option = {
+  name = xjwf_swords
+  trigger = { xjsy_blade = yes }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0013 }
+ }
+ option = {
+  name = xjwf_goto
+  trigger = { xjsy_door = yes }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0025 }
+ }
+ option = {
+  name = xjwf_closure
+  trigger = { xjsy_door = no xjsy_young = no NOT = { has_trait = xj_r23 } }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjlake.0400 }
+ }
+ option = {
+  name = xjwf_read
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0231 }
+ }
+ option = {
+  name = xjwf_myarts
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0232 }
+ }
+ option = {
+  name = xjwf_letter
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0233 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0231 = {
+ type = character_event
+ title = xjwf_t1
+ desc = xjwf_d1
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_pg4
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0234 }
+ }
+ option = {
+  name = xjwf_pg7
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0237 }
+ }
+ option = {
+  name = xjwf_pg10
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0240 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0232 = {
+ type = character_event
+ title = xjwf_t2
+ desc = xjwf_d2
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_canon
+  trigger = { xj_practices = yes }
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0015 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0234 = {
+ type = character_event
+ title = xjwf_t4
+ desc = xjwf_d4
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_turn4
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0235 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0235 = {
+ type = character_event
+ title = xjwf_t5
+ desc = xjwf_d5
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_turn5
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0236 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0236 = {
+ type = character_event
+ title = xjwf_t6
+ desc = xjwf_d6
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_index6
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0231 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0237 = {
+ type = character_event
+ title = xjwf_t7
+ desc = xjwf_d7
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_turn7
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0238 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0238 = {
+ type = character_event
+ title = xjwf_t8
+ desc = xjwf_d8
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_turn8
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0239 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0239 = {
+ type = character_event
+ title = xjwf_t9
+ desc = xjwf_d9
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_index9
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0231 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0240 = {
+ type = character_event
+ title = xjwf_t10
+ desc = xjwf_d10
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_returnindex
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0231 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0233 = {
+ type = character_event
+ title = xjwf_news_t
+ desc = xjwf_news_d
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ immediate = {
+  ordered_child = { limit = { xjwf_news = yes  } order_by = age max = 1 save_scope_as = xjwf_who1 }
+  ordered_child = { limit = { xjwf_news = yes NOT = { this ?= scope:xjwf_who1 } } order_by = age max = 1 save_scope_as = xjwf_who2 }
+  ordered_child = { limit = { xjwf_news = yes NOT = { this ?= scope:xjwf_who1 } NOT = { this ?= scope:xjwf_who2 } } order_by = age max = 1 save_scope_as = xjwf_who3 }
+ }
+ option = {
+  name = xjwf_mute
+  trigger = { NOT = { has_character_flag = xjwf_mute } }
+  ai_chance = { base = 1 }
+  add_character_flag = xjwf_mute trigger_event = { id = xjsy.0233 }
+ }
+ option = {
+  name = xjwf_unmute
+  trigger = { has_character_flag = xjwf_mute }
+  ai_chance = { base = 1 }
+  remove_character_flag = xjwf_mute trigger_event = { id = xjsy.0233 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+
+xjsy.0241 = {
+ type = character_event
+ title = xjwf_t11
+ desc = xjwf_d11
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ option = {
+  name = xjwf_buyjar
+  trigger = { xjwf_request = yes }
+  ai_chance = { base = 1 }
+  xjwf_acquire = yes trigger_event = { id = xjsy.0241 }
+ }
+ option = {
+  name = xjwf_selfpot
+  trigger = { xjwf_recipient = yes xjwf_pour = yes }
+  ai_chance = { base = 1 }
+  xjwf_self = yes trigger_event = { id = xjsy.0241 }
+ }
+ option = {
+  name = xjwf_childpot
+  trigger = { xjwf_offer = yes }
+  ai_chance = { base = 1 }
+  xjwf_share = yes trigger_event = { id = xjsy.0241 }
+ }
+ option = {
+  name = xjwf_topup
+  trigger = { xjwf_topup = yes }
+  ai_chance = { base = 1 }
+  xjwf_finish = yes trigger_event = { id = xjsy.0241 }
+ }
+ option = {
+  name = xjwf_back
+  ai_chance = { base = 1 }
+  trigger_event = { id = xjsy.0230 }
+ }
+ option = {
+  name = xjsy_exit
+  ai_chance = { base = 1 }
+ }
+}
+

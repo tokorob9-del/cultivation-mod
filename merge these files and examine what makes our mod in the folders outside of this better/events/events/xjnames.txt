@@ -1,0 +1,1168 @@
+﻿namespace = xjnames
+
+xjnames.0101 = {
+ type = character_event
+ title = xjnames.0101.t
+ desc = xjnames.0101.d
+ theme = learning
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_chang = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10001 } global_var:xjn_holder_10001 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10004 } global_var:xjn_holder_10004 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10007 } global_var:xjn_holder_10007 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10001 } global_var:xjn_holder_10001 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10001 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10004 } global_var:xjn_holder_10004 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10004 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10007 } global_var:xjn_holder_10007 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10007 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10002 } global_var:xjn_holder_10002 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10005 } global_var:xjn_holder_10005 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10008 } global_var:xjn_holder_10008 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10002 } global_var:xjn_holder_10002 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10002 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10005 } global_var:xjn_holder_10005 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10005 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10008 } global_var:xjn_holder_10008 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10008 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10003 } global_var:xjn_holder_10003 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10006 } global_var:xjn_holder_10006 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10009 } global_var:xjn_holder_10009 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10003 } global_var:xjn_holder_10003 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10003 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10006 } global_var:xjn_holder_10006 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10006 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10009 } global_var:xjn_holder_10009 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10009 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10001
+  trigger = { exists = scope:xjn_pick_10001 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10001 } global_var:xjn_holder_10001 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10001 } global_var:xjn_holder_10001 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10001 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10002
+  trigger = { exists = scope:xjn_pick_10002 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10002 } global_var:xjn_holder_10002 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10002 } global_var:xjn_holder_10002 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10002 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10003
+  trigger = { exists = scope:xjn_pick_10003 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10003 } global_var:xjn_holder_10003 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10003 } global_var:xjn_holder_10003 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10003 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10004
+  trigger = { exists = scope:xjn_pick_10004 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10004 } global_var:xjn_holder_10004 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10004 } global_var:xjn_holder_10004 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10004 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10005
+  trigger = { exists = scope:xjn_pick_10005 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10005 } global_var:xjn_holder_10005 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10005 } global_var:xjn_holder_10005 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10005 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10006
+  trigger = { exists = scope:xjn_pick_10006 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10006 } global_var:xjn_holder_10006 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10006 } global_var:xjn_holder_10006 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10006 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10007
+  trigger = { exists = scope:xjn_pick_10007 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10007 } global_var:xjn_holder_10007 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10007 } global_var:xjn_holder_10007 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10007 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10008
+  trigger = { exists = scope:xjn_pick_10008 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10008 } global_var:xjn_holder_10008 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10008 } global_var:xjn_holder_10008 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10008 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10009
+  trigger = { exists = scope:xjn_pick_10009 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10009 } global_var:xjn_holder_10009 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chang = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10009 } global_var:xjn_holder_10009 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10009 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0102 = {
+ type = character_event
+ title = xjnames.0102.t
+ desc = xjnames.0102.d
+ theme = learning
+ override_background = { reference = xj_v_1068 }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_zi = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10101 } global_var:xjn_holder_10101 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10104 } global_var:xjn_holder_10104 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10107 } global_var:xjn_holder_10107 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10101 } global_var:xjn_holder_10101 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10101 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10104 } global_var:xjn_holder_10104 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10104 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10107 } global_var:xjn_holder_10107 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10107 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10102 } global_var:xjn_holder_10102 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10105 } global_var:xjn_holder_10105 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10108 } global_var:xjn_holder_10108 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10102 } global_var:xjn_holder_10102 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10102 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10105 } global_var:xjn_holder_10105 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10105 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10108 } global_var:xjn_holder_10108 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10108 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10103 } global_var:xjn_holder_10103 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10106 } global_var:xjn_holder_10106 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10109 } global_var:xjn_holder_10109 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10103 } global_var:xjn_holder_10103 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10103 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10106 } global_var:xjn_holder_10106 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10106 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10109 } global_var:xjn_holder_10109 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10109 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10101
+  trigger = { exists = scope:xjn_pick_10101 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10101 } global_var:xjn_holder_10101 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10101 } global_var:xjn_holder_10101 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10101 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10102
+  trigger = { exists = scope:xjn_pick_10102 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10102 } global_var:xjn_holder_10102 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10102 } global_var:xjn_holder_10102 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10102 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10103
+  trigger = { exists = scope:xjn_pick_10103 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10103 } global_var:xjn_holder_10103 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10103 } global_var:xjn_holder_10103 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10103 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10104
+  trigger = { exists = scope:xjn_pick_10104 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10104 } global_var:xjn_holder_10104 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10104 } global_var:xjn_holder_10104 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10104 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10105
+  trigger = { exists = scope:xjn_pick_10105 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10105 } global_var:xjn_holder_10105 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10105 } global_var:xjn_holder_10105 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10105 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10106
+  trigger = { exists = scope:xjn_pick_10106 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10106 } global_var:xjn_holder_10106 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10106 } global_var:xjn_holder_10106 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10106 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10107
+  trigger = { exists = scope:xjn_pick_10107 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10107 } global_var:xjn_holder_10107 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10107 } global_var:xjn_holder_10107 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10107 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10108
+  trigger = { exists = scope:xjn_pick_10108 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10108 } global_var:xjn_holder_10108 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10108 } global_var:xjn_holder_10108 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10108 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10109
+  trigger = { exists = scope:xjn_pick_10109 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10109 } global_var:xjn_holder_10109 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_zi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10109 } global_var:xjn_holder_10109 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10109 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0103 = {
+ type = character_event
+ title = xjnames.0103.t
+ desc = xjnames.0103.d
+ theme = learning
+ override_background = { reference = xj_v_1043 }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_jin = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10201 } global_var:xjn_holder_10201 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10204 } global_var:xjn_holder_10204 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10207 } global_var:xjn_holder_10207 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10210 } global_var:xjn_holder_10210 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10201 } global_var:xjn_holder_10201 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10201 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10204 } global_var:xjn_holder_10204 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10204 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10207 } global_var:xjn_holder_10207 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10207 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10210 } global_var:xjn_holder_10210 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10210 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10202 } global_var:xjn_holder_10202 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10205 } global_var:xjn_holder_10205 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10208 } global_var:xjn_holder_10208 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10211 } global_var:xjn_holder_10211 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10202 } global_var:xjn_holder_10202 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10202 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10205 } global_var:xjn_holder_10205 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10205 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10208 } global_var:xjn_holder_10208 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10208 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10211 } global_var:xjn_holder_10211 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10211 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10203 } global_var:xjn_holder_10203 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10206 } global_var:xjn_holder_10206 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10209 } global_var:xjn_holder_10209 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10212 } global_var:xjn_holder_10212 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10203 } global_var:xjn_holder_10203 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10203 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10206 } global_var:xjn_holder_10206 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10206 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10209 } global_var:xjn_holder_10209 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10209 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10212 } global_var:xjn_holder_10212 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10212 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10201
+  trigger = { exists = scope:xjn_pick_10201 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10201 } global_var:xjn_holder_10201 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10201 } global_var:xjn_holder_10201 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10201 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10202
+  trigger = { exists = scope:xjn_pick_10202 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10202 } global_var:xjn_holder_10202 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10202 } global_var:xjn_holder_10202 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10202 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10203
+  trigger = { exists = scope:xjn_pick_10203 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10203 } global_var:xjn_holder_10203 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10203 } global_var:xjn_holder_10203 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10203 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10204
+  trigger = { exists = scope:xjn_pick_10204 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10204 } global_var:xjn_holder_10204 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10204 } global_var:xjn_holder_10204 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10204 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10205
+  trigger = { exists = scope:xjn_pick_10205 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10205 } global_var:xjn_holder_10205 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10205 } global_var:xjn_holder_10205 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10205 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10206
+  trigger = { exists = scope:xjn_pick_10206 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10206 } global_var:xjn_holder_10206 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10206 } global_var:xjn_holder_10206 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10206 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10207
+  trigger = { exists = scope:xjn_pick_10207 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10207 } global_var:xjn_holder_10207 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10207 } global_var:xjn_holder_10207 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10207 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10208
+  trigger = { exists = scope:xjn_pick_10208 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10208 } global_var:xjn_holder_10208 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10208 } global_var:xjn_holder_10208 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10208 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10209
+  trigger = { exists = scope:xjn_pick_10209 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10209 } global_var:xjn_holder_10209 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10209 } global_var:xjn_holder_10209 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10209 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10210
+  trigger = { exists = scope:xjn_pick_10210 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10210 } global_var:xjn_holder_10210 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10210 } global_var:xjn_holder_10210 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10210 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10211
+  trigger = { exists = scope:xjn_pick_10211 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10211 } global_var:xjn_holder_10211 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10211 } global_var:xjn_holder_10211 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10211 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10212
+  trigger = { exists = scope:xjn_pick_10212 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10212 } global_var:xjn_holder_10212 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_jin = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10212 } global_var:xjn_holder_10212 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10212 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0104 = {
+ type = character_event
+ title = xjnames.0104.t
+ desc = xjnames.0104.d
+ theme = learning
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_li = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10301 } global_var:xjn_holder_10301 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10304 } global_var:xjn_holder_10304 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10307 } global_var:xjn_holder_10307 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10310 } global_var:xjn_holder_10310 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10301 } global_var:xjn_holder_10301 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10301 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10304 } global_var:xjn_holder_10304 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10304 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10307 } global_var:xjn_holder_10307 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10307 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10310 } global_var:xjn_holder_10310 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10310 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10302 } global_var:xjn_holder_10302 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10305 } global_var:xjn_holder_10305 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10308 } global_var:xjn_holder_10308 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10311 } global_var:xjn_holder_10311 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10302 } global_var:xjn_holder_10302 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10302 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10305 } global_var:xjn_holder_10305 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10305 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10308 } global_var:xjn_holder_10308 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10308 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10311 } global_var:xjn_holder_10311 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10311 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10303 } global_var:xjn_holder_10303 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10306 } global_var:xjn_holder_10306 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10309 } global_var:xjn_holder_10309 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10312 } global_var:xjn_holder_10312 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10303 } global_var:xjn_holder_10303 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10303 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10306 } global_var:xjn_holder_10306 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10306 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10309 } global_var:xjn_holder_10309 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10309 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10312 } global_var:xjn_holder_10312 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10312 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10301
+  trigger = { exists = scope:xjn_pick_10301 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10301 } global_var:xjn_holder_10301 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10301 } global_var:xjn_holder_10301 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10301 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10302
+  trigger = { exists = scope:xjn_pick_10302 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10302 } global_var:xjn_holder_10302 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10302 } global_var:xjn_holder_10302 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10302 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10303
+  trigger = { exists = scope:xjn_pick_10303 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10303 } global_var:xjn_holder_10303 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10303 } global_var:xjn_holder_10303 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10303 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10304
+  trigger = { exists = scope:xjn_pick_10304 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10304 } global_var:xjn_holder_10304 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10304 } global_var:xjn_holder_10304 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10304 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10305
+  trigger = { exists = scope:xjn_pick_10305 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10305 } global_var:xjn_holder_10305 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10305 } global_var:xjn_holder_10305 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10305 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10306
+  trigger = { exists = scope:xjn_pick_10306 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10306 } global_var:xjn_holder_10306 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10306 } global_var:xjn_holder_10306 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10306 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10307
+  trigger = { exists = scope:xjn_pick_10307 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10307 } global_var:xjn_holder_10307 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10307 } global_var:xjn_holder_10307 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10307 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10308
+  trigger = { exists = scope:xjn_pick_10308 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10308 } global_var:xjn_holder_10308 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10308 } global_var:xjn_holder_10308 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10308 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10309
+  trigger = { exists = scope:xjn_pick_10309 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10309 } global_var:xjn_holder_10309 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10309 } global_var:xjn_holder_10309 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10309 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10310
+  trigger = { exists = scope:xjn_pick_10310 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10310 } global_var:xjn_holder_10310 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10310 } global_var:xjn_holder_10310 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10310 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10311
+  trigger = { exists = scope:xjn_pick_10311 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10311 } global_var:xjn_holder_10311 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10311 } global_var:xjn_holder_10311 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10311 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10312
+  trigger = { exists = scope:xjn_pick_10312 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10312 } global_var:xjn_holder_10312 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_li = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10312 } global_var:xjn_holder_10312 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10312 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0105 = {
+ type = character_event
+ title = xjnames.0105.t
+ desc = xjnames.0105.d
+ theme = learning
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_huai = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10401 } global_var:xjn_holder_10401 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10404 } global_var:xjn_holder_10404 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10407 } global_var:xjn_holder_10407 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10410 } global_var:xjn_holder_10410 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10401 } global_var:xjn_holder_10401 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10401 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10404 } global_var:xjn_holder_10404 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10404 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10407 } global_var:xjn_holder_10407 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10407 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10410 } global_var:xjn_holder_10410 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10410 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10402 } global_var:xjn_holder_10402 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10405 } global_var:xjn_holder_10405 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10408 } global_var:xjn_holder_10408 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10411 } global_var:xjn_holder_10411 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10402 } global_var:xjn_holder_10402 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10402 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10405 } global_var:xjn_holder_10405 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10405 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10408 } global_var:xjn_holder_10408 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10408 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10411 } global_var:xjn_holder_10411 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10411 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10403 } global_var:xjn_holder_10403 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10406 } global_var:xjn_holder_10406 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10409 } global_var:xjn_holder_10409 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10412 } global_var:xjn_holder_10412 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10403 } global_var:xjn_holder_10403 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10403 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10406 } global_var:xjn_holder_10406 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10406 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10409 } global_var:xjn_holder_10409 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10409 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10412 } global_var:xjn_holder_10412 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10412 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10401
+  trigger = { exists = scope:xjn_pick_10401 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10401 } global_var:xjn_holder_10401 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10401 } global_var:xjn_holder_10401 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10401 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10402
+  trigger = { exists = scope:xjn_pick_10402 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10402 } global_var:xjn_holder_10402 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10402 } global_var:xjn_holder_10402 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10402 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10403
+  trigger = { exists = scope:xjn_pick_10403 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10403 } global_var:xjn_holder_10403 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10403 } global_var:xjn_holder_10403 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10403 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10404
+  trigger = { exists = scope:xjn_pick_10404 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10404 } global_var:xjn_holder_10404 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10404 } global_var:xjn_holder_10404 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10404 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10405
+  trigger = { exists = scope:xjn_pick_10405 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10405 } global_var:xjn_holder_10405 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10405 } global_var:xjn_holder_10405 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10405 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10406
+  trigger = { exists = scope:xjn_pick_10406 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10406 } global_var:xjn_holder_10406 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10406 } global_var:xjn_holder_10406 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10406 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10407
+  trigger = { exists = scope:xjn_pick_10407 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10407 } global_var:xjn_holder_10407 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10407 } global_var:xjn_holder_10407 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10407 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10408
+  trigger = { exists = scope:xjn_pick_10408 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10408 } global_var:xjn_holder_10408 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10408 } global_var:xjn_holder_10408 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10408 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10409
+  trigger = { exists = scope:xjn_pick_10409 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10409 } global_var:xjn_holder_10409 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10409 } global_var:xjn_holder_10409 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10409 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10410
+  trigger = { exists = scope:xjn_pick_10410 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10410 } global_var:xjn_holder_10410 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10410 } global_var:xjn_holder_10410 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10410 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10411
+  trigger = { exists = scope:xjn_pick_10411 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10411 } global_var:xjn_holder_10411 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10411 } global_var:xjn_holder_10411 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10411 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10412
+  trigger = { exists = scope:xjn_pick_10412 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10412 } global_var:xjn_holder_10412 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_huai = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10412 } global_var:xjn_holder_10412 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10412 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0106 = {
+ type = character_event
+ title = xjnames.0106.t
+ desc = xjnames.0106.d
+ theme = learning
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_heng = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10501 } global_var:xjn_holder_10501 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10504 } global_var:xjn_holder_10504 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10507 } global_var:xjn_holder_10507 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10501 } global_var:xjn_holder_10501 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10501 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10504 } global_var:xjn_holder_10504 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10504 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10507 } global_var:xjn_holder_10507 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10507 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10502 } global_var:xjn_holder_10502 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10505 } global_var:xjn_holder_10505 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10508 } global_var:xjn_holder_10508 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10502 } global_var:xjn_holder_10502 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10502 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10505 } global_var:xjn_holder_10505 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10505 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10508 } global_var:xjn_holder_10508 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10508 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10503 } global_var:xjn_holder_10503 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10506 } global_var:xjn_holder_10506 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10509 } global_var:xjn_holder_10509 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10503 } global_var:xjn_holder_10503 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10503 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10506 } global_var:xjn_holder_10506 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10506 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10509 } global_var:xjn_holder_10509 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10509 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10501
+  trigger = { exists = scope:xjn_pick_10501 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10501 } global_var:xjn_holder_10501 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10501 } global_var:xjn_holder_10501 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10501 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10502
+  trigger = { exists = scope:xjn_pick_10502 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10502 } global_var:xjn_holder_10502 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10502 } global_var:xjn_holder_10502 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10502 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10503
+  trigger = { exists = scope:xjn_pick_10503 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10503 } global_var:xjn_holder_10503 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10503 } global_var:xjn_holder_10503 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10503 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10504
+  trigger = { exists = scope:xjn_pick_10504 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10504 } global_var:xjn_holder_10504 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10504 } global_var:xjn_holder_10504 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10504 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10505
+  trigger = { exists = scope:xjn_pick_10505 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10505 } global_var:xjn_holder_10505 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10505 } global_var:xjn_holder_10505 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10505 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10506
+  trigger = { exists = scope:xjn_pick_10506 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10506 } global_var:xjn_holder_10506 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10506 } global_var:xjn_holder_10506 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10506 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10507
+  trigger = { exists = scope:xjn_pick_10507 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10507 } global_var:xjn_holder_10507 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10507 } global_var:xjn_holder_10507 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10507 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10508
+  trigger = { exists = scope:xjn_pick_10508 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10508 } global_var:xjn_holder_10508 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10508 } global_var:xjn_holder_10508 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10508 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10509
+  trigger = { exists = scope:xjn_pick_10509 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10509 } global_var:xjn_holder_10509 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_heng = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10509 } global_var:xjn_holder_10509 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10509 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0107 = {
+ type = character_event
+ title = xjnames.0107.t
+ desc = xjnames.0107.d
+ theme = learning
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_chun = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10601 } global_var:xjn_holder_10601 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10604 } global_var:xjn_holder_10604 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10607 } global_var:xjn_holder_10607 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10601 } global_var:xjn_holder_10601 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10601 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10604 } global_var:xjn_holder_10604 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10604 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10607 } global_var:xjn_holder_10607 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10607 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10602 } global_var:xjn_holder_10602 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10605 } global_var:xjn_holder_10605 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10608 } global_var:xjn_holder_10608 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10602 } global_var:xjn_holder_10602 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10602 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10605 } global_var:xjn_holder_10605 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10605 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10608 } global_var:xjn_holder_10608 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10608 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10603 } global_var:xjn_holder_10603 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10606 } global_var:xjn_holder_10606 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10609 } global_var:xjn_holder_10609 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10603 } global_var:xjn_holder_10603 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10603 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10606 } global_var:xjn_holder_10606 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10606 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10609 } global_var:xjn_holder_10609 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10609 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10601
+  trigger = { exists = scope:xjn_pick_10601 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10601 } global_var:xjn_holder_10601 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10601 } global_var:xjn_holder_10601 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10601 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10602
+  trigger = { exists = scope:xjn_pick_10602 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10602 } global_var:xjn_holder_10602 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10602 } global_var:xjn_holder_10602 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10602 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10603
+  trigger = { exists = scope:xjn_pick_10603 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10603 } global_var:xjn_holder_10603 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10603 } global_var:xjn_holder_10603 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10603 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10604
+  trigger = { exists = scope:xjn_pick_10604 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10604 } global_var:xjn_holder_10604 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10604 } global_var:xjn_holder_10604 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10604 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10605
+  trigger = { exists = scope:xjn_pick_10605 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10605 } global_var:xjn_holder_10605 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10605 } global_var:xjn_holder_10605 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10605 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10606
+  trigger = { exists = scope:xjn_pick_10606 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10606 } global_var:xjn_holder_10606 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10606 } global_var:xjn_holder_10606 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10606 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10607
+  trigger = { exists = scope:xjn_pick_10607 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10607 } global_var:xjn_holder_10607 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10607 } global_var:xjn_holder_10607 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10607 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10608
+  trigger = { exists = scope:xjn_pick_10608 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10608 } global_var:xjn_holder_10608 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10608 } global_var:xjn_holder_10608 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10608 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10609
+  trigger = { exists = scope:xjn_pick_10609 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10609 } global_var:xjn_holder_10609 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_chun = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10609 } global_var:xjn_holder_10609 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10609 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0108 = {
+ type = character_event
+ title = xjnames.0108.t
+ desc = xjnames.0108.d
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_shi = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10701 } global_var:xjn_holder_10701 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10704 } global_var:xjn_holder_10704 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10707 } global_var:xjn_holder_10707 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10710 } global_var:xjn_holder_10710 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10713 } global_var:xjn_holder_10713 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10716 } global_var:xjn_holder_10716 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10719 } global_var:xjn_holder_10719 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10722 } global_var:xjn_holder_10722 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10725 } global_var:xjn_holder_10725 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10728 } global_var:xjn_holder_10728 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10701 } global_var:xjn_holder_10701 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10701 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10704 } global_var:xjn_holder_10704 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10704 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10707 } global_var:xjn_holder_10707 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10707 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10710 } global_var:xjn_holder_10710 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10710 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10713 } global_var:xjn_holder_10713 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10713 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10716 } global_var:xjn_holder_10716 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10716 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10719 } global_var:xjn_holder_10719 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10719 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10722 } global_var:xjn_holder_10722 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10722 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10725 } global_var:xjn_holder_10725 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10725 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10728 } global_var:xjn_holder_10728 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10728 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10702 } global_var:xjn_holder_10702 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10705 } global_var:xjn_holder_10705 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10708 } global_var:xjn_holder_10708 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10711 } global_var:xjn_holder_10711 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10714 } global_var:xjn_holder_10714 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10717 } global_var:xjn_holder_10717 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10720 } global_var:xjn_holder_10720 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10723 } global_var:xjn_holder_10723 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10726 } global_var:xjn_holder_10726 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10729 } global_var:xjn_holder_10729 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10702 } global_var:xjn_holder_10702 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10702 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10705 } global_var:xjn_holder_10705 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10705 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10708 } global_var:xjn_holder_10708 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10708 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10711 } global_var:xjn_holder_10711 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10711 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10714 } global_var:xjn_holder_10714 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10714 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10717 } global_var:xjn_holder_10717 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10717 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10720 } global_var:xjn_holder_10720 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10720 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10723 } global_var:xjn_holder_10723 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10723 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10726 } global_var:xjn_holder_10726 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10726 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10729 } global_var:xjn_holder_10729 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10729 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10703 } global_var:xjn_holder_10703 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10706 } global_var:xjn_holder_10706 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10709 } global_var:xjn_holder_10709 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10712 } global_var:xjn_holder_10712 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10715 } global_var:xjn_holder_10715 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10718 } global_var:xjn_holder_10718 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10721 } global_var:xjn_holder_10721 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10724 } global_var:xjn_holder_10724 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10727 } global_var:xjn_holder_10727 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10730 } global_var:xjn_holder_10730 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10703 } global_var:xjn_holder_10703 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10703 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10706 } global_var:xjn_holder_10706 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10706 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10709 } global_var:xjn_holder_10709 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10709 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10712 } global_var:xjn_holder_10712 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10712 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10715 } global_var:xjn_holder_10715 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10715 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10718 } global_var:xjn_holder_10718 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10718 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10721 } global_var:xjn_holder_10721 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10721 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10724 } global_var:xjn_holder_10724 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10724 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10727 } global_var:xjn_holder_10727 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10727 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10730 } global_var:xjn_holder_10730 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10730 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10701
+  trigger = { exists = scope:xjn_pick_10701 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10701 } global_var:xjn_holder_10701 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10701 } global_var:xjn_holder_10701 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10701 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10702
+  trigger = { exists = scope:xjn_pick_10702 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10702 } global_var:xjn_holder_10702 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10702 } global_var:xjn_holder_10702 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10702 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10703
+  trigger = { exists = scope:xjn_pick_10703 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10703 } global_var:xjn_holder_10703 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10703 } global_var:xjn_holder_10703 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10703 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10704
+  trigger = { exists = scope:xjn_pick_10704 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10704 } global_var:xjn_holder_10704 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10704 } global_var:xjn_holder_10704 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10704 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10705
+  trigger = { exists = scope:xjn_pick_10705 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10705 } global_var:xjn_holder_10705 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10705 } global_var:xjn_holder_10705 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10705 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10706
+  trigger = { exists = scope:xjn_pick_10706 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10706 } global_var:xjn_holder_10706 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10706 } global_var:xjn_holder_10706 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10706 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10707
+  trigger = { exists = scope:xjn_pick_10707 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10707 } global_var:xjn_holder_10707 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10707 } global_var:xjn_holder_10707 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10707 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10708
+  trigger = { exists = scope:xjn_pick_10708 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10708 } global_var:xjn_holder_10708 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10708 } global_var:xjn_holder_10708 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10708 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10709
+  trigger = { exists = scope:xjn_pick_10709 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10709 } global_var:xjn_holder_10709 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10709 } global_var:xjn_holder_10709 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10709 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10710
+  trigger = { exists = scope:xjn_pick_10710 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10710 } global_var:xjn_holder_10710 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10710 } global_var:xjn_holder_10710 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10710 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10711
+  trigger = { exists = scope:xjn_pick_10711 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10711 } global_var:xjn_holder_10711 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10711 } global_var:xjn_holder_10711 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10711 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10712
+  trigger = { exists = scope:xjn_pick_10712 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10712 } global_var:xjn_holder_10712 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10712 } global_var:xjn_holder_10712 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10712 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10713
+  trigger = { exists = scope:xjn_pick_10713 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10713 } global_var:xjn_holder_10713 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10713 } global_var:xjn_holder_10713 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10713 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10714
+  trigger = { exists = scope:xjn_pick_10714 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10714 } global_var:xjn_holder_10714 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10714 } global_var:xjn_holder_10714 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10714 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10715
+  trigger = { exists = scope:xjn_pick_10715 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10715 } global_var:xjn_holder_10715 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10715 } global_var:xjn_holder_10715 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10715 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10716
+  trigger = { exists = scope:xjn_pick_10716 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10716 } global_var:xjn_holder_10716 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10716 } global_var:xjn_holder_10716 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10716 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10717
+  trigger = { exists = scope:xjn_pick_10717 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10717 } global_var:xjn_holder_10717 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10717 } global_var:xjn_holder_10717 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10717 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10718
+  trigger = { exists = scope:xjn_pick_10718 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10718 } global_var:xjn_holder_10718 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10718 } global_var:xjn_holder_10718 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10718 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10719
+  trigger = { exists = scope:xjn_pick_10719 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10719 } global_var:xjn_holder_10719 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10719 } global_var:xjn_holder_10719 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10719 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10720
+  trigger = { exists = scope:xjn_pick_10720 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10720 } global_var:xjn_holder_10720 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10720 } global_var:xjn_holder_10720 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10720 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10721
+  trigger = { exists = scope:xjn_pick_10721 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10721 } global_var:xjn_holder_10721 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10721 } global_var:xjn_holder_10721 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10721 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10722
+  trigger = { exists = scope:xjn_pick_10722 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10722 } global_var:xjn_holder_10722 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10722 } global_var:xjn_holder_10722 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10722 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10723
+  trigger = { exists = scope:xjn_pick_10723 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10723 } global_var:xjn_holder_10723 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10723 } global_var:xjn_holder_10723 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10723 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10724
+  trigger = { exists = scope:xjn_pick_10724 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10724 } global_var:xjn_holder_10724 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10724 } global_var:xjn_holder_10724 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10724 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10725
+  trigger = { exists = scope:xjn_pick_10725 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10725 } global_var:xjn_holder_10725 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10725 } global_var:xjn_holder_10725 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10725 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10726
+  trigger = { exists = scope:xjn_pick_10726 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10726 } global_var:xjn_holder_10726 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10726 } global_var:xjn_holder_10726 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10726 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10727
+  trigger = { exists = scope:xjn_pick_10727 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10727 } global_var:xjn_holder_10727 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10727 } global_var:xjn_holder_10727 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10727 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10728
+  trigger = { exists = scope:xjn_pick_10728 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10728 } global_var:xjn_holder_10728 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10728 } global_var:xjn_holder_10728 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10728 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10729
+  trigger = { exists = scope:xjn_pick_10729 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10729 } global_var:xjn_holder_10729 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10729 } global_var:xjn_holder_10729 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10729 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10730
+  trigger = { exists = scope:xjn_pick_10730 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10730 } global_var:xjn_holder_10730 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_shi = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10730 } global_var:xjn_holder_10730 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10730 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0109 = {
+ type = character_event
+ title = xjnames.0109.t
+ desc = xjnames.0109.d
+ theme = learning
+ override_background = { reference = xj_vigil }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_kong = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10801 } global_var:xjn_holder_10801 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10804 } global_var:xjn_holder_10804 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10807 } global_var:xjn_holder_10807 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10801 } global_var:xjn_holder_10801 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10801 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10804 } global_var:xjn_holder_10804 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10804 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10807 } global_var:xjn_holder_10807 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10807 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10802 } global_var:xjn_holder_10802 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10805 } global_var:xjn_holder_10805 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10808 } global_var:xjn_holder_10808 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10802 } global_var:xjn_holder_10802 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10802 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10805 } global_var:xjn_holder_10805 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10805 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10808 } global_var:xjn_holder_10808 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10808 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10803 } global_var:xjn_holder_10803 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10806 } global_var:xjn_holder_10806 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10809 } global_var:xjn_holder_10809 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10803 } global_var:xjn_holder_10803 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10803 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10806 } global_var:xjn_holder_10806 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10806 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10809 } global_var:xjn_holder_10809 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10809 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10801
+  trigger = { exists = scope:xjn_pick_10801 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10801 } global_var:xjn_holder_10801 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10801 } global_var:xjn_holder_10801 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10801 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10802
+  trigger = { exists = scope:xjn_pick_10802 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10802 } global_var:xjn_holder_10802 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10802 } global_var:xjn_holder_10802 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10802 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10803
+  trigger = { exists = scope:xjn_pick_10803 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10803 } global_var:xjn_holder_10803 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10803 } global_var:xjn_holder_10803 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10803 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10804
+  trigger = { exists = scope:xjn_pick_10804 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10804 } global_var:xjn_holder_10804 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10804 } global_var:xjn_holder_10804 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10804 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10805
+  trigger = { exists = scope:xjn_pick_10805 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10805 } global_var:xjn_holder_10805 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10805 } global_var:xjn_holder_10805 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10805 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10806
+  trigger = { exists = scope:xjn_pick_10806 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10806 } global_var:xjn_holder_10806 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10806 } global_var:xjn_holder_10806 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10806 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10807
+  trigger = { exists = scope:xjn_pick_10807 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10807 } global_var:xjn_holder_10807 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10807 } global_var:xjn_holder_10807 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10807 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10808
+  trigger = { exists = scope:xjn_pick_10808 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10808 } global_var:xjn_holder_10808 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10808 } global_var:xjn_holder_10808 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10808 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10809
+  trigger = { exists = scope:xjn_pick_10809 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10809 } global_var:xjn_holder_10809 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_kong = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10809 } global_var:xjn_holder_10809 = { is_alive = no NOT = { has_dead_character_variable = xj_waiting_turn } } } trigger_else = { always = yes } } } xjn_stamp_10809 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0110 = {
+ type = character_event
+ title = xjnames.0110.t
+ desc = xjnames.0110.d
+ theme = learning
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { is_ai = no is_imprisoned = no is_incapable = no xjn_unnamed = yes xjn_can_liao = yes }
+ immediate = {
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10901 } global_var:xjn_holder_10901 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10904 } global_var:xjn_holder_10904 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10907 } global_var:xjn_holder_10907 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10901 } global_var:xjn_holder_10901 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10901 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10904 } global_var:xjn_holder_10904 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10904 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10907 } global_var:xjn_holder_10907 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10907 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10902 } global_var:xjn_holder_10902 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10905 } global_var:xjn_holder_10905 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10908 } global_var:xjn_holder_10908 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10902 } global_var:xjn_holder_10902 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10902 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10905 } global_var:xjn_holder_10905 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10905 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10908 } global_var:xjn_holder_10908 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10908 value = yes } }
+  } }
+  if = { limit = { OR = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10903 } global_var:xjn_holder_10903 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10906 } global_var:xjn_holder_10906 = { is_alive = no } } trigger_else = { always = yes } } AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10909 } global_var:xjn_holder_10909 = { is_alive = no } } trigger_else = { always = yes } } } } random_list = {
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10903 } global_var:xjn_holder_10903 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10903 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10906 } global_var:xjn_holder_10906 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10906 value = yes } }
+   1 = { trigger = { AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10909 } global_var:xjn_holder_10909 = { is_alive = no } } trigger_else = { always = yes } } } save_scope_value_as = { name = xjn_pick_10909 value = yes } }
+  } }
+ }
+ option = {
+  name = xjn_choose_10901
+  trigger = { exists = scope:xjn_pick_10901 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10901 } global_var:xjn_holder_10901 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10901 } global_var:xjn_holder_10901 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10901 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10902
+  trigger = { exists = scope:xjn_pick_10902 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10902 } global_var:xjn_holder_10902 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10902 } global_var:xjn_holder_10902 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10902 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10903
+  trigger = { exists = scope:xjn_pick_10903 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10903 } global_var:xjn_holder_10903 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10903 } global_var:xjn_holder_10903 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10903 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10904
+  trigger = { exists = scope:xjn_pick_10904 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10904 } global_var:xjn_holder_10904 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10904 } global_var:xjn_holder_10904 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10904 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10905
+  trigger = { exists = scope:xjn_pick_10905 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10905 } global_var:xjn_holder_10905 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10905 } global_var:xjn_holder_10905 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10905 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10906
+  trigger = { exists = scope:xjn_pick_10906 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10906 } global_var:xjn_holder_10906 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10906 } global_var:xjn_holder_10906 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10906 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10907
+  trigger = { exists = scope:xjn_pick_10907 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10907 } global_var:xjn_holder_10907 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10907 } global_var:xjn_holder_10907 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10907 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10908
+  trigger = { exists = scope:xjn_pick_10908 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10908 } global_var:xjn_holder_10908 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10908 } global_var:xjn_holder_10908 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10908 = yes }
+  }
+ }
+ option = {
+  name = xjn_choose_10909
+  trigger = { exists = scope:xjn_pick_10909 AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10909 } global_var:xjn_holder_10909 = { is_alive = no } } trigger_else = { always = yes } } }
+  hidden_effect = {
+   if = { limit = { xjn_unnamed = yes xjn_can_liao = yes AND = { trigger_if = { limit = { has_global_variable = xjn_holder_10909 } global_var:xjn_holder_10909 = { is_alive = no } } trigger_else = { always = yes } } } xjn_stamp_10909 = yes }
+  }
+ }
+ option = { name = xjn_wait }
+ option = { name = xjn_stop hidden_effect = { add_character_flag = xjn_stay } }
+}
+
+xjnames.0001 = {
+ type = character_event
+ hidden = yes
+ trigger = { is_alive = yes }
+ immediate = { xjn_docket = yes }
+}

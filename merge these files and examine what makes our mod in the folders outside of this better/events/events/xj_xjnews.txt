@@ -1,0 +1,1925 @@
+﻿namespace = xjnews
+
+xjnews.0001 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjnews.0001.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_muster } desc = xjnews.0001.d_0 }
+  desc = xjnews.0001.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0001.opt_1
+  trigger = { has_character_modifier = xj_muster }
+  ai_chance = { base = 10 }
+  remove_character_modifier = xj_muster capital_county = { change_county_control = 5 } 
+ }
+ option = {
+  name = xjnews.0001.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 add_character_modifier = { modifier = xj_riverwatch days = 1130 } 
+ }
+ option = {
+  name = xjnews.0001.opt_3
+  ai_chance = { base = 10 }
+  if = { limit = { is_alive = yes } add_stress = -12 add_piety = 10 }
+ 
+ }
+}
+
+xjnews.0002 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_river }
+ title = xjnews.0002.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_turnover } desc = xjnews.0002.d_0 }
+  desc = xjnews.0002.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0002.opt_1
+  trigger = { var:xj_bills >= 1 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_bills add = -1 } add_gold = 19
+ }
+ option = {
+  name = xjnews.0002.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 add_prestige = 20 xj_receipt = yes 
+ }
+ option = {
+  name = xjnews.0002.opt_3
+  ai_chance = { base = 10 }
+  add_gold = 5 add_stress = 5
+ }
+}
+
+xjnews.0003 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_mirror }
+ title = xjnews.0003.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_passage } desc = xjnews.0003.d_0 }
+  desc = xjnews.0003.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0003.opt_1
+  trigger = { OR = { has_character_modifier = xj_passage var:xj_bills >= 2 } }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_watchsword days = 800 } if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 6 }  } else = { change_variable = { name = xj_qi add = 7 } } add_stress = 8
+ }
+ option = {
+  name = xjnews.0003.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 add_character_modifier = { modifier = xj_aid days = 730 } 
+ }
+ option = {
+  name = xjnews.0003.opt_3
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_examined days = 900 } 
+ }
+}
+
+xjnews.0004 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjnews.0004.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_muster } desc = xjnews.0004.d_0 }
+  desc = xjnews.0004.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0004.opt_1
+  trigger = { var:xj_rice >= 8 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -8 } add_character_modifier = { modifier = xj_riverwatch days = 1130 } add_character_flag = { flag = xj_signal days = 1830 } 
+ }
+ option = {
+  name = xjnews.0004.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 add_character_modifier = { modifier = xj_aid days = 1300 } 
+ }
+ option = {
+  name = xjnews.0004.opt_3
+  ai_chance = { base = 10 }
+  add_stress = -12 add_piety = 10 
+ }
+}
+
+xjnews.0005 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjnews.0005.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_disperse } desc = xjnews.0005.d_0 }
+  desc = xjnews.0005.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0005.opt_1
+  trigger = { OR = { has_character_flag = xj_signal has_character_modifier = xj_lamps } }
+  ai_chance = { base = 10 }
+  capital_county = { change_county_control = 5 } xj_receipt = yes add_prestige = 20 remove_character_modifier = xj_disperse
+ }
+ option = {
+  name = xjnews.0005.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 add_character_modifier = { modifier = xj_ship days = 743 } 
+ }
+ option = {
+  name = xjnews.0005.opt_3
+  ai_chance = { base = 10 }
+  add_stress = -12 add_piety = 10 
+ }
+}
+
+xjnews.0006 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_harvest }
+ title = xjnews.0006.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_inspect } desc = xjnews.0006.d_0 }
+  desc = xjnews.0006.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0006.opt_1
+  trigger = { OR = { has_trait = xj_path_weak has_trait = xj_path_water has_trait = xj_path_earth has_trait = xj_path_mountain } }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 7 } add_character_modifier = { modifier = xj_examined days = 900 } 
+ }
+ option = {
+  name = xjnews.0006.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 change_variable = { name = xj_rice add = 20 } 
+ }
+ option = {
+  name = xjnews.0006.opt_3
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = 5 } 
+ }
+}
+
+xjnews.0007 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_river }
+ title = xjnews.0007.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_muster } desc = xjnews.0007.d_0 }
+  desc = xjnews.0007.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0007.opt_1
+  trigger = { var:xj_bills >= 1 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_bills add = -1 } add_character_modifier = { modifier = xj_ship days = 743 } add_character_modifier = { modifier = xj_hidden days = 1070 } 
+ }
+ option = {
+  name = xjnews.0007.opt_2
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_hidden days = 1070 } add_stress = 5
+ }
+ option = {
+  name = xjnews.0007.opt_3
+  ai_chance = { base = 10 }
+  add_stress = -12 add_piety = 10 
+ }
+}
+
+xjnews.0008 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_field }
+ title = xjnews.0008.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_disperse } desc = xjnews.0008.d_0 }
+  desc = xjnews.0008.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0008.opt_1
+  trigger = { OR = { has_character_modifier = xj_temper xj_port_yu = yes xj_port_jin = yes } }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_aid days = 730 } if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 6 }  } else = { change_variable = { name = xj_qi add = 7 } } 
+ }
+ option = {
+  name = xjnews.0008.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 add_character_modifier = { modifier = xj_examined days = 900 } add_prestige = 20 
+ }
+ option = {
+  name = xjnews.0008.opt_3
+  ai_chance = { base = 10 }
+  xj_receipt = yes 
+ }
+}
+
+xjnews.0009 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_river }
+ title = xjnews.0009.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_turnover } desc = xjnews.0009.d_0 }
+  desc = xjnews.0009.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0009.opt_1
+  trigger = { var:xj_rice >= 8 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -8 } add_gold = 13 xj_receipt = yes 
+ }
+ option = {
+  name = xjnews.0009.opt_2
+  trigger = { gold >= 8 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 8 add_stress = -12 add_piety = 10 capital_county = { change_county_control = 5 } 
+ }
+ option = {
+  name = xjnews.0009.opt_3
+  ai_chance = { base = 10 }
+  xj_receipt = yes 
+ }
+}
+
+xjnews.0010 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_sky }
+ title = xjnews.0010.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_modifier = xj_silk } desc = xjnews.0010.d_0 }
+  desc = xjnews.0010.d_1
+ } }
+ left_portrait = { character = root }
+ option = {
+  name = xjnews.0010.opt_1
+  trigger = { OR = { AND = { xj_is_monk = yes var:xj_mercy >= 5 } AND = { xj_rank >= 3 var:xj_power >= 3 } } }
+  ai_chance = { base = 10 }
+  if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = -5 }  } else = { change_variable = { name = xj_power add = -3 } } if = { limit = { xj_is_monk = yes } change_variable = { name = xj_mercy add = 6 }  } else = { change_variable = { name = xj_qi add = 7 } } add_character_modifier = { modifier = xj_hidden days = 1070 } 
+ }
+ option = {
+  name = xjnews.0010.opt_2
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_examined days = 900 } 
+ }
+ option = {
+  name = xjnews.0010.opt_3
+  ai_chance = { base = 10 }
+  xj_receipt = yes 
+ }
+}
+
+xjnews.0063 = {
+ type = character_event
+ theme = learning
+ left_portrait = { character = character:xj_1205 }
+ override_background = { reference = xj_v_1205 }
+ title = xjnews.0063.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_sui_reed } desc = xjnews.0063.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_sui_ledger } desc = xjnews.0063.d_1 }
+  desc = xjnews.0063.d_2
+ } }
+ trigger = { this = character:xj_1205 xj_qing_connected = yes }
+ option = {
+  name = xjnews.0063.opt_1
+  trigger = { xj_qing_connected = yes }
+  ai_chance = { base = 85 }
+  xj_sui_go = yes
+ }
+ option = {
+  name = xjnews.0063.opt_2
+  ai_chance = { base = 15 }
+  add_character_flag = xj_sui_answered change_variable = { name = xj_witness add = 2 } 
+ }
+}
+
+xjnews.0064 = {
+ type = character_event
+ theme = learning
+ left_portrait = { character = character:xj_1205 }
+ override_background = { reference = xj_v_1205 }
+ title = xjnews.0064.t
+ desc = xjnews.0064.d
+ trigger = { has_title = title:k_xj_chi xj_qing_connected = yes character:xj_1205 = { has_character_flag = xj_sui_entered } }
+ option = {
+  name = xjnews.0064.opt_1
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_escort days = 2190 } change_variable = { name = xj_clue add = 2 }  character:xj_1205 = { change_variable = { name = xj_witness add = 1 }  }
+ }
+ option = {
+  name = xjnews.0064.opt_2
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_leaf add = 1 }  character:xj_1205 = { change_variable = { name = xj_clue add = 2 }  }
+ }
+}
+
+xjnews.0011 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_vigil }
+ title = xjnews.0011.t
+ desc = xjnews.0011.d
+ option = {
+  name = xjnews.0011.opt_1
+  trigger = { var:xj_rice >= 8 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -8 } add_character_flag = { flag = xj_xu_register days = 9400 } add_character_modifier = { modifier = xj_guestbook days = 1100 } 
+ }
+ option = {
+  name = xjnews.0011.opt_2
+  trigger = { xj_is_monk = yes }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_mercy add = 4 } add_character_flag = { flag = xj_xu_register days = 9400 } add_character_modifier = { modifier = xj_guestbook days = 1100 } 
+ }
+ option = {
+  name = xjnews.0011.opt_3
+  ai_chance = { base = 10 }
+  add_stress = -8 add_piety = 6
+ }
+}
+
+xjnews.0051 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjnews.0051.t
+ desc = xjnews.0051.d
+ option = {
+  name = xjnews.0051.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0019 } 
+ }
+ option = {
+  name = xjnews.0051.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0012 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_river }
+ title = xjnews.0012.t
+ desc = xjnews.0012.d
+ option = {
+  name = xjnews.0012.opt_1
+  trigger = { has_character_flag = xj_xu_register }
+  ai_chance = { base = 10 }
+  xj_receipt = yes capital_county = { change_county_control = 4 } 
+ }
+ option = {
+  name = xjnews.0012.opt_2
+  trigger = { gold >= 6 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 6 add_character_modifier = { modifier = xj_riverwatch days = 1450 } 
+ }
+ option = {
+  name = xjnews.0012.opt_3
+  ai_chance = { base = 10 }
+  add_learning_lifestyle_xp = 45
+ }
+}
+
+xjnews.0052 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0052.t
+ desc = xjnews.0052.d
+ option = {
+  name = xjnews.0052.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0019 } 
+ }
+ option = {
+  name = xjnews.0052.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0013 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_field }
+ title = xjnews.0013.t
+ desc = xjnews.0013.d
+ option = {
+  name = xjnews.0013.opt_1
+  trigger = { has_character_flag = xj_xu_register }
+  ai_chance = { base = 10 }
+  capital_county = { change_county_control = 4 } add_character_modifier = { modifier = xj_guestbook days = 1110 } 
+ }
+ option = {
+  name = xjnews.0013.opt_2
+  trigger = { gold >= 6 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 6 add_character_flag = { flag = xj_signal days = 2240 } add_character_modifier = { modifier = xj_riverwatch days = 1650 } 
+ }
+ option = {
+  name = xjnews.0013.opt_3
+  trigger = { var:xj_rice >= 4 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -4 } add_piety = 18 
+ }
+ option = {
+  name = xjnews.0013.opt_4
+  ai_chance = { base = 10 }
+  add_martial_lifestyle_xp = 40
+ }
+}
+
+xjnews.0053 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0053.t
+ desc = xjnews.0053.d
+ option = {
+  name = xjnews.0053.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0019 } 
+ }
+ option = {
+  name = xjnews.0053.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0014 = {
+ type = character_event
+ theme = realm
+ override_background = { reference = xj_river }
+ title = xjnews.0014.t
+ desc = xjnews.0014.d
+ option = {
+  name = xjnews.0014.opt_1
+  trigger = { OR = { has_trait = xj_path_merge has_trait = xj_path_water has_trait = xj_path_creek } }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 6 } add_stress = 6
+ }
+ option = {
+  name = xjnews.0014.opt_2
+  trigger = { has_character_flag = xj_signal }
+  ai_chance = { base = 10 }
+  capital_county = { change_county_control = 4 } add_piety = 18
+ }
+ option = {
+  name = xjnews.0014.opt_3
+  ai_chance = { base = 10 }
+  xj_receipt = yes 
+ }
+}
+
+xjnews.0054 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0054.t
+ desc = xjnews.0054.d
+ option = {
+  name = xjnews.0054.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0019 } 
+ }
+ option = {
+  name = xjnews.0054.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0032 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjnews.0032.t
+ desc = xjnews.0032.d
+ trigger = { has_title = title:d_xj_fudong }
+ option = {
+  name = xjnews.0032.opt_1
+  ai_chance = { base = 81 }
+  xj_mifan_invite = yes add_stress = 8
+ }
+ option = {
+  name = xjnews.0032.opt_2
+  ai_chance = { base = 19 }
+  set_global_variable = { name = xj_mifan_refused value = yes } add_piety = 15 add_stress = -8
+ }
+}
+
+xjnews.0033 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sword }
+ title = xjnews.0033.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_backing_fu = yes } desc = xjnews.0033.d_0 }
+  desc = xjnews.0033.d_1
+ } }
+ trigger = { xj_may_cave_fu = yes }
+ option = {
+  name = xjnews.0033.opt_1
+  trigger = { xj_backing_fu = yes }
+  ai_chance = { base = 68 }
+  xj_patron_fu = yes
+ }
+ option = {
+  name = xjnews.0033.opt_2
+  ai_chance = { base = 25 }
+  xj_open_cave_fu = yes add_prestige = 10
+ }
+ option = {
+  name = xjnews.0033.opt_3
+  ai_chance = { base = 7 }
+  add_stress = -10
+ }
+}
+
+xjnews.0034 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0034.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_backing_mi = yes } desc = xjnews.0034.d_0 }
+  desc = xjnews.0034.d_1
+ } }
+ trigger = { xj_may_cave_mi = yes }
+ option = {
+  name = xjnews.0034.opt_1
+  trigger = { xj_backing_mi = yes }
+  ai_chance = { base = 68 }
+  xj_patron_mi = yes
+ }
+ option = {
+  name = xjnews.0034.opt_2
+  ai_chance = { base = 25 }
+  xj_open_cave_mi = yes add_prestige = 10
+ }
+ option = {
+  name = xjnews.0034.opt_3
+  ai_chance = { base = 7 }
+  add_stress = -10
+ }
+}
+
+xjnews.0035 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0035.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { xj_backing_fan = yes } desc = xjnews.0035.d_0 }
+  desc = xjnews.0035.d_1
+ } }
+ trigger = { xj_may_cave_fan = yes }
+ option = {
+  name = xjnews.0035.opt_1
+  trigger = { xj_backing_fan = yes }
+  ai_chance = { base = 68 }
+  xj_patron_fan = yes
+ }
+ option = {
+  name = xjnews.0035.opt_2
+  ai_chance = { base = 25 }
+  xj_open_cave_fan = yes add_prestige = 10
+ }
+ option = {
+  name = xjnews.0035.opt_3
+  ai_chance = { base = 7 }
+  add_stress = -10
+ }
+}
+
+xjnews.0036 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0036.t
+ desc = xjnews.0036.d
+ trigger = { current_date >= 976.1.1 has_global_variable = xj_cave_fu has_global_variable = xj_cave_mi NOT = { has_global_variable = xj_bai_office } xj_can_unite_caves = yes }
+ option = {
+  name = xjnews.0036.opt_1
+  trigger = { gold >= 12 }
+  ai_chance = { base = 10 }
+  xj_bai_open = yes
+ }
+ option = {
+  name = xjnews.0036.opt_2
+  ai_chance = { base = 10 }
+  xj_bai_clans = yes
+ }
+ option = {
+  name = xjnews.0036.opt_3
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0038 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sword }
+ title = xjnews.0038.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_cave_sponsor_fu } desc = xjnews.0038.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_cave_fu } desc = xjnews.0038.d_1 }
+  desc = xjnews.0038.d_2
+ } }
+ option = {
+  name = xjnews.0038.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0037 } 
+ }
+ option = {
+  name = xjnews.0038.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0039 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0039.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_cave_sponsor_mi } desc = xjnews.0039.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_cave_mi } desc = xjnews.0039.d_1 }
+  desc = xjnews.0039.d_2
+ } }
+ option = {
+  name = xjnews.0039.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0037 } 
+ }
+ option = {
+  name = xjnews.0039.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0040 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0040.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_cave_sponsor_fan } desc = xjnews.0040.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_cave_fan } desc = xjnews.0040.d_1 }
+  desc = xjnews.0040.d_2
+ } }
+ option = {
+  name = xjnews.0040.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0037 } 
+ }
+ option = {
+  name = xjnews.0040.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0037 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0037.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_bai_joined } desc = xjnews.0037.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_bai_office } desc = xjnews.0037.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_cave_fu has_global_variable = xj_cave_mi has_global_variable = xj_cave_fan } desc = xjnews.0037.d_2 }
+  triggered_desc = { trigger = { has_global_variable = xj_cave_fu has_global_variable = xj_cave_mi } desc = xjnews.0037.d_3 }
+  triggered_desc = { trigger = { has_global_variable = xj_mifan_oath } desc = xjnews.0037.d_4 }
+  triggered_desc = { trigger = { has_global_variable = xj_mifan_refused } desc = xjnews.0037.d_5 }
+  desc = xjnews.0037.d_6
+ } }
+ option = {
+  name = xjnews.0037.opt_1
+  trigger = { has_global_variable = xj_mifan_oath }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0038 } 
+ }
+ option = {
+  name = xjnews.0037.opt_2
+  trigger = { has_global_variable = xj_mifan_oath }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0039 } 
+ }
+ option = {
+  name = xjnews.0037.opt_3
+  trigger = { has_global_variable = xj_mifan_oath }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0040 } 
+ }
+ option = {
+  name = xjnews.0037.opt_4
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0020 } 
+ }
+ option = {
+  name = xjnews.0037.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0017 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjnews.0017.t
+ desc = xjnews.0017.d
+ trigger = { has_title = title:c_xj_bulling }
+ option = {
+  name = xjnews.0017.opt_1
+  trigger = { title:b_xj_bulling_1 = { has_custom_title_name = no } }
+  ai_chance = { base = 80 }
+  set_global_variable = { name = xj_school_hai value = yes } title:b_xj_bulling_1 = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_xuanmiao } } add_character_modifier = { modifier = xj_harvest days = 1460 } add_stress = 6
+ }
+ option = {
+  name = xjnews.0017.opt_2
+  ai_chance = { base = 20 }
+  add_piety = 12 add_stress = -8
+ }
+}
+
+xjnews.0018 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0018.t
+ desc = xjnews.0018.d
+ trigger = { has_title = title:k_xj_zhao is_independent_ruler = yes }
+ option = {
+  name = xjnews.0018.opt_1
+  ai_chance = { base = 78 }
+  set_global_variable = { name = xj_huai_invite value = yes } add_piety = 20
+ }
+ option = {
+  name = xjnews.0018.opt_2
+  trigger = { prestige >= 25 }
+  ai_chance = { base = 14 }
+  set_global_variable = { name = xj_huai_invite value = yes } set_global_variable = { name = xj_huai_offer_land value = yes } add_prestige = -25
+ }
+ option = {
+  name = xjnews.0018.opt_3
+  ai_chance = { base = 8 }
+  add_stress = -18
+ }
+}
+
+xjnews.0024 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0024.t
+ desc = xjnews.0024.d
+ trigger = { xj_huai_answer_cheng = yes }
+ option = {
+  name = xjnews.0024.opt_1
+  ai_chance = { base = 80 }
+  xj_huai_sign_cheng = yes
+ }
+ option = {
+  name = xjnews.0024.opt_2
+  trigger = { xj_huai_terms_cheng = yes }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_huai_swear_hint xj_huai_fealty_cheng = yes
+ }
+ option = {
+  name = xjnews.0024.opt_3
+  ai_chance = { base = 20 }
+  title:c_xj_chengyun = { add_county_modifier = { modifier = xj_huai_ward years = 10 } } title:c_xj_chengyun = { change_county_control = 5 } add_prestige = 18
+ }
+}
+
+xjnews.0025 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0025.t
+ desc = xjnews.0025.d
+ trigger = { xj_huai_answer_du = yes }
+ option = {
+  name = xjnews.0025.opt_1
+  ai_chance = { base = 80 }
+  xj_huai_sign_du = yes
+ }
+ option = {
+  name = xjnews.0025.opt_2
+  trigger = { xj_huai_terms_du = yes }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_huai_swear_hint xj_huai_fealty_du = yes
+ }
+ option = {
+  name = xjnews.0025.opt_3
+  ai_chance = { base = 20 }
+  title:c_xj_duxian = { add_county_modifier = { modifier = xj_huai_ward years = 10 } } title:c_xj_duxian = { change_county_control = 5 } add_prestige = 18
+ }
+}
+
+xjnews.0026 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjnews.0026.t
+ desc = xjnews.0026.d
+ trigger = { xj_huai_answer_hai = yes }
+ option = {
+  name = xjnews.0026.opt_1
+  ai_chance = { base = 80 }
+  xj_huai_sign_hai = yes
+ }
+ option = {
+  name = xjnews.0026.opt_2
+  trigger = { xj_huai_terms_hai = yes }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_huai_swear_hint xj_huai_fealty_hai = yes
+ }
+ option = {
+  name = xjnews.0026.opt_3
+  ai_chance = { base = 20 }
+  title:c_xj_bulling = { add_county_modifier = { modifier = xj_huai_ward years = 10 } } title:c_xj_bulling = { change_county_control = 5 } add_prestige = 18
+ }
+}
+
+xjnews.0055 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0055.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng has_global_variable = xj_huai_signed_du has_global_variable = xj_huai_signed_hai } desc = xjnews.0055.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng has_global_variable = xj_huai_signed_du NOT = { has_global_variable = xj_huai_signed_hai } } desc = xjnews.0055.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng NOT = { has_global_variable = xj_huai_signed_du } has_global_variable = xj_huai_signed_hai } desc = xjnews.0055.d_2 }
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng NOT = { has_global_variable = xj_huai_signed_du } NOT = { has_global_variable = xj_huai_signed_hai } } desc = xjnews.0055.d_3 }
+  triggered_desc = { trigger = { NOT = { has_global_variable = xj_huai_signed_cheng } has_global_variable = xj_huai_signed_du has_global_variable = xj_huai_signed_hai } desc = xjnews.0055.d_4 }
+  triggered_desc = { trigger = { NOT = { has_global_variable = xj_huai_signed_cheng } has_global_variable = xj_huai_signed_du NOT = { has_global_variable = xj_huai_signed_hai } } desc = xjnews.0055.d_5 }
+  triggered_desc = { trigger = { NOT = { has_global_variable = xj_huai_signed_cheng } NOT = { has_global_variable = xj_huai_signed_du } has_global_variable = xj_huai_signed_hai } desc = xjnews.0055.d_6 }
+  desc = xjnews.0055.d_7
+ } }
+ option = {
+  name = xjnews.0055.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0020 } 
+ }
+ option = {
+  name = xjnews.0055.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0027 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0027.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng has_global_variable = xj_huai_signed_du has_global_variable = xj_huai_signed_hai } desc = xjnews.0027.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng has_global_variable = xj_huai_signed_du NOT = { has_global_variable = xj_huai_signed_hai } } desc = xjnews.0027.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng NOT = { has_global_variable = xj_huai_signed_du } has_global_variable = xj_huai_signed_hai } desc = xjnews.0027.d_2 }
+  triggered_desc = { trigger = { has_global_variable = xj_huai_signed_cheng NOT = { has_global_variable = xj_huai_signed_du } NOT = { has_global_variable = xj_huai_signed_hai } } desc = xjnews.0027.d_3 }
+  triggered_desc = { trigger = { NOT = { has_global_variable = xj_huai_signed_cheng } has_global_variable = xj_huai_signed_du has_global_variable = xj_huai_signed_hai } desc = xjnews.0027.d_4 }
+  triggered_desc = { trigger = { NOT = { has_global_variable = xj_huai_signed_cheng } has_global_variable = xj_huai_signed_du NOT = { has_global_variable = xj_huai_signed_hai } } desc = xjnews.0027.d_5 }
+  triggered_desc = { trigger = { NOT = { has_global_variable = xj_huai_signed_cheng } NOT = { has_global_variable = xj_huai_signed_du } has_global_variable = xj_huai_signed_hai } desc = xjnews.0027.d_6 }
+  desc = xjnews.0027.d_7
+ } }
+ trigger = { has_title = title:k_xj_zhao }
+ option = {
+  name = xjnews.0027.opt_1
+  trigger = { OR = { has_global_variable = xj_huai_signed_cheng has_global_variable = xj_huai_signed_du has_global_variable = xj_huai_signed_hai } }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_guestbook days = 1100 } add_learning_lifestyle_xp = 55
+ }
+ option = {
+  name = xjnews.0027.opt_2
+  trigger = { OR = { has_global_variable = xj_huai_signed_cheng has_global_variable = xj_huai_signed_du has_global_variable = xj_huai_signed_hai } gold >= 8 }
+  ai_chance = { base = 10 }
+  title:c_xj_newab = { add_county_modifier = { modifier = xj_huai_way years = 6 } } title:c_xj_newaz = { add_county_modifier = { modifier = xj_huai_way years = 6 } } remove_short_term_gold = 8
+ }
+ option = {
+  name = xjnews.0027.opt_3
+  ai_chance = { base = 10 }
+  add_stress = -8
+ }
+}
+
+xjnews.0056 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0056.t
+ desc = xjnews.0056.d
+ trigger = { OR = { AND = { has_title = title:d_xj_cheng has_global_variable = xj_huai_signed_cheng } AND = { has_title = title:d_xj_du has_global_variable = xj_huai_signed_du } AND = { has_title = title:c_xj_bulling has_global_variable = xj_huai_signed_hai } } }
+ option = {
+  name = xjnews.0056.opt_1
+  trigger = { var:xj_rice >= 4 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -4 } add_character_modifier = { modifier = xj_ship days = 680 } 
+ }
+ option = {
+  name = xjnews.0056.opt_2
+  trigger = { gold >= 5 }
+  ai_chance = { base = 10 }
+  remove_short_term_gold = 5 add_character_modifier = { modifier = xj_guide days = 660 } 
+ }
+ option = {
+  name = xjnews.0056.opt_3
+  ai_chance = { base = 10 }
+  add_stress = -6 add_stewardship_lifestyle_xp = 20
+ }
+}
+
+xjnews.0057 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0057.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_sanxi_zhao } desc = xjnews.0057.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_sanxi_joined } desc = xjnews.0057.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_sanxi_divided } desc = xjnews.0057.d_2 }
+  desc = xjnews.0057.d_3
+ } }
+ trigger = { is_landed = yes }
+ option = {
+  name = xjnews.0057.opt_1
+  trigger = { var:xj_rice >= 6 }
+  ai_chance = { base = 10 }
+  xj_sanxi_ferry = yes
+ }
+ option = {
+  name = xjnews.0057.opt_2
+  trigger = { gold >= 8 OR = { has_title = title:c_xj_bulling AND = { exists = title:c_xj_bulling.holder is_liege_or_above_of = title:c_xj_bulling.holder } } title:c_xj_bulling = { NOT = { has_county_modifier = xj_sanxi_moor } } }
+  ai_chance = { base = 10 }
+  xj_sanxi_berth = yes
+ }
+ option = {
+  name = xjnews.0057.opt_3
+  trigger = { OR = { OR = { has_title = title:c_xj_baijiang AND = { exists = title:c_xj_baijiang.holder is_liege_or_above_of = title:c_xj_baijiang.holder } } OR = { has_title = title:c_xj_duxian AND = { exists = title:c_xj_duxian.holder is_liege_or_above_of = title:c_xj_duxian.holder } } OR = { has_title = title:c_xj_bulling AND = { exists = title:c_xj_bulling.holder is_liege_or_above_of = title:c_xj_bulling.holder } } } }
+  ai_chance = { base = 10 }
+  capital_county = { change_county_control = 3 } add_stress = 5
+ }
+ option = {
+  name = xjnews.0057.opt_4
+  ai_chance = { base = 10 }
+  add_learning_lifestyle_xp = 40
+ }
+}
+
+xjnews.0058 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0058.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_sanxi_zhao } desc = xjnews.0058.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_sanxi_joined } desc = xjnews.0058.d_1 }
+  triggered_desc = { trigger = { has_global_variable = xj_sanxi_divided } desc = xjnews.0058.d_2 }
+  desc = xjnews.0058.d_3
+ } }
+ option = {
+  name = xjnews.0058.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0020 } 
+ }
+ option = {
+  name = xjnews.0058.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0020 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0020.t
+ desc = xjnews.0020.d
+ option = {
+  name = xjnews.0020.opt_1
+  trigger = { has_global_variable = xj_bai_record }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0037 } 
+ }
+ option = {
+  name = xjnews.0020.opt_2
+  trigger = { has_global_variable = xj_huai_done }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0055 } 
+ }
+ option = {
+  name = xjnews.0020.opt_3
+  trigger = { has_global_variable = xj_sanxi_census }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0058 } 
+ }
+ option = {
+  name = xjnews.0020.opt_4
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0019 } 
+ }
+ option = {
+  name = xjnews.0020.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0019 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0019.t
+ desc = xjnews.0019.d
+ option = {
+  name = xjnews.0019.opt_1
+  trigger = { has_global_variable = xj_frontier_1 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0051 } 
+ }
+ option = {
+  name = xjnews.0019.opt_2
+  trigger = { has_global_variable = xj_frontier_2 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0052 } 
+ }
+ option = {
+  name = xjnews.0019.opt_3
+  trigger = { has_global_variable = xj_frontier_3 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0053 } 
+ }
+ option = {
+  name = xjnews.0019.opt_4
+  trigger = { has_global_variable = xj_frontier_4 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0054 } 
+ }
+ option = {
+  name = xjnews.0019.opt_5
+  trigger = { OR = { has_global_variable = xj_bai_record has_global_variable = xj_huai_done has_global_variable = xj_sanxi_census } }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0020 } 
+ }
+ option = {
+  name = xjnews.0019.opt_6
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0029 } 
+ }
+ option = {
+  name = xjnews.0019.opt_7
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0015 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjnews.0015.t
+ desc = xjnews.0015.d
+ trigger = { has_title = title:d_xj_cheng }
+ option = {
+  name = xjnews.0015.opt_1
+  trigger = { title:d_xj_cheng = { has_custom_title_name = no } }
+  ai_chance = { base = 75 }
+  set_global_variable = { name = xj_school_cheng value = yes } title:d_xj_cheng = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_chengyun } } add_prestige = 30 add_stress = 8
+ }
+ option = {
+  name = xjnews.0015.opt_2
+  ai_chance = { base = 25 }
+  xj_receipt = yes add_stress = -8
+ }
+}
+
+xjnews.0016 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0016.t
+ desc = xjnews.0016.d
+ trigger = { has_title = title:d_xj_du }
+ option = {
+  name = xjnews.0016.opt_1
+  trigger = { title:d_xj_du = { has_custom_title_name = no } }
+  ai_chance = { base = 75 }
+  set_global_variable = { name = xj_school_du value = yes } title:d_xj_du = { if = { limit = { has_custom_title_name = no } set_title_name = cn_xj_duxian } } add_prestige = 30 add_stress = 8
+ }
+ option = {
+  name = xjnews.0016.opt_2
+  ai_chance = { base = 25 }
+  xj_receipt = yes add_stress = -8
+ }
+}
+
+xjnews.0021 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_vigil }
+ title = xjnews.0021.t
+ desc = xjnews.0021.d
+ option = {
+  name = xjnews.0021.opt_1
+  trigger = { var:xj_rice >= 6 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -6 } capital_county = { change_county_control = 5 } add_piety = 18
+ }
+ option = {
+  name = xjnews.0021.opt_2
+  trigger = { xj_is_monk = yes }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_mercy add = 5 } add_stress = 7
+ }
+ option = {
+  name = xjnews.0021.opt_3
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = 4 } 
+ }
+}
+
+xjnews.0022 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjnews.0022.t
+ desc = xjnews.0022.d
+ option = {
+  name = xjnews.0022.opt_1
+  trigger = { AND = { has_trait = xj_path_clear xj_rank >= 3 } }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 7 } add_character_modifier = { modifier = xj_repose days = 730 } 
+ }
+ option = {
+  name = xjnews.0022.opt_2
+  trigger = { faith = faith:xj_line_mi }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 4 } add_piety = 10
+ }
+ option = {
+  name = xjnews.0022.opt_3
+  ai_chance = { base = 10 }
+  add_learning_lifestyle_xp = 60
+ }
+}
+
+xjnews.0023 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0023.t
+ desc = xjnews.0023.d
+ option = {
+  name = xjnews.0023.opt_1
+  trigger = { var:xj_rice >= 6 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -6 } add_character_modifier = { modifier = xj_riverwatch days = 1090 } add_character_flag = { flag = xj_signal days = 1640 } 
+ }
+ option = {
+  name = xjnews.0023.opt_2
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_hidden days = 730 } 
+ }
+ option = {
+  name = xjnews.0023.opt_3
+  ai_chance = { base = 10 }
+  add_piety = 12 add_stress = -6
+ }
+}
+
+xjnews.0029 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0029.t
+ desc = xjnews.0029.d
+ option = {
+  name = xjnews.0029.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0060 } 
+ }
+ option = {
+  name = xjnews.0029.opt_2
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0030 } 
+ }
+ option = {
+  name = xjnews.0029.opt_3
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0031 } 
+ }
+ option = {
+  name = xjnews.0029.opt_4
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0019 } 
+ }
+ option = {
+  name = xjnews.0029.opt_5
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0041 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0041.t
+ desc = xjnews.0041.d
+ option = {
+  name = xjnews.0041.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0030 } 
+ }
+ option = {
+  name = xjnews.0041.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0042 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0042.t
+ desc = xjnews.0042.d
+ option = {
+  name = xjnews.0042.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0030 } 
+ }
+ option = {
+  name = xjnews.0042.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0043 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjnews.0043.t
+ desc = xjnews.0043.d
+ option = {
+  name = xjnews.0043.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0030 } 
+ }
+ option = {
+  name = xjnews.0043.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0044 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0044.t
+ desc = xjnews.0044.d
+ option = {
+  name = xjnews.0044.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0030 } 
+ }
+ option = {
+  name = xjnews.0044.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0045 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0045.t
+ desc = xjnews.0045.d
+ option = {
+  name = xjnews.0045.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0030 } 
+ }
+ option = {
+  name = xjnews.0045.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0030 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0030.t
+ desc = xjnews.0030.d
+ option = {
+  name = xjnews.0030.opt_1
+  trigger = { has_global_variable = xj_tidings_1 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0041 } 
+ }
+ option = {
+  name = xjnews.0030.opt_2
+  trigger = { has_global_variable = xj_tidings_2 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0042 } 
+ }
+ option = {
+  name = xjnews.0030.opt_3
+  trigger = { has_global_variable = xj_tidings_3 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0043 } 
+ }
+ option = {
+  name = xjnews.0030.opt_4
+  trigger = { has_global_variable = xj_tidings_4 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0044 } 
+ }
+ option = {
+  name = xjnews.0030.opt_5
+  trigger = { has_global_variable = xj_tidings_5 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0045 } 
+ }
+ option = {
+  name = xjnews.0030.opt_6
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0029 } 
+ }
+}
+
+xjnews.0046 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_harvest }
+ title = xjnews.0046.t
+ desc = xjnews.0046.d
+ option = {
+  name = xjnews.0046.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0031 } 
+ }
+ option = {
+  name = xjnews.0046.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0047 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0047.t
+ desc = xjnews.0047.d
+ option = {
+  name = xjnews.0047.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0031 } 
+ }
+ option = {
+  name = xjnews.0047.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0048 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_field }
+ title = xjnews.0048.t
+ desc = xjnews.0048.d
+ option = {
+  name = xjnews.0048.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0031 } 
+ }
+ option = {
+  name = xjnews.0048.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0049 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_river }
+ title = xjnews.0049.t
+ desc = xjnews.0049.d
+ option = {
+  name = xjnews.0049.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0031 } 
+ }
+ option = {
+  name = xjnews.0049.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0050 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjnews.0050.t
+ desc = xjnews.0050.d
+ option = {
+  name = xjnews.0050.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0031 } 
+ }
+ option = {
+  name = xjnews.0050.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0031 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0031.t
+ desc = xjnews.0031.d
+ option = {
+  name = xjnews.0031.opt_1
+  trigger = { has_global_variable = xj_tidings_6 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0046 } 
+ }
+ option = {
+  name = xjnews.0031.opt_2
+  trigger = { has_global_variable = xj_tidings_7 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0047 } 
+ }
+ option = {
+  name = xjnews.0031.opt_3
+  trigger = { has_global_variable = xj_tidings_8 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0048 } 
+ }
+ option = {
+  name = xjnews.0031.opt_4
+  trigger = { has_global_variable = xj_tidings_9 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0049 } 
+ }
+ option = {
+  name = xjnews.0031.opt_5
+  trigger = { has_global_variable = xj_tidings_10 }
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0050 } 
+ }
+ option = {
+  name = xjnews.0031.opt_6
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0029 } 
+ }
+}
+
+xjnews.0112 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xjnews.0112.t
+ desc = xjnews.0112.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0112.opt_1
+  trigger = { var:xj_power >= 1 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_power add = -1 } capital_county = { change_county_control = 7 } 
+ }
+ option = {
+  name = xjnews.0112.opt_2
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_temper days = 720 } add_prestige = 8
+ }
+}
+
+xjnews.0101 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_1 }
+ title = xjnews.0101.t
+ desc = xjnews.0101.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0101.opt_1
+  ai_chance = { base = 10 }
+  add_character_flag = xj_bear_bow add_character_modifier = { modifier = xj_temper days = 1800 } custom_tooltip = xj_west_hint 
+ }
+ option = {
+  name = xjnews.0101.opt_2
+  ai_chance = { base = 10 }
+  add_character_flag = xj_drill capital_county = { change_county_control = 7 } character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_modifier = { modifier = xj_aid days = 1250 }  }  } 
+ }
+}
+
+xjnews.0102 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_arc102 }
+ title = xjnews.0102.t
+ desc = xjnews.0102.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0102.opt_1
+  ai_chance = { base = 10 }
+  add_character_flag = xj_holdgate add_character_modifier = { modifier = xj_aid days = 1250 } character:xj_1 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_modifier = { modifier = xj_aid days = 1250 }  }  } custom_tooltip = xj_learn_gate_hint 
+ }
+ option = {
+  name = xjnews.0102.opt_2
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 6 } character:xj_5 ?= { if = { limit = { is_alive = yes } xj_init = yes change_variable = { name = xj_qi add = 4 }  }  } 
+ }
+}
+
+xjnews.0103 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_young }
+ title = xjnews.0103.t
+ desc = xjnews.0103.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0103.opt_1
+  ai_chance = { base = 80 }
+  add_character_modifier = { modifier = xj_watchsword days = 1000 } change_variable = { name = xj_qi add = 6 } add_character_flag = xj_peak_form xj_small_edge = yes 
+ }
+ option = {
+  name = xjnews.0103.opt_2
+  ai_chance = { base = 20 }
+  trigger = { character:xj_413 ?= { is_alive = yes var:xj_master ?= character:xj_411 is_imprisoned = no } var:xj_master ?= character:xj_411 }
+  custom_tooltip = xj_cj_ask_tt
+  hidden_effect = {
+   change_variable = { name = xj_tuition add = 1 }
+   character:xj_413 ?= {
+    if = {
+     limit = { is_alive = yes NOT = { this = prev } }
+     add_opinion = { target = prev modifier = xjnw_op_gain15 years = 12 }
+    }
+   }
+  add_character_flag = xj_peak_form
+  add_character_flag = xj_cj_lesson
+  } 
+ }
+}
+
+xjnews.0104 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_arc104 }
+ title = xjnews.0104.t
+ desc = xjnews.0104.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0104.opt_1
+  trigger = { OR = { has_character_flag = xj_drill character:xj_2 ?= { has_character_flag = xj_holdgate }  } }
+  ai_chance = { base = 10 }
+  add_character_flag = xj_scouts capital_county = { change_county_control = 7 } 
+ }
+ option = {
+  name = xjnews.0104.opt_2
+  trigger = { has_character_flag = xj_bear_bow }
+  ai_chance = { base = 10 }
+  add_character_flag = xj_westguard change_variable = { name = xj_rice add = 12 } add_prestige = 15
+ }
+ option = {
+  name = xjnews.0104.opt_3
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 5 } add_stress = 6
+ }
+}
+
+xjnews.0105 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_arc105 }
+ title = xjnews.0105.t
+ desc = xjnews.0105.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0105.opt_1
+  ai_chance = { base = 90 }
+  add_character_flag = xj_south add_character_modifier = { modifier = xj_watchsword days = 1000 } xj_south_sword = yes character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_reply_soon  }  } 
+ }
+ option = {
+  name = xjnews.0105.opt_2
+  ai_chance = { base = 10 }
+  add_character_flag = xj_doubt add_character_modifier = { modifier = xj_deserter days = 1100 } change_variable = { name = xj_qi add = 5 } 
+ }
+}
+
+xjnews.0106 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_v_arc106 }
+ title = xjnews.0106.t
+ desc = xjnews.0106.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0106.opt_1
+  trigger = { OR = { has_character_flag = xj_scouts has_character_modifier = xj_ward } }
+  ai_chance = { base = 10 }
+  character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_pearl change_variable = { name = xj_qi add = 7 }  }  } add_character_flag = xj_returned add_stress = 14
+ }
+ option = {
+  name = xjnews.0106.opt_2
+  trigger = { has_character_flag = xj_westguard }
+  ai_chance = { base = 10 }
+  add_character_flag = xj_returned capital_county = { change_county_control = 7 } add_character_modifier = { modifier = xj_burn days = 720 } 
+ }
+ option = {
+  name = xjnews.0106.opt_3
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_burn days = 1100 } add_character_flag = xj_returned add_stress = 22
+ }
+ option = {
+  name = xjnews.0106.opt_4
+  trigger = { is_ai = no exists = player_heir player_heir = { is_alive = yes } }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_fall_xp_hint character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_pearl change_variable = { name = xj_qi add = 7 }  }  } character:xj_5 ?= { if = { limit = { is_alive = yes } xj_init = yes add_stress = 9  }  } death = { death_reason = death_mysterious }
+ }
+}
+
+xjnews.0107 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_arc107 }
+ title = xjnews.0107.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { character:xj_1 ?= { has_character_flag = xj_returned }  } desc = xjnews.0107.d_0 }
+  triggered_desc = { trigger = { has_character_flag = xj_pearl } desc = xjnews.0107.d_1 }
+  desc = xjnews.0107.d_2
+ } }
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0107.opt_1
+  trigger = { has_character_flag = xj_pearl }
+  ai_chance = { base = 10 }
+  character:xj_5 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_peak_warning  }  } change_variable = { name = xj_qi add = 5 } 
+ }
+ option = {
+  name = xjnews.0107.opt_2
+  trigger = { has_character_flag = xj_reply_soon }
+  ai_chance = { base = 10 }
+  character:xj_5 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_peak_warning  }  } add_character_modifier = { modifier = xj_hidden days = 730 } 
+ }
+ option = {
+  name = xjnews.0107.opt_3
+  ai_chance = { base = 10 }
+  capital_county = { change_county_control = 7 } change_variable = { name = xj_rice add = 7 } 
+ }
+}
+
+xjnews.0108 = {
+ type = character_event
+ theme = martial
+ override_background = { reference = xj_v_5 }
+ title = xjnews.0108.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_doubt } desc = xjnews.0108.d_0 }
+  triggered_desc = { trigger = { xj_sword_intent = no } desc = xjnews.0108.d_1 }
+  desc = xjnews.0108.d_2
+ } }
+ trigger = { is_alive = yes is_landed = yes }
+ immediate = { xj_moon_return = yes  }
+ option = {
+  name = xjnews.0108.opt_1
+  trigger = { OR = { has_character_flag = xj_path_home has_character_flag = xj_cj_lesson has_character_flag = xj_peak_warning has_character_flag = xj_doubt } }
+  ai_chance = { base = 10 }
+  add_character_flag = xj_unbound character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_sword_letter change_variable = { name = xj_qi add = 6 }  }  } add_character_modifier = { modifier = xj_deserter days = 885 } 
+ }
+ option = {
+  name = xjnews.0108.opt_2
+  trigger = { has_character_flag = xj_peak_form xj_sword_intent = yes }
+  ai_chance = { base = 10 }
+  add_character_flag = xj_unbound add_character_modifier = { modifier = xj_burn days = 860 } change_variable = { name = xj_qi add = 5 } 
+ }
+ option = {
+  name = xjnews.0108.opt_3
+  ai_chance = { base = 10 }
+  add_character_flag = xj_unbound add_character_modifier = { modifier = xj_deserter days = 1800 } add_stress = 25
+ }
+ option = {
+  name = xjnews.0108.opt_4
+  trigger = { is_ai = no exists = player_heir player_heir = { is_alive = yes } has_character_flag = xj_south xj_sword_intent = yes }
+  ai_chance = { base = 0 }
+  custom_tooltip = xj_fall_cj_hint character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_sword_letter change_variable = { name = xj_qi add = 6 }  }  } character:xj_1 ?= { if = { limit = { is_alive = yes } xj_init = yes add_stress = 9  }  } character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_lostblade  }  } death = { death_reason = death_burned }
+ }
+}
+
+xjnews.0109 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_arc109 }
+ title = xjnews.0109.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_character_flag = xj_lostblade } desc = xjnews.0109.d_0 }
+  triggered_desc = { trigger = { character:xj_5 ?= { has_character_flag = xj_unbound }  } desc = xjnews.0109.d_1 }
+  desc = xjnews.0109.d_2
+ } }
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0109.opt_1
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_watchsword days = 1000 } add_character_flag = xj_halfblade character:xj_5 ?= { if = { limit = { is_alive = yes } xj_init = yes change_variable = { name = xj_qi add = 8 }  }  } 
+ }
+ option = {
+  name = xjnews.0109.opt_2
+  trigger = { has_character_flag = xj_sword_letter }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_ward days = 1460 } capital_county = { change_county_control = 7 } 
+ }
+ option = {
+  name = xjnews.0109.opt_3
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_qi add = 6 } add_stress = -12
+ }
+ after = { if = { limit = { xj_moon_kept = yes } trigger_event = { id = xjsword.0064 days = 6 }  }  }
+}
+
+xjnews.0110 = {
+ type = character_event
+ theme = family
+ override_background = { reference = xj_v_arc110 }
+ title = xjnews.0110.t
+ desc = xjnews.0110.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0110.opt_1
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_examined days = 1640 } character:xj_2 ?= { if = { limit = { is_alive = yes } xj_init = yes add_character_flag = xj_halfblade  }  } 
+ }
+ option = {
+  name = xjnews.0110.opt_2
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_temper days = 1550 } capital_county = { change_county_control = 7 } 
+ }
+}
+
+xjnews.0111 = {
+ type = character_event
+ theme = martial
+ override_background = { reference = xj_v_arc111 }
+ title = xjnews.0111.t
+ desc = xjnews.0111.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0111.opt_1
+  trigger = { has_character_flag = xj_halfblade }
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_aid days = 1250 } capital_county = { change_county_control = 7 } add_prestige = 30
+ }
+ option = {
+  name = xjnews.0111.opt_2
+  ai_chance = { base = 10 }
+  add_character_modifier = { modifier = xj_watchsword days = 1550 } add_prestige = 36 add_stress = 12
+ }
+ option = {
+  name = xjnews.0111.opt_3
+  ai_chance = { base = 10 }
+  xj_receipt = yes add_character_modifier = { modifier = xj_credit days = 1180 } 
+ }
+}
+
+xjnews.0060 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0060.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { current_date < 879.1.1  } desc = xjnews.0060.d_0 }
+  triggered_desc = { trigger = { current_date < 913.1.1  } desc = xjnews.0060.d_1 }
+  triggered_desc = { trigger = { current_date < 915.1.1  } desc = xjnews.0060.d_2 }
+  triggered_desc = { trigger = { current_date < 926.1.1  } desc = xjnews.0060.d_3 }
+  triggered_desc = { trigger = { current_date < 946.1.1  } desc = xjnews.0060.d_4 }
+  triggered_desc = { trigger = { current_date < 956.1.1  } desc = xjnews.0060.d_5 }
+  triggered_desc = { trigger = { current_date < 957.1.1  } desc = xjnews.0060.d_6 }
+  triggered_desc = { trigger = { current_date < 959.1.1  } desc = xjnews.0060.d_7 }
+  triggered_desc = { trigger = { current_date < 960.1.1  } desc = xjnews.0060.d_8 }
+  triggered_desc = { trigger = { current_date < 964.1.1  } desc = xjnews.0060.d_9 }
+  triggered_desc = { trigger = { current_date < 969.1.1  } desc = xjnews.0060.d_10 }
+  triggered_desc = { trigger = { current_date < 971.1.1  } desc = xjnews.0060.d_11 }
+  triggered_desc = { trigger = { current_date < 972.1.1  } desc = xjnews.0060.d_12 }
+  triggered_desc = { trigger = { current_date < 973.1.1  } desc = xjnews.0060.d_13 }
+  triggered_desc = { trigger = { current_date < 974.1.1  } desc = xjnews.0060.d_14 }
+  triggered_desc = { trigger = { current_date < 975.1.1  } desc = xjnews.0060.d_15 }
+  triggered_desc = { trigger = { current_date < 976.1.1  } desc = xjnews.0060.d_16 }
+  triggered_desc = { trigger = { current_date < 1000.1.1  } desc = xjnews.0060.d_17 }
+  triggered_desc = { trigger = { current_date < 1003.1.1  } desc = xjnews.0060.d_18 }
+  triggered_desc = { trigger = { current_date < 1004.1.1  } desc = xjnews.0060.d_19 }
+  triggered_desc = { trigger = { current_date < 1005.1.1  } desc = xjnews.0060.d_20 }
+  triggered_desc = { trigger = { current_date < 1015.1.1  } desc = xjnews.0060.d_21 }
+  triggered_desc = { trigger = { current_date < 1020.1.1  } desc = xjnews.0060.d_22 }
+  triggered_desc = { trigger = { current_date < 1035.1.1  } desc = xjnews.0060.d_23 }
+  triggered_desc = { trigger = { current_date < 1055.1.1  } desc = xjnews.0060.d_24 }
+  triggered_desc = { trigger = { current_date < 1075.1.1  } desc = xjnews.0060.d_25 }
+  triggered_desc = { trigger = { current_date < 1085.1.1  } desc = xjnews.0060.d_26 }
+  desc = xjnews.0060.d_27
+ } }
+ option = {
+  name = xjnews.0060.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0061 } 
+ }
+ option = {
+  name = xjnews.0060.opt_2
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0029 } 
+ }
+ option = {
+  name = xjnews.0060.opt_3
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0061 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0061.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_global_variable = xj_daling_fallen } desc = xjnews.0061.d_0 }
+  triggered_desc = { trigger = { has_global_variable = xj_kan_settled } desc = xjnews.0061.d_1 }
+  triggered_desc = { trigger = { NOT = { character:xj_501 ?= { is_alive = yes } } } desc = xjnews.0061.d_2 }
+  triggered_desc = { trigger = { has_game_rule = xj_daling_timeless } desc = xjnews.0061.d_3 }
+  triggered_desc = { trigger = { current_date < 1055.1.1  } desc = xjnews.0061.d_4 }
+  desc = xjnews.0061.d_5
+ } }
+ option = {
+  name = xjnews.0061.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0060 } 
+ }
+ option = {
+  name = xjnews.0061.opt_2
+  ai_chance = { base = 10 }
+  
+ }
+}
+
+xjnews.0062 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_study }
+ title = xjnews.0062.t
+ desc = xjnews.0062.d
+ trigger = { is_alive = yes is_landed = yes }
+ option = {
+  name = xjnews.0062.opt_1
+  ai_chance = { base = 10 }
+  trigger_event = { id = xjnews.0061 } 
+ }
+ option = {
+  name = xjnews.0062.opt_2
+  trigger = { var:xj_rice >= 3 }
+  ai_chance = { base = 10 }
+  change_variable = { name = xj_rice add = -3 } change_variable = { name = xj_witness add = 1 } 
+ }
+ option = {
+  name = xjnews.0062.opt_3
+  ai_chance = { base = 10 }
+  
+ }
+}

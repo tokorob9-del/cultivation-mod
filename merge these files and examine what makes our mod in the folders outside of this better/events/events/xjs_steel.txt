@@ -1,0 +1,62 @@
+﻿namespace = xjs
+xjs.0001 = {
+ type = character_event
+ hidden = yes
+ trigger = { is_alive = yes exists = scope:xjs_fallen }
+ immediate = {
+  if = { limit = { scope:xjs_fallen = { is_alive = no killer ?= root death_reason = death_duel } }
+   xjs_award = yes
+  }
+ }
+}
+
+xjs.0002 = {
+ type = character_event
+ theme = war
+ override_background = { reference = xj_sword }
+ title = xjs.0002.t
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xj_enemy }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { xj_duel_here = no } desc = xjs.0002.void }
+   triggered_desc = { trigger = { xj_duel_up = yes } desc = xjs.0002.win }
+   triggered_desc = { trigger = { xj_duel_down = yes } desc = xjs.0002.loss }
+   desc = xjs.0002.tie
+  }
+  triggered_desc = { trigger = { xj_duel_here = yes xjs_mortal_bout = yes } desc = xjs.0002.death }
+ }
+ option = {
+  name = xjfight.0008.opt_1
+  trigger = { exists = scope:xjs_challenge xj_sword_finish = yes }
+  custom_tooltip = xjs_chase_tt
+  ai_chance = { base = 1 }
+  hidden_effect = { xjs_resolve = { RETREAT = no CHASE = yes } }
+ }
+ option = {
+  name = xjs.0002.end
+  ai_chance = { base = 10 }
+  hidden_effect = { xjs_resolve = { RETREAT = no CHASE = no } }
+ }
+}
+
+xjs.0003 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_sky }
+ title = xjs.0003.t
+ desc = xjs.0003.d
+ left_portrait = { character = root }
+ trigger = { xj_phase_2 = yes has_character_flag = xj_follow_star }
+ option = {
+  name = xjs.0003.go
+  trigger = { xj_phase_2 = yes has_character_flag = xj_follow_star var:xj_gbridle = 0 }
+  ai_chance = { base = 10 }
+  hidden_effect = { xj_no_ink = yes }
+ }
+ option = {
+  name = xjgold.0020.opt_3
+  ai_chance = { base = 0 }
+  hidden_effect = { xj_decline_altar = yes }
+ }
+}

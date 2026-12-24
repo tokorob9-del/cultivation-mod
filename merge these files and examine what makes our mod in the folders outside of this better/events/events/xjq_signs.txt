@@ -1,0 +1,92 @@
+﻿namespace = xjq
+xjq.0001 = {
+ type = character_event
+ title = xjq.0001.t
+ desc = { first_valid = {
+  triggered_desc = { trigger = { has_trait = xjq_baoshu } desc = xjq.0001.shu }
+  desc = xjq.0001.desc
+ } }
+ theme = learning
+ override_background = { reference = xj_mirror }
+ left_portrait = { character = root }
+ immediate = { xjb_find_elder = yes }
+ option = {
+  name = xjq.0001.a
+  custom_tooltip = xjb_found_tt
+  xjb_spotted = yes
+  ai_chance = { base = 35 }
+ }
+ option = {
+  name = xjq.0001.c
+  custom_tooltip = xjb_roll_cover_tt
+  trigger = { scope:xjb_elder ?= { xjb_has_standing = yes } var:xj_rice >= 12 }
+  ai_chance = { base = 55 }
+  hidden_effect = { if = { limit = { var:xj_rice >= 12 scope:xjb_elder ?= { xjb_has_standing = yes } }
+   change_variable = { name = xj_rice add = -12 }
+   random_list = {
+    65 = { custom_tooltip = xjb_masks_tt add_character_flag = { flag = xjb_sealed years = 6 } }
+    35 = { custom_tooltip = xjb_exposed_tt xjb_spotted = yes }
+   }
+  } }
+ }
+ option = {
+  name = xjq.0001.b
+  ai_chance = { base = 30 }
+  custom_tooltip = xjb_hide_tt
+  add_character_modifier = { modifier = xjq_hiding years = 6 }
+ }
+}
+xjq.0002 = {
+ type = character_event
+ title = xjq.0002.t
+ desc = xjq.0002.desc
+ theme = learning
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ option = {
+  name = xjq.0002.a
+  custom_tooltip = xjq.0002.a_tt
+  ai_chance = { base = 45 }
+  change_variable = { name = xj_witness add = 2 }
+  add_character_modifier = { modifier = xjq_entangled years = 20 }
+ }
+ option = {
+  name = xjq.0002.b
+  custom_tooltip = xjq.0002.b_tt
+  ai_chance = { base = 55 }
+  change_variable = { name = xj_clue add = 1 }
+  add_stress = 10
+ }
+}
+xjq.0003 = {
+ type = character_event
+ title = xjq.0003.t
+ desc = xjq.0003.desc
+ theme = learning
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ option = {
+  name = xjq.0003.a
+  custom_tooltip = xjq.0003.a_tt
+  ai_chance = { base = 60 }
+  change_variable = { name = xj_mercy add = 12 }
+  change_variable = { name = xj_karma add = 1 }
+  add_character_modifier = { modifier = xjq_entangled years = 12 }
+ }
+ option = {
+  name = xjq.0003.b
+  custom_tooltip = xjq.0003.b_tt
+  ai_chance = { base = 40 }
+  change_variable = { name = xj_mercy add = 3 }
+ }
+}
+
+xjq.0004 = {
+ type = character_event
+ theme = learning
+ override_background = { reference = xj_mirror }
+ title = xjq.0004.t
+ desc = xjq.0004.desc
+ left_portrait = { character = root }
+ option = { name = xjq.0004.a custom_tooltip = xja_loss_tt }
+}

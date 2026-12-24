@@ -1,0 +1,267 @@
+﻿namespace = xjat
+xjat.0001 = {
+ type = character_event
+ theme = martial
+ title = xjat.0001.t
+ override_background = { reference = xj_sword }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjat_vs }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { this = scope:xjat_owner } desc = xjat_host_first }
+   desc = xjat_guest_first
+  }
+  desc = xjat.0001.d
+  first_valid = {
+   triggered_desc = { trigger = { exists = scope:xjat_fourth } desc = xjat.four }
+   triggered_desc = { trigger = { exists = scope:xjat_third } desc = xjat.more }
+  }
+ }
+ option = {
+  name = xjat.0001.a
+  trigger = { xjat_can_proceed = yes }
+  custom_tooltip = xjat_award
+  custom_tooltip = xjat_rules_tt
+  custom_tooltip = xjat_fair_tt
+  hidden_effect = { xjat_tally = { BONUS = 0 } }
+  ai_chance = { base = 40 }
+ }
+ option = {
+  name = xjat.0001.b
+  trigger = { xjat_can_proceed = yes custom_tooltip = { text = xjat_no_power has_variable = xj_power var:xj_power >= 2 } }
+  custom_tooltip = xjat_award
+  custom_tooltip = xjat_push_tt
+  custom_tooltip = xjat_sharp_tt
+  hidden_effect = { xjat_tally = { BONUS = 6 } }
+  ai_chance = { base = 0 }
+ }
+ option = {
+  name = xjat_quit
+  trigger = { this = scope:xjat_owner xjat_active = yes }
+  custom_tooltip = xjat_quit_tt
+  hidden_effect = { xjat_dismiss = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_decline
+  trigger = { NOT = { this = scope:xjat_owner } xjat_active = yes }
+  custom_tooltip = xjat_pass_tt
+  hidden_effect = { xjat_withdraw = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_depart
+  trigger = { xjat_active = no }
+  custom_tooltip = xjat_ended_tt
+  ai_chance = { base = 100 }
+ }
+}
+xjat.0002 = {
+ type = character_event
+ theme = martial
+ title = xjat.0002.t
+ override_background = { reference = xj_field }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjat_vs }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { this = scope:xjat_owner } desc = xjat_host_first }
+   desc = xjat_guest_first
+  }
+  desc = xjat.0002.d
+  first_valid = {
+   triggered_desc = { trigger = { exists = scope:xjat_fourth } desc = xjat.four }
+   triggered_desc = { trigger = { exists = scope:xjat_third } desc = xjat.more }
+  }
+ }
+ option = {
+  name = xjat.0002.a
+  trigger = { xjat_can_proceed = yes }
+  custom_tooltip = xjat_award
+  custom_tooltip = xjat_hit_tt
+  hidden_effect = { xjat_tally = { BONUS = 0 } }
+  ai_chance = { base = 40 }
+ }
+ option = {
+  name = xjat.0002.b
+  trigger = { xjat_can_proceed = yes custom_tooltip = { text = xjat_no_power has_variable = xj_power var:xj_power >= 2 } }
+  custom_tooltip = xjat_award
+  custom_tooltip = xjat_spend_tt
+  custom_tooltip = xjat_hit_tt
+  hidden_effect = { xjat_tally = { BONUS = 6 } }
+  ai_chance = { base = 12 }
+ }
+ option = {
+  name = xjat_quit
+  trigger = { this = scope:xjat_owner xjat_active = yes }
+  custom_tooltip = xjat_quit_tt
+  hidden_effect = { xjat_dismiss = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_decline
+  trigger = { NOT = { this = scope:xjat_owner } xjat_active = yes }
+  custom_tooltip = xjat_pass_tt
+  hidden_effect = { xjat_withdraw = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_depart
+  trigger = { xjat_active = no }
+  custom_tooltip = xjat_ended_tt
+  ai_chance = { base = 100 }
+ }
+}
+xjat.0003 = {
+ type = character_event
+ theme = martial
+ title = xjat.0003.t
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjat_vs }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { this = scope:xjat_owner } desc = xjat_host_first }
+   desc = xjat_guest_first
+  }
+  desc = xjat.0003.d
+  first_valid = {
+   triggered_desc = { trigger = { exists = scope:xjat_fourth } desc = xjat.four }
+   triggered_desc = { trigger = { exists = scope:xjat_third } desc = xjat.more }
+  }
+ }
+ option = {
+  name = xjat.0003.a
+  trigger = { xjat_can_proceed = yes }
+  custom_tooltip = xjat_award
+  
+  hidden_effect = { xjat_tally = { BONUS = 0 } }
+  ai_chance = { base = 40 }
+ }
+ option = {
+  name = xjat.0003.b
+  trigger = { xjat_can_proceed = yes custom_tooltip = { text = xjat_no_power has_variable = xj_power var:xj_power >= 2 } }
+  custom_tooltip = xjat_award
+  custom_tooltip = xjat_spend_tt
+  
+  hidden_effect = { xjat_tally = { BONUS = 6 } }
+  ai_chance = { base = 12 }
+ }
+ option = {
+  name = xjat_quit
+  trigger = { this = scope:xjat_owner xjat_active = yes }
+  custom_tooltip = xjat_quit_tt
+  hidden_effect = { xjat_dismiss = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_decline
+  trigger = { NOT = { this = scope:xjat_owner } xjat_active = yes }
+  custom_tooltip = xjat_pass_tt
+  hidden_effect = { xjat_withdraw = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_depart
+  trigger = { xjat_active = no }
+  custom_tooltip = xjat_ended_tt
+  ai_chance = { base = 100 }
+ }
+}
+xjat.0004 = {
+ type = character_event
+ theme = learning
+ title = xjat.0004.t
+ override_background = { reference = xj_study }
+ left_portrait = { character = root }
+ right_portrait = { character = scope:xjat_vs }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { this = scope:xjat_owner } desc = xjat_host_first }
+   desc = xjat_guest_first
+  }
+  desc = xjat.0004.d
+  first_valid = {
+   triggered_desc = { trigger = { exists = scope:xjat_fourth } desc = xjat.four }
+   triggered_desc = { trigger = { exists = scope:xjat_third } desc = xjat.more }
+  }
+ }
+ option = {
+  name = xjat.0004.a
+  trigger = { xjat_can_proceed = yes }
+  custom_tooltip = xjat_award
+  
+  hidden_effect = { xjat_tally = { BONUS = 0 } }
+  ai_chance = { base = 40 }
+ }
+ option = {
+  name = xjat.0004.b
+  trigger = { xjat_can_proceed = yes custom_tooltip = { text = xjat_no_power has_variable = xj_power var:xj_power >= 2 } }
+  custom_tooltip = xjat_award
+  custom_tooltip = xjat_spend_tt
+  
+  hidden_effect = { xjat_tally = { BONUS = 6 } }
+  ai_chance = { base = 12 }
+ }
+ option = {
+  name = xjat_quit
+  trigger = { this = scope:xjat_owner xjat_active = yes }
+  custom_tooltip = xjat_quit_tt
+  hidden_effect = { xjat_dismiss = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_decline
+  trigger = { NOT = { this = scope:xjat_owner } xjat_active = yes }
+  custom_tooltip = xjat_pass_tt
+  hidden_effect = { xjat_withdraw = yes }
+  ai_chance = { base = 0 modifier = { add = 100 xjat_can_proceed = no } }
+ }
+ option = {
+  name = xjat_depart
+  trigger = { xjat_active = no }
+  custom_tooltip = xjat_ended_tt
+  ai_chance = { base = 100 }
+ }
+}
+
+xjat.0010 = {
+ type = character_event
+ theme = learning
+ title = xjat.0010.t
+ override_background = { reference = xj_field }
+ left_portrait = { character = scope:xjat_best }
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { this = scope:xjat_best } desc = xjat.0010.win }
+   desc = xjat.0010.d
+  }
+  triggered_desc = { trigger = { scope:xjat_kind = 1 exists = scope:xjat_second } desc = xjat.0010.final }
+
+  triggered_desc = { trigger = { exists = scope:xjat_conceded } desc = xjat.0010.first_yield }
+  triggered_desc = { trigger = { exists = scope:xjat_round1 NOT = { exists = scope:xjat_conceded } scope:xjat_round1 = 0 } desc = xjat.0010.tie1 }
+  triggered_desc = { trigger = { exists = scope:xjat_round1 NOR = { exists = scope:xjat_conceded scope:xjat_round1 = 0 } } desc = xjat.0010.first_score }
+  triggered_desc = { trigger = { exists = scope:xjat_final_conceded } desc = xjat.0010.last_yield }
+  triggered_desc = { trigger = { exists = scope:xjat_round2 NOT = { exists = scope:xjat_final_conceded } scope:xjat_round2 = 0 } desc = xjat.0010.tie2 }
+  triggered_desc = { trigger = { exists = scope:xjat_round2 NOR = { exists = scope:xjat_final_conceded scope:xjat_round2 = 0 } } desc = xjat.0010.last_score }
+  triggered_desc = { trigger = { scope:xjat_kind = 3 } desc = xjat.0010.shots }
+  triggered_desc = { trigger = { scope:activity ?= { has_activity_option = { category = tournament_option_prizes option = tournament_prizes_good } } } desc = xjat.0010.extra }
+  triggered_desc = { trigger = { exists = scope:xjat_main_hurt } desc = xjat.0010.hit }
+  triggered_desc = { trigger = { exists = scope:xjat_vs scope:xjat_vs = { is_alive = no } } desc = xjat.0010.xjat_vs_dead }
+  triggered_desc = { trigger = { exists = scope:xjat_vs_hurt scope:xjat_vs = { is_alive = yes } } desc = xjat.0010.xjat_vs_wound }
+  triggered_desc = { trigger = { exists = scope:xjat_third scope:xjat_third = { is_alive = no } } desc = xjat.0010.xjat_third_dead }
+  triggered_desc = { trigger = { exists = scope:xjat_third_hurt scope:xjat_third = { is_alive = yes } } desc = xjat.0010.xjat_third_wound }
+  triggered_desc = { trigger = { exists = scope:xjat_fourth scope:xjat_fourth = { is_alive = no } } desc = xjat.0010.xjat_fourth_dead }
+  triggered_desc = { trigger = { exists = scope:xjat_fourth_hurt scope:xjat_fourth = { is_alive = yes } } desc = xjat.0010.xjat_fourth_wound }
+
+ }
+ option = { name = xjat.0010.next }
+}
+xjat.0018 = {
+ type = character_event
+ theme = learning
+ title = xjat.0018.t
+ desc = xjat.0018.d
+ override_background = { reference = xj_field }
+ option = { name = xjat.0018.a }
+}

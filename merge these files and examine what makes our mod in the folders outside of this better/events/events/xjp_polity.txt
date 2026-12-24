@@ -1,0 +1,288 @@
+﻿namespace = xjpol
+xjpol.0001 = {
+ type = character_event
+ title = xjpol.0001.t
+ desc = xjpol.0001.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { xjp_landed = yes xjp_kin = yes exists = house }
+ option = {
+  name = xjpol.0001.opt_a
+  trigger = {
+   xjp_deposit = yes
+  }
+  ai_chance = { base = 1 }
+  if = { limit = { xjp_deposit = yes } xjp_deposit = yes }
+ }
+ option = {
+  name = xjpol.0001.opt_b
+  trigger = {
+   xjp_school = yes
+  }
+  ai_chance = { base = 1 }
+  if = { limit = { xjp_school = yes } xjp_school = yes }
+ }
+ option = {
+  name = xjpol.0001.opt_c
+  trigger = {
+   exists = house xjp_store >= 4 NOT = { has_character_flag = xjp_taken }
+  }
+  ai_chance = { base = 1 }
+  if = { limit = { xjp_store >= 4 } xjp_bank = { DELTA = -4 } change_variable = { name = xj_rice add = 4 } add_character_flag = { flag = xjp_taken years = 2 } }
+ }
+ option = {
+  name = xjpol.0001.opt_d
+  trigger = {
+   has_title = title:d_xj_li liege ?= title:k_xj_chi.holder title:c_xj_huaqian.holder ?= { xjp_kin = yes liege ?= title:k_xj_chi.holder xj_upper_body = no } var:xj_rice >= 4 NOT = { has_character_flag = xjp_convoy }
+  }
+  ai_chance = { base = 1 }
+  xjp_convoy = yes
+ }
+ option = {
+  name = xjpol.0001.opt_e
+  ai_chance = { base = 1 }
+ }
+}
+
+xjpol.0002 = {
+ type = character_event
+ title = xjpol.0002.t
+ desc = xjpol.0002.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { xjp_landed = yes xjp_peak = yes  }
+ option = {
+  name = xjpol.0002.opt_a
+  trigger = {
+   xjp_ready = yes var:xj_rice >= 4
+  }
+  ai_chance = { base = 1 }
+  xjp_watch = yes
+ }
+ option = {
+  name = xjpol.0002.opt_b
+  trigger = {
+   xjp_ready = yes
+  }
+  ai_chance = { base = 1 }
+  xjp_leave = yes
+ }
+ option = {
+  name = xjpol.0002.opt_c
+  ai_chance = { base = 1 }
+ }
+}
+
+xjpol.0003 = {
+ type = character_event
+ title = xjpol.0003.t
+ desc = xjpol.0003.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { xjp_landed = yes xjp_court = yes  }
+ option = {
+  name = xjpol.0003.opt_a
+  trigger = {
+   xjp_ready = yes var:xj_rice >= 4
+  }
+  ai_chance = { base = 1 }
+  xjp_stores = yes
+ }
+ option = {
+  name = xjpol.0003.opt_b
+  trigger = {
+   xjp_ready = yes var:xj_rice >= 4 exists = liege
+  }
+  ai_chance = { base = 1 }
+  change_variable = { name = xj_rice add = -4 } liege = { xj_init = yes change_variable = { name = xj_rice add = 4 } } add_prestige = 40 add_character_flag = { flag = xjp_burden years = 3 }
+ }
+ option = {
+  name = xjpol.0003.opt_c
+  ai_chance = { base = 1 }
+ }
+}
+
+xjpol.0004 = {
+ type = character_event
+ title = xjpol.0004.t
+ desc = xjpol.0004.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { xjp_landed = yes xjp_monk = yes  }
+ option = {
+  name = xjpol.0004.opt_a
+  trigger = {
+   xjp_ready = yes var:xj_rice >= 4
+  }
+  ai_chance = { base = 1 }
+  xjp_relief = yes
+ }
+ option = {
+  name = xjpol.0004.opt_b
+  trigger = {
+   xjp_ready = yes var:xj_rice >= 2
+  }
+  ai_chance = { base = 1 }
+  xjp_scripture = yes
+ }
+ option = {
+  name = xjpol.0004.opt_c
+  ai_chance = { base = 1 }
+ }
+}
+
+xjpol.0005 = {
+ type = character_event
+ title = xjpol.0005.t
+ desc = xjpol.0005.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { xjp_landed = yes xjp_tribe = yes  }
+ option = {
+  name = xjpol.0005.opt_a
+  trigger = {
+   xjp_can_swear = yes
+  }
+  ai_chance = { base = 1 }
+  xjp_join = yes
+ }
+ option = {
+  name = xjpol.0005.opt_b
+  trigger = {
+   xjp_sworn = yes
+  }
+  ai_chance = { base = 1 }
+  xjp_break = yes
+ }
+ option = {
+  name = xjpol.0005.opt_c
+  trigger = {
+   xjp_quorum = yes xjp_ready = yes var:xj_rice >= 6
+  }
+  ai_chance = { base = 1 }
+  xjp_gather = yes
+ }
+ option = {
+  name = xjpol.0005.opt_d
+  trigger = {
+   any_vassal = { xjp_sworn = yes }
+  }
+  ai_chance = { base = 1 }
+  xjp_disperse = yes
+ }
+ option = {
+  name = xjpol.0005.opt_e
+  trigger = {
+   xjp_sworn = no xjp_ready = yes NOT = { has_character_modifier = xjp_own }
+  }
+  ai_chance = { base = 1 }
+  add_character_modifier = { modifier = xjp_own years = 2 } add_character_flag = { flag = xjp_burden years = 2 }
+ }
+ option = {
+  name = xjpol.0005.opt_f
+  ai_chance = { base = 1 }
+ }
+}
+
+xjpol.0006 = {
+ type = character_event
+ title = xjpol.0006.t
+ desc = xjpol.0006.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { always = yes }
+ option = {
+  name = xjpol.0006.opt_a
+  trigger = {
+   liege ?= scope:xjp_issuer var:xj_rice >= 4 xjp_ready = yes
+  }
+  ai_chance = { base = 75 }
+  xjp_watch = yes scope:xjp_issuer = { set_variable = { name = xjp_deputy value = root years = 3 } add_prestige = 30 } add_prestige = 20
+ }
+ option = {
+  name = xjpol.0006.opt_b
+  ai_chance = { base = 25 }
+  add_character_flag = { flag = xjp_burden years = 3 } add_prestige = -25 if = { limit = { liege ?= scope:xjp_issuer } scope:xjp_issuer = { add_prestige = -15 } }
+ }
+}
+
+xjpol.0007 = {
+ type = character_event
+ title = xjpol.0007.t
+ desc = xjpol.0007.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { always = yes }
+ option = {
+  name = xjpol.0007.opt_a
+  trigger = {
+   liege ?= scope:xjp_issuer var:xj_rice >= 4 xjp_ready = yes
+  }
+  ai_chance = { base = 75 }
+  xjp_stores = yes scope:xjp_issuer = { set_variable = { name = xjp_deputy value = root years = 3 } add_prestige = 30 } add_prestige = 20
+ }
+ option = {
+  name = xjpol.0007.opt_b
+  ai_chance = { base = 25 }
+  add_character_flag = { flag = xjp_burden years = 3 } add_prestige = -25 if = { limit = { liege ?= scope:xjp_issuer } scope:xjp_issuer = { add_prestige = -15 } }
+ }
+}
+
+xjpol.0010 = {
+ type = character_event
+ title = xjpol.0010.t
+ desc = xjpol.0010.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { xjp_hearing = yes }
+ option = {
+  name = xjpol.0010.opt_a
+  trigger = {
+   xjp_hearing = yes
+  }
+  ai_chance = { base = 35 }
+  xjp_sign = yes
+ }
+ option = {
+  name = xjpol.0010.opt_b
+  ai_chance = { base = 65 }
+  scope:xjp_arm ?= { if = { limit = { is_alive = yes } if = { limit = { has_variable = xjp_queue } remove_variable = xjp_queue } if = { limit = { is_ai = no } trigger_event = { id = xjpol.0012 } } } }
+ }
+}
+
+xjpol.0011 = {
+ type = character_event
+ title = xjpol.0011.t
+ desc = xjpol.0011.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { always = yes }
+ option = {
+  name = xjpol.0011.opt_a
+  ai_chance = { base = 1 }
+ }
+}
+
+xjpol.0012 = {
+ type = character_event
+ title = xjpol.0012.t
+ desc = xjpol.0012.d
+ theme = stewardship
+ override_background = { reference = xj_river }
+ left_portrait = { character = root }
+ trigger = { always = yes }
+ option = {
+  name = xjpol.0012.opt_a
+  ai_chance = { base = 1 }
+ }
+}
+
