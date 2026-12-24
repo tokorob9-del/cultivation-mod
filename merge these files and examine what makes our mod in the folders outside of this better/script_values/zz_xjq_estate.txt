@@ -1,0 +1,194 @@
+﻿# CK3 1.21.2 无家主宅第时不读取空居所。保留原有投资上限各项。
+appointment_investment_cap = {
+	value = {
+		add = {
+			value = 50 # Base
+			desc = BASE_VALUE
+		}
+		##### AGE
+		if = { # ADULT - scaling bonus
+			limit = { is_adult = yes }
+			add = {
+				value = {
+					add = age
+					subtract = 16
+					divide = 2
+					ceiling = yes
+				}
+				desc = appointment_investment_cap_age
+			}
+		}
+		else = { # CHILD - scaling malus
+			add = {
+				value = {
+					add = age
+					subtract = 16
+					divide = 2
+					floor = yes
+				}
+				desc = appointment_investment_cap_age
+			}
+		}
+		if = {
+			limit = {
+				government_has_mechanic = administrative
+			}
+			##### FAMILY RATING
+			if = {
+				limit = { house.house_head ?= this }
+				add = {
+					value = house.house_power_score
+					desc = appointment_investment_cap_family_rating
+				}
+			}
+			##### MERIT
+			if = {
+				limit = { merit_level >= 1 }
+				add = {
+					value = {
+						add = merit_level
+						multiply = 5
+					}
+					desc = xjq_estate_merit
+				}
+			}
+			##### CELESTIAL MINISTER
+			if = {
+				limit = {
+					is_councillor = yes
+					liege ?= {
+						tgp_has_access_to_ministry_trigger = yes
+					}
+				}
+				add = {
+					value = 10
+					desc = is_a_minister_desc
+				}
+			}
+		}
+		# admin case
+		if = {
+			limit = {
+				government_has_flag = government_has_influence
+			}
+			##### INFLUENCE LEVEL
+			if = { # NEGATIVE
+				limit = { influence_level < 1 }
+				add = {
+					value = -20
+					desc = appointment_investment_cap_influence_level
+				}
+			}
+			else_if = { # POSITIVE
+				limit = { influence_level > 1 }
+				add = {
+					value = {
+						add = influence_level
+						multiply = 10
+					}
+					desc = appointment_investment_cap_influence_level
+				}
+			}
+		}
+		# otherwise piety, we don't have target passed from code so use else for now
+		else = {
+			if = { # NEGATIVE
+				limit = { piety_level < 1 }
+				add = {
+					value = -20
+					desc = piety_level_holder_desc
+				}
+			}
+			else_if = { # POSITIVE
+				limit = { piety_level > 1 }
+				add = {
+					value = {
+						add = piety_level
+						multiply = 10
+					}
+					desc = piety_level_holder_desc
+				}
+			}
+		}
+		##### ESTATE BUILDINGS
+		if = {
+			limit = {
+				exists = house.house_head
+				house.house_head = { is_alive = yes has_domicile = yes }
+				exists = house.house_head.domicile
+			}
+			house.house_head.domicile ?= {
+				add = {
+					value = 0
+					if = {
+						limit = { has_domicile_parameter = estate_increase_house_member_investment_cap_1 }
+						add = 10
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_house_member_investment_cap_2 }
+						add = 20
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_house_member_investment_cap_3 }
+						add = 30
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_house_member_investment_cap_4 }
+						add = 40
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_house_member_investment_cap_5 }
+						add = 50
+					}
+					if = {
+						limit = { has_domicile_parameter = japanese_manor_increase_house_member_investment_cap_1 }
+						add = 5
+					}
+					else_if = {
+						limit = { has_domicile_parameter = japanese_manor_increase_house_member_investment_cap_2 }
+						add = 10
+					}
+					else_if = {
+						limit = { has_domicile_parameter = japanese_manor_increase_house_member_investment_cap_3 }
+						add = 15
+					}
+					else_if = {
+						limit = { has_domicile_parameter = japanese_manor_increase_house_member_investment_cap_4 }
+						add = 20
+					}
+					else_if = {
+						limit = { has_domicile_parameter = japanese_manor_increase_house_member_investment_cap_5 }
+						add = 25
+					}
+					else_if = {
+						limit = { has_domicile_parameter = japanese_manor_increase_house_member_investment_cap_6 }
+						add = 30
+					}
+					desc = appointment_investment_cap_estate_buildings
+				}
+			}
+		}
+		##### FAMILY ATTRIBUTES
+		house ?= {
+			add = {
+				value = 0
+				if = {
+					limit = { has_house_aspiration_parameter = increased_investment_cap_bonus_3 }
+					add = increased_investment_cap_bonus_3_value
+				}
+				else_if = {
+					limit = { has_house_aspiration_parameter = increased_investment_cap_bonus_2 }
+					add = increased_investment_cap_bonus_2_value
+				}
+				else_if = {
+					limit = { has_house_aspiration_parameter = increased_investment_cap_bonus_1 }
+					add = increased_investment_cap_bonus_1_value
+				}
+				desc = political_meddlers_attribute_name_desc
+			}
+		}
+		##### EXPANDED POWER BASE
+		add = appointment_expand_power_base_bonus
+		min = 0
+	}
+}

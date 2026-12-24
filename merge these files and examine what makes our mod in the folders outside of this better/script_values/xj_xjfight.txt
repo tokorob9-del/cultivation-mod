@@ -1,0 +1,21 @@
+﻿xj_field_rank = {
+ value = xj_rank if = { limit = { xjgs_proven = yes } value = 5 } else_if = { limit = { has_trait_with_flag = xjmt_stage_1 } value = 1 } else_if = { limit = { has_trait_with_flag = xjmt_stage_2 } value = 3 } else_if = { limit = { has_trait = xj_b3 } value = 3 } else_if = { limit = { has_trait_with_flag = xjmt_stage_4 } value = 4 }  max = 6
+}
+
+xj_tactics_step = {
+ value = 0 if = { limit = { has_trait = xj_r1 } value = 0 } else_if = { limit = { has_trait = xj_r2 } value = 1 } else_if = { limit = { has_trait = xj_r3 } value = 2 } else_if = { limit = { has_trait = xj_r4 } value = 3 } else_if = { limit = { has_trait = xj_r5 } value = 4 } else_if = { limit = { has_trait = xj_r6 } value = 5 } else_if = { limit = { has_trait = xj_r7 } value = 0 } else_if = { limit = { has_trait = xj_r8 } value = 1 } else_if = { limit = { has_trait = xj_r9 } value = 2 } else_if = { limit = { has_trait = xj_r10 } value = 3 } else_if = { limit = { has_trait = xj_r11 } value = 4 } else_if = { limit = { has_trait = xj_r12 } value = 5 } else_if = { limit = { has_trait = xj_r13 } value = 6 } else_if = { limit = { has_trait = xj_r14 } value = 7 } else_if = { limit = { has_trait = xj_r15 } value = 8 } else_if = { limit = { has_trait = xj_r16 } value = 0 } else_if = { limit = { has_trait = xj_r17 } value = 1 } else_if = { limit = { has_trait = xj_r18 } value = 2 } else_if = { limit = { has_trait = xj_wu_body } value = 3 } else_if = { limit = { xj_rank = 4 has_variable = xj_ways } value = var:xj_ways }
+ if = { limit = { xj_is_monk = yes } value = xjfs_layers }
+ if = { limit = { has_character_modifier = xjnw_band } add = 2 }
+}
+
+xj_battleweight = {
+ value = xjfs_arm subtract = 12
+}
+
+xj_depth = {
+ value = xj_field_rank subtract = scope:xj_enemy.xj_field_rank
+}
+
+xj_weight_of_sky = {
+ value = xj_field_rank subtract = 2
+}

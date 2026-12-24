@@ -1,0 +1,5 @@
+﻿xj_heir_chance = {
+ value = 55
+ if = { limit = { xj_warm_yang = yes } add = 20 }
+ if = { limit = { has_character_flag = xj_force_yin } add = 20 }
+}

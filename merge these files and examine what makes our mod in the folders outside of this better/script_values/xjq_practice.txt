@@ -1,0 +1,49 @@
+﻿# 【推演补写】以百年新局的境界分布为校准基线。小数同样入账，不逐年舍去。
+xjq_yearly = {
+ value = 0
+ if = { limit = { xj_practices = yes NOT = { has_trait = xj_r23 } NOR = { has_character_modifier = xj_burn has_character_modifier = xjys_rest } }
+  if = { limit = { xj_rank = 1 } value = 2.75 }
+  else_if = { limit = { xj_rank = 2 } value = 1.8 }
+  else_if = { limit = { xj_rank = 3 } value = 1.35 }
+  else_if = { limit = { xj_rank = 4 } value = 1 }
+  else = { value = 0.8 }
+  if = { limit = { OR = { has_trait = xj_fox has_trait = xj_dragon } } subtract = 0.45 }
+  if = { limit = { has_trait = xj_seed } add = 0.45 }
+  if = { limit = { has_character_modifier = xjjt_choice } add = 0.5 }
+  if = { limit = { is_female = yes dynasty ?= { has_dynasty_modifier = xjjt_winter } } add = 0.25 }
+  if = { limit = { has_trait = xj_root has_trait = xj_seed } add = 0.15 }
+  if = { limit = { has_trait = xjq_body } add = 0.75 }
+  if = { limit = { xjq_line_match = yes } add = 0.55 }
+  if = { limit = { has_trait = xjq_quick }
+   if = { limit = { xj_rank = 1 } add = 1.55 }
+   else_if = { limit = { xj_rank = 2 } add = 0.85 }
+   else = { add = 0.35 }
+  }
+  if = { limit = { has_trait = diligent } add = 0.15 }
+  else_if = { limit = { has_trait = lazy } subtract = 0.15 }
+  if = { limit = { learning >= 14 } add = 0.15 }
+  if = { limit = { has_perk = xj_flow_perk } add = 0.2 }
+  if = { limit = { has_perk = xj_read_perk } add = 0.2 }
+  if = { limit = { has_perk = xj_still_perk } add = 0.2 }
+  if = { limit = { xjq_protected = yes } add = 0.2 }
+  if = { limit = { xjq_right_school = yes } add = 0.35 }
+  if = { limit = { xj_rank < 5 xj_star_high = yes } add = 0.25 }
+  if = { limit = { has_character_modifier = xj_school } add = 0.35 }
+  if = { limit = { has_character_modifier = xj_scholar } add = 0.6 }
+  if = { limit = { has_character_modifier = xj_writ } add = 0.6 }
+  if = { limit = { xj_has_master = yes var:xj_master = { xj_rank > prev.xj_rank } } add = 0.45 }
+  if = { limit = { has_character_modifier = xj_blade_apprentice } subtract = 0.35 }
+  if = { limit = { has_character_modifier = xjq_hiding } subtract = 0.45 }
+  # 第210章，【推演补写】前六轮快，练气后慢；沿用既有限幅。
+  if = { limit = { xja_jade_path = yes }
+   if = { limit = { xj_rank = 1 } add = 0.8 }
+   else_if = { limit = { xj_rank = 2 } subtract = 0.25 }
+  }
+  min = 0.45
+  if = { limit = { xj_rank = 1 } max = 6 }
+  else_if = { limit = { xj_rank = 2 } max = 4.5 }
+  else_if = { limit = { xj_rank = 3 } max = 3.5 }
+  else_if = { limit = { xj_rank = 4 } max = 3 }
+  else = { max = 2.5 }
+ }
+}

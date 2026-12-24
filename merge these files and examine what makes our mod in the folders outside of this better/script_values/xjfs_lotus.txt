@@ -1,0 +1,31 @@
+﻿# 【推演补写】只在实际交手时核对借力，不把借来的力量永久写进本人的武勇，敌我同算。
+xjfs_arm = {
+ value = prowess
+ if = { limit = { xjfs_current = yes }
+  if = { limit = { has_trait = xjfs_form } add = 36 }
+  else_if = { limit = { has_trait_with_flag = xjmt_stage_4 }
+   if = { limit = { var:xj_turn >= 9 } add = 10 }
+   else_if = { limit = { var:xj_turn >= 8 } add = 6 }
+   else_if = { limit = { var:xj_turn <= 2 } subtract = 8 }
+   else_if = { limit = { var:xj_turn <= 4 } subtract = 4 }
+  }
+  if = { limit = { xjfs_active = yes } add = 10 }
+ }
+ else_if = { limit = { xjgs_proven = yes } add = 36 }
+ min = 0
+}
+xjfs_layers = {
+ value = 0
+ if = { limit = { xjgs_proven = yes } value = 5 }
+ else_if = { limit = { xjgs_maha = yes } value = 3 }
+ else_if = { limit = { has_trait_with_flag = xjmt_stage_4 }
+  value = 1
+  if = { limit = { var:xj_turn >= 3 } add = 1 }
+  if = { limit = { var:xj_turn >= 5 } add = 1 }
+  if = { limit = { var:xj_turn >= 8 } add = 1 }
+ }
+ else_if = { limit = { has_trait = xj_b3 } value = 3 }
+ else_if = { limit = { has_trait_with_flag = xjmt_stage_2 } value = 1 }
+ if = { limit = { xjfs_active = yes } add = 2 }
+ max = 6
+}

@@ -1,0 +1,95 @@
+﻿# 祖辈只记一道。后人若另择一途，不因换门庭叠得两次。
+xjq_line_key = {
+ value = 0
+ if = { limit = { has_trait = xj_path_moon } value = 1 }
+ else_if = { limit = { has_trait = xj_path_frost } value = 2 }
+ else_if = { limit = { has_trait = xj_path_dark } value = 3 }
+ else_if = { limit = { has_trait = xj_path_solar } value = 4 }
+ else_if = { limit = { has_trait = xj_path_change } value = 5 }
+ else_if = { limit = { has_trait = xj_path_sun } value = 6 }
+ else_if = { limit = { has_trait = xj_path_upper } value = 7 }
+ else_if = { limit = { has_trait = xj_path_cold } value = 8 }
+ else_if = { limit = { has_trait = xj_path_purple } value = 9 }
+ else_if = { limit = { has_trait = xj_path_gold } value = 10 }
+ else_if = { limit = { has_trait = xj_path_metal } value = 11 }
+ else_if = { limit = { has_trait = xj_path_cinnabar } value = 12 }
+ else_if = { limit = { has_trait = xj_path_wood } value = 13 }
+ else_if = { limit = { has_trait = xj_path_branch } value = 14 }
+ else_if = { limit = { has_trait = xj_path_sprout } value = 15 }
+ else_if = { limit = { has_trait = xj_path_mountain } value = 16 }
+ else_if = { limit = { has_trait = xj_path_earth } value = 17 }
+ else_if = { limit = { has_trait = xj_path_wutu } value = 18 }
+ else_if = { limit = { has_trait = xj_path_water } value = 19 }
+ else_if = { limit = { has_trait = xj_path_weak } value = 20 }
+ else_if = { limit = { has_trait = xj_path_merge } value = 21 }
+ else_if = { limit = { has_trait = xj_path_creek } value = 22 }
+ else_if = { limit = { has_trait = xj_path_cloud } value = 23 }
+ else_if = { limit = { has_trait = xj_path_verdant } value = 24 }
+ else_if = { limit = { has_trait = xj_path_fire } value = 25 }
+ else_if = { limit = { has_trait = xj_path_truefire } value = 26 }
+ else_if = { limit = { has_trait = xj_path_flame } value = 27 }
+ else_if = { limit = { has_trait = xj_path_mystic } value = 28 }
+ else_if = { limit = { has_trait = xj_path_flash } value = 29 }
+ else_if = { limit = { has_trait = xj_path_thunder } value = 30 }
+ else_if = { limit = { has_trait = xj_path_witch } value = 31 }
+ else_if = { limit = { has_trait = xj_path_shadow } value = 32 }
+ else_if = { limit = { has_trait = xj_path_jade } value = 33 }
+ else_if = { limit = { has_trait = xj_path_paradox } value = 34 }
+ else_if = { limit = { has_trait = xj_path_sky } value = 35 }
+ else_if = { limit = { has_trait = xj_path_rainbow } value = 36 }
+ else_if = { limit = { has_trait = xj_path_vault } value = 37 }
+ else_if = { limit = { has_trait = xj_path_collect } value = 38 }
+ else_if = { limit = { has_trait = xj_path_freegold } value = 39 }
+ else_if = { limit = { has_trait = xj_path_keep } value = 40 }
+ else_if = { limit = { has_trait = xj_path_reform } value = 41 }
+ else_if = { limit = { has_trait = xj_path_hidden } value = 42 }
+ else_if = { limit = { has_trait = xj_path_twin } value = 43 }
+ else_if = { limit = { has_trait = xj_path_embers } value = 44 }
+ else_if = { limit = { has_trait = xj_path_return } value = 45 }
+ else_if = { limit = { has_trait = xj_path_soil } value = 46 }
+ else_if = { limit = { has_trait = xj_path_clear } value = 47 }
+ else_if = { limit = { has_trait = xj_path_real } value = 48 }
+ else_if = { limit = { has_trait = xj_path_dawn } value = 49 }
+ else_if = { limit = { has_trait = xj_path_omen } value = 50 }
+ else_if = { limit = { has_trait = xj_path_flower } value = 51 }
+ else_if = { limit = { has_trait = xj_path_deep } value = 52 }
+ else_if = { limit = { has_trait = xj_path_lower } value = 53 }
+ else_if = { limit = { has_trait = xj_path_wrath } value = 54 }
+ else_if = { limit = { has_trait = xj_path_exile } value = 55 }
+ else_if = { limit = { has_trait = xj_path_warden } value = 56 }
+ else_if = { limit = { has_trait = xj_path_blade } value = 57 }
+ else_if = { limit = { has_trait = xj_path_vitalfire } value = 58 }
+ else_if = { limit = { has_trait = xj_path_river } value = 59 }
+}
+# 原著第19、148章。其余数值为【推演补写】，取父母较高境界，不把概率相加。
+xjq_ancestral_line = {
+ # 已故生亲的变量会被引擎销毁。只读在世生亲的记录、开局确切支系或可查的直系真君。
+ value = 0
+ if = { limit = { is_alive = yes }
+  if = { limit = { has_variable = xjq_line } value = var:xjq_line }
+ }
+ else_if = { limit = { OR = { this = character:xj_801 this = character:xj_1043 this = character:xj_1045 this = character:xj_1507 } } value = 10 }
+ else_if = { limit = { this = character:xj_1803 } value = 52 }
+ else_if = { limit = { this = character:xj_1847 } value = 44 }
+ else_if = { limit = { this = character:xj_1849 } value = 39 }
+ else_if = { limit = { this = character:xj_1852 } value = 3 }
+ else_if = { limit = { real_father ?= { xjq_ascendant = yes } } value = real_father.xjq_line_key }
+ else_if = { limit = { mother ?= { xjq_ascendant = yes } } value = mother.xjq_line_key }
+}
+xjq_opening_chance = {
+ value = 0.15
+ if = { limit = { OR = { scope:xjq_sire ?= { xjq_ascendant = yes } mother ?= { xjq_ascendant = yes } } } value = 85 }
+ else_if = { limit = { OR = { scope:xjq_sire ?= { xj_rank = 4 xj_practices = yes } mother ?= { xj_rank = 4 xj_practices = yes } } } value = 70 }
+ else_if = { limit = { OR = { scope:xjq_sire ?= { xj_rank = 3 } mother ?= { xj_rank = 3 } } } value = 70 }
+ else_if = { limit = { OR = { scope:xjq_sire ?= { xj_rank = 2 } mother ?= { xj_rank = 2 } } } value = 40 }
+ else_if = { limit = { OR = { scope:xjq_sire ?= { xj_rank = 1 } mother ?= { xj_rank = 1 } } } value = 30 }
+ # 【推演补写】父母都有灵窍、尚未入道，子女有两成机会生来有窍。已入道取较高一档。
+ else_if = { limit = { scope:xjq_sire ?= { has_trait = xj_root } mother ?= { has_trait = xj_root } } value = 20 }
+ if = { limit = { has_trait = xjq_blood } add = 6 }
+ max = 92
+}
+xjq_knack = {
+ value = 9
+ if = { limit = { has_trait = xjq_blood } add = 4 }
+ if = { limit = { OR = { scope:xjq_sire ?= { has_trait = xjq_red } mother ?= { has_trait = xjq_red } } } add = 22 }
+}

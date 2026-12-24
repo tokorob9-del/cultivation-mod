@@ -1,0 +1,9 @@
+﻿xj_ty_odds = {
+ value = 24
+ if = { limit = { has_character_modifier = xj_ty_changhai_talisman_modifier } add = 10 }
+ if = { limit = { any_character_artifact = { has_variable = xj_ty_ancient_jade_box } } add = 8 }
+ if = { limit = { has_character_flag = xj_ty_window } add = 8 }
+ if = { limit = { var:xj_rice >= 60 } add = 6 }
+ if = { limit = { var:xj_clue >= 6 } add = 6 }
+ max = 62
+}

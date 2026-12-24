@@ -1,0 +1,9 @@
+﻿xjgs_known = { value = 0 if = { limit = { has_trait = xjgs_sutra } value = "this.has_trait_xp(xjgs_sutra)" } }
+xjgs_success = {
+ value = 12
+ if = { limit = { learning >= 16 } add = 4 }
+ if = { limit = { learning >= 24 } add = 4 }
+ if = { limit = { var:xj_mercy >= 150 } add = 4 }
+ if = { limit = { has_character_flag = xjgs_seen } add = 6 }
+ max = 30
+}

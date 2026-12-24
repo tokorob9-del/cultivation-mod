@@ -1,0 +1,41 @@
+﻿xj_sow_chance = {
+      value = 53
+      if = { limit = { any_character_artifact = { has_variable = xj_cj_sui } } add = 5 }
+      if = { limit = { age < 60 } add = 13 }
+      else_if = { limit = { age >= 90 } subtract = 19 }
+      else = { subtract = 8 }
+      if = { limit = { xj_is_calligrapher = yes } add = 9 }
+      if = { limit = { has_character_modifier = xj_repose } add = 5 }
+      if = { limit = { xj_has_master = yes } add = 4 }
+      if = { limit = { var:xj_method = 1 } add = 12 }
+      if = { limit = { var:xj_method = 2 } add = 16 }
+      if = { limit = { has_trait = xjq_body } add = 6 }
+      if = { limit = { has_character_modifier = xj8_guided } add = 5 }
+ min = 20 max = 96
+    }
+    xj_rise_chance = {
+      value = 42
+      if = { limit = { has_trait = xj_path_blade xjsy_complete = yes } add = 12 }
+      if = { limit = { this ?= character:xjj_wan has_trait = xjnw_listen any_character_artifact = { has_variable = xjnw_snow } } add = 12 }
+      if = { limit = { has_character_modifier = xj_foretell } add = 8 }
+      if = { limit = { has_character_modifier = xj_clarity } add = 8 }
+      if = { limit = { has_perk = xj_still_perk } add = 6 }
+      if = { limit = { xj_is_calligrapher = yes } add = 10 }
+      if = { limit = { xj_remaining < 20 } subtract = 12 }
+      if = { limit = { var:xj_method = 1 } add = 18 }
+      if = { limit = { var:xj_method = 2 } add = 12 }
+      if = { limit = { var:xj_method = 3 } add = 10 }
+      if = { limit = { has_character_flag = xjq_marked } add = 5 }
+      if = { limit = { has_character_modifier = xj8_guided } add = 3 }
+ min = 25 max = 94
+    }
+    xj_triple_chance = {
+      value = 66
+      add = xjsy_shift
+      if = { limit = { var:xj_method = 1 } add = 15 }
+      if = { limit = { var:xj_method = 2 } add = 10 }
+      if = { limit = { has_trait = xjq_insight } add = 6 }
+ if = { limit = { has_character_flag = xjq_veiled } add = 4 }
+ if = { limit = { has_trait = xj_r19 xjq_baoshu_water = yes } add = 12 }
+ min = 25 max = 98
+    }

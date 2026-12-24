@@ -1,0 +1,28 @@
+﻿xj_lifespan = { value = 0
+ # 【推演补写】A55238、A60297。释修一世有尽，法师在境百余年仍可在世。
+ if = { limit = { has_trait_with_flag = xjmt_stage_1 } add = 110 }
+ else_if = { limit = { has_trait_with_flag = xjmt_stage_2 } add = 200 }
+ else_if = { limit = { has_trait = xj_b3 } add = 260 }
+ else_if = { limit = { has_trait_with_flag = xjmt_stage_4 }
+  add = 320
+  if = { limit = { xjfs_current = yes }
+   if = { limit = { var:xj_turn >= 3 } add = 10 }
+   if = { limit = { var:xj_turn >= 5 } add = 10 }
+   if = { limit = { var:xj_turn >= 8 } add = 20 }
+  }
+ }
+ if = { limit = { xj_rank = 1 } add = 120 }
+ if = { limit = { xj_rank = 2 } add = 200 }
+ if = { limit = { xj_rank = 3 } add = 300 }
+ if = { limit = { xj_rank = 4 } add = 500 }
+ if = { limit = { has_trait = xjg_shendan } add = 1210 } else_if = { limit = { xj_rank = 5 } add = 1000 }
+ if = { limit = { has_trait = xj_fox xj_rank = 2 } add = 300 }
+ if = { limit = { has_trait = xj_fox xj_rank = 3 } add = 270 }
+ if = { limit = { has_trait = xj_fox xj_rank = 4 } add = 200 }
+ if = { limit = { has_trait = xj_dragon xj_rank = 2 } add = 150 }
+ if = { limit = { has_trait = xj_dragon xj_rank = 3 } add = 220 }
+ if = { limit = { has_trait = xj_dragon xj_rank = 4 } add = 250 }
+ if = { limit = { xja_jade_path = yes xj_rank >= 2 xj_rank <= 3 } subtract = 3 }
+ if = { limit = { has_variable = xj_life } add = var:xj_life } }
+xj_remaining = { value = xj_lifespan subtract = age }
+xj_capacity = { value = 2 if = { limit = { has_character_modifier = xj_ty_changhai_talisman_modifier } add = 4 } if = { limit = { has_character_modifier = xjg_load } subtract = 2 } if = { limit = { has_trait = xjq_red } add = 2 } add = xj_rank add = xj_rank if = { limit = { has_perk = xj_draw_perk } add = 4 } }

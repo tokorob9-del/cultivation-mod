@@ -1,0 +1,13 @@
+﻿xj_n_voice = {
+ value = 0
+ if = {
+  limit = { xj_n_eligible = yes }
+  add = 100
+  add = learning
+  if = { limit = { has_trait_with_flag = xjmt_stage_4 } add = 40 }
+  else_if = { limit = { has_trait = xj_b3 } add = 20 }
+  if = { limit = { has_title = title:d_xj_n_baima } add = 28 }
+  else_if = { limit = { has_title = title:d_xj_lotus } add = 12 }
+  if = { limit = { has_character_flag = xj_n_sent_grain } add = 45 }
+ }
+}

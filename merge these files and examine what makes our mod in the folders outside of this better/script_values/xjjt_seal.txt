@@ -1,0 +1,13 @@
+﻿# 【推演补写】二择一以前先算。施护和独闯使用同一试算，分别封顶48%、28%。
+xjjt_self_chance = {
+ value = 10
+ if = { limit = { learning >= 12 } add = 3 }
+ if = { limit = { learning >= 20 } add = 2 }
+ if = { limit = { intrigue >= 12 } add = 3 }
+ if = { limit = { intrigue >= 20 } add = 2 }
+ if = { limit = { OR = { AND = { var:xjjt_path ?= 2 var:xj_qi >= 150 } AND = { var:xjjt_path ?= 3 var:xj_mercy >= 150 } } } add = 3 }
+ if = { limit = { has_character_flag = xjjt_notes } add = 5 }
+ if = { limit = { var:xjjt_path ?= 3 has_character_flag = xjgs_seen } add = 6 }
+ max = 28
+}
+xjjt_house_chance = { value = xjjt_self_chance add = 20 }

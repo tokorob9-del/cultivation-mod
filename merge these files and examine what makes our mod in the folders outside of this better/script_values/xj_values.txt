@@ -1,0 +1,35 @@
+﻿xj_rank = {
+ value = 0
+ if = { limit = { OR = { has_trait = xj_r1 has_trait = xj_r2 has_trait = xj_r3 has_trait = xj_r4 has_trait = xj_r5 has_trait = xj_r6 } } add = 1 }
+ if = { limit = { OR = { has_trait = xj_r7 has_trait = xj_r8 has_trait = xj_r9 has_trait = xj_r10 has_trait = xj_r11 has_trait = xj_r12 has_trait = xj_r13 has_trait = xj_r14 has_trait = xj_r15 } } add = 2 }
+ if = { limit = { OR = { has_trait = xj_r16 has_trait = xj_r17 has_trait = xj_r18 } } add = 3 }
+ if = { limit = { OR = { has_trait = xj_r19 has_trait = xj_r20 has_trait = xj_r21 has_trait = xj_wu_body } } add = 4 }
+ if = { limit = { OR = { has_trait = xj_r22 } } add = 5 }
+ if = { limit = { OR = { has_trait = xj_r23 } } add = 6 }
+}
+xj_need = {
+ value = 0
+ if = { limit = { has_trait = xj_r1 } add = 3 }
+ if = { limit = { has_trait = xj_r2 } add = 6 }
+ if = { limit = { has_trait = xj_r3 } add = 4 }
+ if = { limit = { has_trait = xj_r4 } add = 7 }
+ if = { limit = { has_trait = xj_r5 } add = 5 }
+ if = { limit = { has_trait = xj_r6 } add = 10 }
+ if = { limit = { has_trait = xj_r7 } add = 7 }
+ if = { limit = { has_trait = xj_r8 } add = 7 }
+ if = { limit = { has_trait = xj_r9 } add = 8 }
+ if = { limit = { has_trait = xj_r10 } add = 9 }
+ if = { limit = { has_trait = xj_r11 } add = 9 }
+ if = { limit = { has_trait = xj_r12 } add = 10 }
+ if = { limit = { has_trait = xj_r13 } add = 12 }
+ if = { limit = { has_trait = xj_r14 } add = 13 }
+ if = { limit = { has_trait = xj_r15 } add = 26 }
+ if = { limit = { has_trait = xj_r16 } add = 28 }
+ if = { limit = { has_trait = xj_r17 } add = 36 }
+ if = { limit = { has_trait = xj_r18 } add = 65 }
+ if = { limit = { has_trait = xj_r19 } add = 74 }
+ if = { limit = { has_trait = xj_r20 } add = 88 }
+ if = { limit = { has_trait = xj_r21 } add = 125 }
+ if = { limit = { has_trait = xj_r22 } add = 220 }
+ if = { limit = { has_trait = xj_r23 } add = 0 }
+}

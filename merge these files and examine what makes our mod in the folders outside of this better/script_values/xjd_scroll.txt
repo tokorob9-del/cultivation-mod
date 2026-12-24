@@ -1,0 +1,128 @@
+﻿
+xjd_stage = {
+ value = 0
+ if = { limit = { has_trait = xj_r1 } value = 1 }
+ if = { limit = { has_trait = xj_r2 } value = 2 }
+ if = { limit = { has_trait = xj_r3 } value = 3 }
+ if = { limit = { has_trait = xj_r4 } value = 4 }
+ if = { limit = { has_trait = xj_r5 } value = 5 }
+ if = { limit = { has_trait = xj_r6 } value = 6 }
+ if = { limit = { has_trait = xj_r7 } value = 7 }
+ if = { limit = { has_trait = xj_r8 } value = 8 }
+ if = { limit = { has_trait = xj_r9 } value = 9 }
+ if = { limit = { has_trait = xj_r10 } value = 10 }
+ if = { limit = { has_trait = xj_r11 } value = 11 }
+ if = { limit = { has_trait = xj_r12 } value = 12 }
+ if = { limit = { has_trait = xj_r13 } value = 13 }
+ if = { limit = { has_trait = xj_r14 } value = 14 }
+ if = { limit = { has_trait = xj_r15 } value = 15 }
+ if = { limit = { has_trait = xj_r16 } value = 16 }
+ if = { limit = { has_trait = xj_r17 } value = 17 }
+ if = { limit = { has_trait = xj_r18 } value = 18 }
+ if = { limit = { has_trait = xj_r19 } value = 19 }
+ if = { limit = { has_trait = xj_r20 } value = 20 }
+ if = { limit = { has_trait = xj_r21 } value = 21 }
+ if = { limit = { has_trait = xj_r22 } value = 22 }
+ if = { limit = { has_trait = xj_r23 } value = 23 }
+}
+
+
+xjd_energy = {
+ value = 0 if = { limit = { xj_is_monk = yes has_variable = xj_mercy } value = var:xj_mercy }
+ else_if = { limit = { has_variable = xj_power } value = var:xj_power }
+ min = 0
+}
+
+
+xjd_mine = {
+ value = 12 if = { limit = { has_variable = xjd_mine } value = var:xjd_mine }
+ min = 0
+}
+
+
+xjd_other = {
+ value = 12 if = { limit = { has_variable = xjd_other } value = var:xjd_other }
+ min = 0
+}
+
+
+xjd_mana = {
+ value = 1 if = { limit = { has_variable = xjd_mana } value = var:xjd_mana }
+}
+
+
+xjd_pool = {
+ value = 1 if = { limit = { has_variable = xjd_pool } value = var:xjd_pool }
+}
+
+
+xjd_score = {
+ value = 0 if = { limit = { has_variable = xj_score } value = var:xj_score }
+}
+
+
+xjd_esupply = {
+ value = 0 if = { limit = { has_variable = xj_esupply } value = var:xj_esupply }
+ min = 0
+}
+
+
+xjd_salvage = {
+ value = 0 if = { limit = { has_variable = xj_salvage } value = var:xj_salvage }
+}
+
+
+xjd_delta = {
+ value = 0 if = { limit = { has_variable = xj_delta } value = var:xj_delta }
+}
+
+
+xjd_round = {
+ value = 1 if = { limit = { has_variable = xj_round } value = var:xj_round }
+}
+
+
+xjd_jianqi = {
+ value = 0 if = { limit = { has_variable = xjsy_jianqi } value = var:xjsy_jianqi }
+}
+
+
+xjd_jianyi = {
+ value = 0 if = { limit = { has_variable = xjsy_jianyi } value = var:xjsy_jianyi }
+}
+
+
+xjd_offer = {
+ value = 24 if = { limit = { xjgs_proven = yes } value = 1 }
+ else_if = { limit = { has_trait_with_flag = xjmt_stage_4 } value = 1 }
+ else_if = { limit = { xjgs_path = yes has_trait_with_flag = xjmt_stage_2 } value = 108 }
+ else_if = { limit = { xjfs_current = yes has_trait_with_flag = xjmt_stage_2 } value = 54 }
+ else_if = { limit = { has_trait = xj_b3 var:xjfs_rank ?= 3 } value = 90 if = { limit = { xjfs_sworn = yes xjfs_patron = no } value = 150 }
+  }
+}
+
+
+xjd_karma = {
+ value = 0 if = { limit = { has_variable = xj_karma } value = var:xj_karma }
+}
+
+
+xjd_mercy = {
+ value = 0 if = { limit = { has_variable = xj_mercy } value = var:xj_mercy }
+}
+
+
+xjd_lamp = {
+ value = 0 if = { limit = { has_variable = xj_lamp } value = var:xj_lamp }
+}
+
+
+xjd_turn = {
+ value = 0 if = { limit = { has_variable = xj_turn } value = var:xj_turn }
+}
+
+
+xjd_standing = {
+ value = 0 if = { limit = { has_variable = xjfs_rank } value = var:xjfs_rank }
+}
+

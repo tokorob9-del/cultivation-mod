@@ -1,0 +1,79 @@
+﻿kurultai_chancellor_learn_on_the_job_scale = {
+	value = 0
+	if = {
+		limit = {
+			exists = liege
+			liege ?= { has_perk = learn_on_the_job_perk }
+			highest_skill = diplomacy
+		}
+		add = diplomacy
+		multiply = {
+			add = learn_on_the_job_percentage
+			divide = 100
+		}
+		floor = yes
+		min = 1
+	}
+}
+marshal_learn_on_the_job_scale = {
+	value = 0
+	if = {
+		limit = {
+			liege ?= { has_perk = learn_on_the_job_perk }
+		}
+		add = martial
+		multiply = {
+			add = learn_on_the_job_percentage
+			divide = 100
+		}
+		floor = yes
+		min = 1
+	}
+}
+kurultai_marshal_learn_on_the_job_scale = {
+	value = 0
+	if = {
+		limit = {
+			liege ?= { has_perk = learn_on_the_job_perk }
+			highest_skill = martial
+		}
+		add = martial
+		multiply = {
+			add = learn_on_the_job_percentage
+			divide = 100
+		}
+		floor = yes
+		min = 1
+	}
+}
+steward_learn_on_the_job_scale = {
+	value = 0
+	if = {
+		limit = {
+			liege ?= { has_perk = learn_on_the_job_perk }
+		}
+		add = stewardship
+		multiply = {
+			add = learn_on_the_job_percentage
+			divide = 100
+		}
+		floor = yes
+		min = 1
+	}
+}
+kurultai_steward_learn_on_the_job_scale = {
+	value = 0
+	if = {
+		limit = {
+			liege ?= { has_perk = learn_on_the_job_perk }
+			highest_skill = stewardship
+		}
+		add = stewardship
+		multiply = {
+			add = learn_on_the_job_percentage
+			divide = 100
+		}
+		floor = yes
+		min = 1
+	}
+}

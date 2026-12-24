@@ -1,0 +1,21 @@
+﻿xj_xx_room = {
+ value = xj_cj_cap
+ if = { limit = { xj_xx_reserved = yes } subtract = 1 }
+}
+
+xj_xx_spring = {
+ value = 16
+ if = { limit = { learning >= 16 } add = 6 }
+ if = { limit = { var:xj_tuition >= 6 } add = 5 }
+ if = { limit = { var:xj_clue >= 8 } add = 7 }
+ if = { limit = { has_character_flag = xj_xx_fair } add = 6 }
+ max = 40
+}
+
+xj_xx_craft = {
+ value = 47
+ if = { limit = { has_character_modifier = xj_xx_chiying_baotai_modifier } add = 12 }
+ if = { limit = { has_trait = xj_base_dongquan } add = 10 }
+ if = { limit = { has_character_flag = xj_xx_fair } add = 6 }
+ if = { limit = { dynasty ?= { has_dynasty_modifier = xj_xx_scroll } } add = 8 }
+}

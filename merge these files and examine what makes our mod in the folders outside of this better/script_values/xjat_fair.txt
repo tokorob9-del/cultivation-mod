@@ -1,0 +1,37 @@
+﻿# 玩家的武勇、学识有上限，防止高寿积成数百点直压同境。论道完全不用武勇、境内小阶或兵器。
+xjat_hand = { value = prowess max = 36 }
+xjat_mind = { value = learning max = 36 }
+xjat_depth = { value = xj_tactics_step multiply = 2 }
+xjat_bow = {
+ value = 0
+ if = { limit = {
+   any_equipped_character_artifact = {
+    OR = { artifact_type = bow artifact_type = longbow artifact_type = crossbow artifact_type = xja_axe }
+   }
+  } value = 6 }
+ else_if = { limit = { xj_sword_hand = yes } value = 4 add = xj_sword_force max = 9 }
+ else_if = { limit = { any_equipped_character_artifact = { artifact_slot_type = primary_armament } } value = 3 }
+}
+xjat_die = { value = { integer_range = { min = 0 max = 20 } } }
+xjat_base = {
+ value = 0
+ if = { limit = { scope:xjat_kind = 2 }
+  add = xjat_hand add = xjat_depth
+  if = { limit = { scope:activity ?= { any_attending_character = { xjat_team = yes } } } add = 4 }
+  if = { limit = { scope:activity ?= { any_attending_character = { count >= 2 xjat_team = yes } } } add = 4 }
+  if = { limit = { has_perk = xj_still_perk } add = 2 }
+ }
+ else_if = { limit = { scope:xjat_kind = 3 }
+  add = { value = xjat_hand multiply = 0.45 }
+  add = { value = xjat_mind multiply = 0.55 }
+  add = xjat_bow
+  if = { limit = { has_trait = xjq_insight } add = 3 }
+ }
+ else = {
+  add = xjat_mind
+  if = { limit = { has_trait = xjq_insight } add = 9 }
+  if = { limit = { has_perk = xj_read_perk } add = 4 }
+  if = { limit = { has_trait = diligent } add = 2 }
+ }
+ if = { limit = { this = scope:xjat_main } add = scope:xjat_effort }
+}

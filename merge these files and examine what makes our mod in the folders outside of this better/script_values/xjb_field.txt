@@ -1,0 +1,41 @@
+﻿# 【推演补写】不把长寿高武勇无限折成胜率。兵刃、神通、法力和护阵复用军阵斗法字段。
+xjb_hand = {
+ value = xj_battleweight min = -10 max = 12
+ add = xj_tactics_step
+ add = xj_sword_force
+ if = { limit = { xj_defense_help = yes } add = 5 }
+ if = { limit = { var:xj_power >= 8 } add = 3 }
+ if = { limit = { var:xj_ways >= 3 xj_rank = 4 } add = 3 }
+ if = { limit = { has_character_modifier = xj_torn_channels } subtract = 12 }
+ if = { limit = { has_character_modifier = xjb_venom } subtract = 6 }
+ if = { limit = { has_trait = wounded_1 } subtract = 4 }
+ if = { limit = { OR = { has_trait = wounded_2 has_trait = wounded_3 } } subtract = 12 }
+}
+
+xjb_beast_odds = {
+ value = xj_field_rank subtract = scope:xjb_tier multiply = 25
+ if = { limit = { has_character_flag = xjb_net } add = 5 }
+ add = 49 add = xjb_hand
+ if = { limit = { has_character_flag = xjb_first_blow } add = 11 }
+ if = { limit = { has_character_flag = xjb_help } add = 9 }
+ if = { limit = { has_character_flag = xjb_deadly } subtract = 11 }
+ min = 6 max = 93
+}
+xjb_cut = {
+ value = xj_slay_chance
+ if = { limit = { xj_depth >= 1 } add = 9 }
+ if = { limit = { xj_depth < 0 } subtract = 9 }
+ min = 3 max = 32
+}
+
+xjb_n_meat = { value = 0 if = { limit = { has_variable = xjb_meat } value = var:xjb_meat } }
+
+xjb_n_core = { value = 0 if = { limit = { has_variable = xjb_core } value = var:xjb_core } }
+
+xjb_n_bits = { value = 0 if = { limit = { has_variable = xjb_bits } value = var:xjb_bits } }
+
+xjb_n_great = { value = 0 if = { limit = { has_variable = xjb_great } value = var:xjb_great } }
+
+xjb_n_rare = { value = 0 if = { limit = { has_variable = xjb_rare } value = var:xjb_rare } }
+
+xjb_n_relic = { value = 0 if = { limit = { xjb_has_bottle = yes } value = 1 } }

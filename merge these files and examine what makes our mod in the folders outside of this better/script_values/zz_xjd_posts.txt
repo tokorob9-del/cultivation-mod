@@ -1,0 +1,36 @@
+﻿marshal_maa_overtime_boost_scale = {
+	add = 0
+	if = {
+		limit = {
+			is_alive = yes has_variable = marshal_maa_overtime_boost
+		}
+		add = var:marshal_maa_overtime_boost
+	}
+}
+marshal_knights_overtime_boost_scale = {
+	add = 0
+	if = {
+		limit = {
+			is_alive = yes has_variable = marshal_maa_overtime_boost
+		}
+		add = var:marshal_maa_overtime_boost
+	}
+}
+council_scaled_celestial_ministry_value = {
+	value = 0 # This value should be 0 for anyone who isn't on the celestial ministry
+	if = {
+		limit = {
+			exists = liege liege = {
+				highest_held_title_tier >= tier_hegemony
+				government_has_flag = government_is_celestial
+			}
+		}
+		add = {
+			every_relation = {
+				type = disciple
+				add = 1
+			}
+			min = 1
+		}
+	}
+}

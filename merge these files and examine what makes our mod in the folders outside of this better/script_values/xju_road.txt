@@ -1,0 +1,28 @@
+﻿# 道行差值与年进境沿用 xj_need / xjq_yearly，不按年龄估算，不写人物状态。
+xju_gap = { value = xj_need if = { limit = { has_variable = xj_qi } subtract = var:xj_qi } min = 0 }
+xju_rice_gap = {
+ value = 0
+ if = { limit = { has_trait = xj_r6 } value = 6 }
+ else_if = { limit = { has_trait = xj_r15 } value = 20 }
+ else_if = { limit = { has_trait = xj_r18 } value = 45 }
+ else_if = { limit = { has_trait = xj_r21 } value = 90 }
+ else_if = { limit = { has_trait = xj_r22 } value = 160 }
+ if = { limit = { has_variable = xj_rice } subtract = var:xj_rice }
+ min = 0
+}
+
+xju_grace1 = { value = 24 if = { limit = { has_variable = xj_mercy } subtract = var:xj_mercy } min = 0 }
+
+xju_grace2 = { value = 54 if = { limit = { has_variable = xj_mercy } subtract = var:xj_mercy } min = 0 }
+
+xju_grace3 = { value = 90 if = { limit = { has_variable = xj_mercy } subtract = var:xj_mercy } min = 0 }
+
+xju_clue3 = { value = 3 if = { limit = { has_variable = xj_clue } subtract = var:xj_clue } min = 0 }
+
+xju_clue5 = { value = 5 if = { limit = { has_variable = xj_clue } subtract = var:xj_clue } min = 0 }
+
+xju_power8 = { value = 8 if = { limit = { has_variable = xj_power } subtract = var:xj_power } min = 0 }
+
+xju_act3 = { value = 3 if = { limit = { has_variable = xj_deeds } subtract = var:xj_deeds } min = 0 }
+
+xju_mix3 = { value = 3 if = { limit = { has_variable = xj_mixed } subtract = var:xj_mixed } min = 0 }

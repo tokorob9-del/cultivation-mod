@@ -1,0 +1,11 @@
+﻿xjmt_owned = { value = 0 every_held_title = { limit = { xjgd_old_ground = yes } add = 1 } }
+xjmt_dawn = { value = 3 if = { limit = { has_perk = xj_vow_perk } add = 2 } if = { limit = { has_perk = xj_heart_perk } add = 3 } }
+xjmt_net = { value = xjmt_dawn if = { limit = { xjfs_junior = yes xjfs_active = yes xjfs_patron = yes } subtract = 2 } }
+xjmp_chance = { value = 12
+ if = { limit = { xjgs_path = yes } value = xjgs_success }
+ else_if = { limit = { has_character_flag = xjmp_alone } value = 14 if = { limit = { learning >= 22 } add = 4 } }
+ else = { if = { limit = { var:xj_karma < 2 } add = 4 } if = { limit = { var:xj_karma = 0 } add = 4 } }
+ if = { limit = { has_character_flag = xjmp_study } add = 5 }
+ if = { limit = { has_character_flag = xjmp_teach } add = 5 }
+ if = { limit = { has_character_flag = xjmp_witness } add = 3 }
+ max = 36 }

@@ -1,0 +1,3 @@
+﻿xj_kan_odds = {
+ value = 2 if = { limit = { xj_kan_end_give = yes } add = 2 } if = { limit = { has_character_flag = xj_kan_release } add = 1 } if = { limit = { var:xj_gaudience >= 1 } add = 1 } if = { limit = { var:xj_gaudience >= 3 } add = 1 }  if = { limit = { xjb_escort_now = yes } add = 1 } max = 7
+}

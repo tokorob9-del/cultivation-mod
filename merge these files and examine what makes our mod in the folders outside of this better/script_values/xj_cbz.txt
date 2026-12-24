@@ -1,0 +1,7 @@
+﻿xj_cbz_balance = {
+ value = 0
+ if = {
+  limit = { has_variable = xj_cbz_credit }
+  add = var:xj_cbz_credit
+ }
+}

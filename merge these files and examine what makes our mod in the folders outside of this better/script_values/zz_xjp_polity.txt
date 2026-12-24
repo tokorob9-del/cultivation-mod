@@ -1,0 +1,86 @@
+﻿xjp_store = {
+ value = 0
+ if = { limit = { OR = { primary_title ?= title:d_xj_li AND = { xjp_branch = yes OR = { primary_title ?= title:c_xj_jingyang primary_title ?= title:c_xj_lidao primary_title ?= title:c_xj_lichuan } } } } if = { limit = { house ?= { has_variable = xjp_rice_1 } } add = house.var:xjp_rice_1 } }
+ else_if = { limit = { primary_title ?= title:c_xj_jia } if = { limit = { house ?= { has_variable = xjp_rice_7 } } add = house.var:xjp_rice_7 } }
+ else_if = { limit = { primary_title ?= title:c_xj_ren } if = { limit = { house ?= { has_variable = xjp_rice_8 } } add = house.var:xjp_rice_8 } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_wan AND = { xjp_branch = yes OR = { primary_title ?= title:c_xj_dongli primary_title ?= title:c_xj_wantian } } } } if = { limit = { house ?= { has_variable = xjp_rice_101 } } add = house.var:xjp_rice_101 } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_xia AND = { xjp_branch = yes OR = { primary_title ?= title:d_xj_mei primary_title ?= title:c_xj_fang } } } } if = { limit = { house ?= { has_variable = xjp_rice_501 } } add = house.var:xjp_rice_501 } }
+ else_if = { limit = { primary_title ?= title:c_xj_meichi } if = { limit = { house ?= { has_variable = xjp_rice_414 } } add = house.var:xjp_rice_414 } }
+ else_if = { limit = { primary_title ?= title:c_xj_taoyun } if = { limit = { house ?= { has_variable = xjp_rice_511 } } add = house.var:xjp_rice_511 } }
+ else_if = { limit = { primary_title ?= title:c_xj_feitang } if = { limit = { house ?= { has_variable = xjp_rice_613 } } add = house.var:xjp_rice_613 } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_hua AND = { xjp_branch = yes primary_title ?= title:c_xj_guli } } } if = { limit = { house ?= { has_variable = xjp_rice_201 } } add = house.var:xjp_rice_201 } }
+ else_if = { limit = { primary_title ?= title:c_xj_fenyang } if = { limit = { house ?= { has_variable = xjp_rice_211 } } add = house.var:xjp_rice_211 } }
+ else_if = { limit = { primary_title ?= title:d_xj_bei } if = { limit = { house ?= { has_variable = xjp_rice_701 } } add = house.var:xjp_rice_701 } }
+ else_if = { limit = { primary_title ?= title:c_xj_jiang } if = { limit = { house ?= { has_variable = xjp_rice_711 } } add = house.var:xjp_rice_711 } }
+ else_if = { limit = { primary_title ?= title:d_xj_xi } if = { limit = { house ?= { has_variable = xjp_rice_801 } } add = house.var:xjp_rice_801 } }
+ else_if = { limit = { primary_title ?= title:c_xj_long } if = { limit = { house ?= { has_variable = xjp_rice_811 } } add = house.var:xjp_rice_811 } }
+ else_if = { limit = { primary_title ?= title:c_xj_wang } if = { limit = { house ?= { has_variable = xjp_rice_802 } } add = house.var:xjp_rice_802 } }
+ else_if = { limit = { OR = { primary_title ?= title:k_xj_chenyu AND = { xjp_branch = yes OR = { primary_title ?= title:c_xj_yuyang primary_title ?= title:c_xj_chengang } } } } if = { limit = { house ?= { has_variable = xjp_rice_1046 } } add = house.var:xjp_rice_1046 } }
+ else_if = { limit = { OR = { primary_title ?= title:d_xj_lin AND = { xjp_branch = yes primary_title ?= title:c_xj_juntai } } } if = { limit = { house ?= { has_variable = xjp_rice_1053 } } add = house.var:xjp_rice_1053 } }
+ else_if = { limit = { primary_title ?= title:c_xj_fengshan } if = { limit = { house ?= { has_variable = xjp_rice_1055 } } add = house.var:xjp_rice_1055 } }
+ else_if = { limit = { primary_title ?= title:c_xj_yuan } if = { limit = { house ?= { has_variable = xjp_rice_1098 } } add = house.var:xjp_rice_1098 } }
+ else_if = { limit = { primary_title ?= title:d_xj_chong } if = { limit = { house ?= { has_variable = xjp_rice_1100 } } add = house.var:xjp_rice_1100 } }
+ else_if = { limit = { primary_title ?= title:d_xj_hanisle } if = { limit = { house ?= { has_variable = xjp_rice_1102 } } add = house.var:xjp_rice_1102 } }
+ else_if = { limit = { primary_title ?= title:d_xj_south } if = { limit = { house ?= { has_variable = xjp_rice_1103 } } add = house.var:xjp_rice_1103 } }
+ else_if = { limit = { primary_title ?= title:c_xj_newbz } if = { limit = { house ?= { has_variable = xjp_rice_1352 } } add = house.var:xjp_rice_1352 } }
+ else_if = { limit = { primary_title ?= title:c_xj_newca } if = { limit = { house ?= { has_variable = xjp_rice_1353 } } add = house.var:xjp_rice_1353 } }
+ else_if = { limit = { primary_title ?= title:c_xj_newcb } if = { limit = { house ?= { has_variable = xjp_rice_1354 } } add = house.var:xjp_rice_1354 } }
+ else_if = { limit = { primary_title ?= title:c_xj_jingyang } if = { limit = { house ?= { has_variable = xjp_split_xj_2 } } add = house.var:xjp_split_xj_2 } }
+ else_if = { limit = { primary_title ?= title:c_xj_lidao } if = { limit = { house ?= { has_variable = xjp_split_xj_3 } } add = house.var:xjp_split_xj_3 } }
+ else_if = { limit = { primary_title ?= title:c_xj_lichuan } if = { limit = { house ?= { has_variable = xjp_split_xj_4 } } add = house.var:xjp_split_xj_4 } }
+ else_if = { limit = { primary_title ?= title:c_xj_dongli } if = { limit = { house ?= { has_variable = xjp_split_xj_102 } } add = house.var:xjp_split_xj_102 } }
+ else_if = { limit = { primary_title ?= title:c_xj_wantian } if = { limit = { house ?= { has_variable = xjp_split_xj_103 } } add = house.var:xjp_split_xj_103 } }
+ else_if = { limit = { primary_title ?= title:d_xj_mei } if = { limit = { house ?= { has_variable = xjp_split_xj_413 } } add = house.var:xjp_split_xj_413 } }
+ else_if = { limit = { primary_title ?= title:c_xj_fang } if = { limit = { house ?= { has_variable = xjp_split_xj_502 } } add = house.var:xjp_split_xj_502 } }
+ else_if = { limit = { primary_title ?= title:c_xj_guli } if = { limit = { house ?= { has_variable = xjp_split_xj_202 } } add = house.var:xjp_split_xj_202 } }
+ else_if = { limit = { primary_title ?= title:c_xj_yuyang } if = { limit = { house ?= { has_variable = xjp_split_xj_1047 } } add = house.var:xjp_split_xj_1047 } }
+ else_if = { limit = { primary_title ?= title:c_xj_chengang } if = { limit = { house ?= { has_variable = xjp_split_xj_1048 } } add = house.var:xjp_split_xj_1048 } }
+ else_if = { limit = { primary_title ?= title:c_xj_juntai } if = { limit = { house ?= { has_variable = xjp_split_xj_1054 } } add = house.var:xjp_split_xj_1054 } }
+ else = { if = { limit = { house ?= { has_variable = xjp_rice_new } } add = house.var:xjp_rice_new } }
+}
+
+xjp_due = {
+ value = 0
+ if = { limit = { exists = liege xjp_landed = yes xjp_branch = no OR = { xjp_tribe = no xjp_sworn = yes } }
+ if = { limit = { xjp_kin = yes }
+ if = { limit = { vassal_contract_has_flag = xjp_duty_kin_0 } add = 4 }
+ else_if = { limit = { vassal_contract_has_flag = xjp_duty_kin_2 } add = 12 }
+ else = { add = 8 }
+ }
+ else_if = { limit = { xjp_peak = yes }
+ if = { limit = { vassal_contract_has_flag = xjp_duty_peak_0 } add = 0 }
+ else_if = { limit = { vassal_contract_has_flag = xjp_duty_peak_2 } add = 8 }
+ else = { add = 4 }
+ }
+ else_if = { limit = { xjp_court = yes }
+ if = { limit = { vassal_contract_has_flag = xjp_duty_court_0 } add = 2 }
+ else_if = { limit = { vassal_contract_has_flag = xjp_duty_court_2 } add = 10 }
+ else = { add = 6 }
+ }
+ else_if = { limit = { xjp_monk = yes }
+ if = { limit = { vassal_contract_has_flag = xjp_duty_monk_0 } add = 0 }
+ else_if = { limit = { vassal_contract_has_flag = xjp_duty_monk_2 } add = 4 }
+ else = { add = 2 }
+ }
+ else_if = { limit = { xjp_tribe = yes }
+ if = { limit = { vassal_contract_has_flag = xjp_duty_tribe_0 } add = 0 }
+ else_if = { limit = { vassal_contract_has_flag = xjp_duty_tribe_2 } add = 8 }
+ else = { add = 4 }
+ }
+ if = {
+  limit = {
+   has_title = title:d_xj_wufu
+   title:d_xj_wufu = { has_variable = xjw_extra_dues }
+   liege ?= { has_title = title:k_xj_changhuai }
+   house ?= house:house_xj_xiaowu
+  }
+  add = 4
+ }
+ }
+}
+
+xjp_voices = {
+ value = 0
+ every_vassal = { limit = { xjp_sworn = yes is_imprisoned = no NOT = { is_at_war_with = liege } } add = 1 }
+}
+

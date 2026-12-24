@@ -1,0 +1,34 @@
+﻿xjg_clashes = {
+ value = 0
+ if = { limit = { has_variable = xjg_count } value = var:xjg_count }
+ min = 0 max = 66
+}
+xjg_proof_bonus = { value = xjg_clashes multiply = 2 }
+xjg_insight = {
+ value = xjg_proof_bonus
+ if = { limit = { has_character_flag = xjg_allied_five NOT = { has_character_flag = xj_follow_star } } add = 1 }
+}
+
+xjg_lower = { value = var:xj_gchance floor = yes min = 0 max = 100 }
+xjg_upper = { value = var:xj_gchance add = 0.5 floor = yes min = 0 max = 100 }
+
+xjg_quiet = {
+ value = 3
+ if = { limit = { xj_tide_guidance = yes } add = 1 }
+ if = { limit = { xj_is_master = yes } add = 1 }
+ if = { limit = { xj_source_alive = yes has_character_modifier = xj_thread } add = 1 }
+ if = { limit = { has_global_variable = xj_yuan_gold } add = 1 }
+ if = { limit = { var:xj_other = 2 } subtract = 1 }
+}
+xjg_before = { value = xjg_quiet min = 2 max = 16 add = xjg_insight max = 100 }
+xjg_display = {
+ value = xjg_before
+ if = { limit = { has_character_flag = xj_follow_star } value = xj_star_chance }
+ else_if = { limit = { has_character_flag = xj_gathering has_variable = xj_gdrum } value = xj_proof_fire }
+}
+xjg_double_odds = {
+ value = 0
+ if = { limit = { has_variable = xj_gshown has_variable = xj_gshowpass }
+  value = var:xj_gshown multiply = var:xj_gshowpass divide = 100
+ }
+}

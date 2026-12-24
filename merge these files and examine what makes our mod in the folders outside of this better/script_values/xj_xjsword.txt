@@ -1,0 +1,56 @@
+﻿xj_yi_odds = {
+ value = 8 if = { limit = { xj_rank = 3 } add = 7 } if = { limit = { xj_blade_spirit = yes } add = 6 } if = { limit = { xj_sword_peak = yes } add = 4 } if = { limit = { has_perk = xj_blade_chapter_7_perk } add = 4 } max = 29
+}
+
+xj_blade_chance = {
+ value = 5 if = { limit = { learning >= 12 } add = 3 } if = { limit = { prowess >= 14 } add = 3 } if = { limit = { learning >= 20 } add = 2 } if = { limit = { prowess >= 24 } add = 2 } if = { limit = { xj_sword_peak = yes } add = 3 } if = { limit = { OR = { xj_has_master = yes has_character_flag = xj_taught_blade } } add = 1 } max = 19 if = { limit = { xj_sword_relic = yes } add = 14 } if = { limit = { xj_sword_pedigree = yes } add = 5 } if = { limit = { has_character_flag = xj_sword_seed } add = 56 } max = 96 if = { limit = { has_character_flag = xj_sword_unfit } value = 0 }
+}
+
+xj_scroll_trade = {
+ value = 60 if = { limit = { OR = { has_government = xj_sea_government has_title = title:k_xj_jian top_liege ?= { has_title = title:k_xj_jian } } } add = 20 }
+}
+
+xj_summon_weight = {
+ value = 13 if = { limit = { has_character_modifier = xj_sword_oath } add = 32 } if = { limit = { xj_live_intent = yes } add = 10 } if = { limit = { has_perk = xj_blade_chapter_3_perk } multiply = 0.40 } if = { limit = { has_character_flag = xj_sword_veiled } value = 0 }
+}
+
+xj_jstem_value = {
+ value = var:xj_ordinal modulo = 4
+}
+
+xj_jtail_value = {
+ value = var:xj_ordinal divide = 4 floor = yes subtract = 1 min = 0
+}
+
+xj_jianverb_id = {
+ value = var:xj_ordinal modulo = 10
+}
+
+xj_jianweather_id = {
+ value = var:xj_ordinal multiply = 3 add = var:xj_jianno modulo = 10
+}
+
+xj_sword_force = {
+ value = 0 if = { limit = { xj_sword_hand = yes } if = { limit = { xj_live_intent = yes } add = 6 if = { limit = { xj_rank = 4 } add = 2 }  } else_if = { limit = { xj_sword_yuan = yes } add = 3 } else_if = { limit = { xj_sword_qi = yes } add = 2 } else = { add = 1 } if = { limit = { has_trait = sword_style_artifact } if = { limit = { xj_blade_whole = no } subtract = 4 } else_if = { limit = { xj_blade_spirit = yes } add = 3 } else_if = { limit = { xj_blade_fine = yes } add = 2 }  } if = { limit = { has_trait = sword_style_spell var:xj_power >= 2 xj_holds_power = yes } add = 1 } min = 0 }
+}
+
+xj_slay_chance = {
+ value = 14 if = { limit = { has_character_modifier = xj_red_drop } add = 4 } if = { limit = { has_trait = sword_style_artifact xj_blade_fine = yes } add = 12 } if = { limit = { has_perk = xj_blade_chapter_4_perk } add = 6 } if = { limit = { scope:xj_enemy = { xj_defense_help = yes } } subtract = 8 }
+}
+
+xj_weigh_legacy = {
+ value = 1
+ if = {
+  limit = {
+    scope:defender ?= { house ?= { has_house_modifier = sword_immortal_legacy } }
+    scope:attacker ?= { is_ai = yes xj_field_rank = scope:defender.xj_field_rank xj_rank < 5 }
+  }
+  multiply = 0.58
+ }
+}
+
+xj_star_chance = {
+ value = 3 if = { limit = { has_perk = xj_blade_chapter_7_perk } add = 1 } if = { limit = { xj_blade_spirit = yes } add = 1 }
+ add = xjg_proof_bonus
+ max = 100
+}

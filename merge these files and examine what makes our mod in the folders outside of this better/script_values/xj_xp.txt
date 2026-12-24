@@ -1,0 +1,19 @@
+﻿xj_xp_ambush = {
+ value = 22
+ if = { limit = { intrigue >= 14 } add = 12 }
+ if = { limit = { prowess >= 18 } add = 10 }
+ if = { limit = { has_character_flag = xj_scouts } add = 15 }
+ if = { limit = { has_character_flag = xj_westguard } add = 10 }
+ if = { limit = { any_character_artifact = { has_variable = xj_xp_bow } } add = 8 }
+ if = { limit = { has_character_modifier = xj_xp_bisi_yansheng_modifier } add = 10 }
+ max = 72
+}
+
+xj_xp_curse = {
+ value = 15
+ if = { limit = { var:xj_power >= 4 } add = 10 }
+ if = { limit = { var:xj_clue >= 3 } add = 10 }
+ if = { limit = { has_character_flag = xj_westguard } add = 5 }
+ if = { limit = { has_character_flag = xj_xp_lost } subtract = 10 }
+ max = 40
+}

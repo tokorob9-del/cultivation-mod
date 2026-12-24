@@ -1,0 +1,14 @@
+﻿common_cb_ai_score_mult = {
+ value = xj_weigh_legacy
+ if = {
+  limit = {
+   OR = {
+    scope:defender ?= { xj_war_untouchable = yes }
+    AND = { scope:defender ?= { xj_upper_body = yes } scope:attacker ?= { xj_upper_body = no } }
+   }
+  }
+  multiply = 0
+ }
+ multiply = mongol_invader_regular_cb_ai_score_value
+ multiply = frankokratia_leader_protection_value
+}

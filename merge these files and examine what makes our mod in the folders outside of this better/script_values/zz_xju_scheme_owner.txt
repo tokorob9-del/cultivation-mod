@@ -1,0 +1,121 @@
+﻿# 无主计谋不读旧掌事者的能力。普通计谋沿用六项能力、四个分界与原有正负权重。
+scheme_owner_aptitude_weight_up_positive_value = {
+ value = 1
+ if = {
+  limit = { exists = scheme_owner }
+  if = {
+   limit = { scheme_skill = diplomacy }
+   scheme_owner = {
+    if = { limit = { diplomacy >= extremely_high_skill_rating } add = 1 }
+    if = { limit = { diplomacy >= high_skill_rating } add = 1 }
+    if = { limit = { diplomacy <= mediocre_skill_rating } add = -1 }
+    if = { limit = { diplomacy <= low_skill_rating } add = -1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = martial }
+   scheme_owner = {
+    if = { limit = { martial >= extremely_high_skill_rating } add = 1 }
+    if = { limit = { martial >= high_skill_rating } add = 1 }
+    if = { limit = { martial <= mediocre_skill_rating } add = -1 }
+    if = { limit = { martial <= low_skill_rating } add = -1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = stewardship }
+   scheme_owner = {
+    if = { limit = { stewardship >= extremely_high_skill_rating } add = 1 }
+    if = { limit = { stewardship >= high_skill_rating } add = 1 }
+    if = { limit = { stewardship <= mediocre_skill_rating } add = -1 }
+    if = { limit = { stewardship <= low_skill_rating } add = -1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = intrigue }
+   scheme_owner = {
+    if = { limit = { intrigue >= extremely_high_skill_rating } add = 1 }
+    if = { limit = { intrigue >= high_skill_rating } add = 1 }
+    if = { limit = { intrigue <= mediocre_skill_rating } add = -1 }
+    if = { limit = { intrigue <= low_skill_rating } add = -1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = learning }
+   scheme_owner = {
+    if = { limit = { learning >= extremely_high_skill_rating } add = 1 }
+    if = { limit = { learning >= high_skill_rating } add = 1 }
+    if = { limit = { learning <= mediocre_skill_rating } add = -1 }
+    if = { limit = { learning <= low_skill_rating } add = -1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = prowess }
+   scheme_owner = {
+    if = { limit = { prowess >= extremely_high_skill_rating } add = 1 }
+    if = { limit = { prowess >= high_skill_rating } add = 1 }
+    if = { limit = { prowess <= mediocre_skill_rating } add = -1 }
+    if = { limit = { prowess <= low_skill_rating } add = -1 }
+   }
+  }
+ }
+}
+scheme_owner_aptitude_weight_up_negative_value = {
+ value = 1
+ if = {
+  limit = { exists = scheme_owner }
+  if = {
+   limit = { scheme_skill = diplomacy }
+   scheme_owner = {
+    if = { limit = { diplomacy >= extremely_high_skill_rating } add = -1 }
+    if = { limit = { diplomacy >= high_skill_rating } add = -1 }
+    if = { limit = { diplomacy <= mediocre_skill_rating } add = 1 }
+    if = { limit = { diplomacy <= low_skill_rating } add = 1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = martial }
+   scheme_owner = {
+    if = { limit = { martial >= extremely_high_skill_rating } add = -1 }
+    if = { limit = { martial >= high_skill_rating } add = -1 }
+    if = { limit = { martial <= mediocre_skill_rating } add = 1 }
+    if = { limit = { martial <= low_skill_rating } add = 1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = stewardship }
+   scheme_owner = {
+    if = { limit = { stewardship >= extremely_high_skill_rating } add = -1 }
+    if = { limit = { stewardship >= high_skill_rating } add = -1 }
+    if = { limit = { stewardship <= mediocre_skill_rating } add = 1 }
+    if = { limit = { stewardship <= low_skill_rating } add = 1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = intrigue }
+   scheme_owner = {
+    if = { limit = { intrigue >= extremely_high_skill_rating } add = -1 }
+    if = { limit = { intrigue >= high_skill_rating } add = -1 }
+    if = { limit = { intrigue <= mediocre_skill_rating } add = 1 }
+    if = { limit = { intrigue <= low_skill_rating } add = 1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = learning }
+   scheme_owner = {
+    if = { limit = { learning >= extremely_high_skill_rating } add = -1 }
+    if = { limit = { learning >= high_skill_rating } add = -1 }
+    if = { limit = { learning <= mediocre_skill_rating } add = 1 }
+    if = { limit = { learning <= low_skill_rating } add = 1 }
+   }
+  }
+  else_if = {
+   limit = { scheme_skill = prowess }
+   scheme_owner = {
+    if = { limit = { prowess >= extremely_high_skill_rating } add = -1 }
+    if = { limit = { prowess >= high_skill_rating } add = -1 }
+    if = { limit = { prowess <= mediocre_skill_rating } add = 1 }
+    if = { limit = { prowess <= low_skill_rating } add = 1 }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+﻿
+xjl_combined = {
+ value = attacker_war_score
+ if = { limit = { has_variable = xjl_net } add = var:xjl_net }
+ min = -100 max = 100
+}
+
+
+xjl_def_total = {
+ value = xjl_combined multiply = -1
+}
+

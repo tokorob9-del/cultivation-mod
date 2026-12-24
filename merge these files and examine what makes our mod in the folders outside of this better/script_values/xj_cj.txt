@@ -1,0 +1,18 @@
+﻿xj_cj_cap = {
+ value = 6
+ if = { limit = { has_global_variable = xj_cj_nine } add = 3 }
+}
+xj_cj_final_seed = {
+ value = xj_xx_room
+ subtract = 1
+}
+xj_cj_odds = {
+ value = 15
+ if = { limit = { has_character_flag = xj_cj_sworn } add = 5 }
+ if = { limit = { has_character_flag = xj_cj_deng } add = 10 }
+ if = { limit = { has_character_flag = xj_cj_letterhead } add = 10 }
+ if = { limit = { has_character_flag = xj_cj_plot } add = 20 }
+ if = { limit = { has_character_flag = xj_peak_warning } add = 10 }
+ if = { limit = { xj_sword_intent = yes } add = 10 }
+ max = 80
+}

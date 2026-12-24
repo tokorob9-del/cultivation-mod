@@ -1,0 +1,24 @@
+﻿# 【推演补写】容貌非寿数。未到年纪取实龄，入道晚者也随新境重定。
+xjq_visage = {
+ value = 42
+ if = { limit = { is_female = yes }
+  if = { limit = { xj_rank >= 5 } value = 22 }
+  else_if = { limit = { OR = { xj_rank >= 4 has_trait_with_flag = xjmt_stage_4 } } value = 23 }
+  else_if = { limit = { OR = { xj_rank >= 3 has_trait = xj_b3 has_trait = xj_wu_body } } value = 25 }
+  else_if = { limit = { OR = { xj_rank >= 2 has_trait_with_flag = xjmt_stage_2 } } value = 29 }
+  else = { value = 34 }
+ }
+ else = {
+  if = { limit = { xj_rank >= 5 } value = 29 }
+  else_if = { limit = { OR = { xj_rank >= 4 has_trait_with_flag = xjmt_stage_4 } } value = 31 }
+  else_if = { limit = { OR = { xj_rank >= 3 has_trait = xj_b3 has_trait = xj_wu_body } } value = 34 }
+  else_if = { limit = { OR = { xj_rank >= 2 has_trait_with_flag = xjmt_stage_2 } } value = 38 }
+ }
+ if = { limit = { has_character_flag = xjq_older_face } add = 4 }
+ else_if = { limit = { has_character_flag = xjq_early_face } subtract = 2 }
+ if = { limit = { this = character:xj_1043 } value = 20 }
+ if = { limit = { this = character:xj_1045 } value = 18 }
+ # 元修从不驻颜，保留其壮老相。第576章。
+ if = { limit = { this = character:xj_1058 } value = 64 }
+ max = age
+}

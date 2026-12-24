@@ -1,0 +1,21 @@
+﻿estate_location_cost_modifier_value = {
+	value = 1
+
+	if = { # Everything is a bit more expensive in the capital
+		limit = {
+			exists = domicile.domicile_location
+			exists = top_liege.capital_province
+			domicile.domicile_location = top_liege.capital_province
+		}
+		add = 0.2
+	}
+	else_if = { # Everything is a bit cheaper in themes along the borders
+		limit = {
+			exists = root.domicile.domicile_location.county.duchy
+			any_top_realm_border_county = {
+				duchy = root.domicile.domicile_location.county.duchy
+			}
+		}
+		add = -0.2
+	}
+}

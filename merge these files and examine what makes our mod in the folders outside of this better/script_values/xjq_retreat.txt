@@ -1,0 +1,18 @@
+﻿xjq_mortal_order = {
+ value = 1
+ if = { limit = { tier = tier_hegemony } value = 5 }
+ else_if = { limit = { tier = tier_empire } value = 4 }
+ else_if = { limit = { tier = tier_kingdom } value = 3 }
+ else_if = { limit = { tier = tier_duchy } value = 2 }
+}
+xjq_merit = {
+ value = xj_rank multiply = 15
+ if = { limit = { is_adult = yes } add = 90 }
+ if = { limit = { var:xj_master ?= scope:xjq_elder } add = 80 }
+ if = { limit = { has_trait = xj_root } add = 5 }
+ if = { limit = { has_trait = xj_seed } add = 5 }
+ if = { limit = { faith = scope:xjq_elder.faith } add = 6 }
+ if = { limit = { exists = house house = scope:xjq_elder.house } add = 3 }
+ add = stewardship
+ add = learning
+}

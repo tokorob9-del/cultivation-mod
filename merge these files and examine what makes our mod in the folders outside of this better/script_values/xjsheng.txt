@@ -1,0 +1,6 @@
+﻿xj8_grant = { value = xju_rice_gap if = { limit = { xj8_gift_ok = no } multiply = 0 } divide = 6 floor = yes }
+xj8_pay = { value = xju_rice_gap subtract = xj8_grant min = 0 }
+xj8_neg_cost = { value = xj8_pay multiply = -1 }
+xj8_neg_clues = { value = xju_clue3 multiply = -1 }
+xj8_auto_spare = { value = var:xj_rice subtract = 6 min = 0 }
+

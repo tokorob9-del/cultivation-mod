@@ -1,0 +1,11 @@
+﻿# 仅供人物行囊读数。凡人、道胎无下一境，进度条上界仍须大于零。
+xjh_bar_max = { value = xj_need min = 1 }
+xjh_bar_progress = { value = 0 if = { limit = { has_variable = xj_qi } add = var:xj_qi } min = 0 max = xjh_bar_max }
+xjh_pill_count = {
+ value = 0
+ every_character_artifact = { limit = { has_variable = xj_obj_pill } add = 1 }
+}
+xjh_balm_count = {
+ value = 0
+ every_character_artifact = { limit = { has_variable = xj_obj_balm } add = 1 }
+}

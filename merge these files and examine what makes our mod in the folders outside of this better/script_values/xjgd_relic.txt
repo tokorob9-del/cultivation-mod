@@ -1,0 +1,11 @@
+﻿xjgd_gathered = { value = 33 if = { limit = { has_global_variable = xjgd_convent } value = global_var:xjgd_convent } }
+xjgd_kong = { value = 1 if = { limit = { title:c_xj_konghai = { has_variable = xjgd_south } } value = title:c_xj_konghai.var:xjgd_south } }
+xjgd_rest = { value = 35 if = { limit = { has_global_variable = xjgd_left } value = global_var:xjgd_left } }
+xjgd_stored = { value = 69 subtract = xjgd_gathered subtract = xjgd_kong subtract = xjgd_rest }
+xjgd_priority = { value = 0 if = { limit = { has_variable = xjgd_out } add = 3 } if = { limit = { NOT = { has_variable = xjgd_used } } add = 1 } }
+xjgd_defence = {
+ value = 30
+ if = { limit = { xjgs_path = yes } add = 25 }
+ if = { limit = { has_trait_with_flag = xjmt_stage_4 } add = 20 }
+ if = { limit = { learning >= 18 } add = 10 }
+}

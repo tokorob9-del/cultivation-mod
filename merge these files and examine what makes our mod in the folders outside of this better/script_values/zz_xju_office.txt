@@ -1,0 +1,20 @@
+﻿# 【推演补写】只看当前差事的主事人，不能拿另一家的加成。两端均空时不计。
+steward_develop_county_perk_bonus_monthly_increase = {
+ value = 0
+ if = {
+  limit = {
+   OR = {
+    scope:councillor_liege ?= { has_perk = planned_cultivation_perk }
+    AND = {
+     NOT = { exists = scope:councillor_liege }
+     liege ?= { has_perk = planned_cultivation_perk }
+    }
+   }
+  }
+  add = steward_develop_county_base_total
+  multiply = {
+   add = planned_cultivation_percentage
+   divide = 100
+  }
+ }
+}
