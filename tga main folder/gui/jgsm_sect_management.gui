@@ -1,0 +1,44 @@
+types jgsm_Types {
+ type jgsm_button = button {
+  size = { 250 40 } texture = "gfx/interface/jgsm/secondary.dds" framesize = { 256 44 } spriteType = Corneredstretched spriteborder = { 8 8 }
+  upframe = 1 uphoverframe = 2 uppressedframe = 3 downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 5
+  buttonText = { textbox = { font = StandardGameFont  size = { 100% 100% } multiline = yes autoresize = no align = center|vcenter fontsize = 16 fontcolor = { 0.93 0.91 0.85 1 } alwaystransparent = yes } }
+ }
+}
+widget = {
+ name = "jgsm_sect_entry" layer = windows_layer parentanchor = bottom|left widgetanchor = bottom|left position = { 390 -160 } size = { 120 40 }
+ visible = "[And(And(IsDefaultGUIMode, Not(IsObserver)), GetScriptedGui('jgsm_ui_available').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+ jgsm_button = { size = { 120 40 } text = "jgsm_ui_title" onclick = "[GetScriptedGui('jgsm_ui_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetVariableSystem.Toggle('jgsm_panel_open')]" }
+}
+widget = {
+ name = "jgsm_sect_panel" layer = windows_layer parentanchor = center widgetanchor = center size = { 880 700 }
+ visible = "[And(GetVariableSystem.Exists('jgsm_panel_open'), GetScriptedGui('jgsm_ui_available').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+ icon = { size = { 100% 100% } texture = "gfx/interface/jgsm/background.dds" alwaystransparent = yes }
+ textbox = { font = StandardGameFont  position = { 28 20 } size = { 720 36 } text = "jgsm_ui_title" fontsize = 28 fontcolor = { 0.93 0.91 0.85 1 } }
+ jgsm_button = { position = { 750 18 } size = { 100 36 } text = "jgsm_ui_close" onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" }
+ textbox = { font = StandardGameFont  position = { 28 68 } size = { 820 60 } multiline = yes fontsize = 17 text = "jgsm_ui_summary" fontcolor = { 0.93 0.91 0.85 1 } }
+ jgsm_button = { position = { 28 140 } datacontext = "[GetDecisionWithKey('jgsm_fund_treasury')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 302 140 } datacontext = "[GetDecisionWithKey('jgsm_buy_materials')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 576 140 } datacontext = "[GetDecisionWithKey('jgsm_set_policies')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 28 186 } datacontext = "[GetActivityType('jgsm_public_assembly')]" text = "jgsm_public_plan" enabled = "[ActivityType.CanPlanActivity(GetPlayer)]" tooltip = "[ActivityType.GetDescription]" onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('activity_list_detail_host_window', ActivityType.Self)]" }
+ jgsm_button = { position = { 302 186 } datacontext = "[GetDecisionWithKey('jgsm_refine_common_stores')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 576 186 } datacontext = "[GetDecisionWithKey('jgsm_complete_service')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 28 232 } datacontext = "[GetDecisionWithKey('jgsm_request_lesson')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 302 232 } datacontext = "[GetDecisionWithKey('jgsm_request_medicine')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 576 232 } datacontext = "[GetDecisionWithKey('jgsm_commission_sword')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 28 278 } datacontext = "[GetDecisionWithKey('jgsm_commission_seal')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 302 278 } datacontext = "[GetDecisionWithKey('jgsm_restore_branch_vein')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 576 278 } datacontext = "[GetDecisionWithKey('jgsm_open_ledger')]" visible = "[Decision.IsShownForPlayer]" text = "[Decision.GetTitleForPlayer]" tooltipwidget = { decision_tooltip = {} } onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ jgsm_button = { position = { 470 20 } size = { 250 36 } datacontext = "[GetDecisionWithKey('jgsm_workshop_maintenance')]" text = "[Decision.GetTitleForPlayer]" visible = "[Decision.IsShownForPlayer]" onclick = "[GetVariableSystem.Clear('jgsm_panel_open')]" onclick = "[OpenGameViewData('decision_detail', Decision.Self)]" }
+ textbox = { font = StandardGameFont  position = { 28 334 } size = { 820 28 } text = "jgsm_ui_roster" fontsize = 21 fontcolor = { 0.93 0.91 0.85 1 } }
+ scrollbox = { position = { 28 370 } size = { 820 285 }
+  blockoverride "scrollbox_content" { vbox = { spacing = 4
+   datamodel = "[GetPlayer.MakeScope.GetList('jgsm_ui_members')]"
+   item = { widget = { datacontext = "[Scope.Char]" size = { 790 40 }
+    button = { size = { 790 40 } onclick = "[DefaultOnCharacterClick(Character.GetID)]" tooltip = "[Character.GetName]"
+     textbox = { font = StandardGameFont  position = { 5 0 } size = { 780 40 } text = "jgsm_ui_roster_row" fontsize = 16 fontcolor = { 0.93 0.91 0.85 1 } alwaystransparent = yes }
+    }
+   } }
+  } }
+ }
+}
