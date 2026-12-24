@@ -1,0 +1,110 @@
+﻿l_english:
+ cultivation_peak_polishing_desc_blank:0 ""
+ jgasc_cultivation_peak_polishing_desc_normal:0 "Peak Polishing: #color_green [ROOT.Char.MakeScope.ScriptValue('jgasc_cultivation_peak_polishing_progress_percent_value')|0]%#! (#color_yellow +[ROOT.Char.MakeScope.ScriptValue('jgasc_cultivation_peak_polishing_yearly_gain_percent_value')|1]%/year#!)\n\n• Death risk reduced by #color_green [ROOT.Var('cultivation_peak_death_reduction_percent').GetValue|0]%#!\n\n• Failure risk reduced by #color_green [ROOT.Var('cultivation_peak_failure_reduction_percent').GetValue|0]%#!\n\n• Safe until Qi deviation risk: #color_yellow [ROOT.Char.MakeScope.ScriptValue('jgasc_qi_deviation_years_remaining_value')|0]#! years"
+ jgasc_cultivation_peak_polishing_desc_ascension:0 "Peak Polishing: #color_green [ROOT.Char.MakeScope.ScriptValue('jgasc_cultivation_peak_polishing_progress_percent_value')|0]%#! (#color_yellow +[ROOT.Char.MakeScope.ScriptValue('jgasc_cultivation_peak_polishing_yearly_gain_percent_value')|1]%/year#!)\n\n• Death risk reduced by #color_green [ROOT.Var('cultivation_peak_death_reduction_percent').GetValue|0]%#!\n\n• Failure risk reduced by #color_green [ROOT.Var('cultivation_peak_failure_reduction_percent').GetValue|0]%#!\n\n• Safe until Qi deviation risk: #color_yellow [ROOT.Char.MakeScope.ScriptValue('jgasc_qi_deviation_years_remaining_value')|0]#! years"
+#Open meridians
+ jgasc_open_meridians_decision:0 "Try to open your meridians"
+ jgasc_open_meridians_decision_desc:0 "You immerse yourself in meditation, attempting to open your meridians."
+ jgasc_open_meridians_decision_selection_tooltip:0 "You can increase your odds of obtaining good meridians"
+ jgasc_open_meridians_decision_tooltip:0 "Begin your attempt to open your meridians"
+ jgasc_open_meridians_decision_confirm:0 "Start your meditation"
+
+#start cultivation
+ jgasc_begin_cultivation_decision:0 "Begin Cultivation"
+ jgasc_begin_cultivation_decision_desc:0 "You begin your journey into the world of cultivation."
+ jgasc_begin_cultivation_decision_selection_tooltip:0 "You will receive your first Cultivation Trait"
+ jgasc_begin_cultivation_decision_tooltip:0 "Start Cultivating"
+ jgasc_begin_cultivation_decision_confirm:0 "Begin your Cultivation"
+ jgasc_begin_cultivation_decision_effect_tooltip:0 "You set foot on the Path of Cultivation"
+
+#Focus on cultivation
+ jgasc_focus_on_cultivation:0 "Focus on your Cultivation"
+ jgasc_focus_on_cultivation_tooltip:0 "For the next several months, you will concentrate on cultivation"
+ jgasc_focus_on_cultivation_selection_tooltip:0 "For the next several months, you will concentrate on cultivation"
+ jgasc_focus_on_cultivation_desc:0 "You dedicate the next 3 months to cultivation, which reduces your ability to attend to other matters."
+ jgasc_focus_on_cultivation_effect_tooltip:0 "You focus on your cultivation"
+ jgasc_focus_on_cultivation_confirm:0 "Dedicate yourself to cultivation"
+
+
+ jgasc_breakthrough_decision_1:0 "Establish Foundation"
+ jgasc_breakthrough_decision_1_desc:0 "You have reached the peak of the Qi Gathering Realm. Spiritual energy surges through your meridians, ready to take form. You feel that you can attempt to Establish your Foundation — the first true step on the path to Immortality. But remember: the Heavens are envious and will not tolerate those who dare. Breakthrough may end in success — or in death.[ROOT.Char.Custom('jgasc_GetPeakPolishingDesc')]"
+ jgasc_breakthrough_decision_1_selection_tooltip:0 "Elevate your cultivation stage"
+ jgasc_breakthrough_decision_1_tooltip:0 "Establish your Foundation"
+ jgasc_breakthrough_decision_1_confirm:0 "Attempt to Establish Foundation"
+ jgasc_breakthrough_decision_1_valid_description:0 "Reach the peak of the Qi Gathering Realm to attempt breakthrough"
+ jgasc_breakthrough_decision_1_effect_tooltip:0 "You will attempt to Establish your Foundation"
+
+ jgasc_breakthrough_decision_2:0 "Form Core"
+ jgasc_breakthrough_decision_2_desc:0 "Your Foundation is forged like a thousand-year-old cliff. You feel the qi within you striving to compress into a single point — your future Core. This is a dangerous transition: if your will falters, the energy will tear you apart from within. The Heavens watch and prepare a trial. Are you ready to take the risk?[ROOT.Char.Custom('jgasc_GetPeakPolishingDesc')]"
+ jgasc_breakthrough_decision_2_selection_tooltip:0 "Elevate your cultivation stage"
+ jgasc_breakthrough_decision_2_tooltip:0 "Form your Core"
+ jgasc_breakthrough_decision_2_confirm:0 "Attempt to Form Core"
+ jgasc_breakthrough_decision_2_valid_description:0 "Reach the peak of the Foundation Establishment Realm to attempt breakthrough"
+ jgasc_breakthrough_decision_2_effect_tooltip:0 "You will attempt to Form your Core"
+
+ jgasc_breakthrough_decision_3:0 "Manifest Soul"
+ jgasc_breakthrough_decision_3_desc:0 "The Core within you pulses like a living heart. You sense something new taking shape inside it — your true Soul. Mortals are not meant to possess an immortal soul, and the Heavens will not forgive such insolence. Breaking through to the Nascent Soul Realm is either the birth of eternity — or a fall into the abyss. Do you dare?[ROOT.Char.Custom('jgasc_GetPeakPolishingDesc')]"
+ jgasc_breakthrough_decision_3_selection_tooltip:0 "Elevate your cultivation stage"
+ jgasc_breakthrough_decision_3_tooltip:0 "Manifest your Soul"
+ jgasc_breakthrough_decision_3_confirm:0 "Attempt to Manifest Soul"
+ jgasc_breakthrough_decision_3_valid_description:0 "Reach the peak of the Core Formation Realm to attempt breakthrough"
+ jgasc_breakthrough_decision_3_effect_tooltip:0 "You will attempt to Manifest your Soul"
+
+ jgasc_breakthrough_decision_4:0 "Sever Spirit"
+ jgasc_breakthrough_decision_4_desc:0 "You stand at the threshold of the Spirit Severing Realm. Your Soul has grown strong, but it remains tethered to the mundane — fears, desires, attachments. To step further, you must sever everything that makes you human. The Heavens tremble at your audacity — no one dares to defy their will. Thunder already rumbles in the heights. Are you ready to challenge the very fabric of existence?[ROOT.Char.Custom('jgasc_GetPeakPolishingDesc')]"
+ jgasc_breakthrough_decision_4_selection_tooltip:0 "Elevate your cultivation stage"
+ jgasc_breakthrough_decision_4_tooltip:0 "Sever your Spirit"
+ jgasc_breakthrough_decision_4_confirm:0 "Attempt to Sever Spirit"
+ jgasc_breakthrough_decision_4_valid_description:0 "Reach the peak of the Nascent Soul Realm to attempt breakthrough"
+ jgasc_breakthrough_decision_4_effect_tooltip:0 "You will attempt to sever the mundane and defy the Heavens"
+
+ jgasc_breakthrough_decision_5:0 "Seek Dao"
+ jgasc_breakthrough_decision_5_desc:0 "You have severed the mundane, but the Path is not yet complete. Ahead lies the Seeking of Dao — the great truth that lies beyond the Heavens. You feel your karma intertwining with your destiny, and every step you take shifts the balance of the world. The Heavens will send their greatest trial — not wrath, not lightning, but the return of the karma you have sown. Can you keep faith in your Path when all the gods stand against you?[ROOT.Char.Custom('jgasc_GetPeakPolishingDesc')]"
+ jgasc_breakthrough_decision_5_selection_tooltip:0 "Elevate your cultivation stage"
+ jgasc_breakthrough_decision_5_tooltip:0 "Seek the Dao"
+ jgasc_breakthrough_decision_5_confirm:0 "Find the Dao"
+ jgasc_breakthrough_decision_5_valid_description:0 "Reach the peak of the Spirit Severing Realm to attempt breakthrough"
+ jgasc_breakthrough_decision_5_effect_tooltip:0 "You will attempt to find your Dao"
+
+ jgasc_breakthrough_decision_6:0 "Ascend to Immortality"
+ jgasc_breakthrough_decision_6_desc:0 "The final step. The Realm of Immortal Ascension. You have passed through the Seven Mortal Gates, severed your Spirit, and sought the Dao. Now only one thing remains — to ascend. The Heavens are enraged. Thunderous storms and punishing lightning will crash down upon you. You go against the will of the Heavens, against the very essence of creation. If you fall — no one will remember your name. But if you ascend... you will become Immortal. The gods tremble at the very thought. Take the last step.[ROOT.Char.Custom('jgasc_GetPeakPolishingDesc')]"
+ jgasc_breakthrough_decision_6_selection_tooltip:0 "Elevate your cultivation stage"
+ jgasc_breakthrough_decision_6_tooltip:0 "Ascend to Immortality"
+ jgasc_breakthrough_decision_6_confirm:0 "I Will Become Immortal!"
+ jgasc_breakthrough_decision_6_valid_description:0 "Reach the peak of the Dao Seeking Realm to attempt breakthrough"
+ jgasc_breakthrough_decision_6_effect_tooltip:0 "You will attempt to Ascend to Immortality"
+
+ jgasc_breakthrough_decision_effect_tooltip:0 "You break through into the next Realm!"
+
+#Constitution decisions
+ jgasc_improve_dragon_bloodline_part_1:0 "Refine Your Dragon Blood"
+ jgasc_improve_dragon_bloodline_part_1_desc:0 "Dragon blood flows in your veins, but its power has yet to fully awaken. Gather rare materials and refine a pill to raise your Dragon Bloodline by one tier, from Dormant Dragon Blood to Pure Dragon Blood, then to Awakened Dragon Soulblood. Each refinement can fail or cause spiritual backlash. Gathering the materials takes several months."
+ jgasc_improve_dragon_bloodline_part_1_selection_tooltip:0 "Begin gathering materials to awaken your bloodline's potential — this may take several months"
+ jgasc_improve_dragon_bloodline_part_1_tooltip:0 "Gather materials for a chance to advance your shared Dragon Bloodline by one tier."
+ jgasc_improve_dragon_bloodline_part_1_confirm:0 "Begin gathering materials"
+
+  #TEST
+ jgasc_test_decision:0 "TEST"
+ jgasc_test_decision_confirm:0 "TEST"
+
+ jgasc_fix_obsolete_artifacts:0 "Fix Obsolete Artifacts"
+ jgasc_fix_obsolete_artifacts_tooltip:0 "Test"
+ jgasc_fix_obsolete_artifacts_selection_tooltip:0 "Fix artifacts obtained before the update"
+ jgasc_fix_obsolete_artifacts_desc:0 "Old breakthrough herbs lack bonuses and need to be fixed"
+ jgasc_fix_obsolete_artifacts_confirm:0 "Fix"  
+ dual_cultivation_decision:0 "Dual Cultivation"
+ jgasc_dual_cultivation_decision_desc:0 "You and your partner are both cultivators. By meditating together, you can harmonize your spiritual energy and accelerate each other's progress."
+ jgasc_dual_cultivation_decision_selection_tooltip:0 "Engage in dual cultivation with your partner"
+ jgasc_dual_cultivation_decision_confirm:0 "Begin Dual Cultivation"
+
+ jgasc_search_qi_vein_decision:0 "Seek Dragon Qi Vein"
+ jgasc_search_qi_vein_decision_desc:0 "Channel your spiritual perception to locate a natural Dragon Qi Vein within your realm."
+ jgasc_search_qi_vein_decision_selection_tooltip:0 "Discover a Dragon Qi Vein in your capital holdings"
+ jgasc_search_qi_vein_decision_confirm:0 "Dispatch Expedition"
+ jgasc_search_technique_scroll_decision:0 "Seek Cultivation Technique Scroll"
+ jgasc_search_technique_scroll_decision_desc:0 "To break through to higher realms, every cultivator must study scriptures of the appropriate rank. We can send scouts or search ancient ruins."
+ jgasc_search_technique_scroll_decision_selection_tooltip:0 "Embark on a search for a technique scroll of the required rank"
+ jgasc_breakthrough_decision_requires_technique_scroll:0 "Requires a technique scroll of appropriate tier OR Grandmaster Guidance OR Heavenly Prodigy"
+
+
+ jgasc_search_technique_scroll_decision_confirm:0 "Dispatch Expedition"
