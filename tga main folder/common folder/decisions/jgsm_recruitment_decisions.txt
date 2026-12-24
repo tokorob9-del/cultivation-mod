@@ -1,0 +1,10 @@
+jgsm_recruit_assembly = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_recruit_assembly_desc selection_tooltip = jgsm_recruit_assembly_tooltip confirm_text = jgsm_recruit_assembly_confirm
+ ai_check_interval = 12
+ cooldown = { years = 3 }
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_manager = yes var:jg18_patron.var:jg18_headquarters = { NOT = { has_variable = jgsm_assembly_recent } NOT = { has_variable = jgsm_public_active } } gold >= 50 OR = { is_ai = no gold >= 200 } }
+ effect = { add_gold = -50 jgsm_resolve = yes scope:jgsm_house = { set_variable = { name = jgsm_assembly_recent value = 1 days = 1095 } } jgsm_open_assembly = yes }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}

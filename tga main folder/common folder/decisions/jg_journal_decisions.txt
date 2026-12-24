@@ -1,0 +1,8 @@
+jg_journal_open = {
+ ai_check_interval = 0 picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_journal_open_desc selection_tooltip = jg_journal_open_tooltip confirm_text = jg_journal_open_confirm
+ is_shown = { is_ai = no OR = { is_cultivator = yes jg18_member = yes } }
+ is_valid = { is_alive = yes }
+ effect = { trigger_event = jg_journal.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}

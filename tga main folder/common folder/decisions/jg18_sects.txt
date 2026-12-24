@@ -1,0 +1,90 @@
+jg18_found_branch = { ai_check_interval = 36
+ picture = { reference = "gfx/interface/illustrations/decisions/join_sect_decision.dds" }
+ desc = jg18_found_branch_desc selection_tooltip = jg18_found_branch_tooltip confirm_text = jg18_found_branch_confirm
+ cooldown = { days = 3650 }
+ is_shown = { jg18_member = yes }
+ is_valid = { jg18_available = yes is_adult = yes is_landed = yes var:jg18_rank >= 4 gold >= 100 prestige >= 250 NOT = { has_trait = sect_leader } capital_county = { NOT = { any_neighboring_county = { holder = { has_trait = sect_leader faith = root.faith } } } } }
+ effect = { add_gold = -100 add_prestige = -250 jg18_register_branch = yes jg18_choose_alliance_head = yes }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+
+jg18_emerge = { ai_check_interval = 60
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg18_emerge_desc selection_tooltip = jg18_emerge_tooltip confirm_text = jg18_emerge_confirm
+ cooldown = { days = 3650 }
+ is_shown = { is_cultivator = yes NOT = { jg18_member = yes } }
+ is_valid = { jg18_available = yes is_adult = yes is_landed = yes var:jg18_rank >= 4 prestige >= 500 gold >= 150  capital_county = { NOT = { any_neighboring_county = { exists = holder holder = { has_trait = sect_leader } } } }}
+ effect = { trigger_event = jg18.0010 }
+ ai_potential = { is_ai = yes OR = { NOT = { has_global_variable = jg18_hidden_foundations } global_var:jg18_hidden_foundations < 8 } } ai_will_do = { base = 10 }
+}
+
+jg18_sect_duty = { ai_check_interval = 12
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg18_sect_duty_desc selection_tooltip = jg18_sect_duty_tooltip confirm_text = jg18_sect_duty_confirm
+ cooldown = { days = 180 }
+ is_shown = { jg18_member = yes }
+ is_valid = { jg18_available = yes jg18_duty_ready = yes }
+ effect = { trigger_event = jg18.0100 }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+
+jg18_jianghu_jobs = { ai_check_interval = 12
+ picture = { reference = "gfx/interface/illustrations/decisions/iti_decision_tavern.dds" }
+ desc = jg18_jianghu_jobs_desc selection_tooltip = jg18_jianghu_jobs_tooltip confirm_text = jg18_jianghu_jobs_confirm
+ cooldown = { days = 180 }
+ is_shown = { age >= 16 }
+ is_valid = { jg18_available = yes is_adult = yes NOT = { has_character_flag = jg18_jobs_cooldown } }
+ effect = { trigger_event = jg18.0110 }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+
+jg18_martial_practice = { ai_check_interval = 12
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_breakthrough_foundation.dds" }
+ desc = jg18_martial_practice_desc selection_tooltip = jg18_martial_practice_tooltip confirm_text = jg18_martial_practice_confirm
+ cooldown = { days = 180 }
+ is_shown = { age >= 6 }
+ is_valid = { jg18_available = yes age >= 6 NOT = { has_character_flag = jg18_training_cooldown } }
+ effect = { trigger_event = jg18.0120 }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+
+jg18_assembly = { ai_check_interval = 24
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg18_assembly_desc selection_tooltip = jg18_assembly_tooltip confirm_text = jg18_assembly_confirm
+ cooldown = { days = 730 }
+ is_shown = { jg18_member = yes }
+ is_valid = { jg18_available = yes is_adult = yes has_trait = sect_leader gold >= 50 }
+ effect = { trigger_event = jg18.0200 }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+
+jg18_retreat = { ai_check_interval = 0
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_breakthrough_dao.dds" }
+ desc = jg18_retreat_desc selection_tooltip = jg18_retreat_tooltip confirm_text = jg18_retreat_confirm
+ cooldown = { days = 730 }
+ is_shown = { jg18_member = yes }
+ is_valid = { jg18_available = yes is_adult = yes is_cultivator = yes jg18_valid_patron = yes var:jg18_standing >= 20 }
+ effect = { jg18_gain_standing = { AMOUNT = -10 } add_character_modifier = { modifier = jg18_protected_retreat days = 365 } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+
+jg18_claim_alliance = { ai_check_interval = 0
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_breakthrough_immortal.dds" }
+ desc = jg18_claim_alliance_desc selection_tooltip = jg18_claim_alliance_tooltip confirm_text = jg18_claim_alliance_confirm
+ cooldown = { days = 1825 }
+ is_shown = { jg18_member = yes }
+ is_valid = { jg18_available = yes jg18_leader_candidate = yes NOT = { jg18_confederation_leader = yes } var:jg18_standing >= 30 faith = { exists = var:jg18_alliance_head var:jg18_alliance_head = { OR = { var:jg18_rank < root.var:jg18_rank AND = { var:jg18_rank = root.var:jg18_rank prestige < root.prestige } } } } }
+ effect = { jg18_choose_alliance_head = yes trigger_event = jg18.0210 }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+
+jg18_depart_sect = { ai_check_interval = 0
+ picture = { reference = "gfx/interface/illustrations/decisions/join_sect_decision.dds" }
+ desc = jg18_depart_sect_desc selection_tooltip = jg18_depart_sect_tooltip confirm_text = jg18_depart_sect_confirm
+ cooldown = { days = 3650 }
+ is_shown = { jg18_member = yes }
+ is_valid = { jg18_available = yes is_adult = yes }
+ effect = { if = { limit = { jg18_valid_patron = yes } var:jg18_patron = { add_opinion = { target = prev modifier = jg18_betrayal_opinion years = 5 } } } remove_variable = jg18_patron remove_variable = jg18_master remove_trait = sect_disciple remove_trait = sect_leader remove_trait = sect_elder remove_trait = sect_inner_hall_elder remove_trait = sect_outer_hall_elder remove_trait = sect_enforcement_elder remove_trait = sect_lineage_heir remove_variable = jg18_successor add_character_flag = jg18_voluntary_wanderer }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 10 }
+}
+jg18_background = { ai_check_interval = 0 picture = { reference = "gfx/interface/illustrations/decisions/iti_decision_tavern.dds" } desc = jg18_background_desc selection_tooltip = jg18_background_tooltip confirm_text = jg18_background_confirm is_shown = { is_ai = no is_adult = yes NOT = { has_character_flag = jg18_background_chosen } } is_valid = { jg18_available = yes } effect = { trigger_event = jg18.0400 } }

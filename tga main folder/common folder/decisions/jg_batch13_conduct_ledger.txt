@@ -1,0 +1,7 @@
+﻿jg_batch13_conduct_ledger_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/WangShan_chishenzhengda_decision.dds" }
+ desc = jg_batch13_conduct_ledger_decision_desc selection_tooltip = jg_batch13_conduct_ledger_decision_tooltip confirm_text = jg_batch13_conduct_ledger_decision_confirm
+ decision_group_type = major sort_order = 199 ai_check_interval = 0 ai_potential = { always = no }
+ is_shown = { is_ai = no is_cultivator = yes }
+ is_valid = { always = yes } effect = { } ai_will_do = { base = 0 }
+}

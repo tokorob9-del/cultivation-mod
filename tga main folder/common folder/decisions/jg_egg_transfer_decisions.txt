@@ -1,0 +1,16 @@
+jg_egg_register_existing = {
+ ai_check_interval = 24 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_egg_register_existing_desc selection_tooltip = jg_egg_register_existing_tooltip confirm_text = jg_egg_register_existing_confirm
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } jg_sb_egg_owned = yes var:jg_sb_egg = { NOT = { has_variable = jg_egg_record } } }
+ is_valid = { jg18_available = yes }
+ effect = { var:jg_sb_egg = { set_variable = { name = jg_egg_record value = 1 } } }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}
+jg_egg_accept_owned = {
+ ai_check_interval = 24 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_egg_accept_owned_desc selection_tooltip = jg_egg_accept_owned_tooltip confirm_text = jg_egg_accept_owned_confirm
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } age >= 6 NOT = { jg_sb_egg_owned = yes } any_character_artifact = { has_variable = jg_egg_record artifact_owner = root } }
+ is_valid = { jg18_available = yes }
+ effect = { jg_egg_adopt_owned_effect = yes }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}

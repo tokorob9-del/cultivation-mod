@@ -1,0 +1,8 @@
+jg_beast_prepare_mature = {
+ ai_check_interval = 24 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_beast_prepare_mature_desc selection_tooltip = jg_beast_prepare_mature_tooltip confirm_text = jg_beast_prepare_mature_confirm
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } age >= 6 jg_sb_companion_owned = yes has_variable = jg_sb_species }
+ is_valid = { jg18_available = yes jg_beast_mature_ready = yes }
+ effect = { jg_beast_convert_to_mature = yes }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}

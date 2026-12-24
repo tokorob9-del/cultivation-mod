@@ -1,0 +1,40 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ jg_compact_joint_instruction = {
+  picture = {
+   reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds"
+  }
+  desc = jg_compact_joint_instruction_desc
+  selection_tooltip = jg_compact_joint_instruction_tooltip
+  confirm_text = jg_compact_joint_instruction_confirm
+  cooldown = {
+   years = 2
+  }
+  ai_check_interval = 12
+  is_shown = {
+   is_adult = yes
+   jg_compact_valid_partner = yes
+  }
+  is_valid = {
+   gold >= 15
+   NOT = {
+    has_character_flag = jg_compact_teaching_cooldown
+   }
+   var:jg_compact_partner = {
+    gold >= 15
+    NOT = {
+     has_character_flag = jg_compact_teaching_cooldown
+    }
+   }
+   jg_compact_valid_partner = yes
+  }
+  ai_potential = {
+   jg_compact_valid_partner = yes
+  }
+  ai_will_do = {
+   base = 10
+  }
+  effect = {
+   jg_compact_teach_effect = yes
+   trigger_event = jg_compact.2000
+  }
+ }

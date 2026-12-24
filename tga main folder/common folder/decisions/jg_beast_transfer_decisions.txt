@@ -1,0 +1,8 @@
+jg_beast_accept_young = {
+ ai_check_interval = 24 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_beast_accept_young_desc selection_tooltip = jg_beast_accept_young_tooltip confirm_text = jg_beast_accept_young_confirm
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } age >= 6 NOT = { jg_sb_companion_owned = yes } any_character_artifact = { has_variable = jg_beast_young_record has_variable = jg_beast_species has_variable = jg_beast_hatch_year artifact_owner = root } }
+ is_valid = { jg18_available = yes }
+ effect = { jg_beast_accept_young_record = yes }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}

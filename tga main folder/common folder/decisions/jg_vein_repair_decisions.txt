@@ -1,0 +1,8 @@
+jg_repair_corrupted_vein = {
+ ai_check_interval = 60 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_repair_corrupted_vein_desc selection_tooltip = jg_repair_corrupted_vein_tooltip confirm_text = jg_repair_corrupted_vein_confirm
+ is_shown = { is_landed = yes has_trait = sect_leader jg18_member = yes capital_county = { has_county_modifier = corrupted_spirit_vein } }
+ is_valid = { jg_sv_can_develop = yes gold >= 120 OR = { is_ai = no gold >= 240 } NOT = { has_character_flag = jg_vein_repair_pending } NOT = { has_character_flag = jg_vein_repair_cooldown } capital_county = { holder = root NOT = { has_county_modifier = jg_spirit_vein_depleted } NOT = { has_county_modifier = spirit_vein_contested } } }
+ effect = { add_gold = -120 set_variable = { name = jg_vein_repair_county value = capital_county } add_character_flag = { flag = jg_vein_repair_pending days = 365 } add_character_flag = { flag = jg_vein_repair_cooldown days = 1825 } trigger_event = { id = jg_vein_repair.1000 days = 90 } }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes is_cultivator = yes jg18_member = yes has_trait = sect_leader } ai_will_do = { base = 10 }
+}

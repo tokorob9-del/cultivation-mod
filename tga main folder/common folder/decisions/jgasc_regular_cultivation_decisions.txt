@@ -1,0 +1,63 @@
+
+#Focus on cultivation
+
+jgasc_focus_on_cultivation = {
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds"
+	}
+
+    desc = jgasc_focus_on_cultivation_desc
+    selection_tooltip = jgasc_focus_on_cultivation_selection_tooltip
+	sort_order = 500
+
+    is_shown = {
+		AND = {
+			jgasc_is_cultivator = yes
+			jgasc_breakthrough_threshold = no
+		}
+    }
+
+    ai_check_interval = 3
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = jgasc_chance_to_cultivate
+			is_adult = yes
+		}
+	}
+
+	cooldown = {
+		months = 12
+	}
+
+    effect = {
+		add_character_modifier = {
+			modifier = jgasc_focusing_cultivation_modifier
+			months = 3
+		}
+		# Chance to receive a meditation insight
+		random_list = {
+			40 = {} # Nothing special
+			40 = { # Cultivation Insight
+				trigger_event = {
+					id = jgasc_cultivation_meditation_event.001
+					days = { 30 60 }
+				}
+			}
+			15 = { # Inner Calm
+				trigger_event = {
+					id = jgasc_cultivation_meditation_event.002
+					days = { 30 60 }
+				}
+			}
+			5 = { # Dao Vision (rare)
+				trigger_event = {
+					id = jgasc_cultivation_meditation_event.003
+					days = { 30 60 }
+				}
+			}
+		}
+    }
+}

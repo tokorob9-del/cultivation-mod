@@ -1,0 +1,15 @@
+﻿jg_batch11_leave_sect_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ title = jg_batch11_leave_sect_decision desc = jg_batch11_leave_sect_decision_desc
+ selection_tooltip = jg_batch11_leave_sect_decision_tooltip confirm_text = jg_batch11_leave_sect_decision_confirm
+ decision_group_type = major sort_order = 103 ai_check_interval = 0 ai_potential = { always = no }
+ is_shown = { is_adult = yes has_cultivation_sect_faith = yes NOT = { faith = faith:lone_wolf_wanderers } }
+ is_valid = { is_adult = yes NOT = { is_imprisoned = yes } }
+ effect = { set_character_faith = faith:lone_wolf_wanderers
+ remove_character_flag = jg_sect_parent_is_mother remove_character_flag = jg_sect_parent_is_father
+ remove_trait = sect_disciple remove_trait = sect_elder remove_trait = sect_leader
+ remove_trait = sect_inner_hall_elder remove_trait = sect_outer_hall_elder remove_trait = sect_enforcement_elder remove_trait = sect_lineage_heir
+ jg_batch06_sync_sect_path = yes cultivation_refresh_sect_signature_effect = yes
+ }
+ ai_will_do = { base = 0 }
+}

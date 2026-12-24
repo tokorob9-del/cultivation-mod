@@ -1,0 +1,9 @@
+jg_allocate_sect_support = {
+ ai_check_interval = 120 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_allocate_sect_support_desc selection_tooltip = jg_allocate_sect_support_tooltip confirm_text = jg_allocate_sect_support_confirm
+ cooldown = { days = 1095 }
+ is_shown = { is_adult = yes has_trait = sect_leader jg18_member = yes }
+ is_valid = { jg18_available = yes is_cultivator = yes exists = var:jg18_headquarters var:jg18_headquarters = { holder = root has_variable = jg_shared_medicine var:jg_shared_medicine >= 2 } }
+ effect = { trigger_event = jg_sect_support.1000 }
+ ai_potential = { is_ai = yes is_adult = yes is_cultivator = yes has_trait = sect_leader } ai_will_do = { base = 10 }
+}

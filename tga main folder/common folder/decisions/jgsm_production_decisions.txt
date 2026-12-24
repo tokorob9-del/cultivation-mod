@@ -1,0 +1,20 @@
+jgsm_refine_common_stores = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_refine_common_stores_desc selection_tooltip = jgsm_refine_common_stores_tooltip confirm_text = jgsm_refine_common_stores_confirm
+ ai_check_interval = 12
+ cooldown = { years = 1 }
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_manager = yes var:jg18_patron = { jgsm_valid_alchemy = yes } var:jg18_patron.var:jg18_headquarters = { var:jgsm_treasury >= 2 var:jgsm_herbs >= 4 var:jg_shared_medicine <= 10 } }
+ effect = { jgsm_resolve = yes scope:jgsm_house = { change_variable = { name = jgsm_treasury subtract = 2 } change_variable = { name = jgsm_herbs subtract = 4 } change_variable = { name = jg_shared_medicine add = 2 } } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}
+jgsm_restore_branch_vein = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_restore_branch_vein_desc selection_tooltip = jgsm_restore_branch_vein_tooltip confirm_text = jgsm_restore_branch_vein_confirm
+ ai_check_interval = 12
+ cooldown = { years = 1 }
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_manager = yes var:jg18_patron = { jgsm_valid_formation = yes } var:jg18_patron.var:jg18_headquarters = { has_county_modifier = jgsm_vein_decline var:jgsm_treasury >= 20 var:jgsm_materials >= 10 } }
+ effect = { jgsm_resolve = yes scope:jgsm_house = { change_variable = { name = jgsm_treasury subtract = 20 } change_variable = { name = jgsm_materials subtract = 10 } remove_county_modifier = jgsm_vein_decline } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}

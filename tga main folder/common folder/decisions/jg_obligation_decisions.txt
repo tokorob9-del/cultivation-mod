@@ -1,0 +1,13 @@
+﻿jg_obligation_seek_lesson = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_obligation_seek_lesson_desc
+ selection_tooltip = jg_obligation_seek_lesson_tooltip
+ confirm_text = jg_obligation_seek_lesson_confirm
+ cooldown = { years = 2 }
+ ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_member = yes is_cultivator = yes jg18_valid_master = yes }
+ is_valid = { jg18_available = yes has_active_meridians = yes var:jg18_master = { NOT = { has_character_flag = jg_obligation_lesson_pending } NOT = { has_character_flag = jg_obligation_lesson_cooldown } } }
+ ai_potential = { jg18_member = yes }
+ ai_will_do = { base = 10 }
+ effect = { save_scope_as = jg_obligation_pupil var:jg18_master = { set_variable = { name = jg_obligation_pupil value = scope:jg_obligation_pupil } add_character_flag = { flag = jg_obligation_lesson_pending days = 90 } add_character_flag = { flag = jg_obligation_lesson_cooldown days = 90 } trigger_event = jg_obligation.2000 } }
+}

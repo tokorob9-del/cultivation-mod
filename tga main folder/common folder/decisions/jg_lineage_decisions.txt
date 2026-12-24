@@ -1,0 +1,39 @@
+﻿jg_lineage_honor_teacher = {
+ picture = { reference = "gfx/interface/illustrations/decisions/join_sect_decision.dds" }
+ desc = jg_lineage_honor_teacher_desc
+ selection_tooltip = jg_lineage_honor_teacher_tooltip
+ confirm_text = jg_lineage_honor_teacher_confirm
+ ai_check_interval = 12
+ cooldown = { years = 2 }
+ is_shown = { is_adult = yes jg18_member = yes jg18_valid_master = yes }
+ is_valid = { jg18_available = yes }
+ ai_potential = { jg18_member = yes }
+ ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_lineage.1000 }
+}
+jg_lineage_examine_manual = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_lineage_examine_manual_desc
+ selection_tooltip = jg_lineage_examine_manual_tooltip
+ confirm_text = jg_lineage_examine_manual_confirm
+ ai_check_interval = 12
+ cooldown = { years = 2 }
+ is_shown = { is_adult = yes jg18_member = yes is_cultivator = yes NOT = { has_character_flag = jg_lineage_manual_pending } }
+ is_valid = { jg18_available = yes }
+ ai_potential = { jg18_member = yes }
+ ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_lineage.2000 }
+}
+jg_lineage_sect_council = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_lineage_sect_council_desc
+ selection_tooltip = jg_lineage_sect_council_tooltip
+ confirm_text = jg_lineage_sect_council_confirm
+ ai_check_interval = 12
+ cooldown = { years = 2 }
+ is_shown = { is_adult = yes jg18_member = yes jg18_member = yes }
+ is_valid = { jg18_available = yes }
+ ai_potential = { jg18_member = yes }
+ ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_lineage.3000 }
+}

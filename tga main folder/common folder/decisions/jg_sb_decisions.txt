@@ -1,0 +1,45 @@
+jg_sb_disciple_training = {
+ ai_check_interval = 0 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_sb_disciple_training_desc selection_tooltip = jg_sb_disciple_training_tooltip confirm_text = jg_sb_disciple_training_confirm
+ cooldown = { days = 365 }
+ is_shown = { is_ai = no jg_sb_disciple = yes }
+ is_valid = { jg18_valid_master = yes }
+ effect = { set_variable = { name = jg_sb_lesson_master value = var:jg18_master } trigger_event = jg_sb.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}
+jg_sb_disciple_examination = {
+ ai_check_interval = 0 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_sb_disciple_examination_desc selection_tooltip = jg_sb_disciple_examination_tooltip confirm_text = jg_sb_disciple_examination_confirm
+ cooldown = { days = 365 }
+ is_shown = { is_ai = no jg_sb_disciple = yes }
+ is_valid = { jg18_valid_master = yes is_cultivator = yes has_variable = jg18_standing var:jg18_standing >= 10 NOT = { has_character_flag = jg_exam_recent } }
+ effect = { jg_sb_refresh_disciple_rank = yes trigger_event = jg_sb.1100 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}
+jg_sb_find_egg = {
+ ai_check_interval = 60 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_sb_find_egg_desc selection_tooltip = jg_sb_find_egg_tooltip confirm_text = jg_sb_find_egg_confirm
+ cooldown = { days = 1825 }
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } age >= 6 OR = { is_cultivator = yes jg_sb_tamer = yes } }
+ is_valid = { jg18_available = yes gold >= 100 NOT = { jg_sb_egg_owned = yes } NOT = { any_character_artifact = { has_variable = jg_egg_record } } NOT = { jg_sb_companion_owned = yes } OR = { is_ai = no AND = { gold >= 200 NOT = { any_character_artifact = { has_variable = jg_beast_young_record } } NOT = { any_character_artifact = { has_variable = jg_beast_mature_record } } } } }
+ effect = { add_gold = -100 jg_sb_create_egg = yes if = { limit = { jg_sb_egg_owned = yes } trigger_event = jg_sb_creation.1000 } else = { add_gold = 100 trigger_event = jg_sb_creation.1001 } }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}
+jg_sb_hatch_egg = {
+ ai_check_interval = 24 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_sb_hatch_egg_desc selection_tooltip = jg_sb_hatch_egg_tooltip confirm_text = jg_sb_hatch_egg_confirm
+ cooldown = { days = 365 }
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } jg_sb_egg_owned = yes }
+ is_valid = { jg18_available = yes age >= 6 gold >= 25 OR = { is_ai = no gold >= 75 } jg_sb_egg_owned = yes NOT = { jg_sb_companion_owned = yes } var:jg_sb_egg = { NOT = { has_variable = jg_egg_incubation_cooldown } } }
+ effect = { add_gold = -25 set_variable = { name = jg_sb_incubating_egg value = var:jg_sb_egg } var:jg_sb_egg = { set_variable = { name = jg_egg_incubation_cooldown value = 1 days = 365 } } trigger_event = jg_sb.2000 }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}
+jg_sb_tend_beast = {
+ ai_check_interval = 24 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_sb_tend_beast_desc selection_tooltip = jg_sb_tend_beast_tooltip confirm_text = jg_sb_tend_beast_confirm
+ cooldown = { days = 365 }
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } jg_sb_companion_owned = yes }
+ is_valid = { jg18_available = yes age >= 6 gold >= 20 OR = { is_ai = no gold >= 75 } }
+ effect = { add_gold = -20 set_variable = { name = jg_sb_care_target value = var:jg_sb_companion } trigger_event = jg_sb.2100 }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}

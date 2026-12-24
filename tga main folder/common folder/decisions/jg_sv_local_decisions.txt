@@ -1,0 +1,8 @@
+jg_sv_survey = {
+ ai_check_interval = 60 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_sv_survey_desc selection_tooltip = jg_sv_survey_tooltip confirm_text = jg_sv_survey_confirm
+ is_shown = { jg18_member = yes has_trait = sect_leader is_landed = yes }
+ is_valid = { jg_sv_can_develop = yes NOT = { has_character_flag = jg_sv_work_cooldown } OR = { is_ai = no AND = { is_ai = yes OR = { AND = { jg_sv_capital_strained = yes gold >= 125 } AND = { NOT = { jg_sv_capital_strained = yes } gold >= 150 } } } } }
+ effect = { trigger_event = jg_sv.1000 }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes is_cultivator = yes jg18_member = yes has_trait = sect_leader } ai_will_do = { base = 10 }
+}

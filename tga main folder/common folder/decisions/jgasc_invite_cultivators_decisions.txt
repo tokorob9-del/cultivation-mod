@@ -1,0 +1,35 @@
+﻿jgasc_invite_knights_decision = {
+	picture = {
+		trigger = { culture = { has_graphical_east_asia_culture_group_trigger = yes } }
+		reference = "gfx/interface/illustrations/men_at_arms_big/heavy_cavalry_asia.dds"
+	}
+	desc = jgasc_invite_knights_decision_desc
+	ai_check_interval = 0
+	decision_group_type = courtier
+
+	is_shown = { 
+		is_landless_adventurer = no
+	}
+
+	effect = {
+		trigger_event = {
+			id = minor_decisions.0001
+			days = { 20 40 }
+		}
+        custom_tooltip = jgasc_invite_knights_decision.warriors.tt
+	}
+
+	cost = {
+		prestige = {
+			value = medium_prestige_value
+		}
+	}	
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

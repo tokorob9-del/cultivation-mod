@@ -1,0 +1,26 @@
+jgsm_commission_sword = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_commission_sword_desc selection_tooltip = jgsm_commission_sword_tooltip confirm_text = jgsm_commission_sword_confirm
+ ai_check_interval = 12
+ cooldown = { years = 3 }
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_manager = yes var:jg18_patron.var:jg18_headquarters = { var:jgsm_forge_level >= 1 var:jgsm_treasury >= 60 var:jgsm_materials >= 20 } }
+ effect = { jgsm_resolve = yes clear_saved_scope = jgsm_created_treasure scope:jgsm_house = { change_variable = { name = jgsm_treasury subtract = 60 } change_variable = { name = jgsm_materials subtract = 20 } }
+ var:jg18_patron = { save_scope_as = jgsm_craft_owner create_artifact = { name = jgsm_sword_name description = jgsm_sword_desc template = jgsm_treasure_template type = miscellaneous visuals = jgsm_sword_visual modifier = jgsm_treasure_sword rarity = masterwork decaying = yes history = { type = created_before_history } save_scope_as = jgsm_created_treasure } }
+ if = { limit = { exists = scope:jgsm_created_treasure } scope:jgsm_created_treasure = { set_owner = scope:jgsm_craft_owner set_variable = { name = jgsm_crafted value = 1 } set_variable = { name = jg_vault_home value = scope:jgsm_house } set_variable = { name = jg_vault_faith value = scope:jgsm_craft_owner.faith } } }
+ else = { scope:jgsm_house = { change_variable = { name = jgsm_treasury add = 60 } change_variable = { name = jgsm_materials add = 20 } } } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}
+jgsm_commission_seal = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_commission_seal_desc selection_tooltip = jgsm_commission_seal_tooltip confirm_text = jgsm_commission_seal_confirm
+ ai_check_interval = 12
+ cooldown = { years = 3 }
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_manager = yes var:jg18_patron.var:jg18_headquarters = { var:jgsm_forge_level >= 1 var:jgsm_treasury >= 60 var:jgsm_materials >= 20 } }
+ effect = { jgsm_resolve = yes clear_saved_scope = jgsm_created_treasure scope:jgsm_house = { change_variable = { name = jgsm_treasury subtract = 60 } change_variable = { name = jgsm_materials subtract = 20 } }
+ var:jg18_patron = { save_scope_as = jgsm_craft_owner create_artifact = { name = jgsm_seal_name description = jgsm_seal_desc template = jgsm_treasure_template type = miscellaneous visuals = jgsm_seal_visual modifier = jgsm_treasure_seal rarity = masterwork decaying = yes history = { type = created_before_history } save_scope_as = jgsm_created_treasure } }
+ if = { limit = { exists = scope:jgsm_created_treasure } scope:jgsm_created_treasure = { set_owner = scope:jgsm_craft_owner set_variable = { name = jgsm_crafted value = 1 } set_variable = { name = jg_vault_home value = scope:jgsm_house } set_variable = { name = jg_vault_faith value = scope:jgsm_craft_owner.faith } } }
+ else = { scope:jgsm_house = { change_variable = { name = jgsm_treasury add = 60 } change_variable = { name = jgsm_materials add = 20 } } } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}

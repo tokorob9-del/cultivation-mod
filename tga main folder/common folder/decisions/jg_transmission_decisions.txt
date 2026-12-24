@@ -1,0 +1,16 @@
+﻿jg_transmission_record = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_transmission_record_desc selection_tooltip = jg_transmission_record_tooltip confirm_text = jg_transmission_record_confirm cooldown = { years = 2 }
+ is_shown = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg18_member = yes NOT = { has_character_flag = jg_transmission_known } }
+ is_valid = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } OR = { OR = { has_character_modifier = jg_lineage_sound_foundation has_character_modifier = jg_technique_direct_refined } has_character_modifier = jg_technique_restorative_refined AND = { has_character_modifier = jg_technique_hidden_refined faith = { has_doctrine_parameter = jg_identity_transmission_secret } jg18_valid_master = yes } } }
+ ai_potential = { always = no }
+ effect = { trigger_event = jg_transmission.9000 }
+}
+jg_transmission_publish = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_transmission_publish_desc selection_tooltip = jg_transmission_publish_tooltip confirm_text = jg_transmission_publish_confirm cooldown = { years = 2 }
+ is_shown = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } has_character_flag = jg_transmission_known has_character_flag = jg_transmission_bound NOT = { has_character_flag = jg_transmission_breached } }
+ is_valid = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } exists = var:jg_transmission_source exists = var:jg_transmission_school }
+ ai_potential = { always = no }
+ effect = { trigger_event = jg_transmission.3000 }
+}

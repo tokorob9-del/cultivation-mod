@@ -1,0 +1,14 @@
+jg_mature_practice = {
+ ai_check_interval = 60 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_mature_practice_desc selection_tooltip = jg_mature_practice_tooltip confirm_text = jg_mature_practice_confirm
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } jg_mature_practice_ready = yes }
+ is_valid = { jg_mature_practice_ready = yes gold >= 30 NOT = { has_character_flag = jg_mature_practice_recent } NOT = { has_character_flag = jg_mature_practice_pending } OR = { is_ai = no gold >= 90 } }
+ effect = {
+  random_character_artifact = { limit = { has_variable = jg_beast_mature_record artifact_owner = root } save_scope_as = jg_mature_practice_selected }
+  if = { limit = { exists = scope:jg_mature_practice_selected }
+   set_variable = { name = jg_mature_practice_target value = scope:jg_mature_practice_selected }
+   add_gold = -30 add_character_flag = { flag = jg_mature_practice_recent days = 1095 } add_character_flag = { flag = jg_mature_practice_pending days = 90 } trigger_event = { id = jg_mature_practice.1000 days = 30 }
+  }
+ }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes is_cultivator = yes jg_sb_tamer = yes } ai_will_do = { base = 10 }
+}

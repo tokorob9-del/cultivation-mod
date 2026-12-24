@@ -1,0 +1,14 @@
+﻿jg_identity_duty = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_identity_duty_desc selection_tooltip = jg_identity_duty_tooltip confirm_text = jg_identity_duty_confirm
+ cooldown = { years = 2 } ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jg18_available = yes }
+ ai_potential = { jg18_member = yes } ai_will_do = { base = 10 }
+ effect = {
+  if = { limit = { faith = { has_doctrine_parameter = jg_identity_allegiance_imperial } } trigger_event = jg_identity.1000 }
+  else_if = { limit = { faith = { has_doctrine_parameter = jg_identity_transmission_secret } } trigger_event = jg_identity.1010 }
+  else_if = { limit = { faith = { has_doctrine_parameter = jg_identity_leadership_challenge } } trigger_event = jg_identity.1020 }
+  else = { trigger_event = jg_identity.1030 }
+ }
+}

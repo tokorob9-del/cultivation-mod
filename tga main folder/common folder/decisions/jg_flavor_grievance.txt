@@ -1,0 +1,8 @@
+jg_flavor_settle_grievance = {
+ ai_check_interval = 0 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_flavor_settle_grievance_desc selection_tooltip = jg_flavor_settle_grievance_tooltip confirm_text = jg_flavor_settle_grievance_confirm
+ is_shown = { is_ai = no jg18_member = yes has_trait = sect_leader }
+ is_valid = { jg18_available = yes is_adult = yes is_cultivator = yes NOT = { has_character_flag = jg_flavor_grievance_wait } NOT = { has_character_flag = jg_flavor_grievance_pending } }
+ effect = { trigger_event = jg_flavor.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}

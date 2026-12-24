@@ -1,0 +1,36 @@
+jgsm_register_branch_estate = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" } desc = jgsm_register_branch_estate_desc selection_tooltip = jgsm_register_branch_estate_tooltip confirm_text = jgsm_register_branch_estate_confirm
+ is_shown = { is_adult = yes is_landed = yes jg18_member = yes }
+ is_valid = { jgsm_member = yes jg18_available = yes gold >= 50 any_held_title = { tier = tier_county NOT = { this = root.var:jg18_patron.var:jg18_headquarters } NOT = { exists = var:jgsm_estate_anchor } } }
+ effect = {
+  jgsm_resolve = yes save_scope_as = jgsm_estate_offerer
+  random_held_title = { limit = { tier = tier_county NOT = { this = scope:jgsm_estate_offerer.var:jgsm_anchor } NOT = { exists = var:jgsm_estate_anchor } } save_scope_as = jgsm_selected_estate }
+  if = { limit = { exists = scope:jgsm_selected_estate }
+   add_gold = -50
+   scope:jgsm_selected_estate = {
+    set_variable = { name = jgsm_estate_anchor value = scope:jgsm_estate_offerer.var:jgsm_anchor }
+    capital_barony.title_province = { set_variable = { name = jgsm_estate_anchor value = scope:jgsm_estate_offerer.var:jgsm_anchor } }
+   }
+   scope:jgsm_house = { add_to_variable_list = { name = jgsm_estates target = scope:jgsm_selected_estate } }
+  }
+ }
+ ai_check_interval = 24 ai_potential = { is_ai = yes jgsm_member = yes gold >= 400 } ai_will_do = { base = 10 }
+}
+
+jgsm_withdraw_branch_estate = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_withdraw_branch_estate_desc selection_tooltip = jgsm_withdraw_branch_estate_tooltip confirm_text = jgsm_withdraw_branch_estate_confirm
+ is_shown = { is_adult = yes is_landed = yes }
+ is_valid = { jg18_available = yes any_held_title = { tier = tier_county exists = var:jgsm_estate_anchor } }
+ effect = {
+  random_held_title = { limit = { tier = tier_county exists = var:jgsm_estate_anchor } save_scope_as = jgsm_withdrawn_estate }
+  if = { limit = { exists = scope:jgsm_withdrawn_estate }
+   scope:jgsm_withdrawn_estate = {
+    var:jgsm_estate_anchor = { remove_list_variable = { name = jgsm_estates target = scope:jgsm_withdrawn_estate } }
+    capital_barony.title_province = { remove_variable = jgsm_estate_anchor }
+    remove_variable = jgsm_estate_anchor
+   }
+  }
+ }
+ ai_check_interval = 24 ai_potential = { always = no } ai_will_do = { base = 0 }
+}

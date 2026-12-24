@@ -1,0 +1,13 @@
+﻿jg_formation_drill = {
+ picture = { reference = "gfx/interface/illustrations/decisions/join_sect_decision.dds" }
+ desc = jg_formation_drill_desc
+ selection_tooltip = jg_formation_drill_tooltip
+ confirm_text = jg_formation_drill_confirm
+ cooldown = { years = 2 }
+ ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_member = yes is_cultivator = yes }
+ is_valid = { jg18_available = yes }
+ ai_potential = { is_cultivator = yes }
+ ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_formation.1000 }
+}

@@ -1,0 +1,32 @@
+jg_breed_spirit_beasts = {
+ ai_check_interval = 120 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_breed_spirit_beasts_desc selection_tooltip = jg_breed_spirit_beasts_tooltip confirm_text = jg_breed_spirit_beasts_confirm
+ cooldown = { days = 3650 }
+ is_shown = { is_adult = yes is_cultivator = yes jg_sb_tamer = yes }
+ is_valid = { jg18_available = yes gold >= 150 OR = { is_ai = no gold >= 350 } jg_beast_enclosure_access = yes NOT = { any_character_artifact = { has_variable = jg_egg_record } } jg_breed_pair_available = yes }
+ effect = {
+ if = { limit = { any_character_artifact = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_tortoise_guardian_modifier save_temporary_scope_as = jg_breed_candidate root = { any_character_artifact = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_tortoise_guardian_modifier NOT = { this = scope:jg_breed_candidate } } } } }
+ random_character_artifact = { limit = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_tortoise_guardian_modifier } save_scope_as = jg_breed_first }
+ random_character_artifact = { limit = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_tortoise_guardian_modifier NOT = { this = scope:jg_breed_first } } save_scope_as = jg_breed_second }
+ set_variable = { name = jg_breed_species value = 1 }
+ }
+ else_if = { limit = { any_character_artifact = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_dragon_mount_modifier save_temporary_scope_as = jg_breed_candidate root = { any_character_artifact = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_dragon_mount_modifier NOT = { this = scope:jg_breed_candidate } } } } }
+ random_character_artifact = { limit = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_dragon_mount_modifier } save_scope_as = jg_breed_first }
+ random_character_artifact = { limit = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_dragon_mount_modifier NOT = { this = scope:jg_breed_first } } save_scope_as = jg_breed_second }
+ set_variable = { name = jg_breed_species value = 2 }
+ }
+ else_if = { limit = { any_character_artifact = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_crane_mount_modifier save_temporary_scope_as = jg_breed_candidate root = { any_character_artifact = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_crane_mount_modifier NOT = { this = scope:jg_breed_candidate } } } } }
+ random_character_artifact = { limit = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_crane_mount_modifier } save_scope_as = jg_breed_first }
+ random_character_artifact = { limit = { artifact_owner = root NOT = { has_variable = jg_breeding_rest } has_artifact_modifier = jg_beast_crane_mount_modifier NOT = { this = scope:jg_breed_first } } save_scope_as = jg_breed_second }
+ set_variable = { name = jg_breed_species value = 3 }
+ }
+
+  if = { limit = { exists = scope:jg_breed_first exists = scope:jg_breed_second }
+   add_gold = -150
+   scope:jg_breed_first = { set_variable = { name = jg_breeding_rest value = 1 days = 3650 } }
+   scope:jg_breed_second = { set_variable = { name = jg_breeding_rest value = 1 days = 3650 } }
+   jg_breed_attempt = yes
+  }
+ }
+ ai_potential = { is_ai = yes is_adult = yes is_cultivator = yes jg_sb_tamer = yes } ai_will_do = { base = 5 }
+}

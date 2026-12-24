@@ -1,0 +1,8 @@
+jg_gt_undergo_guarded_tribulation = {
+ ai_check_interval = 0 picture = { reference = "gfx/interface/illustrations/decisions/decision_breakthrough_immortal.dds" }
+ desc = jg_gt_undergo_guarded_tribulation_desc selection_tooltip = jg_gt_undergo_guarded_tribulation_tooltip confirm_text = jg_gt_undergo_guarded_tribulation_confirm
+ is_shown = { is_ai = no is_adult = yes is_cultivator = yes jg_gt_eligible_realm = yes has_character_flag = jg_gt_guardian_offered }
+ is_valid = { jg_gt_tribulation_ready = yes }
+ effect = { trigger_event = jg_gt.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}

@@ -1,0 +1,45 @@
+jgasc_search_technique_scroll_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds"
+		soundeffect = "event:/SFX/UI/Generic/Windows/sfx_ui_generic_window_sidebar"
+	}
+
+	desc = jgasc_search_technique_scroll_decision_desc
+	selection_tooltip = jgasc_search_technique_scroll_decision_selection_tooltip
+	sort_order = 505
+
+	cooldown = { years = 1 }
+	ai_goal = no
+	ai_check_interval = 36
+ ai_will_do = { base = 10 }
+
+	is_shown = {
+		jgasc_is_cultivator = yes
+		OR = {
+			is_landed = yes
+			is_landed = no
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		gold >= 50
+		NOT = { has_character_modifier = jgasc_searching_for_technique_scroll }
+	}
+
+	effect = {
+		remove_short_term_gold = 50
+		add_character_modifier = {
+			modifier = jgasc_searching_for_technique_scroll
+			years = 1
+		}
+		send_interface_toast = {
+			title = jgasc_search_scroll_started_toast_t
+			left_icon = root
+		}
+		trigger_event = {
+			id = jgasc_cultivation_scroll_event.001
+			days = { 90 180 }
+		}
+	}
+}

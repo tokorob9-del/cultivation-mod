@@ -1,0 +1,26 @@
+jgasc_GetPeakPolishingDesc = {
+	type = character
+
+	text = {
+		trigger = {
+			jgasc_breakthrough_threshold = yes
+			has_trait = cultivation_integration
+		}
+
+		localization_key = jgasc_cultivation_peak_polishing_desc_ascension
+	}
+
+	text = {
+		trigger = {
+			jgasc_breakthrough_threshold = yes
+			NOT = { has_trait = cultivation_integration }
+		}
+
+		localization_key = jgasc_cultivation_peak_polishing_desc_normal
+	}
+
+	text = {
+		fallback = yes
+		localization_key = cultivation_peak_polishing_desc_blank
+	}
+}

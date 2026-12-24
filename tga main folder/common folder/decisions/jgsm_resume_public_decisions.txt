@@ -1,0 +1,6 @@
+jgsm_resume_assembly = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" } desc = jgsm_resume_assembly_desc selection_tooltip = jgsm_resume_assembly_tooltip confirm_text = jgsm_resume_assembly_confirm
+ is_shown = { exists = var:jgsm_public_activity } is_valid = { jgsm_public_host_session = yes }
+ effect = { var:jgsm_public_activity = { jgsm_public_collect = yes } jgsm_public_next = yes }
+ ai_check_interval = 1 ai_potential = { is_ai = yes jgsm_public_host_session = yes } ai_will_do = { base = 100 }
+}

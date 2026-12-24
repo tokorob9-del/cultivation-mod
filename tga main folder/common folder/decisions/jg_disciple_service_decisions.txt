@@ -1,0 +1,22 @@
+jg_serve_branch_dispensary = {
+ ai_check_interval = 120 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_serve_branch_dispensary_desc selection_tooltip = jg_serve_branch_dispensary_tooltip confirm_text = jg_serve_branch_dispensary_confirm
+ cooldown = { days = 1095 }
+ is_shown = { age >= 6 has_trait = sect_disciple jg18_valid_patron = yes jg18_member = yes }
+ is_valid = { jg18_available = yes gold >= 10 OR = { is_ai = no gold >= 60 } var:jg18_patron = { jg_so_valid_alchemy = yes exists = var:jg18_headquarters var:jg18_headquarters = { holder = prev OR = { NOT = { has_variable = jg_shared_medicine } var:jg_shared_medicine <= 11 } } } }
+ effect = {
+  add_gold = -10 add_stress = 5 jg18_gain_standing = { AMOUNT = 2 } jgsm_award_contribution = { AMOUNT = 3 }
+  var:jg18_patron = { var:jg18_headquarters = { if = { limit = { NOT = { has_variable = jg_shared_medicine } } set_variable = { name = jg_shared_medicine value = 0 } } change_variable = { name = jg_shared_medicine add = 1 } } }
+  if = { limit = { jg17_can_train = yes } add_cultivation_lifestyle_xp = 15 }
+ }
+ ai_potential = { is_ai = yes age >= 6 has_trait = sect_disciple jg18_member = yes jg18_valid_patron = yes } ai_will_do = { base = 10 }
+}
+jg_lead_disciple_practice = {
+ ai_check_interval = 120 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_lead_disciple_practice_desc selection_tooltip = jg_lead_disciple_practice_tooltip confirm_text = jg_lead_disciple_practice_confirm
+ cooldown = { days = 1095 }
+ is_shown = { is_adult = yes has_trait = sect_disciple jg18_member = yes OR = { has_character_flag = jg_sb_inner has_character_flag = jg_sb_true } }
+ is_valid = { jg17_can_train = yes jg18_valid_patron = yes exists = var:jg_sb_rank_faith faith = var:jg_sb_rank_faith var:jg18_patron = { jg_so_valid_teaching = yes } }
+ effect = { add_stress = 10 jg18_gain_standing = { AMOUNT = 3 } jgsm_award_contribution = { AMOUNT = 4 } add_cultivation_lifestyle_xp = 35 if = { limit = { has_character_flag = jg_sb_true } add_cultivation_lifestyle_xp = 15 } }
+ ai_potential = { is_ai = yes is_adult = yes has_trait = sect_disciple is_cultivator = yes jg18_valid_patron = yes } ai_will_do = { base = 10 }
+}

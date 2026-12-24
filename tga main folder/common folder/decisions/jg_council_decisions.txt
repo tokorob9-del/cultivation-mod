@@ -1,0 +1,9 @@
+﻿jg_council_convene = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_council_convene_desc selection_tooltip = jg_council_convene_tooltip confirm_text = jg_council_convene_confirm
+ cooldown = { years = 2 } ai_check_interval = 12
+ is_shown = { is_adult = yes has_trait = sect_leader jg18_member = yes }
+ is_valid = { jg18_available = yes }
+ ai_potential = { has_trait = sect_leader } ai_will_do = { base = 10 }
+ effect = { jg_council_count_effect = yes trigger_event = jg_council.1000 }
+}

@@ -1,0 +1,8 @@
+jg_beast_establish_enclosure = {
+ ai_check_interval = 60 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_beast_establish_enclosure_desc selection_tooltip = jg_beast_establish_enclosure_tooltip confirm_text = jg_beast_establish_enclosure_confirm
+ is_shown = { jg_sb_tamer = yes has_trait = sect_leader is_landed = yes OR = { is_ai = no AND = { is_ai = yes is_adult = yes } } }
+ is_valid = { jg18_available = yes is_adult = yes is_cultivator = yes gold >= 100 OR = { is_ai = no gold >= 200 } exists = var:jg18_headquarters var:jg18_headquarters = { holder = root NOT = { has_county_modifier = jg_beast_enclosure } } }
+ effect = { add_gold = -100 var:jg18_headquarters = { add_county_modifier = { modifier = jg_beast_enclosure years = 10 } } }
+ ai_potential = { is_ai = yes is_landed = yes is_adult = yes is_cultivator = yes jg_sb_tamer = yes has_trait = sect_leader } ai_will_do = { base = 10 }
+}

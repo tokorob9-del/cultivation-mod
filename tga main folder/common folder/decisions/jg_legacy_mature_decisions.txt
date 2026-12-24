@@ -1,0 +1,8 @@
+jg_register_mature_beast = {
+ ai_check_interval = 24 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_register_mature_beast_desc selection_tooltip = jg_register_mature_beast_tooltip confirm_text = jg_register_mature_beast_confirm
+ is_shown = { OR = { is_ai = no AND = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } } age >= 6 any_character_artifact = { artifact_owner = root jg_legacy_mature_beast = yes } }
+ is_valid = { jg18_available = yes any_character_artifact = { artifact_owner = root jg_legacy_mature_beast = yes } }
+ effect = { random_character_artifact = { limit = { artifact_owner = root jg_legacy_mature_beast = yes } set_variable = { name = jg_beast_mature_record value = 1 } } }
+ ai_potential = { is_ai = yes is_adult = yes is_landed = yes jg_sb_tamer = yes } ai_will_do = { base = 20 }
+}

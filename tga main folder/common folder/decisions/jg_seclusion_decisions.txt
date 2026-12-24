@@ -1,0 +1,13 @@
+﻿jg_seclusion_enter = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_seclusion_enter_desc
+ selection_tooltip = jg_seclusion_enter_tooltip
+ confirm_text = jg_seclusion_enter_confirm
+ cooldown = { years = 5 }
+ ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_member = yes is_cultivator = yes jg18_realm_rank >= 5 jg18_realm_rank < 12 }
+ is_valid = { jg18_available = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } NOT = { has_character_flag = jg_seclusion_pending } NOT = { has_character_modifier = jg_lineage_qi_strain } }
+ ai_potential = { is_cultivator = yes }
+ ai_will_do = { base = 5 }
+ effect = { trigger_event = jg_seclusion.1000 }
+}

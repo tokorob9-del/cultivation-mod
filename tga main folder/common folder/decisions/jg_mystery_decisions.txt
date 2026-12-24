@@ -1,0 +1,38 @@
+﻿jg_mystery_investigate = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_mystery_investigate_desc
+ selection_tooltip = jg_mystery_investigate_tooltip
+ confirm_text = jg_mystery_investigate_confirm
+ cooldown = { years = 5 }
+ ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_member = yes jg18_valid_patron = yes }
+ is_valid = { jg18_available = yes NOT = { has_character_flag = jg_mystery_pending } }
+ ai_potential = { jg18_member = yes }
+ ai_will_do = { base = 5 }
+ effect = {
+  jg_mystery_clear_effect = yes
+  save_scope_as = jg_mystery_investigator
+  # Select one existing member of the same branch; no generated suspect.
+  every_living_character = {
+   limit = {
+    is_alive = yes is_adult = yes jg18_available = yes
+    faith = scope:jg_mystery_investigator.faith
+    exists = var:jg18_patron
+    var:jg18_patron = scope:jg_mystery_investigator.var:jg18_patron
+    NOT = { this = scope:jg_mystery_investigator }
+    NOT = { has_trait = sect_leader }
+    scope:jg_mystery_investigator = { NOT = { exists = var:jg_mystery_suspect } }
+   }
+   save_scope_as = jg_mystery_selected
+   scope:jg_mystery_investigator = { set_variable = { name = jg_mystery_suspect value = scope:jg_mystery_selected } }
+  }
+  if = {
+   limit = { exists = var:jg_mystery_suspect }
+   add_character_flag = { flag = jg_mystery_pending days = 180 }
+   # Case truth is decided once and never rerolled by later choices.
+   random_list = { 50 = { add_character_flag = { flag = jg_mystery_guilty days = 180 } } 50 = { } }
+   trigger_event = jg_mystery.1000
+  }
+  else = { trigger_event = jg_mystery.1090 }
+ }
+}

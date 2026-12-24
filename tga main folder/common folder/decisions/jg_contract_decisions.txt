@@ -1,0 +1,26 @@
+﻿jg_contract_escort = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_contract_escort_desc
+ selection_tooltip = jg_contract_escort_tooltip
+ confirm_text = jg_contract_escort_confirm
+ ai_check_interval = 12
+ cooldown = { years = 2 }
+ is_shown = { jg18_member = yes is_adult = yes NOT = { has_character_flag = jg_contract_active } }
+ is_valid = { jg18_available = yes }
+ ai_potential = { jg18_member = yes }
+ ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_contract.1000 }
+}
+jg_contract_physician = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_contract_physician_desc
+ selection_tooltip = jg_contract_physician_tooltip
+ confirm_text = jg_contract_physician_confirm
+ ai_check_interval = 12
+ cooldown = { years = 2 }
+ is_shown = { jg18_member = yes is_adult = yes OR = { has_trait = wounded_1 has_character_modifier = jg_lineage_qi_strain } NOT = { has_character_flag = jg_contract_treatment } }
+ is_valid = { jg18_available = yes }
+ ai_potential = { jg18_member = yes }
+ ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_contract.2000 }
+}

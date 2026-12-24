@@ -1,0 +1,8 @@
+jg_succ_prepare_successor = {
+ ai_check_interval = 60 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_succ_prepare_successor_desc selection_tooltip = jg_succ_prepare_successor_tooltip confirm_text = jg_succ_prepare_successor_confirm
+ is_shown = { jg18_member = yes has_trait = sect_leader exists = var:jg18_successor }
+ is_valid = { jg_succ_named_valid = yes gold >= 50 NOT = { has_character_flag = jg_succ_prepare_cooldown } var:jg18_successor = { NOT = { has_character_flag = jg_succ_instruction_pending } } OR = { is_ai = no AND = { gold >= 100 var:jg18_successor = { is_ai = yes } } } }
+ effect = { trigger_event = jg_succ_prep.1000 }
+ ai_potential = { is_ai = yes is_adult = yes is_cultivator = yes jg18_member = yes has_trait = sect_leader exists = var:jg18_successor } ai_will_do = { base = 10 }
+}

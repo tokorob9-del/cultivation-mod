@@ -1,0 +1,13 @@
+jg_convene_branch_council = {
+ ai_check_interval = 120 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_convene_branch_council_desc selection_tooltip = jg_convene_branch_council_tooltip confirm_text = jg_convene_branch_council_confirm
+ cooldown = { days = 1825 }
+ is_shown = { is_adult = yes has_trait = sect_leader jg18_member = yes }
+ is_valid = { jg_council_available = yes gold >= 50 OR = { is_ai = no gold >= 200 } NOT = { has_character_flag = jg_council_pending } }
+ effect = {
+  add_gold = -50 set_variable = { name = jg_council_teacher value = var:jg_so_teaching } set_variable = { name = jg_council_alchemist value = var:jg_so_alchemy }
+  set_variable = { name = jg_council_home value = var:jg18_headquarters }
+  add_character_flag = { flag = jg_council_pending days = 180 } trigger_event = { id = jg_branch_council.1000 days = 30 }
+ }
+ ai_potential = { is_ai = yes is_adult = yes has_trait = sect_leader jg18_member = yes } ai_will_do = { base = 10 }
+}

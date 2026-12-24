@@ -1,0 +1,7 @@
+jgsm_workshop_maintenance = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" } desc = jgsm_workshop_maintenance_desc selection_tooltip = jgsm_workshop_maintenance_tooltip confirm_text = jgsm_workshop_maintenance_confirm
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_member = yes jg18_available = yes any_character_artifact = { has_variable = jgsm_crafted NOT = { has_variable = jgsm_maintenance_cooldown } } }
+ effect = { random_character_artifact = { limit = { has_variable = jgsm_crafted NOT = { has_variable = jgsm_maintenance_cooldown } } save_scope_as = jgsm_inspected_artifact } set_variable = { name = jgsm_maintenance_target value = scope:jgsm_inspected_artifact } jgsm_resolve = yes trigger_event = jgsm_maintenance.1000 }
+ ai_check_interval = 12 ai_potential = { always = no } ai_will_do = { base = 0 }
+}

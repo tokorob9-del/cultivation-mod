@@ -1,0 +1,8 @@
+jg_bx_seek_wild_nest = {
+ ai_check_interval = 0 picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_bx_seek_wild_nest_desc selection_tooltip = jg_bx_seek_wild_nest_tooltip confirm_text = jg_bx_seek_wild_nest_confirm
+ is_shown = { is_ai = no is_adult = yes is_cultivator = yes }
+ is_valid = { jg18_available = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg_bx_may_claim_egg = yes NOT = { has_character_flag = jg_bx_expedition_cooldown } }
+ effect = { trigger_event = jg_bx.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}

@@ -1,0 +1,29 @@
+jgsm_complete_service = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_complete_service_desc selection_tooltip = jgsm_complete_service_tooltip confirm_text = jgsm_complete_service_confirm
+ ai_check_interval = 12
+ cooldown = { years = 1 }
+ is_shown = { age >= 6 has_trait = sect_disciple jg18_member = yes }
+ is_valid = { jgsm_disciple = yes jg18_available = yes gold >= 10 OR = { is_ai = no gold >= 60 } }
+ effect = { jgsm_sync_member = yes add_gold = -10 add_stress = 10 var:jgsm_anchor = { change_variable = { name = jgsm_materials add = 4 } } jg18_gain_standing = { AMOUNT = 3 } jgsm_award_contribution = { AMOUNT = 5 } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}
+jgsm_request_lesson = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_request_lesson_desc selection_tooltip = jgsm_request_lesson_tooltip confirm_text = jgsm_request_lesson_confirm
+ ai_check_interval = 12
+ cooldown = { years = 1 }
+ is_shown = { age >= 6 has_trait = sect_disciple is_cultivator = yes }
+ is_valid = { jgsm_can_train = yes jgsm_anchor_current = yes jg18_valid_master = yes var:jgsm_contribution >= 5 NOT = { has_character_flag = jgsm_lesson_pending } var:jgsm_anchor = { var:jgsm_treasury >= 3 var:jgsm_materials >= 1 } }
+ effect = { jgsm_sync_member = yes change_variable = { name = jgsm_contribution subtract = 5 } var:jgsm_anchor = { change_variable = { name = jgsm_treasury subtract = 3 } change_variable = { name = jgsm_materials subtract = 1 } } set_variable = { name = jgsm_lesson_house value = var:jgsm_anchor } set_variable = { name = jgsm_lesson_patron value = var:jg18_patron } set_variable = { name = jgsm_lesson_master value = var:jg18_master } add_character_flag = { flag = jgsm_lesson_pending days = 150 } trigger_event = { id = jgsm_lessons.1000 days = 90 } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}
+jgsm_request_medicine = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_request_medicine_desc selection_tooltip = jgsm_request_medicine_tooltip confirm_text = jgsm_request_medicine_confirm
+ ai_check_interval = 12
+ is_shown = { age >= 6 is_cultivator = yes has_trait = sect_disciple }
+ is_valid = { jgsm_can_train = yes jgsm_anchor_current = yes var:jgsm_contribution >= 8 NOT = { has_character_flag = jg_sect_pill_cooldown } NOT = { has_character_flag = jg_sect_pill_pending } var:jgsm_anchor = { var:jg_shared_medicine >= 1 } }
+ effect = { change_variable = { name = jgsm_contribution subtract = 8 } var:jgsm_anchor = { change_variable = { name = jg_shared_medicine subtract = 1 } } add_character_flag = { flag = jg_sect_pill_cooldown days = 730 } add_character_flag = { flag = jg_sect_pill_pending days = 90 } trigger_event = { id = jg_sect_pill.1000 days = 30 } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}

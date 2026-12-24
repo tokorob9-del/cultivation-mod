@@ -1,0 +1,38 @@
+jgsm_open_ledger = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_open_ledger_desc selection_tooltip = jgsm_open_ledger_tooltip confirm_text = jgsm_open_ledger_confirm
+ ai_check_interval = 0
+ is_shown = { jg18_member = yes }
+ is_valid = { jgsm_member = yes }
+ effect = { jgsm_resolve = yes jgsm_sync_member = yes trigger_event = jgsm_ledger.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}
+jgsm_fund_treasury = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_fund_treasury_desc selection_tooltip = jgsm_fund_treasury_tooltip confirm_text = jgsm_fund_treasury_confirm
+ ai_check_interval = 12
+ cooldown = { years = 1 }
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_member = yes jg18_available = yes gold >= 100 OR = { is_ai = no gold >= 300 } }
+ effect = { jgsm_resolve = yes add_gold = -100 scope:jgsm_house = { change_variable = { name = jgsm_treasury add = 100 } } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}
+jgsm_buy_materials = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_buy_materials_desc selection_tooltip = jgsm_buy_materials_tooltip confirm_text = jgsm_buy_materials_confirm
+ ai_check_interval = 12
+ cooldown = { years = 1 }
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_member = yes jg18_available = yes gold >= 30 OR = { is_ai = no gold >= 150 } var:jg18_patron.var:jg18_headquarters = { OR = { NOT = { has_variable = jgsm_materials } var:jgsm_materials <= 480 } } }
+ effect = { jgsm_resolve = yes add_gold = -30 scope:jgsm_house = { change_variable = { name = jgsm_materials add = 20 } } }
+ ai_potential = { is_ai = yes } ai_will_do = { base = 15 }
+}
+jgsm_set_policies = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jgsm_set_policies_desc selection_tooltip = jgsm_set_policies_tooltip confirm_text = jgsm_set_policies_confirm
+ ai_check_interval = 0
+ is_shown = { is_adult = yes jg18_member = yes }
+ is_valid = { jgsm_manager = yes }
+ effect = { jgsm_resolve = yes trigger_event = jgsm_policy.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}

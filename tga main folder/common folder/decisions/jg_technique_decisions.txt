@@ -1,0 +1,18 @@
+﻿jg_technique_study = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_technique_study_desc selection_tooltip = jg_technique_study_tooltip confirm_text = jg_technique_study_confirm
+ cooldown = { years = 2 } ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_member = yes is_cultivator = yes  }
+ is_valid = { jg18_available = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } NOT = { has_character_flag = jg_technique_pending } }
+ ai_potential = { is_cultivator = yes } ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_technique.1000 }
+}
+jg_technique_refine = {
+ picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+ desc = jg_technique_refine_desc selection_tooltip = jg_technique_refine_tooltip confirm_text = jg_technique_refine_confirm
+ cooldown = { years = 2 } ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_member = yes is_cultivator = yes jg18_realm_rank >= 5 jg18_valid_master = yes OR = { has_character_modifier = jg_technique_direct has_character_modifier = jg_technique_hidden has_character_modifier = jg_technique_restorative } }
+ is_valid = { jg18_available = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } NOT = { has_character_flag = jg_technique_pending } }
+ ai_potential = { is_cultivator = yes } ai_will_do = { base = 10 }
+ effect = { trigger_event = jg_technique.1020 }
+}

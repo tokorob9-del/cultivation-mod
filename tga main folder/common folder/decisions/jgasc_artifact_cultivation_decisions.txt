@@ -1,0 +1,53 @@
+jgasc_fix_obsolete_artifacts = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_start_cultivation.dds" }
+    desc = jgasc_fix_obsolete_artifacts_desc
+    selection_tooltip = jgasc_fix_obsolete_artifacts_selection_tooltip
+	sort_order = 500
+	ai_check_interval = 0
+    is_shown = {
+		any_artifact = {
+			OR = {
+				AND = {
+					OR = {
+						has_variable = is_breakthrough_item
+					}
+					OR = {
+						NOT = {has_variable = breakthrough_strength}
+						this.var:breakthrough_strength = 0
+					}
+				}
+			}
+		}
+    }
+
+    effect = {
+		every_artifact = {
+			if = {
+				limit = {
+					has_variable = is_breakthrough_item
+					OR = {
+						NOT = {has_variable = breakthrough_strength}
+						this.var:breakthrough_strength = 0
+					}
+				}
+				set_variable = {
+					name = breakthrough_strength
+					value = 5
+				}
+				save_scope_as = newly_created_artifact
+				set_artifact_description = jgasc_breakthrough_herb_weak_0_desc
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_variable = herb_flavor_variant
+					}
+				}
+			}
+			set_variable = {
+				name = herb_flavor_variant
+				value = 1
+			}
+		}
+    }
+}

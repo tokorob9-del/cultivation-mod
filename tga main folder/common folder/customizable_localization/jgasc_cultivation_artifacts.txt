@@ -1,0 +1,16 @@
+jgasc_GetBreakThroughItemDesc = {
+	type = artifact
+
+	text = {
+		trigger = {
+			jgasc_has_breakthrough_strength = yes
+		}
+
+		localization_key = jgasc_cultivation_artifact_breakthrough_item_strength
+	}
+
+	text = {
+        fallback = yes
+		localization_key = jgasc_cultivation_artifact_desc_blank
+	}
+}

@@ -1,0 +1,19 @@
+﻿jg_fox_refine_essence_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_fox_refine_essence_decision_desc selection_tooltip = jg_fox_refine_essence_decision_tooltip confirm_text = jg_fox_refine_essence_decision_confirm
+ decision_group_type = major sort_order = 106 ai_check_interval = 0 ai_potential = { always = no }
+ is_shown = { is_adult = yes has_trait = huxian_blood is_cultivator = yes }
+ is_valid = { jg_fox_can_train = yes NOT = { has_character_flag = jg_fox_training_cooldown } }
+ effect = { add_character_flag = { flag = jg_fox_training_cooldown days = 730 } trigger_event = jg_fox.1000 }
+}
+jg_fox_seek_recognition_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_fox_seek_recognition_decision_desc selection_tooltip = jg_fox_seek_recognition_decision_tooltip confirm_text = jg_fox_seek_recognition_decision_confirm
+ decision_group_type = major sort_order = 107 ai_check_interval = 0 ai_potential = { always = no }
+ is_shown = { is_adult = yes has_trait = huxian_blood has_cultivation_sect_faith = yes NOT = { has_character_flag = jg_fox_recognized } }
+ is_valid = {
+  jg_fox_can_train = yes NOT = { has_character_flag = jg_fox_petition_cooldown }
+  exists = var:jg18_patron var:jg18_patron = { is_alive = yes is_adult = yes faith = root.faith has_trait = sect_leader }
+ }
+ effect = { jg_fox_request_recognition_effect = yes }
+}

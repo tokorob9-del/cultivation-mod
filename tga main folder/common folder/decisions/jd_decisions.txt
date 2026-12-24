@@ -1,0 +1,334 @@
+﻿jd_seek_local_opportunity = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+
+	desc = jd_seek_local_opportunity_desc
+	selection_tooltip = jd_seek_local_opportunity_tooltip
+	confirm_text = jd_seek_local_opportunity_confirm
+	cooldown = { days = 365 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		random_list = {
+			10 = { trigger_event = { id = jianghu_dynasty.0100 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0101 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0102 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0103 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0104 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0105 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0106 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0107 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0108 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0109 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0110 } }
+			10 = { trigger_event = { id = jianghu_dynasty.0111 } }
+		}
+	}
+}
+
+jd_visit_tea_house = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+
+	desc = jd_visit_tea_house_desc
+	selection_tooltip = jd_visit_tea_house_tooltip
+	confirm_text = jd_visit_tea_house_confirm
+	cooldown = { days = 365 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		trigger_event = { id = jianghu_dynasty.0400 }
+	}
+}
+
+jd_seek_market_rumors = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+
+	desc = jd_seek_market_rumors_desc
+	selection_tooltip = jd_seek_market_rumors_tooltip
+	confirm_text = jd_seek_market_rumors_confirm
+	cooldown = { days = 270 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		trigger_event = { id = jianghu_dynasty.0401 }
+	}
+}
+
+jd_consult_old_strategist = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+
+	desc = jd_consult_old_strategist_desc
+	selection_tooltip = jd_consult_old_strategist_tooltip
+	confirm_text = jd_consult_old_strategist_confirm
+	cooldown = { days = 540 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		trigger_event = { id = jianghu_dynasty.0402 }
+	}
+}
+
+jd_train_under_retired_officer = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+
+	desc = jd_train_under_retired_officer_desc
+	selection_tooltip = jd_train_under_retired_officer_tooltip
+	confirm_text = jd_train_under_retired_officer_confirm
+	cooldown = { days = 540 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		trigger_event = { id = jianghu_dynasty.0403 }
+	}
+}
+
+jd_meditate_before_duel = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+
+	desc = jd_meditate_before_duel_desc
+	selection_tooltip = jd_meditate_before_duel_tooltip
+	confirm_text = jd_meditate_before_duel_confirm
+	cooldown = { days = 270 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		trigger_event = { id = jianghu_dynasty.0405 }
+	}
+}
+
+jd_make_public_amends = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+
+	desc = jd_make_public_amends_desc
+	selection_tooltip = jd_make_public_amends_tooltip
+	confirm_text = jd_make_public_amends_confirm
+	cooldown = { days = 720 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+		OR = {
+			has_character_modifier = jd_local_reputation_negative
+			has_character_modifier = jd_criminal_suspicion
+		}
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = jd_make_public_amends_toast
+			left_icon = root
+			jd_repair_bad_reputation_effect = yes
+			add_character_modifier = {
+				modifier = jd_public_amends_made
+				years = 2
+			}
+			add_prestige = miniscule_prestige_loss
+			add_stress = minor_stress_gain
+		}
+	}
+}
+
+jd_perform_temple_service = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+
+	desc = jd_perform_temple_service_desc
+	selection_tooltip = jd_perform_temple_service_tooltip
+	confirm_text = jd_perform_temple_service_confirm
+	cooldown = { days = 540 }
+
+	is_shown = {
+		age >= 6
+		is_ai = no
+	}
+
+	is_valid = {
+		age >= 6
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = jd_perform_temple_service_toast
+			left_icon = root
+			jd_repair_bad_reputation_effect = yes
+			add_character_modifier = {
+				modifier = jd_temple_service_reparation
+				years = 2
+			}
+			add_character_modifier = {
+				modifier = jd_temple_respect
+				years = 2
+			}
+			add_stress = minor_stress_loss
+		}
+	}
+}
+
+jd_help_commoners_without_reward = {
+	ai_check_interval = 0
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+
+	desc = jd_help_commoners_without_reward_desc
+	selection_tooltip = jd_help_commoners_without_reward_tooltip
+	confirm_text = jd_help_commoners_without_reward_confirm
+	cooldown = { days = 540 }
+
+	is_shown = {
+		is_adult = yes
+		is_ai = no
+	}
+
+	is_valid = {
+		is_adult = yes
+		is_ai = no
+	
+ jg18_available = yes NOT = { has_character_flag = jg18_flavor_cooldown }
+}
+
+	effect = {
+ add_character_flag = { flag = jg18_flavor_cooldown days = 90 }
+
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = jd_help_commoners_without_reward_toast
+			left_icon = root
+			jd_repair_bad_reputation_effect = yes
+			add_character_modifier = {
+				modifier = jd_commoner_aid_reparation
+				years = 2
+			}
+			add_character_modifier = {
+				modifier = jd_commoner_respect
+				years = 2
+			}
+			add_prestige = miniscule_prestige_gain
+			add_stress = minor_stress_gain
+		}
+	}
+}

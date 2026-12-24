@@ -1,0 +1,10 @@
+jg_so_sect_council = {
+ ai_check_interval = 0
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_so_sect_council_desc selection_tooltip = jg_so_sect_council_tooltip confirm_text = jg_so_sect_council_confirm
+ cooldown = { days = 730 }
+ is_shown = { is_ai = no jg18_member = yes has_trait = sect_leader }
+ is_valid = { jg18_available = yes is_adult = yes OR = { jg_so_valid_teaching = yes jg_so_valid_alchemy = yes jg_so_valid_warden = yes } }
+ effect = { trigger_event = jg_so.1000 }
+ ai_potential = { always = no } ai_will_do = { base = 0 }
+}

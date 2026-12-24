@@ -1,0 +1,9 @@
+﻿jg_gathering_convene = {
+ picture = { reference = "gfx/interface/illustrations/decisions/visit_sect_decision.dds" }
+ desc = jg_gathering_convene_desc selection_tooltip = jg_gathering_convene_tooltip confirm_text = jg_gathering_convene_confirm
+ cooldown = { years = 5 } ai_check_interval = 12
+ is_shown = { is_adult = yes jg18_confederation_leader = yes jg18_leader_candidate = yes }
+ is_valid = { jg18_available = yes gold >= 40 NOT = { has_character_flag = jg_gathering_pending } NOT = { has_character_flag = jg_gathering_reserved } }
+ ai_potential = { jg18_confederation_leader = yes } ai_will_do = { base = 5 }
+ effect = { add_gold = -40 jg_gathering_invite_effect = yes }
+}
