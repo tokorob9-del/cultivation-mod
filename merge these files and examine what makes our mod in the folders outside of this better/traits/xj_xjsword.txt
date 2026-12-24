@@ -1,0 +1,27 @@
+﻿xuanjian_sword_dao = {
+ category = lifestyle icon = "xuanjian_sword_dao.dds" random_creation_weight = 0 shown_in_ruler_designer = no
+ name = { first_valid = { triggered_desc = { trigger = { exists = this has_trait_xp = { trait = xuanjian_sword_dao value >= 90 } } desc = trait_xj_sword_yi } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = xuanjian_sword_dao value >= 60 } } desc = trait_xj_sword_yuan } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = xuanjian_sword_dao value >= 25 } } desc = trait_xj_sword_qi } desc = trait_xuanjian_sword_dao } }
+ desc = { first_valid = { triggered_desc = { trigger = { exists = this has_trait_xp = { trait = xuanjian_sword_dao value >= 90 } } desc = trait_xj_sword_yi_desc } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = xuanjian_sword_dao value >= 60 } } desc = trait_xj_sword_yuan_desc } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = xuanjian_sword_dao value >= 25 } } desc = trait_xj_sword_qi_desc } desc = trait_xuanjian_sword_dao_desc } }
+ prowess = 1
+ track = {
+   25 = { prowess = 2 knight_effectiveness_mult = 0.02 }
+   60 = { prowess = 4 knight_effectiveness_mult = 0.03 }
+   90 = { prowess = 7 knight_effectiveness_mult = 0.04 }
+ }
+}
+
+sword_prodigy = {
+ category = lifestyle icon = "sword_prodigy.dds" random_creation_weight = 0 shown_in_ruler_designer = yes
+  ruler_designer_cost = 70
+  desc = { first_valid = { triggered_desc = { trigger = { NOT = { exists = this } } desc = xjh_founder_sword_prodigy } desc = trait_sword_prodigy_character_desc } }
+}
+
+sword_style_artifact = {
+ category = lifestyle icon = "sword_style_artifact.dds" random_creation_weight = 0 shown_in_ruler_designer = no
+ opposites = { sword_style_spell }
+}
+
+sword_style_spell = {
+ category = lifestyle icon = "sword_style_spell.dds" random_creation_weight = 0 shown_in_ruler_designer = no
+ opposites = { sword_style_artifact }
+}

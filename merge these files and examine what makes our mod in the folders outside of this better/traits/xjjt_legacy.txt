@@ -1,0 +1,34 @@
+﻿xj_citang_shishen = {
+ category = fame
+ shown_in_ruler_designer = no
+ random_creation_weight = 0
+ icon = "xj_qingshi.dds"
+ 
+}
+xj_zhibei_zhenjun = {
+ category = fame
+ shown_in_ruler_designer = no
+ random_creation_weight = 0
+ icon = "xj_r22.dds"
+ dynasty_opinion = 8
+}
+xj_zhibei_faxiang = {
+ category = fame
+ shown_in_ruler_designer = no
+ random_creation_weight = 0
+ icon = "xjmt_zhi_5.dds"
+ same_faith_opinion = 8 monthly_piety = 0.6 disables_combat_leadership = yes can_have_children = no
+ flag = xjmt_ordained
+ flag = xjmt_stage_4
+ flag = xjmt_form
+ flag = xjmt_legacy
+ learning = 2 prowess_no_portrait = 270 no_prowess_loss_from_age = yes
+ immortal = yes flag = is_immortal flag = xj_cultivated_body
+}
+xjjt_ghost = {
+ category = fame
+ shown_in_ruler_designer = no
+ random_creation_weight = 0
+ icon = "xj_path_shadow.dds"
+ prowess = 3 intrigue = 3 ai_compassion = -5 same_faith_opinion = -5 health = 0.7
+}

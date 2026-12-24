@@ -1,0 +1,15 @@
+﻿poi_battles_historical = { build_province_list = { } on_visit = { } }
+poi_grand_city = {
+ build_province_list = {
+  province:88 = { add_to_list = provinces }
+  province:154 = { add_to_list = provinces }
+  province:301 = { add_to_list = provinces }
+  province:36 = { add_to_list = provinces }
+  province:268 = { add_to_list = provinces }
+  province:385 = { add_to_list = provinces }
+  province:313 = { add_to_list = provinces }
+  province:223 = { add_to_list = provinces }
+  province:217 = { add_to_list = provinces }
+ }
+ on_visit = { if = { limit = { is_landed = yes highest_held_title_tier >= tier_county } xj_init = yes trigger_event = { id = xjlake.0070 } } }
+}

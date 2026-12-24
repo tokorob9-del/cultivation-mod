@@ -1,0 +1,51 @@
+﻿xjq_quick = {
+  category = fame
+  icon = xjq_quick.dds
+  shown_in_ruler_designer = yes
+  ruler_designer_cost = 50
+  random_creation_weight = 0
+  desc = { first_valid = { triggered_desc = { trigger = { NOT = { exists = this } } desc = xjh_founder_xjq_quick } desc = trait_xjq_quick_character_desc } }
+}
+
+xjq_insight = {
+  category = fame
+  icon = xjq_insight.dds
+  shown_in_ruler_designer = yes
+  ruler_designer_cost = 40
+  random_creation_weight = 0
+  xj_dao_lifestyle_xp_gain_mult = 0.10
+  desc = { first_valid = { triggered_desc = { trigger = { NOT = { exists = this } } desc = xjh_founder_xjq_insight } desc = trait_xjq_insight_character_desc } }
+}
+
+xjq_body = {
+  category = fame
+  icon = xjq_body.dds
+  shown_in_ruler_designer = yes
+  ruler_designer_cost = 100
+  random_creation_weight = 0
+  desc = { first_valid = { triggered_desc = { trigger = { NOT = { exists = this } } desc = xjh_founder_xjq_body } desc = trait_xjq_body_character_desc } }
+}
+
+xjq_blood = {
+  category = fame
+  icon = xjq_blood.dds
+  shown_in_ruler_designer = yes
+  ruler_designer_cost = 100
+  random_creation_weight = 0
+  desc = { first_valid = { triggered_desc = { trigger = { NOT = { exists = this } } desc = xjh_founder_xjq_blood } triggered_desc = { trigger = { exists = this is_from_ruler_designer = yes } desc = xjh_founder_blood_live } desc = trait_xjq_blood_character_desc } }
+}
+
+xjq_red = {
+  category = fame
+  icon = xjq_red.dds
+  shown_in_ruler_designer = no
+  random_creation_weight = 0
+}
+
+# 只在本尊生前授予，原有姓名、道号、青史和移盏问闰各自独立。
+xjq_baoshu = {
+ category = fame
+ icon = xjq_baoshu.dds
+ shown_in_ruler_designer = no
+ random_creation_weight = 0
+}

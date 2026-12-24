@@ -1,0 +1,22 @@
+﻿# 【推演补写】第399章明经求缘，第1137章证毕归空。只记经义，不并行发放修士道行。
+xjgs_sutra = {
+ category = lifestyle icon = "xj_b1.dds"
+ shown_in_ruler_designer = no random_creation_weight = 0
+ track = {
+  20 = { learning = 1 }
+  60 = { learning = 2 }
+  90 = { learning = 3 }
+ }
+}
+xjgs_body = {
+ category = fame icon = "xjmt_old_5.dds"
+ shown_in_ruler_designer = no random_creation_weight = 0
+ same_faith_opinion = 8 monthly_piety = 0.6
+ disables_combat_leadership = yes can_have_children = no
+ flag = xjmt_ordained
+ flag = xjmt_stage_4
+ flag = xjmt_form
+ flag = xjmt_legacy
+ learning = 2 prowess_no_portrait = 270 no_prowess_loss_from_age = yes
+ immortal = yes flag = is_immortal flag = xj_cultivated_body
+}
