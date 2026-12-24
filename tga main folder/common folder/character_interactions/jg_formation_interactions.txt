@@ -1,0 +1,23 @@
+﻿jg_formation_train_companion = {
+ category = interaction_category_friendly
+ common_interaction = yes
+ desc = jg_formation_train_companion_desc
+ cooldown = { years = 2 }
+ auto_accept = yes
+ is_shown = {
+  scope:actor = { jg18_member = yes is_cultivator = yes }
+  scope:recipient = { jg18_member = yes is_cultivator = yes faith = scope:actor.faith }
+  NOT = { scope:actor = scope:recipient }
+ }
+ is_valid_showing_failures_only = {
+  scope:actor = { jg18_available = yes is_adult = yes }
+  scope:recipient = { jg18_available = yes is_adult = yes }
+ }
+ on_accept = {
+  scope:recipient = {
+   set_variable = { name = jg_formation_partner value = scope:actor }
+   trigger_event = jg_formation.1010
+  }
+ }
+ ai_potential = { always = no }
+}

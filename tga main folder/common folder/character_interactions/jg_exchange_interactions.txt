@@ -1,0 +1,22 @@
+﻿jg_exchange_invite = {
+ category = interaction_category_friendly common_interaction = yes
+ desc = jg_exchange_invite_desc cooldown = { years = 2 } auto_accept = yes
+ is_shown = {
+  scope:actor = { jg18_member = yes is_cultivator = yes }
+  scope:recipient = { jg18_member = yes is_cultivator = yes }
+  NOT = { scope:actor = scope:recipient }
+ }
+ is_valid_showing_failures_only = {
+  scope:actor = { is_adult = yes jg18_available = yes NOT = { has_character_flag = jg_exchange_pending } }
+  scope:recipient = { is_adult = yes jg18_available = yes NOT = { has_character_flag = jg_exchange_pending } }
+ }
+ on_accept = {
+  scope:actor = { add_character_flag = { flag = jg_exchange_pending days = 90 } set_variable = { name = jg_exchange_partner value = scope:recipient } }
+  scope:recipient = {
+   add_character_flag = { flag = jg_exchange_pending days = 90 }
+   set_variable = { name = jg_exchange_partner value = scope:actor }
+   trigger_event = jg_exchange.1000
+  }
+ }
+ ai_potential = { always = no }
+}

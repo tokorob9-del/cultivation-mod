@@ -1,0 +1,14 @@
+﻿jg_transmission_teach = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 105 desc = jg_transmission_teach_desc cooldown = { years = 2 } auto_accept = yes
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg18_member = yes has_character_flag = jg_transmission_known exists = var:jg_transmission_form } scope:recipient = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg18_valid_master = yes var:jg18_master = scope:actor faith = scope:actor.faith NOT = { has_character_flag = jg_transmission_known } } }
+ is_valid_showing_failures_only = { scope:recipient = { NOT = { has_character_flag = jg_transmission_pending } } scope:actor = { OR = { NOT = { var:jg_transmission_form = 2 } faith = { has_doctrine_parameter = jg_identity_transmission_secret } } OR = { NOT = { has_character_flag = jg_transmission_bound } AND = { exists = var:jg_transmission_school faith = var:jg_transmission_school } } } }
+ on_accept = { scope:recipient = { set_variable = { name = jg_transmission_mentor value = scope:actor } add_character_flag = { flag = jg_transmission_pending days = 180 } trigger_event = jg_transmission.1000 } }
+ ai_potential = { always = no }
+}
+jg_transmission_release = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 105 desc = jg_transmission_release_desc cooldown = { years = 2 } auto_accept = yes
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jg18_available = yes is_adult = yes has_character_flag = jg_transmission_bound exists = var:jg_transmission_source exists = var:jg_transmission_school OR = { var:jg_transmission_source = scope:recipient AND = { var:jg_transmission_source = { is_alive = no } var:jg_transmission_school = { exists = var:jg18_alliance_head var:jg18_alliance_head = scope:recipient } scope:recipient = { jg18_leader_candidate = yes faith = scope:actor.var:jg_transmission_school } } } } scope:recipient = { jg18_available = yes is_adult = yes } }
+ is_valid_showing_failures_only = { scope:recipient = { NOT = { has_character_flag = jg_transmission_release_pending } } }
+ on_accept = { scope:recipient = { set_variable = { name = jg_transmission_release_pupil value = scope:actor } add_character_flag = { flag = jg_transmission_release_pending days = 90 } trigger_event = jg_transmission.2000 } }
+ ai_potential = { always = no }
+}

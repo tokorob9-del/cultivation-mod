@@ -1,0 +1,178 @@
+# ========================================================
+# CULTIVATION MENTORSHIP & INHERITANCE INTERACTIONS
+# ========================================================
+
+# 1. Проверить и Пробудить Меридианы (для детей от 6 лет и подопечных)
+jgasc_awaken_child_meridians_interaction = {
+	category = interaction_category_diplomacy
+	icon = jgasc_breakthrough_herb
+
+	desc = jgasc_awaken_child_meridians_interaction_desc
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			jgasc_is_cultivator = yes
+		}
+		scope:recipient = {
+			NOT = { this = scope:actor }
+			NOT = { jgasc_has_meridians = yes }
+			NOT = { jgasc_is_cultivator = yes }
+			is_alive = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			age >= 6
+			NOT = { is_incapable = yes }
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			trigger_event = {
+				id = jgasc_cultivation_mentor_event.001
+				days = 0
+			}
+		}
+	}
+
+	auto_accept = yes
+}
+
+# 2. Посвятить в технику Секты (Начать Культивацию)
+jgasc_initiate_cultivation_interaction = {
+	category = interaction_category_diplomacy
+	icon = cultivation_qi_gathering
+
+	desc = jgasc_initiate_cultivation_interaction_desc
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			jgasc_is_cultivator = yes
+		}
+		scope:recipient = {
+			NOT = { this = scope:actor }
+			jgasc_has_meridians = yes
+			NOT = { jgasc_is_cultivator = yes }
+			is_alive = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			age >= 10
+			NOT = { is_incapable = yes }
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			trigger_event = {
+				id = jgasc_cultivation_mentor_event.002
+				days = 0
+			}
+		}
+	}
+
+	auto_accept = yes
+}
+
+# 3. Попросить наставника о руководстве при прорыве
+jgasc_request_mentor_breakthrough_guidance_interaction = {
+	category = interaction_category_diplomacy
+	icon = jgasc_breakthrough_herb
+
+	desc = jgasc_request_mentor_breakthrough_guidance_interaction_desc
+
+	is_shown = {
+		scope:actor = {
+			jgasc_is_cultivator = yes
+			NOT = { jgasc_is_immortal_ascension_cultivator = yes }
+		}
+		scope:recipient = {
+			jgasc_is_cultivator = yes
+			NOT = { this = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			jgasc_breakthrough_threshold = yes
+			NOT = { has_character_modifier = jgasc_mentor_breakthrough_guidance }
+		}
+		scope:recipient = {
+			OR = {
+				# Наставник выше по рангу
+				AND = {
+					scope:actor = { jgasc_is_qi_gathering_cultivator = yes }
+					scope:recipient = { jgasc_is_foundation_plus = yes }
+				}
+				AND = {
+					scope:actor = { jgasc_is_foundation_establishment_cultivator = yes }
+					scope:recipient = { jgasc_is_core_plus = yes }
+				}
+				AND = {
+					scope:actor = { jgasc_is_core_formation_cultivator = yes }
+					scope:recipient = { jgasc_is_nascent_plus = yes }
+				}
+				AND = {
+					scope:actor = { jgasc_is_nascent_soul_cultivator = yes }
+					scope:recipient = { jgasc_is_spirit_plus = yes }
+				}
+				AND = {
+					scope:actor = { jgasc_is_spirit_severing_cultivator = yes }
+					scope:recipient = { jgasc_is_dao_plus = yes }
+				}
+				AND = {
+					scope:actor = { jgasc_is_dao_seeking_cultivator = yes }
+					scope:recipient = { jgasc_is_immortal_ascension_cultivator = yes }
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 50
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		modifier = {
+			add = 50
+			scope:recipient = { is_close_or_extended_family_of = scope:actor }
+		}
+		modifier = {
+			add = 30
+			scope:recipient = { is_spouse_of = scope:actor }
+		}
+		modifier = {
+			add = -1000
+			scope:recipient = { has_relation_rival = scope:actor }
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			add_character_modifier = {
+				modifier = jgasc_mentor_breakthrough_guidance
+				years = 2
+			}
+			send_interface_toast = {
+				title = jgasc_mentor_guidance_granted_toast_t
+				left_icon = scope:recipient
+			}
+		}
+		scope:recipient = {
+			add_prestige = 50
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+	}
+}

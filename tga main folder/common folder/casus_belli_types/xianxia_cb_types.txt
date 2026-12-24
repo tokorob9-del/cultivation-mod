@@ -1,0 +1,2041 @@
+﻿xianxia_seize_spirit_vein_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = JG_SPIRIT_VEIN_WAR_NAME
+    war_name_base = JG_SPIRIT_VEIN_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            jg_spirit_vein_ruler = yes
+            is_cultivator = yes
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            jg_spirit_vein_ruler = yes
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        OR = {
+            scope:attacker = {
+                OR = {
+                    NOT = {
+                        jg_spirit_vein_ruler = yes
+                    }
+                    is_cultivator = no
+                }
+            }
+            scope:defender = {
+                NOT = {
+                    jg_spirit_vein_ruler = yes
+                }
+            }
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        desc = jg_spirit_war_victory_desc
+    }
+    on_white_peace_desc = {
+        desc = jg_spirit_war_white_peace_desc
+    }
+    on_defeat_desc = {
+        desc = jg_spirit_war_defeat_desc
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 250
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:attacker = {
+            jg_spirit_clear_repayment_effect = yes
+            jg_spirit_gain_reward_effect = yes
+            add_prestige = 180
+        }
+        scope:defender = {
+            jg_spirit_lose_effect = yes
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+        add_truce_attacker_victory_effect = yes
+    }
+    on_defeat = {
+        scope:attacker = {
+            jg_spirit_lose_effect = yes
+            jg_war_record_victim_effect = {
+                ENEMY = scope:defender
+            }
+            add_prestige = -120
+        }
+        scope:defender = {
+            jg_spirit_gain_reward_effect = yes
+        }
+        add_truce_attacker_defeat_effect = yes
+    }
+    on_white_peace = {
+        add_truce_white_peace_effect = yes
+    }
+    cb_name = JG_SPIRIT_VEIN_CB_NAME
+    cb_name_no_target = JG_SPIRIT_VEIN_CB_NAME
+    target_titles = none
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+        scope:attacker = {
+            jg_spirit_vein_ruler = yes
+            is_cultivator = yes
+        }
+        scope:defender = {
+            jg_spirit_vein_ruler = yes
+        }
+    }
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+    full_occupation_by_attacker_gives_victory = yes
+    full_occupation_by_defender_gives_victory = yes
+    ticking_war_score_targets_entire_realm = yes
+}
+xianxia_destroy_sect_foundation_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = XIANXIA_DESTROY_SECT_FOUNDATION_WAR_NAME
+    war_name_base = XIANXIA_DESTROY_SECT_FOUNDATION_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            is_landed = yes
+            is_cultivator = yes
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+            has_cultivation_sect_faith = yes
+        }
+        exists = scope:attacker
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        scope:defender = {
+            is_landed = no
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_destroy_sect_foundation_victory_desc_attacker
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_destroy_sect_foundation_victory_desc_defender
+            }
+            desc = xianxia_destroy_sect_foundation_victory_desc
+        }
+    }
+    on_white_peace_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_destroy_sect_foundation_white_peace_desc_defender
+            }
+            desc = xianxia_destroy_sect_foundation_white_peace_desc
+        }
+    }
+    on_defeat_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_destroy_sect_foundation_defeat_desc_attacker
+            }
+            desc = xianxia_destroy_sect_foundation_defeat_desc
+        }
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 1800
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:defender = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:defender.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:defender.primary_title
+            }
+            scope:attacker = {
+                destroy_title = scope:defender.primary_title
+            }
+        }
+        scope:defender = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:attacker = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+            accolade_attacker_war_end_glory_gain_med_effect = yes
+            add_prestige = high_prestige_value
+        }
+        add_truce_attacker_victory_effect = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    on_defeat = {
+        scope:attacker = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:attacker.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:attacker.primary_title
+            }
+            scope:defender = {
+                destroy_title = scope:attacker.primary_title
+            }
+        }
+        scope:attacker = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:defender = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            add_prestige = -800
+        }
+        add_truce_attacker_defeat_effect = yes
+        scope:attacker = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:defender
+            }
+        }
+    }
+    on_white_peace = {
+        scope:attacker = {
+            add_prestige = -300
+        }
+        add_truce_white_peace_effect = yes
+    }
+    check_defender_inheritance_validity = no
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+    transfer_behavior = transfer
+    interface_priority = 115
+    attacker_wargoal_percentage = 0.85
+    max_attacker_score_from_battles = 130
+    max_defender_score_from_battles = 70
+    max_attacker_score_from_occupation = 200
+    max_defender_score_from_occupation = 160
+    max_ai_diplo_distance_to_title = 650
+    cb_name = XIANXIA_DESTROY_SECT_FOUNDATION_WAR_NAME_BASE
+    cb_name_no_target = XIANXIA_DESTROY_SECT_FOUNDATION_WAR_NAME_BASE
+    target_titles = none
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    jg_war_serious_grievance = yes
+                }
+            }
+            add = 30
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+}
+xianxia_purge_demonic_sect_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = XIANXIA_PURGE_DEMONIC_SECT_WAR_NAME
+    war_name_base = XIANXIA_PURGE_DEMONIC_SECT_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            is_landed = yes
+            faith = {
+                OR = {
+                    has_doctrine_parameter = orthodox_cultivation
+                    has_doctrine_parameter = unorthodox_cultivation
+                }
+            }
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+            faith = {
+                has_doctrine_parameter = demonic_cultivation
+            }
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        scope:defender = {
+            is_landed = no
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_demonic_sect_victory_desc_attacker
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_demonic_sect_victory_desc_defender
+            }
+            desc = xianxia_purge_demonic_sect_victory_desc
+        }
+    }
+    on_white_peace_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_demonic_sect_white_peace_desc_defender
+            }
+            desc = xianxia_purge_demonic_sect_white_peace_desc
+        }
+    }
+    on_defeat_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_demonic_sect_defeat_desc_attacker
+            }
+            desc = xianxia_purge_demonic_sect_defeat_desc
+        }
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 1800
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:defender = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:defender.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:defender.primary_title
+            }
+            scope:attacker = {
+                destroy_title = scope:defender.primary_title
+            }
+        }
+        scope:defender = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:attacker = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+            accolade_attacker_war_end_glory_gain_med_effect = yes
+            add_prestige = high_prestige_value
+        }
+        add_truce_attacker_victory_effect = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    on_defeat = {
+        scope:attacker = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:attacker.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:attacker.primary_title
+            }
+            scope:defender = {
+                destroy_title = scope:attacker.primary_title
+            }
+        }
+        scope:attacker = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:defender = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            add_prestige = -800
+        }
+        add_truce_attacker_defeat_effect = yes
+        scope:attacker = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:defender
+            }
+        }
+    }
+    on_white_peace = {
+        scope:attacker = {
+            add_prestige = -300
+        }
+        add_truce_white_peace_effect = yes
+    }
+    check_defender_inheritance_validity = no
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+    transfer_behavior = transfer
+    interface_priority = 115
+    attacker_wargoal_percentage = 0.85
+    max_attacker_score_from_battles = 130
+    max_defender_score_from_battles = 70
+    max_attacker_score_from_occupation = 200
+    max_defender_score_from_occupation = 160
+    max_ai_diplo_distance_to_title = 650
+    cb_name = XIANXIA_PURGE_DEMONIC_SECT_WAR_NAME_BASE
+    cb_name_no_target = XIANXIA_PURGE_DEMONIC_SECT_WAR_NAME_BASE
+    target_titles = none
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+    }
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    jg_war_serious_grievance = yes
+                }
+            }
+            add = 30
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+}
+xianxia_purge_vagrant_sect_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = XIANXIA_PURGE_VAGRANT_SECT_WAR_NAME
+    war_name_base = XIANXIA_PURGE_VAGRANT_SECT_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            is_landed = yes
+            faith = {
+                OR = {
+                    has_doctrine_parameter = orthodox_cultivation
+                    has_doctrine_parameter = unorthodox_cultivation
+                }
+            }
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+            faith = {
+                has_doctrine_parameter = vagrant_cultivation
+            }
+        }
+        exists = scope:attacker
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        scope:defender = {
+            is_landed = no
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_vagrant_sect_victory_desc_attacker
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_vagrant_sect_victory_desc_defender
+            }
+            desc = xianxia_purge_vagrant_sect_victory_desc
+        }
+    }
+    on_white_peace_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_vagrant_sect_white_peace_desc_defender
+            }
+            desc = xianxia_purge_vagrant_sect_white_peace_desc
+        }
+    }
+    on_defeat_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_vagrant_sect_defeat_desc_attacker
+            }
+            desc = xianxia_purge_vagrant_sect_defeat_desc
+        }
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 1800
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:defender = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:defender.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:defender.primary_title
+            }
+            scope:attacker = {
+                destroy_title = scope:defender.primary_title
+            }
+        }
+        scope:defender = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:attacker = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+            accolade_attacker_war_end_glory_gain_med_effect = yes
+            add_prestige = high_prestige_value
+        }
+        add_truce_attacker_victory_effect = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    on_defeat = {
+        scope:attacker = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:attacker.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:attacker.primary_title
+            }
+            scope:defender = {
+                destroy_title = scope:attacker.primary_title
+            }
+        }
+        scope:attacker = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:defender = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            add_prestige = -800
+        }
+        add_truce_attacker_defeat_effect = yes
+        scope:attacker = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:defender
+            }
+        }
+    }
+    on_white_peace = {
+        scope:attacker = {
+            add_prestige = -300
+        }
+        add_truce_white_peace_effect = yes
+    }
+    check_defender_inheritance_validity = no
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+    transfer_behavior = transfer
+    interface_priority = 114
+    attacker_wargoal_percentage = 0.85
+    max_attacker_score_from_battles = 130
+    max_defender_score_from_battles = 70
+    max_attacker_score_from_occupation = 200
+    max_defender_score_from_occupation = 160
+    max_ai_diplo_distance_to_title = 650
+    cb_name = XIANXIA_PURGE_VAGRANT_SECT_WAR_NAME_BASE
+    cb_name_no_target = XIANXIA_PURGE_VAGRANT_SECT_WAR_NAME_BASE
+    target_titles = none
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    jg_war_serious_grievance = yes
+                }
+            }
+            add = 30
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+}
+xianxia_purge_unorthodox_sect_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = XIANXIA_PURGE_UNORTHODOX_SECT_WAR_NAME
+    war_name_base = XIANXIA_PURGE_UNORTHODOX_SECT_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            is_landed = yes
+            faith = {
+                has_doctrine_parameter = orthodox_cultivation
+            }
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+            faith = {
+                has_doctrine_parameter = unorthodox_cultivation
+            }
+        }
+        exists = scope:attacker
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        scope:defender = {
+            is_landed = no
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_unorthodox_sect_victory_desc_attacker
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_unorthodox_sect_victory_desc_defender
+            }
+            desc = xianxia_purge_unorthodox_sect_victory_desc
+        }
+    }
+    on_white_peace_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_unorthodox_sect_white_peace_desc_defender
+            }
+            desc = xianxia_purge_unorthodox_sect_white_peace_desc
+        }
+    }
+    on_defeat_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_unorthodox_sect_defeat_desc_attacker
+            }
+            desc = xianxia_purge_unorthodox_sect_defeat_desc
+        }
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 1800
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:defender = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:defender.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:defender.primary_title
+            }
+            scope:attacker = {
+                destroy_title = scope:defender.primary_title
+            }
+        }
+        scope:defender = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:attacker = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+            accolade_attacker_war_end_glory_gain_med_effect = yes
+            add_prestige = high_prestige_value
+        }
+        add_truce_attacker_victory_effect = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    on_defeat = {
+        scope:attacker = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:attacker.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:attacker.primary_title
+            }
+            scope:defender = {
+                destroy_title = scope:attacker.primary_title
+            }
+        }
+        scope:attacker = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:defender = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            add_prestige = -800
+        }
+        add_truce_attacker_defeat_effect = yes
+        scope:attacker = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:defender
+            }
+        }
+    }
+    on_white_peace = {
+        scope:attacker = {
+            add_prestige = -300
+        }
+        add_truce_white_peace_effect = yes
+    }
+    check_defender_inheritance_validity = no
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+    transfer_behavior = transfer
+    interface_priority = 113
+    attacker_wargoal_percentage = 0.85
+    max_attacker_score_from_battles = 130
+    max_defender_score_from_battles = 70
+    max_attacker_score_from_occupation = 200
+    max_defender_score_from_occupation = 160
+    max_ai_diplo_distance_to_title = 650
+    cb_name = XIANXIA_PURGE_UNORTHODOX_SECT_WAR_NAME_BASE
+    cb_name_no_target = XIANXIA_PURGE_UNORTHODOX_SECT_WAR_NAME_BASE
+    target_titles = none
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    jg_war_serious_grievance = yes
+                }
+            }
+            add = 30
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+}
+xianxia_purge_orthodox_sect_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = XIANXIA_PURGE_ORTHODOX_SECT_WAR_NAME
+    war_name_base = XIANXIA_PURGE_ORTHODOX_SECT_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            is_landed = yes
+            faith = {
+                OR = {
+                    has_doctrine_parameter = demonic_cultivation
+                    has_doctrine_parameter = vagrant_cultivation
+                    has_doctrine_parameter = unorthodox_cultivation
+                }
+            }
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+            faith = {
+                has_doctrine_parameter = orthodox_cultivation
+            }
+        }
+        exists = scope:attacker
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        scope:defender = {
+            is_landed = no
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_orthodox_sect_victory_desc_attacker
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_orthodox_sect_victory_desc_defender
+            }
+            desc = xianxia_purge_orthodox_sect_victory_desc
+        }
+    }
+    on_white_peace_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_orthodox_sect_white_peace_desc_defender
+            }
+            desc = xianxia_purge_orthodox_sect_white_peace_desc
+        }
+    }
+    on_defeat_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_purge_orthodox_sect_defeat_desc_attacker
+            }
+            desc = xianxia_purge_orthodox_sect_defeat_desc
+        }
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 1800
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:defender = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:defender.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:defender.primary_title
+            }
+            scope:attacker = {
+                destroy_title = scope:defender.primary_title
+            }
+        }
+        scope:defender = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:attacker = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+            accolade_attacker_war_end_glory_gain_med_effect = yes
+            add_prestige = high_prestige_value
+        }
+        add_truce_attacker_victory_effect = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    on_defeat = {
+        scope:attacker = {
+            add_character_modifier = {
+                modifier = sect_succession_crisis
+                days = 3650
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -15
+            }
+        }
+        scope:attacker.capital_county = {
+            add_county_modifier = {
+                modifier = corrupted_spirit_vein
+                days = 7300
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:attacker.primary_title
+            }
+            scope:defender = {
+                destroy_title = scope:attacker.primary_title
+            }
+        }
+        scope:attacker = {
+            every_held_title = {
+                limit = {
+                    tier >= tier_kingdom
+                }
+                scope:defender = {
+                    destroy_title = prev
+                }
+            }
+        }
+        scope:attacker = {
+            add_prestige = -800
+        }
+        add_truce_attacker_defeat_effect = yes
+        scope:attacker = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:defender
+            }
+        }
+    }
+    on_white_peace = {
+        scope:attacker = {
+            add_prestige = -300
+        }
+        add_truce_white_peace_effect = yes
+    }
+    check_defender_inheritance_validity = no
+    on_primary_attacker_death = inherit
+    on_primary_defender_death = inherit
+    attacker_allies_inherit = yes
+    defender_allies_inherit = yes
+    transfer_behavior = transfer
+    interface_priority = 112
+    attacker_wargoal_percentage = 0.85
+    max_attacker_score_from_battles = 130
+    max_defender_score_from_battles = 70
+    max_attacker_score_from_occupation = 200
+    max_defender_score_from_occupation = 160
+    max_ai_diplo_distance_to_title = 650
+    cb_name = XIANXIA_PURGE_ORTHODOX_SECT_WAR_NAME_BASE
+    cb_name_no_target = XIANXIA_PURGE_ORTHODOX_SECT_WAR_NAME_BASE
+    target_titles = none
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    jg_war_serious_grievance = yes
+                }
+            }
+            add = 30
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+}
+xianxia_capture_sacred_mountain_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = JG_SACRED_TRIBUTE_WAR_NAME
+    war_name_base = JG_SACRED_TRIBUTE_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            is_landed = yes
+            has_cultivation_sect_faith = yes
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+            has_cultivation_sect_faith = yes
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        scope:defender = {
+            is_landed = no
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        desc = jg_sacred_tribute_victory_desc
+    }
+    on_white_peace_desc = {
+        desc = jg_sacred_tribute_white_peace_desc
+    }
+    on_defeat_desc = {
+        desc = jg_sacred_tribute_defeat_desc
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 250
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:attacker.capital_county = {
+            add_county_modifier = {
+                modifier = sacred_mountain_consecrated
+                days = 3650
+            }
+            add_county_modifier = {
+                modifier = spirit_vein_secured
+                days = 1825
+            }
+        }
+        scope:attacker = {
+            add_prestige = 250
+        }
+        add_truce_attacker_victory_effect = yes
+        scope:defender = {
+            add_character_modifier = {
+                modifier = sect_resource_obligations
+                years = 5
+            }
+        }
+    }
+    on_defeat = {
+        scope:attacker = {
+            add_prestige = -120
+        }
+        add_truce_attacker_defeat_effect = yes
+    }
+    on_white_peace = {
+        add_truce_white_peace_effect = yes
+    }
+    cb_name = JG_SACRED_TRIBUTE_CB_NAME
+    cb_name_no_target = JG_SACRED_TRIBUTE_CB_NAME
+    target_titles = none
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+    }
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+}
+xianxia_avenge_sect_insult_cb = {
+    group = personal
+    icon = rv_revenge
+    war_name = XIANXIA_AVENGE_SECT_INSULT_WAR_NAME
+    war_name_base = XIANXIA_AVENGE_SECT_INSULT_WAR_NAME_BASE
+    cb_name_no_target = XIANXIA_AVENGE_SECT_INSULT_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            is_landed = yes
+            has_cultivation_sect_faith = yes
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+        }
+        exists = scope:attacker
+        scope:attacker = {
+            jg_war_serious_grievance = yes
+        }
+    }
+    target_top_liege_if_outside_realm = no
+    should_invalidate = {
+        OR = {
+            scope:attacker = {
+                is_landed = no
+            }
+            scope:defender = {
+                is_landed = no
+            }
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = {
+                value = 2000
+                desc = CB_BASE_COST
+            }
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_avenge_sect_insult_victory_desc_attacker
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_avenge_sect_insult_victory_desc_defender
+            }
+            desc = xianxia_avenge_sect_insult_victory_desc
+        }
+    }
+    on_white_peace_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_avenge_sect_insult_white_peace_desc_defender
+            }
+            desc = xianxia_avenge_sect_insult_white_peace_desc
+        }
+    }
+    on_defeat_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = xianxia_avenge_sect_insult_defeat_desc_attacker
+            }
+            desc = xianxia_avenge_sect_insult_defeat_desc
+        }
+    }
+    on_victory = {
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+            add_prestige = 180
+        }
+        scope:defender = {
+            add_character_modifier = {
+                modifier = sect_forced_abdication_shame
+                days = 1825
+            }
+            change_variable = {
+                name = sect_authority_score
+                add = -6
+            }
+        }
+        add_truce_attacker_victory_effect = yes
+    }
+    on_white_peace = {
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+        }
+        add_truce_white_peace_effect = yes
+    }
+    on_defeat = {
+        scope:attacker = {
+            show_pow_release_message_effect = yes
+            add_prestige = -100
+        }
+        add_truce_attacker_defeat_effect = yes
+    }
+    on_primary_attacker_death = invalidate
+    on_primary_defender_death = invalidate
+    transfer_behavior = invalidate
+    attacker_allies_inherit = no
+    defender_allies_inherit = no
+    interface_priority = 1001
+    should_show_war_goal_subview = no
+    ticking_war_score_targets_entire_realm = yes
+    attacker_ticking_warscore = 0
+    defender_ticking_warscore = 0.1
+    attacker_wargoal_percentage = 0.75
+    defender_wargoal_percentage = 1
+    max_attacker_score_from_battles = 150
+    max_defender_score_from_battles = 150
+    max_attacker_score_from_occupation = 150
+    max_defender_score_from_occupation = 150
+    full_occupation_by_defender_gives_victory = yes
+    full_occupation_by_attacker_gives_victory = yes
+    attacker_capital_gives_war_score = yes
+    defender_capital_gives_war_score = yes
+    imprisonment_by_attacker_give_war_score = yes
+    imprisonment_by_defender_give_war_score = yes
+    attacker_score_from_occupation_scale = 150
+    attacker_score_from_battles_scale = 150
+    defender_score_from_battles_scale = 150
+    landless_attacker_needs_armies = yes
+    ai = yes
+    ai_score = {
+        value = 10
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = wrathful
+                        has_trait = vengeful
+                    }
+                }
+            }
+            add = 35
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+    cb_name = XIANXIA_AVENGE_SECT_INSULT_WAR_NAME_BASE
+    target_titles = none
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+        scope:attacker = {
+            is_landed = yes
+            has_cultivation_sect_faith = yes
+            jg_war_serious_grievance = yes
+        }
+        scope:defender = {
+            is_landed = yes
+        }
+    }
+}
+xianxia_force_recruit_talented_meridians_cb = {
+    icon = de_jure_cb
+    group = personal
+    war_name = JG_CAPTURE_SECT_DISCIPLE_WAR_NAME
+    war_name_base = JG_CAPTURE_SECT_DISCIPLE_WAR_NAME_BASE
+    allowed_for_character = {
+        scope:attacker = {
+            jg_capture_disciple_attacker = yes
+        }
+    }
+    allowed_against_character = {
+        scope:defender = {
+            is_landed = yes
+            any_courtier = {
+                jg_capture_disciple_target = yes
+            }
+        }
+    }
+    ai_only_against_neighbors = yes
+    should_invalidate = {
+        OR = {
+            scope:attacker = {
+                NOT = {
+                    jg_capture_disciple_attacker = yes
+                }
+            }
+            scope:defender = {
+                OR = {
+                    is_landed = no
+                    NOT = {
+                        any_courtier = {
+                            jg_capture_disciple_target = yes
+                        }
+                    }
+                }
+            }
+        }
+    }
+    on_invalidated_desc = xianxia_cb_invalidated_desc
+    on_victory_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = jg_capture_disciple_victory_desc_attacker
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = jg_capture_disciple_victory_desc_defender
+            }
+            desc = jg_capture_disciple_victory_desc
+        }
+    }
+    on_white_peace_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:defender = {
+                        is_local_player = yes
+                    }
+                }
+                desc = jg_capture_disciple_white_peace_desc_defender
+            }
+            desc = jg_capture_disciple_white_peace_desc
+        }
+    }
+    on_defeat_desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:attacker = {
+                        is_local_player = yes
+                    }
+                }
+                desc = jg_capture_disciple_defeat_desc_attacker
+            }
+            desc = jg_capture_disciple_defeat_desc
+        }
+    }
+    cost = {
+        prestige = {
+            value = 0
+            add = 600
+            multiply = common_cb_prestige_cost_multiplier
+        }
+    }
+    on_victory = {
+        scope:defender = {
+            random_courtier = {
+                limit = {
+                    jg_capture_disciple_target = yes
+                }
+                save_scope_as = force_recruit_meridian_target
+            }
+        }
+        if = {
+            limit = {
+                exists = scope:force_recruit_meridian_target
+                scope:attacker = {
+                    jg_capture_disciple_attacker = yes
+                }
+                scope:force_recruit_meridian_target = {
+                    jg_capture_disciple_target = yes
+                }
+            }
+            scope:attacker = {
+                imprison = {
+                    target = scope:force_recruit_meridian_target
+                }
+                add_prestige = 200
+            }
+            scope:force_recruit_meridian_target = {
+                add_opinion = {
+                    target = scope:attacker
+                    modifier = imprisoned_me
+                    years = 20
+                }
+            }
+        }
+        add_truce_attacker_victory_effect = yes
+    }
+    on_defeat = {
+        scope:attacker = {
+            add_prestige = -100
+        }
+        add_truce_attacker_defeat_effect = yes
+    }
+    on_white_peace = {
+        add_truce_white_peace_effect = yes
+    }
+    target_titles = none
+    cb_name = JG_CAPTURE_SECT_DISCIPLE_CB_NAME
+    cb_name_no_target = JG_CAPTURE_SECT_DISCIPLE_CB_NAME
+    valid_to_start = {
+        NOT = {
+            scope:attacker = scope:defender
+        }
+        scope:attacker = {
+            jg_capture_disciple_attacker = yes
+        }
+        scope:defender = {
+            is_landed = yes
+            any_courtier = {
+                jg_capture_disciple_target = yes
+            }
+        }
+        NOT = {
+            scope:attacker = scope:defender
+        }
+    }
+    on_declaration = {
+        on_declared_war = yes
+        scope:defender = {
+            jg_war_record_victim_effect = {
+                ENEMY = scope:attacker
+            }
+        }
+    }
+    ai_score = {
+        value = 0
+        if = {
+            limit = {
+                scope:attacker = {
+                    OR = {
+                        has_trait = ambitious
+                        has_trait = greedy
+                        has_trait = callous
+                        has_trait = sadistic
+                        has_trait = deceitful
+                    }
+                }
+            }
+            add = 75
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = craven
+                }
+            }
+            multiply = 0.2
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    has_trait = content
+                }
+            }
+            multiply = 0.5
+        }
+        if = {
+            limit = {
+                scope:attacker = {
+                    opinion = {
+                        target = scope:defender
+                        value > 40
+                    }
+                }
+            }
+            multiply = 0
+        }
+    }
+    ticking_war_score_targets_entire_realm = yes
+    attacker_wargoal_percentage = 0.8
+    full_occupation_by_attacker_gives_victory = yes
+    full_occupation_by_defender_gives_victory = yes
+}

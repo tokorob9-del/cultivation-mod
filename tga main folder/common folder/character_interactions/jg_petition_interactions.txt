@@ -1,0 +1,35 @@
+﻿jg_petition_relief = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 105 desc = jg_petition_relief_desc
+ cooldown = { years = 2 } auto_accept = yes
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jg18_available = yes is_adult = yes jg18_member = yes is_cultivator = yes has_trait = sect_leader } scope:recipient = { jg18_available = yes jg18_leader_candidate = yes jg18_confederation_leader = yes faith = scope:actor.faith } }
+ is_valid_showing_failures_only = { scope:actor = { NOT = { has_character_flag = jg_petition_branch_cooldown } NOT = { has_character_flag = jg_petition_training_pending } } scope:recipient = { NOT = { has_character_flag = jg_petition_head_pending } } }
+ on_accept = {
+  scope:actor = { add_character_flag = { flag = jg_petition_branch_cooldown days = 730 } }
+  scope:recipient = { set_variable = { name = jg_petition_requester value = scope:actor } add_character_flag = { flag = jg_petition_head_pending days = 90 } trigger_event = jg_petition.1000 }
+ }
+ ai_potential = { always = no }
+}
+
+jg_petition_mediate = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 105 desc = jg_petition_mediate_desc
+ cooldown = { years = 2 } auto_accept = yes
+ is_shown = {
+  NOT = { scope:actor = scope:recipient }
+  scope:actor = { jg18_available = yes is_adult = yes jg18_member = yes is_cultivator = yes has_trait = sect_leader NOT = { jg18_confederation_leader = yes } faith = { exists = var:jg18_alliance_head } }
+  scope:recipient = { jg18_available = yes is_adult = yes jg18_member = yes is_cultivator = yes has_trait = sect_leader faith = scope:actor.faith NOT = { jg18_confederation_leader = yes } }
+ }
+ is_valid_showing_failures_only = {
+  scope:actor = { NOT = { has_character_flag = jg_petition_branch_cooldown } NOT = { has_character_flag = jg_petition_mediation_pending } }
+  scope:recipient = { NOT = { has_character_flag = jg_petition_mediation_pending } }
+  scope:actor.faith = { var:jg18_alliance_head = { jg18_available = yes jg18_leader_candidate = yes jg18_confederation_leader = yes faith = scope:actor.faith NOT = { has_character_flag = jg_petition_head_pending } } }
+ }
+ on_accept = {
+  scope:actor = { add_character_flag = { flag = jg_petition_branch_cooldown days = 730 } add_character_flag = { flag = jg_petition_mediation_pending days = 150 } }
+  scope:recipient = { add_character_flag = { flag = jg_petition_mediation_pending days = 150 } }
+  scope:actor.faith = { var:jg18_alliance_head = {
+   set_variable = { name = jg_petition_requester value = scope:actor } set_variable = { name = jg_petition_other value = scope:recipient }
+   add_character_flag = { flag = jg_petition_head_pending days = 90 } trigger_event = jg_petition.1100
+  } }
+ }
+ ai_potential = { always = no }
+}

@@ -1,0 +1,9 @@
+jgsm_repair_artifact = {
+ category = interaction_category_friendly common_interaction = no auto_accept = yes icon = artisan_inspiration desc = jgsm_repair_artifact_desc
+ target_type = artifact target_filter = actor_artifacts show_all_targets = no
+ can_be_picked_artifact = { scope:target = { artifact_owner = scope:actor is_equipped = no NOT = { has_variable = jg_egg_record } NOT = { has_variable = jg_beast_young_record } NOT = { has_variable = jg_beast_mature_record } NOT = { has_variable = jgsm_maintenance_cooldown } } }
+ is_shown = { scope:actor = { is_ai = no jgsm_member = yes } scope:recipient = { this = scope:actor.var:jg18_patron } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes gold >= 10 jgsm_anchor_current = yes var:jgsm_anchor = { var:jgsm_materials >= 5 var:jgsm_forge_level >= 1 } } scope:target = { artifact_owner = scope:actor is_equipped = no NOT = { has_variable = jgsm_maintenance_cooldown } } }
+ on_accept = { scope:actor = { add_gold = -10 var:jgsm_anchor = { change_variable = { name = jgsm_materials subtract = 5 } } } scope:target = { add_durability = 25 set_variable = { name = jgsm_maintenance_cooldown value = 1 days = 365 } } }
+ ai_potential = { always = no }
+}

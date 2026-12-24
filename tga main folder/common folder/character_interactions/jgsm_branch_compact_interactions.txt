@@ -1,0 +1,11 @@
+jgsm_seek_branch_compact = {
+ category = interaction_category_friendly common_interaction = yes auto_accept = yes interface_priority = 96 desc = jgsm_seek_branch_compact_desc
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jgsm_valid_head = yes } scope:recipient = { jgsm_valid_head = yes faith = scope:actor.faith } }
+ is_valid_showing_failures_only = {
+  scope:actor = { jg18_available = yes is_adult = yes NOT = { exists = var:jgsm_senior } NOT = { has_character_flag = jgsm_compact_offer_pending } }
+  scope:recipient = { jg18_available = yes is_adult = yes NOT = { exists = var:jgsm_senior } jg18_realm_rank >= scope:actor.jg18_realm_rank }
+ }
+ on_accept = { scope:actor = { add_character_flag = { flag = jgsm_compact_offer_pending days = 90 } } scope:recipient = { set_variable = { name = jgsm_compact_petitioner value = scope:actor } trigger_event = jgsm_compact.1000 } }
+ ai_frequency = 60 ai_targets = { ai_recipients = neighboring_rulers ai_recipients = scripted_relations max = 8 }
+ ai_potential = { is_ai = yes jgsm_valid_head = yes NOT = { exists = var:jgsm_senior } } ai_will_do = { base = 5 }
+}

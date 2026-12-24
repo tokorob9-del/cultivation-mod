@@ -1,0 +1,8 @@
+jg_sponsor_outer_disciple = {
+ category = interaction_category_friendly common_interaction = yes auto_accept = yes interface_priority = 95 desc = jg_sponsor_outer_disciple_desc
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { is_adult = yes is_cultivator = yes has_trait = sect_leader jg18_member = yes } scope:recipient = { age >= 6 has_trait = sect_disciple NOT = { is_cultivator = yes } } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes gold >= 30 jg_so_valid_teaching = yes } OR = { scope:actor = { is_ai = no } scope:recipient = { is_ai = yes } } scope:recipient = { jg18_available = yes age >= 6 has_trait = sect_disciple jg18_member = yes NOT = { is_cultivator = yes } has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg18_valid_patron = yes var:jg18_patron = scope:actor faith = scope:actor.faith NOT = { has_character_flag = jg_initiation_pending } NOT = { has_character_flag = jg_initiation_recent } } }
+ on_accept = { scope:actor = { add_gold = -30 } scope:recipient = { set_variable = { name = jg_initiation_patron value = scope:actor } add_character_flag = { flag = jg_initiation_pending days = 180 } add_character_flag = { flag = jg_initiation_recent days = 730 } trigger_event = { id = jg_initiation.1000 days = 90 } } }
+ ai_frequency = 120 ai_targets = { ai_recipients = courtiers ai_recipients = family max = 12 }
+ ai_potential = { is_ai = yes is_adult = yes has_trait = sect_leader is_cultivator = yes gold >= 120 } ai_will_do = { base = 10 }
+}

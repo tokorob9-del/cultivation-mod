@@ -1,0 +1,337 @@
+﻿jgasc_dual_cultivation_interaction = {
+	category = interaction_category_diplomacy
+	icon = jgasc_dual_cultivation_interaction
+
+	desc = jgasc_dual_cultivation_interaction_desc
+
+	is_shown = {
+		scope:actor = {
+			jgasc_is_cultivator = yes
+		}
+		scope:recipient = {
+			jgasc_is_cultivator = yes
+			NOT = { this = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_adult = yes
+			NOT = { has_character_modifier = jgasc_active_dual_cultivation_modifier }
+		}
+		scope:recipient = {
+			is_adult = yes
+			NOT = { has_character_modifier = jgasc_active_dual_cultivation_modifier }
+		}
+		custom_description = {
+			text = jgasc_DUAL_CULTIVATION_MUST_BE_OPPOSITE_GENDER
+			OR = {
+				AND = {
+					scope:actor = { is_female = yes }
+					scope:recipient = { is_female = no }
+				}
+				AND = {
+					scope:actor = { is_female = no }
+					scope:recipient = { is_female = yes }
+				}
+			}
+		}
+	}
+
+	cooldown = { years = 3 }
+
+	ai_accept = {
+		base = 0
+
+		# Demonic vs Righteous strict refusal
+		modifier = {
+			add = -1000
+			desc = jgasc_DUAL_CULTIVATION_RIGHTEOUS_REFUSES_DEMONIC
+			scope:recipient = { jgasc_is_demonic_cultivator = no }
+			scope:actor = { jgasc_is_demonic_cultivator = yes }
+		}
+
+		# General Opinion modifier (+1 acceptance per 2 opinion)
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = jgasc_DUAL_CULTIVATION_OPINION_REASON
+		}
+
+		# Spouses and Lovers
+		modifier = {
+			add = 50
+			desc = jgasc_DUAL_CULTIVATION_SPOUSE_REASON
+			scope:recipient = { is_spouse_of = scope:actor }
+		}
+		modifier = {
+			add = 40
+			desc = jgasc_DUAL_CULTIVATION_LOVER_REASON
+			scope:recipient = { has_relation_lover = scope:actor }
+		}
+
+		# Rivals & Enemies
+		modifier = {
+			add = -1000
+			desc = jgasc_DUAL_CULTIVATION_RIVAL_REASON
+			scope:recipient = { has_relation_rival = scope:actor }
+		}
+
+		# Proposer's Meridian Talent (Recipient evaluates Proposer's talent)
+		modifier = {
+			add = -50
+			desc = jgasc_DUAL_CULTIVATION_POOR_MERIDIANS
+			scope:actor = { has_trait = poor_meridians NOT = { is_spouse_of = scope:recipient } }
+		}
+		modifier = {
+			add = 5
+			desc = jgasc_DUAL_CULTIVATION_NORMAL_MERIDIANS
+			scope:actor = { has_trait = normal_meridians }
+		}
+		modifier = {
+			add = 15
+			desc = jgasc_DUAL_CULTIVATION_GOOD_MERIDIANS
+			scope:actor = { has_trait = good_meridians }
+		}
+		modifier = {
+			add = 25
+			desc = jgasc_DUAL_CULTIVATION_EXCELLENT_MERIDIANS
+			scope:actor = { has_trait = excellent_meridians }
+		}
+		modifier = {
+			add = 40
+			desc = jgasc_DUAL_CULTIVATION_HEAVENLY_MERIDIANS
+			scope:actor = { has_trait = heavenly_meridians }
+		}
+
+		# Proposer's Cultivation Realm (Recipient evaluates Proposer's power)
+		modifier = {
+			add = 50
+			desc = jgasc_DUAL_CULTIVATION_IMMORTAL_REALM
+			scope:actor = { jgasc_is_immortal_ascension_cultivator = yes }
+		}
+		modifier = {
+			add = 40
+			desc = jgasc_DUAL_CULTIVATION_DAO_REALM
+			scope:actor = { jgasc_is_dao_seeking_cultivator = yes }
+		}
+		modifier = {
+			add = 30
+			desc = jgasc_DUAL_CULTIVATION_SPIRIT_REALM
+			scope:actor = { jgasc_is_spirit_severing_cultivator = yes }
+		}
+		modifier = {
+			add = 25
+			desc = jgasc_DUAL_CULTIVATION_NASCENT_REALM
+			scope:actor = { jgasc_is_nascent_soul_cultivator = yes }
+		}
+		modifier = {
+			add = 20
+			desc = jgasc_DUAL_CULTIVATION_CORE_REALM
+			scope:actor = { jgasc_is_core_formation_cultivator = yes }
+		}
+		modifier = {
+			add = 15
+			desc = jgasc_DUAL_CULTIVATION_FOUNDATION_REALM
+			scope:actor = { jgasc_is_foundation_establishment_cultivator = yes }
+		}
+		modifier = {
+			add = 10
+			desc = jgasc_DUAL_CULTIVATION_QI_REALM
+			scope:actor = { jgasc_is_qi_gathering_cultivator = yes }
+		}
+
+		# Yin-Yang Constitution Synergy
+		modifier = {
+			add = 50
+			desc = jgasc_DUAL_CULTIVATION_YIN_YANG_SYNERGY
+			OR = {
+				AND = {
+					scope:actor = { jg_batch11_has_yang_blood = yes }
+					scope:recipient = { jg_batch11_has_yin_blood = yes }
+				}
+				AND = {
+					scope:actor = { jg_batch11_has_yin_blood = yes }
+					scope:recipient = { jg_batch11_has_yang_blood = yes }
+				}
+			}
+		}
+
+		# Personality Traits
+		modifier = {
+			add = 25
+			desc = jgasc_DUAL_CULTIVATION_LUSTFUL
+			scope:recipient = { has_trait = lustful }
+		}
+		modifier = {
+			add = -50
+			desc = jgasc_DUAL_CULTIVATION_CHASTE
+			scope:recipient = { has_trait = chaste }
+		}
+		modifier = {
+			add = -30
+			desc = jgasc_DUAL_CULTIVATION_PARANOID
+			scope:recipient = { has_trait = paranoid }
+		}
+		modifier = {
+			add = 15
+			desc = jgasc_DUAL_CULTIVATION_TRUSTING
+			scope:recipient = { has_trait = trusting }
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			set_variable = {
+				name = dual_cultivation_partner
+				value = scope:recipient
+			}
+			add_character_modifier = {
+				modifier = jgasc_active_dual_cultivation_modifier
+				years = 3
+			}
+		}
+		scope:recipient = {
+			set_variable = {
+				name = dual_cultivation_partner
+				value = scope:actor
+			}
+			add_character_modifier = {
+				modifier = jgasc_active_dual_cultivation_modifier
+				years = 3
+			}
+		}
+		scope:actor = {
+			trigger_event = {
+				id = jgasc_cultivation_dual_event.001
+			}
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = spouses
+		ai_recipients = courtiers
+		ai_recipients = vassals
+		ai_recipients = realm_characters
+	}
+
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+
+	ai_frequency = 12
+
+	ai_will_do = {
+		base = 0
+
+		# Righteous AI will NEVER target a Demonic cultivator
+		modifier = {
+			add = -1000
+			scope:actor = { jgasc_is_demonic_cultivator = no }
+			scope:recipient = { jgasc_is_demonic_cultivator = yes }
+		}
+
+		# Rivals & Enemies
+		modifier = {
+			add = -1000
+			scope:actor = { has_relation_rival = scope:recipient }
+		}
+
+		# Relationship & Opinion towards recipient
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.4
+		}
+		modifier = {
+			add = 40
+			scope:actor = { is_spouse_of = scope:recipient }
+		}
+		modifier = {
+			add = 30
+			scope:actor = { has_relation_lover = scope:recipient }
+		}
+
+		# Preference for Stronger Cultivators (Recipient Realm)
+		modifier = {
+			add = 50
+			scope:recipient = { jgasc_is_immortal_ascension_cultivator = yes }
+		}
+		modifier = {
+			add = 40
+			scope:recipient = { jgasc_is_dao_seeking_cultivator = yes }
+		}
+		modifier = {
+			add = 30
+			scope:recipient = { jgasc_is_spirit_severing_cultivator = yes }
+		}
+		modifier = {
+			add = 25
+			scope:recipient = { jgasc_is_nascent_soul_cultivator = yes }
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { jgasc_is_core_formation_cultivator = yes }
+		}
+		modifier = {
+			add = 15
+			scope:recipient = { jgasc_is_foundation_establishment_cultivator = yes }
+		}
+		modifier = {
+			add = 10
+			scope:recipient = { jgasc_is_qi_gathering_cultivator = yes }
+		}
+
+		# Preference for High Talent (Recipient Meridians)
+		modifier = {
+			add = 30
+			scope:recipient = { has_trait = heavenly_meridians }
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { has_trait = excellent_meridians }
+		}
+		modifier = {
+			add = 10
+			scope:recipient = { has_trait = good_meridians }
+		}
+		modifier = {
+			add = 5
+			scope:recipient = { has_trait = normal_meridians }
+		}
+		modifier = {
+			add = -15
+			scope:recipient = { has_trait = poor_meridians NOT = { is_spouse_of = scope:actor } }
+		}
+
+		# Yin-Yang Constitution Synergy
+		modifier = {
+			add = 40
+			OR = {
+				AND = {
+					scope:actor = { jg_batch11_has_yang_blood = yes }
+					scope:recipient = { jg_batch11_has_yin_blood = yes }
+				}
+				AND = {
+					scope:actor = { jg_batch11_has_yin_blood = yes }
+					scope:recipient = { jg_batch11_has_yang_blood = yes }
+				}
+			}
+		}
+
+		# Personality Traits of AI Actor
+		modifier = {
+			add = 20
+			scope:actor = { has_trait = lustful }
+		}
+		modifier = {
+			add = 20
+			scope:actor = { has_trait = ambitious }
+		}
+		modifier = {
+			add = -40
+			scope:actor = { has_trait = chaste }
+		}
+	}
+}

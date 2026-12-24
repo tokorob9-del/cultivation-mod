@@ -1,0 +1,11 @@
+jg_office_instruct_branch_disciple = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 95 auto_accept = yes
+ desc = jg_office_instruct_branch_disciple_desc
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jg18_available = yes is_adult = yes is_cultivator = yes jg18_member = yes jg18_valid_patron = yes var:jg18_patron = { jg_so_valid_teaching = yes var:jg_so_teaching = scope:actor } } scope:recipient = { age >= 6 jg18_member = yes has_trait = sect_disciple faith = scope:actor.faith jg18_valid_patron = yes var:jg18_patron = scope:actor.var:jg18_patron } }
+ is_valid_showing_failures_only = { OR = { scope:actor = { is_ai = no } scope:recipient = { is_ai = yes } } scope:recipient = { jg17_can_train = yes NOT = { has_character_flag = jg_less_recent_lesson } } }
+ on_accept = { scope:actor = { set_variable = { name = jg_office_student value = scope:recipient } trigger_event = jg_office.1000 } }
+ ai_frequency = 60
+ ai_targets = { ai_recipients = realm_characters ai_recipients = courtiers ai_recipients = scripted_relations ai_recipients = family max = 12 }
+ ai_potential = { is_ai = yes is_adult = yes is_cultivator = yes jg18_member = yes jg18_valid_patron = yes var:jg18_patron = { jg_so_valid_teaching = yes var:jg_so_teaching = prev } }
+ ai_will_do = { base = 10 }
+}

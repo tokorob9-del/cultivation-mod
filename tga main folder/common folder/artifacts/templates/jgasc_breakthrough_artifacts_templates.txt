@@ -1,0 +1,17 @@
+jgasc_breakthrough_item_template = {
+	can_equip = {
+		# TODO: when we have proper 'Quest' items, make them unequipable
+		always = yes
+	}
+
+	can_benefit = {
+	}
+
+	fallback = {
+
+	}
+	ai_score = {
+		value = 100
+	}
+	unique = yes
+}

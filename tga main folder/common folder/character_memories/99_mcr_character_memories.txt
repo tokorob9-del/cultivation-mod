@@ -1,0 +1,86 @@
+mcr_successful_revenge = {
+	categories = { positive war relationships }
+	icon = "death_neutral.dds"
+
+	description = {
+		random_valid = {
+			desc = mcr_successful_revenge_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = mcr_successful_revenge_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = mcr_successful_revenge_desc_third_perspective
+		}
+	}
+
+	participants = { target_revenged target_killer }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+mcr_successful_revenge_unknown = {
+	categories = { positive war relationships }
+	icon = "death_neutral.dds"
+
+	description = {
+		random_valid = {
+			desc = mcr_successful_revenge_unknown_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = mcr_successful_revenge_unknown_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = mcr_successful_revenge_unknown_desc_third_perspective
+		}
+	}
+
+	participants = { target_killer }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+mcr_failed_rescue = {
+	categories = { negative war death relationships family }
+	icon = "death_negative.dds"
+
+	description = {
+		random_valid = {
+			desc = mcr_failed_rescue_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = mcr_failed_rescue_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = mcr_failed_rescue_desc_third_perspective
+		}
+	}
+
+	participants = { rescue_target_dead rescue_target_jailor }
+
+	duration = {
+		years = memory_default_duration
+	}
+}

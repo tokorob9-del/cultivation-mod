@@ -1,0 +1,16 @@
+﻿jg_obligation_call_disciple = {
+ category = interaction_category_friendly
+ common_interaction = yes
+ interface_priority = 100
+ desc = jg_obligation_call_disciple_desc
+ cooldown = { years = 2 }
+ auto_accept = yes
+ is_shown = {
+  NOT = { scope:actor = scope:recipient }
+  scope:actor = { is_adult = yes jg18_available = yes jg18_member = yes is_cultivator = yes }
+  scope:recipient = { is_adult = yes jg18_available = yes jg18_valid_master = yes var:jg18_master = scope:actor }
+ }
+ is_valid_showing_failures_only = { scope:recipient = { NOT = { has_character_flag = jg_obligation_service_pending } NOT = { has_character_flag = jg_obligation_service_cooldown } } }
+ on_accept = { scope:recipient = { set_variable = { name = jg_obligation_requester value = scope:actor } add_character_flag = { flag = jg_obligation_service_pending days = 120 } add_character_flag = { flag = jg_obligation_service_cooldown days = 730 } trigger_event = jg_obligation.1000 } }
+ ai_potential = { always = no }
+}

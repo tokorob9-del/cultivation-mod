@@ -1,0 +1,91 @@
+﻿jg18_seek_master = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_seek_master_desc
+ cooldown = { days = 730 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { age >= 6 } scope:recipient = { is_adult = yes is_cultivator = yes OR = { var:jg18_rank > scope:actor.var:jg18_rank AND = { var:jg18_rank = scope:actor.var:jg18_rank learning > scope:actor.learning } } } }
+ on_accept = { scope:actor = { set_variable = { name = jg18_master value = scope:recipient } if = { limit = { NOT = { has_trait = sect_leader } scope:recipient = { jg18_valid_patron = yes } } set_variable = { name = jg18_patron value = scope:recipient.var:jg18_patron } } jg18_training_reward = yes } scope:recipient = { add_opinion = { target = scope:actor modifier = jg18_teaching_opinion years = 5 } } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_spar = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_spar_desc
+ cooldown = { days = 180 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { is_adult = yes NOT = { has_character_flag = jg18_training_cooldown } } scope:recipient = { is_adult = yes } }
+ on_accept = { scope:actor = { add_character_flag = { flag = jg18_training_cooldown days = 180 } jg18_training_reward = yes add_opinion = { target = scope:recipient modifier = jg18_teaching_opinion years = 2 } } scope:recipient = { jg18_training_reward = yes } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_hospitality_interaction = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_hospitality_interaction_desc
+ cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { var:jg18_standing >= 0 } scope:recipient = { is_adult = yes } }
+ on_accept = { scope:actor = { add_character_modifier = { modifier = jg18_hospitality days = 180 } add_opinion = { target = scope:recipient modifier = jg18_hospitality_opinion years = 3 } } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_appoint_elder = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_appoint_elder_desc
+ cooldown = { days = 730 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { has_trait = sect_leader is_adult = yes } scope:recipient = { is_adult = yes var:jg18_rank >= 4 exists = var:jg18_patron var:jg18_patron = scope:actor NOT = { has_trait = sect_leader } } }
+ on_accept = { scope:recipient = { remove_trait = sect_disciple add_trait = sect_elder jg18_gain_standing = { AMOUNT = 10 } } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_recognize_successor = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_recognize_successor_desc
+ cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { has_trait = sect_leader } scope:recipient = { is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:actor } }
+ on_accept = { scope:actor = { if = { limit = { exists = var:jg18_successor } var:jg18_successor = { remove_trait = sect_lineage_heir } } set_variable = { name = jg18_successor value = scope:recipient } } scope:recipient = { add_trait = sect_lineage_heir } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_grant_resources = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_grant_resources_desc
+ cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { has_trait = sect_leader gold >= 25 } scope:recipient = { exists = var:jg18_patron var:jg18_patron = scope:actor } }
+ on_accept = { scope:actor = { add_gold = -25 } scope:recipient = { add_character_modifier = { modifier = jg18_resource_grant days = 365 } jg18_gain_standing = { AMOUNT = 5 } } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_discipline_member = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_discipline_member_desc
+ cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { has_trait = sect_leader } scope:recipient = { exists = var:jg18_patron var:jg18_patron = scope:actor var:jg18_standing < 0 } }
+ on_accept = { scope:recipient = { add_character_modifier = { modifier = jg18_disciplined days = 365 } add_opinion = { target = scope:actor modifier = jg18_betrayal_opinion years = 3 } } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_expel_member = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_expel_member_desc
+ cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { has_trait = sect_leader } scope:recipient = { is_adult = yes exists = var:jg18_patron var:jg18_patron = scope:actor var:jg18_standing <= -20 } }
+ on_accept = { scope:recipient = { remove_variable = jg18_patron remove_variable = jg18_master remove_trait = sect_disciple remove_trait = sect_elder add_character_flag = { flag = jg18_voluntary_wanderer days = 3650 } add_opinion = { target = scope:actor modifier = jg18_betrayal_opinion years = 10 } } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+
+jg18_admit_member = { category = interaction_category_friendly common_interaction = yes interface_priority = 110 desc = jg18_admit_member_desc
+ cooldown = { days = 180 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { jg18_available = yes } scope:actor = { has_trait = sect_leader is_adult = yes } scope:recipient = { NOT = { has_trait = sect_leader } NOT = { jg18_valid_patron = yes } } }
+ on_accept = { scope:recipient = { remove_character_flag = jg18_voluntary_wanderer set_variable = { name = jg18_patron value = scope:actor } add_trait = sect_disciple jg_rules_admission_standing_effect = yes } }
+ ai_potential = { always = no } ai_will_do = { base = 5 }
+}
+jg18_offer_guard = { category = interaction_category_friendly common_interaction = yes desc = jg18_offer_guard_desc cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes NOT = { has_character_flag = jg18_duty_cooldown } } scope:recipient = { jg18_available = yes has_trait = sect_leader } }
+ on_accept = { scope:actor = { add_character_flag = { flag = jg18_duty_cooldown days = 180 } jg18_duty_success = yes } scope:recipient = { add_opinion = { target = scope:actor modifier = jg18_service_opinion years = 3 } } }
+ ai_potential = { always = no }
+}
+
+jg18_seek_command = { category = interaction_category_friendly common_interaction = yes desc = jg18_seek_command_desc cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes NOT = { has_character_flag = jg18_duty_cooldown } } scope:recipient = { jg18_available = yes OR = { has_trait = sect_leader has_trait = sect_elder has_trait = sect_outer_hall_elder } martial > scope:actor.martial } }
+ on_accept = { scope:actor = { add_character_flag = { flag = jg18_duty_cooldown days = 180 } add_character_modifier = { modifier = jd_commander_attention days = 365 } jg18_gain_standing = { AMOUNT = 3 } } scope:recipient = { add_opinion = { target = scope:actor modifier = jg18_service_opinion years = 3 } } }
+ ai_potential = { always = no }
+}
+
+jg18_protect_travelers = { category = interaction_category_friendly common_interaction = yes desc = jg18_protect_travelers_desc cooldown = { days = 365 } auto_accept = yes
+ is_shown = { scope:actor = { jg18_member = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes NOT = { has_character_flag = jg18_duty_cooldown } } scope:recipient = { jg18_available = yes is_adult = yes } }
+ on_accept = { scope:actor = { add_character_flag = { flag = jg18_duty_cooldown days = 180 } jd_gain_local_reputation_effect = yes add_character_modifier = { modifier = jd_merchant_trust days = 365 } jg18_gain_standing = { AMOUNT = 3 } } scope:recipient = { add_opinion = { target = scope:actor modifier = jg18_service_opinion years = 3 } } }
+ ai_potential = { always = no }
+}

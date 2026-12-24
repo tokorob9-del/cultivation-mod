@@ -1,0 +1,38 @@
+jg_so_appoint_teaching = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 80 auto_accept = yes
+ desc = jg_so_appoint_teaching_desc
+ is_shown = { scope:actor = { jg18_member = yes has_trait = sect_leader } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes OR = { is_ai = no NOT = { jg_so_valid_teaching = yes } } } scope:recipient = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:actor } }
+ on_accept = { scope:actor = { set_variable = { name = jg_so_teaching value = scope:recipient } } scope:recipient = { add_opinion = { target = scope:actor modifier = jg18_teaching_opinion years = 2 } } }
+ ai_frequency = 36
+ ai_target_quick_trigger = { adult = yes }
+ ai_targets = { ai_recipients = courtiers ai_recipients = vassals max = 15 }
+ ai_potential = { is_ai = yes is_adult = yes jg18_member = yes has_trait = sect_leader }
+ ai_will_do = { base = 10 modifier = { add = 10 scope:recipient = { learning >= 15 } } }
+}
+
+jg_so_appoint_alchemy = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 80 auto_accept = yes
+ desc = jg_so_appoint_alchemy_desc
+ is_shown = { scope:actor = { jg18_member = yes has_trait = sect_leader } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes OR = { is_ai = no NOT = { jg_so_valid_alchemy = yes } } } scope:recipient = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:actor } }
+ on_accept = { scope:actor = { set_variable = { name = jg_so_alchemy value = scope:recipient } } scope:recipient = { add_opinion = { target = scope:actor modifier = jg18_teaching_opinion years = 2 } } }
+ ai_frequency = 36
+ ai_target_quick_trigger = { adult = yes }
+ ai_targets = { ai_recipients = courtiers ai_recipients = vassals max = 15 }
+ ai_potential = { is_ai = yes is_adult = yes jg18_member = yes has_trait = sect_leader }
+ ai_will_do = { base = 10 modifier = { add = 10 scope:recipient = { learning >= 15 } } }
+}
+
+jg_so_appoint_warden = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 80 auto_accept = yes
+ desc = jg_so_appoint_warden_desc
+ is_shown = { scope:actor = { jg18_member = yes has_trait = sect_leader } scope:recipient = { jg18_member = yes faith = scope:actor.faith } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes OR = { is_ai = no NOT = { jg_so_valid_warden = yes } } } scope:recipient = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:actor } }
+ on_accept = { scope:actor = { set_variable = { name = jg_so_warden value = scope:recipient } } scope:recipient = { add_opinion = { target = scope:actor modifier = jg18_teaching_opinion years = 2 } } }
+ ai_frequency = 36
+ ai_target_quick_trigger = { adult = yes }
+ ai_targets = { ai_recipients = courtiers ai_recipients = vassals max = 15 }
+ ai_potential = { is_ai = yes is_adult = yes jg18_member = yes has_trait = sect_leader }
+ ai_will_do = { base = 10 modifier = { add = 10 scope:recipient = { martial >= 15 } } }
+}

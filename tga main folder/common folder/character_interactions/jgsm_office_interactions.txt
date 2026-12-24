@@ -1,0 +1,24 @@
+jgsm_appoint_formation = {
+ category = interaction_category_friendly common_interaction = yes auto_accept = yes interface_priority = 92 desc = jgsm_appoint_formation_desc
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jgsm_valid_head = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes NOT = { has_character_flag = jg_seclusion_pending } OR = { is_ai = no NOT = { jgsm_valid_formation = yes } } } scope:recipient = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:actor faith = scope:actor.faith } }
+ on_accept = { scope:actor = { set_variable = { name = jgsm_formation value = scope:recipient } } }
+ ai_frequency = 24 ai_targets = { ai_recipients = courtiers ai_recipients = family max = 12 }
+ ai_potential = { is_ai = yes jgsm_valid_head = yes } ai_will_do = { base = 20 }
+}
+jgsm_appoint_talismans = {
+ category = interaction_category_friendly common_interaction = yes auto_accept = yes interface_priority = 92 desc = jgsm_appoint_talismans_desc
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jgsm_valid_head = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes NOT = { has_character_flag = jg_seclusion_pending } OR = { is_ai = no NOT = { jgsm_valid_talismans = yes } } } scope:recipient = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:actor faith = scope:actor.faith } }
+ on_accept = { scope:actor = { set_variable = { name = jgsm_talisman_master value = scope:recipient } } }
+ ai_frequency = 24 ai_targets = { ai_recipients = courtiers ai_recipients = family max = 12 }
+ ai_potential = { is_ai = yes jgsm_valid_head = yes } ai_will_do = { base = 20 }
+}
+jgsm_appoint_deputy = {
+ category = interaction_category_friendly common_interaction = yes auto_accept = yes interface_priority = 92 desc = jgsm_appoint_deputy_desc
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jgsm_valid_head = yes } scope:recipient = { jg18_member = yes faith = scope:actor.faith } }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes is_adult = yes NOT = { has_character_flag = jg_seclusion_pending } OR = { is_ai = no OR = { NOT = { exists = var:jgsm_deputy } var:jgsm_deputy = { is_alive = no } } } } scope:recipient = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:actor faith = scope:actor.faith } }
+ on_accept = { scope:actor = { set_variable = { name = jgsm_deputy value = scope:recipient } } }
+ ai_frequency = 24 ai_targets = { ai_recipients = courtiers ai_recipients = family max = 12 }
+ ai_potential = { is_ai = yes jgsm_valid_head = yes } ai_will_do = { base = 20 }
+}

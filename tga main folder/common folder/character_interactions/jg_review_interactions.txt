@@ -1,0 +1,25 @@
+﻿jg_review_petition = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 105
+ desc = jg_review_petition_desc cooldown = { years = 2 } auto_accept = yes
+ is_shown = {
+  NOT = { scope:actor = scope:recipient }
+  scope:actor = { is_adult = yes jg18_available = yes jg18_valid_patron = yes OR = { has_trait = sect_elder has_trait = sect_inner_hall_elder has_trait = sect_outer_hall_elder has_trait = sect_enforcement_elder } NOT = { has_trait = sect_leader } }
+  scope:recipient = { is_adult = yes jg18_available = yes jg18_valid_patron = yes faith = scope:actor.faith var:jg18_patron = scope:actor.var:jg18_patron NOT = { has_trait = sect_leader } }
+ }
+ is_valid_showing_failures_only = {
+  scope:recipient = { has_variable = jg18_standing var:jg18_standing <= -5 NOT = { has_character_flag = jg_review_member_pending } NOT = { has_character_flag = jg_review_member_cooldown } }
+  scope:actor = { NOT = { has_character_flag = jg_review_petition_cooldown } }
+  scope:actor.var:jg18_patron = { NOT = { has_character_flag = jg_review_pending } }
+ }
+ on_accept = {
+  scope:actor = { add_character_flag = { flag = jg_review_petition_cooldown days = 730 } }
+  scope:recipient = { add_character_flag = { flag = jg_review_member_pending days = 150 } add_character_flag = { flag = jg_review_member_cooldown days = 730 } }
+  scope:actor.var:jg18_patron = {
+   set_variable = { name = jg_review_reporter value = scope:actor }
+   set_variable = { name = jg_review_member value = scope:recipient }
+   add_character_flag = { flag = jg_review_pending days = 90 }
+   trigger_event = jg_review.1000
+  }
+ }
+ ai_potential = { always = no }
+}

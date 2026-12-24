@@ -1,0 +1,11 @@
+jg_warden_review_member = {
+ category = interaction_category_friendly common_interaction = yes interface_priority = 90 auto_accept = yes
+ desc = jg_warden_review_member_desc
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { jg18_available = yes is_adult = yes is_cultivator = yes jg18_member = yes jg18_valid_patron = yes var:jg18_patron = { jg_so_valid_warden = yes var:jg_so_warden = scope:actor } } scope:recipient = { age >= 6 jg18_member = yes faith = scope:actor.faith jg18_valid_patron = yes var:jg18_patron = scope:actor.var:jg18_patron has_variable = jg18_standing var:jg18_standing < 0 } }
+ is_valid_showing_failures_only = { OR = { scope:actor = { is_ai = no } scope:recipient = { is_ai = yes } } scope:recipient = { jg18_available = yes NOT = { has_character_flag = jg_warden_case_recent } } }
+ on_accept = { scope:actor = { set_variable = { name = jg_warden_member value = scope:recipient } trigger_event = jg_warden.1000 } }
+ ai_frequency = 60
+ ai_targets = { ai_recipients = realm_characters ai_recipients = courtiers ai_recipients = scripted_relations ai_recipients = family max = 12 }
+ ai_potential = { is_ai = yes is_adult = yes is_cultivator = yes jg18_member = yes jg18_valid_patron = yes var:jg18_patron = { jg_so_valid_warden = yes var:jg_so_warden = prev } }
+ ai_will_do = { base = 10 }
+}

@@ -1,0 +1,36 @@
+﻿jg_politics_seek_support = {
+ category = interaction_category_friendly
+ common_interaction = yes
+ interface_priority = 100
+ desc = jg_politics_seek_support_desc
+ cooldown = { years = 2 }
+ auto_accept = yes
+ is_shown = { scope:actor = { is_adult = yes jg18_available = yes jg18_valid_patron = yes } scope:recipient = { is_adult = yes jg18_available = yes jg18_valid_patron = yes faith = scope:actor.faith var:jg18_patron = scope:actor.var:jg18_patron } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:actor = { OR = { has_character_flag = jg_lineage_old_hall has_character_flag = jg_lineage_open_gate } } }
+ on_accept = { scope:recipient = { set_variable = { name = jg_politics_petitioner value = scope:actor } trigger_event = jg_politics.1000 } }
+ ai_potential = { always = no }
+}
+jg_politics_reconcile = {
+ category = interaction_category_friendly
+ common_interaction = yes
+ interface_priority = 100
+ desc = jg_politics_reconcile_desc
+ cooldown = { years = 2 }
+ auto_accept = yes
+ is_shown = { scope:actor = { is_adult = yes jg18_available = yes jg18_valid_patron = yes } scope:recipient = { is_adult = yes jg18_available = yes jg18_valid_patron = yes faith = scope:actor.faith var:jg18_patron = scope:actor.var:jg18_patron } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { OR = { AND = { scope:actor = { has_character_flag = jg_lineage_old_hall } scope:recipient = { has_character_flag = jg_lineage_open_gate } } AND = { scope:actor = { has_character_flag = jg_lineage_open_gate } scope:recipient = { has_character_flag = jg_lineage_old_hall } } } }
+ on_accept = { scope:recipient = { set_variable = { name = jg_politics_petitioner value = scope:actor } trigger_event = jg_politics.1100 } }
+ ai_potential = { always = no }
+}
+jg_politics_endorse_heir = {
+ category = interaction_category_friendly
+ common_interaction = yes
+ interface_priority = 100
+ desc = jg_politics_endorse_heir_desc
+ cooldown = { years = 2 }
+ auto_accept = yes
+ is_shown = { scope:actor = { is_adult = yes jg18_available = yes jg18_valid_patron = yes } scope:recipient = { is_adult = yes jg18_available = yes jg18_valid_patron = yes faith = scope:actor.faith var:jg18_patron = scope:actor.var:jg18_patron } NOT = { scope:actor = scope:recipient } }
+ is_valid_showing_failures_only = { scope:recipient = { is_cultivator = yes NOT = { has_trait = sect_leader } } scope:actor.var:jg18_patron = { NOT = { has_character_flag = jg_politics_petition_cooldown } } }
+ on_accept = { scope:actor.var:jg18_patron = { set_variable = { name = jg_politics_petitioner value = scope:actor } set_variable = { name = jg_politics_candidate value = scope:recipient } add_character_flag = { flag = jg_politics_petition_cooldown days = 730 } trigger_event = jg_politics.1200 } }
+ ai_potential = { always = no }
+}

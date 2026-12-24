@@ -1,0 +1,188 @@
+﻿wangshan_leibu_punishment_cb = {
+	icon = execute
+	group = wangshan_leibu_cb_group
+
+	allow_hostages = no
+	target_top_liege_if_outside_realm = no
+
+	allowed_for_character = {
+		has_character_flag = wangshan_leibu_tianjiang_flag
+	}
+
+	allowed_for_character_display_regardless = {
+		always = no
+	}
+
+	allowed_against_character = {
+		scope:defender = {
+			has_trait = WangShan_hongchenmosha
+			is_landed = yes
+		}
+	}
+
+	should_invalidate = {
+		scope:defender = {
+			OR = {
+				is_landed = no
+				NOR = { has_trait = WangShan_hongchenmosha }
+			}
+		}
+	}
+
+	on_invalidated_desc = msg_invasion_war_invalidated_message
+	on_invalidated = {
+		scope:attacker = {
+			remove_character_flag = wangshan_leibu_tianjiang_flag
+			trigger_event = {
+				id = WangShan.0013
+				days = 3
+			}
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		desc = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = wangshan_leibu_victory_defender_desc
+			}
+			desc = wangshan_leibu_victory_desc
+		}
+	}
+
+	on_victory = {
+		# 神将胜：斩杀魔道角色
+		scope:defender = {
+			if = {
+				limit = { is_alive = yes }
+
+				create_character_memory = {
+					type = WangShan_leibu_zhanbai_memory
+				}
+				death = {
+					death_reason = death_wangshan_leibu_zhan
+					killer = scope:attacker
+				}
+			}
+		}
+		# 神将3日后飞升
+		scope:attacker = {
+			trigger_event = {
+				id = WangShan.0013
+				days = 3
+			}
+		}
+	}
+
+	on_white_peace_desc = {
+		desc = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = wangshan_leibu_white_peace_defender_desc
+			}
+			desc = wangshan_leibu_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		scope:defender = {
+			if = {
+				limit = { is_alive = yes }
+				add_character_modifier = {
+					modifier = wangshan_mowei_hehe_modifier
+					years = 10
+				}
+				set_nickname_effect = { NICKNAME = nick_wangshan_zaishi_mowang }
+				create_character_memory = {
+					type = WangShan_leibu_zhansheng_memory
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = wangshan_mowei_hehe_toast.t
+					left_icon = root
+					show_as_tooltip = {
+						custom_tooltip = wangshan_mowei_hehe_toast.desc
+					}
+				}
+			}
+		}
+		scope:attacker = {
+			trigger_event = {
+				id = WangShan.0013
+				days = 3
+			}
+		}
+		add_truce_white_peace_effect = yes
+	}
+
+	on_defeat_desc = {
+		desc = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = wangshan_leibu_defeat_defender_desc
+			}
+			desc = wangshan_leibu_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		# 魔道胜：魔威赫赫
+		scope:defender = {
+			if = {
+				limit = { is_alive = yes }
+				add_character_modifier = {
+					modifier = wangshan_mowei_hehe_modifier
+					years = 100
+				}
+				set_nickname_effect = { NICKNAME = nick_wangshan_zaishi_mowang }
+				create_character_memory = {
+					type = WangShan_leibu_zhansheng_memory
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = wangshan_mowei_hehe_toast.t
+					left_icon = root
+					desc = wangshan_mowei_hehe_toast.desc
+				}
+			}
+		}
+		scope:attacker = {
+			trigger_event = {
+				id = WangShan.0013
+				days = 3
+			}
+		}
+		add_truce_attacker_defeat_effect = yes
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = no
+	defender_allies_inherit = no
+
+	war_name = "wangshan_leibu_war_name"
+	my_war_name = "wangshan_leibu_war_name_my"
+	war_name_base = "wangshan_leibu_war_name_base"
+	cb_name = "wangshan_leibu_war_name_base"
+
+	interface_priority = 200
+
+	ticking_war_score_targets_entire_realm = yes
+	attacker_wargoal_percentage = 0.8
+	attacker_ticking_warscore = 0.01
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+	attacker_score_from_occupation_scale = 50
+	defender_score_from_occupation_scale = 50
+
+	max_ai_diplo_distance_to_title = 500
+
+	ai_score_mult = {
+		value = 0
+	}
+}

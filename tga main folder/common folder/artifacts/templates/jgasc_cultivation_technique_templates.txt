@@ -1,0 +1,21 @@
+jgasc_technique_scroll_template = {
+	can_equip = {
+		always = yes
+	}
+
+	can_benefit = {
+		jgasc_is_cultivator = yes
+	}
+
+	fallback = {
+	}
+
+	ai_score = {
+		value = 250
+		if = {
+			limit = { jgasc_is_cultivator = yes }
+			add = 500
+		}
+	}
+	unique = no
+}

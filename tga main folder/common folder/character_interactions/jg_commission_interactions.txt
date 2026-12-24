@@ -1,0 +1,46 @@
+﻿jg_commission_appoint = {
+ category = interaction_category_friendly common_interaction = yes
+ desc = jg_commission_appoint_desc cooldown = { years = 2 } auto_accept = yes
+ is_shown = {
+  scope:actor = { has_title = title:h_china faith = faith:heavenly_mandate_bureau }
+  scope:recipient = { faith = faith:heavenly_mandate_bureau }
+  NOT = { scope:actor = scope:recipient }
+ }
+ is_valid_showing_failures_only = {
+  scope:actor = { jg18_available = yes }
+  scope:recipient = {
+   jg18_available = yes is_adult = yes is_cultivator = yes
+   jg18_valid_patron = yes
+   NOT = { has_trait = sect_leader }
+   NOT = { has_character_flag = jg_commission_pending }
+   var:jg18_patron = { NOT = { this = scope:actor } }
+  }
+ }
+ on_accept = {
+  scope:recipient = {
+   set_variable = { name = jg_commission_authority value = scope:actor }
+   set_variable = { name = jg_commission_old_head value = var:jg18_patron }
+   add_character_flag = { flag = jg_commission_pending days = 90 }
+   trigger_event = jg_commission.1000
+  }
+ }
+ ai_potential = { always = no }
+}
+jg_commission_withdraw = {
+ category = interaction_category_hostile common_interaction = yes
+ desc = jg_commission_withdraw_desc cooldown = { years = 2 } auto_accept = yes
+ is_shown = {
+  scope:actor = { has_title = title:h_china faith = faith:heavenly_mandate_bureau }
+  scope:recipient = { faith = faith:heavenly_mandate_bureau has_character_modifier = jg_commission_office }
+  NOT = { scope:actor = scope:recipient }
+ }
+ is_valid_showing_failures_only = { scope:actor = { jg18_available = yes } scope:recipient = { is_alive = yes } }
+ on_accept = {
+  scope:recipient = {
+   remove_character_modifier = jg_commission_office
+   add_prestige = -50
+   trigger_event = jg_commission.1020
+  }
+ }
+ ai_potential = { always = no }
+}

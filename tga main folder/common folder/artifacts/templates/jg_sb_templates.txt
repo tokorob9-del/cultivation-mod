@@ -1,0 +1,2 @@
+# Repeatable inventory records with no gameplay bonuses.
+jg_sb_record_template = { can_equip = { always = yes } can_benefit = { always = no } fallback = { monthly_prestige = 0 } ai_score = { value = 0 } unique = no }

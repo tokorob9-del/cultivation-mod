@@ -1,0 +1,53 @@
+jgsm_public_assembly = {
+ is_shown = { jgsm_manager = yes is_landed = yes }
+ can_always_plan = no can_plan = { jgsm_public_host_ready = yes } can_start = { jgsm_public_host_ready = yes }
+ is_valid = { scope:host = { jgsm_manager = yes } trigger_if = { limit = { has_variable = jgsm_public_started } jgsm_public_session_valid = yes } }
+ on_invalidated = { jgsm_public_close = yes } on_host_death = { jgsm_public_close = yes }
+ province_filter = realm ai_province_filter = realm max_province_icons = 1
+ is_location_valid = { is_occupied = no this = scope:host.var:jg18_patron.var:jg18_headquarters.capital_barony.title_province }
+ province_score = { value = 100 } province_description = { desc = jgsm_public_location }
+ is_single_location = yes max_guests = { value = 20
+ if = { limit = { OR = { scope:jgsm_public_size ?= flag:jgsm_public_size_30 AND = { has_variable = jgsm_public_size var:jgsm_public_size = 30 } } } value = 30 }
+ else_if = { limit = { OR = { scope:jgsm_public_size ?= flag:jgsm_public_size_40 AND = { has_variable = jgsm_public_size var:jgsm_public_size = 40 } } } value = 40 }
+} reserved_guest_slots = 0 allow_zero_guest_invites = yes open_invite = yes notify_player_can_join_activity = yes
+ can_be_activity_guest = {
+  is_alive = yes age >= 6 is_imprisoned = no is_incapable = no
+  OR = { NOT = { jg18_member = yes } faith = scope:host.faith }
+  OR = { NOT = { jg18_valid_patron = yes } var:jg18_patron = scope:host.var:jg18_patron }
+ }
+ guest_invite_rules = { defaults = { 1 = jgsm_public_invites } }
+ guest_join_chance = { base = 60 modifier = { add = 20 opinion = { target = scope:host value >= 25 } } }
+ host_intents = { default = jgsm_public_intent intents = { jgsm_public_intent } }
+ guest_intents = { default = jgsm_public_intent intents = { jgsm_public_intent } }
+ wait_time_before_start = { days = 90 } max_guest_arrival_delay_time = { days = 90 }
+ cost = { gold = { value = 0 } } ui_predicted_cost = { gold = { value = 0 } }
+ special_option_category = jgsm_public_mode
+ options = {
+  jgsm_public_mode = {
+   jgsm_public_recruit = { default = yes ai_will_do = { value = 80 } }
+   jgsm_public_promote = { ai_will_do = { value = 20 } }
+  }
+  jgsm_public_size = {
+   jgsm_public_size_20 = { default = yes is_valid = { var:jg18_patron.var:jg18_headquarters = { var:jgsm_treasury >= 65 } } ai_will_do = { value = 80 } }
+   jgsm_public_size_30 = { is_valid = { var:jg18_patron.var:jg18_headquarters = { var:jgsm_treasury >= 75 } } ai_will_do = { value = 15 } }
+   jgsm_public_size_40 = { is_valid = { var:jg18_patron.var:jg18_headquarters = { var:jgsm_treasury >= 85 } } ai_will_do = { value = 5 } }
+  }
+ }
+ phases = {
+  jgsm_public_assessment_phase = {
+   is_predefined = yes order = 1 location_source = pickable
+   on_enter_phase = { if = { limit = { this = scope:host } scope:activity = { progress_activity_phase_after = { days = 60 } } } }
+   on_phase_active_activity = { jgsm_public_collect = yes if = { limit = { jgsm_public_session_valid = yes } scope:host = { jgsm_public_next = yes } } }
+  }
+ }
+ on_start = { jgsm_public_start = yes }
+ on_enter_active_state = { if = { limit = { exists = scope:activity } scope:activity = { jgsm_public_collect = yes } } }
+ on_complete = { if = { limit = { this = scope:host } scope:activity = { jgsm_public_close = yes } } }
+ ai_check_interval = 12 ai_will_do = { value = 15 } ai_will_select_province = { value = 100 }
+ window_characters = {
+  host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = idle } }
+  guest = { camera = camera_body effect = { every_attending_character = { limit = { NOT = { this = scope:host } } add_to_list = characters } } scripted_animation = { animation = idle } }
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/jgsm_public_header.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/jgsm_public_hall.dds" environment = "environment_event_study" ambience = "event:/SFX/Events/Backgrounds/office_workplace" }
+}

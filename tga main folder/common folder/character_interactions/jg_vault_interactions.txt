@@ -1,0 +1,41 @@
+jg_donate_sect_treasure = {
+ category = interaction_category_friendly common_interaction = no interface_priority = 95
+ desc = jg_donate_sect_treasure_desc icon = artisan_inspiration
+ target_type = artifact target_filter = actor_artifacts show_all_targets = no auto_accept = yes
+ can_be_picked_artifact = { scope:target = { jg_vault_can_donate = yes } }
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { age >= 6 jg18_member = yes jg18_valid_patron = yes var:jg18_patron = scope:recipient } scope:recipient = { has_trait = sect_leader jg18_member = yes } }
+ is_valid_showing_failures_only = {
+  scope:actor = { is_ai = no jg18_available = yes jg18_valid_patron = yes var:jg18_patron = scope:recipient NOT = { is_at_war_with = scope:recipient } }
+  scope:recipient = { jg18_available = yes faith = scope:actor.faith jgsm_valid_head = yes }
+  scope:target = { jg_vault_can_donate = yes }
+ }
+ on_accept = {
+  scope:target = {
+   set_variable = { name = jg_vault_home value = scope:recipient.var:jg18_headquarters }
+   set_variable = { name = jg_vault_faith value = scope:recipient.faith }
+   set_variable = { name = jg_vault_donor value = scope:actor }
+   set_owner = scope:recipient
+  }
+  scope:actor = { jg18_gain_standing = { AMOUNT = 3 } }
+ }
+ ai_potential = { always = no }
+}
+jg_lend_sect_treasure = {
+ category = interaction_category_friendly common_interaction = no interface_priority = 95
+ desc = jg_lend_sect_treasure_desc icon = artisan_inspiration
+ target_type = artifact target_filter = actor_artifacts show_all_targets = no auto_accept = yes
+ can_be_picked_artifact = { scope:target = { artifact_owner = scope:actor is_equipped = no has_variable = jg_vault_home jg_vault_home_valid = yes var:jg_vault_home = scope:actor.var:jg18_headquarters } }
+ is_shown = { NOT = { scope:actor = scope:recipient } scope:actor = { has_trait = sect_leader jg18_member = yes } scope:recipient = { age >= 6 is_cultivator = yes jg18_valid_patron = yes var:jg18_patron = scope:actor } }
+ is_valid_showing_failures_only = {
+  scope:actor = { is_ai = no jg18_available = yes }
+  scope:recipient = { jg18_available = yes jg18_valid_patron = yes var:jg18_patron = scope:actor faith = scope:actor.faith exists = var:jg_sb_rank_faith faith = var:jg_sb_rank_faith OR = { has_character_flag = jg_sb_inner has_character_flag = jg_sb_true } }
+  scope:target = { artifact_owner = scope:actor is_equipped = no jg_vault_home_valid = yes var:jg_vault_home = scope:actor.var:jg18_headquarters NOT = { has_variable = jg_vault_is_loan } artifact_can_be_gift_to_trigger = { RECIPIENT = scope:recipient } }
+ }
+ on_accept = { scope:target = {
+  set_variable = { name = jg_vault_is_loan value = 1 }
+  set_variable = { name = jg_vault_loan_active value = 1 days = 1095 }
+  set_variable = { name = jg_vault_borrower value = scope:recipient }
+  set_owner = scope:recipient
+ } }
+ ai_potential = { always = no }
+}

@@ -1,0 +1,698 @@
+# 王灵官——灵官道 角色互动
+
+# ============================================================
+# 传道 — 灵官诀解锁，向亲近之人传道，可消耗牵制提高接受度
+# ============================================================
+WangShan_preach_interaction = {
+	icon = lingguandao
+	common_interaction = yes
+	category = interaction_category_friendly
+	desc = WangShan_preach_interaction_desc
+
+	use_diplomatic_range = yes
+
+	ai_min_reply_days = 1
+	ai_max_reply_days = 3
+
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 10 }
+
+	can_send_despite_rejection = yes
+
+	is_shown = {
+		scope:actor = {
+			has_trait = WangShan_lingguan
+		}
+		scope:recipient = {
+			is_adult = yes
+			NOT = { has_trait = WangShan_lingguan }
+		}
+		scope:actor = {
+			NOT = { this = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = WangShan_preach_valid_tt
+			scope:recipient = {
+				OR = {
+					has_relation_friend = scope:actor
+					has_relation_lover = scope:actor
+					has_relation_soulmate = scope:actor
+					has_relation_best_friend = scope:actor
+
+					is_close_family_of = scope:actor
+					dynasty = scope:actor.dynasty
+					is_courtier_of = scope:actor
+				}
+			}
+		}
+	}
+
+	send_option = {
+		is_valid = {
+			scope:actor = {
+				has_usable_hook = scope:recipient
+			}
+		}
+		flag = hook
+		localization = WangShan_hook
+	}
+
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	send_options_exclusive = no
+
+	on_accept = {
+		scope:recipient = {
+			add_trait = WangShan_lingguan_jue
+
+			create_character_memory = {
+				type = WangShan_beiyinrudao_memory
+				participants = {
+					yinluren = scope:actor
+				}
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = WangShan_preach_toast
+				left_icon = scope:recipient
+			}
+
+			create_character_memory = {
+				type = WangShan_chuandaochenggong_memory
+				participants = {
+					chuandaoren = scope:recipient
+				}
+			}
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			send_interface_toast = {
+				title = WangShan_preach_decline_toast
+				right_icon = scope:recipient
+				add_opinion = {
+					target = scope:recipient
+					modifier = disappointed_opinion
+					opinion = -30
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -20
+
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+			step = 5
+		}
+
+		modifier = {
+			scope:hook = yes
+			add = 50
+			scope:actor = { NOT = { has_strong_hook = scope:recipient } }
+			desc = WangShan_week_hook_used
+		}
+		modifier = {
+			scope:hook = yes
+			add = 80
+			scope:actor = { has_strong_hook = scope:recipient }
+			desc = WangShan_strong_hook_used
+		}
+
+		modifier = {
+			scope:recipient = { has_trait = just }
+			add = 60
+		}
+
+		modifier = {
+			scope:recipient = { has_trait = trusting }
+			add = 20
+		}
+		modifier = {
+			scope:recipient = { has_trait = zealous }
+			add = -20
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value >= 50
+				}
+			}
+		}
+	}
+}
+
+
+# ============================================================
+# 观视己身 — 在世灵官解锁，消耗虔诚，随机清除一个负面特质
+# ============================================================
+WangShan_self_examine_interaction = {
+	icon = lingguandao
+	common_interaction = yes
+	category = interaction_category_friendly
+	desc = WangShan_self_examine_interaction_desc
+
+	cooldown = { years = 1 }
+
+	is_shown = {
+		scope:actor = scope:recipient
+		scope:actor = {
+			has_trait = WangShan_lingguandaoguo
+		}
+	}
+
+	is_highlighted = {
+		always = no
+	}
+
+	is_valid_showing_failures_only = { scope:actor = { OR = { has_trait = depressed_1 has_trait = lunatic_1 has_trait = possessed_1 has_trait = drunkard has_trait = flagellant has_trait = comfort_eater has_trait = improvident has_trait = inappetetic has_trait = reclusive has_trait = irritable has_trait = rakish has_trait = hashishiyah has_trait = profligate has_trait = burdened } } }
+
+	cost = {
+		piety = 80
+	}
+
+	on_accept = {
+		scope:actor = {
+			WangShan_self_examine_effect = yes
+		}
+	}
+
+	auto_accept = yes
+
+	ai_will_do = { base = 10 }
+}
+
+
+# ============================================================
+# 金鞭伏魔 — 降魔金鞭解锁，对身负道罪或虔诚为负者行神罚，立刻囚禁
+# ============================================================
+WangShan_fumobian_guard_interaction = {
+	icon = lingguandao
+	common_interaction = yes
+	category = interaction_category_hostile
+	desc = WangShan_fumobian_guard_interaction_desc
+
+	use_diplomatic_range = yes
+
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 10 }
+
+	is_shown = {
+		scope:actor = {
+			has_trait = WangShan_fumobian
+		}
+		scope:recipient = {
+			is_adult = yes
+		}
+		scope:actor = {
+			NOT = { this = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = WangShan_fumobian_guard_valid_tt
+			scope:recipient = {
+				OR = {
+					num_sinful_traits = { value > 0 target = scope:actor.faith }
+					piety_level < 0
+				}
+			}
+		}
+		scope:recipient = {
+			NOT = { is_imprisoned = yes }
+		}
+	}
+
+	cost = {
+		piety = 100
+	}
+
+	on_accept = {
+		scope:actor = {
+			imprison = {
+				target = scope:recipient
+				type = dungeon
+			}
+			stress_impact = {
+				base = medium_stress_impact_gain
+			}
+		}
+		scope:recipient = {
+			add_trait = wounded_1
+			stress_impact = {
+				base = medium_stress_impact_gain
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = WangShan_fumobian_guard_toast
+				right_icon = scope:recipient
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = {
+				OR = {
+					num_sinful_traits = { value > 0 target = scope:actor.faith }
+					piety_level < 0
+				}
+			}
+		}
+		modifier = {
+			add = 25
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value < -30
+				}
+			}
+		}
+		modifier = {
+			add = 100
+			scope:recipient = {
+				has_relation_rival = scope:actor
+			}
+		}
+	}
+}
+
+# ============================================================
+# 三光金印 — 三光金印解锁，消耗虔诚，获取对方全部秘密
+# ============================================================
+WangShan_sanguang_interaction = {
+	icon = lingguandao
+	common_interaction = yes
+	category = interaction_category_hostile
+	desc = WangShan_sanguang_interaction_desc
+
+	use_diplomatic_range = yes
+
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 10 }
+
+	is_shown = {
+		scope:actor = {
+			has_trait = WangShan_sanguangyin
+		}
+		scope:actor = {
+			NOT = { this = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = WangShan_sanguang_tooltip_valid_tt
+			scope:recipient = {
+				any_secret = {
+					NOT = {
+						is_known_by = scope:actor
+					}
+				}
+			}
+		}
+	}
+
+	cost = {
+		piety = 80
+	}
+
+	on_accept = {
+		scope:recipient = {
+			every_secret = {
+				limit = {
+					secret_owner = scope:recipient
+				}
+				reveal_to = scope:actor
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = WangShan_sanguang_toast
+				left_icon = scope:recipient
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = {
+				has_relation_rival = scope:actor
+			}
+		}
+	}
+}
+
+# ============================================================
+# 阴罚 — 在世魔主解锁，立刻囚禁封臣/廷臣并施加伤痛与压力
+# ============================================================
+WangShan_yinfa_interaction = {
+	icon = modao
+	common_interaction = yes
+	category = interaction_category_hostile
+	desc = WangShan_yinfa_interaction_desc
+
+	use_diplomatic_range = yes
+
+	ai_min_reply_days = 1
+	ai_max_reply_days = 3
+
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 10 }
+
+	is_shown = {
+		scope:actor = {
+			has_trait = WangShan_hongchenmosha
+		}
+		scope:recipient = {
+			is_adult = yes
+		}
+		scope:actor = {
+			NOT = { this = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = WangShan_yinfa_block_lingguan_tt
+			scope:recipient = {
+				NOT = { has_trait = WangShan_lingguan }
+			}
+		}
+		custom_tooltip = {
+			text = WangShan_yinfa_valid_tt
+			scope:recipient = {
+				OR = {
+					is_vassal_of = scope:actor
+					is_courtier_of = scope:actor
+					has_relation_friend = scope:actor
+					has_relation_best_friend = scope:actor
+					has_relation_lover = scope:actor
+					has_relation_soulmate = scope:actor
+					is_close_family_of = scope:actor
+				}
+			}
+		}
+		scope:recipient = {
+			NOT = { is_imprisoned = yes }
+		}
+	}
+
+	cost = {
+		piety = 100
+	}
+
+	on_accept = {
+		scope:actor = {
+			imprison = {
+				target = scope:recipient
+				type = dungeon
+			}
+			stress_impact = {
+				base = medium_stress_impact_gain
+			}
+		}
+		scope:recipient = {
+			add_trait = wounded_2
+			stress_impact = {
+				base = medium_stress_impact_gain
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = WangShan_yinfa_toast
+				right_icon = scope:recipient
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value < -30
+				}
+			}
+		}
+		modifier = {
+			add = 100
+			scope:recipient = {
+				has_relation_rival = scope:actor
+			}
+		}
+	}
+}
+
+# ============================================================
+# 摄魂 — 在世魔主解锁，强行与外交范围内的成年人建立情人或朋友关系
+# 参考原版调试互动 set_relation_debug
+# ============================================================
+WangShan_shehun_interaction = {
+	icon = modao
+	common_interaction = yes
+	category = interaction_category_hostile
+	desc = WangShan_shehun_interaction_desc
+
+	use_diplomatic_range = yes
+
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 10 }
+
+	is_shown = {
+		scope:actor = {
+			has_trait = WangShan_hongchenmosha
+		}
+		scope:recipient = {
+			is_adult = yes
+		}
+		scope:actor = {
+			NOT = { this = scope:recipient }
+		}
+	}
+
+	send_option = {
+		is_shown = {
+			NOT = {
+				scope:actor = { has_relation_friend = scope:recipient }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				can_set_relation_friend_trigger = { CHARACTER = scope:recipient }
+			}
+		}
+		flag = shehun_friend
+		localization = WangShan_shehun_friend_option
+	}
+
+	send_option = {
+		is_shown = {
+			NOT = {
+				scope:actor = { has_relation_lover = scope:recipient }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				NOT = { has_relation_lover = scope:recipient }
+				NOT = { has_relation_soulmate = scope:recipient }
+			}
+		}
+		flag = shehun_lover
+		localization = WangShan_shehun_lover_option
+	}
+
+	send_options_exclusive = yes
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = WangShan_yinfa_block_lingguan_tt
+			scope:recipient = {
+				NOT = { has_trait = WangShan_lingguan }
+			}
+		}
+	}
+
+	cost = {
+		piety = 100
+	}
+
+	on_accept = {
+		# 朋友路线
+		if = {
+			limit = { scope:shehun_friend = yes }
+			scope:actor = {
+				set_relation_friend = {
+					target = scope:recipient
+					reason = WangShan_shehun_friend_reason
+				}
+			}
+		}
+		# 情人路线
+		if = {
+			limit = { scope:shehun_lover = yes }
+			scope:actor = {
+				set_relation_lover = {
+					target = scope:recipient
+					reason = WangShan_shehun_lover_reason
+				}
+			}
+		}
+
+		scope:recipient = {
+			add_trait = lunatic_genetic
+			stress_impact = {
+				base = major_stress_impact_gain
+			}
+		}
+		scope:actor = {
+			stress_impact = {
+				base = medium_stress_impact_gain
+			}
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = WangShan_shehun_toast
+				right_icon = scope:recipient
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 30
+			scope:recipient = {
+				OR = {
+					martial >= 15
+					intrigue >= 15
+					stewardship >= 15
+				}
+			}
+		}
+	}
+}
+
+# ============================================================
+# 血肉重生 — 在世魔主解锁，消耗虔诚随机清除一个肉体缺陷
+# ============================================================
+WangShan_xuerouchongsheng_interaction = {
+	icon = modao
+	common_interaction = yes
+	category = interaction_category_friendly
+	desc = WangShan_xuerouchongsheng_interaction_desc
+
+	cooldown = { years = 3 }
+
+	is_shown = {
+		scope:actor = scope:recipient
+		scope:actor = {
+			has_trait = WangShan_hongchenmosha
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			OR = { has_trait = scaly }
+			OR = { has_trait = clubfooted }
+			OR = { has_trait = dwarf }
+			OR = { has_trait = hunchbacked }
+			OR = { has_trait = infertile }
+			OR = { has_trait = wheezing }
+			OR = { has_trait = spindly }
+			OR = { has_trait = bleeder }
+			OR = { has_trait = inbred }
+			OR = { has_trait = one_eyed }
+			OR = { has_trait = one_legged }
+			OR = { has_trait = weak }
+			OR = { has_trait = eunuch_1 }
+			OR = { has_trait = beardless_eunuch }
+			OR = { has_trait = sickly }
+			OR = { has_trait = impotent }
+			OR = { has_trait = maimed }
+			OR = { has_trait = blind }
+			OR = { has_trait = disfigured }
+			OR = { has_trait = wounded_1 }
+			OR = { has_trait = wounded_2 }
+			OR = { has_trait = wounded_3 }
+			OR = { has_trait = infirm }
+		}
+	}
+
+	cost = {
+		piety = 100
+	}
+
+	on_accept = {
+		scope:actor = {
+			WangShan_flesh_rebirth_effect = yes
+			send_interface_toast = {
+				title = WangShan_xuerou_toast
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			scope:recipient = {
+				OR = {
+					has_trait = maimed
+					has_trait = blind
+					has_trait = wounded_3
+					has_trait = wounded_2
+				}
+			}
+		}
+		modifier = {
+			add = 50
+			scope:recipient = {
+				OR = {
+					has_trait = disfigured
+					has_trait = one_eyed
+					has_trait = one_legged
+					has_trait = infirm
+					has_trait = eunuch_1
+				}
+			}
+		}
+	}
+}
