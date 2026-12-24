@@ -1,0 +1,357 @@
+﻿widget = { position = { 0 0 } size = { 100% 100% } visible = "[And( And( GetPlayer.IsValid, And( IsDefaultGUIMode, And( Not( IsObserver ), And( Not( IsPauseMenuShown ), And( And( Not( IsLeftWindowOpen ), Not( IsGameViewOpen( 'holding_view' ) ) ), And( Not( IsGameViewOpen('barbershop') ), And( Not( GetVariableSystem.Exists( 'xj_cc_opened' ) ), Not( GetVariableSystem.Exists( 'xj_cc_blade_open' ) ) ) ) ) ) ) ) ), Not( GetVariableSystem.Exists('xjmt_atlas') ) )]" name = "xjmt_ledger" layer = hud_layer
+ button_normal = { position = { 12 -178 } size = { 68 144 } name = "xjmt_ledger_tab" texture = "gfx/interface/xj_cc/hud.dds"
+  framesize = { 68 144 }
+  gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+  upframe = 1 uphoverframe = 2 uppressedframe = 3
+  downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+  tooltip = "xjmt_ui_47"  parentanchor = left|vcenter
+  onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+  onclick = "[CloseGameView('character')]"
+  onclick = "[CloseGameView('holding_view')]"
+  onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+  onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+  onclick = "[GetVariableSystem.Set('xjmt_atlas','yes')]"
+  text_single = { position = { 20 29 } size = { 27 19 } text = "xjmt_ui_192" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 }
+   
+  }
+  text_single = { position = { 20 46 } size = { 27 19 } text = "xjmt_ui_193" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 }
+   
+  }
+  text_single = { position = { 20 63 } size = { 27 19 } text = "xjmt_ui_194" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 }
+   
+  }
+  text_single = { position = { 20 80 } size = { 27 19 } text = "xjmt_ui_195" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 }
+   
+  }
+  
+ }
+ 
+}
+widget = { position = { 0 0 } size = { 100% 100% } visible = "[And( GetPlayer.IsValid, And( IsDefaultGUIMode, And( Not( IsObserver ), And( Not( IsPauseMenuShown ), Not( IsGameViewOpen('barbershop') ) ) ) ) )]" name = "xjmt_overlay" layer = middle
+ window = { position = { 0 0 } size = { 1016 620 } name = "xjmt_archive" layer = windows_layer parentanchor = center filter_mouse = all visible = "[GetVariableSystem.Exists('xjmt_atlas')]"
+  icon = { position = { 0 0 } size = { 1016 620 } texture = "gfx/interface/xjmt/atlas.dds" alwaystransparent = yes  }
+  text_single = { position = { 27 164 } size = { 196 43 } text = "xjmt_ui_196" align = center|vcenter autoresize = no max_width = 196 fontsize = 24 fontsize_min = 21 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+  button_standard_hover = { position = { 780 29 } size = { 130 42 } name = "xjmt_touch_77" filter_mouse = all alwaystransparent = no button_ignore = none
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+   text_single = { position = { 1 0 } size = { 125 42 } text = "xjmt_ui_197" align = center|vcenter autoresize = no max_width = 125 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+  }
+  button_standard_hover = { position = { 918 27 } size = { 57 43 } name = "xjmt_archive_x" filter_mouse = all alwaystransparent = no button_ignore = none shortcut = close_window
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+   text_single = { position = { 0 0 } size = { 57 43 } text = "xjmt_ui_198" align = center|vcenter autoresize = no max_width = 57 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+  }
+  icon = { position = { 33 216 } size = { 186 48 } texture = "gfx/interface/xjmt/rubric.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','forest')]"  }
+  button_standard_hover = { position = { 34 216 } size = { 184 48 } name = "xjmt_page_forest" filter_mouse = all alwaystransparent = no button_ignore = none
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_199" align = center|vcenter autoresize = no max_width = 176 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','forest')]"  }
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_199" align = center|vcenter autoresize = no max_width = 176 fontsize = 19 fontsize_min = 16 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[Not( GetVariableSystem.HasValue('xjmt_leaf','forest') )]"  }
+  }
+  widget = { position = { 0 0 } size = { 1016 620 } visible = "[GetVariableSystem.HasValue('xjmt_leaf','forest')]"
+   text_single = { position = { 268 27 } size = { 514 45 } text = "xjmt_ui_200" align = left|vcenter autoresize = no max_width = 514 fontsize = 26 fontsize_min = 23 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_multi = { position = { 260 537 } size = { 708 48 } text = "xjmt_ui_201" align = center|vcenter autoresize = no max_width = 708 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 269 90 } size = { 124 34 } text = "xjmt_ui_202" align = center|vcenter autoresize = no max_width = 124 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 90 } size = { 99 34 } text = "xjmt_ui_203" align = center|vcenter autoresize = no max_width = 99 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 90 } size = { 114 34 } text = "xjmt_ui_204" align = center|vcenter autoresize = no max_width = 114 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 645 90 } size = { 174 34 } text = "xjmt_ui_205" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 823 90 } size = { 143 34 } text = "xjmt_ui_206" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   icon = { position = { 260 124 } size = { 710 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+   icon = { position = { 256 133 } size = { 715 42 } texture = "gfx/interface/xjmt/ribbon.dds" alwaystransparent = yes  }
+   text_single = { position = { 269 133 } size = { 124 42 } text = "xjmt_ui_207" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 133 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGatelotus')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 133 } size = { 114 42 } text = "xjmt_ui_208" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 133 } size = { 174 42 } name = "xjmt_touch_78" visible = "[GetScriptedGui('xjmt_taken_lotus').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_lotus').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtElderlotus')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 133 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_lotus').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 133 } size = { 143 42 } text = "xjmt_ui_67" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 269 181 } size = { 124 42 } text = "xjmt_ui_210" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 181 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGateprecept')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 181 } size = { 114 42 } text = "xjmt_ui_211" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 181 } size = { 174 42 } name = "xjmt_touch_79" visible = "[GetScriptedGui('xjmt_taken_precept').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_precept').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtElderprecept')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 181 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_precept').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 181 } size = { 143 42 } text = "xjmt_ui_69" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   icon = { position = { 256 229 } size = { 715 42 } texture = "gfx/interface/xjmt/ribbon.dds" alwaystransparent = yes  }
+   text_single = { position = { 269 229 } size = { 124 42 } text = "xjmt_ui_212" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 229 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGatewrath')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 229 } size = { 114 42 } text = "xjmt_ui_213" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 229 } size = { 174 42 } name = "xjmt_touch_80" visible = "[GetScriptedGui('xjmt_taken_wrath').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_wrath').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtElderwrath')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 229 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_wrath').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 229 } size = { 143 42 } text = "xjmt_ui_70" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 269 277 } size = { 124 42 } text = "xjmt_ui_214" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 277 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGatedesire')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 277 } size = { 114 42 } text = "xjmt_ui_215" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 277 } size = { 174 42 } name = "xjmt_touch_81" visible = "[GetScriptedGui('xjmt_taken_desire').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_desire').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtElderdesire')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 277 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_desire').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 277 } size = { 143 42 } text = "xjmt_ui_71" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   icon = { position = { 256 325 } size = { 715 42 } texture = "gfx/interface/xjmt/ribbon.dds" alwaystransparent = yes  }
+   text_single = { position = { 269 325 } size = { 124 42 } text = "xjmt_ui_216" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 325 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGatevoid')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 325 } size = { 114 42 } text = "xjmt_ui_217" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 325 } size = { 174 42 } name = "xjmt_touch_82" visible = "[GetScriptedGui('xjmt_taken_void').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_void').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtEldervoid')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 325 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_void').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 325 } size = { 143 42 } text = "xjmt_ui_72" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 269 373 } size = { 124 42 } text = "xjmt_ui_218" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 373 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGatemercy')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 373 } size = { 114 42 } text = "xjmt_ui_219" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 373 } size = { 174 42 } name = "xjmt_touch_83" visible = "[GetScriptedGui('xjmt_taken_mercy').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_mercy').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtEldermercy')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 373 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_mercy').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 373 } size = { 143 42 } text = "xjmt_ui_73" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   icon = { position = { 256 421 } size = { 715 42 } texture = "gfx/interface/xjmt/ribbon.dds" alwaystransparent = yes  }
+   text_single = { position = { 269 421 } size = { 124 42 } text = "xjmt_ui_220" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 421 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGatemu')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 421 } size = { 114 42 } text = "xjmt_ui_221" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 421 } size = { 174 42 } name = "xjmt_touch_84" visible = "[GetScriptedGui('xjmt_taken_mu').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_mu').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtEldermu')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 421 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_mu').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 421 } size = { 143 42 } text = "xjmt_ui_74" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   icon = { position = { 260 463 } size = { 711 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+   text_single = { position = { 269 469 } size = { 124 42 } text = "xjmt_ui_222" align = center|vcenter autoresize = no max_width = 124 fontsize = 19 fontsize_min = 16 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 403 469 } size = { 99 42 } text = "[GetPlayer.Custom('XjmtGatekonghai')]" align = center|vcenter autoresize = no max_width = 99 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   text_single = { position = { 513 469 } size = { 114 42 } text = "xjmt_ui_223" align = center|vcenter autoresize = no max_width = 114 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+   button_standard_hover = { position = { 645 469 } size = { 174 42 } name = "xjmt_touch_85" visible = "[GetScriptedGui('xjmt_taken_konghai').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+    onclick = "[DefaultOnCharacterClick(GetPlayer.MakeScope.Var('xjmt_lord_konghai').Char.GetID)]"
+    text_single = { position = { 0 0 } size = { 174 42 } text = "[GetPlayer.Custom('XjmtElderkonghai')]" align = center|vcenter autoresize = no max_width = 174 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   }
+   text_single = { position = { 645 469 } size = { 174 42 } text = "xjmt_ui_209" align = center|vcenter autoresize = no max_width = 174 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_taken_konghai').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   text_single = { position = { 823 469 } size = { 143 42 } text = "xjmt_ui_75" align = center|vcenter autoresize = no max_width = 143 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+  }
+  icon = { position = { 33 272 } size = { 186 48 } texture = "gfx/interface/xjmt/rubric.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','ground')]"  }
+  button_standard_hover = { position = { 34 272 } size = { 184 48 } name = "xjmt_page_ground" filter_mouse = all alwaystransparent = no button_ignore = none
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetVariableSystem.Set('xjmt_leaf','ground')]"
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_224" align = center|vcenter autoresize = no max_width = 176 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','ground')]"  }
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_224" align = center|vcenter autoresize = no max_width = 176 fontsize = 19 fontsize_min = 16 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[Not( GetVariableSystem.HasValue('xjmt_leaf','ground') )]"  }
+  }
+  widget = { position = { 0 0 } size = { 1016 620 } visible = "[GetVariableSystem.HasValue('xjmt_leaf','ground')]"
+   text_single = { position = { 268 27 } size = { 514 45 } text = "xjmt_ui_225" align = left|vcenter autoresize = no max_width = 514 fontsize = 26 fontsize_min = 23 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_multi = { position = { 260 537 } size = { 708 48 } text = "xjmt_ui_226" align = center|vcenter autoresize = no max_width = 708 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   icon = { position = { 259 103 } size = { 170 96 } texture = "gfx/interface/xjmt/datum.dds" alwaystransparent = yes  }
+   text_single = { position = { 267 115 } size = { 154 29 } text = "xjmt_ui_227" align = center|vcenter autoresize = no max_width = 154 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 267 144 } size = { 154 36 } text = "[GetPlayer.MakeScope.ScriptValue('xjgd_gathered')|0]" align = center|vcenter autoresize = no max_width = 154 fontsize = 27 fontsize_min = 24 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   icon = { position = { 440 103 } size = { 170 96 } texture = "gfx/interface/xjmt/datum.dds" alwaystransparent = yes  }
+   text_single = { position = { 448 115 } size = { 154 29 } text = "xjmt_ui_228" align = center|vcenter autoresize = no max_width = 154 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 448 144 } size = { 154 36 } text = "[GetPlayer.MakeScope.ScriptValue('xjgd_kong')|0]" align = center|vcenter autoresize = no max_width = 154 fontsize = 27 fontsize_min = 24 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   icon = { position = { 621 103 } size = { 170 96 } texture = "gfx/interface/xjmt/datum.dds" alwaystransparent = yes  }
+   text_single = { position = { 629 115 } size = { 154 29 } text = "xjmt_ui_229" align = center|vcenter autoresize = no max_width = 154 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 629 144 } size = { 154 36 } text = "[GetPlayer.MakeScope.ScriptValue('xjgd_stored')|0]" align = center|vcenter autoresize = no max_width = 154 fontsize = 27 fontsize_min = 24 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   icon = { position = { 802 103 } size = { 170 96 } texture = "gfx/interface/xjmt/datum.dds" alwaystransparent = yes  }
+   text_single = { position = { 810 115 } size = { 154 29 } text = "xjmt_ui_230" align = center|vcenter autoresize = no max_width = 154 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 810 144 } size = { 154 36 } text = "[GetPlayer.MakeScope.ScriptValue('xjgd_rest')|0]" align = center|vcenter autoresize = no max_width = 154 fontsize = 27 fontsize_min = 24 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 272 213 } size = { 154 34 } text = "xjmt_ui_231" align = center|vcenter autoresize = no max_width = 154 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 444 213 } size = { 182 34 } text = "xjmt_ui_232" align = center|vcenter autoresize = no max_width = 182 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 650 213 } size = { 140 34 } text = "xjmt_ui_233" align = center|vcenter autoresize = no max_width = 140 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 798 213 } size = { 152 34 } text = "xjmt_ui_21" align = center|vcenter autoresize = no max_width = 152 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   icon = { position = { 260 247 } size = { 710 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+   scrollbox = { name = "xjmt_atlas_ground" position = { 263 252 } size = { 712 262 } visible = "[GetScriptedGui('xjmt_archive_ground').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    blockoverride "scrollbox_background" {}
+    blockoverride "scrollbox_background_fade" {}
+    blockoverride "scrollbox_margins" {}
+    blockoverride "scrollbox_content" {
+     vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjmt_arc_ground')]"
+      item = { widget = { position = { 0 0 } size = { 689 56 } visible = "[GetScriptedGui('xjmt_landowner').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'xjmt_place', Title.MakeScope ).End )]" datacontext = "[Scope.Title]"
+        button_standard_hover = { position = { 0 0 } size = { 688 52 } name = "xjmt_touch_86" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+         onclick = "[DefaultOnCharacterClick(Title.GetHolder.GetID)]"
+         text_single = { position = { 8 0 } size = { 155 52 } text = "[Title.GetNameNoTierNoTooltip]" align = center|vcenter autoresize = no max_width = 155 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+         text_single = { position = { 179 0 } size = { 191 52 } text = "[Title.GetHolder.GetFirstNameNoTooltip]" align = center|vcenter autoresize = no max_width = 191 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+         text_single = { position = { 387 0 } size = { 140 52 } text = "[Title.Custom('XjmtGroundStatus')]" align = center|vcenter autoresize = no max_width = 140 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+         text_single = { position = { 535 0 } size = { 152 52 } text = "[Title.Custom('XjmtGroundCool')]" align = center|vcenter autoresize = no max_width = 152 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+        }
+        icon = { position = { 0 53 } size = { 689 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+       }
+      }
+     }
+    }
+   }
+   text_multi = { position = { 275 315 } size = { 673 110 } text = "xjmt_ui_234" align = center|vcenter autoresize = no max_width = 673 fontsize = 19 fontsize_min = 16 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_archive_ground').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+  }
+  icon = { position = { 33 328 } size = { 186 48 } texture = "gfx/interface/xjmt/rubric.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','old')]"  }
+  button_standard_hover = { position = { 34 328 } size = { 184 48 } name = "xjmt_page_old" filter_mouse = all alwaystransparent = no button_ignore = none
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetVariableSystem.Set('xjmt_leaf','old')]"
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_92" align = center|vcenter autoresize = no max_width = 176 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','old')]"  }
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_92" align = center|vcenter autoresize = no max_width = 176 fontsize = 19 fontsize_min = 16 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[Not( GetVariableSystem.HasValue('xjmt_leaf','old') )]"  }
+  }
+  widget = { position = { 0 0 } size = { 1016 620 } visible = "[GetVariableSystem.HasValue('xjmt_leaf','old')]"
+   text_single = { position = { 268 27 } size = { 514 45 } text = "xjmt_ui_235" align = left|vcenter autoresize = no max_width = 514 fontsize = 26 fontsize_min = 23 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_multi = { position = { 260 537 } size = { 708 48 } text = "xjmt_ui_236" align = center|vcenter autoresize = no max_width = 708 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 269 90 } size = { 204 34 } text = "xjmt_ui_205" align = center|vcenter autoresize = no max_width = 204 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 482 90 } size = { 153 34 } text = "xjmt_ui_37" align = center|vcenter autoresize = no max_width = 153 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 639 90 } size = { 159 34 } text = "xjmt_ui_39" align = center|vcenter autoresize = no max_width = 159 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 815 90 } size = { 145 34 } text = "xjmt_ui_237" align = center|vcenter autoresize = no max_width = 145 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   icon = { position = { 260 124 } size = { 710 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+   scrollbox = { name = "xjmt_atlas_old" position = { 263 132 } size = { 712 385 } visible = "[GetScriptedGui('xjmt_archive_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    blockoverride "scrollbox_background" {}
+    blockoverride "scrollbox_background_fade" {}
+    blockoverride "scrollbox_margins" {}
+    blockoverride "scrollbox_content" {
+     vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjmt_arc_old')]"
+      item = { widget = { position = { 0 0 } size = { 689 65 } visible = "[GetScriptedGui('xjmt_record_old').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]" datacontext = "[Scope.Char]"
+        portrait_button = {  position = { 0 0 } size = { 52 62 } using = portrait_base
+         blockoverride "portrait_button_template_tooltip" {}
+         portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+         mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+         blockoverride "portrait_button_template_onclick" { onclick = "[GetVariableSystem.Clear('xjmt_atlas')]" onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+         blockoverride "portrait_button_template_onrightclick" { onrightclick = "[GetVariableSystem.Clear('xjmt_atlas')]" onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+        }
+        button_standard_hover = { position = { 53 0 } size = { 633 61 } name = "xjmt_touch_87" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+         onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+         onrightclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onrightclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+         onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+         text_single = { position = { 1 2 } size = { 148 31 } text = "[Character.GetFirstNameNoTooltip]" align = left|vcenter autoresize = no max_width = 148 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+         text_single = { position = { 1 31 } size = { 152 23 } text = "[Character.Custom('XjmtLine')]" align = left|vcenter autoresize = no max_width = 152 fontsize = 16 fontsize_min = 13 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+         text_single = { position = { 163 3 } size = { 153 54 } text = "[Character.Custom('XjmtLand')]" align = center|vcenter autoresize = no max_width = 153 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+         text_single = { position = { 323 3 } size = { 159 54 } text = "[Character.Custom('XjmtSecluded')]" align = center|vcenter autoresize = no max_width = 159 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+         text_single = { position = { 494 3 } size = { 145 54 } text = "[Character.Custom('XjmtSuccession')]" align = center|vcenter autoresize = no max_width = 145 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+        }
+        icon = { position = { 0 62 } size = { 689 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+       }
+      }
+     }
+    }
+   }
+   text_multi = { position = { 275 256 } size = { 673 110 } text = "xjmt_ui_238" align = center|vcenter autoresize = no max_width = 673 fontsize = 19 fontsize_min = 16 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_archive_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+  }
+  icon = { position = { 33 384 } size = { 186 48 } texture = "gfx/interface/xjmt/rubric.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','new')]"  }
+  button_standard_hover = { position = { 34 384 } size = { 184 48 } name = "xjmt_page_new" filter_mouse = all alwaystransparent = no button_ignore = none
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetVariableSystem.Set('xjmt_leaf','new')]"
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_239" align = center|vcenter autoresize = no max_width = 176 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','new')]"  }
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_239" align = center|vcenter autoresize = no max_width = 176 fontsize = 19 fontsize_min = 16 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[Not( GetVariableSystem.HasValue('xjmt_leaf','new') )]"  }
+  }
+  widget = { position = { 0 0 } size = { 1016 620 } visible = "[GetVariableSystem.HasValue('xjmt_leaf','new')]"
+   text_single = { position = { 268 27 } size = { 514 45 } text = "xjmt_ui_240" align = left|vcenter autoresize = no max_width = 514 fontsize = 26 fontsize_min = 23 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_multi = { position = { 260 537 } size = { 708 48 } text = "xjmt_ui_241" align = center|vcenter autoresize = no max_width = 708 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 269 90 } size = { 204 34 } text = "xjmt_ui_205" align = center|vcenter autoresize = no max_width = 204 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 482 90 } size = { 153 34 } text = "xjmt_ui_37" align = center|vcenter autoresize = no max_width = 153 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 639 90 } size = { 159 34 } text = "xjmt_ui_39" align = center|vcenter autoresize = no max_width = 159 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 815 90 } size = { 145 34 } text = "xjmt_ui_237" align = center|vcenter autoresize = no max_width = 145 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   icon = { position = { 260 124 } size = { 710 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+   scrollbox = { name = "xjmt_atlas_new" position = { 263 132 } size = { 712 385 } visible = "[GetScriptedGui('xjmt_archive_new').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    blockoverride "scrollbox_background" {}
+    blockoverride "scrollbox_background_fade" {}
+    blockoverride "scrollbox_margins" {}
+    blockoverride "scrollbox_content" {
+     vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjmt_arc_new')]"
+      item = { widget = { position = { 0 0 } size = { 689 65 } visible = "[GetScriptedGui('xjmt_record_new').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]" datacontext = "[Scope.Char]"
+        portrait_button = {  position = { 0 0 } size = { 52 62 } using = portrait_base
+         blockoverride "portrait_button_template_tooltip" {}
+         portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+         mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+         blockoverride "portrait_button_template_onclick" { onclick = "[GetVariableSystem.Clear('xjmt_atlas')]" onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+         blockoverride "portrait_button_template_onrightclick" { onrightclick = "[GetVariableSystem.Clear('xjmt_atlas')]" onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+        }
+        button_standard_hover = { position = { 53 0 } size = { 633 61 } name = "xjmt_touch_88" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+         onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+         onrightclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onrightclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+         onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+         text_single = { position = { 1 2 } size = { 148 31 } text = "[Character.GetFirstNameNoTooltip]" align = left|vcenter autoresize = no max_width = 148 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+         text_single = { position = { 1 31 } size = { 152 23 } text = "[Character.Custom('XjmtLine')]" align = left|vcenter autoresize = no max_width = 152 fontsize = 16 fontsize_min = 13 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+         text_single = { position = { 163 3 } size = { 153 54 } text = "[Character.Custom('XjmtLand')]" align = center|vcenter autoresize = no max_width = 153 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+         text_single = { position = { 323 3 } size = { 159 54 } text = "[Character.Custom('XjmtSecluded')]" align = center|vcenter autoresize = no max_width = 159 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+         text_single = { position = { 494 3 } size = { 145 54 } text = "[Character.Custom('XjmtSuccession')]" align = center|vcenter autoresize = no max_width = 145 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+        }
+        icon = { position = { 0 62 } size = { 689 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+       }
+      }
+     }
+    }
+   }
+   text_multi = { position = { 275 256 } size = { 673 110 } text = "xjmt_ui_242" align = center|vcenter autoresize = no max_width = 673 fontsize = 19 fontsize_min = 16 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_archive_new').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+  }
+  icon = { position = { 33 440 } size = { 186 48 } texture = "gfx/interface/xjmt/rubric.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','relay')]"  }
+  button_standard_hover = { position = { 34 440 } size = { 184 48 } name = "xjmt_page_relay" filter_mouse = all alwaystransparent = no button_ignore = none
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetVariableSystem.Set('xjmt_leaf','relay')]"
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_243" align = center|vcenter autoresize = no max_width = 176 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[GetVariableSystem.HasValue('xjmt_leaf','relay')]"  }
+   text_single = { position = { 4 0 } size = { 176 48 } text = "xjmt_ui_243" align = center|vcenter autoresize = no max_width = 176 fontsize = 19 fontsize_min = 16 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[Not( GetVariableSystem.HasValue('xjmt_leaf','relay') )]"  }
+  }
+  widget = { position = { 0 0 } size = { 1016 620 } visible = "[GetVariableSystem.HasValue('xjmt_leaf','relay')]"
+   text_single = { position = { 268 27 } size = { 514 45 } text = "xjmt_ui_244" align = left|vcenter autoresize = no max_width = 514 fontsize = 26 fontsize_min = 23 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_multi = { position = { 260 537 } size = { 708 48 } text = "xjmt_ui_245" align = center|vcenter autoresize = no max_width = 708 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+   text_single = { position = { 269 90 } size = { 204 34 } text = "xjmt_ui_246" align = center|vcenter autoresize = no max_width = 204 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 482 90 } size = { 153 34 } text = "xjmt_ui_247" align = center|vcenter autoresize = no max_width = 153 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 639 90 } size = { 159 34 } text = "xjmt_ui_248" align = center|vcenter autoresize = no max_width = 159 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 815 90 } size = { 145 34 } text = "xjmt_ui_249" align = center|vcenter autoresize = no max_width = 145 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   icon = { position = { 260 124 } size = { 710 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+   scrollbox = { name = "xjmt_atlas_relay" position = { 263 132 } size = { 712 385 } visible = "[GetScriptedGui('xjmt_archive_relay').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    blockoverride "scrollbox_background" {}
+    blockoverride "scrollbox_background_fade" {}
+    blockoverride "scrollbox_margins" {}
+    blockoverride "scrollbox_content" {
+     vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjmt_arc_relay')]"
+      item = { widget = { position = { 0 0 } size = { 689 65 } visible = "[GetScriptedGui('xjmt_record_relay').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]" datacontext = "[Scope.Char]"
+        portrait_button = {  position = { 0 0 } size = { 52 62 } using = portrait_base
+         blockoverride "portrait_button_template_tooltip" {}
+         portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+         mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+         blockoverride "portrait_button_template_onclick" { onclick = "[GetVariableSystem.Clear('xjmt_atlas')]" onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+         blockoverride "portrait_button_template_onrightclick" { onrightclick = "[GetVariableSystem.Clear('xjmt_atlas')]" onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+        }
+        button_standard_hover = { position = { 53 0 } size = { 633 61 } name = "xjmt_touch_89" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+         onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+         onrightclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onrightclick = "[GetVariableSystem.Clear('xjmt_atlas')]"
+         onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+         text_single = { position = { 1 2 } size = { 148 31 } text = "[Character.GetFirstNameNoTooltip]" align = left|vcenter autoresize = no max_width = 148 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+         text_single = { position = { 1 31 } size = { 152 23 } text = "[Character.Custom('XjmtSteps')]" align = left|vcenter autoresize = no max_width = 152 fontsize = 16 fontsize_min = 13 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+         text_single = { position = { 163 3 } size = { 153 54 } text = "[Character.Custom('XjmtLine')]" align = center|vcenter autoresize = no max_width = 153 fontsize = 18 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+         text_single = { position = { 323 3 } size = { 159 54 } text = "[Character.Custom('XjmtRank')]" align = center|vcenter autoresize = no max_width = 159 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+         text_single = { position = { 494 3 } size = { 145 54 } text = "[Character.Custom('XjmtTransmission')]" align = center|vcenter autoresize = no max_width = 145 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+        }
+        icon = { position = { 0 62 } size = { 689 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+       }
+      }
+     }
+    }
+   }
+   text_multi = { position = { 275 256 } size = { 673 110 } text = "xjmt_ui_250" align = center|vcenter autoresize = no max_width = 673 fontsize = 19 fontsize_min = 16 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_archive_relay').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+  }
+  text_multi = { position = { 27 494 } size = { 197 55 } text = "xjmt_ui_251" align = center|vcenter autoresize = no max_width = 197 fontsize = 16 fontsize_min = 13 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+ }
+}

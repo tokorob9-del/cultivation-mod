@@ -1,0 +1,1275 @@
+﻿widget = {
+ name = "xjmt_satchel"
+ layer = hud_layer
+ size = { 100% 100% }
+ visible = "[And( Not(GetVariableSystem.Exists('xjd_scroll')), And( And( GetPlayer.IsValid, And( IsDefaultGUIMode, And( Not(IsObserver), And( Not(IsPauseMenuShown), And( Not(IsPausedByEvent), And( Not(IsGameViewOpen('barbershop')), And( Not(IsGameViewOpen('build_queue')), And( Or(Not(IsRightWindowOpen), IsGameViewOpen('decisions')), And( Not(GetVariableSystem.Exists('xj_cc_opened')), Not(GetVariableSystem.Exists('xj_cc_blade_open')) ) ) ) ) ) ) ) ) ), And( GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetVariableSystem.Exists('xjmt_atlas') ) ) ) )]"
+ widget = {
+  name = "xjmt_dock"
+  parentanchor = top|right
+  position = "[Select_CVector2f( IsGameViewOpen('decisions'), '(CVector2f)-664,59', Select_CVector2f( IsGameViewOpen('outliner'), '(CVector2f)-374,70', '(CVector2f)-59,70' ) )]"
+  allow_outside = yes
+  size = "[Select_CVector2f( GetVariableSystem.Exists('xjmt_hide'), '(CVector2f)54,54', Select_CVector2f( And( GetVariableSystem.Exists('xjmt_open'), And( Not( GetVariableSystem.Exists('xjmt_hide') ), Not( IsGameViewOpen('decision_detail') ) ) ), '(CVector2f)342,524', '(CVector2f)342,52' ) )]"
+  state = { name = _hide on_start = "[GetVariableSystem.Clear('xjmt_hint')]" }
+  icon = { position = { 0 0 } size = { 54 54 } texture = "gfx/interface/xjmt/seal_old.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.Exists('xjmt_hide'), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+  icon = { position = { 0 0 } size = { 54 54 } texture = "gfx/interface/xjmt/seal_now.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.Exists('xjmt_hide'), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+  button_standard_hover = { position = { 0 0 } size = { 54 54 } name = "xjmt_restore" visible = "[GetVariableSystem.Exists('xjmt_hide')]" filter_mouse = all alwaystransparent = no button_ignore = none
+   onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+   onclick = "[GetVariableSystem.Clear('xjmt_hide')]"
+   onclick = "[GetVariableSystem.Set('xjmt_open','yes')]"
+  }
+  widget = { position = { 0 0 } size = { 342 52 } name = "xjmt_head" visible = "[Not( GetVariableSystem.Exists('xjmt_hide') )]" filter_mouse = all
+   icon = { position = { 0 0 } size = { 342 52 } texture = "gfx/interface/xjmt/bar_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+   icon = { position = { 0 0 } size = { 342 52 } texture = "gfx/interface/xjmt/bar_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_old_1.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_now_1.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_old_2.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_now_2.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_now_3.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s3').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_old_4.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_now_4.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_old_5.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s5').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 8 6 } size = { 40 40 } texture = "gfx/interface/icons/traits/xjmt_now_5.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_s5').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   text_single = { position = { 47 6 } size = { 71 40 } text = "[GetPlayer.Custom('XjmtRank')]" align = center|vcenter autoresize = no max_width = 71 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 124 6 } size = { 44 40 } text = "xjmt_ui_1" align = center|vcenter autoresize = no max_width = 44 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 166 6 } size = { 56 40 } text = "[GetPlayer.MakeScope.Var('xj_mercy').GetValue|0]" align = center|vcenter autoresize = no max_width = 56 fontsize = 19 fontsize_min = 16 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+   text_single = { position = { 224 6 } size = { 42 40 } text = "xjmt_ui_2" align = center|vcenter autoresize = no max_width = 42 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   text_single = { position = { 262 6 } size = { 30 40 } text = "[GetPlayer.MakeScope.Var('xj_karma').GetValue|0]" align = center|vcenter autoresize = no max_width = 30 fontsize = 19 fontsize_min = 16 fontcolor = { 1 0.63 0.515 1 } alwaystransparent = yes  }
+   text_single = { position = { 294 5 } size = { 39 42 } text = "xjmt_ui_3" align = center|vcenter autoresize = no max_width = 39 fontsize = 24 fontsize_min = 21 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[Not( And( GetVariableSystem.Exists('xjmt_open'), And( Not( GetVariableSystem.Exists('xjmt_hide') ), Not( IsGameViewOpen('decision_detail') ) ) ) )]"  }
+   text_single = { position = { 294 5 } size = { 39 42 } text = "xjmt_ui_4" align = center|vcenter autoresize = no max_width = 39 fontsize = 24 fontsize_min = 21 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[And( GetVariableSystem.Exists('xjmt_open'), And( Not( GetVariableSystem.Exists('xjmt_hide') ), Not( IsGameViewOpen('decision_detail') ) ) )]"  }
+   button_standard_hover = { position = { 4 4 } size = { 334 44 } name = "xjmt_open_close" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetScriptedGui('xjmt_resume').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    onclick = "[GetVariableSystem.Toggle('xjmt_open')]"
+    onrightclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onrightclick = "[GetVariableSystem.Clear('xjmt_open')]"
+    onrightclick = "[GetVariableSystem.Set('xjmt_hide','yes')]"
+   }
+  }
+  widget = { position = { 0 54 } size = { 342 424 } allow_outside = yes name = "xjmt_panel" visible = "[And( GetVariableSystem.Exists('xjmt_open'), And( Not( GetVariableSystem.Exists('xjmt_hide') ), Not( IsGameViewOpen('decision_detail') ) ) )]" filter_mouse = all
+   icon = { position = { 0 0 } size = { 342 424 } texture = "gfx/interface/xjmt/panel_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+   icon = { position = { 0 0 } size = { 342 424 } texture = "gfx/interface/xjmt/panel_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 13 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( Or( Not( GetVariableSystem.Exists('xjmt_tab') ), GetVariableSystem.HasValue('xjmt_tab','pack') ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 13 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( Or( Not( GetVariableSystem.Exists('xjmt_tab') ), GetVariableSystem.HasValue('xjmt_tab','pack') ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   button_standard_hover = { position = { 13 10 } size = { 59 36 } name = "xjmt_tab_pack" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Set('xjmt_tab','pack')]"
+    text_single = { position = { 0 0 } size = { 59 36 } text = "xjmt_ui_5" align = center|vcenter autoresize = no max_width = 59 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   }
+   icon = { position = { 77 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','path'), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 77 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','path'), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   button_standard_hover = { position = { 77 10 } size = { 59 36 } name = "xjmt_tab_path" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Set('xjmt_tab','path')]"
+    text_single = { position = { 0 0 } size = { 59 36 } text = "xjmt_ui_6" align = center|vcenter autoresize = no max_width = 59 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   }
+   icon = { position = { 141 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','kin'), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 141 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','kin'), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   button_standard_hover = { position = { 141 10 } size = { 59 36 } name = "xjmt_tab_kin" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Set('xjmt_tab','kin')]"
+    onclick = "[GetScriptedGui('xjmt_read').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    text_single = { position = { 0 0 } size = { 59 36 } text = "xjmt_ui_7" align = center|vcenter autoresize = no max_width = 59 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   }
+   icon = { position = { 205 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','book'), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 205 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','book'), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   button_standard_hover = { position = { 205 10 } size = { 59 36 } name = "xjmt_tab_book" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Set('xjmt_tab','book')]"
+    onclick = "[GetScriptedGui('xjmt_reset').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    text_single = { position = { 0 0 } size = { 59 36 } text = "xjmt_ui_8" align = center|vcenter autoresize = no max_width = 59 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   }
+   icon = { position = { 269 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','help'), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   icon = { position = { 269 11 } size = { 60 34 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetVariableSystem.HasValue('xjmt_tab','help'), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+   button_standard_hover = { position = { 269 10 } size = { 59 36 } name = "xjmt_tab_help" filter_mouse = all alwaystransparent = no button_ignore = none
+    onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+    onclick = "[GetVariableSystem.Set('xjmt_tab','help')]"
+    text_single = { position = { 0 0 } size = { 59 36 } text = "xjmt_ui_9" align = center|vcenter autoresize = no max_width = 59 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+   }
+   widget = { position = { 0 0 } size = { 342 424 } name = "xjmt_leaf_pack" visible = "[Or( Not( GetVariableSystem.Exists('xjmt_tab') ), GetVariableSystem.HasValue('xjmt_tab','pack') )]"
+    text_single = { position = { 17 55 } size = { 308 29 } text = "xjmt_ui_10" align = center|vcenter autoresize = no max_width = 308 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    icon = { position = { 18 80 } size = { 306 14 } texture = "gfx/interface/xjmt/rule.dds" alwaystransparent = yes  }
+    button_standard_hover = { position = { 19 93 } size = { 147 31 } name = "xjmt_touch_1" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_11'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_1" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.Var('xj_mercy').GetValue|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 93 } size = { 147 31 } name = "xjmt_touch_2" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_12'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_2" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.Var('xj_karma').GetValue|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 19 126 } size = { 147 31 } name = "xjmt_touch_3" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_14'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_13" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjmt_net')|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 126 } size = { 147 31 } name = "xjmt_touch_4" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_16'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_15" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.Var('xj_rice').GetValue|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 19 159 } size = { 147 31 } name = "xjmt_touch_5" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_18'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_17" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.Var('xj_merits').GetValue|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 159 } size = { 147 31 } name = "xjmt_touch_6" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_20'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_19" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjmt_owned')|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 191 } size = { 306 14 } texture = "gfx/interface/xjmt/rule.dds" alwaystransparent = yes  }
+    button_standard_hover = { position = { 19 205 } size = { 147 31 } name = "xjmt_touch_7" visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_22'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_21" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjgs_known')|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 205 } size = { 147 31 } name = "xjmt_touch_8" visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_24'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_23" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtBond')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 19 236 } size = { 147 31 } name = "xjmt_touch_9" visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_26'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_25" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtRoad')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 236 } size = { 147 31 } name = "xjmt_touch_10" visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_28'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_27" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtForecast')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 19 205 } size = { 147 31 } name = "xjmt_touch_11" visible = "[And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_30'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_29" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.MakeScope.Var('xj_lamp').GetValue|0]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 205 } size = { 147 31 } name = "xjmt_touch_12" visible = "[And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_32'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_31" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtSteps')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 19 236 } size = { 147 31 } name = "xjmt_touch_13" visible = "[And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_34'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_33" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtProvider')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 236 } size = { 147 31 } name = "xjmt_touch_14" visible = "[And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_36'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_35" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtSeat')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 19 205 } size = { 147 31 } name = "xjmt_touch_15" visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_38'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_37" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtLand')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 205 } size = { 147 31 } name = "xjmt_touch_16" visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_40'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_39" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtSecluded')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 19 236 } size = { 147 31 } name = "xjmt_touch_17" visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_42'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_41" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtHome')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 175 236 } size = { 147 31 } name = "xjmt_touch_18" visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_44'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 4 0 } size = { 67 31 } text = "xjmt_ui_43" align = left|vcenter autoresize = no max_width = 67 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+     text_single = { position = { 62 0 } size = { 81 31 } text = "[GetPlayer.Custom('XjmtWait')]" align = right|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 15 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    text_multi = { position = { 28 205 } size = { 286 56 } text = "xjmt_ui_45" align = center|vcenter autoresize = no max_width = 286 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.63 0.515 1 } alwaystransparent = yes visible = "[GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    icon = { position = { 18 268 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    icon = { position = { 18 268 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    button_standard_hover = { position = { 18 268 } size = { 148 36 } name = "xjmt_touch_19" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[CloseGameView('character')]"
+     onclick = "[CloseGameView('holding_view')]"
+     onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+     onclick = "[GetVariableSystem.Set('xjmt_atlas','yes')]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_47'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_46" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 268 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 268 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 268 } size = { 148 36 } name = "xjmt_touch_20" visible = "[Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetVariableSystem.Set('xjmt_tab','path')]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_49'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_48" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 268 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 268 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 268 } size = { 148 36 } name = "xjmt_touch_21" visible = "[GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_fix').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_51'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_50" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+   }
+   widget = { position = { 0 0 } size = { 342 424 } name = "xjmt_leaf_path" visible = "[GetVariableSystem.HasValue('xjmt_tab','path')]"
+    text_single = { position = { 19 52 } size = { 304 29 } text = "[GetPlayer.Custom('XjmtAim')]" align = center|vcenter autoresize = no max_width = 304 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    text_single = { position = { 15 82 } size = { 312 26 } text = "[GetPlayer.Custom('XjmtGoal')]" align = center|vcenter autoresize = no max_width = 312 fontsize = 16 fontsize_min = 13 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    text_single = { position = { 19 48 } size = { 304 23 } text = "[GetPlayer.Custom('XjmtAim')]" align = center|vcenter autoresize = no max_width = 304 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes visible = "[GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    text_single = { position = { 15 71 } size = { 312 20 } text = "[GetPlayer.Custom('XjmtGoal')]" align = center|vcenter autoresize = no max_width = 312 fontsize = 15 fontsize_min = 12 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    button_standard_hover = { position = { 14 91 } size = { 314 21 } name = "xjmt_touch_22" visible = "[GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_life').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_53'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 0 0 } size = { 314 21 } text = "xjmt_ui_52" align = center|vcenter autoresize = no max_width = 314 fontsize = 15 fontsize_min = 12 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    text_single = { position = { 14 106 } size = { 314 26 } text = "xjmt_ui_54" align = center|vcenter autoresize = no max_width = 314 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    text_single = { position = { 14 106 } size = { 314 26 } text = "xjmt_ui_55" align = center|vcenter autoresize = no max_width = 314 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    text_single = { position = { 14 112 } size = { 314 19 } text = "xjmt_ui_55" align = center|vcenter autoresize = no max_width = 314 fontsize = 15 fontsize_min = 12 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    text_single = { position = { 14 106 } size = { 314 26 } text = "xjmt_ui_56" align = center|vcenter autoresize = no max_width = 314 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    text_single = { position = { 14 106 } size = { 314 26 } text = "xjmt_ui_57" align = center|vcenter autoresize = no max_width = 314 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    icon = { position = { 18 127 } size = { 306 14 } texture = "gfx/interface/xjmt/rule.dds" alwaystransparent = yes  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_23" visible = "[GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_fix').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_58'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_50" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 142 } size = { 148 36 } name = "xjmt_touch_24" visible = "[GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[CloseGameView('character')]"
+     onclick = "[CloseGameView('holding_view')]"
+     onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+     onclick = "[GetVariableSystem.Set('xjmt_atlas','yes')]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_46" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_reach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_reach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_25" visible = "[GetScriptedGui('xjmt_reach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_decree').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_60'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_59" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_handover').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_handover').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_26" visible = "[GetScriptedGui('xjmt_handover').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_recall').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_62'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_61" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 142 } size = { 148 36 } name = "xjmt_touch_27" visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[CloseGameView('character')]"
+     onclick = "[CloseGameView('holding_view')]"
+     onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+     onclick = "[GetVariableSystem.Set('xjmt_atlas','yes')]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_63'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_46" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 182 } size = { 148 36 } name = "xjmt_touch_28" visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetVariableSystem.Set('xjmt_tab','kin')]"
+     onclick = "[GetScriptedGui('xjmt_read').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_64" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 182 } size = { 148 36 } name = "xjmt_touch_29" visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetVariableSystem.Set('xjmt_tab','book')]"
+     onclick = "[GetScriptedGui('xjmt_reset').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_65" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    text_multi = { position = { 20 230 } size = { 302 57 } text = "xjmt_ui_66" align = center|vcenter autoresize = no max_width = 302 fontsize = 16 fontsize_min = 13 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[GetScriptedGui('xjmt_form').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_lotus').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_lotus').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_30" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_lotus').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_lotus_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_67" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_precept').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_precept').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_31" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_precept').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_precept_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_69" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_wrath').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_wrath').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_32" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_wrath').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_wrath_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_70" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_desire').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_desire').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_33" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_desire').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_desire_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_71" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_void').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_void').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_34" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_void').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_void_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_72" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_mercy').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_mercy').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_35" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_mercy').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_mercy_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_73" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_mu').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_mu').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_36" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_mu').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_mu_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_74" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_konghai').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_konghai').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_37" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_konghai').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_konghai_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_68'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_75" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_liao').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_liao').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 142 } size = { 148 36 } name = "xjmt_touch_38" visible = "[And( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_l_liao').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_line_liao_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_77'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_76" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    text_single = { position = { 19 142 } size = { 145 36 } text = "xjmt_ui_78" align = center|vcenter autoresize = no max_width = 145 fontsize = 16 fontsize_min = 13 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_site').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"  }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 142 } size = { 148 36 } name = "xjmt_touch_39" visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xjgs_practice_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_80'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_79" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 142 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 142 } size = { 148 36 } name = "xjmt_touch_40" visible = "[And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_sutra_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_82'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_81" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_pilgrimage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_pilgrimage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 182 } size = { 148 36 } name = "xjmt_touch_41" visible = "[GetScriptedGui('xjmt_ready_pilgrimage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_pilgrimage').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_84'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_83" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    text_single = { position = { 19 182 } size = { 145 36 } text = "xjmt_ui_85" align = center|vcenter autoresize = no max_width = 145 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_ready_pilgrimage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_ready_go2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_ready_go2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 182 } size = { 148 36 } name = "xjmt_touch_42" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_ready_go2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_go2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_87'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_86" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 177 182 } size = { 146 36 } name = "xjmt_touch_43" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_ready_go2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_87'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 0 0 } size = { 146 36 } text = "xjmt_ui_86" align = center|vcenter autoresize = no max_width = 146 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_ready_go4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_ready_go4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 182 } size = { 148 36 } name = "xjmt_touch_44" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_ready_go4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_go4').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_89'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_88" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 177 182 } size = { 146 36 } name = "xjmt_touch_45" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_ready_go4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_89'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 0 0 } size = { 146 36 } text = "xjmt_ui_88" align = center|vcenter autoresize = no max_width = 146 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), GetScriptedGui('xjmt_ready_choose').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), GetScriptedGui('xjmt_ready_choose').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 182 } size = { 148 36 } name = "xjmt_touch_46" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), GetScriptedGui('xjmt_ready_choose').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_choose').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_91'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_90" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 177 182 } size = { 146 36 } name = "xjmt_touch_47" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Not( GetScriptedGui('xjmt_ready_choose').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_91'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 0 0 } size = { 146 36 } text = "xjmt_ui_90" align = center|vcenter autoresize = no max_width = 146 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), GetScriptedGui('xjmt_ready_self').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), GetScriptedGui('xjmt_ready_self').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 182 } size = { 148 36 } name = "xjmt_touch_48" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), GetScriptedGui('xjmt_ready_self').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_self').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_93'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_92" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 177 182 } size = { 146 36 } name = "xjmt_touch_49" visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_chosen').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ), Not( GetScriptedGui('xjmt_ready_self').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_93'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 0 0 } size = { 146 36 } text = "xjmt_ui_92" align = center|vcenter autoresize = no max_width = 146 fontsize = 17 fontsize_min = 14 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 182 } size = { 148 36 } name = "xjmt_touch_50" visible = "[And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_vows').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_95'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_94" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_elder').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_elder').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 182 } size = { 148 36 } name = "xjmt_touch_51" visible = "[GetScriptedGui('xjmt_ready_elder').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_elder').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_97'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_96" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_moment').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_moment').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 222 } size = { 148 36 } name = "xjmt_touch_52" visible = "[GetScriptedGui('xjmt_ready_moment').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_moment').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_99'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_98" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 182 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 182 } size = { 148 36 } name = "xjmt_touch_53" visible = "[And( GetScriptedGui('xjmt_ready_life').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_life').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_101'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_100" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_image').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_image').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 222 } size = { 148 36 } name = "xjmt_touch_54" visible = "[GetScriptedGui('xjmt_ready_image').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_image').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_103'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_102" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_southern').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_ready_southern').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 222 } size = { 148 36 } name = "xjmt_touch_55" visible = "[GetScriptedGui('xjmt_ready_southern').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_act_southern').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_105'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_104" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_find').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_find').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 222 } size = { 148 36 } name = "xjmt_touch_56" visible = "[GetScriptedGui('xjmt_find').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_land_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_107'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_106" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_light').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_light').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 222 } size = { 148 36 } name = "xjmt_touch_57" visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_light').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_give_light_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_109'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_108" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 265 } size = { 148 36 } name = "xjmt_touch_58" visible = "[GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'activity_list_detail_host_window', GetActivityType( 'activity_xjmp_vow' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_111'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_110" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 265 } size = { 148 36 } name = "xjmt_touch_59" visible = "[GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'activity_list_detail_host_window', GetActivityType( 'activity_xjmp_grove' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_113'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_112" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_oldsite').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_oldsite').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 265 } size = { 148 36 } name = "xjmt_touch_60" visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_oldsite').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xjgd_relic_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_115'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_114" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( Not( GetScriptedGui('xjmt_oldsite').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( Not( GetScriptedGui('xjmt_oldsite').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 265 } size = { 148 36 } name = "xjmt_touch_61" visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( Not( GetScriptedGui('xjmt_oldsite').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_vow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[CloseGameView('character')]"
+     onclick = "[CloseGameView('holding_view')]"
+     onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+     onclick = "[GetVariableSystem.Set('xjmt_atlas','yes')]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_46" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_temple').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_temple').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 265 } size = { 148 36 } name = "xjmt_touch_62" visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( GetScriptedGui('xjmt_temple').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_rule_abbey_decision' ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_117'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_116" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_temple').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 265 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_temple').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 265 } size = { 148 36 } name = "xjmt_touch_63" visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xjmt_temple').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), And( Not( GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_pedestal_grove').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetVariableSystem.Set('xjmt_tab','help')]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_118" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 18 222 } size = { 148 36 } name = "xjmt_touch_64" visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[CloseGameView('character')]"
+     onclick = "[CloseGameView('holding_view')]"
+     onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+     onclick = "[GetVariableSystem.Set('xjmt_atlas','yes')]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_46" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 222 } size = { 148 36 } name = "xjmt_touch_65" visible = "[And( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetVariableSystem.Set('xjmt_tab','help')]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_119" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s3').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 176 222 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[And( And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s3').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 176 222 } size = { 148 36 } name = "xjmt_touch_66" visible = "[And( GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetScriptedGui('xjmt_s1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetScriptedGui('xjmt_s2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_s3').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[CloseGameView('character')]"
+     onclick = "[CloseGameView('holding_view')]"
+     onclick = "[GetScriptedGui('xjmt_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set('xjmt_leaf','forest')]"
+     onclick = "[GetVariableSystem.Set('xjmt_atlas','yes')]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_46" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+   }
+   widget = { position = { 0 0 } size = { 342 424 } name = "xjmt_leaf_kin" visible = "[GetVariableSystem.HasValue('xjmt_tab','kin')]"
+    text_single = { position = { 20 54 } size = { 194 34 } text = "xjmt_ui_120" align = left|vcenter autoresize = no max_width = 194 fontsize = 20 fontsize_min = 17 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    button_standard_hover = { position = { 222 55 } size = { 95 32 } name = "xjmt_refresh_kin" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_read').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 95 32 } text = "xjmt_ui_121" align = center|vcenter autoresize = no max_width = 95 fontsize = 16 fontsize_min = 13 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 18 83 } size = { 306 14 } texture = "gfx/interface/xjmt/rule.dds" alwaystransparent = yes  }
+    scrollbox = { name = "xjmt_list_kin" position = { 19 99 } size = { 304 166 } visible = "[GetScriptedGui('xjmt_has_kin').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     blockoverride "scrollbox_background" {}
+     blockoverride "scrollbox_background_fade" {}
+     blockoverride "scrollbox_margins" {}
+     blockoverride "scrollbox_content" {
+      vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjmt_kin')]"
+       item = { widget = { position = { 0 0 } size = { 274 54 } visible = "[GetScriptedGui('xjmt_alive').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]" datacontext = "[Scope.Char]"
+         portrait_button = {  position = { 0 0 } size = { 43 52 } using = portrait_base
+          blockoverride "portrait_button_template_tooltip" {}
+          portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+          mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+          blockoverride "portrait_button_template_onclick" { onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+          blockoverride "portrait_button_template_onrightclick" { onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+         }
+         button_standard_hover = { position = { 43 0 } size = { 196 51 } name = "xjmt_touch_67" filter_mouse = all alwaystransparent = no button_ignore = none
+          onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+          onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+          onrightclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+          onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+          text_single = { position = { 6 1 } size = { 119 24 } text = "[Character.Custom2('Xj8Monastic',GetPlayer)]" align = left|vcenter autoresize = no max_width = 119 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+          text_single = { position = { 128 1 } size = { 62 24 } text = "[Character.Custom('XjmtSteps')]" align = right|vcenter autoresize = no max_width = 62 fontsize = 15 fontsize_min = 12 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+          text_single = { position = { 6 24 } size = { 121 24 } text = "[Character.Custom('XjmtLine')]" align = left|vcenter autoresize = no max_width = 121 fontsize = 15 fontsize_min = 12 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+          text_single = { position = { 128 24 } size = { 62 24 } text = "[Character.Custom('XjmtRank')]" align = right|vcenter autoresize = no max_width = 62 fontsize = 16 fontsize_min = 13 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+         }
+         button_standard_hover = { position = { 240 4 } size = { 33 40 } name = "xjmt_appoint_kin" visible = "[And( GetScriptedGui('xjmt_reach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_delegate').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'xjmt_pick_one', Character.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+          onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+          onclick = "[GetScriptedGui('xjmt_delegate').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'xjmt_pick_one', Character.MakeScope ).End )]"
+          state = { name = _mouse_hierarchy_enter
+           on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_123'))]"
+          }
+          state = { name = _mouse_hierarchy_leave
+           on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+          }
+          text_single = { position = { 0 0 } size = { 33 40 } text = "xjmt_ui_122" align = center|vcenter autoresize = no max_width = 33 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+         }
+         icon = { position = { 0 51 } size = { 274 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+        }
+       }
+      }
+     }
+    }
+    text_multi = { position = { 23 115 } size = { 296 106 } text = "xjmt_ui_124" align = center|vcenter autoresize = no max_width = 296 fontsize = 16 fontsize_min = 13 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_has_kin').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 18 266 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    icon = { position = { 18 266 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    button_standard_hover = { position = { 18 266 } size = { 148 36 } name = "xjmt_touch_68" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetVariableSystem.Set('xjmt_tab','book')]"
+     onclick = "[GetScriptedGui('xjmt_reset').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_125" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 176 266 } size = { 148 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+    icon = { position = { 176 266 } size = { 148 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    button_standard_hover = { position = { 176 266 } size = { 148 36 } name = "xjmt_touch_69" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetVariableSystem.Set('xjmt_tab','help')]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_127'))]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+     }
+     text_single = { position = { 5 0 } size = { 138 36 } text = "xjmt_ui_126" align = center|vcenter autoresize = no max_width = 138 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+   }
+   widget = { position = { 0 0 } size = { 342 424 } name = "xjmt_leaf_book" visible = "[GetVariableSystem.HasValue('xjmt_tab','book')]"
+    icon = { position = { 17 55 } size = { 73 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_group0').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 17 55 } size = { 73 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_group0').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 17 55 } size = { 73 30 } name = "xjmt_sort_group0" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_group0').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 73 30 } text = "xjmt_ui_128" align = center|vcenter autoresize = no max_width = 73 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 92 55 } size = { 73 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_group1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 92 55 } size = { 73 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_group1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 92 55 } size = { 73 30 } name = "xjmt_sort_group1" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_group1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 73 30 } text = "xjmt_ui_129" align = center|vcenter autoresize = no max_width = 73 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 167 55 } size = { 73 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_group2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 167 55 } size = { 73 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_group2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 167 55 } size = { 73 30 } name = "xjmt_sort_group2" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_group2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 73 30 } text = "xjmt_ui_130" align = center|vcenter autoresize = no max_width = 73 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 17 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet0').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 17 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet0').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 17 89 } size = { 49 30 } name = "xjmt_sort_facet0" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_facet0').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 49 30 } text = "xjmt_ui_131" align = center|vcenter autoresize = no max_width = 49 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 68 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 68 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 68 89 } size = { 49 30 } name = "xjmt_sort_facet1" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_facet1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 49 30 } text = "xjmt_ui_132" align = center|vcenter autoresize = no max_width = 49 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 119 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 119 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet2').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 119 89 } size = { 49 30 } name = "xjmt_sort_facet2" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_facet2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 49 30 } text = "xjmt_ui_133" align = center|vcenter autoresize = no max_width = 49 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 170 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( And( Not( GetScriptedGui('xjmt_group1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_facet3').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 170 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( And( Not( GetScriptedGui('xjmt_group1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), GetScriptedGui('xjmt_facet3').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 170 89 } size = { 49 30 } name = "xjmt_sort_facet3" visible = "[Not( GetScriptedGui('xjmt_group1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_facet3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 49 30 } text = "xjmt_ui_134" align = center|vcenter autoresize = no max_width = 49 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    text_single = { position = { 170 89 } size = { 49 30 } text = "xjmt_ui_135" align = center|vcenter autoresize = no max_width = 49 fontsize = 13 fontsize_min = 12 fontcolor = { 0.628 0.597 0.531 1 } alwaystransparent = yes visible = "[Not( Not( GetScriptedGui('xjmt_group1').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    icon = { position = { 221 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 221 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet4').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 221 89 } size = { 49 30 } name = "xjmt_sort_facet4" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_facet4').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 49 30 } text = "xjmt_ui_136" align = center|vcenter autoresize = no max_width = 49 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    icon = { position = { 272 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_old.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet5').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+    icon = { position = { 272 89 } size = { 49 30 } texture = "gfx/interface/xjmt/tab_now.dds" alwaystransparent = yes visible = "[And( GetScriptedGui('xjmt_facet5').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"  }
+    button_standard_hover = { position = { 272 89 } size = { 49 30 } name = "xjmt_sort_facet5" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_set_facet5').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 49 30 } text = "xjmt_ui_137" align = center|vcenter autoresize = no max_width = 49 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+    }
+    button_standard_hover = { position = { 249 55 } size = { 74 30 } name = "xjmt_refresh_all" filter_mouse = all alwaystransparent = no button_ignore = none
+     onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+     onclick = "[GetScriptedGui('xjmt_read').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 0 0 } size = { 74 30 } text = "xjmt_ui_138" align = center|vcenter autoresize = no max_width = 74 fontsize = 16 fontsize_min = 13 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+    }
+    scrollbox = { name = "xjmt_list_rows" position = { 19 125 } size = { 304 178 } visible = "[GetScriptedGui('xjmt_has_rows').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     blockoverride "scrollbox_background" {}
+     blockoverride "scrollbox_background_fade" {}
+     blockoverride "scrollbox_margins" {}
+     blockoverride "scrollbox_content" {
+      vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjmt_rows')]"
+       item = { widget = { position = { 0 0 } size = { 274 54 } visible = "[GetScriptedGui('xjmt_alive').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]" datacontext = "[Scope.Char]"
+         portrait_button = {  position = { 0 0 } size = { 43 52 } using = portrait_base
+          blockoverride "portrait_button_template_tooltip" {}
+          portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+          mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+          blockoverride "portrait_button_template_onclick" { onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+          blockoverride "portrait_button_template_onrightclick" { onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+         }
+         button_standard_hover = { position = { 43 0 } size = { 196 51 } name = "xjmt_touch_70" filter_mouse = all alwaystransparent = no button_ignore = none
+          onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+          onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+          onrightclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+          onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+          text_single = { position = { 6 1 } size = { 119 24 } text = "[Character.GetFirstName]" align = left|vcenter autoresize = no max_width = 119 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+          text_single = { position = { 128 1 } size = { 62 24 } text = "[Character.Custom('XjmtSteps')]" align = right|vcenter autoresize = no max_width = 62 fontsize = 15 fontsize_min = 12 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+          text_single = { position = { 6 24 } size = { 121 24 } text = "[Character.Custom('XjmtLine')]" align = left|vcenter autoresize = no max_width = 121 fontsize = 15 fontsize_min = 12 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes  }
+          text_single = { position = { 128 24 } size = { 62 24 } text = "[Character.Custom('XjmtRank')]" align = right|vcenter autoresize = no max_width = 62 fontsize = 16 fontsize_min = 13 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+         }
+         button_standard_hover = { position = { 240 4 } size = { 33 40 } name = "xjmt_appoint_rows" visible = "[And( GetScriptedGui('xjmt_reach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_delegate').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'xjmt_pick_one', Character.MakeScope ).End ) )]" filter_mouse = all alwaystransparent = no button_ignore = none
+          onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+          onclick = "[GetScriptedGui('xjmt_delegate').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'xjmt_pick_one', Character.MakeScope ).End )]"
+          state = { name = _mouse_hierarchy_enter
+           on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_123'))]"
+          }
+          state = { name = _mouse_hierarchy_leave
+           on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+          }
+          text_single = { position = { 0 0 } size = { 33 40 } text = "xjmt_ui_122" align = center|vcenter autoresize = no max_width = 33 fontsize = 17 fontsize_min = 14 fontcolor = { 0.58 0.933 0.831 1 } alwaystransparent = yes  }
+         }
+         icon = { position = { 0 51 } size = { 274 2 } texture = "gfx/interface/xjmt/line.dds" alwaystransparent = yes  }
+        }
+       }
+      }
+     }
+    }
+    text_multi = { position = { 30 159 } size = { 282 92 } text = "xjmt_ui_139" align = center|vcenter autoresize = no max_width = 282 fontsize = 17 fontsize_min = 14 fontcolor = { 0.785 0.765 0.696 1 } alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_has_rows').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+   }
+   widget = { position = { 0 0 } size = { 342 424 } name = "xjmt_leaf_help" visible = "[GetVariableSystem.HasValue('xjmt_tab','help')]"
+    scrollbox = { name = "xjmt_teach" position = { 24 58 } size = { 298 243 }
+     blockoverride "scrollbox_background" {}
+     blockoverride "scrollbox_background_fade" {}
+     blockoverride "scrollbox_margins" {}
+     blockoverride "scrollbox_content" {
+      vbox = {
+       widget = { position = { 0 0 } size = { 277 45 } visible = "[GetScriptedGui('xjmt_hall_lianhua').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+        button_standard_hover = { position = { 14 1 } size = { 245 36 } name = "xjmt_touch_71" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_hall_lianhua_decision' ) )]"
+         state = { name = _mouse_hierarchy_enter
+          on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_141'))]"
+         }
+         state = { name = _mouse_hierarchy_leave
+          on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+         }
+         text_single = { position = { 5 0 } size = { 235 36 } text = "xjmt_ui_140" align = center|vcenter autoresize = no max_width = 235 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        }
+       }
+       widget = { position = { 0 0 } size = { 277 45 } visible = "[GetScriptedGui('xjmt_hall_helin').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+        button_standard_hover = { position = { 14 1 } size = { 245 36 } name = "xjmt_touch_72" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_hall_helin_decision' ) )]"
+         state = { name = _mouse_hierarchy_enter
+          on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_141'))]"
+         }
+         state = { name = _mouse_hierarchy_leave
+          on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+         }
+         text_single = { position = { 5 0 } size = { 235 36 } text = "xjmt_ui_142" align = center|vcenter autoresize = no max_width = 235 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        }
+       }
+       widget = { position = { 0 0 } size = { 277 45 } visible = "[GetScriptedGui('xjmt_hall_newag').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+        button_standard_hover = { position = { 14 1 } size = { 245 36 } name = "xjmt_touch_73" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_hall_newag_decision' ) )]"
+         state = { name = _mouse_hierarchy_enter
+          on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_141'))]"
+         }
+         state = { name = _mouse_hierarchy_leave
+          on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+         }
+         text_single = { position = { 5 0 } size = { 235 36 } text = "xjmt_ui_143" align = center|vcenter autoresize = no max_width = 235 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        }
+       }
+       widget = { position = { 0 0 } size = { 277 45 } visible = "[GetScriptedGui('xjmt_hall_konghai').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+        button_standard_hover = { position = { 14 1 } size = { 245 36 } name = "xjmt_touch_74" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_hall_konghai_decision' ) )]"
+         state = { name = _mouse_hierarchy_enter
+          on_start = "[GetVariableSystem.Set('xjmt_hint', Localize('xjmt_ui_141'))]"
+         }
+         state = { name = _mouse_hierarchy_leave
+          on_start = "[GetVariableSystem.Clear('xjmt_hint')]"
+         }
+         text_single = { position = { 5 0 } size = { 235 36 } text = "xjmt_ui_144" align = center|vcenter autoresize = no max_width = 235 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        }
+       }
+       widget = { position = { 0 0 } size = { 277 45 } visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_oldsite').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+        button_standard_hover = { position = { 14 1 } size = { 245 36 } name = "xjmt_touch_75" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xjgd_relic_decision' ) )]"
+         text_single = { position = { 5 0 } size = { 235 36 } text = "xjmt_ui_114" align = center|vcenter autoresize = no max_width = 235 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        }
+       }
+       widget = { position = { 0 0 } size = { 277 45 } visible = "[And( GetScriptedGui('xjmt_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjmt_temple').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_old.dds" alwaystransparent = yes visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+        icon = { position = { 14 1 } size = { 245 36 } texture = "gfx/interface/xjmt/button_now.dds" alwaystransparent = yes visible = "[Not( GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"  }
+        button_standard_hover = { position = { 14 1 } size = { 245 36 } name = "xjmt_touch_76" filter_mouse = all alwaystransparent = no button_ignore = none
+         onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+         onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_rule_abbey_decision' ) )]"
+         text_single = { position = { 5 0 } size = { 235 36 } text = "xjmt_ui_116" align = center|vcenter autoresize = no max_width = 235 fontsize = 17 fontsize_min = 14 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        }
+       }
+       widget = { position = { 0 0 } size = { 277 113 } visible = "[GetScriptedGui('xjmt_lost').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_145" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 81 } text = "xjmt_ui_146" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 }
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_147" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_148" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 113 } visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_149" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 81 } text = "xjmt_ui_150" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_151" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_152" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 159 } visible = "[GetScriptedGui('xjmt_old').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_153" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 127 } text = "xjmt_ui_154" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_155" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_156" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_157" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_158" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 113 } visible = "[GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_159" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 81 } text = "xjmt_ui_160" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_seven').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_161" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_162" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_south').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_163" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_164" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 159 } visible = "[GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_165" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 127 } text = "xjmt_ui_166" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_seven').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_167" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_168" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 205 } visible = "[GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_169" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 173 } text = "xjmt_ui_170" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 113 } visible = "[GetScriptedGui('xjmt_now').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_106" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 81 } text = "xjmt_ui_171" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 159 } visible = "[GetScriptedGui('xjmt_seven').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_172" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 127 } text = "xjmt_ui_173" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_south').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_174" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_175" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 } visible = "[GetScriptedGui('xjmt_seven').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_176" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_177" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 }
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_178" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_179" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 }
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_180" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_181" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 }
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_182" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_183" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 }
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_184" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_185" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+       widget = { position = { 0 0 } size = { 277 136 }
+        text_single = { position = { 3 0 } size = { 271 26 } text = "xjmt_ui_186" align = left|vcenter autoresize = no max_width = 271 fontsize = 18 fontsize_min = 15 fontcolor = { 1 0.835 0.526 1 } alwaystransparent = yes  }
+        text_multi = { position = { 3 26 } size = { 272 104 } text = "xjmt_ui_187" align = left|vcenter autoresize = no max_width = 272 fontsize = 16 fontsize_min = 15 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes  }
+       }
+      }
+     }
+    }
+   }
+   text_multi = { position = { 36 320 } size = { 270 78 } text = "[GetVariableSystem.Get( 'xjmt_hint' )]" align = center|vcenter autoresize = no max_width = 270 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[GetVariableSystem.Exists('xjmt_hint')]"  }
+   text_multi = { position = { 35 318 } size = { 272 88 } text = "xjmt_ui_188" align = center|vcenter autoresize = no max_width = 272 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[And( Not( GetVariableSystem.Exists('xjmt_hint') ), Or( Not( GetVariableSystem.Exists('xjmt_tab') ), GetVariableSystem.HasValue('xjmt_tab','pack') ) )]"  }
+   text_multi = { position = { 35 318 } size = { 272 88 } text = "[GetPlayer.Custom('XjmtGuide')]" align = center|vcenter autoresize = no max_width = 272 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[And( Not( GetVariableSystem.Exists('xjmt_hint') ), GetVariableSystem.HasValue('xjmt_tab','path') )]"  }
+   text_multi = { position = { 35 318 } size = { 272 88 } text = "xjmt_ui_189" align = center|vcenter autoresize = no max_width = 272 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[And( Not( GetVariableSystem.Exists('xjmt_hint') ), GetVariableSystem.HasValue('xjmt_tab','kin') )]"  }
+   text_multi = { position = { 35 318 } size = { 272 88 } text = "xjmt_ui_190" align = center|vcenter autoresize = no max_width = 272 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[And( Not( GetVariableSystem.Exists('xjmt_hint') ), GetVariableSystem.HasValue('xjmt_tab','book') )]"  }
+   text_multi = { position = { 35 318 } size = { 272 88 } text = "xjmt_ui_191" align = center|vcenter autoresize = no max_width = 272 fontsize = 17 fontsize_min = 14 fontcolor = { 0.973 0.937 0.83 1 } alwaystransparent = yes visible = "[And( Not( GetVariableSystem.Exists('xjmt_hint') ), GetVariableSystem.HasValue('xjmt_tab','help') )]"  }
+widget = { name = "xjd_dock" position = { 0 424 } size = { 342 46 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+button_standard_hover = { name = "xjd_seal" position = { 5 4 } size = { 112 37 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjmt_open')]"
+ onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','arts')]"
+icon = { position = { 0 0 } size = { 112 37 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 102 37 } text = "xjd_pathbutton" align = center|vcenter autoresize = no max_width = 102 fontsize = 16 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_stuff" position = { 119 4 } size = { 85 37 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjmt_open')]"
+ onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','pouch')]"
+icon = { position = { 0 0 } size = { 85 37 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 75 37 } text = "xjd_roll" align = center|vcenter autoresize = no max_width = 75 fontsize = 16 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_vow" position = { 206 4 } size = { 130 37 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjmt_open')]"
+ onclick = "[GetVariableSystem.Clear('xjmt_hint')]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','auto')]"
+icon = { position = { 0 0 } size = { 130 37 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 120 37 } text = "xjd_meditate" align = center|vcenter autoresize = no max_width = 120 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+ }
+
+ }
+
+  }
+ }
+}

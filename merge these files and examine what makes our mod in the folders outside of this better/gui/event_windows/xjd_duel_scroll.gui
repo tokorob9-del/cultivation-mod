@@ -1,0 +1,114 @@
+﻿window = {
+ name = "xjd_duel_scroll"
+ size = { 1120 642 }
+ parentanchor = center widgetanchor = center layer = events alpha = 1
+ datacontext = "[EventWindow.AccessEventWindowData]"
+ using = Event_Window_Debug_EventTools
+ blockoverride "is_event_on_top" { enabled = "[EventWindow.IsOnTop]" }
+ blockoverride "is_event_on_top_close" { trigger_when = "[Not(EventWindow.IsOnTop)]" }
+ background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+icon = { position = { 7 7 } size = { 1106 628 } texture = "gfx/interface/illustrations/event_scenes/xj_sword.dds" alwaystransparent = yes  }
+widget = { name = "xjd_left" position = { 18 17 } size = { 254 602 } filter_mouse = all
+widget = { name = "xjd_lefttitle" position = { 67 0 } size = { 120 39 } 
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 0 0 } size = { 120 39 } text = "xjd_left" align = center|vcenter autoresize = no max_width = 120 fontsize = 18 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+
+ }
+portrait_event = {
+ name = "portrait_left"
+ datacontext = "[EventWindowData.GetPortraitCharacter('left_portrait')]"
+ visible = "[EventWindowData.HasPortraitCharacter('left_portrait')]"
+ position = { -113 31 } size = { 240 240 }
+ blockoverride "portrait_button" {
+  size = { 240 240 }
+  portrait_texture = "[EventWindowData.GetStaticEventPortraitTexture('left_portrait', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+  alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('left_portrait'))]"
+  tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('left_portrait')]"
+ }
+ blockoverride "highlight_visible" { visible = "[Character.IsHovered]" }
+ blockoverride "grayscale" {}
+ }
+widget = { name = "xjd_wholeft" position = { 4 264 } size = { 246 74 } visible = "[EventWindowData.HasPortraitCharacter('left_portrait')]" 
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 6 4 } size = { 234 33 } text = "[EventWindowData.GetPortraitCharacter('left_portrait').GetFirstNameNoTooltip]" align = center|vcenter autoresize = no max_width = 234 fontsize = 24 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 6 37 } size = { 234 29 } text = "[EventWindowData.GetPortraitCharacter('left_portrait').Custom('xjd_clergy')]  ·  [EventWindowData.GetPortraitCharacter('left_portrait').Custom('xjd_line')]" align = center|vcenter autoresize = no max_width = 234 fontsize = 16 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_leftstats" position = { 0 343 } size = { 254 251 } 
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 19 6 } size = { 70 30 } text = "xjd_life" align = left|vcenter autoresize = no max_width = 70 fontsize = 18 fontsize_min = 13 fontcolor = { 1 0.595 0.47 1 } alwaystransparent = yes  }
+text_single = { position = { 98 6 } size = { 137 30 } text = "xjd_hud_mine" align = right|vcenter autoresize = no max_width = 137 fontsize = 19 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+progressbar = { position = { 18 38 } size = { 218 13 } progresstexture = "gfx/interface/progressbars/combat_progress_red.dds" noprogresstexture = "gfx/interface/xjh_lacquer/empty.dds" min = 0 max = 12 value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_mine'))]" alwaystransparent = yes }
+text_single = { position = { 19 69 } size = { 70 30 } text = "[EventWindowData.GetPortraitCharacter('left_portrait').Custom('xjd_en')]" align = left|vcenter autoresize = no max_width = 70 fontsize = 18 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_single = { position = { 98 69 } size = { 137 30 } text = "xjd_hud_energy" align = right|vcenter autoresize = no max_width = 137 fontsize = 19 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+progressbar = { position = { 18 101 } size = { 218 13 } progresstexture = "gfx/interface/progressbars/combat_progress_blue.dds" noprogresstexture = "gfx/interface/xjh_lacquer/empty.dds" min = 0 max = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_mana'))]" value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_energy'))]" alwaystransparent = yes }
+icon = { position = { 13 138 } size = { 228 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 8 146 } size = { 238 30 } text = "[GetPlayer.Custom('xjd_ms')]" align = center|vcenter autoresize = no max_width = 238 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_single = { position = { 8 178 } size = { 238 28 } text = "[GetPlayer.Custom('xjd_burst')]" align = center|vcenter autoresize = no max_width = 238 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 8 209 } size = { 238 30 } text = "[EventWindowData.GetPortraitCharacter('left_portrait').Custom('xjd_mask')]" align = center|vcenter autoresize = no max_width = 238 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+
+ }
+
+ }
+widget = { name = "xjd_right" position = { 848 17 } size = { 254 602 } filter_mouse = all
+widget = { name = "xjd_righttitle" position = { 67 0 } size = { 120 39 } 
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 0 0 } size = { 120 39 } text = "xjd_right" align = center|vcenter autoresize = no max_width = 120 fontsize = 18 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+
+ }
+portrait_event = {
+ name = "portrait_right"
+ datacontext = "[EventWindowData.GetPortraitCharacter('right_portrait')]"
+ visible = "[EventWindowData.HasPortraitCharacter('right_portrait')]"
+ position = { -113 31 } size = { 240 240 }
+ blockoverride "portrait_button" {
+  size = { 240 240 }
+  portrait_texture = "[EventWindowData.GetStaticEventPortraitTexture('right_portrait', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+  alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('right_portrait'))]"
+  tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('right_portrait')]"
+ }
+ blockoverride "highlight_visible" { visible = "[Character.IsHovered]" }
+ blockoverride "grayscale" {}
+ }
+widget = { name = "xjd_whoright" position = { 4 264 } size = { 246 74 } visible = "[EventWindowData.HasPortraitCharacter('right_portrait')]" 
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 6 4 } size = { 234 33 } text = "[EventWindowData.GetPortraitCharacter('right_portrait').GetFirstNameNoTooltip]" align = center|vcenter autoresize = no max_width = 234 fontsize = 24 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 6 37 } size = { 234 29 } text = "[EventWindowData.GetPortraitCharacter('right_portrait').Custom('xjd_clergy')]  ·  [EventWindowData.GetPortraitCharacter('right_portrait').Custom('xjd_line')]" align = center|vcenter autoresize = no max_width = 234 fontsize = 16 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_rightstats" position = { 0 343 } size = { 254 251 } 
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 19 6 } size = { 70 30 } text = "xjd_life" align = left|vcenter autoresize = no max_width = 70 fontsize = 18 fontsize_min = 13 fontcolor = { 1 0.595 0.47 1 } alwaystransparent = yes  }
+text_single = { position = { 98 6 } size = { 137 30 } text = "xjd_hud_other" align = right|vcenter autoresize = no max_width = 137 fontsize = 19 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+progressbar = { position = { 18 38 } size = { 218 13 } progresstexture = "gfx/interface/progressbars/combat_progress_red.dds" noprogresstexture = "gfx/interface/xjh_lacquer/empty.dds" min = 0 max = 12 value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_other'))]" alwaystransparent = yes }
+text_single = { position = { 19 69 } size = { 70 30 } text = "[EventWindowData.GetPortraitCharacter('right_portrait').Custom('xjd_en')]" align = left|vcenter autoresize = no max_width = 70 fontsize = 18 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_single = { position = { 98 69 } size = { 137 30 } text = "xjd_hud_esupply" align = right|vcenter autoresize = no max_width = 137 fontsize = 19 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+progressbar = { position = { 18 101 } size = { 218 13 } progresstexture = "gfx/interface/progressbars/combat_progress_blue.dds" noprogresstexture = "gfx/interface/xjh_lacquer/empty.dds" min = 0 max = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_pool'))]" value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_esupply'))]" alwaystransparent = yes }
+icon = { position = { 13 138 } size = { 228 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 8 146 } size = { 238 30 } text = "[GetPlayer.Custom('xjd_es')]" align = center|vcenter autoresize = no max_width = 238 fontsize = 16 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 8 178 } size = { 238 28 } text = "[GetPlayer.Custom('xjd_reading')]" align = center|vcenter autoresize = no max_width = 238 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 8 209 } size = { 238 30 } text = "[EventWindowData.GetPortraitCharacter('right_portrait').Custom('xjd_mask')]" align = center|vcenter autoresize = no max_width = 238 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+
+ }
+
+ }
+widget = { name = "xjd_plate" position = { 289 18 } size = { 542 602 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 12 8 } size = { 518 38 } text = "[EventWindowData.GetTitle]" align = center|vcenter autoresize = no max_width = 518 fontsize = 24 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 22 50 } size = { 496 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 10 54 } size = { 175 30 } text = "[GetPlayer.Custom('xjd_turn')]" align = center|vcenter autoresize = no max_width = 175 fontsize = 19 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_single = { position = { 192 54 } size = { 137 30 } text = "xjd_score" align = center|vcenter autoresize = no max_width = 137 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 325 54 } size = { 204 30 } text = "[GetPlayer.Custom('xjd_prev')]" align = center|vcenter autoresize = no max_width = 204 fontsize = 16 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+scrollarea = { name = "description_scrollarea" position = { 22 90 } size = { 500 119 } scrollbarpolicy_horizontal = always_off scrollbar_vertical = { using = Scrollbar_Vertical }
+scrollwidget = {
+ text_multi = { name = "description" minimumsize = { 474 -1 } maximumsize = { 474 -1 } autoresize = yes text = "[EventWindowData.GetDescription]" fontsize = 16 }
+ } }
+icon = { position = { 22 213 } size = { 496 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+scrollarea = { name = "moves_scrollarea" position = { 11 223 } size = { 524 363 } scrollbarpolicy_horizontal = always_off scrollbar_vertical = { using = Scrollbar_Vertical }
+scrollwidget = {
+ vbox = { name = "option_grid" datamodel = "[EventWindowData.GetOptions]" spacing = 2
+ item = { button_event_standard = { name = "event_option_button" size = { 497 37 } enabled = "[EventOption.IsValid]" onclick = "[EventOption.Select]" clicksound = "[EventOption.GetClickSound]" button_event_shortcut = {} button_event_preview = {} onmousehierarchyenter = "[EventOption.OnEnter]" onmousehierarchyleave = "[EventOption.OnLeave]" tooltip = "EVENT_TOOLTIP_SHORTCUT" tooltip_visible = "[Not( StringIsEmpty( EventOption.GetTooltip ) )]" using = tooltip_ws tooltipwidget = { using = DefaultTooltipWidget } icon = { texture = "gfx/interface/xjh_lacquer/button.dds" size = { 100% 100% } alwaystransparent = yes } text_single = { text = "[EventOption.GetText]" position = { 8 0 } size = { 481 37 } align = center|vcenter max_width = 481 fontsize = 17 fontsize_min = 12 autoresize = no alwaystransparent = yes fontcolor = { 0.99 0.935 0.79 1 } } } } }
+ } }
+
+ }
+}

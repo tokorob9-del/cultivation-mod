@@ -1,0 +1,154 @@
+﻿widget = {
+ name = "xjat_board"
+ size = { 100% 100% }
+ visible = "[ActivityPlanner.IsPlanningStage( 'phases' )]"
+ using = Activity_Planner_Widget
+ widget = {
+  name = "xjat_center"
+  parentanchor = center
+  size = { 668 504 }
+  using = Window_Background
+  blockoverride "bg_margins" { margin = { 0 0 } }
+  background = { texture = "gfx/interface/component_tiles/tile_vignette_3px.dds" spriteType = Corneredtiled spriteborder = { 5 5 } alpha = 0.65 }
+  text_single = {
+   autoresize = no
+   position = { 24 10 } size = { 620 36 } align = center|nobaseline
+   text = "xjat_heading" fontsize = 24 default_format = "#high"
+  }
+  text_single = {
+   autoresize = no
+   position = { 16 47 } size = { 636 26 } align = center|nobaseline
+   text = "xjat_place" fontsize = 16
+  }
+  widget = {
+   position = { 21 84 }
+   size = { 626 293 }
+   vbox = {
+   spacing = 7
+   ignoreinvisible = yes
+   datamodel = "[ActivityType.GetPickablePhases]"
+   item = {
+    button_standard = {
+     name = "xjat_slot"
+     size = { 626 68 }
+     visible = "[ActivityPhase.IsShown( GetPlayer, ActivityPlanner.GetSelectedSpecialOption )]"
+     enabled = "[And( ActivityPlanner.IsEditingAnyPhase, PlannerCanPickActivityPhase( ActivityPhase, ActivityPlanner.GetSingleLocationPhase.GetLocation ) )]"
+     onclick = "[ActivityPlanner.SelectPhaseType( ActivityPhase.Self )]"
+     icon = {
+      position = { 10 6 }
+      size = { 56 56 }
+      alwaystransparent = yes
+      texture = "[ActivityPhase.GetIcon]"
+     }
+     text_single = {
+      autoresize = no
+      position = { 74 0 }
+      size = { 101 68 }
+      alwaystransparent = yes
+      fontsize = 20
+      align = left|vcenter|nobaseline
+      default_format = "#high"
+      text = "[ActivityPhase.GetName]"
+     }
+
+     text_multi = {
+      visible = "[EqualTo_string( ActivityPhase.GetKey, 'tournament_phase_duel' )]"
+      position = { 182 0 }
+      size = { 432 68 }
+      max_width = 432
+      align = left|vcenter
+      autoresize = no
+      fontsize = 16
+      alwaystransparent = yes
+      text = "tournament_phase_duel_desc"
+     }
+     text_multi = {
+      visible = "[EqualTo_string( ActivityPhase.GetKey, 'tournament_phase_melee' )]"
+      position = { 182 0 }
+      size = { 432 68 }
+      max_width = 432
+      align = left|vcenter
+      autoresize = no
+      fontsize = 16
+      alwaystransparent = yes
+      text = "tournament_phase_melee_desc"
+     }
+     text_multi = {
+      visible = "[EqualTo_string( ActivityPhase.GetKey, 'tournament_phase_archery' )]"
+      position = { 182 0 }
+      size = { 432 68 }
+      max_width = 432
+      align = left|vcenter
+      autoresize = no
+      fontsize = 16
+      alwaystransparent = yes
+      text = "tournament_phase_archery_desc"
+     }
+     text_multi = {
+      visible = "[EqualTo_string( ActivityPhase.GetKey, 'tournament_phase_board_game' )]"
+      position = { 182 0 }
+      size = { 432 68 }
+      max_width = 432
+      align = left|vcenter
+      autoresize = no
+      fontsize = 16
+      alwaystransparent = yes
+      text = "tournament_phase_board_game_desc"
+     }
+    }
+   }
+   }
+  }
+  text_single = {
+   autoresize = no
+   visible = "[ActivityPlanner.IsEditingAnyPhase]"
+   position = { 24 388 } size = { 620 33 } align = center|nobaseline
+   text = "xjat_pick" fontsize = 17
+  }
+  widget = {
+   visible = "[Not( ActivityPlanner.IsEditingAnyPhase )]"
+   position = { 40 392 }
+   size = { 588 36 }
+   hbox = {
+   datamodel = "[ActivityPlanner.AccessPlayerPickedPhases]"
+   item = {
+    hbox = {
+     spacing = 24
+     text_single = {
+      autoresize = no
+      visible = "[PlannedActivityPhase.HasPhase]"
+      size = { 205 32 }
+      text = "xjat_picked"
+      default_format = "#high"
+      align = nobaseline
+     }
+     button_standard = {
+      size = { 150 35 }
+      text = "xjat_edit"
+      onclick = "[ActivityPlanner.StartEditingPhase( PlannedActivityPhase.AccessSelf, 'phase' )]"
+     }
+    }
+   }
+   }
+  }
+  button_standard = {
+   visible = "[And( Not(ActivityPlanner.HasPickedPhase),Not(ActivityPlanner.IsEditingAnyPhase) )]"
+   position = { 245 390 } size = { 178 37 }
+   text = "xjat_add"
+   onclick = "[ActivityPlanner.AddPhase( 'phase' )]"
+  }
+  button_standard = {
+   position = { 35 442 } size = { 152 44 }
+   text = "xjat_leave"
+   onclick = "[ActivityPlanner.Close]"
+  }
+  button_primary = {
+   name = "xjat_continue"
+   position = { 370 442 } size = { 260 44 }
+   text = "xjat_yes"
+   enabled = "[And( Not( ActivityPlanner.IsEditingAnyPhase ),ActivityPlanner.CanProgressPlanningStage )]"
+   tooltip = "[ActivityPlanner.GetCanProgressPlanningStageTooltip]"
+   onclick = "[ActivityPlanner.ProgressPlanningStage]"
+  }
+ }
+}

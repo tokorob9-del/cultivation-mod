@@ -1,0 +1,263 @@
+﻿widget = { position = { 0 0 } size = { 100% 100% } visible = "[And( And( And( GetPlayer.IsValid, And( IsDefaultGUIMode, And( Not( IsObserver ), And( Not( IsPauseMenuShown ), Not( IsGameViewOpen('barbershop') ) ) ) ) ), And( And( Not( IsLeftWindowOpen ), Not( IsGameViewOpen( 'holding_view' ) ) ), And( Not( GetVariableSystem.Exists( 'xj_cc_opened' ) ), Not( GetVariableSystem.Exists( 'xj_cc_blade_open' ) ) ) ) ), Not( GetVariableSystem.Exists('xjmt_atlas') ) )]" name = "xj_jb_hud" layer = hud_layer
+button_normal = { position = { 12 118 } size = { 68 144 } name = "xj_cc_sword_toggle" texture = "gfx/interface/xj_cc/hud.dds"
+ framesize = { 68 144 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ tooltip = "xj_jbu_hudtip"  parentanchor = left|vcenter
+onclick = "[GetScriptedGui('xj_jb_all').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_blade_tab', 'all' )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_blade_open', 'yes' )]"
+text_single = { position = { 20 29 } size = { 27 19 } text = "xj_jbu_char_0" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 20 46 } size = { 27 19 } text = "xj_jbu_char_1" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 20 63 } size = { 27 19 } text = "xj_jbu_char_2" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 20 80 } size = { 27 19 } text = "xj_jbu_char_3" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 27 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+
+}
+
+}
+widget = { position = { 0 0 } size = { 100% 100% } visible = "[And( GetPlayer.IsValid, And( IsDefaultGUIMode, And( Not( IsObserver ), And( Not( IsPauseMenuShown ), Not( IsGameViewOpen('barbershop') ) ) ) ) )]" name = "xj_jb_window" layer = middle
+window = { position = { 0 0 } size = { 1064 664 } name = "xj_jb_book" layer = windows_layer parentanchor = center filter_mouse = all visible = "[GetVariableSystem.Exists( 'xj_cc_blade_open' )]"
+icon = { position = { 16 16 } size = { 1032 632 } texture = "gfx/interface/xj_cc/silk.dds" alwaystransparent = yes 
+
+}
+icon = { position = { 0 0 } size = { 1064 664 } texture = "gfx/interface/xj_cc/jian.dds" alwaystransparent = yes 
+
+}
+button_normal = { position = { 594 48 } size = { 132 40 } texture = "gfx/interface/xj_cc/tab.dds"
+ framesize = { 132 40 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ tooltip = "xj_jbu_jumpt"  
+onclick = "[GetScriptedGui('xj_jb_shut').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_open' )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_tab' )]"
+onclick = "[GetScriptedGui('xj_cc_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_tab', 'river' )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_focus', 'waterkan' )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_sub', 'kin' )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_mode', 'seat' )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_opened', 'yes' )]"
+text_single = { position = { 1 0 } size = { 130 40 } text = "xj_jbu_jump" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 130 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+
+}
+button_normal = { position = { 732 48 } size = { 132 40 } texture = "gfx/interface/xj_cc/tab.dds"
+ framesize = { 132 40 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+  
+onclick = "[GetScriptedGui('xj_jb_shut').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_open' )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_tab' )]"
+onclick = "[GetScriptedGui('xj_jb_text').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+text_single = { position = { 1 0 } size = { 130 40 } text = "xj_jbu_index" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 130 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+
+}
+button_normal = { position = { 882 50 } size = { 72 36 } texture = "gfx/interface/xj_cc/small.dds"
+ framesize = { 72 36 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ tooltip = "xj_jbu_fresht"  
+onclick = "[GetScriptedGui('xj_jb_renew').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+text_single = { position = { 1 0 } size = { 70 36 } text = "xj_jbu_fresh" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 70 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_604124" fontcolor = { 0.3765 0.2549 0.1412 1.0 } 
+
+}
+
+}
+button_normal = { position = { 961 50 } size = { 72 36 } texture = "gfx/interface/xj_cc/red.dds"
+ framesize = { 72 36 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+  shortcut = close_window
+onclick = "[GetScriptedGui('xj_jb_shut').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_open' )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_tab' )]"
+text_single = { position = { 1 0 } size = { 70 36 } text = "xj_jbu_close" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 70 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_953924" fontcolor = { 0.5843 0.2235 0.1412 1.0 } 
+
+}
+
+}
+icon = { position = { 30 108 } size = { 1004 524 } texture = "gfx/interface/xj_cc/gallery.dds" alwaystransparent = yes 
+
+}
+button_normal = { position = { 43 131 } size = { 116 36 } name = "xj_cc_jb_filter_all" texture = "gfx/interface/xj_cc/row.dds"
+ framesize = { 116 36 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ down = "[GetVariableSystem.HasValue( 'xj_cc_blade_tab', 'all' )]"  
+onclick = "[GetScriptedGui('xj_jb_all').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_blade_tab', 'all' )]"
+text_single = { position = { 1 0 } size = { 114 36 } text = "xj_jbu_all" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 114 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+
+}
+button_normal = { position = { 164 131 } size = { 116 36 } name = "xj_cc_jb_filter_live" texture = "gfx/interface/xj_cc/row.dds"
+ framesize = { 116 36 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ down = "[GetVariableSystem.HasValue( 'xj_cc_blade_tab', 'live' )]"  
+onclick = "[GetScriptedGui('xj_jb_live').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_blade_tab', 'live' )]"
+text_single = { position = { 1 0 } size = { 114 36 } text = "xj_jbu_live" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 114 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+
+}
+button_normal = { position = { 285 131 } size = { 116 36 } name = "xj_cc_jb_filter_left" texture = "gfx/interface/xj_cc/row.dds"
+ framesize = { 116 36 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ down = "[GetVariableSystem.HasValue( 'xj_cc_blade_tab', 'left' )]"  
+onclick = "[GetScriptedGui('xj_jb_left').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_blade_tab', 'left' )]"
+text_single = { position = { 1 0 } size = { 114 36 } text = "xj_jbu_left" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 114 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+
+}
+button_normal = { position = { 406 131 } size = { 116 36 } name = "xj_cc_jb_filter_dim" texture = "gfx/interface/xj_cc/row.dds"
+ framesize = { 116 36 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ down = "[GetVariableSystem.HasValue( 'xj_cc_blade_tab', 'dim' )]"  
+onclick = "[GetScriptedGui('xj_jb_dim').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Set( 'xj_cc_blade_tab', 'dim' )]"
+text_single = { position = { 1 0 } size = { 114 36 } text = "xj_jbu_dim" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 114 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+
+}
+text_single = { position = { 539 131 } size = { 342 36 } text = "xj_jbu_note" fontsize = 16 fontsize_min = 14 autoresize = no max_width = 342 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_67513d" fontcolor = { 0.4039 0.3176 0.2392 1.0 } 
+
+}
+text_single = { position = { 895 131 } size = { 121 36 } text = "xj_jbu_sum" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 121 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 43 177 } size = { 247 33 } text = "xj_jbu_head0" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 247 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 299 177 } size = { 212 33 } text = "xj_jbu_head1" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 212 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 521 177 } size = { 110 33 } text = "xj_jbu_head2" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 110 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 639 177 } size = { 220 33 } text = "xj_jbu_head3" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 220 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+text_single = { position = { 871 177 } size = { 133 33 } text = "xj_jbu_head4" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 133 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_753527" fontcolor = { 0.4588 0.2078 0.1529 1.0 } 
+
+}
+scrollbox = { position = { 42 214 } size = { 984 408 } visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('xj_rowsword').GetValue, '(CFixedPoint)0' )]" name = "xj_jb_roll"
+blockoverride "scrollbox_background" {}
+ blockoverride "scrollbox_background_fade" {}
+ blockoverride "scrollbox_margins" {}
+ blockoverride "scrollbox_content" {
+   vbox = {
+      datamodel = "[GetPlayer.MakeScope.GetList('xj_sword_roll')]"
+      item = { widget = { position = { 0 0 } size = { 964 72 } datacontext = "[Scope.Char]"
+widget = { position = { 0 0 } size = { 263 72 } visible = "[GetScriptedGui('xj_jb_see_known').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]" 
+portrait_button = { position = { 4 3 } size = { 54 66 } using = portrait_base
+ portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+ mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+ blockoverride "portrait_button_template_onclick" {
+ onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+onclick = "[GetScriptedGui('xj_jb_shut').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_open' )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_tab' )]"
+ }
+ blockoverride "portrait_button_template_onrightclick" {}
+ 
+
+}
+button_normal = { position = { 53 18 } size = { 208 36 } texture = "gfx/interface/xj_cc/link.dds"
+ framesize = { 208 36 }
+ gfxtype = togglepushbuttongfx effectname = "NoHighlight"
+ upframe = 1 uphoverframe = 2 uppressedframe = 3
+ downframe = 4 downhoverframe = 4 downpressedframe = 4 disableframe = 7
+ tooltip = "xj_jbu_go"  
+onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+onclick = "[GetScriptedGui('xj_jb_shut').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_open' )]"
+onclick = "[GetVariableSystem.Clear( 'xj_cc_blade_tab' )]"
+text_single = { position = { 1 0 } size = { 206 36 } text = "[Character.Custom('xj_jb_who')]" fontsize = 19 fontsize_min = 14 autoresize = no max_width = 206 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_17493e" fontcolor = { 0.0902 0.2863 0.2431 1.0 } 
+
+}
+
+}
+
+}
+widget = { position = { 0 0 } size = { 257 72 } visible = "[Not( GetScriptedGui('xj_jb_see_known').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) )]" 
+icon = { position = { 10 9 } size = { 54 54 } texture = "gfx/interface/xj_book_button.dds" alwaystransparent = yes
+
+}
+text_single = { position = { 61 0 } size = { 190 72 } text = "xj_jbu_lost" fontsize = 19 fontsize_min = 14 autoresize = no max_width = 190 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_67513d" fontcolor = { 0.4039 0.3176 0.2392 1.0 } 
+
+}
+
+}
+widget = { position = { 0 0 } size = { 964 72 } visible = "[GetScriptedGui('xj_jb_see_live').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]" alwaystransparent = yes
+text_single = { position = { 252 0 } size = { 205 72 } text = "[Character.Custom('xj_jb_house')]" fontsize = 17 fontsize_min = 14 autoresize = no max_width = 205 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+text_single = { position = { 462 0 } size = { 118 72 } text = "[Character.Custom('xj_jian_short')]" fontsize = 19 fontsize_min = 14 autoresize = no max_width = 118 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+text_single = { position = { 575 0 } size = { 230 72 } text = "[Character.Custom('xj_jian_full')]" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 230 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+text_single = { position = { 807 0 } size = { 155 72 } text = "[Character.Custom('xj_jb_mark')]" fontsize = 17 fontsize_min = 14 autoresize = no max_width = 155 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_382920" fontcolor = { 0.2196 0.1608 0.1255 1.0 } 
+
+}
+
+}
+widget = { position = { 0 0 } size = { 964 72 } visible = "[Not( GetScriptedGui('xj_jb_see_live').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) )]" alwaystransparent = yes
+text_single = { position = { 252 0 } size = { 205 72 } text = "[Character.Custom('xj_jb_house')]" fontsize = 17 fontsize_min = 14 autoresize = no max_width = 205 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_837C70" fontcolor = { 0.5137 0.4863 0.4392 1.0 } 
+
+}
+text_single = { position = { 462 0 } size = { 118 72 } text = "[Character.Custom('xj_jian_short')]" fontsize = 19 fontsize_min = 14 autoresize = no max_width = 118 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_837C70" fontcolor = { 0.5137 0.4863 0.4392 1.0 } 
+
+}
+text_single = { position = { 575 0 } size = { 230 72 } text = "[Character.Custom('xj_jian_full')]" fontsize = 18 fontsize_min = 14 autoresize = no max_width = 230 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_837C70" fontcolor = { 0.5137 0.4863 0.4392 1.0 } 
+
+}
+text_single = { position = { 807 0 } size = { 155 72 } text = "[Character.Custom('xj_jb_mark')]" fontsize = 17 fontsize_min = 14 autoresize = no max_width = 155 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_837C70" fontcolor = { 0.5137 0.4863 0.4392 1.0 } 
+
+}
+
+}
+
+}
+ }
+   }
+ }
+
+}
+text_single = { position = { 56 287 } size = { 954 45 } text = "xj_jbu_none" fontsize = 19 fontsize_min = 14 autoresize = no max_width = 954 alwaystransparent = yes align = center|nobaseline default_format = "#xj_cc_67513d" fontcolor = { 0.4039 0.3176 0.2392 1.0 } visible = "[Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('xj_rowsword').GetValue, '(CFixedPoint)0' ) )]"
+
+}
+
+}
+
+}

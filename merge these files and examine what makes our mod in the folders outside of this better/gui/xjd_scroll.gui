@@ -1,0 +1,498 @@
+﻿widget = { name = "xjd_codex" position = { 0 0 } size = { 100% 100% } visible = "[And( GetPlayer.IsValid, And( Not(IsObserver), And( Not(IsPauseMenuShown), And( Not(IsPausedByEvent), GetVariableSystem.Exists('xjd_scroll') ) ) ) )]" layer = hud_layer
+widget = { name = "xjd_book" position = { 0 0 } size = { 1016 610 } parentanchor = center widgetanchor = center filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+icon = { position = { 8 8 } size = { 1000 594 } texture = "gfx/interface/illustrations/event_scenes/xj_study.dds" alwaystransparent = yes  }
+widget = { name = "xjd_head" position = { 16 15 } size = { 984 74 } 
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 20 4 } size = { 293 34 } text = "[GetPlayer.GetFirstNameNoTooltip]" align = left|vcenter autoresize = no max_width = 293 fontsize = 23 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 20 38 } size = { 296 27 } text = "[GetPlayer.Custom('xjd_clergy')]　·　[GetPlayer.Custom('xjd_line')]" align = left|vcenter autoresize = no max_width = 296 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+
+ }
+button_standard_hover = { name = "xjd_tabarts" position = { 346 26 } size = { 167 50 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','arts')]"
+icon = { position = { 0 0 } size = { 167 50 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 50 } text = "[GetPlayer.Custom('xjd_entry')]" align = center|vcenter autoresize = no max_width = 157 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+widget = { name = "xjd_curarts" position = { 356 75 } size = { 146 5 } visible = "[GetVariableSystem.HasValue('xjd_scroll','arts')]" alwaystransparent = yes
+icon = { position = { 0 0 } size = { 146 5 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_pagearts" position = { 0 0 } size = { 1016 610 } visible = "[And( Not(And(GetPlayer.IsValid,GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))), GetVariableSystem.HasValue('xjd_scroll','arts') )]" 
+widget = { name = "xjd_cards" position = { 16 94 } size = { 332 500 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 300 32 } text = "xjd_head_cards" align = left|vcenter autoresize = no max_width = 300 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 300 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+scrollarea = { position = { 12 57 } size = { 308 341 } scrollbarpolicy_horizontal = always_off scrollbar_vertical = { using = Scrollbar_Vertical }
+ scrollwidget = { vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjd_cards')]" spacing = 4
+ item = { widget = { size = { 286 56 } filter_mouse = all datacontext = "[Scope.Trait]" tooltip = "[Trait.GetDescription(GetPlayer)]"
+icon = { position = { 0 0 } size = { 286 56 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+icon = { position = { 10 6 } size = { 44 44 } texture = "[Trait.GetIcon(GetPlayer)]" alwaystransparent = yes }
+text_multi = { position = { 62 1 } size = { 212 54 } text = "[Trait.GetNameNoTooltip(GetPlayer)]" align = left|vcenter autoresize = no max_width = 212 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+ } } } } }
+text_multi = { position = { 24 110 } size = { 284 120 } text = "xjd_empty_cards" align = center|vcenter autoresize = no max_width = 284 fontsize = 17 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('xjd_cards'))]"  }
+icon = { position = { 14 403 } size = { 302 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 14 410 } size = { 302 32 } text = "xjd_hover_cards" align = center|vcenter autoresize = no max_width = 302 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_again_cards" position = { 51 448 } size = { 226 38 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ tooltip = "xjd_ag_tip"
+icon = { position = { 0 0 } size = { 226 38 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 216 38 } text = "xjd_again" align = center|vcenter autoresize = no max_width = 216 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_combo" position = { 355 94 } size = { 645 200 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "[GetPlayer.Custom('xjd_want')]" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 20 49 } size = { 605 66 } text = "[GetPlayer.Custom('xjl_pair')]" align = left|vcenter autoresize = no max_width = 605 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_multi = { position = { 20 118 } size = { 605 35 } text = "[GetPlayer.Custom('xjl_partner')]" align = left|vcenter autoresize = no max_width = 605 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+icon = { position = { 16 156 } size = { 611 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 22 159 } size = { 111 33 } text = "xjd_def" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 159 } size = { 484 33 } text = "[GetPlayer.Custom('xjd_counter')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_handc" position = { 355 298 } size = { 209 230 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 177 32 } text = "[GetPlayer.Custom('xjwf_name_c')]" align = left|vcenter autoresize = no max_width = 177 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 177 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 10 51 } size = { 185 26 } text = "xjd_feec" align = left|vcenter autoresize = no max_width = 185 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_multi = { position = { 13 79 } size = { 181 93 } text = "[GetPlayer.Custom('xjwf_tip_c')]" align = left|vcenter autoresize = no max_width = 181 fontsize = 15 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_putc" position = { 11 180 } size = { 185 38 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_slot1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ tooltip = "xjd_quick"
+ enabled = "[GetScriptedGui('xjd_slot1').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 185 38 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 175 38 } text = "[GetPlayer.Custom('xjd_slot1')]" align = center|vcenter autoresize = no max_width = 175 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_handf" position = { 573 298 } size = { 209 230 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 177 32 } text = "[GetPlayer.Custom('xjwf_name_f')]" align = left|vcenter autoresize = no max_width = 177 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 177 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 10 51 } size = { 185 26 } text = "xjd_feef" align = left|vcenter autoresize = no max_width = 185 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_multi = { position = { 13 79 } size = { 181 93 } text = "[GetPlayer.Custom('xjwf_tip_f')]" align = left|vcenter autoresize = no max_width = 181 fontsize = 15 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_putf" position = { 11 180 } size = { 185 38 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_slot2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ tooltip = "xjd_quick"
+ enabled = "[GetScriptedGui('xjd_slot2').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 185 38 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 175 38 } text = "[GetPlayer.Custom('xjd_slot2')]" align = center|vcenter autoresize = no max_width = 175 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_handj" position = { 791 298 } size = { 209 230 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 177 32 } text = "[GetPlayer.Custom('xjwf_name_j')]" align = left|vcenter autoresize = no max_width = 177 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 177 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 10 51 } size = { 185 26 } text = "xjd_feej" align = left|vcenter autoresize = no max_width = 185 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_multi = { position = { 13 79 } size = { 181 93 } text = "[GetPlayer.Custom('xjwf_tip_j')]" align = left|vcenter autoresize = no max_width = 181 fontsize = 15 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_putj" position = { 11 180 } size = { 185 38 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_slot3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ tooltip = "xjd_quick"
+ enabled = "[GetScriptedGui('xjd_slot3').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 185 38 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 175 38 } text = "[GetPlayer.Custom('xjd_slot3')]" align = center|vcenter autoresize = no max_width = 175 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_strip" position = { 355 529 } size = { 645 29 } alwaystransparent = yes
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+
+ }
+text_single = { position = { 366 531 } size = { 626 24 } text = "xjd_remind" align = left|vcenter autoresize = no max_width = 626 fontsize = 15 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_reroll" position = { 359 557 } size = { 177 37 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_reset').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_reset').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 177 37 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 167 37 } text = "xjd_reset" align = center|vcenter autoresize = no max_width = 167 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_visit" position = { 546 557 } size = { 212 37 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetVariableSystem.Clear('xjd_scroll')]"
+ onclick = "[GetScriptedGui('xjl_open_book').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjl_open_book').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 212 37 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 202 37 } text = "xjd_deed" align = center|vcenter autoresize = no max_width = 202 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_inside" position = { 767 557 } size = { 229 37 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetVariableSystem.Clear('xjd_scroll')]"
+ onclick = "[GetScriptedGui('xjwf_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjwf_open').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 229 37 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 219 37 } text = "xjd_train" align = center|vcenter autoresize = no max_width = 219 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+button_standard_hover = { name = "xjd_tabpouch" position = { 523 26 } size = { 167 50 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','pouch')]"
+icon = { position = { 0 0 } size = { 167 50 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 50 } text = "xjd_pagepouch" align = center|vcenter autoresize = no max_width = 157 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+widget = { name = "xjd_curpouch" position = { 533 75 } size = { 146 5 } visible = "[GetVariableSystem.HasValue('xjd_scroll','pouch')]" alwaystransparent = yes
+icon = { position = { 0 0 } size = { 146 5 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_pagepouch" position = { 0 0 } size = { 1016 610 } visible = "[And( Not(And(GetPlayer.IsValid,GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))), GetVariableSystem.HasValue('xjd_scroll','pouch') )]" 
+widget = { name = "xjd_goods" position = { 16 94 } size = { 332 500 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 300 32 } text = "xjd_head_goods" align = left|vcenter autoresize = no max_width = 300 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 300 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+scrollarea = { position = { 12 57 } size = { 308 341 } scrollbarpolicy_horizontal = always_off scrollbar_vertical = { using = Scrollbar_Vertical }
+ scrollwidget = { vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjd_goods')]" spacing = 4
+ item = { widget = { size = { 286 56 } filter_mouse = all datacontext = "[Scope.Artifact]" tooltip = "[Artifact.GetDesc]"
+icon = { position = { 0 0 } size = { 286 56 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+icon = { position = { 10 6 } size = { 44 44 } texture = "[Artifact.GetIcon]" frame = "[Artifact.GetIconFrame]" framesize = { 240 240 } name = "xjd_item" alwaystransparent = yes }
+text_multi = { position = { 62 1 } size = { 212 54 } text = "[Artifact.GetNameNoTooltip]" align = left|vcenter autoresize = no max_width = 212 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+ } } } } }
+text_multi = { position = { 24 110 } size = { 284 120 } text = "xjd_empty_goods" align = center|vcenter autoresize = no max_width = 284 fontsize = 17 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('xjd_goods'))]"  }
+icon = { position = { 14 403 } size = { 302 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 14 410 } size = { 302 32 } text = "xjd_hover_goods" align = center|vcenter autoresize = no max_width = 302 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_again_goods" position = { 51 448 } size = { 226 38 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ tooltip = "xjd_ag_tip"
+icon = { position = { 0 0 } size = { 226 38 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 216 38 } text = "xjd_again" align = center|vcenter autoresize = no max_width = 216 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_bottle" position = { 355 94 } size = { 645 260 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_stuff" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 22 49 } size = { 111 33 } text = "xjd_text" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 49 } size = { 484 33 } text = "[GetPlayer.Custom('xjd_book')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 82 } size = { 111 33 } text = "xjd_flask" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 82 } size = { 484 33 } text = "[GetPlayer.Custom('xjwf_flask')]　[GetPlayer.Custom('xjd_trip')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 115 } size = { 111 33 } text = "xjd_jar" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 115 } size = { 484 33 } text = "[GetPlayer.Custom('xjwf_jar')]　[GetPlayer.Custom('xjd_order')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 148 } size = { 111 33 } text = "xjd_vessel" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 148 } size = { 484 33 } text = "[GetPlayer.Custom('xjwf_vessel_status')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 181 } size = { 111 33 } text = "xjd_blade" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 181 } size = { 484 33 } text = "xjd_swords" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_multi = { position = { 22 218 } size = { 600 34 } text = "[GetPlayer.Custom('xjwf_drops')]" align = left|vcenter autoresize = no max_width = 600 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_rights" position = { 355 357 } size = { 645 191 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_rights" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 22 48 } size = { 111 33 } text = "xjd_source" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 48 } size = { 484 33 } text = "[GetPlayer.Custom('xjl_holding')]　[GetPlayer.Custom('xjl_flow')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 81 } size = { 111 33 } text = "xjd_library" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 81 } size = { 484 33 } text = "[GetPlayer.Custom('xjl_canon')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 114 } size = { 111 33 } text = "xjd_copies" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 114 } size = { 484 33 } text = "[GetPlayer.Custom('xjl_copies')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 147 } size = { 111 33 } text = "xjd_tutor" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 147 } size = { 484 33 } text = "[GetPlayer.Custom('xjl_tutor')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+
+ }
+button_standard_hover = { name = "xjd_route" position = { 358 554 } size = { 315 40 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetVariableSystem.Clear('xjd_scroll')]"
+ onclick = "[GetScriptedGui('xjl_open_book').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjl_open_book').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 315 40 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 305 40 } text = "xjd_deed" align = center|vcenter autoresize = no max_width = 305 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_take" position = { 681 554 } size = { 317 40 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetVariableSystem.Clear('xjd_scroll')]"
+ onclick = "[GetScriptedGui('xjwf_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjwf_open').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 317 40 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 307 40 } text = "xjd_train" align = center|vcenter autoresize = no max_width = 307 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+button_standard_hover = { name = "xjd_tabauto" position = { 700 26 } size = { 167 50 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','auto')]"
+icon = { position = { 0 0 } size = { 167 50 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 50 } text = "xjd_pageauto" align = center|vcenter autoresize = no max_width = 157 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+widget = { name = "xjd_curauto" position = { 710 75 } size = { 146 5 } visible = "[GetVariableSystem.HasValue('xjd_scroll','auto')]" alwaystransparent = yes
+icon = { position = { 0 0 } size = { 146 5 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_pageauto" position = { 0 0 } size = { 1016 610 } visible = "[And( Not(And(GetPlayer.IsValid,GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))), GetVariableSystem.HasValue('xjd_scroll','auto') )]" 
+widget = { name = "xjd_nowcard" position = { 16 94 } size = { 332 500 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 300 32 } text = "xjd_nowhead" align = left|vcenter autoresize = no max_width = 300 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 300 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 22 65 } size = { 284 50 } text = "[GetPlayer.Custom('xjd_mode')]" align = center|vcenter autoresize = no max_width = 284 fontsize = 30 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+text_single = { position = { 22 119 } size = { 284 33 } text = "[GetPlayer.Custom('xjd_clergy')]" align = center|vcenter autoresize = no max_width = 284 fontsize = 21 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+progressbar = { position = { 28 172 } size = { 272 16 } progresstexture = "gfx/interface/progressbars/combat_progress_blue.dds" noprogresstexture = "gfx/interface/xjh_lacquer/empty.dds" min = 0 max = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjh_bar_max'))]" value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjh_bar_progress'))]" alwaystransparent = yes }
+text_single = { position = { 18 193 } size = { 294 29 } text = "xjd_progress" align = center|vcenter autoresize = no max_width = 294 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+icon = { position = { 18 239 } size = { 294 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 24 247 } size = { 282 110 } text = "[GetPlayer.Custom('xjd_reason')]" align = left|vcenter autoresize = no max_width = 282 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_now" position = { 26 368 } size = { 278 44 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_now').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ tooltip = "xjd_go_now"
+ enabled = "[GetScriptedGui('xjd_now').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 278 44 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 268 44 } text = "xjd_now" align = center|vcenter autoresize = no max_width = 268 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+text_multi = { position = { 24 420 } size = { 282 65 } text = "xjd_patience" align = center|vcenter autoresize = no max_width = 282 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_truststop" position = { 355 94 } size = { 645 124 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_autotitlestop" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 49 } size = { 411 64 } text = "xjd_auto_textstop" align = left|vcenter autoresize = no max_width = 411 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_auto_stop" position = { 448 53 } size = { 174 48 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_stop').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_stop').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 174 48 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 164 48 } text = "xjd_choose_stop" align = center|vcenter autoresize = no max_width = 164 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_trustcalm" position = { 355 223 } size = { 645 148 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_autotitlecalm" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 49 } size = { 411 88 } text = "xjd_auto_textcalm" align = left|vcenter autoresize = no max_width = 411 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_auto_calm" position = { 448 53 } size = { 174 48 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_calm').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_calm').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 174 48 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 164 48 } text = "xjd_choose_calm" align = center|vcenter autoresize = no max_width = 164 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_trustfull" position = { 355 376 } size = { 645 157 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_autotitlefull" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 49 } size = { 411 97 } text = "xjd_auto_textfull" align = left|vcenter autoresize = no max_width = 411 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_auto_full" position = { 448 53 } size = { 174 48 } filter_mouse = all alwaystransparent = no visible = "[Not(GetVariableSystem.Exists('xjd_warn'))]" 
+ onclick = "[GetVariableSystem.Set('xjd_warn','yes')]"
+ enabled = "[GetScriptedGui('xjd_full').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 174 48 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 164 48 } text = "xjd_choose_full" align = center|vcenter autoresize = no max_width = 164 fontsize = 17 fontsize_min = 13 fontcolor = { 1 0.595 0.47 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_danger" position = { 448 48 } size = { 174 47 } filter_mouse = all alwaystransparent = no visible = "[GetVariableSystem.Exists('xjd_warn')]" 
+ onclick = "[GetScriptedGui('xjd_full').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ enabled = "[GetScriptedGui('xjd_full').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 174 47 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 164 47 } text = "xjd_yes" align = center|vcenter autoresize = no max_width = 164 fontsize = 16 fontsize_min = 13 fontcolor = { 1 0.595 0.47 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_cancel" position = { 448 101 } size = { 174 38 } filter_mouse = all alwaystransparent = no visible = "[GetVariableSystem.Exists('xjd_warn')]" 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+icon = { position = { 0 0 } size = { 174 38 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 164 38 } text = "xjd_no" align = center|vcenter autoresize = no max_width = 164 fontsize = 16 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_strip" position = { 355 534 } size = { 645 60 } alwaystransparent = yes
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+
+ }
+text_multi = { position = { 369 535 } size = { 618 55 } text = "xjd_exception" align = left|vcenter autoresize = no max_width = 618 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_marts" position = { 0 0 } size = { 1016 610 } visible = "[And( And(GetPlayer.IsValid,GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), GetVariableSystem.HasValue('xjd_scroll','arts') )]" 
+widget = { name = "xjd_shelflisten" position = { 16 94 } size = { 332 500 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 300 32 } text = "xjd_listen" align = left|vcenter autoresize = no max_width = 300 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 300 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 16 65 } size = { 300 46 } text = "[GetPlayer.Custom('xjd_faith')]　·　[GetPlayer.Custom('xjd_robe')]" align = center|vcenter autoresize = no max_width = 300 fontsize = 22 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 18 128 } size = { 296 48 } text = "xjd_mhold" align = center|vcenter autoresize = no max_width = 296 fontsize = 22 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+icon = { position = { 16 196 } size = { 300 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 24 215 } size = { 284 199 } text = "xjd_mmanual" align = left|vcenter autoresize = no max_width = 284 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 12 433 } size = { 308 38 } text = "xjd_leftw" align = center|vcenter autoresize = no max_width = 308 fontsize = 18 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_handbook1" position = { 355 94 } size = { 645 151 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_handlabel1" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 52 } size = { 407 82 } text = "xjd_handtext1" align = left|vcenter autoresize = no max_width = 407 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_print1" position = { 450 63 } size = { 166 45 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_mudra1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_mudra1').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 166 45 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 156 45 } text = "[GetPlayer.Custom('xjd_taking1')]" align = center|vcenter autoresize = no max_width = 156 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_handbook2" position = { 355 249 } size = { 645 151 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_handlabel2" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 52 } size = { 407 82 } text = "xjd_handtext2" align = left|vcenter autoresize = no max_width = 407 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_print2" position = { 450 63 } size = { 166 45 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_mudra2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_mudra2').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 166 45 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 156 45 } text = "[GetPlayer.Custom('xjd_taking2')]" align = center|vcenter autoresize = no max_width = 156 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_handbook3" position = { 355 404 } size = { 645 151 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_handlabel3" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 52 } size = { 407 82 } text = "xjd_handtext3" align = left|vcenter autoresize = no max_width = 407 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_print3" position = { 450 63 } size = { 166 45 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_mudra3').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_mudra3').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 166 45 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 156 45 } text = "[GetPlayer.Custom('xjd_taking3')]" align = center|vcenter autoresize = no max_width = 156 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+text_single = { position = { 360 560 } size = { 635 33 } text = "xjd_handa" align = center|vcenter autoresize = no max_width = 635 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+
+ }
+widget = { name = "xjd_mpouch" position = { 0 0 } size = { 1016 610 } visible = "[And( And(GetPlayer.IsValid,GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), GetVariableSystem.HasValue('xjd_scroll','pouch') )]" 
+widget = { name = "xjd_goods" position = { 16 94 } size = { 332 500 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 300 32 } text = "xjd_head_goods" align = left|vcenter autoresize = no max_width = 300 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 300 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+scrollarea = { position = { 12 57 } size = { 308 341 } scrollbarpolicy_horizontal = always_off scrollbar_vertical = { using = Scrollbar_Vertical }
+ scrollwidget = { vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xjd_goods')]" spacing = 4
+ item = { widget = { size = { 286 56 } filter_mouse = all datacontext = "[Scope.Artifact]" tooltip = "[Artifact.GetDesc]"
+icon = { position = { 0 0 } size = { 286 56 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+icon = { position = { 10 6 } size = { 44 44 } texture = "[Artifact.GetIcon]" frame = "[Artifact.GetIconFrame]" framesize = { 240 240 } name = "xjd_item" alwaystransparent = yes }
+text_multi = { position = { 62 1 } size = { 212 54 } text = "[Artifact.GetNameNoTooltip]" align = left|vcenter autoresize = no max_width = 212 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+ } } } } }
+text_multi = { position = { 24 110 } size = { 284 120 } text = "xjd_empty_goods" align = center|vcenter autoresize = no max_width = 284 fontsize = 17 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('xjd_goods'))]"  }
+icon = { position = { 14 403 } size = { 302 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 14 410 } size = { 302 32 } text = "xjd_hover_goods" align = center|vcenter autoresize = no max_width = 302 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_again_goods" position = { 51 448 } size = { 226 38 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ tooltip = "xjd_ag_tip"
+icon = { position = { 0 0 } size = { 226 38 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 216 38 } text = "xjd_again" align = center|vcenter autoresize = no max_width = 216 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_sack" position = { 355 94 } size = { 645 500 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_sack" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 22 62 } size = { 111 33 } text = "xjd_cash" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 62 } size = { 484 33 } text = "[GetPlayer.MakeScope.ScriptValue('xjd_mercy')|0]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 113 } size = { 111 33 } text = "xjd_sin" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 113 } size = { 484 33 } text = "[GetPlayer.MakeScope.ScriptValue('xjd_karma')|0]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 164 } size = { 111 33 } text = "xjd_oil" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 164 } size = { 484 33 } text = "[GetPlayer.MakeScope.ScriptValue('xjd_lamp')|0]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 215 } size = { 111 33 } text = "xjd_verse" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 215 } size = { 484 33 } text = "[GetPlayer.MakeScope.ScriptValue('xjgs_known')|0]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 266 } size = { 111 33 } text = "xjd_steps" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 266 } size = { 484 33 } text = "[GetPlayer.MakeScope.ScriptValue('xjd_standing')|0]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 22 317 } size = { 111 33 } text = "xjd_pro" align = left|vcenter autoresize = no max_width = 111 fontsize = 16 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+text_single = { position = { 136 317 } size = { 484 33 } text = "[GetPlayer.Custom('xjd_progress_branch')]" align = left|vcenter autoresize = no max_width = 484 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+icon = { position = { 21 381 } size = { 598 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 24 398 } size = { 596 75 } text = "xjd_out" align = left|vcenter autoresize = no max_width = 596 fontsize = 17 fontsize_min = 13 fontcolor = { 0.735 0.804 0.814 1 } alwaystransparent = yes  }
+
+ }
+
+ }
+widget = { name = "xjd_mauto" position = { 0 0 } size = { 1016 610 } visible = "[And( And(GetPlayer.IsValid,GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )), GetVariableSystem.HasValue('xjd_scroll','auto') )]" 
+widget = { name = "xjd_shelflisten" position = { 16 94 } size = { 332 500 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 300 32 } text = "xjd_listen" align = left|vcenter autoresize = no max_width = 300 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 300 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 14 58 } size = { 302 46 } text = "[GetPlayer.Custom('xjd_faith')]　·　[GetPlayer.Custom('xjd_robe')]" align = center|vcenter autoresize = no max_width = 302 fontsize = 21 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 10 108 } size = { 312 35 } text = "xjd_flame" align = center|vcenter autoresize = no max_width = 312 fontsize = 18 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+text_single = { position = { 13 152 } size = { 306 31 } text = "xjd_work" align = center|vcenter autoresize = no max_width = 306 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+icon = { position = { 15 198 } size = { 302 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 24 204 } size = { 282 110 } text = "[GetPlayer.Custom('xjd_votive')]" align = left|vcenter autoresize = no max_width = 282 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+icon = { position = { 15 322 } size = { 302 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_single = { position = { 14 328 } size = { 304 30 } text = "[GetPlayer.Custom('xjd_obedience')]" align = center|vcenter autoresize = no max_width = 304 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+text_single = { position = { 10 359 } size = { 310 31 } text = "xjd_count" align = center|vcenter autoresize = no max_width = 310 fontsize = 16 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes visible = "[GetScriptedGui('xjd_pray1').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"  }
+progressbar = { position = { 23 397 } size = { 286 12 } progresstexture = "gfx/interface/progressbars/combat_progress_blue.dds" noprogresstexture = "gfx/interface/xjh_lacquer/empty.dds" visible = "[GetScriptedGui('xjd_pray1').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" min = 0 max = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_offer'))]" value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjd_mercy'))]" alwaystransparent = yes }
+button_standard_hover = { name = "xjd_chant" position = { 42 431 } size = { 244 46 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_matins').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_matins').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 244 46 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 234 46 } text = "xjd_chant" align = center|vcenter autoresize = no max_width = 234 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_sun0" position = { 355 94 } size = { 645 146 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_mname0" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 48 } size = { 420 86 } text = "xjd_promise0" align = left|vcenter autoresize = no max_width = 420 fontsize = 16 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_monhalt" position = { 452 56 } size = { 167 46 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_halt').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_halt').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 167 46 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 46 } text = "xjd_prhalt" align = center|vcenter autoresize = no max_width = 157 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_sun1" position = { 355 244 } size = { 645 146 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_mname1" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 48 } size = { 420 86 } text = "xjd_promise1" align = left|vcenter autoresize = no max_width = 420 fontsize = 16 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_monpray1" position = { 452 56 } size = { 167 46 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_pray1').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_pray1').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 167 46 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 46 } text = "xjd_prpray1" align = center|vcenter autoresize = no max_width = 157 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_sun2" position = { 355 394 } size = { 645 146 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+text_single = { position = { 16 9 } size = { 613 32 } text = "xjd_mname2" align = left|vcenter autoresize = no max_width = 613 fontsize = 20 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+icon = { position = { 16 44 } size = { 613 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes  }
+text_multi = { position = { 21 48 } size = { 420 86 } text = "xjd_promise2" align = left|vcenter autoresize = no max_width = 420 fontsize = 16 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+button_standard_hover = { name = "xjd_monpray2" position = { 452 56 } size = { 167 46 } filter_mouse = all alwaystransparent = no visible = "[Not(GetVariableSystem.Exists('xjd_warn'))]" 
+ onclick = "[GetVariableSystem.Set('xjd_warn','yes')]"
+ enabled = "[GetScriptedGui('xjd_pray2').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 167 46 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 46 } text = "xjd_prpray2" align = center|vcenter autoresize = no max_width = 157 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_bind" position = { 452 48 } size = { 167 41 } filter_mouse = all alwaystransparent = no visible = "[GetVariableSystem.Exists('xjd_warn')]" 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_pray2').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ enabled = "[GetScriptedGui('xjd_pray2').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+icon = { position = { 0 0 } size = { 167 41 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 41 } text = "xjd_sure" align = center|vcenter autoresize = no max_width = 157 fontsize = 17 fontsize_min = 13 fontcolor = { 1 0.595 0.47 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_undo" position = { 452 94 } size = { 167 36 } filter_mouse = all alwaystransparent = no visible = "[GetVariableSystem.Exists('xjd_warn')]" 
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+icon = { position = { 0 0 } size = { 167 36 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 157 36 } text = "xjd_no" align = center|vcenter autoresize = no max_width = 157 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+
+ }
+widget = { name = "xjd_strip" position = { 355 544 } size = { 645 50 } alwaystransparent = yes
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+
+ }
+text_single = { position = { 365 546 } size = { 625 46 } text = "xjd_fate" align = center|vcenter autoresize = no max_width = 625 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+
+ }
+button_standard_hover = { name = "xjd_leave" position = { 886 26 } size = { 97 50 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjd_scroll')]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+icon = { position = { 0 0 } size = { 97 50 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 87 50 } text = "xjd_shut" align = center|vcenter autoresize = no max_width = 87 fontsize = 17 fontsize_min = 13 fontcolor = { 0.99 0.95 0.84 1 } alwaystransparent = yes  }
+ }
+
+ }
+
+}

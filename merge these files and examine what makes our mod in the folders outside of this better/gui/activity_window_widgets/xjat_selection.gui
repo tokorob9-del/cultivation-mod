@@ -1,0 +1,22 @@
+﻿hbox = {
+ name = "xjat_selection"
+ margin = { 16 2 }
+ spacing = 10
+ expand = {}
+ hbox = {
+  datamodel = "[ActivityPlanner.AccessPlayerPickedPhases]"
+  item = {
+   text_single = {
+    visible = "[PlannedActivityPhase.HasPhase]"
+    align = nobaseline
+    text = "xjat_picked"
+    default_format = "#high"
+   }
+  }
+ }
+ button_round = {
+  onclick = "[ActivityPlanner.StartPhasePlanning]"
+  tooltip = "xjat_change"
+  button_replace = { parentanchor = center alwaystransparent = yes }
+ }
+}

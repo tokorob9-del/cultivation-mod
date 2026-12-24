@@ -1,0 +1,1511 @@
+﻿widget = {
+ name = "xjh_satchel"
+ layer = hud_layer
+ size = { 100% 100% }
+ visible = "[And( Not(GetVariableSystem.Exists('xjd_scroll')), And( And( GetPlayer.IsValid, And( IsDefaultGUIMode, And( Not(IsObserver), And( Not(IsPauseMenuShown), And( Not(IsPausedByEvent), And( Not(IsGameViewOpen('barbershop')), And( Not(IsGameViewOpen('build_queue')), And( Or(Not(IsRightWindowOpen), IsGameViewOpen('decisions')), And( Not(GetVariableSystem.Exists('xj_cc_opened')), Not(GetVariableSystem.Exists('xj_cc_blade_open')) ) ) ) ) ) ) ) ) ), And( Not( GetScriptedGui('xjmt_show').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetVariableSystem.Exists('xjmt_atlas') ) ) ) )]"
+ widget = {
+  name = "xjh_dock"
+  parentanchor = top|right
+  position = "[Select_CVector2f( IsGameViewOpen('decisions'), '(CVector2f)-664,59', Select_CVector2f( IsGameViewOpen('outliner'), '(CVector2f)-374,70', '(CVector2f)-59,70' ) )]"
+  allow_outside = yes
+  state = { name = _hide
+   on_start = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+   on_start = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+  }
+  size = "[Select_CVector2f( GetVariableSystem.Exists( 'xjh_hide' ), '(CVector2f)68,38', Select_CVector2f( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), '(CVector2f)276,513', '(CVector2f)276,52' ) )]"
+  widget = { name = "xjh_head" position = { 0 0 } size = { 276 52 } filter_mouse = all
+   visible = "[Not( GetVariableSystem.Exists( 'xjh_hide' ) )]"
+   icon = { position = { 0 0 } size = { 276 52 } texture = "gfx/interface/xjh_lacquer/crown.dds" alwaystransparent = yes
+   }
+   widget = { name = "xjh_normal" position = { 0 0 } size = { 276 52 }
+    visible = "[Not( IsGameViewOpen('decision_detail') )]"
+    button_standard_hover = { name = "xjh_hover_flow" position = { 6 5 } size = { 137 42 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_flow' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_flow' ) )]"
+     }
+     button_ignore = none
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Toggle( 'xjh_open' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xjh_open' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+     onrightclick = "[GetVariableSystem.Set( 'xjh_hide', 'yes' )]"
+    }
+    button_standard_hover = { name = "xjh_hover_rice" position = { 143 5 } size = { 91 42 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_rice' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_rice' ) )]"
+     }
+     button_ignore = none
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Toggle( 'xjh_open' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xjh_open' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+     onrightclick = "[GetVariableSystem.Set( 'xjh_hide', 'yes' )]"
+    }
+    button_standard_hover = { name = "xjh_hover_head" position = { 234 5 } size = { 37 42 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_head' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_head' ) )]"
+     }
+     button_ignore = none
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Toggle( 'xjh_open' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xjh_open' )]"
+     onrightclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+     onrightclick = "[GetVariableSystem.Set( 'xjh_hide', 'yes' )]"
+    }
+   }
+   widget = { name = "xjh_preview" position = { 0 0 } size = { 276 52 }
+    visible = "[IsGameViewOpen('decision_detail')]"
+    button_standard_hover = { name = "xjh_return" position = { 5 5 } size = { 266 42 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_return' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_return' ) )]"
+     }
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[CloseGameView('decision_detail')]"
+     onclick = "[GetVariableSystem.Set( 'xjh_open', 'yes' )]"
+    }
+   }
+   text_single = { position = { 18 7 } size = { 40 27 } text = "xjh_flow" align = left|vcenter autoresize = no max_width = 40 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+   }
+   text_single = { position = { 58 7 } size = { 81 27 } text = "xjh_flow_n" align = center|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+    visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('xj_need'), '(CFixedPoint)0' )]"
+   }
+   text_single = { position = { 58 7 } size = { 81 27 } text = "xjh_flow_nogate" align = center|vcenter autoresize = no max_width = 81 fontsize = 18 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+    visible = "[Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('xj_need'), '(CFixedPoint)0' ) )]"
+   }
+   text_single = { position = { 151 7 } size = { 37 27 } text = "xjh_rice" align = left|vcenter autoresize = no max_width = 37 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+   }
+   text_single = { position = { 188 7 } size = { 44 27 } text = "xjh_rice_n" align = right|vcenter autoresize = no max_width = 44 fontsize = 18 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+   }
+   text_single = { position = { 239 4 } size = { 24 27 } text = "xjh_plus" align = center|vcenter autoresize = no max_width = 24 fontsize = 18 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    visible = "[And( Not( IsGameViewOpen('decision_detail') ), Not( GetVariableSystem.Exists( 'xjh_open' ) ) )]"
+   }
+   text_single = { position = { 239 4 } size = { 24 27 } text = "xjh_minus" align = center|vcenter autoresize = no max_width = 24 fontsize = 18 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    visible = "[And( Not( IsGameViewOpen('decision_detail') ), GetVariableSystem.Exists( 'xjh_open' ) )]"
+   }
+   text_single = { position = { 239 4 } size = { 24 27 } text = "xjh_peek" align = center|vcenter autoresize = no max_width = 24 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    visible = "[IsGameViewOpen('decision_detail')]"
+   }
+   progressbar = { position = { 19 37 } size = { 238 4 }
+    progresstexture = "gfx/interface/xjh_lacquer/bar.dds"
+    noprogresstexture = "gfx/interface/xjh_lacquer/empty.dds"
+    min = 0 max = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjh_bar_max'))]"
+    value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('xjh_bar_progress'))]"
+    alwaystransparent = yes
+    visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('xj_need'), '(CFixedPoint)0' )]"
+   }
+  }
+  widget = { name = "xjh_tab" position = { 0 0 } size = { 68 38 } filter_mouse = all
+   visible = "[GetVariableSystem.Exists( 'xjh_hide' )]"
+   icon = { position = { 0 0 } size = { 68 38 } texture = "gfx/interface/xjh_lacquer/stub.dds" alwaystransparent = yes
+   }
+   button_standard_hover = { name = "xjh_restore" position = { 2 2 } size = { 64 34 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_restore' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_restore' ) )]"
+    }
+    visible = "[Not( IsGameViewOpen('decision_detail') )]"
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[GetVariableSystem.Clear( 'xjh_hide' )]"
+    onclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+    onclick = "[GetVariableSystem.Set( 'xjh_open', 'yes' )]"
+    text_single = { position = { 0 0 } size = { 64 34 } text = "xjh_hide" align = center|vcenter autoresize = no max_width = 64 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    }
+   }
+   button_standard_hover = { name = "xjh_restore_detail" position = { 2 2 } size = { 64 34 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_restore_detail' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_restore_detail' ) )]"
+    }
+    visible = "[IsGameViewOpen('decision_detail')]"
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[CloseGameView('decision_detail')]"
+    onclick = "[GetVariableSystem.Clear( 'xjh_hide' )]"
+    onclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+    onclick = "[GetVariableSystem.Set( 'xjh_open', 'yes' )]"
+    text_single = { position = { 0 0 } size = { 64 34 } text = "xjh_hide" align = center|vcenter autoresize = no max_width = 64 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    }
+   }
+  }
+  widget = { name = "xjh_expanded" position = { 0 52 } size = { 276 461 } allow_outside = yes filter_mouse = all
+   visible = "[And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) )]"
+   icon = { position = { 0 0 } size = { 276 330 } texture = "gfx/interface/xjh_lacquer/casket.dds" alwaystransparent = yes
+   }
+   widget = { name = "xjh_sheet_bag" position = { 0 0 } size = { 276 282 }
+    visible = "[Not( GetVariableSystem.Exists( 'xju_path' ) )]"
+    icon = { position = { 0 0 } size = { 276 282 } texture = "gfx/interface/xjh_lacquer/cabinet.dds" alwaystransparent = yes
+    }
+    text_single = { position = { 91 149 } size = { 94 26 } text = "xjh_header" align = center|vcenter autoresize = no max_width = 94 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    }
+    widget = { name = "xjh_hover_power" position = { 16 45 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_power' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_power' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 44 26 } text = "xjh_power" align = left|vcenter autoresize = no max_width = 44 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 45 0 } size = { 68 26 } text = "xjh_power_n" align = right|vcenter autoresize = no max_width = 68 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_clue" position = { 146 45 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_clue' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_clue' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_clue" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_clue_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_tuition" position = { 16 71 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_tuition' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_tuition' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_tuition" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_tuition_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_leaf" position = { 146 71 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_leaf' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_leaf' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 69 26 } text = "xjh_leaf" align = left|vcenter autoresize = no max_width = 69 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 70 0 } size = { 43 26 } text = "xjh_leaf_n" align = right|vcenter autoresize = no max_width = 43 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_merits" position = { 16 97 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_merits' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_merits' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_merits" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_merits_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_witness" position = { 146 97 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_witness' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_witness' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_witness" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_witness_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_drug" position = { 16 123 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_drug' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_drug' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_drug" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_drug_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_manual" position = { 146 123 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_manual' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_manual' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 69 26 } text = "xjh_manual" align = left|vcenter autoresize = no max_width = 69 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 70 0 } size = { 43 26 } text = "xjh_manual_n" align = right|vcenter autoresize = no max_width = 43 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_pill" position = { 16 176 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_pill' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_pill' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_pill" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_pill_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_balm" position = { 146 176 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_balm' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_balm' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_balm" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_balm_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_purple" position = { 16 202 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_purple' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_purple' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 69 26 } text = "xjh_purple" align = left|vcenter autoresize = no max_width = 69 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 70 0 } size = { 43 26 } text = "xjh_purple_n" align = right|vcenter autoresize = no max_width = 43 fontsize = 16 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_mirror" position = { 146 202 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_mirror' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_mirror' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 53 26 } text = "xjh_mirror" align = left|vcenter autoresize = no max_width = 53 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 54 0 } size = { 59 26 } text = "xjh_mirror_n" align = right|vcenter autoresize = no max_width = 59 fontsize = 16 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_jade" position = { 16 228 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_jade' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_jade' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 69 26 } text = "xjh_jade" align = left|vcenter autoresize = no max_width = 69 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 70 0 } size = { 43 26 } text = "xjh_jade_n" align = right|vcenter autoresize = no max_width = 43 fontsize = 16 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_rescript" position = { 146 228 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_rescript' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_rescript' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 69 26 } text = "xjh_rescript" align = left|vcenter autoresize = no max_width = 69 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 70 0 } size = { 43 26 } text = "xjh_rescript_n" align = right|vcenter autoresize = no max_width = 43 fontsize = 16 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjh_hover_gold" position = { 16 254 } size = { 114 26 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_hover_gold' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_gold' ) )]"
+     }
+     text_single = { position = { 1 0 } size = { 69 26 } text = "xjh_gold" align = left|vcenter autoresize = no max_width = 69 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 70 0 } size = { 43 26 } text = "xjh_gold_n" align = right|vcenter autoresize = no max_width = 43 fontsize = 16 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+    }
+button_standard_hover = { name = "xjd_pack" position = { 144 253 } size = { 118 28 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjh_hint')]"
+ onclick = "[GetVariableSystem.Clear('xjh_open')]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','pouch')]"
+ tooltip = "xjd_packtip"
+icon = { position = { 0 0 } size = { 118 28 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 108 28 } text = "xjd_fresh" align = center|vcenter autoresize = no max_width = 108 fontsize = 15 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+   }
+   widget = { name = "xjh_sheet_path" position = { 0 0 } size = { 276 282 }
+    state = { name = _hide on_start = "[GetVariableSystem.Clear( 'xjg_slate' )]" }
+    visible = "[GetVariableSystem.HasValue( 'xju_path', 'yes' )]"
+    icon = { position = { 0 0 } size = { 276 282 } texture = "gfx/interface/xjh_lacquer/scripture.dds" alwaystransparent = yes
+    }
+    widget = { name = "xju_info_title" position = { 14 47 } size = { 248 31 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_info_title' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_title' ) )]"
+     }
+     text_single = { position = { 0 0 } size = { 248 31 } text = "[GetPlayer.Custom('XjuForm')]" align = center|vcenter autoresize = no max_width = 248 fontsize = 19 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xju_info_pace" position = { 14 81 } size = { 248 52 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_info_pace' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_pace' ) )]"
+     }
+     text_single = { position = { 0 0 } size = { 248 26 } text = "[GetPlayer.Custom('XjuGap')]" align = center|vcenter autoresize = no max_width = 248 fontsize = 17 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 0 26 } size = { 248 26 } text = "[GetPlayer.Custom('XjuPace')]" align = center|vcenter autoresize = no max_width = 248 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xju_info_where" position = { 14 134 } size = { 248 45 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_info_where' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_where' ) )]"
+     }
+     text_multi = { position = { 0 0 } size = { 248 45 } text = "[GetPlayer.Custom('XjuAdvice')]" align = center|vcenter autoresize = no max_width = 248 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xju_info_relation" position = { 14 179 } size = { 248 23 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_info_relation' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_relation' ) )]"
+     }
+     text_single = { position = { 0 0 } size = { 248 23 } text = "[GetPlayer.Custom('XjuSide')]" align = center|vcenter autoresize = no max_width = 248 fontsize = 14 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+    }
+widget = { name = "xjg_box_xjg_page_link" position = { 16 245 } size = { 244 31 } visible = "[GetScriptedGui('xjg_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ icon = { size = { 244 31 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_xjg_page_link" size = { 244 31 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[CloseGameView('decisions')]"
+  onclick = "[GetVariableSystem.Toggle( 'xjg_slate' )]"
+  text_single = { position = { 4 0 } size = { 236 31 } text = "[GetPlayer.Custom('xjg_page_link')]" align = center|vcenter autoresize = no max_width = 236 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+    widget = { name = "xju_info_rules" position = { 15 245 } size = { 246 32 } filter_mouse = all alwaystransparent = no
+     visible = "[Not( GetScriptedGui('xjg_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_info_rules' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_rules' ) )]"
+     }
+     text_single = { position = { 0 0 } size = { 246 32 } text = "xjh_look" align = center|vcenter autoresize = no max_width = 246 fontsize = 15 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 16 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xju_show_altar').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xju_go_altar" position = { 16 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_go_altar' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_altar' ) )]"
+     }
+     visible = "[GetScriptedGui('xju_show_altar').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_altar_decision' ) )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_jump_altar" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 140 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xju_show_step').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xju_go_step" position = { 140 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_go_step' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_step' ) )]"
+     }
+     visible = "[GetScriptedGui('xju_show_step').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_step_decision' ) )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_jump_step" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 16 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xju_show_firmament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xju_go_firmament" position = { 16 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_go_firmament' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_firmament' ) )]"
+     }
+     visible = "[GetScriptedGui('xju_show_firmament').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_firmament_decision' ) )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_jump_firmament" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 16 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xju_show_sutra').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xju_go_sutra" position = { 16 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_go_sutra' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_sutra' ) )]"
+     }
+     visible = "[GetScriptedGui('xju_show_sutra').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_sutra_decision' ) )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_jump_sutra" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 16 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xju_show_learn').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xju_go_learn" position = { 16 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_go_learn' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_learn' ) )]"
+     }
+     visible = "[GetScriptedGui('xju_show_learn').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_learn_decision' ) )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_jump_learn" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 140 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xju_show_activity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xju_go_activity" position = { 140 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_go_activity' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_activity' ) )]"
+     }
+     visible = "[GetScriptedGui('xju_show_activity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[ToggleGameView('activity_list_window')]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_jump_activity" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 140 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[And( GetScriptedGui('xju_show_ledger').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xju_show_activity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xju_show_step').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
+    }
+    button_standard_hover = { name = "xju_go_ledger" position = { 140 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_go_ledger' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_ledger' ) )]"
+     }
+     visible = "[And( GetScriptedGui('xju_show_ledger').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetScriptedGui('xju_show_activity').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui('xju_show_step').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[ToggleGameView('decisions')]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_jump_ledger" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 16 210 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xju_show_stores').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xjh_return_bag" position = { 16 210 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_return_bag' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_return_bag' ) )]"
+     }
+     visible = "[GetScriptedGui('xju_show_stores').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xjh_check_bag" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+   }
+   widget = { name = "xjh_sheet_students" position = { 0 0 } size = { 276 282 }
+    visible = "[And( GetVariableSystem.HasValue( 'xju_path', 'students' ), Not( And( GetScriptedGui('xj8_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetVariableSystem.HasValue( 'xj8_view', 'roll' ), GetVariableSystem.HasValue( 'xj8_view', 'seek' ) ) ) ) )]"
+    scrollbox = { name = "xju_roll" position = { 15 46 } size = { 246 162 } visible = "[GetScriptedGui('xju_book_has_entries').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     blockoverride "scrollbox_background" {}
+     blockoverride "scrollbox_background_fade" {}
+     blockoverride "scrollbox_margins" {}
+     blockoverride "scrollbox_content" {
+      vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xju_housebook')]"
+       item = { widget = { size = { 215 54 } datacontext = "[Scope.Char]"
+         state = { name = _mouse_hierarchy_enter
+          on_start = "[GetVariableSystem.Set( 'xjh_member_label', Character.Custom('XjuMemberTip') )]"
+          on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_person' )]"
+         }
+         state = { name = _mouse_hierarchy_leave
+          on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_person' ) )]"
+          on_start = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+         }
+         portrait_button = { position = { 0 1 } size = { 41 50 } using = portrait_base
+          blockoverride "portrait_button_template_tooltip" {}
+          portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+          mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+          blockoverride "portrait_button_template_onclick" { onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+          blockoverride "portrait_button_template_onrightclick" { onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+         }
+         button_standard_hover = { position = { 42 1 } size = { 173 50 } filter_mouse = all alwaystransparent = no button_ignore = none
+          onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+          onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+          text_single = { position = { 2 0 } size = { 108 23 } align = left|vcenter fontsize = 16 fontsize_min = 12 max_width = 108 autoresize = no default_format = "#xjh_gold" text = "[Character.GetFirstName]" alwaystransparent = yes }
+          text_single = { position = { 106 0 } size = { 61 23 } align = right|vcenter fontsize = 14 fontsize_min = 11 max_width = 61 autoresize = no default_format = "#xjh_silk" text = "xju_years" alwaystransparent = yes }
+          text_single = { position = { 2 23 } size = { 88 24 } align = left|vcenter fontsize = 14 fontsize_min = 11 max_width = 88 autoresize = no default_format = "#xjh_silk" text = "[Character.Custom('XjuForm')]" alwaystransparent = yes }
+          text_single = { position = { 87 23 } size = { 80 24 } align = right|vcenter fontsize = 14 fontsize_min = 11 max_width = 80 autoresize = no default_format = "#xjh_jade" text = "[Character.Custom('XjuNote')]" alwaystransparent = yes }
+         }
+         icon = { position = { 2 52 } size = { 210 1 } texture = "gfx/interface/colors/white.dds" color = { 0.79 0.64 0.37 0.35 } alwaystransparent = yes }
+        } }
+      }
+     }
+    }
+    text_multi = { position = { 18 81 } size = { 240 96 } text = "xju_empty" align = center|vcenter autoresize = no max_width = 240 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     visible = "[Not( GetScriptedGui('xju_book_has_entries').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    }
+    widget = { name = "xj8_compact_brow" visible = "[GetScriptedGui('xj8_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" position = { 13 216 } size = { 156 24 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_brow' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_brow' ) )]"
+     }
+     text_single = { position = { 0 0 } size = { 156 24 } text = "xju_people_title" align = center|vcenter autoresize = no max_width = 156 fontsize = 14 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xju_brow" visible = "[Not( GetScriptedGui('xj8_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" position = { 13 216 } size = { 250 24 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_brow' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_brow' ) )]"
+     }
+     text_single = { position = { 0 0 } size = { 250 24 } text = "xju_people_title" align = center|vcenter autoresize = no max_width = 250 fontsize = 14 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    }
+    widget = { name = "xj8_open" position = { 173 216 } size = { 87 24 } visible = "[GetScriptedGui('xj8_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     icon = { size = { 87 24 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     button_standard_hover = { name = "xj8_button_open" size = { 87 24 } filter_mouse = all alwaystransparent = no button_ignore = none
+      onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+     onclick = "[GetScriptedGui('xj8_roll_call').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set( 'xj8_view', 'roll' )]"
+      text_single = { position = { 1 0 } size = { 85 24 } text = "xj8_btn_open" align = center|vcenter autoresize = no max_width = 85 fontsize = 14 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.535 1 } alwaystransparent = yes }
+     }
+    }
+    icon = { position = { 16 244 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    }
+    button_standard_hover = { name = "xju_refresh" position = { 16 244 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_refresh' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_refresh' ) )]"
+     }
+     visible = "[GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetScriptedGui('xju_read_names').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_update" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 78 244 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[Not( GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    }
+    button_standard_hover = { name = "xju_refresh_only" position = { 78 244 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_refresh_only' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_refresh_only' ) )]"
+     }
+     visible = "[Not( GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetScriptedGui('xju_read_names').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xju_update" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 140 244 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[And( GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjh_rice_enabled').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+    }
+    button_standard_hover = { name = "xjh_allow_rice" position = { 140 244 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_allow_rice' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_allow_rice' ) )]"
+     }
+     visible = "[And( GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui('xjh_rice_enabled').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetScriptedGui('xjh_toggle_rice').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xjh_allow_rice" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+    icon = { position = { 140 244 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+     visible = "[And( GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjh_rice_enabled').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    }
+    button_standard_hover = { name = "xjh_stop_rice" position = { 140 244 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_stop_rice' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_stop_rice' ) )]"
+     }
+     visible = "[And( GetScriptedGui('xjh_toggle_rice').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('xjh_rice_enabled').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetScriptedGui('xjh_toggle_rice').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xjh_stop_rice" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+   }
+   widget = { name = "xj8_sheet_roll" position = { 0 0 } size = { 276 282 }
+    visible = "[And( GetVariableSystem.HasValue( 'xju_path', 'students' ), And( GetScriptedGui('xj8_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetVariableSystem.HasValue( 'xj8_view', 'roll' ) ) )]"
+    scrollbox = { name = "xj8_list_roll" position = { 15 46 } size = { 246 162 } visible = "[GetScriptedGui('xj8_roll_exists').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     blockoverride "scrollbox_background" {}
+     blockoverride "scrollbox_background_fade" {}
+     blockoverride "scrollbox_margins" {}
+     blockoverride "scrollbox_content" {
+      vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xj8_roll')]"
+       item = { widget = { size = { 215 54 } datacontext = "[Scope.Char]"
+         state = { name = _mouse_hierarchy_enter
+          on_start = "[GetVariableSystem.Set( 'xjh_member_label', Character.Custom2('Xj8Gloss', GetPlayer) )]"
+          on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_person' )]"
+         }
+         state = { name = _mouse_hierarchy_leave
+          on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_person' ) )]"
+          on_start = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+         }
+         portrait_button = { position = { 0 1 } size = { 41 50 } using = portrait_base
+          blockoverride "portrait_button_template_tooltip" {}
+          portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+          mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+          blockoverride "portrait_button_template_onclick" { onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+          blockoverride "portrait_button_template_onrightclick" { onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+         }
+         button_standard_hover = { position = { 42 1 } size = { 173 50 } filter_mouse = all alwaystransparent = no button_ignore = none
+          onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+          onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+          text_single = { position = { 2 0 } size = { 108 23 } align = left|vcenter fontsize = 16 fontsize_min = 12 max_width = 108 autoresize = no default_format = "#xjh_gold" text = "[Character.Custom('xj_cc_name')]" alwaystransparent = yes }
+          text_single = { position = { 106 0 } size = { 61 23 } align = right|vcenter fontsize = 14 fontsize_min = 11 max_width = 61 autoresize = no default_format = "#xjh_silk" text = "[Character.Custom2('Xj8Role', GetPlayer)]" alwaystransparent = yes }
+          text_single = { position = { 2 23 } size = { 88 24 } align = left|vcenter fontsize = 14 fontsize_min = 11 max_width = 88 autoresize = no default_format = "#xjh_silk" text = "[Character.Custom('XjuForm')]" alwaystransparent = yes }
+          text_single = { position = { 87 23 } size = { 80 24 } align = right|vcenter fontsize = 14 fontsize_min = 11 max_width = 80 autoresize = no default_format = "#xjh_jade" text = "xj8_study_line" alwaystransparent = yes }
+         }
+         icon = { position = { 2 52 } size = { 210 1 } texture = "gfx/interface/colors/white.dds" color = { 0.79 0.64 0.37 0.35 } alwaystransparent = yes }
+        } }
+      }
+     }
+    }
+    text_multi = { position = { 18 81 } size = { 240 96 } text = "xj8_empty_roll" align = center|vcenter autoresize = no max_width = 240 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     visible = "[Not( GetScriptedGui('xj8_roll_exists').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    }
+     text_single = { position = { 13 216 } size = { 250 24 } text = "[GetPlayer.Custom('Xj8OwnPlace')]" align = center|vcenter autoresize = no max_width = 250 fontsize = 14 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    widget = { name = "xj8_roll_home" position = { 16 244 } size = { 77 32 } 
+     icon = { size = { 77 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     button_standard_hover = { name = "xj8_button_roll_home" size = { 77 32 } filter_mouse = all alwaystransparent = no button_ignore = none
+      onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+     onclick = "[GetScriptedGui('xju_read_names').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xj8_view' )]"
+      text_single = { position = { 1 0 } size = { 75 32 } text = "xj8_btn_roll_home" align = center|vcenter autoresize = no max_width = 75 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.535 1 } alwaystransparent = yes }
+     }
+    }
+    widget = { name = "xj8_roll_other" position = { 99 244 } size = { 77 32 } 
+     icon = { size = { 77 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     button_standard_hover = { name = "xj8_button_roll_other" size = { 77 32 } filter_mouse = all alwaystransparent = no button_ignore = none
+      onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+     onclick = "[GetScriptedGui('xj8_seek').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set( 'xj8_view', 'seek' )]"
+      text_single = { position = { 1 0 } size = { 75 32 } text = "xj8_btn_roll_other" align = center|vcenter autoresize = no max_width = 75 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.535 1 } alwaystransparent = yes }
+     }
+    }
+    widget = { name = "xj8_roll_rules" position = { 182 244 } size = { 78 32 } 
+     icon = { size = { 78 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     button_standard_hover = { name = "xj8_button_roll_rules" size = { 78 32 } filter_mouse = all alwaystransparent = no button_ignore = none
+      onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+     onclick = "[GetScriptedGui('xj8_rules').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+      text_single = { position = { 1 0 } size = { 76 32 } text = "xj8_btn_roll_rules" align = center|vcenter autoresize = no max_width = 76 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.535 1 } alwaystransparent = yes }
+     }
+    }
+   }
+   widget = { name = "xj8_sheet_seek" position = { 0 0 } size = { 276 282 }
+    visible = "[And( GetVariableSystem.HasValue( 'xju_path', 'students' ), And( GetScriptedGui('xj8_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetVariableSystem.HasValue( 'xj8_view', 'seek' ) ) )]"
+    scrollbox = { name = "xj8_list_seek" position = { 15 46 } size = { 246 162 } visible = "[GetScriptedGui('xj8_visitors_exists').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     blockoverride "scrollbox_background" {}
+     blockoverride "scrollbox_background_fade" {}
+     blockoverride "scrollbox_margins" {}
+     blockoverride "scrollbox_content" {
+      vbox = { datamodel = "[GetPlayer.MakeScope.GetList('xj8_visitors')]"
+       item = { widget = { size = { 215 54 } datacontext = "[Scope.Char]"
+         state = { name = _mouse_hierarchy_enter
+          on_start = "[GetVariableSystem.Set( 'xjh_member_label', Character.Custom2('Xj8VisitorTip', GetPlayer) )]"
+          on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xju_person' )]"
+         }
+         state = { name = _mouse_hierarchy_leave
+          on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xju_person' ) )]"
+          on_start = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+         }
+         portrait_button = { position = { 0 1 } size = { 41 50 } using = portrait_base
+          blockoverride "portrait_button_template_tooltip" {}
+          portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+          mask = "gfx/portraits/portrait_mask_head_small.dds" effectname = "NoHighlight"
+          blockoverride "portrait_button_template_onclick" { onclick = "[DefaultOnCharacterClick(Character.GetID)]" }
+          blockoverride "portrait_button_template_onrightclick" { onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]" button_ignore = none }
+         }
+         button_standard_hover = { position = { 42 1 } size = { 173 50 } filter_mouse = all alwaystransparent = no button_ignore = none
+          onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+          onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+          text_single = { position = { 2 0 } size = { 108 23 } align = left|vcenter fontsize = 16 fontsize_min = 12 max_width = 108 autoresize = no default_format = "#xjh_gold" text = "[Character.Custom('xj_cc_name')]" alwaystransparent = yes }
+          text_single = { position = { 106 0 } size = { 61 23 } align = right|vcenter fontsize = 14 fontsize_min = 11 max_width = 61 autoresize = no default_format = "#xjh_silk" text = "[Character.Custom2('Xj8SearchTag', GetPlayer)]" alwaystransparent = yes }
+          text_single = { position = { 2 23 } size = { 88 24 } align = left|vcenter fontsize = 14 fontsize_min = 11 max_width = 88 autoresize = no default_format = "#xjh_silk" text = "[Character.Custom('XjuForm')]" alwaystransparent = yes }
+          text_single = { position = { 87 23 } size = { 80 24 } align = right|vcenter fontsize = 14 fontsize_min = 11 max_width = 80 autoresize = no default_format = "#xjh_jade" text = "xj8_study_line" alwaystransparent = yes }
+         }
+         icon = { position = { 2 52 } size = { 210 1 } texture = "gfx/interface/colors/white.dds" color = { 0.79 0.64 0.37 0.35 } alwaystransparent = yes }
+        } }
+      }
+     }
+    }
+    text_multi = { position = { 18 81 } size = { 240 96 } text = "xj8_empty_seek" align = center|vcenter autoresize = no max_width = 240 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     visible = "[Not( GetScriptedGui('xj8_visitors_exists').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    }
+     text_single = { position = { 13 216 } size = { 250 24 } text = "xj8_brow_seek" align = center|vcenter autoresize = no max_width = 250 fontsize = 14 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     }
+    widget = { name = "xj8_seek_home" position = { 16 244 } size = { 77 32 } 
+     icon = { size = { 77 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     button_standard_hover = { name = "xj8_button_seek_home" size = { 77 32 } filter_mouse = all alwaystransparent = no button_ignore = none
+      onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+     onclick = "[GetScriptedGui('xju_read_names').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xj8_view' )]"
+      text_single = { position = { 1 0 } size = { 75 32 } text = "xj8_btn_seek_home" align = center|vcenter autoresize = no max_width = 75 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.535 1 } alwaystransparent = yes }
+     }
+    }
+    widget = { name = "xj8_seek_other" position = { 99 244 } size = { 77 32 } 
+     icon = { size = { 77 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     button_standard_hover = { name = "xj8_button_seek_other" size = { 77 32 } filter_mouse = all alwaystransparent = no button_ignore = none
+      onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+     onclick = "[GetScriptedGui('xj8_roll_call').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Set( 'xj8_view', 'roll' )]"
+      text_single = { position = { 1 0 } size = { 75 32 } text = "xj8_btn_seek_other" align = center|vcenter autoresize = no max_width = 75 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.535 1 } alwaystransparent = yes }
+     }
+    }
+    widget = { name = "xj8_seek_rules" position = { 182 244 } size = { 78 32 } 
+     icon = { size = { 78 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     button_standard_hover = { name = "xj8_button_seek_rules" size = { 78 32 } filter_mouse = all alwaystransparent = no button_ignore = none
+      onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_member_label' )]"
+     onclick = "[GetScriptedGui('xj8_rules').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+      text_single = { position = { 1 0 } size = { 76 32 } text = "xj8_btn_seek_rules" align = center|vcenter autoresize = no max_width = 76 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.535 1 } alwaystransparent = yes }
+     }
+    }
+   }
+   widget = { name = "xjh_sheet_pelts" position = { 0 0 } size = { 276 282 }
+    visible = "[GetVariableSystem.HasValue( 'xju_path', 'pelts' )]"
+    widget = { name = "xjb_stock_meat" position = { 16 46 } size = { 244 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjb_stock_meat' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_meat' ) )]"
+     }
+     text_single = { position = { 3 0 } size = { 166 31 } text = "xjb_goods_meat" align = left|vcenter autoresize = no max_width = 166 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 169 0 } size = { 70 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjb_n_meat')|0]" align = right|vcenter autoresize = no max_width = 70 fontsize = 17 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+     icon = { position = { 0 30 } size = { 244 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjb_stock_core" position = { 16 78 } size = { 244 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjb_stock_core' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_core' ) )]"
+     }
+     text_single = { position = { 3 0 } size = { 166 31 } text = "xjb_goods_core" align = left|vcenter autoresize = no max_width = 166 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 169 0 } size = { 70 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjb_n_core')|0]" align = right|vcenter autoresize = no max_width = 70 fontsize = 17 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+     icon = { position = { 0 30 } size = { 244 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjb_stock_bits" position = { 16 110 } size = { 244 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjb_stock_bits' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_bits' ) )]"
+     }
+     text_single = { position = { 3 0 } size = { 166 31 } text = "xjb_goods_bits" align = left|vcenter autoresize = no max_width = 166 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 169 0 } size = { 70 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjb_n_bits')|0]" align = right|vcenter autoresize = no max_width = 70 fontsize = 17 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.562 0.90 0.82 1 } alwaystransparent = yes
+     }
+     icon = { position = { 0 30 } size = { 244 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjb_stock_great" position = { 16 142 } size = { 244 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjb_stock_great' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_great' ) )]"
+     }
+     text_single = { position = { 3 0 } size = { 166 31 } text = "xjb_goods_great" align = left|vcenter autoresize = no max_width = 166 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 169 0 } size = { 70 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjb_n_great')|0]" align = right|vcenter autoresize = no max_width = 70 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+     icon = { position = { 0 30 } size = { 244 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjb_stock_rare" position = { 16 174 } size = { 244 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjb_stock_rare' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_rare' ) )]"
+     }
+     text_single = { position = { 3 0 } size = { 166 31 } text = "xjb_goods_rare" align = left|vcenter autoresize = no max_width = 166 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 169 0 } size = { 70 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjb_n_rare')|0]" align = right|vcenter autoresize = no max_width = 70 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+     icon = { position = { 0 30 } size = { 244 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes
+     }
+    }
+    widget = { name = "xjb_stock_relic" position = { 16 206 } size = { 244 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjb_stock_relic' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_relic' ) )]"
+     }
+     text_single = { position = { 3 0 } size = { 166 31 } text = "xjb_goods_relic" align = left|vcenter autoresize = no max_width = 166 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+     }
+     text_single = { position = { 169 0 } size = { 70 31 } text = "[GetPlayer.MakeScope.ScriptValue('xjb_n_relic')|0]" align = right|vcenter autoresize = no max_width = 70 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+     icon = { position = { 0 30 } size = { 244 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes
+     }
+    }
+    icon = { position = { 78 244 } size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes
+    }
+    button_standard_hover = { name = "xjb_process" position = { 78 244 } size = { 120 32 } filter_mouse = all alwaystransparent = no
+     state = { name = _mouse_hierarchy_enter
+      on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjb_process' )]"
+     }
+     state = { name = _mouse_hierarchy_leave
+      on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjb_process' ) )]"
+     }
+     enabled = "[GetScriptedGui('xjb_goods_present').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xjb_goods_decision' ) )]"
+     text_single = { position = { 1 1 } size = { 118 30 } text = "xjb_take" align = center|vcenter autoresize = no max_width = 118 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     }
+    }
+   }
+   button_standard_hover = { name = "xjh_switch_bag" position = { 10 8 } size = { 64 32 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_switch_bag' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_bag' ) )]"
+    }
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+    icon = { position = { 1 1 } size = { 62 30 } texture = "gfx/interface/xjh_lacquer/tab.dds" alwaystransparent = yes
+     visible = "[Not( GetVariableSystem.Exists( 'xju_path' ) )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_bag" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     visible = "[Not( GetVariableSystem.Exists( 'xju_path' ) )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_bag" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     visible = "[Not( Not( GetVariableSystem.Exists( 'xju_path' ) ) )]"
+    }
+   }
+   button_standard_hover = { name = "xjh_switch_path" position = { 74 8 } size = { 64 32 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_switch_path' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_path' ) )]"
+    }
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[GetVariableSystem.Set( 'xju_path', 'yes' )]"
+    icon = { position = { 1 1 } size = { 62 30 } texture = "gfx/interface/xjh_lacquer/tab.dds" alwaystransparent = yes
+     visible = "[GetVariableSystem.HasValue( 'xju_path', 'yes' )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_path" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     visible = "[GetVariableSystem.HasValue( 'xju_path', 'yes' )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_path" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     visible = "[Not( GetVariableSystem.HasValue( 'xju_path', 'yes' ) )]"
+    }
+   }
+   button_standard_hover = { name = "xjh_switch_students" position = { 138 8 } size = { 64 32 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_switch_students' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_students' ) )]"
+    }
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[GetScriptedGui('xju_read_names').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    onclick = "[GetVariableSystem.Clear( 'xj8_view' )]"
+    onclick = "[GetVariableSystem.Set( 'xju_path', 'students' )]"
+    icon = { position = { 1 1 } size = { 62 30 } texture = "gfx/interface/xjh_lacquer/tab.dds" alwaystransparent = yes
+     visible = "[GetVariableSystem.HasValue( 'xju_path', 'students' )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_students" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     visible = "[GetVariableSystem.HasValue( 'xju_path', 'students' )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_students" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     visible = "[Not( GetVariableSystem.HasValue( 'xju_path', 'students' ) )]"
+    }
+   }
+   button_standard_hover = { name = "xjh_switch_pelts" position = { 202 8 } size = { 64 32 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_switch_pelts' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_pelts' ) )]"
+    }
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[GetVariableSystem.Set( 'xju_path', 'pelts' )]"
+    icon = { position = { 1 1 } size = { 62 30 } texture = "gfx/interface/xjh_lacquer/tab.dds" alwaystransparent = yes
+     visible = "[GetVariableSystem.HasValue( 'xju_path', 'pelts' )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_pelts" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+     visible = "[GetVariableSystem.HasValue( 'xju_path', 'pelts' )]"
+    }
+    text_single = { position = { 1 0 } size = { 62 27 } text = "xju_tab_pelts" align = center|vcenter autoresize = no max_width = 62 fontsize = 17 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.975 0.939 0.826 1 } alwaystransparent = yes
+     visible = "[Not( GetVariableSystem.HasValue( 'xju_path', 'pelts' ) )]"
+    }
+   }
+   icon = { position = { 12 288 } size = { 164 34 } texture = "gfx/interface/xjh_lacquer/danfang.dds" alwaystransparent = yes
+    visible = "[GetScriptedGui('xjh_stores_allowed').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+   }
+   button_standard_hover = { name = "xjh_open_stores" position = { 12 288 } size = { 164 34 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_open_stores' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_open_stores' ) )]"
+    }
+    visible = "[GetScriptedGui('xjh_stores_allowed').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[OpenGameViewData( 'decision_detail', GetDecision( 'xj_stores_decision' ) )]"
+    text_single = { position = { 47 0 } size = { 106 30 } text = "xj_stores_decision" align = center|vcenter autoresize = no max_width = 106 fontsize = 17 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    }
+   }
+   widget = { name = "xjh_stores_locked" position = { 12 288 } size = { 164 34 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_stores_locked' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_stores_locked' ) )]"
+    }
+    visible = "[Not( GetScriptedGui('xjh_stores_allowed').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    icon = { position = { 0 0 } size = { 164 34 } texture = "gfx/interface/xjh_lacquer/fold.dds" alwaystransparent = yes
+    }
+    text_single = { position = { 2 1 } size = { 160 32 } text = "xj_stores_decision" align = center|vcenter autoresize = no max_width = 160 fontsize = 16 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.803 0.863 0.827 1 } alwaystransparent = yes
+    }
+   }
+   icon = { position = { 180 288 } size = { 84 34 } texture = "gfx/interface/xjh_lacquer/fold.dds" alwaystransparent = yes
+   }
+   button_standard_hover = { name = "xjh_fold_all" position = { 180 288 } size = { 84 34 } filter_mouse = all alwaystransparent = no
+    state = { name = _mouse_hierarchy_enter
+     on_start = "[GetVariableSystem.Set( 'xjh_hint', 'xjh_fold_all' )]"
+    }
+    state = { name = _mouse_hierarchy_leave
+     on_start = "[GetVariableSystem.ClearIf( 'xjh_hint', GetVariableSystem.HasValue( 'xjh_hint', 'xjh_fold_all' ) )]"
+    }
+    onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+    onclick = "[GetVariableSystem.Clear( 'xjh_open' )]"
+    onclick = "[GetVariableSystem.Clear( 'xju_path' )]"
+    text_single = { position = { 0 0 } size = { 84 30 } text = "xjh_fold" align = center|vcenter autoresize = no max_width = 84 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes
+    }
+   }
+   widget = { name = "xjwf_drawer" position = { 0 326 } size = { 276 45 } filter_mouse = all
+    visible = "[And( Or( Not( GetVariableSystem.Exists( 'xju_path' ) ), GetVariableSystem.HasValue( 'xju_path', 'yes' ) ), GetScriptedGui('xjwf_open').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+    button_standard_hover = { name = "xjwf_open_bag" position = { 5 2 } size = { 266 40 } filter_mouse = all alwaystransparent = no
+     tooltip = "xjwf_helptip"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetScriptedGui('xjwf_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     icon = { position = { 2 3 } size = { 94 34 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     text_single = { position = { 3 3 } size = { 92 34 } text = "xjwf_bottle" align = center|vcenter autoresize = no max_width = 92 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" alwaystransparent = yes }
+     text_single = { position = { 100 3 } size = { 161 34 } text = "[GetPlayer.Custom('xjwf_stock')]" align = center|vcenter autoresize = no max_width = 161 fontsize = 15 fontsize_min = 11 default_format = "#xjh_silk" alwaystransparent = yes }
+    }
+   }
+   widget = { name = "xjl_desk" position = { 0 371 } size = { 276 45 } filter_mouse = all
+    visible = "[And( Or( Not( GetVariableSystem.Exists( 'xju_path' ) ), GetVariableSystem.HasValue( 'xju_path', 'yes' ) ), GetScriptedGui('xjl_open_book').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+    background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+    button_standard_hover = { name = "xjl_my_book" position = { 5 2 } size = { 266 40 } filter_mouse = all alwaystransparent = no
+     tooltip = "xjl_help"
+     onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+     onclick = "[GetScriptedGui('xjl_open_book').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+     icon = { position = { 2 3 } size = { 94 34 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+     text_single = { position = { 3 3 } size = { 92 34 } text = "xjl_book" align = center|vcenter autoresize = no max_width = 92 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" alwaystransparent = yes }
+     text_single = { position = { 100 3 } size = { 161 34 } text = "[GetPlayer.Custom('xjl_holding')] · [GetPlayer.Custom('xjl_flow')]" align = center|vcenter autoresize = no max_width = 161 fontsize = 15 fontsize_min = 11 default_format = "#xjh_silk" alwaystransparent = yes }
+    }
+   }
+widget = { name = "xjd_cases" position = { 0 416 } size = { 276 45 } filter_mouse = all
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 18 18 } }
+button_standard_hover = { name = "xjd_card" position = { 6 4 } size = { 125 36 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjh_hint')]"
+ onclick = "[GetVariableSystem.Clear('xjh_open')]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','arts')]"
+ tooltip = "xjd_cardtip"
+icon = { position = { 0 0 } size = { 125 36 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 115 36 } text = "xjd_deck" align = center|vcenter autoresize = no max_width = 115 fontsize = 17 fontsize_min = 13 fontcolor = { 0.985 0.813 0.517 1 } alwaystransparent = yes  }
+ }
+button_standard_hover = { name = "xjd_gates" position = { 134 4 } size = { 136 36 } filter_mouse = all alwaystransparent = no 
+ onclick = "[GetVariableSystem.Clear('xjh_hint')]"
+ onclick = "[GetVariableSystem.Clear('xjh_open')]"
+ onclick = "[GetVariableSystem.Clear('xjd_warn')]"
+ onclick = "[GetScriptedGui('xjd_index').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ onclick = "[GetVariableSystem.Set('xjd_scroll','auto')]"
+ tooltip = "xjd_gatetip"
+icon = { position = { 0 0 } size = { 136 36 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes  }
+text_single = { position = { 5 0 } size = { 126 36 } text = "xjd_modebrief" align = center|vcenter autoresize = no max_width = 126 fontsize = 16 fontsize_min = 13 fontcolor = { 0.562 0.936 0.837 1 } alwaystransparent = yes  }
+ }
+
+ }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_flow" position = { -356 15 }
+   visible = "[And( Nor( GetVariableSystem.Exists( 'xjg_slate' ), GetVariableSystem.Exists( 'xjh_hide' ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_flow' ) )]" text = "xjh_flow_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_rice" position = { -356 15 }
+   visible = "[And( Nor( GetVariableSystem.Exists( 'xjg_slate' ), GetVariableSystem.Exists( 'xjh_hide' ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_rice' ) )]" text = "xjh_rice_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_head" position = { -356 15 }
+   visible = "[And( Nor( GetVariableSystem.Exists( 'xjg_slate' ), GetVariableSystem.Exists( 'xjh_hide' ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_head' ) )]" text = "xjh_box_help"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_return" position = { -356 15 }
+   visible = "[And( Nor( GetVariableSystem.Exists( 'xjg_slate' ), GetVariableSystem.Exists( 'xjh_hide' ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_return' ) )]" text = "xjh_peek_open"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_restore" position = { -356 12 }
+   visible = "[And( GetVariableSystem.Exists( 'xjh_hide' ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_restore' ) )]" text = "xjh_tab_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_restore_detail" position = { -356 12 }
+   visible = "[And( GetVariableSystem.Exists( 'xjh_hide' ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_restore_detail' ) )]" text = "xjh_peek_open"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_power" position = { -356 107 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_power' ) )]" text = "xjh_power_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_clue" position = { -356 107 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_clue' ) )]" text = "xjh_clue_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_tuition" position = { -356 133 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_tuition' ) )]" text = "xjh_tuition_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_leaf" position = { -356 133 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_leaf' ) )]" text = "xjh_leaf_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_merits" position = { -356 159 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_merits' ) )]" text = "xjh_merits_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_witness" position = { -356 159 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_witness' ) )]" text = "xjh_witness_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_drug" position = { -356 185 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_drug' ) )]" text = "xjh_drug_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_manual" position = { -356 185 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_manual' ) )]" text = "xjh_manual_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_pill" position = { -356 238 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_pill' ) )]" text = "xjh_pill_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_balm" position = { -356 238 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_balm' ) )]" text = "xjh_balm_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_purple" position = { -356 264 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_purple' ) )]" text = "xjh_purple_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_mirror" position = { -356 264 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_mirror' ) )]" text = "xjh_mirror_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_jade" position = { -356 290 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_jade' ) )]" text = "xjh_jade_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_rescript" position = { -356 290 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_rescript' ) )]" text = "xjh_rescript_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_hover_gold" position = { -356 316 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_hover_gold' ) )]" text = "xjh_gold_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_info_title" position = { -356 109 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_title' ) )]" text = "xju_rules_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_info_pace" position = { -356 143 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_pace' ) )]" text = "xju_pace_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_info_where" position = { -356 196 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_where' ) )]" text = "xju_rules_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_info_relation" position = { -356 241 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_relation' ) )]" text = "xju_side_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_info_rules" position = { -356 307 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_info_rules' ) )]" text = "xju_rules_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_go_altar" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_altar' ) )]" text = "xjh_guest_note"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_go_step" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_step' ) )]" text = "xju_jump_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_go_firmament" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_firmament' ) )]" text = "xju_jump_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_go_sutra" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_sutra' ) )]" text = "xju_jump_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_go_learn" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_learn' ) )]" text = "xju_jump_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_go_activity" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_activity' ) )]" text = "xju_jump_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_go_ledger" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_go_ledger' ) )]" text = "xju_jump_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_return_bag" position = { -356 272 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_return_bag' ) )]" text = "xju_tab_bag_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_person" position = { -356 108 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_person' ) )]" text = "[GetVariableSystem.Get( 'xjh_member_label' )]"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_brow" position = { -356 278 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_brow' ) )]" text = "xju_people_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_refresh" position = { -356 306 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_refresh' ) )]" text = "xju_tab_students_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xju_refresh_only" position = { -356 306 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xju_refresh_only' ) )]" text = "xju_tab_students_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_allow_rice" position = { -356 306 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_allow_rice' ) )]" text = "xjh_auto_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_stop_rice" position = { -356 306 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_stop_rice' ) )]" text = "xjh_stop_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjb_stock_meat" position = { -356 108 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_meat' ) )]" text = "xjb_goods_meat_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjb_stock_core" position = { -356 140 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_core' ) )]" text = "xjb_goods_core_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjb_stock_bits" position = { -356 172 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_bits' ) )]" text = "xjb_goods_bits_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjb_stock_great" position = { -356 204 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_great' ) )]" text = "xjb_goods_great_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjb_stock_rare" position = { -356 236 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_rare' ) )]" text = "xjb_goods_rare_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjb_stock_relic" position = { -356 268 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjb_stock_relic' ) )]" text = "xjb_goods_relic_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjb_process" position = { -356 306 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjb_process' ) )]" text = "xjb_share_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_switch_bag" position = { -356 70 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_bag' ) )]" text = "xju_tab_bag_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_switch_path" position = { -356 70 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_path' ) )]" text = "xju_tab_path_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_switch_students" position = { -356 70 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_students' ) )]" text = "xju_tab_students_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_switch_pelts" position = { -356 70 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_switch_pelts' ) )]" text = "xju_tab_pelts_tt"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_open_stores" position = { -356 350 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_open_stores' ) )]" text = "xjh_stores_go"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_stores_locked" position = { -356 350 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_stores_locked' ) )]" text = "xjh_stores_reason"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+  text_multi = { name = "xjh_note_xjh_fold_all" position = { -356 350 }
+   visible = "[And( And( GetVariableSystem.Exists( 'xjh_open' ), And( Not( GetVariableSystem.Exists( 'xjh_hide' ) ), Not( IsGameViewOpen('decision_detail') ) ) ), GetVariableSystem.HasValue( 'xjh_hint', 'xjh_fold_all' ) )]" text = "xjh_fold_tip"
+   min_width = 328 max_width = 328 autoresize = yes align = left fontsize = 16
+   default_format = "#xjh_silk" alwaystransparent = yes
+   background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } margin = { 16 11 } }
+  }
+widget = { name = "xjg_transcript" position = { -422 0 } size = { 412 382 } allow_outside = yes visible = "[And( GetVariableSystem.Exists('xjg_slate'), And( GetVariableSystem.Exists('xjh_open'), And( GetVariableSystem.HasValue('xju_path','yes'), And( Not(GetVariableSystem.Exists('xjh_hide')), And( Not(IsGameViewOpen('decision_detail')), GetScriptedGui('xjg_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) ) ) )]"
+ widget = { name = "xjg_seeker" visible = "[Not( GetScriptedGui('xjg_agent_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" size = { 412 382 } filter_mouse = all alwaystransparent = no
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } }
+text_single = { position = { 20 9 } size = { 68 34 } text = "xjg_tbl_caption" align = left|vcenter autoresize = no max_width = 68 fontsize = 21 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+text_single = { position = { 89 9 } size = { 227 34 } text = "[GetPlayer.Custom('xjg_rate')]" align = left|vcenter autoresize = no max_width = 227 fontsize = 19 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.56 0.916 0.831 1 } alwaystransparent = yes }
+widget = { name = "xjg_box_close" position = { 321 12 } size = { 72 28 }
+ icon = { size = { 72 28 } texture = "gfx/interface/xjh_lacquer/fold.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_close" size = { 72 28 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[GetVariableSystem.Clear( 'xjg_slate' )]"
+  text_single = { position = { 4 0 } size = { 64 28 } text = "xjg_tbl_close" align = center|vcenter autoresize = no max_width = 64 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+text_single = { position = { 20 44 } size = { 377 22 } text = "[GetPlayer.Custom('xjg_aside')]" align = left|vcenter autoresize = no max_width = 377 fontsize = 15 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.74 0.78 0.747 1 } alwaystransparent = yes }
+text_single = { position = { 20 66 } size = { 377 23 } text = "xjg_tbl_total" align = left|vcenter autoresize = no max_width = 377 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+icon = { position = { 17 93 } size = { 378 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes }
+text_single = { position = { 20 100 } size = { 257 23 } text = "xjg_tbl_marks" align = left|vcenter autoresize = no max_width = 257 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+text_single = { position = { 20 124 } size = { 258 21 } text = "[GetPlayer.Custom('xjg_next')]" align = left|vcenter autoresize = no max_width = 258 fontsize = 15 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.74 0.78 0.747 1 } alwaystransparent = yes }
+widget = { name = "xjg_box_try" position = { 284 106 } size = { 110 32 }
+ icon = { size = { 110 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_try" size = { 110 32 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[GetScriptedGui('xjg_open_recall').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+  text_single = { position = { 4 0 } size = { 102 32 } text = "xjg_tbl_try" align = center|vcenter autoresize = no max_width = 102 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+text_single = { position = { 20 152 } size = { 255 23 } text = "xjg_tbl_unite" align = left|vcenter autoresize = no max_width = 255 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+text_single = { position = { 20 175 } size = { 258 21 } text = "[GetPlayer.Custom('xjg_unity')]" align = left|vcenter autoresize = no max_width = 258 fontsize = 15 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.74 0.78 0.747 1 } alwaystransparent = yes }
+widget = { name = "xjg_box_join" position = { 284 159 } size = { 110 32 }
+ icon = { size = { 110 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_join" size = { 110 32 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[GetScriptedGui('xjg_open_unite').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+  text_single = { position = { 4 0 } size = { 102 32 } text = "xjg_tbl_join" align = center|vcenter autoresize = no max_width = 102 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+text_single = { position = { 20 199 } size = { 373 22 } text = "xjg_tbl_gains" align = left|vcenter autoresize = no max_width = 373 fontsize = 14 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.56 0.916 0.831 1 } alwaystransparent = yes }
+icon = { position = { 17 228 } size = { 378 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes }
+text_single = { position = { 20 237 } size = { 258 23 } text = "xjg_tbl_sky" align = left|vcenter autoresize = no max_width = 258 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+text_single = { position = { 20 260 } size = { 257 21 } text = "[GetPlayer.Custom('xjg_direction')]" align = left|vcenter autoresize = no max_width = 257 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+widget = { name = "xjg_box_rights" position = { 284 245 } size = { 110 32 }
+ icon = { size = { 110 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_rights" size = { 110 32 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[GetScriptedGui('xjg_open_light').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+  text_single = { position = { 4 0 } size = { 102 32 } text = "xjg_tbl_rights" align = center|vcenter autoresize = no max_width = 102 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+text_single = { position = { 20 289 } size = { 257 23 } text = "xjg_tbl_help" align = left|vcenter autoresize = no max_width = 257 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+text_single = { position = { 20 312 } size = { 257 21 } text = "[GetPlayer.Custom('xjg_lamp')]" align = left|vcenter autoresize = no max_width = 257 fontsize = 15 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+widget = { name = "xjg_box_pledge" position = { 284 297 } size = { 110 32 }
+ icon = { size = { 110 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_pledge" size = { 110 32 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[GetScriptedGui('xjg_open_ask').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+  text_single = { position = { 4 0 } size = { 102 32 } text = "xjg_tbl_pledge" align = center|vcenter autoresize = no max_width = 102 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+icon = { position = { 17 340 } size = { 378 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes }
+text_single = { position = { 20 346 } size = { 370 23 } text = "xjg_tbl_limit" align = center|vcenter autoresize = no max_width = 370 fontsize = 15 fontsize_min = 12 default_format = "#xjh_mist" fontcolor = { 0.74 0.78 0.747 1 } alwaystransparent = yes }
+ }
+ widget = { name = "xjg_servant" visible = "[GetScriptedGui('xjg_agent_page').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" size = { 412 247 } filter_mouse = all alwaystransparent = no
+background = { texture = "gfx/interface/xjh_lacquer/note.dds" texture_density = 2 spriteType = Corneredstretched spriteborder = { 24 24 } }
+text_single = { position = { 20 10 } size = { 294 34 } text = "xjg_tbl_spirit" align = left|vcenter autoresize = no max_width = 294 fontsize = 20 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+widget = { name = "xjg_box_close" position = { 321 12 } size = { 72 28 }
+ icon = { size = { 72 28 } texture = "gfx/interface/xjh_lacquer/fold.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_close" size = { 72 28 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[GetVariableSystem.Clear( 'xjg_slate' )]"
+  text_single = { position = { 4 0 } size = { 64 28 } text = "xjg_tbl_close" align = center|vcenter autoresize = no max_width = 64 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+icon = { position = { 17 49 } size = { 378 2 } texture = "gfx/interface/xjh_lacquer/divider.dds" alwaystransparent = yes }
+text_single = { position = { 20 54 } size = { 372 28 } text = "[GetPlayer.Custom('xjg_relation')]" align = left|vcenter autoresize = no max_width = 372 fontsize = 18 fontsize_min = 12 default_format = "#xjh_jade" fontcolor = { 0.56 0.916 0.831 1 } alwaystransparent = yes }
+text_single = { position = { 20 87 } size = { 372 24 } text = "xjg_tbl_sp1" align = left|vcenter autoresize = no max_width = 372 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+text_single = { position = { 20 112 } size = { 372 24 } text = "xjg_tbl_sp2" align = left|vcenter autoresize = no max_width = 372 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+text_single = { position = { 20 137 } size = { 372 24 } text = "xjg_tbl_sp3" align = left|vcenter autoresize = no max_width = 372 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+text_single = { position = { 20 162 } size = { 372 24 } text = "xjg_tbl_sp4" align = left|vcenter autoresize = no max_width = 372 fontsize = 16 fontsize_min = 12 default_format = "#xjh_silk" fontcolor = { 0.897 0.869 0.762 1 } alwaystransparent = yes }
+widget = { name = "xjg_box_pledge" position = { 146 199 } size = { 120 32 }
+ icon = { size = { 120 32 } texture = "gfx/interface/xjh_lacquer/button.dds" alwaystransparent = yes }
+ button_standard_hover = { name = "xjg_go_pledge" size = { 120 32 } filter_mouse = all alwaystransparent = no
+  onclick = "[GetVariableSystem.Clear( 'xjh_hint' )]"
+  onclick = "[GetScriptedGui('xjg_open_ask').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+  text_single = { position = { 4 0 } size = { 112 32 } text = "xjg_tbl_pledge" align = center|vcenter autoresize = no max_width = 112 fontsize = 16 fontsize_min = 12 default_format = "#xjh_gold" fontcolor = { 0.989 0.817 0.51 1 } alwaystransparent = yes }
+ }
+    }
+ }
+  }
+
+ }
+ }

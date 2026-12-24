@@ -1,0 +1,2148 @@
+﻿
+widget = {
+	name = "mainmenu_panel_bottom"
+	parentanchor = center
+	size = { 100% 100% }
+
+	state = {
+		name = _show
+		on_start = "[GetVariableSystem.Clear('xjr_extra')]"
+		on_start = "[GetVariableSystem.Clear('xjr_joint')]"
+		on_start = "[GetVariableSystem.Clear('xjr_weekly')]"
+		on_start = "[GetVariableSystem.Clear('xjr_photo')]"
+		on_start = "[GetVariableSystem.Clear('xjr_details')]"
+		using = Animation_FadeIn_Standard
+		start_sound = {
+			soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_window_show"
+		}
+	}
+
+	state = {
+		name = _hide
+		using = Animation_FadeOut_Standard
+		start_sound = {
+			soundeffect = "event:/SFX/UI/Frontend/sfx_ui_frontend_window_hide"
+		}
+	}
+
+	icon = {
+		position = { 0 0 }
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture = "gfx/interface/xj_rain107/silk.dds"
+		spriteType = Corneredtiled
+		spriteborder = { 0 0 }
+	}
+	widget = {
+		name = "xjr_scroll"
+		position = { 0 0 }
+		size = { 1920 1080 }
+		parentanchor = center
+		scale = "[ScaleToFitElementInside('(int32)1920', '(int32)1080')]"
+		state = {
+		 name = "main_menu_continue"
+		 duration = 0.6
+		 delay = 1
+		 using = Animation_Curve_Default
+		 alpha = 0
+		}
+		widget = {
+			name = "xjr_preload"
+			position = { 0 0 }
+			size = { 1920 1080 }
+			visible = "[FrontEndMainView.ShouldHoldForCharacters]"
+			alwaystransparent = yes
+			alpha = 0
+			@frontend_portrait_y = -240
+						@frontend_portrait_y_child = -190
+						@portrait_texture_width = 400
+						# Secondary
+						portrait_button = {
+							name = "menu_portrait_left"
+							visible = "[And(FrontEndMainView.ShowSecondaryCharacter , GreaterThan_int32( FrontEndMainView.GetSecondaryCharacterAge, '(int32)1' ))]"
+							parentanchor = center
+							position = { 156 @frontend_portrait_y }
+							using = portrait_base
+							size = { @portrait_texture_width 1400 }
+							alwaystransparent = yes
+
+							portrait_texture = "[FrontEndMainView.GetSecondaryCharacterTexture('camera_main_menu_secondary', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
+							mask = "gfx/portraits/portrait_mask_solid.dds"
+
+							blockoverride "grayscale" {}
+							blockoverride "portrait_button_template_onmouseenter" {}
+							blockoverride "portrait_button_template_onmouseleave" {}
+							blockoverride "portrait_button_template_onclick" {}
+							blockoverride "portrait_button_template_onrightclick" {}
+							blockoverride "portrait_button_template_tooltip" {}
+						}
+
+						# Secondary child, sitting child version
+						portrait_button = {
+							name = "menu_portrait_left_sitting_child"
+							visible = "[And(FrontEndMainView.ShowSecondaryCharacter , LessThanOrEqualTo_int32( FrontEndMainView.GetSecondaryCharacterAge, '(int32)1' ))]"
+							parentanchor = center
+							position = { 156 @frontend_portrait_y }
+							using = portrait_base
+							size = { @portrait_texture_width 1400 }
+							alwaystransparent = yes
+
+							portrait_texture = "[FrontEndMainView.GetSecondaryCharacterTexture('camera_main_menu_secondary_sitting_child', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
+							mask = "gfx/portraits/portrait_mask_solid.dds"
+
+							blockoverride "grayscale" {}
+							blockoverride "portrait_button_template_onmouseenter" {}
+							blockoverride "portrait_button_template_onmouseleave" {}
+							blockoverride "portrait_button_template_onclick" {}
+							blockoverride "portrait_button_template_onrightclick" {}
+							blockoverride "portrait_button_template_tooltip" {}
+						}
+
+						# Heir
+						portrait_button = {
+							name = "menu_portrait_right"
+							visible = "[And( FrontEndMainView.ShowHeirCharacter, GreaterThan_int32( FrontEndMainView.GetHeirCharacterAge, '(int32)1' ) )]"
+							parentanchor = center
+							position = { 525 @frontend_portrait_y }
+							using = portrait_base
+							size = { @portrait_texture_width 1400 }
+							alwaystransparent = yes
+
+							portrait_texture = "[FrontEndMainView.GetHeirCharacterTexture('camera_main_menu_heir', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
+							mask = "gfx/portraits/portrait_mask_solid.dds"
+
+							blockoverride "grayscale" {}
+							blockoverride "portrait_button_template_onmouseenter" {}
+							blockoverride "portrait_button_template_onmouseleave" {}
+							blockoverride "portrait_button_template_onclick" {}
+							blockoverride "portrait_button_template_onrightclick" {}
+							blockoverride "portrait_button_template_tooltip" {}
+						}
+
+						# Main Character
+						portrait_button = {
+							name = "menu_portrait_center"
+							visible = "[GreaterThan_int32( FrontEndMainView.GetMainCharacterAge, '(int32)1' )]"
+							parentanchor = center
+							position = { 337 @frontend_portrait_y }
+							using = portrait_base
+							size = { @portrait_texture_width 1400 }
+							alwaystransparent = yes
+
+							portrait_texture = "[FrontEndMainView.GetMainCharacterTexture('camera_main_menu_main', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
+							mask = "gfx/portraits/portrait_mask_solid.dds"
+
+							blockoverride "grayscale" {}
+							blockoverride "portrait_button_template_onmouseenter" {}
+							blockoverride "portrait_button_template_onmouseleave" {}
+							blockoverride "portrait_button_template_onclick" {}
+							blockoverride "portrait_button_template_onrightclick" {}
+							blockoverride "portrait_button_template_tooltip" {}
+						}
+
+						# Main Character, sitting child version
+						portrait_button = {
+							name = "menu_portrait_center_sitting_child"
+							visible = "[LessThanOrEqualTo_int32( FrontEndMainView.GetMainCharacterAge, '(int32)1' )]"
+							parentanchor = center
+							position = { 337 @frontend_portrait_y }
+							using = portrait_base
+							size = { @portrait_texture_width 1400 }
+							alwaystransparent = yes
+
+							portrait_texture = "[FrontEndMainView.GetMainCharacterTexture('camera_main_menu_main_sitting_child', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
+							mask = "gfx/portraits/portrait_mask_solid.dds"
+
+							blockoverride "grayscale" {}
+							blockoverride "portrait_button_template_onmouseenter" {}
+							blockoverride "portrait_button_template_onmouseleave" {}
+							blockoverride "portrait_button_template_onclick" {}
+							blockoverride "portrait_button_template_onrightclick" {}
+							blockoverride "portrait_button_template_tooltip" {}
+						}
+
+						# Heir, sitting child version
+						portrait_button = {
+							name = "menu_portrait_heir_sitting_child"
+							visible = "[And( FrontEndMainView.ShowHeirCharacter, LessThanOrEqualTo_int32( FrontEndMainView.GetHeirCharacterAge, '(int32)1' ) )]"
+							parentanchor = center
+							position = { 511 @frontend_portrait_y_child }
+							using = portrait_base
+							size = { @portrait_texture_width 1400 }
+							alwaystransparent = yes
+
+							portrait_texture = "[FrontEndMainView.GetHeirCharacterTexture('camera_main_menu_heir_sitting_child', PdxGetWidgetScreenSize(PdxGuiWidget.Self), '(bool)yes')]"
+							mask = "gfx/portraits/portrait_mask_solid.dds"
+
+							blockoverride "grayscale" {}
+							blockoverride "portrait_button_template_onmouseenter" {}
+							blockoverride "portrait_button_template_onmouseleave" {}
+							blockoverride "portrait_button_template_onclick" {}
+							blockoverride "portrait_button_template_onrightclick" {}
+							blockoverride "portrait_button_template_tooltip" {}
+						}
+		}
+		icon = {
+			position = { 0 0 }
+			size = { 1920 1080 }
+			alwaystransparent = yes
+			texture = "gfx/interface/xj_rain107/tingyu.dds"
+		}
+		widget = {
+			name = "xjr_rain"
+			position = { 0 0 }
+			size = { 1920 1080 }
+			visible = "[Not(GetVariableSystem.Exists('xjr_still'))]"
+			alwaystransparent = yes
+			icon = {
+				position = { 392 203 }
+				size = { 818 237 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/mist.dds"
+				alpha = 0.12
+				state = { name = xjr0 next = xjr1 duration = 9.9 trigger_on_create = yes alpha = 0.78 position_x = 480 position_y = 189 }
+				state = { name = xjr1 next = xjr2 duration = 8.1 alpha = 0.24 position_x = 543 position_y = 162 }
+				state = { name = xjr2 next = xjr3 duration = 9.9 alpha = 0.63 position_x = 485 position_y = 181 }
+				state = { name = xjr3 next = xjr0 duration = 8.2 alpha = 0.1 position_x = 392 position_y = 203 }
+			}
+			icon = {
+				position = { 62 -125 }
+				size = { 1168 944 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/showers0.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 0.01 trigger_on_create = yes alpha = 0 position_x = 62 position_y = -125 }
+				state = { name = xjr1 next = xjr2 duration = 0.277 alpha = 0.46 position_x = 56.41 position_y = -91.12 }
+				state = { name = xjr2 next = xjr3 duration = 0.743 alpha = 0.46 position_x = 41.418 position_y = -0.26 }
+				state = { name = xjr3 next = xjr0 duration = 0.239 alpha = 0 position_x = 36.59 position_y = 29 }
+			}
+			icon = {
+				position = { 89 -118 }
+				size = { 1168 944 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/showers0.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 0.01 trigger_on_create = yes alpha = 0 position_x = 89 position_y = -118 }
+				state = { name = xjr1 next = xjr2 duration = 0.297 alpha = 0.42 position_x = 83.41 position_y = -84.12 }
+				state = { name = xjr2 next = xjr3 duration = 0.796 alpha = 0.42 position_x = 68.418 position_y = 6.74 }
+				state = { name = xjr3 next = xjr0 duration = 0.257 alpha = 0 position_x = 63.59 position_y = 36 }
+			}
+			icon = {
+				position = { 93 -133 }
+				size = { 1168 944 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/showers1.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 0.01 trigger_on_create = yes alpha = 0 position_x = 93 position_y = -133 }
+				state = { name = xjr1 next = xjr2 duration = 0.235 alpha = 0.57 position_x = 85.341 position_y = -86.58 }
+				state = { name = xjr2 next = xjr3 duration = 0.631 alpha = 0.57 position_x = 64.8 position_y = 37.91 }
+				state = { name = xjr3 next = xjr0 duration = 0.203 alpha = 0 position_x = 58.185 position_y = 78 }
+			}
+			icon = {
+				position = { 119 -132 }
+				size = { 1168 944 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/showers2.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 0.01 trigger_on_create = yes alpha = 0 position_x = 119 position_y = -132 }
+				state = { name = xjr1 next = xjr2 duration = 0.194 alpha = 0.52 position_x = 109.453 position_y = -74.14 }
+				state = { name = xjr2 next = xjr3 duration = 0.519 alpha = 0.52 position_x = 83.85 position_y = 81.03 }
+				state = { name = xjr3 next = xjr0 duration = 0.167 alpha = 0 position_x = 75.605 position_y = 131 }
+			}
+			icon = {
+				position = { 465 175 }
+				size = { 10 22 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/pearl.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 2.381 trigger_on_create = yes alpha = 0 position_x = 465 position_y = 175 scale = 0.49 }
+				state = { name = xjr1 next = xjr2 duration = 0.74 alpha = 0.89 position_x = 465 position_y = 175 scale = 0.52 }
+				state = { name = xjr2 next = xjr3 duration = 0.15 alpha = 0.98 position_x = 464 position_y = 186 scale = 0.72 }
+				state = { name = xjr3 next = xjr4 duration = 0.37 alpha = 0.83 position_x = 461 position_y = 307.16 scale = 0.89 }
+				state = { name = xjr4 next = xjr5 duration = 0.13 alpha = 0 position_x = 460 position_y = 399 scale = 1 }
+				state = { name = xjr5 next = xjr0 duration = 0.017 alpha = 0 position_x = 465 position_y = 175 scale = 0.49 }
+			}
+			icon = {
+				position = { 776 156 }
+				size = { 10 22 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/pearl.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 3.298 trigger_on_create = yes alpha = 0 position_x = 776 position_y = 156 scale = 0.49 }
+				state = { name = xjr1 next = xjr2 duration = 0.74 alpha = 0.89 position_x = 776 position_y = 156 scale = 0.52 }
+				state = { name = xjr2 next = xjr3 duration = 0.15 alpha = 0.98 position_x = 775 position_y = 167 scale = 0.72 }
+				state = { name = xjr3 next = xjr4 duration = 0.37 alpha = 0.83 position_x = 772 position_y = 347.16 scale = 0.89 }
+				state = { name = xjr4 next = xjr5 duration = 0.13 alpha = 0 position_x = 771 position_y = 480 scale = 1 }
+				state = { name = xjr5 next = xjr0 duration = 0.017 alpha = 0 position_x = 776 position_y = 156 scale = 0.49 }
+			}
+			icon = {
+				position = { 432 568 }
+				size = { 10 22 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/pearl.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 1.947 trigger_on_create = yes alpha = 0 position_x = 432 position_y = 568 scale = 0.49 }
+				state = { name = xjr1 next = xjr2 duration = 0.74 alpha = 0.89 position_x = 432 position_y = 568 scale = 0.52 }
+				state = { name = xjr2 next = xjr3 duration = 0.15 alpha = 0.98 position_x = 431 position_y = 579 scale = 0.72 }
+				state = { name = xjr3 next = xjr4 duration = 0.37 alpha = 0.83 position_x = 428 position_y = 674.79 scale = 0.89 }
+				state = { name = xjr4 next = xjr5 duration = 0.13 alpha = 0 position_x = 427 position_y = 749 scale = 1 }
+				state = { name = xjr5 next = xjr0 duration = 0.017 alpha = 0 position_x = 432 position_y = 568 scale = 0.49 }
+			}
+			icon = {
+				position = { 491 549 }
+				size = { 10 22 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/pearl.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 3.515 trigger_on_create = yes alpha = 0 position_x = 491 position_y = 549 scale = 0.49 }
+				state = { name = xjr1 next = xjr2 duration = 0.74 alpha = 0.89 position_x = 491 position_y = 549 scale = 0.52 }
+				state = { name = xjr2 next = xjr3 duration = 0.15 alpha = 0.98 position_x = 490 position_y = 560 scale = 0.72 }
+				state = { name = xjr3 next = xjr4 duration = 0.37 alpha = 0.83 position_x = 487 position_y = 634.55 scale = 0.89 }
+				state = { name = xjr4 next = xjr5 duration = 0.13 alpha = 0 position_x = 486 position_y = 694 scale = 1 }
+				state = { name = xjr5 next = xjr0 duration = 0.017 alpha = 0 position_x = 491 position_y = 549 scale = 0.49 }
+			}
+			icon = {
+				position = { 885 127 }
+				size = { 10 22 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/pearl.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 2.895 trigger_on_create = yes alpha = 0 position_x = 885 position_y = 127 scale = 0.49 }
+				state = { name = xjr1 next = xjr2 duration = 0.74 alpha = 0.89 position_x = 885 position_y = 127 scale = 0.52 }
+				state = { name = xjr2 next = xjr3 duration = 0.15 alpha = 0.98 position_x = 884 position_y = 138 scale = 0.72 }
+				state = { name = xjr3 next = xjr4 duration = 0.37 alpha = 0.83 position_x = 881 position_y = 303.41 scale = 0.89 }
+				state = { name = xjr4 next = xjr5 duration = 0.13 alpha = 0 position_x = 880 position_y = 426 scale = 1 }
+				state = { name = xjr5 next = xjr0 duration = 0.017 alpha = 0 position_x = 885 position_y = 127 scale = 0.49 }
+			}
+			widget = {
+				name = "xjr_pool_0"
+				position = { 285 614 }
+				size = { 132 29 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 132 29 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 2.678 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.359 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.476 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_1"
+				position = { 456 612 }
+				size = { 119 26 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 119 26 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 2.13 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.621 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.823 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_2"
+				position = { 584 599 }
+				size = { 113 25 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 113 25 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.97 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.421 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.558 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_3"
+				position = { 719 626 }
+				size = { 83 18 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 83 18 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 0.968 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.508 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.674 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_4"
+				position = { 840 639 }
+				size = { 86 19 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 86 19 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.407 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.565 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.749 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_5"
+				position = { 947 603 }
+				size = { 103 23 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 103 23 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 0.627 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.65 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.861 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_6"
+				position = { 371 670 }
+				size = { 122 27 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 122 27 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 2.653 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.607 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.805 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_7"
+				position = { 441 732 }
+				size = { 141 31 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 141 31 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 0.59 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.568 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.753 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_8"
+				position = { 543 681 }
+				size = { 121 27 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 121 27 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 0.457 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.649 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.86 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_9"
+				position = { 664 671 }
+				size = { 121 27 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 121 27 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 2.475 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.547 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.725 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_10"
+				position = { 775 657 }
+				size = { 127 28 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 127 28 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.209 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.437 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.579 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_11"
+				position = { 677 713 }
+				size = { 90 20 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 90 20 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 1.782 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.421 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.557 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_12"
+				position = { 528 790 }
+				size = { 78 17 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 78 17 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 4.803 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.412 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.547 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_13"
+				position = { 448 811 }
+				size = { 100 22 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 100 22 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 2.254 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.45 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.597 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_14"
+				position = { 603 741 }
+				size = { 88 19 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 88 19 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.604 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.445 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.59 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_15"
+				position = { 319 730 }
+				size = { 139 31 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 139 31 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.182 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.49 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.649 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_16"
+				position = { 616 801 }
+				size = { 135 30 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 135 30 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.427 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.556 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.737 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_17"
+				position = { 898 632 }
+				size = { 103 23 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 103 23 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.554 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.59 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.782 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_18"
+				position = { 750 603 }
+				size = { 130 29 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 130 29 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 3.703 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.383 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.508 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			widget = {
+				name = "xjr_pool_19"
+				position = { 609 639 }
+				size = { 133 29 }
+				alwaystransparent = yes
+				icon = {
+					position = { 0 0 }
+					size = { 133 29 }
+					parentanchor = center
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/wave.dds"
+					alpha = 0
+					state = { name = xjr0 next = xjr1 duration = 4.862 trigger_on_create = yes alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+					state = { name = xjr1 next = xjr2 duration = 0.17 alpha = 0.76 position_x = 0 position_y = 0 scale = 0.43 }
+					state = { name = xjr2 next = xjr3 duration = 0.346 alpha = 0.55 position_x = 0 position_y = 0 scale = 0.76 }
+					state = { name = xjr3 next = xjr4 duration = 0.458 alpha = 0 position_x = 0 position_y = 0 scale = 1.03 }
+					state = { name = xjr4 next = xjr0 duration = 0.018 alpha = 0 position_x = 0 position_y = 0 scale = 0.25 }
+				}
+			}
+			icon = {
+				position = { 382 454 }
+				size = { 16 14 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/petal.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 5.13 trigger_on_create = yes alpha = 0 position_x = 382 position_y = 454 scale = 0.62 }
+				state = { name = xjr1 next = xjr2 duration = 0.62 alpha = 0.92 position_x = 404 position_y = 488.19 scale = 0.87 }
+				state = { name = xjr2 next = xjr3 duration = 1.04 alpha = 0.79 position_x = 366 position_y = 543.42 scale = 0.59 }
+				state = { name = xjr3 next = xjr4 duration = 1.76 alpha = 0.89 position_x = 470.88 position_y = 619.69 scale = 1 }
+				state = { name = xjr4 next = xjr5 duration = 1.18 alpha = 0.77 position_x = 444.62 position_y = 664.4 scale = 0.66 }
+				state = { name = xjr5 next = xjr6 duration = 1.12 alpha = 0 position_x = 483 position_y = 717 scale = 1 }
+				state = { name = xjr6 next = xjr0 duration = 0.02 alpha = 0 position_x = 382 position_y = 454 scale = 0.62 }
+			}
+			icon = {
+				position = { 61 183 }
+				size = { 16 14 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/petal.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 11.38 trigger_on_create = yes alpha = 0 position_x = 61 position_y = 183 scale = 0.62 }
+				state = { name = xjr1 next = xjr2 duration = 0.62 alpha = 0.92 position_x = 83 position_y = 205.75 scale = 0.87 }
+				state = { name = xjr2 next = xjr3 duration = 1.04 alpha = 0.79 position_x = 45 position_y = 242.5 scale = 0.59 }
+				state = { name = xjr3 next = xjr4 duration = 1.76 alpha = 0.89 position_x = 127.88 position_y = 293.25 scale = 1 }
+				state = { name = xjr4 next = xjr5 duration = 1.18 alpha = 0.77 position_x = 108.12 position_y = 323 scale = 0.66 }
+				state = { name = xjr5 next = xjr6 duration = 1.12 alpha = 0 position_x = 137 position_y = 358 scale = 1 }
+				state = { name = xjr6 next = xjr0 duration = 0.02 alpha = 0 position_x = 61 position_y = 183 scale = 0.62 }
+			}
+			icon = {
+				position = { 917 98 }
+				size = { 16 14 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/petal.dds"
+				alpha = 0
+				state = { name = xjr0 next = xjr1 duration = 7.65 trigger_on_create = yes alpha = 0 position_x = 917 position_y = 98 scale = 0.62 }
+				state = { name = xjr1 next = xjr2 duration = 0.62 alpha = 0.92 position_x = 939 position_y = 155.59 scale = 0.87 }
+				state = { name = xjr2 next = xjr3 duration = 1.04 alpha = 0.79 position_x = 901 position_y = 248.62 scale = 0.59 }
+				state = { name = xjr3 next = xjr4 duration = 1.76 alpha = 0.89 position_x = 977.72 position_y = 377.09 scale = 1 }
+				state = { name = xjr4 next = xjr5 duration = 1.18 alpha = 0.77 position_x = 959.78 position_y = 452.4 scale = 0.66 }
+				state = { name = xjr5 next = xjr6 duration = 1.12 alpha = 0 position_x = 986 position_y = 541 scale = 1 }
+				state = { name = xjr6 next = xjr0 duration = 0.02 alpha = 0 position_x = 917 position_y = 98 scale = 0.62 }
+			}
+		}
+		widget = {
+			name = "xjr_mounting"
+			position = { 0 0 }
+			size = { 1920 1080 }
+			visible = "[Not(GetVariableSystem.Exists('xjr_photo'))]"
+			widget = {
+				name = "xjr_title"
+				position = { 0 0 }
+				size = { 1920 1080 }
+				visible = "[Not(GetVariableSystem.Exists('xjr_extra'))]"
+				alwaystransparent = yes
+				icon = {
+					position = { 389 54 }
+					size = { 680 498 }
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/aura.dds"
+				}
+				icon = {
+					position = { 567 150 }
+					size = { 320 320 }
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/calligraphy.dds"
+				}
+				icon = {
+					position = { 858 222 }
+					size = { 31 59 }
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/stamp.dds"
+				}
+				icon = {
+					position = { 528 480 }
+					size = { 404 33 }
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/caption.dds"
+				}
+			}
+			icon = {
+				position = { 0 827 }
+				size = { 1920 253 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/hem.dds"
+			}
+			icon = {
+				position = { 0 0 }
+				size = { 1920 1080 }
+				alwaystransparent = yes
+				texture = "gfx/interface/xj_rain107/rim.dds"
+			}
+			text_single = {
+				position = { 83 1007 }
+				size = { 230 38 }
+				alwaystransparent = yes
+				autoresize = no
+				align = center|nobaseline
+				font = "MapFont"
+				fontsize = 19
+				default_format = "#color:{0.97,0.878,0.71,1}"
+				text = "xjr_build"
+			}
+			widget = {
+				name = "xjr_nav"
+				position = { 0 0 }
+				size = { 1920 1080 }
+				visible = "[Not(Or(GetVariableSystem.Exists('xjr_details'), GetVariableSystem.Exists('xjr_weekly')))]"
+				datacontext = "[FrontEndMainView.AccessLoadView]"
+				button_normal = {
+					name = "continue_button_disabled"
+					position = { 257 918 }
+					size = { 226 74 }
+					visible = "[Not(FrontEndLoadView.CanDoContinue)]"
+					enabled = no
+					tooltip = "FRONTEND_NO_CONTINUE_TT"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{0.753,0.759,0.682,1}"
+						text = "xjr_continue"
+					}
+				}
+				button_normal = {
+					name = "continue_button"
+					datacontext = "[FrontEndLoadView.GetContinueSave]"
+					position = { 257 918 }
+					size = { 226 74 }
+					visible = "[FrontEndLoadView.CanDoContinue]"
+					enabled = "[Not( SaveGameItem.HasMissingDLCs )]"
+					onclick = "[FrontEndLoadView.OnContinue]"
+					tooltip = "FRONTEND_CONTINUE_TT"
+					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_start_game"
+					shortcut = confirm
+					shortcut = confirm_2
+					state = {
+					 name = "main_menu_continue"
+					 delay = 1.5
+					 on_finish = "[FrontEndLoadView.PostContinueFade]"
+					}
+					state = {
+					 name = _mouse_release
+					 on_start = "[FrontEndLoadView.PreContinueSaveCheck]"
+					}
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_continue"
+					}
+				}
+				button_normal = {
+					name = "new_game_button"
+					position = { 493 918 }
+					size = { 226 74 }
+					onclick = "[FrontEndMainView.OnNewGame]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/cinnabar.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_begin"
+					}
+				}
+				button_normal = {
+					name = "load_game_button_disabled"
+					position = { 729 918 }
+					size = { 226 74 }
+					visible = "[Not(FrontEndLoadView.CanDoContinue)]"
+					enabled = no
+					tooltip = "FRONTEND_NO_CONTINUE_TT"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{0.753,0.759,0.682,1}"
+						text = "xjr_load"
+					}
+				}
+				button_normal = {
+					name = "load_game_button"
+					position = { 729 918 }
+					size = { 226 74 }
+					visible = "[FrontEndLoadView.CanDoContinue]"
+					onclick = "[FrontEndMainView.OnLoad]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_load"
+					}
+				}
+				button_normal = {
+					name = "xjr_party"
+					position = { 965 918 }
+					size = { 226 74 }
+					onclick = "[GetVariableSystem.Toggle('xjr_joint')]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_multi"
+					}
+				}
+				button_normal = {
+					name = "xjr_options"
+					position = { 1201 918 }
+					size = { 226 74 }
+					onclick = "[FrontEndMainView.OnSettings]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_settings"
+					}
+				}
+				button_normal = {
+					name = "exit_game_button"
+					position = { 1437 918 }
+					size = { 226 74 }
+					onclick = "[FrontEndMainView.OnQuit]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 226 74 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_quit"
+					}
+				}
+				widget = {
+					name = "xjr_save_flags"
+					position = { 257 992 }
+					size = { 226 30 }
+					visible = "[And( FrontEndLoadView.CanDoContinue, Or( SaveGameItem.IsIronmanSave, SaveGameItem.HasMissingDLCs ) )]"
+					datacontext = "[FrontEndLoadView.GetContinueSave]"
+					hbox = {
+						parentanchor = center
+						spacing = 2
+						ironman_save_icon = {
+																visible = "[SaveGameItem.IsIronmanSave]"
+																tooltip = "LOAD_IRONMAN_TOOLTIP"
+															}
+
+															invalid_save_icon = {
+																visible = "[SaveGameItem.HasMissingDLCs]"
+																tooltip = "[SaveGameItem.GetMissingDLCInfo]"
+															}
+
+															# Because of game rules
+															achievements_disabled_icon = {
+																visible = "[SaveGameItem.HasAchievementBlockingGameRules]"
+																tooltip = "[SaveGameItem.GetAchievementBlockingGameRulesInfo]"
+															}
+
+															# because of other reasons (tag switching, console, multiplayer, modified checksum)
+															achievements_disabled_icon = {
+																visible = "[And( Not(SaveGameItem.HasAchievementBlockingGameRules), Not(SaveGameItem.CanGetAchievements) )]"
+																tooltip = "ACHIEVEMENTS_DISABLED_SAVEGAME"
+															}
+					}
+				}
+			}
+			clickable_version_number = {
+					parentanchor = bottom|right
+					position = { -121 -39 }
+
+					using = tooltip_se
+
+					blockoverride "background"
+					{
+
+					}
+				}
+
+				error_horse = {
+					visible = "[Not(ReleaseMode)]"
+					parentanchor = bottom|hcenter
+					position = { -23 -31 }
+				}
+
+				loaded_mods_icon = {
+					visible = "[And( HasLoadedMods, Not(ReleaseMode))]"
+					parentanchor = bottom|hcenter
+					position = { 31 -31 }
+					tooltip = "[GetLoadedMods]"
+				}
+			widget = {
+				name = "xjr_controls"
+				position = { 0 0 }
+				size = { 1920 1080 }
+				visible = "[Not(Or(GetVariableSystem.Exists('xjr_extra'), GetVariableSystem.Exists('xjr_joint')))]"
+				button_normal = {
+					name = "xjr_photo_mode"
+					position = { -51 59 }
+					size = { 62 62 }
+					parentanchor = right|top
+					onclick = "[GetVariableSystem.Toggle('xjr_photo')]"
+					tooltip = "xjr_photo_tip"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/painting.dds"
+					framesize = { 128 128 }
+				}
+				button_normal = {
+					name = "xjr_motion"
+					position = { -51 133 }
+					size = { 62 62 }
+					parentanchor = right|top
+					visible = "[Not(GetVariableSystem.Exists('xjr_still'))]"
+					onclick = "[GetVariableSystem.Toggle('xjr_still')]"
+					tooltip = "xjr_still_tip"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/rain.dds"
+					framesize = { 128 128 }
+				}
+				button_normal = {
+					name = "xjr_motion_off"
+					position = { -51 133 }
+					size = { 62 62 }
+					parentanchor = right|top
+					visible = "[GetVariableSystem.Exists('xjr_still')]"
+					onclick = "[GetVariableSystem.Toggle('xjr_still')]"
+					tooltip = "xjr_rain_tip"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/norain.dds"
+					framesize = { 128 128 }
+				}
+				button_normal = {
+					name = "xjr_drawer"
+					position = { -51 207 }
+					size = { 62 62 }
+					parentanchor = right|top
+					onclick = "[GetVariableSystem.Toggle('xjr_extra')]"
+					tooltip = "xjr_extra_tip"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/more.dds"
+					framesize = { 128 128 }
+				}
+			}
+			widget = {
+				name = "xjr_lan"
+				position = { 0 0 }
+				size = { 1920 1080 }
+				visible = "[GetVariableSystem.Exists('xjr_joint')]"
+				button = {
+					name = "xjr_veil_joint"
+					size = { 100% 100% }
+					shortcut = close_window
+					onclick = "[GetVariableSystem.Clear('xjr_joint')]"
+				}
+				icon = {
+					position = { 768 710 }
+					size = { 560 172 }
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/pair.dds"
+				}
+				text_single = {
+					position = { 811 733 }
+					size = { 474 37 }
+					alwaystransparent = yes
+					autoresize = no
+					align = center|nobaseline
+					font = "MapFont"
+					fontsize = 26
+					default_format = "#color:{1,0.937,0.808,1}"
+					text = "xjr_multi"
+				}
+				button_normal = {
+					name = "host_button"
+					position = { 813 780 }
+					size = { 225 70 }
+					visible = "[And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) )]"
+					enabled = "[JominiIsMultiplayerAccessible]"
+					onclick = "[FrontEndMainView.OnHost]"
+					onclick = "[RefreshIllustration]"
+					tooltip = "[JominiGetMultiplayerAccessibleString]"
+					tooltip_visible = "[Not(JominiIsMultiplayerAccessible)]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 225 70 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_host"
+					}
+				}
+				button_normal = {
+					name = "xjr_host_login"
+					position = { 813 780 }
+					size = { 225 70 }
+					visible = "[Not(And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) ))]"
+					onclick = "[FrontEndMainView.OnLogin]"
+					tooltip = "[JominiGetMultiplayerAccessibleString]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 225 70 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_host"
+					}
+				}
+				button_normal = {
+					name = "join_button"
+					position = { 1059 780 }
+					size = { 225 70 }
+					visible = "[And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) )]"
+					enabled = "[JominiIsMultiplayerAccessible]"
+					onclick = "[FrontEndMainView.OnMultiPlayer]"
+					onclick = "[RefreshIllustration]"
+					tooltip = "[JominiGetMultiplayerAccessibleString]"
+					tooltip_visible = "[Not(JominiIsMultiplayerAccessible)]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 225 70 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_join"
+					}
+				}
+				button_normal = {
+					name = "xjr_join_login"
+					position = { 1059 780 }
+					size = { 225 70 }
+					visible = "[Not(And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) ))]"
+					onclick = "[FrontEndMainView.OnLogin]"
+					tooltip = "[JominiGetMultiplayerAccessibleString]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 225 70 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 29
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_join"
+					}
+				}
+			}
+			widget = {
+				name = "xjr_drawer_open"
+				position = { 0 0 }
+				size = { 1920 1080 }
+				visible = "[And(GetVariableSystem.Exists('xjr_extra'), Not(Or(GetVariableSystem.Exists('xjr_details'), GetVariableSystem.Exists('xjr_weekly'))))]"
+				button = {
+					name = "xjr_veil_extra"
+					size = { 100% 100% }
+					shortcut = close_window
+					onclick = "[GetVariableSystem.Clear('xjr_extra')]"
+				}
+				icon = {
+					position = { 656 266 }
+					size = { 612 494 }
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/extra.dds"
+				}
+				text_single = {
+					position = { 725 296 }
+					size = { 470 54 }
+					alwaystransparent = yes
+					autoresize = no
+					align = center|nobaseline
+					font = "MapFont"
+					fontsize = 33
+					default_format = "#color:{1,0.937,0.808,1}"
+					text = "xjr_more"
+				}
+				button_normal = {
+					name = "xjr_close"
+					position = { 1182 298 }
+					size = { 45 45 }
+					onclick = "[GetVariableSystem.Toggle('xjr_extra')]"
+					tooltip = "xjr_close"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/close.dds"
+					framesize = { 128 128 }
+				}
+				button_normal = {
+					name = "xjr_encyclopedia"
+					position = { 721 377 }
+					size = { 229 69 }
+					onclick = "[ToggleEncyclopedia]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 229 69 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 26
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_encyclopedia"
+					}
+				}
+				button_normal = {
+					name = "xjr_achievements"
+					position = { 973 377 }
+					size = { 229 69 }
+					enabled = "[AreAchievementsAvailable]"
+					onclick = "[OpenAchievements]"
+					tooltip = "[GetAchievementsAvailableString]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 229 69 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 26
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_achievements"
+					}
+				}
+				button_normal = {
+					name = "xjr_credits"
+					position = { 721 465 }
+					size = { 229 69 }
+					onclick = "[FrontEndMainView.OnCredits]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 229 69 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 26
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_credits"
+					}
+				}
+				button_normal = {
+					name = "xjr_account"
+					position = { 973 465 }
+					size = { 229 69 }
+					onclick = "[FrontEndMainView.OnLogin]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 229 69 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 26
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_account"
+					}
+				}
+				button_normal = {
+					name = "xjr_details"
+					position = { 721 553 }
+					size = { 229 69 }
+					onclick = "[GetVariableSystem.Toggle('xjr_details')]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 229 69 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 26
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_details"
+					}
+				}
+				button_normal = {
+					name = "xjr_weekly"
+					position = { 973 553 }
+					size = { 229 69 }
+					enabled = "[And( FrontEndMainView.ShouldShowChallengeCharacter, Not( FrontEndMainView.ShouldHoldForCharacters ) )]"
+					onclick = "[GetVariableSystem.Toggle('xjr_weekly')]"
+					tooltip = "xjr_weekly_tip"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 229 69 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 26
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_weekly"
+					}
+				}
+				button_normal = {
+					name = "xjr_subscription"
+					position = { 850 646 }
+					size = { 222 65 }
+					visible = "[FrontEndMainView.IsSteamSubscriptionActive]"
+					onclick = "[PdxGuiTriggerAllAnimations('start_game_audio')]"
+					onclick = "[FrontEndMainView.OnSubscription]"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/jade.dds"
+					framesize = { 480 156 }
+					text_single = {
+						position = { 0 -1 }
+						size = { 222 65 }
+						parentanchor = center
+						alwaystransparent = yes
+						autoresize = no
+						align = center|nobaseline
+						font = "MapFont"
+						fontsize = 24
+						default_format = "#color:{1,0.948,0.807,1}"
+						text = "xjr_subscription"
+					}
+				}
+				text_single = {
+					position = { 698 653 }
+					size = { 527 52 }
+					alwaystransparent = yes
+					autoresize = no
+					visible = "[Not(FrontEndMainView.IsSteamSubscriptionActive)]"
+					align = center|nobaseline
+					font = "MapFont"
+					fontsize = 24
+					default_format = "#color:{0.96,0.863,0.693,1}"
+					text = "xjr_verse"
+				}
+			}
+			widget = {
+				name = "xjr_links"
+				position = { 0 0 }
+				size = { 1920 1080 }
+				visible = "[GetVariableSystem.Exists('xjr_details')]"
+				button = {
+					name = "xjr_veil_details"
+					size = { 100% 100% }
+					shortcut = close_window
+					onclick = "[GetVariableSystem.Clear('xjr_details')]"
+				}
+				icon = {
+					position = { 0 664 }
+					size = { 1920 416 }
+					alwaystransparent = yes
+					texture = "gfx/interface/xj_rain107/hem.dds"
+				}
+				text_single = {
+					position = { 613 829 }
+					size = { 690 45 }
+					alwaystransparent = yes
+					autoresize = no
+					align = center|nobaseline
+					font = "MapFont"
+					fontsize = 27
+					default_format = "#color:{1,0.937,0.808,1}"
+					text = "xjr_details"
+				}
+				widget = {
+						visible = "[Not( FrontEndMainView.ShouldHoldForCharacters )]"
+						parentanchor = bottom|left
+						size = { 1790 100 }
+						position = { 74 -60 }
+						allow_outside = yes
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+
+							vbox = {
+								layoutpolicy_vertical = expanding
+								margin_right = 10
+								expand = {}
+
+								text_single = {
+									text = "SOCIALS"
+									autoresize = yes
+									max_width = 70
+									minimumsize = { 0 25 }
+									align = nobaseline
+									using = Font_Size_Medium
+								}
+
+								spacer = {
+									size = { 1 24 }
+								}
+
+								text_single = {
+									text = "DLC"
+									autoresize = yes
+									max_width = 70
+									minimumsize = { 0 25 }
+									align = nobaseline
+									using = Font_Size_Medium
+								}
+
+								expand = {}
+							}
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								spacing = 4
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 8
+
+									button_standard = {
+										size = { 44 44 }
+
+										icon = {
+											size = { 100% 100%}
+											texture = "gfx/interface/icons/social_media/youtube_button.dds"
+										}
+										onclick = "[FrontEndMainView.OnOpenYoutubeUrl]"
+										tooltip = youtube_tooltip
+										using = tooltip_ne
+									}
+
+									button_standard = {
+										size = { 44 44 }
+
+										icon = {
+											size = { 100% 100%}
+											texture = "gfx/interface/icons/social_media/discord_button.dds"
+										}
+										onclick = "[FrontEndMainView.OnOpenDiscordUrl]"
+										tooltip = discord_tooltip
+										using = tooltip_ne
+									}
+
+									expand = {}
+								}
+
+								hbox = { # DLCs
+									layoutpolicy_horizontal = expanding
+									layoutpolicy_vertical = expanding
+									spacing = 10
+
+									hbox = {
+										hbox = {
+											datamodel = "[FrontEndMainView.GetDlcCollection.GetDlcs]"
+											spacing = 5
+
+											item = {
+												dlc_button = {
+													using = tooltip_nw
+												}
+											}
+										}
+
+										expand = {}
+									}
+								}
+							}
+						}
+					}
+				button_normal = {
+					name = "xjr_back"
+					position = { 1786 817 }
+					size = { 52 52 }
+					onclick = "[GetVariableSystem.Toggle('xjr_details')]"
+					tooltip = "xjr_close"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/close.dds"
+					framesize = { 128 128 }
+				}
+			}
+			widget = {
+				name = "xjr_featured"
+				position = { 0 0 }
+				size = { 1920 1080 }
+				visible = "[GetVariableSystem.Exists('xjr_weekly')]"
+				button = {
+					name = "xjr_veil_weekly"
+					size = { 100% 100% }
+					shortcut = close_window
+					onclick = "[GetVariableSystem.Clear('xjr_weekly')]"
+				}
+				widget = {
+				name = "challenge_character"
+						visible = "[And( FrontEndMainView.ShouldShowChallengeCharacter, Not( FrontEndMainView.ShouldHoldForCharacters ) )]"
+						datacontext = "[FrontEndMainView.GetChallengeCharacter]"
+						datacontext = "[ChallengeCharacter.GetBookmarkCharacter]"
+						allow_outside = yes
+
+						parentanchor = vcenter|right
+						position = { -1020 -20 }
+						size = { 400 744 }
+
+						widget = {
+							position = { 0 -40 }
+							size = { 280 280 }
+							parentanchor = top|hcenter
+
+							icon = {
+								texture = "gfx/interface/colors/black.dds"
+								size = { 180% 180% }
+								position = { -10 -10 }
+								parentanchor = top|hcenter
+								alpha = 0.5
+								modify_texture = {
+									texture = "gfx/interface/component_masks/mask_glow.dds"
+									blend_mode = alphaMultiply
+								}
+							}
+
+							icon = {
+								texture = "gfx/interface/colors/black.dds"
+								size = { 220% 220% }
+								position = { -10 -10 }
+								parentanchor = top|hcenter
+								alpha = 0.5
+								modify_texture = {
+									texture = "gfx/interface/component_masks/mask_glow.dds"
+									blend_mode = alphaMultiply
+								}
+							}
+
+							coat_of_arms_icon = { #Dynasty
+								size = { 100% 100% }
+								visible = "[Not( BookmarkCharacter.HasDynastyHouse )]"
+								parentanchor = top|hcenter
+								coat_of_arms = "[BookmarkCharacter.GetDynastyTemplate.GetCoA.GetTexture('(int32)256','(int32)256')]"
+								coat_of_arms_slot = "[BookmarkCharacter.GetDynastyTemplate.GetCoA.GetSlot('(int32)256','(int32)256')]"
+								coat_of_arms_mask = "gfx/interface/frontend/mask_coa_flag.dds"
+
+								modify_texture = {
+									texture = "gfx/interface/coat_of_arms/coa_overlay.dds"
+									blend_mode = overlay
+									spritetype = corneredTiled
+								}
+
+								modify_texture = {
+									texture = "gfx/interface/component_masks/mask_glow.dds"
+									blend_mode = alphaMultiply
+								}
+							}
+
+							coat_of_arms_icon = { #Dynasty House
+								size = { 100% 100% }
+								visible = "[BookmarkCharacter.HasDynastyHouse]"
+								parentanchor = top|hcenter
+								coat_of_arms = "[BookmarkCharacter.GetDynastyHouseTemplate.GetCoA.GetTexture('(int32)256','(int32)256')]"
+								coat_of_arms_slot = "[BookmarkCharacter.GetDynastyHouseTemplate.GetCoA.GetSlot('(int32)256','(int32)256')]"
+								coat_of_arms_mask = "gfx/interface/frontend/mask_coa_flag.dds"
+
+								modify_texture = {
+									texture = "gfx/interface/coat_of_arms/coa_overlay.dds"
+									blend_mode = overlay
+									spritetype = corneredTiled
+								}
+
+								modify_texture = {
+									texture = "gfx/interface/component_masks/mask_glow.dds"
+									blend_mode = alphaMultiply
+								}
+							}
+						}
+
+						portrait_button = {
+							using = portrait_base
+							size = { 240 240 }
+							position = { 0 -42 }
+
+							parentanchor = top|hcenter
+
+							portrait_texture = "[FrontEndMainView.GetChallengeCharacterPortrait( 'environment_bookmarks_map', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+							mask = "gfx/portraits/portrait_mask_body.dds"
+
+							blockoverride "grayscale" {}
+							blockoverride "portrait_button_template_onmouseenter" {}
+							blockoverride "portrait_button_template_onmouseleave" {}
+							blockoverride "portrait_button_template_onclick" {}
+							blockoverride "portrait_button_template_onrightclick" {}
+							blockoverride "portrait_button_template_tooltip" {}
+							alwaystransparent = yes
+						}
+
+						widget = {
+							parentanchor = hcenter
+							position = { 0 90 }
+							size = { 300 200 }
+							button_back = {
+								parentanchor = left
+								visible = "[InDebugMode]"
+								size = { 30 30 }
+								onclick = "[FrontEndMainView.GoPreviousChallengeCharacter]"
+							}
+
+							button_forward = {
+								parentanchor = right
+								visible = "[InDebugMode]"
+								size = { 30 30 }
+								onclick = "[FrontEndMainView.GoNextChallengeCharacter]"
+							}
+						}
+
+						icon = {
+							texture = "gfx/interface/component_decoration/decoration_frame_top_clean.dds"
+							position = { -24 164 }
+							spriteType = Corneredtiled
+							spriteborder = { 100 0 }
+							size = { 448 20 }
+							texture_density = 2
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							margin_bottom = 10
+
+							spacer = {
+								size = { 180 180 }
+							}
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+
+								background = {
+									texture = "gfx/interface/component_masks/mask_rough_edges.dds"
+									spriteType = Corneredtiled
+									spriteborder = { 20 20 }
+									color = { 0.025 0.025 0.05 0.8 }
+									texture_density = 2
+									alpha = 0.75
+								}
+
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									margin = {0 10}
+
+									background = {
+										using = Background_Area_Dark
+									}
+
+									text_single = {
+										layoutpolicy_horizontal = expanding
+										autoresize = no
+										align = nobaseline|center
+										text = "CHALLENGE_CHARACTER_SUGGESTION"
+										default_format = "#high;glow_color:{0,0,0,1}"
+									}
+
+									text_single = {
+										name = "character_name"
+										layoutpolicy_horizontal = expanding
+										autoresize = no
+										align = nobaseline|center
+										text = "CHALLENGE_CHARACTER_INFO"
+										using = Font_Size_Big
+										default_format = "#high;glow_color:{0,0,0,1}"
+									}
+
+									text_single = {
+										layoutpolicy_horizontal = expanding
+										autoresize = no
+										align = nobaseline|center
+										text = "XJ_PICK_DATE"
+										default_format = "#medium;glow_color:{0,0,0,1}"
+										using = Font_Size_Medium
+										using = Font_Type_Flavor
+									}
+								}
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									margin = { 24 0 }
+
+									divider_light = {
+										layoutpolicy_horizontal = expanding
+									}
+								}
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									margin_top = 16
+
+									expand = {layoutpolicy_horizontal = expanding}
+
+									vbox = {
+										layoutpolicy_vertical = expanding
+										coa_dynasty_bookmark = {
+											blockoverride "character" {}
+											using = tooltip_ws
+
+										}
+										expand = {layoutpolicy_vertical = expanding}
+									}
+
+									expand = {layoutpolicy_horizontal = expanding}
+
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										spacing = 4
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											min_width = 270
+											spacing = 10
+											vbox = {
+												layoutpolicy_horizontal = expanding
+												spacing = 5
+												text_single = {
+													max_width = 140
+													layoutpolicy_horizontal = expanding
+													text = "BOOKMARK_CHARACTER_CULTURE"
+													autoresize = no
+													align = nobaseline
+												}
+
+												text_single = {
+													max_width = 140
+													layoutpolicy_horizontal = expanding
+													text = "BOOKMARK_CHARACTER_RELIGION"
+													autoresize = no
+													align = nobaseline
+												}
+											}
+
+											divider_light = {
+												layoutpolicy_vertical = expanding
+											}
+
+											vbox = {
+												layoutpolicy_horizontal = expanding
+												spacing = 5
+
+												text_single = {
+													max_width = 140
+													layoutpolicy_horizontal = expanding
+													text = "BOOKMARK_CHARACTER_GOVERNMENT"
+													autoresize = no
+													align = nobaseline
+												}
+
+												text_single = {
+													max_width = 140
+													layoutpolicy_horizontal = expanding
+													text = "BOOKMARK_CHARACTER_REALM"
+													autoresize = no
+													align = nobaseline
+													tooltip = "BOOKMARK_CHARACTER_REALM"
+												}
+											}
+										}
+
+										text_single = {
+											layoutpolicy_horizontal = expanding
+											text = "BOOKMARK_CHARACTER_DIFFICULTY"
+											autoresize = no
+											align = nobaseline
+										}
+									}
+									expand = {layoutpolicy_horizontal = expanding}
+								}
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									margin = { 24 12 }
+
+									divider_light = {
+										layoutpolicy_horizontal = expanding
+									}
+								}
+
+								hbox = {
+									datamodel = "[FrontEndMainView.AccessChallengeAchievements]"
+									spacing = 16
+									item = {
+
+										container = {
+
+											icon = {
+												visible = "[GUIAchievement.GetAchievement.IsUnlocked]"
+												texture = "[GUIAchievement.AccessTexture]"
+												size = { 64 64 }
+												alpha = "[Select_float(GUIAchievement.GetAchievement.IsUnlocked,'(float)1.0','(float)0.5')]"
+												#tooltip = "ACHIEVEMENT_UNLOCKED"
+												tooltip = "CHALLENGE_ACHIEVEMENT_TOOLTIP"
+											}
+
+											highlight_icon = {
+												visible = "[Not(GUIAchievement.GetAchievement.IsUnlocked)]"
+												texture = "[GUIAchievement.AccessTexture]"
+												size = { 64 64 }
+												alpha = "[Select_float(GUIAchievement.GetAchievement.IsUnlocked,'(float)1.0','(float)0.5')]"
+												#tooltip = "ACHIEVEMENT_LOCKED"
+												tooltip = "CHALLENGE_ACHIEVEMENT_TOOLTIP"
+
+												effectname = "GreyedOut"
+
+												highlight_icon = {
+													size = { 96% 97% }
+													parentanchor = center
+													texture = "gfx/interface/component_masks/mask_frame_horizontal.dds"
+													tintcolor = { 0 0 0 0.6 }
+												}
+											}
+										}
+									}
+								}
+
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									margin_bottom = 12
+
+									background = {
+										using = Background_Area_Light
+										using = Mask_Rough_Edges
+										margin_top = -12
+										margin_bottom = 12
+									}
+
+									text_multi = {
+										name = "character_text"
+										text = "[BookmarkCharacter.GetDescription]"
+										size = { 330 250 }
+										margin_bottom = 10
+										align = left
+									}
+
+									expand = {}
+
+									hbox = {
+										layoutpolicy_horizontal = expanding
+
+										expand = {}
+
+
+										button_standard = {
+											size = { 160 40 }
+											onclick = "[FrontEndMainView.StartGameWithChallengeCharacter]"
+											text = "START"
+										}
+
+										expand = {}
+
+										button_tertiary = {
+											name = "game_rules_button"
+											size = { 160 40 }
+
+											onclick = "[OpenGameRules]"
+											hbox = {
+												layoutpolicy_horizontal = expanding
+												expand = {}
+												button_rules = {
+													size = { 25 25 }
+													alwaystransparent = yes
+												}
+
+												text_single = {
+													margin = { 4 0 }
+													text = "GAME_RULES"
+													align = nobaseline
+													default_format = "#clickable"
+													alwaystransparent = yes
+													max_width = 90
+												}
+
+												vbox = {
+													datacontext = "[GetGameRules]"
+													achievements_enabled_icon = {
+														visible = "[CanGetAchievements]"
+														size = { 25 25 }
+														tooltip = ACHIEVEMENTS_ENABLED
+													}
+													achievements_disabled_icon = {
+														visible = "[Not( CanGetAchievements )]"
+														size = { 25 25 }
+														tooltip = ACHIEVEMENTS_DISABLED
+													}
+												}
+
+												expand = {}
+											}
+										}
+
+										expand = {}
+									}
+								}
+							}
+						}
+						icon = {
+							parentanchor = bottom
+							texture = "gfx/interface/component_decoration/decoration_frame_bottom.dds"
+							position = { -20 42 }
+							spriteType = Corneredtiled
+							spriteborder = { 100 0 }
+							size = { 440 20 }
+							texture_density = 2
+						}
+					}
+				button_normal = {
+					name = "xjr_challenge_back"
+					position = { 919 112 }
+					size = { 54 54 }
+					onclick = "[GetVariableSystem.Toggle('xjr_weekly')]"
+					tooltip = "xjr_close"
+					gfxtype = framedbuttongfx
+					effectname = "NoHighlight"
+					upframe = 1
+					overframe = 2
+					downframe = 3
+					disableframe = 4
+					texture = "gfx/interface/xj_rain107/close.dds"
+					framesize = { 128 128 }
+				}
+			}
+		}
+	}
+	button = {
+		name = "xjr_leave_photo"
+		visible = "[GetVariableSystem.Exists('xjr_photo')]"
+		size = { 100% 100% }
+		shortcut = close_window
+		onclick = "[GetVariableSystem.Clear('xjr_photo')]"
+	}
+}
