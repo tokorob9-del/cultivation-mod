@@ -1,0 +1,94 @@
+﻿xjp_peak_interaction = {
+ category = interaction_category_vassal
+ icon = scroll_scales
+ desc = xjp_peak_interaction_desc
+ notification_text = xjp_peak_interaction_notice
+ send_name = xjp_peak_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjp_landed = yes }
+  scope:recipient = { xjp_landed = yes }
+  scope:actor = { xjp_peak = yes } scope:recipient = { liege ?= scope:actor xj_upper_body = no }
+ }
+ is_valid = {
+  xj_direct_contact = yes
+  scope:actor = { is_imprisoned = no }
+  scope:recipient = { is_imprisoned = no NOT = { is_at_war_with = scope:actor } }
+  scope:actor = { var:xj_rice >= 4 NOT = { has_character_flag = xjp_sent } } scope:recipient = { xjp_ready = yes }
+ }
+ on_accept = {
+  if = {
+   limit = { xj_direct_contact = yes scope:actor = { xjp_landed = yes } scope:recipient = { xjp_landed = yes } scope:actor = { xjp_peak = yes } scope:recipient = { liege ?= scope:actor xj_upper_body = no } scope:actor = { var:xj_rice >= 4 NOT = { has_character_flag = xjp_sent } } scope:recipient = { xjp_ready = yes } }
+   scope:recipient = { save_scope_as = xjp_chosen } scope:actor = { xjp_send_peak = yes }
+  }
+ }
+}
+
+xjp_court_interaction = {
+ category = interaction_category_vassal
+ icon = scroll_scales
+ desc = xjp_court_interaction_desc
+ notification_text = xjp_court_interaction_notice
+ send_name = xjp_court_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjp_landed = yes }
+  scope:recipient = { xjp_landed = yes }
+  scope:actor = { xjp_court = yes } scope:recipient = { liege ?= scope:actor xj_upper_body = no }
+ }
+ is_valid = {
+  xj_direct_contact = yes
+  scope:actor = { is_imprisoned = no }
+  scope:recipient = { is_imprisoned = no NOT = { is_at_war_with = scope:actor } }
+  scope:actor = { var:xj_rice >= 4 NOT = { has_character_flag = xjp_sent } } scope:recipient = { xjp_ready = yes }
+ }
+ on_accept = {
+  if = {
+   limit = { xj_direct_contact = yes scope:actor = { xjp_landed = yes } scope:recipient = { xjp_landed = yes } scope:actor = { xjp_court = yes } scope:recipient = { liege ?= scope:actor xj_upper_body = no } scope:actor = { var:xj_rice >= 4 NOT = { has_character_flag = xjp_sent } } scope:recipient = { xjp_ready = yes } }
+   scope:recipient = { save_scope_as = xjp_chosen } scope:actor = { xjp_send_court = yes }
+  }
+ }
+}
+
+xjp_petition_interaction = {
+ category = interaction_category_diplomacy
+ icon = scroll_scales
+ desc = xjp_petition_interaction_desc
+ notification_text = xjp_petition_interaction_notice
+ send_name = xjp_petition_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjp_landed = yes }
+  scope:recipient = { xjp_landed = yes }
+  scope:actor = { xjp_mortal = yes } scope:recipient = { xjp_mortal = yes }
+ }
+ is_valid = {
+  xj_direct_contact = yes
+  scope:actor = { is_imprisoned = no }
+  scope:recipient = { is_imprisoned = no NOT = { is_at_war_with = scope:actor } }
+  custom_tooltip = { text = xjp_canfile scope:actor = { xjp_may_ask = yes } }
+ custom_tooltip = { text = xjp_adjacent scope:recipient = { xjp_can_face = { ARM = scope:actor } } }
+ custom_tooltip = { text = xjp_referee scope:actor = { xjp_has_judge = { ARM = scope:actor FOE = scope:recipient } } }
+ }
+ on_accept = {
+  if = {
+   limit = { xj_direct_contact = yes scope:actor = { xjp_landed = yes } scope:recipient = { xjp_landed = yes } scope:actor = { xjp_mortal = yes } scope:recipient = { xjp_mortal = yes } custom_tooltip = { text = xjp_canfile scope:actor = { xjp_may_ask = yes } }
+ custom_tooltip = { text = xjp_adjacent scope:recipient = { xjp_can_face = { ARM = scope:actor } } }
+ custom_tooltip = { text = xjp_referee scope:actor = { xjp_has_judge = { ARM = scope:actor FOE = scope:recipient } } } }
+   scope:recipient = { save_scope_as = xjp_foe } scope:actor = { save_scope_as = xjp_arm xjp_seek = yes }
+  }
+ }
+}
+

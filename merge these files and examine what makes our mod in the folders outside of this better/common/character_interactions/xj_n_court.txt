@@ -1,0 +1,19 @@
+﻿xj_n_recall_interaction = {
+ category = interaction_category_diarch
+ common_interaction = yes
+ icon = icon_dismiss_entrenched_regency
+ desc = xj_n_recall_interaction_desc
+ is_shown = {
+  scope:actor = { xj_n_sovereign = yes has_diarchy_type = xj_n_guard diarch ?= scope:recipient }
+ }
+ is_valid_showing_failures_only = {
+  scope:actor = { custom_tooltip = { text = xj_n_requirements xj_n_can_restore = yes } }
+ }
+ auto_accept = yes
+ on_accept = {
+  scope:actor = {
+   if = { limit = { xj_n_can_restore = yes } hidden_effect = { xj_n_return_authority = yes } custom_tooltip = xj_n_reclaim }
+  }
+ }
+ ai_will_do = { base = 0 }
+}

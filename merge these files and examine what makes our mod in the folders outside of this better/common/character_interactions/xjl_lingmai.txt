@@ -1,0 +1,14 @@
+﻿
+xjl_legacy = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ common_interaction = yes
+ interface_priority = 91
+ desc = xjl_legacy_desc
+ notification_text = xjl_notice_gift
+ send_name = xjl_send
+ auto_accept = yes
+ is_shown = { scope:actor = { is_ai = no OR = { xjl_mobile = yes AND = { is_alive = yes is_adult = yes is_imprisoned = no xj_rank >= 5 } } } scope:recipient = { OR = { is_child_of = scope:actor var:xj_master ?= scope:actor } xjl_junior = yes } }
+ on_accept = { scope:recipient = { save_scope_as = xjl_heir } scope:actor = { xj_init = yes trigger_event = { id = xjl.0033 } } }
+}
+

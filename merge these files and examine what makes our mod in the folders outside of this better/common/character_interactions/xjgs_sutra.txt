@@ -1,0 +1,18 @@
+﻿xjgs_show_interaction = {
+ category = interaction_category_friendly icon = scroll_scales
+ desc = xjgs_show_interaction_desc notification_text = xjgs_show_interaction_notice send_name = xjgs_show_interaction_send
+ auto_accept = yes use_diplomatic_range = no cooldown = { years = 10 }
+ is_shown = {
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjgs_proven = yes xjgs_path = yes }
+  scope:recipient = { xjgs_path = yes age >= 12 is_alive = yes }
+ }
+ is_valid = {
+  scope:actor = { var:xj_mercy >= 30 xjgs_safe = yes }
+  scope:recipient = { custom_tooltip = { text = xjgs_no_double xjgs_proven = no NOT = { has_character_flag = xjgs_seen } } xjgs_safe = yes }
+ }
+ on_accept = {
+  custom_tooltip = xjgs_invite
+  hidden_effect = { scope:actor = { xjgs_offer = yes } }
+ }
+}

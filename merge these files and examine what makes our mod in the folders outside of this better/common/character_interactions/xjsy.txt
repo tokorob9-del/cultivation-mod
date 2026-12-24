@@ -1,0 +1,16 @@
+﻿xjsy_blade_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xjsy_blade_interaction_desc
+ auto_accept = yes
+ cooldown_against_recipient = { years = 2 }
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor = { is_ai = no xjsy_blade = yes xjsy_complete = no }
+  scope:recipient = { is_alive = yes xj_sword_qi = yes }
+  NOT = { scope:actor = scope:recipient }
+  OR = { scope:actor = { xjsy_less_qi = yes } scope:recipient = { xj_live_intent = yes } }
+ }
+ on_accept = { scope:actor = { xjsy_meet = yes trigger_event = { id = xjsy.0013 } } }
+}
+

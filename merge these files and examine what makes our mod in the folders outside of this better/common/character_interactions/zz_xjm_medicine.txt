@@ -1,0 +1,60 @@
+﻿xjm_water_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xjm_water_interaction_desc
+ notification_text = xjm_water_interaction_notice
+ send_name = xjm_water_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjm_mortal = no has_character_flag = xjm_learned }
+  scope:recipient = { xjm_kin = { HEALER = scope:actor } xjm_simple = yes }
+ }
+ is_valid_showing_failures_only = {
+  custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+  custom_tooltip = { text = xjm_same scope:recipient = { xjm_kin = { HEALER = scope:actor } } }
+  custom_tooltip = { text = xjm_water_ok scope:actor = { xjm_water_ready = yes } }
+ }
+ on_accept = {
+  if = {
+   limit = { xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjm_mortal = no has_character_flag = xjm_learned }
+  scope:recipient = { xjm_kin = { HEALER = scope:actor } xjm_simple = yes } scope:actor = { xjm_water_ready = yes } }
+   scope:recipient = { save_scope_as = xjm_patient }
+   scope:actor = { xjm_infuse = yes }
+  }
+ }
+}
+xjm_art_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xjm_art_interaction_desc
+ notification_text = xjm_art_interaction_notice
+ send_name = xjm_art_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjm_mortal = no xjm_doctor = yes }
+  scope:recipient = { xjm_kin = { HEALER = scope:actor } xjm_injured = { HEALER = scope:actor } }
+ }
+ is_valid_showing_failures_only = {
+  custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+  custom_tooltip = { text = xjm_same scope:recipient = { xjm_kin = { HEALER = scope:actor } } }
+  custom_tooltip = { text = xjm_strong_ok scope:actor = { xjm_strong_ready = yes } }
+ }
+ on_accept = {
+  if = {
+   limit = { xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjm_mortal = no xjm_doctor = yes }
+  scope:recipient = { xjm_kin = { HEALER = scope:actor } xjm_injured = { HEALER = scope:actor } } scope:actor = { xjm_strong_ready = yes } }
+   scope:recipient = { save_scope_as = xjm_patient }
+   scope:actor = { xjm_restore = yes }
+  }
+ }
+}

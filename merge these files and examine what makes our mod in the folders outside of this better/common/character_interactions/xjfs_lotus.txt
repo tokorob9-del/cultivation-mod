@@ -1,0 +1,28 @@
+﻿xjfs_kneel_interaction = {
+  category = interaction_category_friendly icon = scroll_scales
+ desc = xjfs_kneel_interaction_desc notification_text = xjfs_kneel_interaction_notice send_name = xjfs_kneel_interaction_send
+ auto_accept = yes use_diplomatic_range = yes
+ is_shown = {
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjfs_junior = yes }
+  scope:recipient = { xjfs_leads = yes faith = scope:actor.faith }
+ }
+ is_valid = { custom_tooltip = { text = xjfs_need xjfs_kneel_ok = yes } }
+ on_accept = {
+  custom_tooltip = xjfs_send
+  hidden_effect = { if = { limit = { xjfs_kneel_ok = yes } scope:actor = { xjfs_honor = yes } } }
+ }
+}
+xjfs_lift_interaction = {
+  category = interaction_category_friendly icon = scroll_scales
+ desc = xjfs_lift_interaction_desc notification_text = xjfs_lift_interaction_notice send_name = xjfs_lift_interaction_send
+ auto_accept = yes use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjfs_leads = yes }
+  scope:recipient = { xjfs_junior = yes faith = scope:actor.faith }
+ }
+ is_valid = { custom_tooltip = { text = xjfs_guard xjfs_lift_ok = yes } }
+ on_accept = { custom_tooltip = xjfs_grace hidden_effect = { xjfs_bestow = yes } }
+}

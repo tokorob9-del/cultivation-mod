@@ -1,0 +1,21 @@
+﻿xjq_support_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xjq_support_interaction_desc
+ notification_text = xjq_support_interaction_notice
+ send_name = xjq_support_interaction_send
+ auto_accept = yes use_diplomatic_range = yes
+ is_shown = {
+  xj_direct_contact = yes scope:actor != scope:recipient
+  scope:recipient = { xj8_short = yes }
+  scope:actor = { is_ai = no xjh_teacher = { CHILD = scope:recipient } }
+ }
+ is_valid = {
+  custom_tooltip = { text = xjh_supply_wait scope:actor = { is_imprisoned = no NOT = { is_at_war_with = scope:recipient } } }
+  custom_tooltip = { text = xjq_supply_tt scope:recipient = { xj8_short = yes } }
+ }
+ on_accept = {
+  scope:recipient = { save_scope_as = xjq_junior }
+  scope:actor = { xj8_offer = yes }
+ }
+}

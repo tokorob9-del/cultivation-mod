@@ -1,0 +1,1883 @@
+﻿xj_seed_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_seed_interaction_desc
+ notification_text = xj_seed_interaction_notice
+ send_name = xj_seed_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes xjjt_guardian = yes }
+  scope:recipient = { is_alive = yes dynasty ?= dynasty:xj_house_1 xjjt_is_girl = no }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+  custom_tooltip = { text = xjjt_other_kin_tt scope:recipient = { xjjt_gift_kin = yes xjjt_is_girl = no } }
+  custom_tooltip = { text = xj_seedcap_tt global_var:xj_seeds < xj_xx_room }
+  custom_tooltip = { text = xjjt_reserved_for_tian scope:recipient = { xjjt_share_open = yes } }
+ }
+ on_accept = {
+  if = { limit = {
+    scope:actor = { xjjt_guardian = yes }
+    scope:recipient = { xjjt_gift_kin = yes xjjt_is_girl = no xjjt_share_open = yes }
+    global_var:xj_seeds < xj_xx_room
+   }
+   scope:recipient = { xj_init = yes add_trait = xj_seed xjq_talents = yes }
+   change_global_variable = { name = xj_seeds add = 1 }
+  }
+ }
+}
+xjjt_seed_pledge_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xjjt_seed_pledge_interaction_desc
+ notification_text = xjjt_seed_pledge_interaction_notice
+ send_name = xjjt_seed_pledge_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes xjjt_guardian = yes }
+  scope:recipient = { xjjt_is_girl = yes is_alive = yes dynasty ?= dynasty:xj_house_1 age < 16 NOT = { has_trait = xj_seed } }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+  custom_tooltip = { text = xjjt_seed_season scope:actor = { xjjt_seed_open = yes } }
+  custom_tooltip = { text = xj_seedcap_tt global_var:xj_seeds < xj_xx_room }
+  custom_tooltip = { text = xjjt_resolve scope:actor = { xjjt_idle = yes } }
+ }
+ on_accept = {
+  if = { limit = {
+    scope:actor = { xjjt_guardian = yes }
+    scope:recipient = { xjjt_is_girl = yes this ?= global_var:xjj_tian }
+   }
+   scope:actor = { xjjt_petition_for_seed = yes }
+  }
+ }
+}
+xj_teach_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_teach_interaction_desc
+ notification_text = xj_teach_interaction_notice
+ send_name = xj_teach_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 xj_practices = yes } scope:recipient = { xj_beginner = yes }
+ }
+ is_valid = {
+  custom_tooltip = { text = xjq_teacher_tt scope:recipient = { xjq_entry = yes } }
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_rice >= 10 } scope:recipient = { age >= 7 } scope:actor = { OR = { xj_rank < 5 xj_open_sky = yes } } }
+ on_accept = { if = { limit = { scope:recipient = { xjq_entry = yes } }  scope:actor = { change_variable = { name = xj_rice add = -10 } add_prestige = 50 } scope:recipient = { xj_init = yes add_trait = xj_r1 if = { limit = { scope:actor = { has_trait = xj_path_moon } } add_trait = xj_path_moon } if = { limit = { scope:actor = { has_trait = xj_path_frost } } add_trait = xj_path_frost } if = { limit = { scope:actor = { has_trait = xj_path_dark } } add_trait = xj_path_dark } if = { limit = { scope:actor = { has_trait = xj_path_solar } } add_trait = xj_path_solar } if = { limit = { scope:actor = { has_trait = xj_path_change } } add_trait = xj_path_change } if = { limit = { scope:actor = { has_trait = xj_path_sun } } add_trait = xj_path_sun } if = { limit = { scope:actor = { has_trait = xj_path_upper } } add_trait = xj_path_upper } if = { limit = { scope:actor = { has_trait = xj_path_cold } } add_trait = xj_path_cold } if = { limit = { scope:actor = { has_trait = xj_path_purple } } add_trait = xj_path_purple } if = { limit = { scope:actor = { has_trait = xj_path_gold } } add_trait = xj_path_gold } if = { limit = { scope:actor = { has_trait = xj_path_metal } } add_trait = xj_path_metal } if = { limit = { scope:actor = { has_trait = xj_path_cinnabar } } add_trait = xj_path_cinnabar } if = { limit = { scope:actor = { has_trait = xj_path_wood } } add_trait = xj_path_wood } if = { limit = { scope:actor = { has_trait = xj_path_branch } } add_trait = xj_path_branch } if = { limit = { scope:actor = { has_trait = xj_path_sprout } } add_trait = xj_path_sprout } if = { limit = { scope:actor = { has_trait = xj_path_mountain } } add_trait = xj_path_mountain } if = { limit = { scope:actor = { has_trait = xj_path_earth } } add_trait = xj_path_earth } if = { limit = { scope:actor = { has_trait = xj_path_wutu } } add_trait = xj_path_wutu } if = { limit = { scope:actor = { has_trait = xj_path_water } } add_trait = xj_path_water } if = { limit = { scope:actor = { has_trait = xj_path_weak } } add_trait = xj_path_weak } if = { limit = { scope:actor = { has_trait = xj_path_merge } } add_trait = xj_path_merge } if = { limit = { scope:actor = { has_trait = xj_path_creek } } add_trait = xj_path_creek } if = { limit = { scope:actor = { has_trait = xj_path_cloud } } add_trait = xj_path_cloud } if = { limit = { scope:actor = { has_trait = xj_path_verdant } } add_trait = xj_path_verdant } if = { limit = { scope:actor = { has_trait = xj_path_fire } } add_trait = xj_path_fire } if = { limit = { scope:actor = { has_trait = xj_path_truefire } } add_trait = xj_path_truefire } if = { limit = { scope:actor = { has_trait = xj_path_flame } } add_trait = xj_path_flame } if = { limit = { scope:actor = { has_trait = xj_path_mystic } } add_trait = xj_path_mystic } if = { limit = { scope:actor = { has_trait = xj_path_flash } } add_trait = xj_path_flash } if = { limit = { scope:actor = { has_trait = xj_path_thunder } } add_trait = xj_path_thunder } if = { limit = { scope:actor = { has_trait = xj_path_witch } } add_trait = xj_path_witch } if = { limit = { scope:actor = { has_trait = xj_path_shadow } } add_trait = xj_path_shadow } if = { limit = { scope:actor = { has_trait = xj_path_jade } } add_trait = xj_path_jade } if = { limit = { scope:actor = { has_trait = xj_path_paradox } } add_trait = xj_path_paradox } if = { limit = { scope:actor = { has_trait = xj_path_sky } } add_trait = xj_path_sky } if = { limit = { scope:actor = { has_trait = xj_path_rainbow } } add_trait = xj_path_rainbow } if = { limit = { scope:actor = { has_trait = xj_path_vault } } add_trait = xj_path_vault } if = { limit = { scope:actor = { has_trait = xj_path_collect } } add_trait = xj_path_collect } if = { limit = { scope:actor = { has_trait = xj_path_freegold } } add_trait = xj_path_freegold } if = { limit = { scope:actor = { has_trait = xj_path_keep } } add_trait = xj_path_keep } if = { limit = { scope:actor = { has_trait = xj_path_reform } } add_trait = xj_path_reform } if = { limit = { scope:actor = { has_trait = xj_path_hidden } } add_trait = xj_path_hidden } if = { limit = { scope:actor = { has_trait = xj_path_twin } } add_trait = xj_path_twin } if = { limit = { scope:actor = { has_trait = xj_path_embers } } add_trait = xj_path_embers } if = { limit = { scope:actor = { has_trait = xj_path_return } } add_trait = xj_path_return } if = { limit = { scope:actor = { has_trait = xj_path_soil } } add_trait = xj_path_soil } if = { limit = { scope:actor = { has_trait = xj_path_clear } } add_trait = xj_path_clear } if = { limit = { scope:actor = { has_trait = xj_path_real } } add_trait = xj_path_real } if = { limit = { scope:actor = { has_trait = xj_path_dawn } } add_trait = xj_path_dawn } if = { limit = { scope:actor = { has_trait = xj_path_omen } } add_trait = xj_path_omen } if = { limit = { scope:actor = { has_trait = xj_path_flower } } add_trait = xj_path_flower } if = { limit = { scope:actor = { has_trait = xj_path_deep } } add_trait = xj_path_deep } if = { limit = { scope:actor = { has_trait = xj_path_lower } } add_trait = xj_path_lower } if = { limit = { scope:actor = { has_trait = xj_path_wrath } } add_trait = xj_path_wrath } if = { limit = { scope:actor = { has_trait = xj_path_exile } } add_trait = xj_path_exile } if = { limit = { scope:actor = { has_trait = xj_path_warden } } add_trait = xj_path_warden } if = { limit = { scope:actor = { has_trait = xj_path_blade } } add_trait = xj_path_blade } if = { limit = { scope:actor = { has_trait = xj_path_vitalfire } } add_trait = xj_path_vitalfire } if = { limit = { scope:actor = { has_trait = xj_path_river } } add_trait = xj_path_river } xj_codex_open = yes } } }
+}
+xj_submit_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_submit_interaction_desc
+ notification_text = xj_submit_interaction_notice
+ send_name = xj_submit_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 2 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:recipient = { xj_practices = yes } scope:actor = { xj_practices = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 custom_tooltip = { text = xj_higher_tt scope:recipient.xj_rank > scope:actor.xj_rank } scope:actor = { var:xj_rice >= 8 } }
+ on_accept = { scope:actor = { change_variable = { name = xj_rice add = -8 } add_character_modifier = { modifier = xj_patron years = 2 } change_variable = { name = xj_qi add = 5 } } scope:recipient = { xj_init = yes change_variable = { name = xj_rice add = 8 } } }
+}
+xj_claim_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_claim_interaction_desc
+ notification_text = xj_claim_interaction_notice
+ send_name = xj_claim_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:recipient = { is_landed = yes highest_held_title_tier >= tier_county } scope:actor = { xj_rank >= 2 xj_rank < 4 }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 custom_tooltip = { text = xj_lower_tt scope:recipient.xj_rank < scope:actor.xj_rank } scope:recipient = { has_variable = xj_rice var:xj_rice >= 6 NOR = { has_character_modifier = xj_shamed has_character_modifier = xj_ward has_character_modifier = xj_patron } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { change_variable = { name = xj_rice add = -6 } add_character_modifier = { modifier = xj_shamed years = 3 } } scope:actor = { change_variable = { name = xj_rice add = 6 } add_dread = 8 add_prestige = -30 } }
+}
+xj_ward_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ward_interaction_desc
+ notification_text = xj_ward_interaction_notice
+ send_name = xj_ward_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 2 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 4 } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_rice >= 12 } scope:recipient = { NOT = { has_character_modifier = xj_ward } } scope:actor = { OR = { xj_rank < 5 xj_open_sky = yes } } }
+ on_accept = { scope:actor = { change_variable = { name = xj_rice add = -12 } add_prestige = 80 } scope:recipient = { add_character_modifier = { modifier = xj_ward years = 5 } } }
+}
+xj_mentor_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_mentor_interaction_desc
+ notification_text = xj_mentor_interaction_notice
+ send_name = xj_mentor_interaction_send
+ auto_accept = { scope:recipient = { is_ai = yes } } use_diplomatic_range = yes
+ cooldown = { years = 2 }
+ is_shown = {
+  xj_direct_contact = yes scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes xj_practices = yes xj_is_monk = no xj_rank >= 2 }
+  scope:recipient = { is_alive = yes xj_is_monk = no age >= 7 }
+ }
+ is_valid = {
+  custom_tooltip = { text = xjq_teacher_tt scope:recipient = { xj8_ready_pupil = yes } }
+  custom_tooltip = { text = xj8_meeting_tt scope:recipient = { xj8_meet = { OTHER = scope:actor } } }
+  custom_tooltip = { text = xj_admit_tt scope:actor = { xj8_can_admit = { CHILD = scope:recipient } } }
+  scope:actor = { var:xj_rice >= 10 }
+ }
+ on_accept = {
+  if = { limit = { scope:actor = { xj8_can_admit = { CHILD = scope:recipient } var:xj_rice >= 10 }
+    scope:recipient = { xj8_meet = { OTHER = scope:actor } } }
+   scope:recipient = { xj8_check_chain = { ELDER = scope:actor } }
+   if = { limit = { local_var:xj8_safe_chain = 1 }
+    scope:actor = { change_variable = { name = xj_rice add = -10 } add_character_modifier = { modifier = xj_tutor years = 5 } add_prestige = 55 }
+    scope:recipient = { xj8_enrol = { MASTER = scope:actor } }
+   }
+   else = { scope:actor = { send_interface_message = { type = event_generic_neutral title = xj8_chain_tt } } }
+  }
+ }
+}
+xj_student_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_student_interaction_desc
+ notification_text = xj_student_interaction_notice
+ send_name = xj_student_interaction_send
+ auto_accept = { scope:recipient = { is_ai = yes } } use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+  xj_direct_contact = yes scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes xj_has_master = no age >= 8 xj_practices = yes xj_is_monk = no }
+  scope:recipient = { is_alive = yes xj_is_monk = no xj_practices = yes xj_rank >= 2 }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj8_meeting_tt scope:recipient = { xj8_meet = { OTHER = scope:actor } } }
+  custom_tooltip = { text = xj_shigao_tt scope:recipient = { xj8_can_admit = { CHILD = scope:actor } } }
+  scope:actor = { var:xj_rice >= 12 }
+ }
+ on_accept = {
+  if = { limit = { scope:actor = { var:xj_rice >= 12 }
+    scope:recipient = { xj8_meet = { OTHER = scope:actor } xj8_can_admit = { CHILD = scope:actor } } }
+   scope:actor = { xj8_check_chain = { ELDER = scope:recipient } }
+   if = { limit = { local_var:xj8_safe_chain = 1 }
+    scope:actor = { change_variable = { name = xj_rice add = -12 } xj8_enrol = { MASTER = scope:recipient } }
+    scope:recipient = { xj_init = yes change_variable = { name = xj_rice add = 12 } }
+   }
+   else = { scope:actor = { send_interface_message = { type = event_generic_neutral title = xj8_chain_tt } } }
+  }
+ }
+}
+xj_contest_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_contest_interaction_desc
+ notification_text = xj_contest_interaction_notice
+ send_name = xj_contest_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 2 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_practices = yes } scope:recipient = { xj_practices = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 custom_tooltip = { text = xj_peer_tt scope:actor.xj_rank = scope:recipient.xj_rank } scope:actor = { NOT = { has_character_modifier = xj_burn } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:actor = { set_variable = { name = xj_peer value = scope:recipient } trigger_event = { id = xjlake.0086 } } }
+}
+xj_edict_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_edict_interaction_desc
+ notification_text = xj_edict_interaction_notice
+ send_name = xj_edict_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 3 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 5 } scope:recipient = { is_landed = yes xj_rank < 5 }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_rice >= 20 } scope:recipient = { NOT = { has_character_modifier = xj_writ } } scope:actor = { OR = { xj_rank < 5 xj_open_sky = yes } } }
+ on_accept = { scope:actor = { change_variable = { name = xj_rice add = -20 } add_character_modifier = { modifier = xj_witness years = 5 } } scope:recipient = { add_character_modifier = { modifier = xj_writ years = 5 } add_character_modifier = { modifier = xj_patron years = 5 } } }
+}
+xj_magic_shade_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_magic_shade_interaction_desc
+ notification_text = xj_magic_shade_interaction_notice
+ send_name = xj_magic_shade_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 2 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_can_weave = yes has_perk = xj_shade_perk }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 } scope:recipient = { is_landed = yes  } }
+ on_accept = { scope:actor = { change_variable = { name = xj_power add = -2 } } scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_ward years = 3 } } }
+}
+xj_magic_seal_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_magic_seal_interaction_desc
+ notification_text = xj_magic_seal_interaction_notice
+ send_name = xj_magic_seal_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 2 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_can_weave = yes has_perk = xj_seal_perk }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 } scope:recipient = { is_landed = yes xj_rank <= scope:actor.xj_rank xj_practices = yes NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:actor = { change_variable = { name = xj_power add = -4 } } scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_silence years = 2 } } }
+}
+xj_magic_sink_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_magic_sink_interaction_desc
+ notification_text = xj_magic_sink_interaction_notice
+ send_name = xj_magic_sink_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 2 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_can_weave = yes has_trait = xj_power_water }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 } scope:recipient = { is_landed = yes xj_rank <= scope:actor.xj_rank xj_practices = yes NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:actor = { change_variable = { name = xj_power add = -3 } } scope:recipient = { xj_init = yes set_variable = { name = xj_power value = 0 } add_character_modifier = { modifier = xj_fault years = 3 } } }
+}
+xj_magic_mirror_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_magic_mirror_interaction_desc
+ notification_text = xj_magic_mirror_interaction_notice
+ send_name = xj_magic_mirror_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_can_weave = yes has_perk = xj_mirror_perk }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 1 } scope:recipient = { is_landed = yes xj_rank >= 1 xj_rank <= 5 } }
+ on_accept = { scope:actor = { change_variable = { name = xj_power add = -1 } } scope:recipient = { xj_init = yes xj_refresh = yes scope:actor = { set_variable = { name = xj_examined value = scope:recipient } trigger_event = { id = xjlake.0107 } } } }
+}
+xj_vessel_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_vessel_interaction_desc
+ notification_text = xj_vessel_interaction_notice
+ send_name = xj_vessel_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+  xj_direct_contact = yes
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes xjbt_current = yes has_perk = xj_bowl_perk }
+  scope:recipient = { age <= 12 xjbt_untrained = yes }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+  custom_tooltip = { text = xjbt_cost scope:actor = { xjbt_can_choose = yes } }
+  custom_tooltip = { text = xjbt_open scope:recipient = { xjbt_free_child = yes } NOT = { scope:actor.var:xj_vessel ?= scope:recipient } }
+ }
+ on_accept = { scope:actor = { xjbt_mark = { CHILD = recipient } } }
+}
+xj_ordain_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ordain_interaction_desc
+ notification_text = xj_ordain_interaction_notice
+ send_name = xj_ordain_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_is_monk = yes xjmt_unassigned = no has_perk = xj_teach_perk } scope:recipient = { xj_beginner = yes xjgs_protected = no liege = scope:actor is_ai = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_mercy >= 8 } scope:recipient = { age >= 8 } }
+ on_accept = { scope:actor = { change_variable = { name = xj_mercy add = -8 } } scope:recipient = { set_variable = { name = xjmt_teacher value = scope:actor } set_character_faith = scope:actor.faith set_character_rite = scope:actor.rite xj_vest = yes xj8_precepts = { TUTOR = scope:actor } } }
+}
+xj_aura_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_aura_interaction_desc
+ notification_text = xj_aura_interaction_notice
+ send_name = xj_aura_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { has_trait_with_flag = xjmt_stage_4 xjgs_path = no has_perk = xj_lotus_perk }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_mercy >= 18 } }
+ on_accept = { scope:actor = { change_variable = { name = xj_mercy add = -18 } } scope:recipient = { remove_character_modifier = xj_burn add_stress = -20 } }
+}
+xj_legacy_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_legacy_interaction_desc
+ notification_text = xj_legacy_interaction_notice
+ send_name = xj_legacy_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 4 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_beyond = yes } scope:recipient = { is_landed = yes is_ruler = yes xj_practices = yes xj_rank < 5 }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { xj_can_transmit = yes } scope:recipient = { NOT = { has_character_modifier = xj_post } } }
+ on_accept = { scope:actor = { save_scope_as = xjb_giver }  scope:actor = { xj_channel = yes } scope:recipient = { xj_init = yes xj_planted = yes } }
+}
+xj_hide_gold_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_hide_gold_interaction_desc
+ notification_text = xj_hide_gold_interaction_notice
+ send_name = xj_hide_gold_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 6 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_beyond = yes } scope:recipient = { is_landed = yes is_ruler = yes xj_practices = yes xj_rank < 5 xj_rank = 4 }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { xj_can_transmit = yes } scope:recipient = { NOR = { has_character_modifier = xj_escort has_character_modifier = xjb_pact } } }
+ on_accept = { scope:actor = { save_scope_as = xjb_giver }  scope:actor = { xj_channel = yes } scope:recipient = { xj_init = yes xj_defend_veil = yes } }
+}
+xj_betray_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_betray_interaction_desc
+ notification_text = xj_betray_interaction_notice
+ send_name = xj_betray_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 8 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { has_trait = xj_r22 xj_beyond = yes } scope:recipient = { has_trait = xj_r21 }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 } scope:recipient = { NOR = { has_character_modifier = xj_escort has_character_modifier = xj_breached } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } }
+ on_accept = { scope:actor = { change_variable = { name = xj_power add = -4 } xj_alarm = yes } scope:recipient = { xj_tear = yes } }
+}
+xj_proxy_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_proxy_interaction_desc
+ notification_text = xj_proxy_interaction_notice
+ send_name = xj_proxy_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 4 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_beyond = yes } scope:recipient = { is_landed = yes is_ruler = yes xj_practices = yes xj_rank < 5 xj_front = yes xj_rank >= 3 }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { xj_can_transmit = yes var:xj_rice >= 12 } scope:recipient = { xj_aid_eligible = yes } }
+ on_accept = { scope:actor = { save_scope_as = xjb_giver }  scope:actor = { xj_finance = yes } scope:recipient = { xj_entrust = yes } }
+}
+xj_residue_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_residue_interaction_desc
+ notification_text = xj_residue_interaction_notice
+ send_name = xj_residue_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 4 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { has_trait = xj_r22 var:xj_route = 2 } scope:recipient = { xj_practices = yes xj_rank < 5 is_ruler = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_tuition >= 2 } }
+ on_accept = { scope:actor = { change_variable = { name = xj_tuition add = -2 }change_variable = { name = xj_merits add = 1 } } scope:recipient = { xj_init = yes change_variable = { name = xj_witness add = 2 }change_variable = { name = xj_leaf add = 1 } } }
+}
+xj_annex_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_annex_interaction_desc
+ notification_text = xj_annex_interaction_notice
+ send_name = xj_annex_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 4 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { has_trait = xj_r22 var:xj_route = 3 } scope:recipient = { xj_practices = yes xj_rank < 5 is_ruler = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_tuition >= 2 } }
+ on_accept = { scope:actor = { change_variable = { name = xj_tuition add = -2 }change_variable = { name = xj_merits add = 1 } } scope:recipient = { xj_init = yes add_character_flag = xj_intercalary change_variable = { name = xj_clue add = 1 } } }
+}
+xj_faint_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_faint_interaction_desc
+ notification_text = xj_faint_interaction_notice
+ send_name = xj_faint_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = no
+ cooldown = { years = 4 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no OR = { is_landed = yes xjq_in_heaven = yes } }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { has_trait = xj_r22 var:xj_route = 4 } scope:recipient = { xj_practices = yes xj_rank < 5 is_ruler = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_tuition >= 2 custom_tooltip = { text = xjg_link_tt OR = { NOT = { has_trait = xjg_shendan } xjg_sheltered = yes } } } }
+ on_accept = { scope:actor = { change_variable = { name = xj_tuition add = -2 }change_variable = { name = xj_merits add = 1 } } scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_clarity years = 3 }change_variable = { name = xj_clue add = 2 } } }
+}
+xj_transmit_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_transmit_interaction_desc
+ notification_text = xj_transmit_interaction_notice
+ send_name = xj_transmit_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 5 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_has_manual = yes xj_rank >= 3 } scope:recipient = { is_ruler = yes xj_practices = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_tuition >= 1 var:xj_rice >= 8 } custom_tooltip = { text = xj_not_yet_tt scope:recipient = { OR = { AND = { scope:actor = { has_trait = xj_path_moon } NOT = { any_character_artifact = { has_variable = xj_manual_moon } } } AND = { scope:actor = { has_trait = xj_path_frost } NOT = { any_character_artifact = { has_variable = xj_manual_frost } } } AND = { scope:actor = { has_trait = xj_path_dark } NOT = { any_character_artifact = { has_variable = xj_manual_dark } } } AND = { scope:actor = { has_trait = xj_path_solar } NOT = { any_character_artifact = { has_variable = xj_manual_solar } } } AND = { scope:actor = { has_trait = xj_path_change } NOT = { any_character_artifact = { has_variable = xj_manual_change } } } AND = { scope:actor = { has_trait = xj_path_sun } NOT = { any_character_artifact = { has_variable = xj_manual_sun } } } AND = { scope:actor = { has_trait = xj_path_upper } NOT = { any_character_artifact = { has_variable = xj_manual_upper } } } AND = { scope:actor = { has_trait = xj_path_cold } NOT = { any_character_artifact = { has_variable = xj_manual_cold } } } AND = { scope:actor = { has_trait = xj_path_purple } NOT = { any_character_artifact = { has_variable = xj_manual_purple } } } AND = { scope:actor = { has_trait = xj_path_gold } NOT = { any_character_artifact = { has_variable = xj_manual_gold } } } AND = { scope:actor = { has_trait = xj_path_metal } NOT = { any_character_artifact = { has_variable = xj_manual_metal } } } AND = { scope:actor = { has_trait = xj_path_cinnabar } NOT = { any_character_artifact = { has_variable = xj_manual_cinnabar } } } AND = { scope:actor = { has_trait = xj_path_wood } NOT = { any_character_artifact = { has_variable = xj_manual_wood } } } AND = { scope:actor = { has_trait = xj_path_branch } NOT = { any_character_artifact = { has_variable = xj_manual_branch } } } AND = { scope:actor = { has_trait = xj_path_sprout } NOT = { any_character_artifact = { has_variable = xj_manual_sprout } } } AND = { scope:actor = { has_trait = xj_path_mountain } NOT = { any_character_artifact = { has_variable = xj_manual_mountain } } } AND = { scope:actor = { has_trait = xj_path_earth } NOT = { any_character_artifact = { has_variable = xj_manual_earth } } } AND = { scope:actor = { has_trait = xj_path_wutu } NOT = { any_character_artifact = { has_variable = xj_manual_wutu } } } AND = { scope:actor = { has_trait = xj_path_water } NOT = { any_character_artifact = { has_variable = xj_manual_water } } } AND = { scope:actor = { has_trait = xj_path_weak } NOT = { any_character_artifact = { has_variable = xj_manual_weak } } } AND = { scope:actor = { has_trait = xj_path_merge } NOT = { any_character_artifact = { has_variable = xj_manual_merge } } } AND = { scope:actor = { has_trait = xj_path_creek } NOT = { any_character_artifact = { has_variable = xj_manual_creek } } } AND = { scope:actor = { has_trait = xj_path_cloud } NOT = { any_character_artifact = { has_variable = xj_manual_cloud } } } AND = { scope:actor = { has_trait = xj_path_verdant } NOT = { any_character_artifact = { has_variable = xj_manual_verdant } } } AND = { scope:actor = { has_trait = xj_path_fire } NOT = { any_character_artifact = { has_variable = xj_manual_fire } } } AND = { scope:actor = { has_trait = xj_path_truefire } NOT = { any_character_artifact = { has_variable = xj_manual_truefire } } } AND = { scope:actor = { has_trait = xj_path_flame } NOT = { any_character_artifact = { has_variable = xj_manual_flame } } } AND = { scope:actor = { has_trait = xj_path_mystic } NOT = { any_character_artifact = { has_variable = xj_manual_mystic } } } AND = { scope:actor = { has_trait = xj_path_flash } NOT = { any_character_artifact = { has_variable = xj_manual_flash } } } AND = { scope:actor = { has_trait = xj_path_thunder } NOT = { any_character_artifact = { has_variable = xj_manual_thunder } } } AND = { scope:actor = { has_trait = xj_path_witch } NOT = { any_character_artifact = { has_variable = xj_manual_witch } } } AND = { scope:actor = { has_trait = xj_path_shadow } NOT = { any_character_artifact = { has_variable = xj_manual_shadow } } } AND = { scope:actor = { has_trait = xj_path_jade } NOT = { any_character_artifact = { has_variable = xj_manual_jade } } } AND = { scope:actor = { has_trait = xj_path_paradox } NOT = { any_character_artifact = { has_variable = xj_manual_paradox } } } AND = { scope:actor = { has_trait = xj_path_sky } NOT = { any_character_artifact = { has_variable = xj_manual_sky } } } AND = { scope:actor = { has_trait = xj_path_rainbow } NOT = { any_character_artifact = { has_variable = xj_manual_rainbow } } } AND = { scope:actor = { has_trait = xj_path_vault } NOT = { any_character_artifact = { has_variable = xj_manual_vault } } } AND = { scope:actor = { has_trait = xj_path_collect } NOT = { any_character_artifact = { has_variable = xj_manual_collect } } } AND = { scope:actor = { has_trait = xj_path_freegold } NOT = { any_character_artifact = { has_variable = xj_manual_freegold } } } AND = { scope:actor = { has_trait = xj_path_keep } NOT = { any_character_artifact = { has_variable = xj_manual_keep } } } AND = { scope:actor = { has_trait = xj_path_reform } NOT = { any_character_artifact = { has_variable = xj_manual_reform } } } AND = { scope:actor = { has_trait = xj_path_hidden } NOT = { any_character_artifact = { has_variable = xj_manual_hidden } } } AND = { scope:actor = { has_trait = xj_path_twin } NOT = { any_character_artifact = { has_variable = xj_manual_twin } } } AND = { scope:actor = { has_trait = xj_path_embers } NOT = { any_character_artifact = { has_variable = xj_manual_embers } } } AND = { scope:actor = { has_trait = xj_path_return } NOT = { any_character_artifact = { has_variable = xj_manual_return } } } AND = { scope:actor = { has_trait = xj_path_soil } NOT = { any_character_artifact = { has_variable = xj_manual_soil } } } AND = { scope:actor = { has_trait = xj_path_clear } NOT = { any_character_artifact = { has_variable = xj_manual_clear } } } AND = { scope:actor = { has_trait = xj_path_real } NOT = { any_character_artifact = { has_variable = xj_manual_real } } } AND = { scope:actor = { has_trait = xj_path_dawn } NOT = { any_character_artifact = { has_variable = xj_manual_dawn } } } AND = { scope:actor = { has_trait = xj_path_omen } NOT = { any_character_artifact = { has_variable = xj_manual_omen } } } AND = { scope:actor = { has_trait = xj_path_flower } NOT = { any_character_artifact = { has_variable = xj_manual_flower } } } AND = { scope:actor = { has_trait = xj_path_deep } NOT = { any_character_artifact = { has_variable = xj_manual_deep } } } AND = { scope:actor = { has_trait = xj_path_lower } NOT = { any_character_artifact = { has_variable = xj_manual_lower } } } AND = { scope:actor = { has_trait = xj_path_wrath } NOT = { any_character_artifact = { has_variable = xj_manual_wrath } } } AND = { scope:actor = { has_trait = xj_path_exile } NOT = { any_character_artifact = { has_variable = xj_manual_exile } } } AND = { scope:actor = { has_trait = xj_path_warden } NOT = { any_character_artifact = { has_variable = xj_manual_warden } } } AND = { scope:actor = { has_trait = xj_path_blade } NOT = { any_character_artifact = { has_variable = xj_manual_blade } } } AND = { scope:actor = { has_trait = xj_path_vitalfire } NOT = { any_character_artifact = { has_variable = xj_manual_vitalfire } } } AND = { scope:actor = { has_trait = xj_path_river } NOT = { any_character_artifact = { has_variable = xj_manual_river } } } } } } }
+ on_accept = { scope:actor = { change_variable = { name = xj_tuition add = -1 }change_variable = { name = xj_rice add = -8 }change_variable = { name = xj_merits add = 1 } } scope:recipient = { xj_init = yes if = { limit = { scope:actor = { has_trait = xj_path_moon } } xj_forge_manual_moon = yes } if = { limit = { scope:actor = { has_trait = xj_path_frost } } xj_forge_manual_frost = yes } if = { limit = { scope:actor = { has_trait = xj_path_dark } } xj_forge_manual_dark = yes } if = { limit = { scope:actor = { has_trait = xj_path_solar } } xj_forge_manual_solar = yes } if = { limit = { scope:actor = { has_trait = xj_path_change } } xj_forge_manual_change = yes } if = { limit = { scope:actor = { has_trait = xj_path_sun } } xj_forge_manual_sun = yes } if = { limit = { scope:actor = { has_trait = xj_path_upper } } xj_forge_manual_upper = yes } if = { limit = { scope:actor = { has_trait = xj_path_cold } } xj_forge_manual_cold = yes } if = { limit = { scope:actor = { has_trait = xj_path_purple } } xj_forge_manual_purple = yes } if = { limit = { scope:actor = { has_trait = xj_path_gold } } xj_forge_manual_gold = yes } if = { limit = { scope:actor = { has_trait = xj_path_metal } } xj_forge_manual_metal = yes } if = { limit = { scope:actor = { has_trait = xj_path_cinnabar } } xj_forge_manual_cinnabar = yes } if = { limit = { scope:actor = { has_trait = xj_path_wood } } xj_forge_manual_wood = yes } if = { limit = { scope:actor = { has_trait = xj_path_branch } } xj_forge_manual_branch = yes } if = { limit = { scope:actor = { has_trait = xj_path_sprout } } xj_forge_manual_sprout = yes } if = { limit = { scope:actor = { has_trait = xj_path_mountain } } xj_forge_manual_mountain = yes } if = { limit = { scope:actor = { has_trait = xj_path_earth } } xj_forge_manual_earth = yes } if = { limit = { scope:actor = { has_trait = xj_path_wutu } } xj_forge_manual_wutu = yes } if = { limit = { scope:actor = { has_trait = xj_path_water } } xj_forge_manual_water = yes } if = { limit = { scope:actor = { has_trait = xj_path_weak } } xj_forge_manual_weak = yes } if = { limit = { scope:actor = { has_trait = xj_path_merge } } xj_forge_manual_merge = yes } if = { limit = { scope:actor = { has_trait = xj_path_creek } } xj_forge_manual_creek = yes } if = { limit = { scope:actor = { has_trait = xj_path_cloud } } xj_forge_manual_cloud = yes } if = { limit = { scope:actor = { has_trait = xj_path_verdant } } xj_forge_manual_verdant = yes } if = { limit = { scope:actor = { has_trait = xj_path_fire } } xj_forge_manual_fire = yes } if = { limit = { scope:actor = { has_trait = xj_path_truefire } } xj_forge_manual_truefire = yes } if = { limit = { scope:actor = { has_trait = xj_path_flame } } xj_forge_manual_flame = yes } if = { limit = { scope:actor = { has_trait = xj_path_mystic } } xj_forge_manual_mystic = yes } if = { limit = { scope:actor = { has_trait = xj_path_flash } } xj_forge_manual_flash = yes } if = { limit = { scope:actor = { has_trait = xj_path_thunder } } xj_forge_manual_thunder = yes } if = { limit = { scope:actor = { has_trait = xj_path_witch } } xj_forge_manual_witch = yes } if = { limit = { scope:actor = { has_trait = xj_path_shadow } } xj_forge_manual_shadow = yes } if = { limit = { scope:actor = { has_trait = xj_path_jade } } xj_forge_manual_jade = yes } if = { limit = { scope:actor = { has_trait = xj_path_paradox } } xj_forge_manual_paradox = yes } if = { limit = { scope:actor = { has_trait = xj_path_sky } } xj_forge_manual_sky = yes } if = { limit = { scope:actor = { has_trait = xj_path_rainbow } } xj_forge_manual_rainbow = yes } if = { limit = { scope:actor = { has_trait = xj_path_vault } } xj_forge_manual_vault = yes } if = { limit = { scope:actor = { has_trait = xj_path_collect } } xj_forge_manual_collect = yes } if = { limit = { scope:actor = { has_trait = xj_path_freegold } } xj_forge_manual_freegold = yes } if = { limit = { scope:actor = { has_trait = xj_path_keep } } xj_forge_manual_keep = yes } if = { limit = { scope:actor = { has_trait = xj_path_reform } } xj_forge_manual_reform = yes } if = { limit = { scope:actor = { has_trait = xj_path_hidden } } xj_forge_manual_hidden = yes } if = { limit = { scope:actor = { has_trait = xj_path_twin } } xj_forge_manual_twin = yes } if = { limit = { scope:actor = { has_trait = xj_path_embers } } xj_forge_manual_embers = yes } if = { limit = { scope:actor = { has_trait = xj_path_return } } xj_forge_manual_return = yes } if = { limit = { scope:actor = { has_trait = xj_path_soil } } xj_forge_manual_soil = yes } if = { limit = { scope:actor = { has_trait = xj_path_clear } } xj_forge_manual_clear = yes } if = { limit = { scope:actor = { has_trait = xj_path_real } } xj_forge_manual_real = yes } if = { limit = { scope:actor = { has_trait = xj_path_dawn } } xj_forge_manual_dawn = yes } if = { limit = { scope:actor = { has_trait = xj_path_omen } } xj_forge_manual_omen = yes } if = { limit = { scope:actor = { has_trait = xj_path_flower } } xj_forge_manual_flower = yes } if = { limit = { scope:actor = { has_trait = xj_path_deep } } xj_forge_manual_deep = yes } if = { limit = { scope:actor = { has_trait = xj_path_lower } } xj_forge_manual_lower = yes } if = { limit = { scope:actor = { has_trait = xj_path_wrath } } xj_forge_manual_wrath = yes } if = { limit = { scope:actor = { has_trait = xj_path_exile } } xj_forge_manual_exile = yes } if = { limit = { scope:actor = { has_trait = xj_path_warden } } xj_forge_manual_warden = yes } if = { limit = { scope:actor = { has_trait = xj_path_blade } } xj_forge_manual_blade = yes } if = { limit = { scope:actor = { has_trait = xj_path_vitalfire } } xj_forge_manual_vitalfire = yes } if = { limit = { scope:actor = { has_trait = xj_path_river } } xj_forge_manual_river = yes } } }
+}
+xj_ritual_moon_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_moon_interaction_desc
+ notification_text = xj_ritual_moon_interaction_notice
+ send_name = xj_ritual_moon_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_moon_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 1 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes xj_rank < 6 } }
+ on_accept = { scope:recipient = { xj_init = yes xj_refresh = yes  } scope:actor = { change_variable = { name = xj_power add = -1 }add_character_flag = { flag = xj_visit years = 1 }  set_variable = { name = xj_examined value = scope:recipient } trigger_event = { id = xjlake.0107 } } }
+}
+xj_ritual_frost_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_frost_interaction_desc
+ notification_text = xj_ritual_frost_interaction_notice
+ send_name = xj_ritual_frost_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_frost_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_silence add_stress = -15  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_dark_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_dark_interaction_desc
+ notification_text = xj_ritual_dark_interaction_notice
+ send_name = xj_ritual_dark_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_dark_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_silence years = 1 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_solar_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_solar_interaction_desc
+ notification_text = xj_ritual_solar_interaction_notice
+ send_name = xj_ritual_solar_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_solar_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { has_character_modifier = xj_ward xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_ward add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_repel years = 1 }  change_variable = { name = xj_clue add = 1 } } }
+}
+xj_ritual_change_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_change_interaction_desc
+ notification_text = xj_ritual_change_interaction_notice
+ send_name = xj_ritual_change_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_change_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_stealth years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_sun_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_sun_interaction_desc
+ notification_text = xj_ritual_sun_interaction_notice
+ send_name = xj_ritual_sun_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_sun_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { OR = { has_character_modifier = xj_stealth has_character_modifier = xj_silence } } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_stealth remove_character_modifier = xj_silence  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_power add = 4 }change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_upper_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_upper_interaction_desc
+ notification_text = xj_ritual_upper_interaction_notice
+ send_name = xj_ritual_upper_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_upper_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_witness add = 1 } add_prestige = 10  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_cold_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_cold_interaction_desc
+ notification_text = xj_ritual_cold_interaction_notice
+ send_name = xj_ritual_cold_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_cold_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_silence add_stress = -15  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_purple_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_purple_interaction_desc
+ notification_text = xj_ritual_purple_interaction_notice
+ send_name = xj_ritual_purple_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_purple_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_silence years = 1 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_gold_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_gold_interaction_desc
+ notification_text = xj_ritual_gold_interaction_notice
+ send_name = xj_ritual_gold_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_gold_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_witness add = 1 } add_prestige = 10  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_metal_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_metal_interaction_desc
+ notification_text = xj_ritual_metal_interaction_notice
+ send_name = xj_ritual_metal_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_metal_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes var:xj_power >= 2 xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_guarded remove_character_modifier = xj_sword change_variable = { name = xj_power add = -2 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_cinnabar_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_cinnabar_interaction_desc
+ notification_text = xj_ritual_cinnabar_interaction_notice
+ send_name = xj_ritual_cinnabar_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_cinnabar_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_repose years = 4 } remove_character_modifier = xj_burn  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_wood_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_wood_interaction_desc
+ notification_text = xj_ritual_wood_interaction_notice
+ send_name = xj_ritual_wood_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_wood_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 1 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes xj_rank < 6 } }
+ on_accept = { scope:recipient = { xj_init = yes xj_refresh = yes  } scope:actor = { change_variable = { name = xj_power add = -1 }add_character_flag = { flag = xj_visit years = 1 }  set_variable = { name = xj_examined value = scope:recipient } trigger_event = { id = xjlake.0107 } } }
+}
+xj_ritual_branch_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_branch_interaction_desc
+ notification_text = xj_ritual_branch_interaction_notice
+ send_name = xj_ritual_branch_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_branch_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_nursery years = 4 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_rice add = 2 }change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_sprout_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_sprout_interaction_desc
+ notification_text = xj_ritual_sprout_interaction_notice
+ send_name = xj_ritual_sprout_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_sprout_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_repose years = 4 } remove_character_modifier = xj_burn  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_mountain_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_mountain_interaction_desc
+ notification_text = xj_ritual_mountain_interaction_notice
+ send_name = xj_ritual_mountain_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_mountain_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_guarded years = 3 }add_character_modifier = { modifier = xj_ward years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_earth_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_earth_interaction_desc
+ notification_text = xj_ritual_earth_interaction_notice
+ send_name = xj_ritual_earth_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_earth_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_repose years = 4 } remove_character_modifier = xj_burn  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_wutu_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_wutu_interaction_desc
+ notification_text = xj_ritual_wutu_interaction_notice
+ send_name = xj_ritual_wutu_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_wutu_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes var:xj_power >= 2 xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_guarded remove_character_modifier = xj_sword change_variable = { name = xj_power add = -2 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_water_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_water_interaction_desc
+ notification_text = xj_ritual_water_interaction_notice
+ send_name = xj_ritual_water_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_water_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { has_character_modifier = xj_ward xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_ward add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_repel years = 1 }  change_variable = { name = xj_clue add = 1 } } }
+}
+xj_ritual_weak_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_weak_interaction_desc
+ notification_text = xj_ritual_weak_interaction_notice
+ send_name = xj_ritual_weak_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_weak_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes var:xj_power >= 4 xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_power add = -4 }add_character_modifier = { modifier = xj_fault years = 1 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_merge_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_merge_interaction_desc
+ notification_text = xj_ritual_merge_interaction_notice
+ send_name = xj_ritual_merge_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_merge_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_traveller years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  add_character_modifier = { modifier = xj_traveller years = 3 }change_variable = { name = xj_tuition add = 1 } } }
+}
+xj_ritual_creek_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_creek_interaction_desc
+ notification_text = xj_ritual_creek_interaction_notice
+ send_name = xj_ritual_creek_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_creek_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes var:xj_power >= 4 xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_power add = -4 }add_character_modifier = { modifier = xj_fault years = 1 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_cloud_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_cloud_interaction_desc
+ notification_text = xj_ritual_cloud_interaction_notice
+ send_name = xj_ritual_cloud_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_cloud_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_stealth years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_verdant_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_verdant_interaction_desc
+ notification_text = xj_ritual_verdant_interaction_notice
+ send_name = xj_ritual_verdant_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_verdant_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { exists = capital_county } }
+ on_accept = { scope:recipient = { xj_init = yes if = { limit = { exists = capital_county } capital_county = { change_county_control = 8 } }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 2 } } }
+}
+xj_ritual_fire_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_fire_interaction_desc
+ notification_text = xj_ritual_fire_interaction_notice
+ send_name = xj_ritual_fire_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_fire_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes var:xj_power >= 2 xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_guarded remove_character_modifier = xj_sword change_variable = { name = xj_power add = -2 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_truefire_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_truefire_interaction_desc
+ notification_text = xj_ritual_truefire_interaction_notice
+ send_name = xj_ritual_truefire_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_truefire_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_drug add = 1 } remove_character_modifier = xj_fault  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_flame_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_flame_interaction_desc
+ notification_text = xj_ritual_flame_interaction_notice
+ send_name = xj_ritual_flame_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_flame_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_clarity years = 3 } remove_character_modifier = xj_fault remove_character_modifier = xj_shamed  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_qi add = 2 } } }
+}
+xj_ritual_mystic_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_mystic_interaction_desc
+ notification_text = xj_ritual_mystic_interaction_notice
+ send_name = xj_ritual_mystic_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_mystic_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { OR = { has_character_modifier = xj_stealth has_character_modifier = xj_silence } } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_stealth remove_character_modifier = xj_silence  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_power add = 4 }change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_flash_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_flash_interaction_desc
+ notification_text = xj_ritual_flash_interaction_notice
+ send_name = xj_ritual_flash_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_flash_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_nursery years = 4 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_rice add = 2 }change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_thunder_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_thunder_interaction_desc
+ notification_text = xj_ritual_thunder_interaction_notice
+ send_name = xj_ritual_thunder_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_thunder_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes var:xj_power >= 4 xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_power add = -4 }add_character_modifier = { modifier = xj_fault years = 1 } add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_witch_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_witch_interaction_desc
+ notification_text = xj_ritual_witch_interaction_notice
+ send_name = xj_ritual_witch_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_witch_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_stealth years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_shadow_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_shadow_interaction_desc
+ notification_text = xj_ritual_shadow_interaction_notice
+ send_name = xj_ritual_shadow_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_shadow_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 1 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes xj_rank < 6 } }
+ on_accept = { scope:recipient = { xj_init = yes xj_refresh = yes  } scope:actor = { change_variable = { name = xj_power add = -1 }add_character_flag = { flag = xj_visit years = 1 }  set_variable = { name = xj_examined value = scope:recipient } trigger_event = { id = xjlake.0107 } } }
+}
+xj_ritual_jade_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_jade_interaction_desc
+ notification_text = xj_ritual_jade_interaction_notice
+ send_name = xj_ritual_jade_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_jade_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_guarded years = 3 }add_character_modifier = { modifier = xj_ward years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_paradox_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_paradox_interaction_desc
+ notification_text = xj_ritual_paradox_interaction_notice
+ send_name = xj_ritual_paradox_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_paradox_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_fault years = 2 } add_stress = 12 add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_sky_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_sky_interaction_desc
+ notification_text = xj_ritual_sky_interaction_notice
+ send_name = xj_ritual_sky_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_sky_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_foretell years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_clue add = 1 } } }
+}
+xj_ritual_rainbow_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_rainbow_interaction_desc
+ notification_text = xj_ritual_rainbow_interaction_notice
+ send_name = xj_ritual_rainbow_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_rainbow_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_traveller years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  add_character_modifier = { modifier = xj_traveller years = 3 }change_variable = { name = xj_tuition add = 1 } } }
+}
+xj_ritual_vault_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_vault_interaction_desc
+ notification_text = xj_ritual_vault_interaction_notice
+ send_name = xj_ritual_vault_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_vault_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_ward years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_leaf add = 1 } } }
+}
+xj_ritual_collect_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_collect_interaction_desc
+ notification_text = xj_ritual_collect_interaction_notice
+ send_name = xj_ritual_collect_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_collect_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_witness add = 1 } add_prestige = 10  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_freegold_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_freegold_interaction_desc
+ notification_text = xj_ritual_freegold_interaction_notice
+ send_name = xj_ritual_freegold_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_freegold_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_traveller years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  add_character_modifier = { modifier = xj_traveller years = 3 }change_variable = { name = xj_tuition add = 1 } } }
+}
+xj_ritual_keep_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_keep_interaction_desc
+ notification_text = xj_ritual_keep_interaction_notice
+ send_name = xj_ritual_keep_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_keep_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_repose years = 4 } remove_character_modifier = xj_burn  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_reform_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_reform_interaction_desc
+ notification_text = xj_ritual_reform_interaction_notice
+ send_name = xj_ritual_reform_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_reform_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { has_character_modifier = xj_ward xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_ward add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_repel years = 1 }  change_variable = { name = xj_clue add = 1 } } }
+}
+xj_ritual_hidden_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_hidden_interaction_desc
+ notification_text = xj_ritual_hidden_interaction_notice
+ send_name = xj_ritual_hidden_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_hidden_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_repose years = 4 } remove_character_modifier = xj_burn  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_twin_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_twin_interaction_desc
+ notification_text = xj_ritual_twin_interaction_notice
+ send_name = xj_ritual_twin_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_twin_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_drug add = 1 } remove_character_modifier = xj_fault  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_embers_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_embers_interaction_desc
+ notification_text = xj_ritual_embers_interaction_notice
+ send_name = xj_ritual_embers_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_embers_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_clarity years = 3 } remove_character_modifier = xj_fault remove_character_modifier = xj_shamed  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_qi add = 2 } } }
+}
+xj_ritual_return_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_return_interaction_desc
+ notification_text = xj_ritual_return_interaction_notice
+ send_name = xj_ritual_return_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_return_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_traveller years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  add_character_modifier = { modifier = xj_traveller years = 3 }change_variable = { name = xj_tuition add = 1 } } }
+}
+xj_ritual_soil_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_soil_interaction_desc
+ notification_text = xj_ritual_soil_interaction_notice
+ send_name = xj_ritual_soil_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_soil_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { exists = capital_county } }
+ on_accept = { scope:recipient = { xj_init = yes if = { limit = { exists = capital_county } capital_county = { change_county_control = 8 } }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 2 } } }
+}
+xj_ritual_clear_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_clear_interaction_desc
+ notification_text = xj_ritual_clear_interaction_notice
+ send_name = xj_ritual_clear_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_clear_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { OR = { has_character_modifier = xj_stealth has_character_modifier = xj_silence } } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_stealth remove_character_modifier = xj_silence  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_power add = 4 }change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_real_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_real_interaction_desc
+ notification_text = xj_ritual_real_interaction_notice
+ send_name = xj_ritual_real_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_real_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_guarded years = 3 }add_character_modifier = { modifier = xj_ward years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_dawn_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_dawn_interaction_desc
+ notification_text = xj_ritual_dawn_interaction_notice
+ send_name = xj_ritual_dawn_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_dawn_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_stealth years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_witness add = 1 } } }
+}
+xj_ritual_omen_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_omen_interaction_desc
+ notification_text = xj_ritual_omen_interaction_notice
+ send_name = xj_ritual_omen_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_omen_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_foretell years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_clue add = 1 } } }
+}
+xj_ritual_flower_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_flower_interaction_desc
+ notification_text = xj_ritual_flower_interaction_notice
+ send_name = xj_ritual_flower_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_flower_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { exists = capital_county } }
+ on_accept = { scope:recipient = { xj_init = yes if = { limit = { exists = capital_county } capital_county = { change_county_control = 8 } }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 2 } } }
+}
+xj_ritual_deep_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_deep_interaction_desc
+ notification_text = xj_ritual_deep_interaction_notice
+ send_name = xj_ritual_deep_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_deep_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes } }
+ on_accept = { scope:recipient = { xj_init = yes remove_character_modifier = xj_silence add_stress = -15  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_lower_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_lower_interaction_desc
+ notification_text = xj_ritual_lower_interaction_notice
+ send_name = xj_ritual_lower_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_lower_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 1 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = { xj_practices = yes xj_rank < 6 } }
+ on_accept = { scope:recipient = { xj_init = yes xj_refresh = yes  } scope:actor = { change_variable = { name = xj_power add = -1 }add_character_flag = { flag = xj_visit years = 1 }  set_variable = { name = xj_examined value = scope:recipient } trigger_event = { id = xjlake.0107 } } }
+}
+xj_ritual_wrath_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ desc = xj_ritual_wrath_interaction_desc
+ notification_text = xj_ritual_wrath_interaction_notice
+ send_name = xj_ritual_wrath_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_wrath_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_repel } } scope:recipient = { xj_practices = yes xj_rank <= scope:actor.xj_rank NOT = { has_character_flag = xj_refuge } NOT = { has_character_modifier = xj_ward } } scope:actor = { custom_tooltip = { text = xj_in_dust_tt xj_in_dust = yes } } scope:recipient = { xj_in_dust = yes } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_fault years = 2 } add_stress = 12 add_character_flag = { flag = xj_refuge years = 2 }  add_opinion = { target = scope:actor modifier = xj_assailed_opinion } } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_repel years = 1 }   } }
+}
+xj_ritual_exile_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_exile_interaction_desc
+ notification_text = xj_ritual_exile_interaction_notice
+ send_name = xj_ritual_exile_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_exile_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 2 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_clarity years = 3 } remove_character_modifier = xj_fault remove_character_modifier = xj_shamed  } scope:actor = { change_variable = { name = xj_power add = -2 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_qi add = 2 } } }
+}
+xj_ritual_warden_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_warden_interaction_desc
+ notification_text = xj_ritual_warden_interaction_notice
+ send_name = xj_ritual_warden_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_warden_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_guarded years = 3 }add_character_modifier = { modifier = xj_ward years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ritual_vitalfire_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_vitalfire_interaction_desc
+ notification_text = xj_ritual_vitalfire_interaction_notice
+ send_name = xj_ritual_vitalfire_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_vitalfire_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 3 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_drug add = 1 } remove_character_modifier = xj_fault  } scope:actor = { change_variable = { name = xj_power add = -3 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_drug add = 1 } } }
+}
+xj_ritual_river_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ritual_river_interaction_desc
+ notification_text = xj_ritual_river_interaction_notice
+ send_name = xj_ritual_river_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 1 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_rank >= 2 has_perk = xj_river_chapter_2_perk } scope:recipient = { is_landed = yes }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_power >= 4 NOR = { has_character_modifier = xj_silence has_character_flag = xj_visit } } scope:recipient = {  } }
+ on_accept = { scope:recipient = { xj_init = yes add_character_modifier = { modifier = xj_guarded years = 3 }add_character_modifier = { modifier = xj_ward years = 3 }  } scope:actor = { change_variable = { name = xj_power add = -4 }add_character_flag = { flag = xj_visit years = 1 }  change_variable = { name = xj_merits add = 1 } } }
+}
+xj_ask_seal_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_ask_seal_interaction_desc
+ notification_text = xj_ask_seal_interaction_notice
+ send_name = xj_ask_seal_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ cooldown = { years = 4 }
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes }
+  scope:recipient = { is_alive = yes }
+  scope:actor = { xj_is_lineage = yes } scope:recipient = { is_landed = yes age >= 16 }
+ }
+ is_valid = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { var:xj_rice >= 6 } custom_tooltip = { text = xj_parents_tt OR = { scope:actor.religion = scope:recipient.religion AND = { scope:actor = { xj_is_solar_house = yes } scope:recipient = { xj_is_solar_house = yes } } } } scope:recipient = { opinion = { target = scope:actor value >= 0 } } }
+ on_accept = { scope:recipient = { xj_init = yes change_variable = { name = xj_rice add = 6 } } scope:actor = { change_variable = { name = xj_rice add = -6 }change_variable = { name = xj_tuition add = 1 }change_variable = { name = xj_witness add = 1 } } }
+}

@@ -1,0 +1,54 @@
+﻿xj8_present_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj8_present_interaction_desc
+ send_name = xj8_present_interaction_send
+ auto_accept = yes use_diplomatic_range = yes
+ cooldown = { years = 3 }
+ is_shown = {
+  xj_direct_contact = yes scope:actor != scope:recipient
+  scope:actor = { is_ai = no xj_has_master = yes xj_practices = yes xj_is_monk = no }
+  scope:recipient = { xj8_own_child = { HEAD = scope:actor } xj8_ready_pupil = yes xj_has_master = no }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj8_present_tt scope:actor = { xj8_present = { HEAD = scope:actor JUNIOR = scope:recipient } } }
+ }
+ on_accept = {
+  if = { limit = { scope:actor = { xj8_present = { HEAD = scope:actor JUNIOR = scope:recipient } } }
+   scope:actor.var:xj_master = { save_scope_as = xj8_elder }
+   scope:recipient = { xj8_check_chain = { ELDER = scope:xj8_elder } }
+   if = { limit = { local_var:xj8_safe_chain = 1 }
+    scope:actor = { change_variable = { name = xj_rice add = -12 } }
+    scope:xj8_elder = { xj_init = yes change_variable = { name = xj_rice add = 12 } }
+    scope:recipient = { xj8_enrol = { MASTER = scope:xj8_elder } }
+   }
+  }
+ }
+}
+
+xj8_visit_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj8_visit_interaction_desc
+ send_name = xj8_visit_interaction_send
+ auto_accept = yes use_diplomatic_range = yes
+ is_shown = {
+  xj_direct_contact = yes scope:actor != scope:recipient
+  scope:actor = { is_ai = no xj_practices = yes xj_is_monk = no xj_upper_body = no }
+  scope:recipient = { is_alive = yes xj_practices = yes xj_is_monk = no
+   OR = {
+    xj8_schoolmate = { OTHER = scope:actor }
+    AND = { xj_rank >= 2 xj_has_manual = yes scope:actor = { xj8_lacks_copy = { OWNER = scope:recipient } } }
+   }
+  }
+ }
+ is_valid = {
+  custom_tooltip = { text = xj8_meeting_tt scope:actor = { xj8_converse = { HOST = scope:actor GUEST = scope:recipient } } }
+  custom_tooltip = { text = xj8_outside_tt scope:recipient = { OR = { xj8_schoolmate = { OTHER = scope:actor } xj8_willing = { HOST = scope:actor } } } }
+ }
+ on_accept = {
+  scope:recipient = { save_scope_as = xj8_guest }
+  scope:actor = { xj8_talk = yes }
+ }
+}
+

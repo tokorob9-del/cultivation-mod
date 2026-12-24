@@ -1,0 +1,53 @@
+﻿xj_red_interaction = {
+ category = interaction_category_hostile
+ icon = icon_vassal
+ common_interaction = yes
+ interface_priority = 94
+ desc = xj_red_interaction_desc
+ notification_text = xj_red_interaction_notice
+ send_name = xj_red_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ is_shown = {
+		xj_direct_contact = yes
+		 xj_can_challenge = yes }
+ is_valid_showing_failures_only = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		
+  scope:actor = { xj_earthbound = yes NOR = { has_character_flag = xj_duel_rest has_character_flag = xj_sword_rest } }
+  scope:recipient = { xj_earthbound = yes NOT = { has_character_flag = xj_sword_rest } }
+ }
+ on_accept = {
+  scope:recipient = { save_scope_as = xj_enemy }
+  scope:actor = { trigger_event = { id = xjfight.0007 }  }
+ }
+}
+
+xj_fight_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ common_interaction = yes
+ interface_priority = 92
+ desc = xj_fight_interaction_desc
+ notification_text = xj_fight_interaction_notice
+ send_name = xj_fight_interaction_send
+ auto_accept = yes
+ use_diplomatic_range = yes
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no is_landed = yes xj_field_rank > 0 xj_rank < 5 }
+  scope:recipient = { is_ai = yes xj_field_rank > 0 xj_rank < 5 }
+ }
+ is_valid_showing_failures_only = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		
+  scope:actor = { xj_friendly_spar = yes NOT = { has_character_flag = xj_duel_rest } }
+  scope:recipient = { xj_friendly_spar = yes }
+ }
+ on_accept = {
+  scope:recipient = { save_scope_as = xj_enemy }
+  scope:actor = { xj_duel_init = yes trigger_event = { id = xjfight.0001 }  }
+ }
+}

@@ -1,0 +1,134 @@
+﻿xj_read_interaction = {
+ category = interaction_category_friendly
+ interface_priority = 90
+ common_interaction = yes
+ icon = scroll_scales
+ desc = xj_read_interaction_desc
+ notification_text = xj_read_notice
+ send_name = xj_read_send
+ auto_accept = yes
+ needs_confirmation = { always = no }
+ use_diplomatic_range = no
+ is_shown = {
+  scope:actor = { is_ai = no }
+  scope:recipient = { has_trait = xj_qingshi is_alive = yes }
+ }
+ on_accept = {
+  if = { limit = { scope:recipient ?= character:xj_3 } scope:actor = { trigger_event = { id = xjbook.0003 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_6 } scope:actor = { trigger_event = { id = xjbook.0006 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_2 } scope:actor = { trigger_event = { id = xjbook.0002 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1 } scope:actor = { trigger_event = { id = xjbook.0001 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_5 } scope:actor = { trigger_event = { id = xjbook.0005 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_7 } scope:actor = { trigger_event = { id = xjbook.0007 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_8 } scope:actor = { trigger_event = { id = xjbook.0008 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_4 } scope:actor = { trigger_event = { id = xjbook.0004 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_wan } scope:actor = { trigger_event = { id = xjj.0001 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_rou } scope:actor = { trigger_event = { id = xjj.0002 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_fu } scope:actor = { trigger_event = { id = xjj.0003 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_qiu } scope:actor = { trigger_event = { id = xjj.0004 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_ye } scope:actor = { trigger_event = { id = xjj.0005 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_xie } scope:actor = { trigger_event = { id = xjj.0006 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_er } scope:actor = { trigger_event = { id = xjj.0007 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_dong } scope:actor = { trigger_event = { id = xjj.0008 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_feng } scope:actor = { trigger_event = { id = xjj.0009 } } }
+  else_if = { limit = { scope:recipient ?= character:xjj_tian } scope:actor = { trigger_event = { id = xjj.0010 } } }
+  else_if = { limit = { scope:recipient = { has_character_flag = xjj_ling } } scope:actor = { trigger_event = { id = xjj.0011 } } }
+  else_if = { limit = { scope:recipient = { has_character_flag = xjj_lu } } scope:actor = { trigger_event = { id = xjj.0012 } } }
+  else_if = { limit = { scope:recipient = { has_character_flag = xjj_yu } } scope:actor = { trigger_event = { id = xjj.0013 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_101 } scope:actor = { trigger_event = { id = xjbook.0101 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_102 } scope:actor = { trigger_event = { id = xjbook.0102 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_103 } scope:actor = { trigger_event = { id = xjbook.0103 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_201 } scope:actor = { trigger_event = { id = xjbook.0201 } } }
+  else_if = { limit = { scope:recipient ?= character:xja_jingming } scope:actor = { trigger_event = { id = xja.0101 } } }
+  else_if = { limit = { scope:recipient ?= character:xja_zheyan } scope:actor = { trigger_event = { id = xja.0102 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_211 } scope:actor = { trigger_event = { id = xjbook.0211 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_511 } scope:actor = { trigger_event = { id = xjbook.0511 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_901 } scope:actor = { trigger_event = { id = xjbook.0901 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_902 } scope:actor = { trigger_event = { id = xjbook.0902 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_401 } scope:actor = { trigger_event = { id = xjbook.0401 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1057 } scope:actor = { trigger_event = { id = xjbook.1057 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1058 } scope:actor = { trigger_event = { id = xjbook.1058 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1061 } scope:actor = { trigger_event = { id = xjbook.1061 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1056 } scope:actor = { trigger_event = { id = xjbook.1056 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1059 } scope:actor = { trigger_event = { id = xjbook.1059 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_411 } scope:actor = { trigger_event = { id = xjbook.0411 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_413 } scope:actor = { trigger_event = { id = xjbook.0413 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_412 } scope:actor = { trigger_event = { id = xjbook.0412 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1053 } scope:actor = { trigger_event = { id = xjbook.1053 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_501 } scope:actor = { trigger_event = { id = xjbook.0501 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_502 } scope:actor = { trigger_event = { id = xjbook.0502 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_601 } scope:actor = { trigger_event = { id = xjbook.0601 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_611 } scope:actor = { trigger_event = { id = xjbook.0611 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_612 } scope:actor = { trigger_event = { id = xjbook.0612 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_613 } scope:actor = { trigger_event = { id = xjbook.0613 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_801 } scope:actor = { trigger_event = { id = xjbook.0801 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1019 } scope:actor = { trigger_event = { id = xjbook.1019 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1043 } scope:actor = { trigger_event = { id = xjbook.1043 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1044 } scope:actor = { trigger_event = { id = xjbook.1044 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1045 } scope:actor = { trigger_event = { id = xjbook.1045 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1049 } scope:actor = { trigger_event = { id = xjbook.1049 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1064 } scope:actor = { trigger_event = { id = xjbook.1064 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1065 } scope:actor = { trigger_event = { id = xjbook.1065 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1068 } scope:actor = { trigger_event = { id = xjbook.1068 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1069 } scope:actor = { trigger_event = { id = xjbook.1069 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1072 } scope:actor = { trigger_event = { id = xjbook.1072 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1073 } scope:actor = { trigger_event = { id = xjbook.1073 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1076 } scope:actor = { trigger_event = { id = xjbook.1076 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1077 } scope:actor = { trigger_event = { id = xjbook.1077 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1100 } scope:actor = { trigger_event = { id = xjbook.1100 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1002 } scope:actor = { trigger_event = { id = xjbook.1002 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1005 } scope:actor = { trigger_event = { id = xjbook.1005 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1307 } scope:actor = { trigger_event = { id = xjbook.1307 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1007 } scope:actor = { trigger_event = { id = xjbook.1007 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1088 } scope:actor = { trigger_event = { id = xjbook.1088 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1501 } scope:actor = { trigger_event = { id = xjbook.1501 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1201 } scope:actor = { trigger_event = { id = xjbook.1201 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1205 } scope:actor = { trigger_event = { id = xjbook.1205 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1202 } scope:actor = { trigger_event = { id = xjbook.1202 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1203 } scope:actor = { trigger_event = { id = xjbook.1203 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1204 } scope:actor = { trigger_event = { id = xjbook.1204 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1097 } scope:actor = { trigger_event = { id = xjbook.1097 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1507 } scope:actor = { trigger_event = { id = xjbook.1507 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1504 } scope:actor = { trigger_event = { id = xjbook.1504 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1108 } scope:actor = { trigger_event = { id = xjbook.1108 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1103 } scope:actor = { trigger_event = { id = xjbook.1103 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1104 } scope:actor = { trigger_event = { id = xjbook.1104 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1502 } scope:actor = { trigger_event = { id = xjbook.1502 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1503 } scope:actor = { trigger_event = { id = xjbook.1503 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1112 } scope:actor = { trigger_event = { id = xjbook.1112 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1510 } scope:actor = { trigger_event = { id = xjbook.1510 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1511 } scope:actor = { trigger_event = { id = xjbook.1511 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1512 } scope:actor = { trigger_event = { id = xjbook.1512 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1701 } scope:actor = { trigger_event = { id = xjbook.1701 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1704 } scope:actor = { trigger_event = { id = xjbook.1704 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1855 } scope:actor = { trigger_event = { id = xjbook.1855 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1856 } scope:actor = { trigger_event = { id = xjbook.1856 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1857 } scope:actor = { trigger_event = { id = xjbook.1857 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1803 } scope:actor = { trigger_event = { id = xjbook.1803 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1809 } scope:actor = { trigger_event = { id = xjbook.1809 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1811 } scope:actor = { trigger_event = { id = xjbook.1811 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1816 } scope:actor = { trigger_event = { id = xjbook.1816 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1832 } scope:actor = { trigger_event = { id = xjbook.1832 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1847 } scope:actor = { trigger_event = { id = xjbook.1847 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1848 } scope:actor = { trigger_event = { id = xjbook.1848 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1851 } scope:actor = { trigger_event = { id = xjbook.1851 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1852 } scope:actor = { trigger_event = { id = xjbook.1852 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1853 } scope:actor = { trigger_event = { id = xjbook.1853 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1854 } scope:actor = { trigger_event = { id = xjbook.1854 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1601 } scope:actor = { trigger_event = { id = xjcaves.1601 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1602 } scope:actor = { trigger_event = { id = xjcaves.1602 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1603 } scope:actor = { trigger_event = { id = xjcaves.1603 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1604 } scope:actor = { trigger_event = { id = xjcaves.1604 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1605 } scope:actor = { trigger_event = { id = xjcaves.1605 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1606 } scope:actor = { trigger_event = { id = xjcaves.1606 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1607 } scope:actor = { trigger_event = { id = xjcaves.1607 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1608 } scope:actor = { trigger_event = { id = xjcaves.1608 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1609 } scope:actor = { trigger_event = { id = xjcaves.1609 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1610 } scope:actor = { trigger_event = { id = xjcaves.1610 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1611 } scope:actor = { trigger_event = { id = xjcaves.1611 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1612 } scope:actor = { trigger_event = { id = xjcaves.1612 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1613 } scope:actor = { trigger_event = { id = xjcaves.1613 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1614 } scope:actor = { trigger_event = { id = xjcaves.1614 } } }
+  else_if = { limit = { scope:recipient ?= character:xj_1615 } scope:actor = { trigger_event = { id = xjcaves.1615 } } }
+ }
+}

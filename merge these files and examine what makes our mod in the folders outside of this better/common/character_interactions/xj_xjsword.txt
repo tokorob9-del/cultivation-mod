@@ -1,0 +1,20 @@
+﻿xj_blade_lend_interaction = {
+ category = interaction_category_friendly
+ icon = scroll_scales
+ desc = xj_blade_lend_interaction_desc
+ auto_accept = yes
+ is_shown = {
+		xj_direct_contact = yes
+		
+  scope:actor = { is_ai = no xj_sword_shelf = yes }
+  scope:recipient = { xj_sword_candidate = yes OR = { house = scope:actor.house liege = scope:actor var:xj_master ?= scope:actor } }
+  NOT = { scope:actor = scope:recipient }
+ }
+ is_valid_showing_failures_only = {
+		custom_tooltip = { text = xj_distant_palace xj_direct_contact = yes }
+		 scope:actor = { gold >= 6 } scope:recipient = { NOT = { has_character_flag = xj_read_repose } } }
+ on_accept = {
+  scope:actor = { remove_short_term_gold = 6 }
+  scope:recipient = { xj_make_jian_common = yes  xj_read_blades = yes }
+ }
+}

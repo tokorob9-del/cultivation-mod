@@ -1,0 +1,23 @@
+﻿xjgd_take_interaction = {
+ category = interaction_category_hostile icon = scroll_scales
+ desc = xjgd_take_interaction_desc notification_text = xjgd_take_interaction_notice send_name = xjgd_take_interaction_send
+ auto_accept = yes use_diplomatic_range = yes
+ is_shown = {
+  scope:actor != scope:recipient
+  scope:actor = { is_ai = no xjfs_leads = yes xjfs_seven = yes }
+  scope:recipient = { is_alive = yes xjgd_public = yes }
+ }
+ is_valid = {
+  custom_tooltip = { text = xjgd_need
+   scope:actor = { xjgd_watching = yes NOT = { is_at_war_with = scope:recipient } }
+   scope:recipient = { xjgd_open_door = yes }
+  }
+ }
+ on_accept = {
+  custom_tooltip = xjgd_cost
+  hidden_effect = {
+   scope:actor = { save_scope_as = xjgd_taker }
+   scope:recipient = { xjgd_challenge = yes }
+  }
+ }
+}
