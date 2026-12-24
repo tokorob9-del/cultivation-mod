@@ -1,0 +1,24 @@
+# Artifact scope. Property remains attached to its recorded county and sect faith.
+jg_vault_home_valid = {
+ exists = var:jg_vault_home exists = var:jg_vault_faith
+ save_temporary_scope_as = jgsm_checked_vault_artifact
+ var:jg_vault_home = {
+  OR = {
+   AND = { exists = var:jgsm_charter_head var:jgsm_charter_head = {
+    jgsm_valid_head = yes jg18_available = yes faith = scope:jgsm_checked_vault_artifact.var:jg_vault_faith
+    var:jg18_headquarters = scope:jgsm_checked_vault_artifact.var:jg_vault_home
+   } }
+   AND = { NOT = { exists = var:jgsm_charter_head } exists = holder holder = {
+    jgsm_valid_head = yes jg18_available = yes faith = scope:jgsm_checked_vault_artifact.var:jg_vault_faith
+    var:jg18_headquarters = scope:jgsm_checked_vault_artifact.var:jg_vault_home
+   } }
+  }
+ }
+}
+jg_vault_can_donate = {
+ artifact_owner = scope:actor is_equipped = no
+ NOT = { has_variable = jg_vault_home }
+ NOT = { has_variable = jg_egg_record } NOT = { has_variable = jg_beast_young_record }
+ NOT = { has_variable = is_breakthrough_item }
+ artifact_can_be_gift_to_trigger = { RECIPIENT = scope:recipient }
+}

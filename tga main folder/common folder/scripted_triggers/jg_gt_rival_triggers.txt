@@ -1,0 +1,4 @@
+jg_gt_interference_valid = {
+ jg_gt_tribulation_ready = yes exists = var:jg_gt_intruder
+ var:jg_gt_intruder = { jg18_available = yes is_adult = yes is_cultivator = yes has_relation_rival = root in_diplomatic_range = root NOT = { this = root.var:jg_gt_guardian } }
+}

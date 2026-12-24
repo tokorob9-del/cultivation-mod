@@ -1,0 +1,11 @@
+﻿jg_gathering_valid_attendee = {
+ jg18_available = yes is_adult = yes is_cultivator = yes has_trait = sect_leader
+ has_character_flag = jg_gathering_attending has_character_flag = jg_gathering_reserved
+ exists = var:jg_gathering_host var:jg_gathering_host = scope:jg_gathering_host
+ faith = scope:jg_gathering_host.faith
+}
+jg_gathering_valid_invitation = {
+ jg18_available = yes is_adult = yes is_cultivator = yes has_trait = sect_leader
+ has_character_flag = jg_gathering_reserved exists = var:jg_gathering_host
+ var:jg_gathering_host = { jg18_available = yes is_adult = yes jg18_leader_candidate = yes jg18_confederation_leader = yes faith = prev.faith has_character_flag = jg_gathering_pending }
+}

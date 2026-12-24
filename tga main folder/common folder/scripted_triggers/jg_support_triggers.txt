@@ -1,0 +1,1 @@
+jg_support_stock_ready = { jg18_available = yes has_trait = sect_leader jg18_member = yes exists = var:jg18_headquarters var:jg18_headquarters = { holder = root has_variable = jg_shared_medicine var:jg_shared_medicine >= 2 } }

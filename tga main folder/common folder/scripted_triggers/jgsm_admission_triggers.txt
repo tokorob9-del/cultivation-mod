@@ -1,0 +1,20 @@
+
+jgsm_applicant_eligible = {
+ age >= 6 jg18_available = yes NOT = { has_trait = sect_leader }
+ NOT = { jg18_valid_patron = yes } NOT = { has_character_flag = jg18_voluntary_wanderer }
+ NOT = { has_character_flag = jgsm_offer_pending } NOT = { has_variable = jgsm_offer_house } NOT = { has_character_flag = jgsm_admission_recent }
+ OR = { NOT = { jg18_member = yes } faith = scope:jgsm_recruit_head.faith }
+ OR = {
+  scope:jgsm_recruit_house = { var:jgsm_admission = 1 }
+  AND = { scope:jgsm_recruit_house = { var:jgsm_admission = 2 } OR = { has_trait = normal_meridians has_trait = good_meridians has_trait = excellent_meridians has_trait = heavenly_meridians } }
+  AND = { scope:jgsm_recruit_house = { var:jgsm_admission = 3 } OR = { has_trait = good_meridians has_trait = excellent_meridians has_trait = heavenly_meridians } }
+ }
+}
+jgsm_offer_valid = {
+ jg18_available = yes age >= 6 has_character_flag = jgsm_offer_pending
+ exists = var:jgsm_offer_head exists = var:jgsm_offer_house
+ NOT = { jg18_valid_patron = yes } NOT = { has_trait = sect_leader }
+ var:jgsm_offer_head = { jgsm_valid_head = yes var:jg18_headquarters = prev.var:jgsm_offer_house }
+ OR = { NOT = { jg18_member = yes } faith = var:jgsm_offer_head.faith }
+ var:jgsm_offer_house = { var:jgsm_enrolled < var:jgsm_capacity }
+}

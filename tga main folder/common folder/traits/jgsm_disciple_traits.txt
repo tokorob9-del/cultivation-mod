@@ -1,0 +1,4 @@
+jgsm_disciple_servant = { category = fame icon = "jgsm_disciple_servant.dds" learning = 0 random_creation = 0 birth = 0 shown_in_ruler_designer = no opposites = { jgsm_disciple_outer jgsm_disciple_inner jgsm_disciple_true } }
+jgsm_disciple_outer = { category = fame icon = "jgsm_disciple_outer.dds" learning = 0 random_creation = 0 birth = 0 shown_in_ruler_designer = no opposites = { jgsm_disciple_servant jgsm_disciple_inner jgsm_disciple_true } }
+jgsm_disciple_inner = { category = fame icon = "jgsm_disciple_inner.dds" learning = 1 random_creation = 0 birth = 0 shown_in_ruler_designer = no opposites = { jgsm_disciple_servant jgsm_disciple_outer jgsm_disciple_true } }
+jgsm_disciple_true = { category = fame icon = "jgsm_disciple_true.dds" learning = 2 random_creation = 0 birth = 0 shown_in_ruler_designer = no opposites = { jgsm_disciple_servant jgsm_disciple_outer jgsm_disciple_inner } }

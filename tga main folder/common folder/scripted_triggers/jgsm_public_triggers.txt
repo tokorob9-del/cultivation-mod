@@ -1,0 +1,25 @@
+jgsm_public_host_ready = {
+ jgsm_manager = yes is_landed = yes
+ var:jg18_patron.var:jg18_headquarters = { var:jgsm_treasury >= 65 NOT = { has_variable = jgsm_public_active } NOT = { has_variable = jgsm_assembly_recent } }
+}
+# ACTIVITY scope; the head, exact charter and actual host must remain consistent.
+jgsm_public_session_valid = {
+ NOT = { has_variable = jgsm_public_closed } has_variable = jgsm_public_paid
+ exists = var:jgsm_public_host exists = var:jgsm_public_house exists = var:jgsm_public_head
+ var:jgsm_public_host = { jgsm_manager = yes var:jg18_patron = prev.var:jgsm_public_head var:jg18_patron.var:jg18_headquarters = prev.var:jgsm_public_house }
+}
+# HOST scope: activity-owned record, not a previous review window, is authoritative.
+jgsm_public_host_session = {
+ exists = var:jgsm_public_activity
+ var:jgsm_public_activity = { jgsm_public_session_valid = yes var:jgsm_public_host = prev }
+}
+
+# Adapted from zwd_sr_at_admission_activity_trigger: invitation alone is never presence.
+jgsm_public_arrived = {
+ exists = $ACTIVITY$ exists = $ACTIVITY$.activity_location
+ is_alive = yes age >= 6 is_imprisoned = no is_incapable = no
+ is_participant_in_activity = $ACTIVITY$
+ OR = { has_activity_state = passive has_activity_state = active }
+ is_at_location = $ACTIVITY$.activity_location
+ OR = { is_travelling = no AND = { exists = current_travel_plan.travel_plan_activity current_travel_plan.travel_plan_activity = $ACTIVITY$ } }
+}

@@ -1,0 +1,4 @@
+jgsm_public_review_current = {
+ jgsm_public_host_session = yes exists = var:jgsm_public_current
+ var:jgsm_public_current = { jgsm_public_arrived = { ACTIVITY = prev.var:jgsm_public_activity } NOT = { var:jgsm_public_seen ?= prev.var:jgsm_public_activity } }
+}

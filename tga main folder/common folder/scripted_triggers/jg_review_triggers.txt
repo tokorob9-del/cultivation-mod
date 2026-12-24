@@ -1,0 +1,15 @@
+﻿jg_review_valid_case = {
+ jg18_available = yes is_adult = yes has_trait = sect_leader jg18_member = yes
+ exists = var:jg_review_reporter exists = var:jg_review_member
+ var:jg_review_reporter = { jg18_available = yes is_adult = yes OR = { has_trait = sect_elder has_trait = sect_inner_hall_elder has_trait = sect_outer_hall_elder has_trait = sect_enforcement_elder } jg18_valid_patron = yes var:jg18_patron = prev faith = prev.faith }
+ var:jg_review_member = { jg18_available = yes is_adult = yes jg18_valid_patron = yes var:jg18_patron = prev faith = prev.faith has_variable = jg18_standing var:jg18_standing <= -5 NOT = { has_trait = sect_leader } }
+}
+jg_review_valid_order = {
+ jg18_available = yes is_adult = yes jg18_valid_patron = yes
+ exists = var:jg_review_order_head var:jg18_patron = var:jg_review_order_head
+}
+jg_review_valid_supervision = {
+ jg_review_valid_order = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians }
+ exists = var:jg_review_supervisor
+ var:jg_review_supervisor = { jg18_available = yes is_adult = yes is_cultivator = yes OR = { has_trait = sect_elder has_trait = sect_inner_hall_elder has_trait = sect_outer_hall_elder has_trait = sect_enforcement_elder } jg18_valid_patron = yes var:jg18_patron = prev.var:jg18_patron faith = prev.faith }
+}

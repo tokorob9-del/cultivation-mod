@@ -1,0 +1,194 @@
+﻿jgasc_yang_constitution = {
+ shown_in_ruler_designer = no
+ genetic = no
+ birth = 0
+ random_creation = 0
+
+	ruler_designer_cost = 100
+
+
+
+
+	valid_sex = male
+	opposites = { jgasc_yin_constitution }
+
+	fertility = 0.3
+	years_of_fertility = 15
+
+	health = 0.25
+	prowess = 2
+
+	stress_gain_mult = 0.1
+	intrigue = -2
+
+	good = yes
+}
+
+jgasc_yin_constitution = {
+ shown_in_ruler_designer = no
+ genetic = no
+ birth = 0
+ random_creation = 0
+
+	ruler_designer_cost = 100
+
+
+
+
+	valid_sex = female
+	opposites = { jgasc_yang_constitution }
+
+	fertility = 0.5
+	years_of_fertility = 25
+
+	health = -0.2
+	prowess = -2
+	intrigue = 3
+
+	stress_loss_mult = 0.1
+	attraction_opinion = 5
+
+	good = yes
+}
+
+jgasc_poison_constitution = {
+ shown_in_ruler_designer = no
+ genetic = no
+ birth = 0
+ random_creation = 0
+
+	ruler_designer_cost = 100
+
+
+
+
+	opposites = { jgasc_lightning_constitution }
+
+	health = -0.25
+	prowess = 1
+	intrigue = 3
+
+	dread_baseline_add = 20
+	monthly_prestige = -0.1
+	monthly_piety = -0.1
+	general_opinion = -10
+
+	good = yes
+}
+
+jgasc_lightning_constitution = {
+	ruler_designer_cost = 100
+	genetic = yes
+	birth = 0.05
+	random_creation = 0.1
+
+	opposites = { poison_bloodline_1 poison_bloodline_2 poison_bloodline_3 }
+
+	fertility = 0.1
+	years_of_fertility = 10
+
+	prowess = 2
+	martial = 1
+
+	movement_speed = 0.15
+	character_travel_speed = 10
+
+	diplomacy = -1
+	stress_gain_mult = 0.15
+
+	good = yes
+}
+
+jgasc_dragon_bloodline = {
+ shown_in_ruler_designer = no
+ genetic = no
+ birth = 0
+ random_creation = 0
+
+	ruler_designer_cost = 50
+
+	group = dragon_blood_trait_group
+	level = 1
+
+
+
+	martial = 1
+	prowess = 1
+	health = 0.1
+
+	monthly_prestige = 0.05
+	dread_baseline_add = 3
+	vassal_opinion = -2
+
+	good = yes
+
+	tracks = {
+		dragon_bloodline_purity = {
+			35 = {
+				health = 0.1
+			}
+			65 = {
+				prowess = 1
+				health = 0.1
+				dread_baseline_add = 3
+			}
+			100 = {
+				prowess = 1
+				health = 0.1
+			}
+		}
+	}
+}
+
+jgasc_dragon_body_constitution = {
+ shown_in_ruler_designer = no
+ genetic = no
+ birth = 0
+ random_creation = 0
+
+	ruler_designer_cost = 350
+
+	group = dragon_blood_trait_group
+	level = 2
+
+
+
+	martial = 3
+	prowess = 5
+	health = 1
+
+	monthly_prestige = 0.3
+	dread_baseline_add = 15
+
+	fertility = 0.1
+	years_of_fertility = 25
+	life_expectancy = 50
+	inbreeding_chance = -0.3
+
+	vassal_opinion = -5
+	general_opinion = -3
+
+	good = yes
+}
+
+jgasc_phoenix_blood_constitution = {
+ shown_in_ruler_designer = no
+ genetic = no
+ birth = 0
+ random_creation = 0
+
+	icon = jg_unique_jgasc_phoenix_blood_constitution.dds
+	ruler_designer_cost = 200
+
+
+
+
+	health = 1.5
+	monthly_piety = 0.3
+	stress_loss_mult = 0.15
+
+	monthly_prestige = -0.1
+	martial = -1
+
+	good = yes
+}

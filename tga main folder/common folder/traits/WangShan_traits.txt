@@ -1,0 +1,228 @@
+﻿# 王灵官——灵官道 特质
+
+
+# ============================================================
+# 灵官诀 — 入门特质
+
+# ============================================================
+# 灵官诀 — 入门特质
+# 通过"持身正大"决议获得，group = WangShan_lingguan
+# ============================================================
+WangShan_lingguan_jue = {
+	category = lifestyle
+	group = WangShan_lingguan
+	level = 1
+	shown_in_ruler_designer = no
+
+	genetic = no
+	birth = 0
+	can_have_children = yes
+	ruler_designer_cost = 0
+
+	diplomacy = 0
+	martial = 0
+	stewardship = 0
+	intrigue = 0
+	learning = 2
+	prowess = 0
+
+	fertility = 0
+	health = 0.2
+
+	life_expectancy = 0
+	stress_gain_mult = 0
+	stress_loss_mult = 0
+
+	faith_conversion_piety_cost_mult = -2
+}
+
+# ============================================================
+# 在世灵官 — 进阶特质（灵官诀升级版）
+# 集齐风火轮+三光金印+降魔金鞭后自动由灵官诀升级
+# 解锁"观视己身"互动；发色变为红色
+# ============================================================
+WangShan_lingguandaoguo = {
+	category = lifestyle
+	group = WangShan_lingguan
+	level = 2
+	shown_in_ruler_designer = no
+
+	no_prowess_loss_from_age = yes
+
+	genetic = no
+	birth = 0
+	can_have_children = yes
+	ruler_designer_cost = 0
+
+	diplomacy = 8
+	martial = 8
+	stewardship = 8
+	intrigue = 8
+	learning = 8
+	prowess = 8
+
+	fertility = 0
+	health = 6
+
+
+	stress_gain_mult = -0.2
+	stress_loss_mult = 0.2
+
+	faith_conversion_piety_cost_mult = -2
+	monthly_piety_gain_mult = 0.15
+}
+
+# ============================================================
+# 在世魔主 — 四度拒绝雷部召令，背弃天道
+# 由"最终抉择"事件的"逆天而行"选项获得
+# 清理所有灵官道特质后，授予此特质
+# 解锁：阴罚/摄魂/血肉重生 三大魔道互动
+# ============================================================
+WangShan_hongchenmosha = {
+	category = lifestyle
+	shown_in_ruler_designer = no
+
+	genetic = no
+	birth = 0
+	can_have_children = yes
+	ruler_designer_cost = 0
+
+	no_prowess_loss_from_age = yes
+
+	diplomacy = 10
+	martial = 10
+	stewardship = 10
+	intrigue = 10
+	learning = 10
+	prowess = 30
+
+	fertility = -0.3
+	health = 6
+
+
+
+	# 逆神者——天道排斥
+	stress_gain_mult = 0.30
+	stress_loss_mult = -0.30
+	monthly_piety = -5
+
+	# 魔威
+	dread_gain_mult = 0.5
+	dread_baseline_add = 50             # 自然恐怖值+25（极其恐怖）
+	knight_effectiveness_mult = 2    	# 骑士战斗力+200%
+}
+
+# ============================================================
+# 风火轮 — 灵官入世技能树 finisher
+# 大幅提高军队速度与旅行速度
+# ============================================================
+WangShan_fenghuolun = {
+	category = lifestyle
+	shown_in_ruler_designer = no
+
+	genetic = no
+	birth = 0
+	can_have_children = yes
+	ruler_designer_cost = 0
+
+	martial = 2
+	prowess = 3
+
+	fertility = 0
+	health = 0.25
+	life_expectancy = 0
+	stress_gain_mult = 0.1
+	stress_loss_mult = 0
+
+	character_travel_speed_mult = 0.75  # 旅行速度+50%
+	movement_speed = 0.5               # 行军速度+40%
+	advantage = 5                      # 优势+10
+}
+
+# ============================================================
+# 三光金印 — 三角印技能树 finisher
+# 解锁互动：获取对方全部秘密
+# ============================================================
+WangShan_sanguangyin = {
+	category = lifestyle
+	shown_in_ruler_designer = no
+
+	genetic = no
+	birth = 0
+	can_have_children = yes
+	ruler_designer_cost = 0
+
+	intrigue = 4
+	learning = 3
+
+	fertility = 0
+	health = 0.5
+
+	scheme_discovery_chance_mult = 0.50             # 计谋发现几率+40%（几乎免疫暗算）
+	enemy_hostile_scheme_success_chance_add = -30   # 敌方敌对计谋成功率-25%
+
+ general_opinion = -5
+
+ stress_gain_mult = 0.1
+}
+
+# ============================================================
+# 降魔金鞭 — 钢鞭技能树 finisher（保持原有）
+# 解锁"金鞭卫道"互动
+# ============================================================
+WangShan_fumobian = {
+	category = lifestyle
+	shown_in_ruler_designer = no
+
+	genetic = no
+	birth = 0
+	can_have_children = yes
+	ruler_designer_cost = 0
+
+	diplomacy = -2
+	martial = 4
+	stewardship = 0
+	intrigue = 0
+	learning = 0
+	prowess = 15
+
+	fertility = 0
+	health = 0
+	life_expectancy = 0
+	stress_gain_mult = 0.1
+	stress_loss_mult = 0
+
+	dread_baseline_add = 25             # 自然恐怖值+25（极其恐怖）
+	knight_effectiveness_mult = 0.50    # 骑士战斗力+30%
+}
+
+# ============================================================
+# 隐世待命 —— 历史角色池隐身特质
+# 永生 + 隐藏面容（通过 portrait_modifier 实现）
+# 配合原版 incapable 实现完全无法互动
+# 事件触发时 remove 此特质即可恢复正常面貌
+# ============================================================
+WangShan_hidden_hero = {
+	category = lifestyle
+
+	shown_in_ruler_designer = no
+	genetic = no
+	birth = 0
+	can_have_children = no
+	ruler_designer_cost = 0
+
+	immortal = yes
+
+	diplomacy = 0
+	martial = 0
+	stewardship = 0
+	intrigue = 0
+	learning = 0
+	prowess = 0
+
+	fertility = -1000
+	health = 0
+	life_expectancy = 0
+	stress_gain_mult = 0
+	stress_loss_mult = 0
+}

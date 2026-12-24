@@ -1,0 +1,10 @@
+# Player teaching elder as root, subject selected by interaction.
+jg_office_lesson_valid = {
+ jg18_available = yes is_adult = yes is_cultivator = yes jg18_member = yes jg18_valid_patron = yes
+ var:jg18_patron = { jg_so_valid_teaching = yes var:jg_so_teaching = root }
+ exists = var:jg_office_student
+ var:jg_office_student = { jg17_can_train = yes age >= 6 jg18_member = yes has_trait = sect_disciple faith = root.faith jg18_valid_patron = yes var:jg18_patron = root.var:jg18_patron NOT = { has_character_flag = jg_less_recent_lesson } }
+}
+jg_office_branch_training_ground = {
+ jgsm_member = yes var:jg18_patron.var:jg18_headquarters = { OR = { has_county_modifier = jg_sv_training capital_barony.title_province = { OR = { has_building = jgsm_grounds_01 has_building = jgsm_grounds_02 has_building = jgsm_grounds_03 } } } }
+}

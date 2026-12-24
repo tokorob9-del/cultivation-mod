@@ -1,0 +1,5 @@
+jgsm_valid_teaching = { exists = var:jg_so_teaching var:jg_so_teaching = { jg18_available = yes is_adult = yes is_cultivator = yes faith = prev.faith exists = var:jg18_patron var:jg18_patron = prev } }
+jgsm_valid_alchemy = { exists = var:jg_so_alchemy var:jg_so_alchemy = { jg18_available = yes is_adult = yes is_cultivator = yes faith = prev.faith exists = var:jg18_patron var:jg18_patron = prev } }
+jgsm_valid_warden = { exists = var:jg_so_warden var:jg_so_warden = { jg18_available = yes is_adult = yes is_cultivator = yes faith = prev.faith exists = var:jg18_patron var:jg18_patron = prev } }
+jgsm_valid_formation = { exists = var:jgsm_formation var:jgsm_formation = { jg18_available = yes is_adult = yes is_cultivator = yes faith = prev.faith exists = var:jg18_patron var:jg18_patron = prev } }
+jgsm_valid_talismans = { exists = var:jgsm_talisman_master var:jgsm_talisman_master = { jg18_available = yes is_adult = yes is_cultivator = yes faith = prev.faith exists = var:jg18_patron var:jg18_patron = prev } }

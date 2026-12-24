@@ -1,0 +1,21 @@
+msre_core_is_loaded_trigger = {
+	has_global_variable = msre_core_is_loaded
+}
+
+msre_esr_is_loaded_trigger = {
+	has_global_variable = esr_is_loaded
+}
+
+msre_has_family_friend_relation_trigger = {
+	has_relation_esr_family_friend = $CHARACTER$
+}
+
+msre_is_close_social_relation_trigger = {
+	OR = {
+		has_relation_friend = $CHARACTER$
+		has_relation_best_friend = $CHARACTER$
+		has_relation_lover = $CHARACTER$
+		has_relation_soulmate = $CHARACTER$
+		has_relation_esr_family_friend = $CHARACTER$
+	}
+}

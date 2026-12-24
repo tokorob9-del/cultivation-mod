@@ -1,0 +1,25 @@
+﻿# Character scope; monetary affordability is handled by the decision's native cost block.
+jg_cleanse_remnant_actor_ready = {
+ is_alive = yes is_adult = yes is_landed = yes
+ is_cultivator = yes has_cultivation_sect_faith = yes
+ jg18_realm_rank >= 4
+ NOT = { has_trait = crippled_meridians }
+ NOT = { has_trait = incapable }
+ NOT = { is_imprisoned = yes }
+ is_at_war = no
+ NOT = { has_character_flag = cleanse_remnant_sects_cooldown }
+}
+# County scope; root is the character invoking the decision.
+jg_cleanse_hostile_remnant_county = {
+ faith = {
+  OR = { religion = religion:cultivation_orthodox religion = religion:cultivation_unorthodox religion = religion:cultivation_demonic religion = religion:cultivation_vagrant }
+ }
+ NOT = { faith = root.faith }
+ NOT = { faith.religion = root.faith.religion }
+ NOR = {
+  AND = { root.faith = { has_doctrine_parameter = orthodox_cultivation } faith = { has_doctrine_parameter = orthodox_cultivation } }
+  AND = { root.faith = { has_doctrine_parameter = unorthodox_cultivation } faith = { has_doctrine_parameter = unorthodox_cultivation } }
+  AND = { root.faith = { has_doctrine_parameter = demonic_cultivation } faith = { has_doctrine_parameter = demonic_cultivation } }
+  AND = { root.faith = { has_doctrine_parameter = vagrant_cultivation } faith = { has_doctrine_parameter = vagrant_cultivation } }
+ }
+}

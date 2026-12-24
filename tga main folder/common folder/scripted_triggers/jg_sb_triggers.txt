@@ -1,0 +1,20 @@
+jg_sb_tamer = { faith = { OR = { has_doctrine = jg_sect_ethos_divine_beast_mountain has_doctrine = jg_sect_ethos_thousand_beast_valley has_doctrine = jg_sect_ethos_primal_beast_sect has_doctrine = jg_sect_ethos_feral_bond_sect } } }
+jg_sb_egg_owned = { exists = var:jg_sb_egg var:jg_sb_egg = { artifact_owner = root } }
+jg_sb_companion_owned = { exists = var:jg_sb_companion var:jg_sb_companion = { artifact_owner = root OR = { NOT = { exists = var:jg_beast_keeper } var:jg_beast_keeper = root } } }
+jg_sb_spirit_beast_affinity = { has_trait = jg_spirit_beast_affinity }
+jg_sb_disciple = { jg18_member = yes has_trait = sect_disciple jg18_available = yes age >= 6 }
+
+# Accept pre-0.56 queued events only when the current tracked artifact is still owned.
+jg_sb_incubation_target_ready = {
+ jg18_available = yes age >= 6 jg_sb_egg_owned = yes NOT = { jg_sb_companion_owned = yes }
+ OR = { NOT = { exists = var:jg_sb_incubating_egg } var:jg_sb_egg = var:jg_sb_incubating_egg }
+}
+jg_sb_care_target_ready = {
+ jg18_available = yes age >= 6 jg_sb_companion_owned = yes
+ OR = { NOT = { exists = var:jg_sb_care_target } var:jg_sb_companion = var:jg_sb_care_target }
+}
+
+jg_sb_lesson_ready = {
+ jg_sb_disciple = yes jg18_valid_master = yes
+ OR = { NOT = { exists = var:jg_sb_lesson_master } var:jg18_master = var:jg_sb_lesson_master }
+}

@@ -1,0 +1,106 @@
+# ============================================
+# МОДИФИКАТОР ВЕСА ПРОРЫВА
+# ============================================
+# Используется внутри random_list для динамического расчёта веса опции
+
+jgasc_breakthrough_success_modifier = {
+    # Бонус от характеристик и построек
+    modifier = {
+        add = jgasc_total_breakthrough_bonus_value
+    }
+    # Бонус от пилюли/травы: прямое добавление силы предмета к весу Успеха
+    modifier = {
+        add = $HERB_BONUS$
+    }
+}
+
+jgasc_breakthrough_success_peak_polishing_modifier = {
+	# Снятый вес смерти переходит в успех
+	modifier = {
+		add = {
+			value = $DEATH_WEIGHT$
+			multiply = var:cultivation_peak_death_reduction_percent
+			divide = 100
+			min = 0
+		}
+	}
+
+	# Снятый вес провала тоже переходит в успех
+	modifier = {
+		add = {
+			value = $FAILURE_WEIGHT$
+			multiply = var:cultivation_peak_failure_reduction_percent
+			divide = 100
+			min = 0
+		}
+	}
+
+	# Озарение/Вундеркинд:
+	# 20% веса провала переходит в успех
+	modifier = {
+		has_character_modifier = jgasc_heavenly_prodigy_modifier
+
+		add = {
+			value = $FAILURE_WEIGHT$
+			multiply = 20
+			divide = 100
+			min = 0
+		}
+	}
+}
+
+# ============================================
+# МОДИФИКАТОР ВЕСА ПОТЕРИ ОПЫТА
+# ============================================
+
+jgasc_breakthrough_failure_modifier = {
+    modifier = {
+        add = $FAILURE_BASE_WEIGHT$  # Передаётся из события
+    }
+}
+
+jgasc_breakthrough_failure_peak_polishing_modifier = {
+	# Вес провала снижается на failure_reduction_percent
+	modifier = {
+		factor = {
+			value = 100
+			subtract = var:cultivation_peak_failure_reduction_percent
+			divide = 100
+			min = 0
+			max = 1
+		}
+	}
+
+	# Озарение/Вундеркинд:
+	# вес провала снижается на 20%
+	modifier = {
+		has_character_modifier = jgasc_heavenly_prodigy_modifier
+		factor = 0.80
+	}
+
+	# Пилюля/Трава:
+	# прямое снижение веса неудачи на силу предмета
+	modifier = {
+		add = {
+			value = $HERB_BONUS$
+			multiply = -1
+		}
+	}
+}
+
+# ============================================
+# МОДИФИКАТОР ВЕСА СМЕРТИ
+# ============================================
+
+jgasc_breakthrough_death_peak_polishing_modifier = {
+	# Вес смерти снижается на death_reduction_percent
+	modifier = {
+		factor = {
+			value = 100
+			subtract = var:cultivation_peak_death_reduction_percent
+			divide = 100
+			min = 0
+			max = 1
+		}
+	}
+}

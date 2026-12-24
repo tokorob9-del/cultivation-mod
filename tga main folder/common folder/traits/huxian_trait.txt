@@ -1,0 +1,90 @@
+﻿huxian_blood = {
+ birth = 0 random_creation = 0.1
+ intrigue = 2 learning = 1 attraction_opinion = 15 same_opinion = 20 monthly_lifestyle_xp_gain_mult = 0.05
+ ruler_designer_cost = 20 genetic = yes good = yes physical = yes
+ genetic_constraint_all = beauty_1 genetic_constraint_men = male_beauty_1 genetic_constraint_women = female_beauty_1
+ name = { first_valid = { triggered_desc = { trigger = { exists = this has_character_flag = jg_fox_possession_origin } desc = jg_fox_vessel_name } desc = jg_fox_lineage_name } }
+ desc = { first_valid = { triggered_desc = { trigger = { exists = this has_character_flag = jg_fox_possession_origin } desc = jg_fox_vessel_desc } desc = jg_fox_lineage_desc } }
+ triggered_opinion = { parameter = jg_fox_sect_strict opinion_modifier = jg_fox_strict_lineage_opinion }
+ triggered_opinion = { parameter = jg_fox_sect_cautious opinion_modifier = jg_fox_cautious_lineage_opinion }
+ triggered_opinion = { parameter = jg_fox_sect_welcoming opinion_modifier = jg_fox_welcoming_lineage_opinion }
+}
+
+
+huxian_cultivation = {
+	minimum_age = 16
+	category = fame
+ learning = 1
+ potential = { has_trait = huxian_blood is_cultivator = yes is_adult = yes }
+
+
+	ruler_designer_cost = 50
+	
+	track = { 20 = { intrigue = 1 learning = 1 } 40 = { intrigue = 1 prowess = 2 } 60 = { learning = 2 health = 0.15 } 80 = { diplomacy = 2 stress_gain_mult = -0.05 } 100 = { prowess = 3 learning = 2 diplomacy = 1 } }
+	icon = {
+		first_valid = {
+			triggered_desc = { # If no character exists
+				trigger = { NOT = { exists = this } }
+				desc = huxian_cultivation_d.dds
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = huxian_cultivation
+						value >= 100
+					}
+				}
+				desc = huxian_cultivation_5.dds
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = huxian_cultivation
+						value >= 80
+					}
+				}
+				desc = huxian_cultivation_4.dds
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = huxian_cultivation
+						value >= 60
+					}
+				}
+				desc = huxian_cultivation_3.dds
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = huxian_cultivation
+						value >= 40
+					}
+				}
+				desc = huxian_cultivation_2.dds
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = huxian_cultivation
+						value >= 20
+					}
+				}
+				desc = huxian_cultivation_1.dds
+			}
+			desc = huxian_cultivation.dds
+		}
+	}
+
+	# Loc
+	name = { first_valid = { triggered_desc = { trigger = { exists = this has_trait_xp = { trait = huxian_cultivation value >= 100 } } desc = jg_fox_mastery_5 } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = huxian_cultivation value >= 80 } } desc = jg_fox_mastery_4 } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = huxian_cultivation value >= 60 } } desc = jg_fox_mastery_3 } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = huxian_cultivation value >= 40 } } desc = jg_fox_mastery_2 } triggered_desc = { trigger = { exists = this has_trait_xp = { trait = huxian_cultivation value >= 20 } } desc = jg_fox_mastery_1 } desc = jg_fox_mastery_0 } }
+
+	# Loc
+	desc = jg_fox_mastery_desc
+
+}

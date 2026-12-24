@@ -1,0 +1,16 @@
+﻿jg_transmission_valid_study = {
+ jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg18_valid_master = yes NOT = { has_character_flag = jg_transmission_known }
+ exists = var:jg_transmission_mentor var:jg18_master = var:jg_transmission_mentor
+ var:jg_transmission_mentor = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } has_character_flag = jg_transmission_known exists = var:jg_transmission_form faith = prev.faith OR = { NOT = { var:jg_transmission_form = 2 } faith = { has_doctrine_parameter = jg_identity_transmission_secret } } OR = { NOT = { has_character_flag = jg_transmission_bound } AND = { exists = var:jg_transmission_school faith = var:jg_transmission_school } } }
+}
+jg_transmission_release_valid = {
+ jg18_available = yes is_adult = yes exists = var:jg_transmission_release_pupil
+ var:jg_transmission_release_pupil = {
+  jg18_available = yes has_character_flag = jg_transmission_bound
+  exists = var:jg_transmission_source exists = var:jg_transmission_school
+  OR = {
+   var:jg_transmission_source = root
+   AND = { var:jg_transmission_source = { is_alive = no } var:jg_transmission_school = { exists = var:jg18_alliance_head var:jg18_alliance_head = root } root = { jg18_leader_candidate = yes faith = var:jg_transmission_release_pupil.var:jg_transmission_school } }
+  }
+ }
+}

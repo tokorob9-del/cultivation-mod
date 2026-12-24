@@ -1,0 +1,56 @@
+﻿jg_batch11_has_dragon_blood = { OR = { has_trait = dragon_bloodline_1 has_trait = dragon_bloodline_2 has_trait = dragon_bloodline_3 } }
+
+jg_batch11_has_phoenix_blood = { OR = { has_trait = phoenix_bloodline_1 has_trait = phoenix_bloodline_2 has_trait = phoenix_bloodline_3 } }
+
+jg_batch11_has_poison_blood = { OR = { has_trait = poison_bloodline_1 has_trait = poison_bloodline_2 has_trait = poison_bloodline_3 } }
+
+jg_batch11_has_yang_blood = { OR = { has_trait = yang_bloodline_1 has_trait = yang_bloodline_2 has_trait = yang_bloodline_3 } }
+
+jg_batch11_has_yin_blood = { OR = { has_trait = yin_bloodline_1 has_trait = yin_bloodline_2 has_trait = yin_bloodline_3 } }
+
+jg_batch11_technique_tier_1_allowed = { OR = {
+ AND = { jgasc_is_demonic_cultivator = yes jgasc_has_demonic_technique_tier_1 = yes }
+ AND = { jgasc_is_demonic_cultivator = no jgasc_has_righteous_technique_tier_1 = yes }
+ AND = { faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } jgasc_has_technique_tier_1 = yes }
+} }
+
+jg_batch11_technique_tier_2_allowed = { OR = {
+ AND = { jgasc_is_demonic_cultivator = yes jgasc_has_demonic_technique_tier_2 = yes }
+ AND = { jgasc_is_demonic_cultivator = no jgasc_has_righteous_technique_tier_2 = yes }
+ AND = { faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } jgasc_has_technique_tier_2 = yes }
+} }
+
+jg_batch11_technique_tier_3_allowed = { OR = {
+ AND = { jgasc_is_demonic_cultivator = yes jgasc_has_demonic_technique_tier_3 = yes }
+ AND = { jgasc_is_demonic_cultivator = no jgasc_has_righteous_technique_tier_3 = yes }
+ AND = { faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } jgasc_has_technique_tier_3 = yes }
+} }
+
+jg_batch11_technique_tier_4_allowed = { OR = {
+ AND = { jgasc_is_demonic_cultivator = yes jgasc_has_demonic_technique_tier_4 = yes }
+ AND = { jgasc_is_demonic_cultivator = no jgasc_has_righteous_technique_tier_4 = yes }
+ AND = { faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_vagrant_cultivation } } jgasc_has_technique_tier_4 = yes }
+} }
+
+jg_batch11_can_advance = { jg_batch13_conduct_ready = yes  has_active_meridians = yes NOT = { has_trait = crippled_meridians } OR = {
+ AND = { is_mortal = yes OR = { has_character_flag = can_attempt_qi_gathering_breakthrough has_perk = mortal_qi_gathering_breakthrough_perk } }
+ AND = { has_trait = cultivation_qi_gathering has_trait_xp = { trait = cultivation_qi_gathering value >= 100 } OR = { has_character_flag = can_attempt_qi_refining_breakthrough has_perk = qi_gathering_qi_refining_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_1 = yes }
+ AND = { has_trait = cultivation_qi_refining has_trait_xp = { trait = cultivation_qi_refining value >= 100 } OR = { has_character_flag = can_attempt_qi_building_breakthrough has_perk = qi_refining_qi_building_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_1 = yes }
+ AND = { has_trait = cultivation_qi_building has_trait_xp = { trait = cultivation_qi_building value >= 100 } OR = { has_character_flag = can_attempt_core_formation_breakthrough has_perk = qi_building_core_formation_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_2 = yes }
+ AND = { has_trait = cultivation_core_formation has_trait_xp = { trait = cultivation_core_formation value >= 100 } OR = { has_character_flag = can_attempt_nascent_soul_breakthrough has_perk = core_formation_nascent_soul_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_2 = yes }
+ AND = { has_trait = cultivation_nascent_soul has_trait_xp = { trait = cultivation_nascent_soul value >= 100 } OR = { has_character_flag = can_attempt_heavenly_being_breakthrough has_perk = nascent_soul_heavenly_being_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_4 = yes }
+ AND = { has_trait = cultivation_heavenly_being has_trait_xp = { trait = cultivation_heavenly_being value >= 100 } OR = { has_character_flag = can_attempt_four_axis_breakthrough has_perk = heavenly_being_four_axis_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_4 = yes }
+ AND = { has_trait = cultivation_four_axis has_trait_xp = { trait = cultivation_four_axis value >= 100 } OR = { has_character_flag = can_attempt_integration_breakthrough has_perk = four_axis_integration_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_4 = yes }
+ AND = { has_trait = cultivation_integration has_trait_xp = { trait = cultivation_integration value >= 100 } OR = { has_character_flag = can_attempt_star_shattering_breakthrough has_perk = integration_star_shattering_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_6 = yes }
+ AND = { has_trait = cultivation_star_shattering has_trait_xp = { trait = cultivation_star_shattering value >= 100 } OR = { has_character_flag = can_attempt_sacred_vessel_breakthrough has_perk = star_shattering_sacred_vessel_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_6 = yes }
+ AND = { has_trait = cultivation_sacred_vessel has_trait_xp = { trait = cultivation_sacred_vessel value >= 100 } OR = { has_character_flag = can_attempt_entering_nirvana_breakthrough has_perk = sacred_vessel_entering_nirvana_breakthrough_perk } jgasc_can_attempt_breakthrough_tier_6 = yes }
+ AND = { has_trait = cultivation_entering_nirvana has_trait_xp = { trait = cultivation_entering_nirvana value >= 100 } OR = { has_character_flag = can_attempt_true_immortal_breakthrough has_perk = true_immortal_final_perk } jgasc_can_attempt_breakthrough_tier_6 = yes }
+} }
+
+jg_batch11_child_has_sect_parent = { is_alive = yes is_adult = no OR = {
+ AND = { exists = mother mother = { has_cultivation_sect_faith = yes } }
+ AND = { exists = father father = { has_cultivation_sect_faith = yes } }
+} }
+
+# Keep lower-tier and awakened-dragon event weights mutually exclusive.
+jg_batch11_has_unawakened_dragon_blood = { OR = { has_trait = dragon_bloodline_1 has_trait = dragon_bloodline_2 } }

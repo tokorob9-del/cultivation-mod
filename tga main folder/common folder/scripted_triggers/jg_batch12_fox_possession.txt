@@ -1,0 +1,1 @@
+﻿jg_batch12_fox_possession_child = { is_alive = yes has_trait = huxian_blood OR = { has_character_flag = jg_fox_possession_origin AND = { NOT = { has_character_flag = jg_fox_lineage_origin } NOT = { has_character_flag = jg_fox_spirit_origin } jg_fox_has_known_human_parents = yes } } }

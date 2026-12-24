@@ -1,0 +1,11 @@
+﻿jg_war_serious_grievance = {
+ exists = scope:defender
+ OR = {
+  has_relation_rival = scope:defender
+  has_relation_nemesis = scope:defender
+  has_opinion_modifier = { target = scope:defender modifier = opinion_jianghu_public_humiliation }
+  has_opinion_modifier = { target = scope:defender modifier = opinion_jianghu_ambushed_me }
+  AND = { has_character_flag = jg_war_named_grievance exists = var:jg_war_responsible_ruler var:jg_war_responsible_ruler = scope:defender }
+ }
+}
+jg_spirit_vein_ruler = { is_alive = yes is_landed = yes any_held_title = { tier = tier_county } }

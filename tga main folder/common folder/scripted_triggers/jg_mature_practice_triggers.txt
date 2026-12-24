@@ -1,0 +1,9 @@
+jg_mature_practice_ready = {
+ jg18_available = yes age >= 6 is_cultivator = yes
+ any_character_artifact = { has_variable = jg_beast_mature_record artifact_owner = root }
+}
+jg_mature_practice_target_ready = {
+ jg18_available = yes age >= 6 is_cultivator = yes
+ exists = var:jg_mature_practice_target
+ var:jg_mature_practice_target = { has_variable = jg_beast_mature_record artifact_owner = root }
+}

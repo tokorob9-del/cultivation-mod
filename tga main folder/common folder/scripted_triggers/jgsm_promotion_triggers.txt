@@ -1,0 +1,2 @@
+jgsm_can_promote_inner = { jg_exam_subject_ready = yes has_variable = jg18_standing var:jg18_standing >= 10 NOT = { has_character_flag = jg_sb_inner } }
+jgsm_can_promote_true = { jg_exam_subject_ready = yes has_character_flag = jg_sb_inner NOT = { has_character_flag = jg_sb_true } has_variable = jg18_standing var:jg18_standing >= 30 jg18_realm_rank >= 4 }

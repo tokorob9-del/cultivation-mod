@@ -1,0 +1,27 @@
+﻿jg_fox_has_fox_parent = {
+ OR = {
+  AND = { exists = mother mother = { has_trait = huxian_blood } }
+  AND = { exists = real_father real_father = { has_trait = huxian_blood } }
+  AND = { NOT = { exists = real_father } exists = father father = { has_trait = huxian_blood } }
+ }
+}
+jg_fox_has_known_human_parents = {
+ exists = mother mother = { NOT = { has_trait = huxian_blood } }
+ OR = {
+  AND = { exists = real_father real_father = { NOT = { has_trait = huxian_blood } } }
+  AND = { NOT = { exists = real_father } exists = father father = { NOT = { has_trait = huxian_blood } } }
+ }
+}
+jg_fox_can_train = {
+ is_alive = yes is_adult = yes is_cultivator = yes has_trait = huxian_blood
+ NOT = { is_imprisoned = yes } NOT = { has_trait = incapable }
+ NOT = { has_trait = crippled_meridians }
+}
+jg_fox_valid_petition = {
+ exists = scope:jg_fox_petitioner
+ scope:jg_fox_petitioner = {
+  jg_fox_can_train = yes faith = root.faith
+  exists = var:jg18_patron var:jg18_patron = root
+  has_character_flag = jg_fox_petition_pending
+ }
+}

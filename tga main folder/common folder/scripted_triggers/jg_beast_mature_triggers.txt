@@ -1,0 +1,4 @@
+jg_beast_mature_ready = {
+ jg_sb_companion_owned = yes has_variable = jg_sb_hatch_year has_variable = jg_sb_bond var:jg_sb_bond >= 4 has_variable = jg_sb_species
+ OR = { AND = { var:jg_sb_species = 1 jg_beast_age_years >= 10 } AND = { var:jg_sb_species = 2 jg_beast_age_years >= 5 } AND = { var:jg_sb_species = 3 jg_beast_age_years >= 6 } }
+}

@@ -1,0 +1,6 @@
+jg_warden_case_valid = {
+ jg18_available = yes is_adult = yes is_cultivator = yes jg18_member = yes jg18_valid_patron = yes
+ var:jg18_patron = { jg_so_valid_warden = yes var:jg_so_warden = root }
+ exists = var:jg_warden_member
+ var:jg_warden_member = { jg18_available = yes age >= 6 jg18_member = yes faith = root.faith jg18_valid_patron = yes var:jg18_patron = root.var:jg18_patron has_variable = jg18_standing var:jg18_standing < 0 NOT = { has_character_flag = jg_warden_case_recent } }
+}

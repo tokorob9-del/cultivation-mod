@@ -1,0 +1,17 @@
+﻿jg_batch16_court_trainee = { is_alive = yes is_ai = yes is_adult = yes is_landed = no is_cultivator = yes has_active_meridians = yes NOT = { has_trait = incapable } NOT = { has_trait = crippled_meridians } NOT = { has_trait = cultivation_true_immortal } }
+jg_batch16_borrow_court_manual_1 = {
+ jg_batch16_court_trainee = yes exists = employer faith = employer.faith
+ employer = { jg_batch11_technique_tier_1_allowed = yes }
+}
+jg_batch16_borrow_court_manual_2 = {
+ jg_batch16_court_trainee = yes exists = employer faith = employer.faith
+ employer = { jg_batch11_technique_tier_2_allowed = yes }
+}
+jg_batch16_borrow_court_manual_3 = {
+ jg_batch16_court_trainee = yes exists = employer faith = employer.faith
+ employer = { jg_batch11_technique_tier_3_allowed = yes }
+}
+jg_batch16_borrow_court_manual_4 = {
+ jg_batch16_court_trainee = yes exists = employer faith = employer.faith
+ employer = { jg_batch11_technique_tier_4_allowed = yes }
+}

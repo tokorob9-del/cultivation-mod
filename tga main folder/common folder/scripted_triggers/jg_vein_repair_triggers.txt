@@ -1,0 +1,1 @@
+jg_vein_repair_valid = { jg_sv_can_develop = yes exists = var:jg_vein_repair_county var:jg_vein_repair_county = capital_county var:jg_vein_repair_county = { holder = root has_county_modifier = corrupted_spirit_vein NOT = { has_county_modifier = jg_spirit_vein_depleted } NOT = { has_county_modifier = spirit_vein_contested } } }

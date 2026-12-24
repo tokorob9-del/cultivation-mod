@@ -1,0 +1,30 @@
+﻿# Character-scope recruitment gates used by the existing martial armies.
+cultivation_martial_arts_can_recruit_cultivator = { is_cultivator = yes }
+cultivation_martial_arts_can_recruit_martial_artist = {
+ is_cultivator = yes
+ OR = { has_trait = weapon_path_sword has_trait = weapon_path_saber has_trait = weapon_path_spear has_trait = weapon_path_fist prowess >= 20 }
+}
+cultivation_martial_arts_can_recruit_zombie = {
+ is_cultivator = yes
+ faith = { has_doctrine_parameter = demonic_cultivation }
+}
+cultivation_martial_arts_can_recruit_immortal = { has_trait = cultivation_true_immortal }
+# Champion protection requires explicit designation; never activate every
+# commander merely because a missing scripted trigger was ignored.
+xianxia_is_designated_cultivator_champion_trigger = {
+ is_alive = yes
+ is_cultivator = yes
+}
+xianxia_is_active_cultivator_champion_trigger = {
+ is_alive = yes
+ is_cultivator = yes
+ has_character_flag = xianxia_cultivator_champion_active
+ NOT = { has_character_flag = xianxia_cultivator_champion_defeated }
+}
+xianxia_commander_is_imperial_marshal_trigger = { is_cultivator = yes faith = faith:heavenly_mandate_bureau }
+xianxia_commander_is_formation_warden_trigger = { is_cultivator = yes OR = { has_trait = formation_master_tier_1 has_trait = formation_master_tier_2 has_trait = formation_master_tier_3 } }
+xianxia_commander_is_demonic_reaper_trigger = { is_cultivator = yes faith = { has_doctrine_parameter = demonic_cultivation } }
+xianxia_commander_is_orthodox_guardian_trigger = { is_cultivator = yes faith = { has_doctrine_parameter = orthodox_cultivation } }
+xianxia_commander_is_sword_duelist_trigger = { is_cultivator = yes OR = { has_trait = weapon_path_sword has_trait = weapon_path_saber } }
+xianxia_commander_is_spear_vanguard_trigger = { is_cultivator = yes has_trait = weapon_path_spear }
+xianxia_commander_is_vagrant_skirmisher_trigger = { is_cultivator = yes faith = { has_doctrine_parameter = vagrant_cultivation } }

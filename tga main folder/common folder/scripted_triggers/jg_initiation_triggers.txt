@@ -1,0 +1,5 @@
+jg_initiation_still_valid = {
+ jg18_available = yes age >= 6 jg18_member = yes has_trait = sect_disciple NOT = { is_cultivator = yes } has_active_meridians = yes NOT = { has_trait = crippled_meridians }
+ exists = var:jg_initiation_patron jg18_valid_patron = yes var:jg18_patron = var:jg_initiation_patron
+ var:jg_initiation_patron = { is_alive = yes has_trait = sect_leader jg_so_valid_teaching = yes faith = prev.faith }
+}

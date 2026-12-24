@@ -1,0 +1,4 @@
+jgsm_live_guardian = {
+ has_character_modifier = jgasc_mentor_breakthrough_guidance exists = var:jgsm_guardian
+ var:jgsm_guardian = { jg18_available = yes is_adult = yes is_cultivator = yes faith = prev.faith jg18_realm_rank > prev.jg18_realm_rank is_at_same_location = prev NOT = { has_relation_rival = prev } }
+}

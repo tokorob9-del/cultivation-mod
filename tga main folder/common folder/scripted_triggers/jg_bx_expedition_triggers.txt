@@ -1,0 +1,2 @@
+jg_bx_may_claim_egg = { NOT = { jg_sb_egg_owned = yes } NOT = { jg_sb_companion_owned = yes } NOT = { any_character_artifact = { has_variable = jg_egg_record } } }
+jg_bx_prepared_tamer_ready = { jg18_available = yes is_adult = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg_bx_may_claim_egg = yes jg_sb_tamer = yes }

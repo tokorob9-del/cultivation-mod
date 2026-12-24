@@ -1,0 +1,11 @@
+mcr_rescue_war_story = {
+	on_setup = {
+	}
+
+	on_end = {
+	}
+
+	on_owner_death = {
+		end_story = yes
+	}
+}

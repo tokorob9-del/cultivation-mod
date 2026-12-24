@@ -1,0 +1,11 @@
+﻿jg_capture_disciple_attacker = {
+ is_landed = yes is_cultivator = yes has_cultivation_sect_faith = yes
+ faith = { OR = { has_doctrine_parameter = demonic_cultivation has_doctrine_parameter = unorthodox_cultivation } }
+}
+jg_capture_disciple_target = {
+ is_alive = yes is_landed = no is_imprisoned = no
+ OR = {
+  AND = { has_trait = sect_disciple has_cultivation_sect_faith = yes }
+  has_trait = good_meridians has_trait = excellent_meridians has_trait = heavenly_meridians
+ }
+}

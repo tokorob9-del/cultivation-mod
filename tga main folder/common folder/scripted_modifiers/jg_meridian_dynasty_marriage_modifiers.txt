@@ -1,0 +1,132 @@
+﻿# AI evaluates the incoming spouse (secondary_actor) for its candidate (secondary_recipient).
+jg_meridian_dynasty_marriage_modifier = {
+	modifier = {
+		add = -40
+		desc = JG_MERIDIAN_POOR_SPOUSE
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = poor_meridians }
+	}
+	modifier = {
+		add = 15
+		desc = JG_MERIDIAN_NORMAL_SPOUSE
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = normal_meridians }
+	}
+	modifier = {
+		add = 200
+		desc = JG_MERIDIAN_GOOD_SPOUSE
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = good_meridians }
+	}
+	modifier = {
+		add = 400
+		desc = JG_MERIDIAN_EXCELLENT_SPOUSE
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = excellent_meridians }
+	}
+	modifier = {
+		add = 650
+		desc = JG_MERIDIAN_HEAVENLY_SPOUSE
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = heavenly_meridians }
+	}
+	modifier = {
+		add = -180
+		desc = JG_MERIDIAN_CRIPPLED_SPOUSE
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = crippled_meridians }
+	}
+	modifier = {
+		add = 80
+		desc = JG_MERIDIAN_GOOD_DYNASTY
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = good_meridians }
+		scope:secondary_recipient = { OR = { is_landed = yes is_primary_heir = yes } }
+	}
+	modifier = {
+		add = 150
+		desc = JG_MERIDIAN_EXCELLENT_DYNASTY
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = excellent_meridians }
+		scope:secondary_recipient = { OR = { is_landed = yes is_primary_heir = yes } }
+	}
+	modifier = {
+		add = 250
+		desc = JG_MERIDIAN_HEAVENLY_DYNASTY
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = heavenly_meridians }
+		scope:secondary_recipient = { OR = { is_landed = yes is_primary_heir = yes } }
+	}
+	modifier = {
+		add = 80
+		desc = JG_MERIDIAN_GOOD_IMPROVEMENT
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = good_meridians }
+		scope:secondary_recipient = { OR = { has_trait = poor_meridians has_trait = normal_meridians } }
+	}
+	modifier = {
+		add = 120
+		desc = JG_MERIDIAN_EXCELLENT_IMPROVEMENT
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = excellent_meridians }
+		scope:secondary_recipient = { OR = { has_trait = poor_meridians has_trait = normal_meridians has_trait = good_meridians } }
+	}
+	modifier = {
+		add = 180
+		desc = JG_MERIDIAN_HEAVENLY_IMPROVEMENT
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = heavenly_meridians }
+		scope:secondary_recipient = { OR = { has_trait = poor_meridians has_trait = normal_meridians has_trait = good_meridians has_trait = excellent_meridians } }
+	}
+	modifier = {
+		add = 60
+		desc = JG_MERIDIAN_GOOD_PAIR
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = good_meridians }
+		scope:secondary_recipient = { has_trait = good_meridians }
+	}
+	modifier = {
+		add = 120
+		desc = JG_MERIDIAN_EXCELLENT_PAIR
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = excellent_meridians }
+		scope:secondary_recipient = { has_trait = excellent_meridians }
+	}
+	modifier = {
+		add = 180
+		desc = JG_MERIDIAN_HEAVENLY_PAIR
+		scope:recipient = { is_ai = yes }
+		exists = scope:secondary_actor
+		exists = scope:secondary_recipient
+		scope:secondary_actor = { has_trait = heavenly_meridians }
+		scope:secondary_recipient = { has_trait = heavenly_meridians }
+	}
+}

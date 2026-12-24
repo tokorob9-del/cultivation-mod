@@ -1,0 +1,5 @@
+jgsm_maintenance_target_valid = {
+ jgsm_member = yes jg18_available = yes is_adult = yes
+ exists = var:jgsm_maintenance_target
+ var:jgsm_maintenance_target = { artifact_owner = root has_variable = jgsm_crafted NOT = { has_variable = jgsm_maintenance_cooldown } }
+}

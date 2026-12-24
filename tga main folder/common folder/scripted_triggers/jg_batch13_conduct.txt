@@ -1,0 +1,15 @@
+﻿jg_batch13_no_explicit_path = { NOR = { has_character_modifier = wangshan_heping_zhidao_modifier has_character_modifier = wangshan_zhanye_jishi_modifier has_character_modifier = wangshan_xuemai_zhidao_modifier has_character_modifier = wangshan_kaijiang_tuotu_modifier } }
+
+jg_batch13_on_peace_path = { OR = { AND = { has_character_modifier = wangshan_heping_zhidao_modifier jg_batch06_path_heping_allowed = yes } AND = { jg_batch13_no_explicit_path = yes faith = { has_doctrine = tenet_orthodox_cultivation } } } }
+
+jg_batch13_on_severance_path = { NOR = { jg_batch13_on_peace_path = yes }  OR = { AND = { has_character_modifier = wangshan_zhanye_jishi_modifier jg_batch06_path_zhanye_allowed = yes }  } }
+
+jg_batch13_on_bloodline_path = { NOR = { jg_batch13_on_peace_path = yes jg_batch13_on_severance_path = yes }  OR = { AND = { has_character_modifier = wangshan_xuemai_zhidao_modifier jg_batch06_path_xuemai_allowed = yes } AND = { jg_batch13_no_explicit_path = yes faith = { has_doctrine = tenet_unorthodox_cultivation } } } }
+
+jg_batch13_on_expansion_path = { NOR = { jg_batch13_on_peace_path = yes jg_batch13_on_severance_path = yes jg_batch13_on_bloodline_path = yes }  OR = { AND = { has_character_modifier = wangshan_kaijiang_tuotu_modifier jg_batch06_path_kaijiang_allowed = yes } AND = { jg_batch13_no_explicit_path = yes faith = { has_doctrine = tenet_demonic_cultivation } } } }
+
+jg_batch13_on_quiet_path = { jg_batch13_no_explicit_path = yes jg_batch06_path_qingjing_allowed = yes }
+
+jg_batch13_conduct_ready = { OR = { NOT = { jg_batch13_needs_conduct = yes } AND = { jg_batch13_on_peace_path = yes has_variable = jg_conduct_peace var:jg_conduct_peace >= jg_batch13_conduct_cost } AND = { jg_batch13_on_severance_path = yes has_variable = jg_conduct_severance var:jg_conduct_severance >= jg_batch13_conduct_cost } AND = { jg_batch13_on_bloodline_path = yes has_variable = jg_conduct_bloodline var:jg_conduct_bloodline >= jg_batch13_conduct_cost } AND = { jg_batch13_on_expansion_path = yes has_variable = jg_conduct_expansion var:jg_conduct_expansion >= jg_batch13_conduct_cost } AND = { jg_batch13_on_quiet_path = yes has_variable = jg_conduct_quiet var:jg_conduct_quiet >= jg_batch13_conduct_cost } } }
+
+jg_batch13_needs_conduct = { OR = { has_trait = cultivation_core_formation has_trait = cultivation_nascent_soul has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana } }

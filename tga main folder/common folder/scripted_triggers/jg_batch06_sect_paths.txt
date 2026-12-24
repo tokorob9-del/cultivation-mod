@@ -1,0 +1,5 @@
+jg_batch06_path_qingjing_allowed = { OR = { faith = { has_doctrine = tenet_vagrant_cultivation } NOT = { has_cultivation_sect_faith = yes } } }
+jg_batch06_path_zhanye_allowed = { faith = { OR = { has_doctrine = tenet_orthodox_cultivation has_doctrine = tenet_unorthodox_cultivation } } }
+jg_batch06_path_xuemai_allowed = { faith = { OR = { has_doctrine = tenet_unorthodox_cultivation has_doctrine = tenet_demonic_cultivation has_doctrine = tenet_vagrant_cultivation } } }
+jg_batch06_path_kaijiang_allowed = { faith = { OR = { has_doctrine = tenet_demonic_cultivation } } }
+jg_batch06_path_heping_allowed = { faith = { OR = { has_doctrine = tenet_orthodox_cultivation } } }

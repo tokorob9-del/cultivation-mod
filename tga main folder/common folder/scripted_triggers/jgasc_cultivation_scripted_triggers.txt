@@ -1,0 +1,188 @@
+﻿jgasc_is_cultivator = { is_cultivator = yes }
+
+jgasc_is_demonic_cultivator = { OR = {
+ faith = { has_doctrine = tenet_demonic_cultivation }
+ AND = { NOT = { has_cultivation_sect_faith = yes } OR = { has_character_flag = demonic_cultivator has_trait = jianghu_demonic has_trait = WangShan_hongchenmosha } }
+} }
+
+jgasc_is_foundation_plus = { OR = { has_trait = cultivation_qi_building has_trait = cultivation_core_formation has_trait = cultivation_nascent_soul has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana has_trait = cultivation_true_immortal } }
+
+jgasc_is_core_plus = { OR = { has_trait = cultivation_core_formation has_trait = cultivation_nascent_soul has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana has_trait = cultivation_true_immortal } }
+
+jgasc_is_nascent_plus = { OR = { has_trait = cultivation_nascent_soul has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana has_trait = cultivation_true_immortal } }
+
+jgasc_is_spirit_plus = { OR = { has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana has_trait = cultivation_true_immortal } }
+
+jgasc_is_dao_plus = { OR = { has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana has_trait = cultivation_true_immortal } }
+
+jgasc_is_qi_gathering_cultivator = { OR = { has_trait = cultivation_qi_gathering has_trait = cultivation_qi_refining } }
+
+jgasc_is_foundation_establishment_cultivator = { OR = { has_trait = cultivation_qi_building } }
+
+jgasc_is_core_formation_cultivator = { OR = { has_trait = cultivation_core_formation } }
+
+jgasc_is_nascent_soul_cultivator = { OR = { has_trait = cultivation_nascent_soul } }
+
+jgasc_is_spirit_severing_cultivator = { OR = { has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis } }
+
+jgasc_is_dao_seeking_cultivator = { OR = { has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana } }
+
+jgasc_is_immortal_ascension_cultivator = { OR = { has_trait = cultivation_true_immortal } }
+
+jgasc_breakthrough_threshold = { OR = { has_trait_xp = { trait = cultivation_qi_gathering value >= 100 } has_trait_xp = { trait = cultivation_qi_refining value >= 100 } has_trait_xp = { trait = cultivation_qi_building value >= 100 } has_trait_xp = { trait = cultivation_core_formation value >= 100 } has_trait_xp = { trait = cultivation_nascent_soul value >= 100 } has_trait_xp = { trait = cultivation_heavenly_being value >= 100 } has_trait_xp = { trait = cultivation_four_axis value >= 100 } has_trait_xp = { trait = cultivation_integration value >= 100 } has_trait_xp = { trait = cultivation_star_shattering value >= 100 } has_trait_xp = { trait = cultivation_sacred_vessel value >= 100 } has_trait_xp = { trait = cultivation_entering_nirvana value >= 100 } } }
+
+jgasc_has_meridians = { has_active_meridians = yes }
+
+# ========================================================
+# ТРЕБОВАНИЯ СВИТКОВ ТЕХНИК ДЛЯ ПРОРЫВА
+# ========================================================
+
+jgasc_has_technique_tier_1 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		var:technique_tier = 1
+	}
+}
+
+jgasc_has_technique_tier_2 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		var:technique_tier = 2
+	}
+}
+
+jgasc_has_technique_tier_3 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		var:technique_tier = 3
+	}
+}
+
+jgasc_has_technique_tier_4 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		var:technique_tier = 4
+	}
+}
+
+jgasc_has_righteous_technique_tier_1 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = righteous_technique
+		var:technique_tier = 1
+		var:righteous_technique = 1
+	}
+}
+
+jgasc_has_righteous_technique_tier_2 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = righteous_technique
+		var:technique_tier = 2
+		var:righteous_technique = 1
+	}
+}
+
+jgasc_has_righteous_technique_tier_3 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = righteous_technique
+		var:technique_tier = 3
+		var:righteous_technique = 1
+	}
+}
+
+jgasc_has_righteous_technique_tier_4 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = righteous_technique
+		var:technique_tier = 4
+		var:righteous_technique = 1
+	}
+}
+
+jgasc_has_demonic_technique_tier_1 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = demonic_technique
+		var:technique_tier = 1
+		var:demonic_technique = 1
+	}
+}
+
+jgasc_has_demonic_technique_tier_2 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = demonic_technique
+		var:technique_tier = 2
+		var:demonic_technique = 1
+	}
+}
+
+jgasc_has_demonic_technique_tier_3 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = demonic_technique
+		var:technique_tier = 3
+		var:demonic_technique = 1
+	}
+}
+
+jgasc_has_demonic_technique_tier_4 = {
+	any_character_artifact = {
+		has_variable = technique_tier
+		has_variable = demonic_technique
+		var:technique_tier = 4
+		var:demonic_technique = 1
+	}
+}
+
+jgasc_can_attempt_breakthrough_tier_1 = { OR = {
+ jg_batch16_borrow_court_manual_1 = yes
+ jg_batch11_technique_tier_1_allowed = yes
+ has_character_modifier = jgasc_mentor_breakthrough_guidance
+ has_trait = heavenly_meridians
+ has_character_modifier = jgasc_heavenly_prodigy_modifier
+} }
+
+jgasc_can_attempt_breakthrough_tier_2 = { OR = {
+ jg_batch16_borrow_court_manual_2 = yes
+ jg_batch11_technique_tier_2_allowed = yes
+ has_character_modifier = jgasc_mentor_breakthrough_guidance
+ has_trait = heavenly_meridians
+ has_character_modifier = jgasc_heavenly_prodigy_modifier
+} }
+
+jgasc_can_attempt_breakthrough_tier_3 = { OR = {
+ jg_batch16_borrow_court_manual_2 = yes
+ jg_batch11_technique_tier_2_allowed = yes
+ has_character_modifier = jgasc_mentor_breakthrough_guidance
+ has_trait = heavenly_meridians
+ has_character_modifier = jgasc_heavenly_prodigy_modifier
+} }
+
+jgasc_can_attempt_breakthrough_tier_4 = { OR = {
+ jg_batch16_borrow_court_manual_3 = yes
+ jg_batch11_technique_tier_3_allowed = yes
+ has_character_modifier = jgasc_mentor_breakthrough_guidance
+ has_trait = heavenly_meridians
+ has_character_modifier = jgasc_heavenly_prodigy_modifier
+} }
+
+jgasc_can_attempt_breakthrough_tier_5 = { OR = {
+ jg_batch16_borrow_court_manual_3 = yes
+ jg_batch11_technique_tier_3_allowed = yes
+ has_character_modifier = jgasc_mentor_breakthrough_guidance
+ has_trait = heavenly_meridians
+ has_character_modifier = jgasc_heavenly_prodigy_modifier
+} }
+
+jgasc_can_attempt_breakthrough_tier_6 = { OR = {
+ jg_batch16_borrow_court_manual_4 = yes
+ jg_batch11_technique_tier_4_allowed = yes
+ has_character_modifier = jgasc_mentor_breakthrough_guidance
+ has_trait = heavenly_meridians
+ has_character_modifier = jgasc_heavenly_prodigy_modifier
+} }
+
+

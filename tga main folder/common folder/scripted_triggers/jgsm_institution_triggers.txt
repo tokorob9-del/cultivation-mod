@@ -1,0 +1,29 @@
+
+jgsm_valid_head = {
+ is_alive = yes is_cultivator = yes has_trait = sect_leader jg18_member = yes
+ exists = var:jg18_headquarters
+ save_temporary_scope_as = jgsm_checked_head
+ var:jg18_headquarters = {
+  OR = {
+   AND = { holder = scope:jgsm_checked_head OR = { NOT = { exists = var:jgsm_charter_head } var:jgsm_charter_head = scope:jgsm_checked_head var:jgsm_charter_head = { is_alive = no } } }
+   AND = { exists = var:jgsm_charter_head var:jgsm_charter_head = scope:jgsm_checked_head exists = holder holder = { faith = scope:jgsm_checked_head.faith } }
+  }
+ }
+}
+jgsm_member = {
+ jg18_member = yes exists = var:jg18_patron
+ var:jg18_patron = { jgsm_valid_head = yes faith = prev.faith }
+}
+jgsm_manager = {
+ jg18_available = yes is_adult = yes is_cultivator = yes jgsm_member = yes
+ OR = {
+  AND = { this = var:jg18_patron NOT = { has_character_flag = jg_seclusion_pending } }
+  AND = { var:jg18_patron = { has_character_flag = jg_seclusion_pending exists = var:jgsm_deputy var:jgsm_deputy = prev } }
+ }
+}
+jgsm_anchor_current = { jgsm_member = yes exists = var:jgsm_anchor var:jgsm_anchor = var:jg18_patron.var:jg18_headquarters }
+jgsm_disciple = { jgsm_member = yes age >= 6 has_trait = sect_disciple NOT = { has_trait = sect_leader } }
+jgsm_sponsor_available = {
+ jgsm_member = yes var:jg18_patron = { jg_so_valid_teaching = yes }
+}
+jgsm_can_train = { jgsm_disciple = yes is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } jg18_available = yes }

@@ -1,0 +1,5 @@
+# Artifact scope: match only the mature artifact modifiers created by this add-on.
+jg_legacy_mature_beast = {
+ NOT = { has_variable = jg_beast_mature_record }
+ OR = { has_artifact_modifier = jg_beast_tortoise_guardian_modifier has_artifact_modifier = jg_beast_dragon_mount_modifier has_artifact_modifier = jg_beast_crane_mount_modifier }
+}

@@ -1,0 +1,6 @@
+jgsm_lesson_valid = {
+ jgsm_can_train = yes has_character_flag = jgsm_lesson_pending
+ jg18_valid_master = yes jgsm_anchor_current = yes
+ exists = var:jgsm_lesson_house exists = var:jgsm_lesson_patron exists = var:jgsm_lesson_master
+ var:jgsm_anchor = var:jgsm_lesson_house var:jg18_patron = var:jgsm_lesson_patron var:jg18_master = var:jgsm_lesson_master
+}

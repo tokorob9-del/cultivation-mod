@@ -1,0 +1,10 @@
+﻿jg_compact_valid_partner = {
+ has_character_flag = jg_compact_active
+ exists = var:jg_compact_partner
+ jg18_available = yes has_trait = sect_leader jg18_member = yes is_cultivator = yes
+ var:jg_compact_partner = {
+  jg18_available = yes is_adult = yes has_trait = sect_leader is_cultivator = yes
+  faith = prev.faith has_character_flag = jg_compact_active
+  exists = var:jg_compact_partner var:jg_compact_partner = prev
+ }
+}

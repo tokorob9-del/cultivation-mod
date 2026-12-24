@@ -1,0 +1,20 @@
+jd_has_bad_reputation_trigger = {
+	OR = {
+		has_character_modifier = jd_local_reputation_negative
+		has_character_modifier = jd_criminal_suspicion
+	}
+}
+
+jd_has_positive_reputation_trigger = {
+	OR = {
+		has_character_modifier = jd_local_reputation_positive
+		has_character_modifier = jd_martial_reputation_known
+		has_character_modifier = jd_martial_reputation_respected
+		has_character_modifier = jd_military_trust_low
+		has_character_modifier = jd_military_trust_respected
+		has_character_modifier = jd_merchant_trust
+		has_character_modifier = jd_temple_respect
+		has_character_modifier = jd_commoner_respect
+		has_character_modifier = jd_noble_attention
+	}
+}

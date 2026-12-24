@@ -1,0 +1,16 @@
+
+jg72_perfected_body = { jg18_realm_rank >= 2 }
+jg72_golden_body = { jg18_realm_rank >= 3 }
+can_challenge_sect_leader_trigger = {
+ is_alive = yes is_adult = yes is_cultivator = yes jg18_available = yes
+ has_cultivation_sect_faith = yes NOT = { has_trait = sect_leader }
+ NOT = { has_character_flag = sect_challenge_cooldown }
+ exists = liege
+ liege = { is_alive = yes is_adult = yes is_landed = yes is_cultivator = yes
+  has_trait = sect_leader has_cultivation_sect_faith = yes faith = root.faith NOT = { this = root } }
+ trigger_if = { limit = { exists = var:jg18_patron } var:jg18_patron = liege }
+}
+jg72_challenge_target_valid = {
+ can_challenge_sect_leader_trigger = yes exists = scope:sect_leader_target
+ scope:sect_leader_target = { NOT = { this = root } this = root.liege has_trait = sect_leader faith = root.faith }
+}

@@ -1,0 +1,288 @@
+mcr_is_sre_family_friend_of_rescuer_trigger = {
+	trigger_if = {
+		limit = {
+			OR = {
+				has_global_variable = esr_is_loaded
+				has_global_variable = sre_core_is_loaded
+			}
+		}
+		OR = {
+			has_relation_esr_family_friend = $RESCUER$
+			$RESCUER$ = { has_relation_esr_family_friend = prev }
+		}
+	}
+	trigger_else = { always = no }
+}
+
+mcr_is_rescuable_prisoner_trigger = {
+	is_alive = yes
+	is_imprisoned = yes
+	is_imprisoned_by = $JAILOR$
+	OR = {
+		is_heir_of = $RESCUER$
+		is_primary_heir_of = $RESCUER$
+		is_spouse_of = $RESCUER$
+		any_former_spouse = { this = $RESCUER$ }
+		has_relation_lover = $RESCUER$
+		has_relation_soulmate = $RESCUER$
+		has_relation_friend = $RESCUER$
+		has_relation_best_friend = $RESCUER$
+		mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = $RESCUER$ }
+		is_close_or_extended_family_of = $RESCUER$
+	}
+}
+
+mcr_is_rescuable_concubine_trigger = {
+	is_alive = yes
+	is_concubine = yes
+	is_concubine_of = $JAILOR$
+	OR = {
+		is_heir_of = $RESCUER$
+		is_primary_heir_of = $RESCUER$
+		is_spouse_of = $RESCUER$
+		any_former_spouse = { this = $RESCUER$ }
+		has_relation_lover = $RESCUER$
+		has_relation_soulmate = $RESCUER$
+		has_relation_friend = $RESCUER$
+		has_relation_best_friend = $RESCUER$
+		mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = $RESCUER$ }
+		is_close_or_extended_family_of = $RESCUER$
+	}
+}
+
+mcr_has_rescuable_target_trigger = {
+	OR = {
+		any_prisoner = {
+			mcr_is_rescuable_prisoner_trigger = {
+				RESCUER = $RESCUER$
+				JAILOR = $JAILOR$
+			}
+		}
+		any_consort = {
+			mcr_is_rescuable_concubine_trigger = {
+				RESCUER = $RESCUER$
+				JAILOR = $JAILOR$
+			}
+		}
+	}
+}
+
+# Kept as compatibility alias for older internal references.
+mcr_has_rescuable_prisoner_trigger = {
+	mcr_has_rescuable_target_trigger = {
+		RESCUER = $RESCUER$
+		JAILOR = $JAILOR$
+	}
+}
+
+mcr_actor_has_someone_to_rescue_trigger = {
+	OR = {
+		any_heir = {
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		any_spouse = {
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		any_former_spouse = {
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		any_relation = {
+			type = lover
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		any_relation = {
+			type = soulmate
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		any_relation = {
+			type = friend
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		any_relation = {
+			type = best_friend
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					has_global_variable = esr_is_loaded
+					has_global_variable = sre_core_is_loaded
+				}
+			}
+			any_relation = {
+				type = esr_family_friend
+				OR = {
+					is_imprisoned = yes
+					is_concubine = yes
+				}
+			}
+		}
+		any_close_family_member = {
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+		any_extended_family_member = {
+			OR = {
+				is_imprisoned = yes
+				is_concubine = yes
+			}
+		}
+	}
+}
+
+mcr_is_known_revenge_target_trigger = {
+	is_alive = yes
+	is_landed = yes
+	NOT = {
+		$AVENGER$ = {
+			is_target_in_variable_list = {
+				name = mcr_revenged_killers
+				target = prev
+			}
+		}
+	}
+	$AVENGER$ = {
+		OR = {
+			any_memory = {
+				OR = {
+					has_memory_type = lover_died
+					has_memory_type = soulmate_died
+					has_memory_type = friend_died
+					has_memory_type = best_friend_died
+					has_memory_type = spouse_died
+				}
+				exists = memory_participant:dead_relation
+				memory_participant:dead_relation = {
+					exists = killer
+					killer = { this = $KILLER$ }
+				}
+			}
+			any_heir = {
+				even_if_dead = yes
+				is_alive = no
+				exists = killer
+				killer = { this = $KILLER$ }
+			}
+			any_child = {
+				even_if_dead = yes
+				is_alive = no
+				exists = killer
+				killer = { this = $KILLER$ }
+			}
+			any_close_family_member = {
+				even_if_dead = yes
+				is_alive = no
+				exists = killer
+				killer = { this = $KILLER$ }
+			}
+			any_extended_family_member = {
+				even_if_dead = yes
+				is_alive = no
+				exists = killer
+				killer = { this = $KILLER$ }
+			}
+		}
+	}
+}
+
+
+mcr_is_selected_rescue_target_trigger = {
+	OR = {
+		mcr_is_rescuable_prisoner_trigger = {
+			RESCUER = $RESCUER$
+			JAILOR = $JAILOR$
+		}
+		mcr_is_rescuable_concubine_trigger = {
+			RESCUER = $RESCUER$
+			JAILOR = $JAILOR$
+		}
+	}
+
+	OR = {
+		$RESCUER$ = { has_character_flag = mcr_rescue_choice_all }
+
+		AND = {
+			$RESCUER$ = { has_character_flag = mcr_rescue_choice_heir }
+			OR = {
+				is_heir_of = $RESCUER$
+				is_primary_heir_of = $RESCUER$
+			}
+		}
+
+		AND = {
+			$RESCUER$ = { has_character_flag = mcr_rescue_choice_spouse }
+			OR = {
+				is_spouse_of = $RESCUER$
+				any_former_spouse = { this = $RESCUER$ }
+			}
+		}
+
+		AND = {
+			$RESCUER$ = { has_character_flag = mcr_rescue_choice_child }
+			is_child_of = $RESCUER$
+		}
+
+		AND = {
+			$RESCUER$ = { has_character_flag = mcr_rescue_choice_kin }
+			OR = {
+				is_close_or_extended_family_of = $RESCUER$
+				mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = $RESCUER$ }
+			}
+		}
+
+		# Normal Declare War fallback only. Private Rescue War now always sets one of the flags.
+		$RESCUER$ = {
+			NOR = {
+				has_character_flag = mcr_rescue_choice_all
+				has_character_flag = mcr_rescue_choice_heir
+				has_character_flag = mcr_rescue_choice_spouse
+				has_character_flag = mcr_rescue_choice_child
+				has_character_flag = mcr_rescue_choice_kin
+			}
+		}
+	}
+}
+
+
+
+mcr_defender_has_selected_rescue_target_trigger = {
+	scope:$JAILOR$ = {
+		OR = {
+			any_prisoner = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = $RESCUER$
+					JAILOR = $JAILOR$
+				}
+			}
+			any_consort = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = $RESCUER$
+					JAILOR = $JAILOR$
+				}
+			}
+		}
+	}
+}
