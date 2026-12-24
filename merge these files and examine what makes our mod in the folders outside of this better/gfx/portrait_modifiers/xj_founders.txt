@@ -1,0 +1,3048 @@
+﻿xj_founders_frame = { usage = game priority = 34 selection_behavior = max
+ xj_m_frame_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.57647 0.63137 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.39216 0.44706 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.34902 0.40392 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.37255 0.42745 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.70588 0.76078 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.31765 0.37255 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.37255 0.42745 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.67451 0.72941 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.08235 0.17647 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.05490 0.15686 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.15294 0.24706 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.36863 0.42353 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.60784 0.66275 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 1
+   }
+  }
+ }
+ xj_m_frame_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_neg range = { 0.47059 0.49804 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.44706 0.49804 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.42353 0.47843 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.41176 0.46667 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.61569 0.67059 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.39216 0.44706 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.43922 0.49412 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.60000 0.65490 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.00000 0.05490 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.03137 0.13333 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.10588 0.20000 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.42745 0.48235 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.53725 0.59216 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 2
+   }
+  }
+ }
+ xj_m_frame_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.52941 0.56078 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.57647 0.59216 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_pos range = { 0.53725 0.56863 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_pos range = { 0.58039 0.61176 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_neg range = { 0.43529 0.46667 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.46275 0.49412 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_pos range = { 0.57255 0.58824 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.54118 0.57255 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.22353 0.27843 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.05098 0.10588 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_pos range = { 0.26667 0.32157 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_pos range = { 0.53725 0.55294 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.52941 0.56078 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 3
+   }
+  }
+ }
+ xj_m_frame_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.50980 0.56471 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.41176 0.46667 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.38824 0.44314 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.37255 0.42745 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.66667 0.72157 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.31765 0.37255 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.36078 0.41569 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.61961 0.67451 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.05490 0.14902 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.00000 0.09804 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.25098 0.34510 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.33725 0.39216 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.63529 0.69020 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 4
+   }
+  }
+ }
+ xj_m_frame_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.58039 0.63529 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.38824 0.44314 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_pos range = { 0.51765 0.57255 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.39216 0.44706 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.69020 0.74510 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.05882 0.15294 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.09412 0.19608 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_pos range = { 0.21961 0.31373 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_pos range = { 0.50196 0.55294 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.55686 0.61176 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 5
+   }
+  }
+ }
+ xj_m_frame_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_neg range = { 0.44706 0.47843 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.55294 0.58431 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_pos range = { 0.50980 0.54118 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.36863 0.40000 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_pos range = { 0.51373 0.54510 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.50196 0.51765 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.13333 0.18824 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.12941 0.18431 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.16078 0.21569 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_pos range = { 0.53725 0.55294 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.52549 0.54118 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 6
+   }
+  }
+ }
+ xj_m_frame_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.61176 0.63922 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.43922 0.49412 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.33725 0.39216 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.40784 0.46275 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.68235 0.73725 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.38431 0.43922 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.39216 0.44706 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.58039 0.63529 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.21569 0.30980 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.12549 0.22745 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_pos range = { 0.00000 0.07451 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.38039 0.43529 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.65098 0.69804 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 7
+   }
+  }
+ }
+ xj_m_frame_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_neg range = { 0.44706 0.49804 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.50588 0.56078 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.43922 0.49412 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_pos range = { 0.51373 0.56863 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.52941 0.58431 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.45882 0.49804 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.45098 0.49804 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.58039 0.63529 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.06275 0.15686 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.02745 0.12941 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_pos range = { 0.12157 0.21569 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_pos range = { 0.50196 0.54902 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.54902 0.60392 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 8
+   }
+  }
+ }
+ xj_m_frame_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.60000 0.63137 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.42353 0.45490 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.44706 0.47843 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.60784 0.63922 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.29412 0.32549 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.45098 0.48235 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.56078 0.59216 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.26275 0.31765 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.13725 0.19216 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_pos range = { 0.23137 0.28627 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.41961 0.45098 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.60392 0.63529 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 9
+   }
+  }
+ }
+ xj_m_frame_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.55686 0.61176 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.42745 0.48235 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.43137 0.48627 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.63529 0.69020 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.35294 0.40784 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.40392 0.45882 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.64706 0.70196 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.00000 0.08235 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.08627 0.18824 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.00000 0.08235 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.42745 0.48235 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.62353 0.67843 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 10
+   }
+  }
+ }
+ xj_m_frame_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.54902 0.60392 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.50196 0.52941 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.38824 0.44314 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.37255 0.42745 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.68627 0.74118 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.38431 0.43922 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.37255 0.42745 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.57647 0.63137 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.00000 0.07059 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.04314 0.14510 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.23529 0.32941 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.36078 0.41569 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.60784 0.66275 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 11
+   }
+  }
+ }
+ xj_m_frame_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.51765 0.54902 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.45882 0.49020 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.39216 0.42353 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.44314 0.47451 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.58824 0.61961 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.41176 0.44314 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.41569 0.44706 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.66667 0.69804 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.05098 0.10588 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.10196 0.15686 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_pos range = { 0.07843 0.13333 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.41176 0.44314 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.58824 0.61961 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 12
+   }
+  }
+ }
+ xj_f_frame_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.56471 0.61176 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.39608 0.44314 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.32941 0.37647 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.34510 0.39216 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.76078 0.80784 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.26275 0.30980 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.33333 0.38039 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.63922 0.68627 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.11373 0.20000 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.03529 0.12157 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.35686 0.45098 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.27059 0.29412 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.67451 0.69804 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 1
+   }
+  }
+ }
+ xj_f_frame_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_neg range = { 0.42353 0.45882 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.51765 0.56471 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.45490 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.42353 0.47059 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.52157 0.56863 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.35294 0.40000 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.44314 0.49020 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.53333 0.58039 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.10588 0.19216 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.11765 0.20392 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.41569 0.50980 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.29412 0.34118 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.54118 0.58824 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 2
+   }
+  }
+ }
+ xj_f_frame_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.53333 0.56471 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.43922 0.47059 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.40392 0.43529 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.40000 0.43137 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.68235 0.71373 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.30196 0.33333 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.41569 0.44706 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.62745 0.65882 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.00000 0.03922 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.08627 0.13333 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.25882 0.31373 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.27059 0.28627 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.63922 0.67059 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 3
+   }
+  }
+ }
+ xj_f_frame_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.55294 0.60000 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.37255 0.40000 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.32157 0.36863 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.34118 0.38824 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.78431 0.80784 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.21176 0.25882 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.31765 0.34118 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.67843 0.72549 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.09020 0.17647 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.09412 0.18039 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.13333 0.22745 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.27059 0.29412 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.63922 0.68627 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 4
+   }
+  }
+ }
+ xj_f_frame_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.50980 0.55686 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.44314 0.49020 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.41961 0.46667 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.44706 0.49412 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.63137 0.67843 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.38431 0.43137 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.41961 0.46667 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.65882 0.70588 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.00784 0.09412 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.12549 0.21176 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.09412 0.18824 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.30588 0.35294 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.66275 0.69804 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 5
+   }
+  }
+ }
+ xj_f_frame_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_neg range = { 0.45098 0.48235 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.44314 0.47451 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.42353 0.45490 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.58824 0.61961 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.40784 0.43922 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.42353 0.45490 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.53333 0.56471 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.04706 0.09412 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.08235 0.12941 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.42353 0.47843 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.29804 0.32941 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.57647 0.60784 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 6
+   }
+  }
+ }
+ xj_f_frame_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_neg range = { 0.43137 0.47843 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.42353 0.47059 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.37647 0.42353 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.57255 0.61961 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.39216 0.43922 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.37647 0.42353 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.56078 0.60784 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.01569 0.10196 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.05098 0.13725 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.33725 0.43137 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.27059 0.29412 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.56471 0.61176 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 7
+   }
+  }
+ }
+ xj_f_frame_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.60000 0.63922 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.42745 0.47451 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.31373 0.36078 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.40392 0.45098 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.71765 0.76471 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.32549 0.37255 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.44314 0.49020 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.65882 0.70588 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.22745 0.31373 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.05490 0.14118 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.10980 0.20392 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.29804 0.34510 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.61569 0.66275 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 8
+   }
+  }
+ }
+ xj_f_frame_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.56078 0.59216 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.50196 0.51765 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.47451 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.46275 0.49412 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.53725 0.56863 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.42745 0.45882 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.47843 0.49804 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.60000 0.63137 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.09412 0.14118 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.00000 0.04314 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.03922 0.09412 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.35686 0.38824 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.58824 0.61961 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 9
+   }
+  }
+ }
+ xj_f_frame_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.53725 0.58431 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.37255 0.40784 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.32941 0.37647 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.34902 0.39608 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.72157 0.76863 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.28235 0.32941 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.38824 0.43529 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.62353 0.67059 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.18039 0.26667 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.00000 0.08627 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.32549 0.41961 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.27059 0.29412 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.63529 0.68235 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 10
+   }
+  }
+ }
+ xj_f_frame_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_neg range = { 0.47059 0.49804 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.43137 0.47843 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.43529 0.48235 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.43137 0.47843 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.59216 0.63922 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.42353 0.47059 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.37647 0.42353 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.61176 0.65882 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.00000 0.07843 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.04706 0.13333 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.11373 0.20784 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.31373 0.36078 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.60000 0.64706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 11
+   }
+  }
+ }
+ xj_f_frame_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.61176 0.63922 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.39608 0.42745 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.34118 0.37255 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.38431 0.41569 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.75686 0.78824 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.21176 0.24314 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.38039 0.41176 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.66667 0.69804 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.22745 0.27451 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.00000 0.04706 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.28235 0.33725 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.27059 0.28627 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.67059 0.69804 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 12
+   }
+  }
+ }
+ xj_f_frame_13 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.50980 0.55686 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.40392 0.45098 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.40000 0.44706 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.58431 0.63137 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.35686 0.40392 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.47451 0.49804 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.56078 0.60784 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos range = { 0.01961 0.10588 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_neg range = { 0.03529 0.12157 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.24314 0.33725 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.33333 0.38039 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.60000 0.64706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 13
+   }
+  }
+ }
+ xj_f_frame_14 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_head_height template = head_height_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg range = { 0.40000 0.44706 } }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg range = { 0.38431 0.43137 } }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg range = { 0.35294 0.40000 } }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos range = { 0.65882 0.70588 } }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg range = { 0.34902 0.39608 } }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg range = { 0.36471 0.41176 } }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos range = { 0.60392 0.65098 } }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg range = { 0.06667 0.15294 } }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos range = { 0.06275 0.14902 } }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg range = { 0.23922 0.33333 } }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg range = { 0.27059 0.29412 } }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos range = { 0.60784 0.65490 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_frame
+    var:xj_vis_frame = 14
+   }
+  }
+ }
+}
+xj_founders_detail = { usage = game priority = 34 selection_behavior = max
+ xj_m_detail_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.50196 0.54510 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.41176 0.46667 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.47059 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.43529 0.49020 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.40392 0.45882 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.00392 0.07451 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 1
+   }
+  }
+ }
+ xj_m_detail_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.43137 0.48627 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.54510 0.60000 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.51765 0.57255 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.45882 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.06275 0.13333 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 2
+   }
+  }
+ }
+ xj_m_detail_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.38039 0.41176 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.39608 0.42745 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.58039 0.61176 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_pos range = { 0.51765 0.54902 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.44314 0.47451 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.19608 0.24314 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.09412 0.14118 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.02745 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 3
+   }
+  }
+ }
+ xj_m_detail_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.55686 0.61176 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.44314 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.40784 0.46275 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.44706 0.49804 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.00000 0.07059 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 4
+   }
+  }
+ }
+ xj_m_detail_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.37647 0.43137 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.33725 0.39216 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_pos range = { 0.51765 0.57255 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_pos range = { 0.52549 0.58039 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.12157 0.19216 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 5
+   }
+  }
+ }
+ xj_m_detail_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.45882 0.49020 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.58824 0.61961 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.56471 0.59608 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.41961 0.45098 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.45098 0.48235 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.00784 0.05490 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.09412 0.14118 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.02745 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 6
+   }
+  }
+ }
+ xj_m_detail_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.54902 0.60392 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.39216 0.44706 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.43922 0.49412 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.37647 0.43137 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.05098 0.12157 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 7
+   }
+  }
+ }
+ xj_m_detail_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.44314 0.49804 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.52941 0.58431 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.55294 0.60784 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.42745 0.48235 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_pos range = { 0.50588 0.56078 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.13725 0.20784 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 8
+   }
+  }
+ }
+ xj_m_detail_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.38431 0.41569 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.52549 0.55686 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.36863 0.40000 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.11373 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.09412 0.14118 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.02745 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 9
+   }
+  }
+ }
+ xj_m_detail_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.44706 0.49804 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.44314 0.49804 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.52157 0.57647 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.44706 0.49804 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.06275 0.13333 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 10
+   }
+  }
+ }
+ xj_m_detail_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.52549 0.58039 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.51765 0.57255 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.50196 0.55686 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.41176 0.46667 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.38431 0.43922 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.00000 0.03529 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.04706 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 11
+   }
+  }
+ }
+ xj_m_detail_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.42745 0.45882 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.40392 0.43529 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.52157 0.55294 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.47843 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.03529 0.08235 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.09412 0.14118 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.00000 0.02745 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 12
+   }
+  }
+ }
+ xj_f_detail_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.50196 0.54510 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.56471 0.61176 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.47451 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.42353 0.47059 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.40392 0.45098 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.02353 0.10196 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.12157 0.20784 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg range = { 0.07451 0.16078 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 1
+   }
+  }
+ }
+ xj_f_detail_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.41569 0.46275 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.61176 0.65882 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.54902 0.59608 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.37647 0.42353 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.43922 0.48627 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.13333 0.21176 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.25490 0.34118 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.12157 0.20784 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 2
+   }
+  }
+ }
+ xj_f_detail_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.55294 0.58431 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.43922 0.47059 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.52157 0.55294 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.44706 0.47843 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.37647 0.40784 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.07843 0.12549 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.16471 0.21961 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.01569 0.07059 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 3
+   }
+  }
+ }
+ xj_f_detail_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.51765 0.56471 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.40784 0.44706 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.33333 0.38039 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.03529 0.11373 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.04706 0.13333 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg range = { 0.00000 0.05098 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 4
+   }
+  }
+ }
+ xj_f_detail_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.44314 0.49020 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.37647 0.42353 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.43137 0.47843 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.04314 0.12157 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.15686 0.24314 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg range = { 0.02353 0.10980 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 5
+   }
+  }
+ }
+ xj_f_detail_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.61176 0.64314 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.52941 0.56078 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.40000 0.43137 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.44314 0.47451 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.09020 0.13725 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.31373 0.36863 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.22353 0.27843 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 6
+   }
+  }
+ }
+ xj_f_detail_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.50196 0.52941 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.60392 0.65098 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.47059 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.42353 0.47059 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.45882 0.49804 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.04706 0.12549 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.20392 0.29020 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.20000 0.28627 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 7
+   }
+  }
+ }
+ xj_f_detail_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.47451 0.49804 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.37255 0.41961 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.44314 0.49020 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.37647 0.42353 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.00000 0.04314 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.12157 0.20784 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg range = { 0.28627 0.37255 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 8
+   }
+  }
+ }
+ xj_f_detail_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.41961 0.45098 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.36078 0.39216 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.50588 0.53725 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_pos range = { 0.50196 0.52157 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.41176 0.44314 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.00784 0.05490 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.15294 0.20784 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg range = { 0.07451 0.12941 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 9
+   }
+  }
+ }
+ xj_f_detail_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.55686 0.60392 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.40784 0.43137 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.39216 0.43922 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.33333 0.38039 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.09020 0.16863 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.16078 0.24706 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg range = { 0.06275 0.14902 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 10
+   }
+  }
+ }
+ xj_f_detail_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.41569 0.46275 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg range = { 0.45098 0.49804 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.51373 0.56078 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.41176 0.45882 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.45882 0.49804 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.04314 0.12157 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.29020 0.37647 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.12157 0.20784 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 11
+   }
+  }
+ }
+ xj_f_detail_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.53725 0.56863 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.51765 0.54902 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.46275 0.49412 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.36863 0.40000 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_neg range = { 0.05490 0.10196 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.05098 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg range = { 0.33725 0.39216 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 12
+   }
+  }
+ }
+ xj_f_detail_13 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos range = { 0.50588 0.55294 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.50980 0.55686 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.54118 0.58824 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.45098 0.49804 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.41569 0.46275 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.12549 0.20392 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.31373 0.40000 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.18431 0.27059 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 13
+   }
+  }
+ }
+ xj_f_detail_14 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg range = { 0.41961 0.46667 } }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos range = { 0.50196 0.53725 } }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos range = { 0.51373 0.56078 } }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg range = { 0.42745 0.47451 } }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg range = { 0.41176 0.45882 } }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos range = { 0.07059 0.14902 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos range = { 0.22353 0.30980 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos range = { 0.19216 0.27843 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_detail
+    var:xj_vis_detail = 14
+   }
+  }
+ }
+}
+xj_founders_gaze = { usage = game priority = 34 selection_behavior = max
+ xj_m_gaze_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.45098 0.49804 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.32157 0.34510 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.54510 0.60000 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.53333 0.58431 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.00000 0.08627 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.32549 0.41176 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.45882 0.56078 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.44314 0.54510 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.50196 0.54902 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.63137 0.73333 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.09412 0.18824 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.01569 0.10980 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_low_thickness value = 0.92941 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.88235 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 1
+   }
+  }
+ }
+ xj_m_gaze_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.52157 0.57647 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.37647 0.40000 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.43529 0.49020 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.40392 0.45882 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.53725 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.20000 0.28627 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.18431 0.27059 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.23922 0.34118 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.36078 0.46275 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.50196 0.53725 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.46667 0.56863 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.05490 0.14902 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.20392 0.29804 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_avg_thickness value = 0.95294 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.88235 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 2
+   }
+  }
+ }
+ xj_m_gaze_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.47843 0.49412 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.61176 0.64314 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_pos range = { 0.50196 0.52157 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.45490 0.48627 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_neg range = { 0.04706 0.09412 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.29804 0.34510 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.12157 0.17647 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.25882 0.31373 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.38824 0.41961 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.29804 0.35294 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.00000 0.05490 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.10980 0.16471 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = close_spacing_high_thickness value = 0.97255 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_high_thickness value = 0.84314 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 3
+   }
+  }
+ }
+ xj_m_gaze_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50196 0.55294 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.34510 0.36863 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.45882 0.49804 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.40784 0.46275 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.53725 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.15294 0.23922 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.05098 0.13725 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.32941 0.43137 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.44706 0.54902 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.54902 0.60392 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.69020 0.79216 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.03137 0.12549 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.17255 0.26667 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_low_thickness value = 0.96078 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.96471 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 4
+   }
+  }
+ }
+ xj_m_gaze_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.55294 0.59216 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.40784 0.43137 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.58039 0.63529 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.42745 0.48235 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.45098 0.49020 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_neg range = { 0.00000 0.06275 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.15686 0.24314 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.29804 0.40000 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.20392 0.30588 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.35686 0.41176 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.34118 0.44314 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_neg range = { 0.01176 0.10588 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.20392 0.29804 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = close_spacing_avg_thickness value = 0.99608 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_high_thickness value = 0.92549 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 5
+   }
+  }
+ }
+ xj_m_gaze_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.43922 0.47059 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.43529 0.45882 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.41961 0.45098 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.56078 0.58431 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.14510 0.19216 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.03137 0.07843 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.24314 0.29804 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.33725 0.39216 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.52941 0.56078 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.58431 0.63922 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.21569 0.27059 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.08235 0.13725 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_avg_thickness value = 0.82745 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.78824 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 6
+   }
+  }
+ }
+ xj_m_gaze_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50196 0.53725 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.35686 0.38039 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.53333 0.58824 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_pos range = { 0.50196 0.53725 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_neg range = { 0.01569 0.10196 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.45882 0.54510 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.43137 0.53333 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.35294 0.45490 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.50980 0.56471 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.48627 0.58824 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.02353 0.11765 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.00000 0.07059 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_low_thickness value = 0.95294 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.90588 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 7
+   }
+  }
+ }
+ xj_m_gaze_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.52941 0.58431 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.40392 0.42745 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.37255 0.41961 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.53333 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.20784 0.29412 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.28235 0.36863 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.23137 0.33333 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.20000 0.30196 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.43137 0.48627 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.35294 0.45490 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.07451 0.16863 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.22745 0.32157 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_high_thickness value = 0.98431 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.95294 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 8
+   }
+  }
+ }
+ xj_m_gaze_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.43137 0.46275 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.41569 0.43922 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.60392 0.63529 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_pos range = { 0.52157 0.53725 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.52941 0.56078 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_neg range = { 0.03922 0.08627 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.40392 0.45098 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.35686 0.41176 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.31373 0.36863 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.59608 0.62745 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.78824 0.84314 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.30588 0.36078 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.10196 0.15686 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_avg_thickness value = 0.81961 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_high_thickness value = 0.71765 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 9
+   }
+  }
+ }
+ xj_m_gaze_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.51373 0.56863 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.37647 0.40000 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.54902 0.60392 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.41176 0.46667 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.07451 0.16078 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.17255 0.25882 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.36863 0.47059 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.28627 0.38824 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.47059 0.49804 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.55686 0.65882 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.05882 0.15294 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.09020 0.18431 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = close_spacing_avg_thickness value = 0.95294 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.96863 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 10
+   }
+  }
+ }
+ xj_m_gaze_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.42745 0.47843 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.35294 0.37647 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.45490 0.49804 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.42745 0.48235 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.52549 0.58039 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.11373 0.20000 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.23529 0.32157 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.41569 0.51765 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.38039 0.48235 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.52157 0.57647 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.68627 0.78824 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.14510 0.23922 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.07059 0.16471 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_low_thickness value = 0.94510 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.89020 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 11
+   }
+  }
+ }
+ xj_m_gaze_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.57647 0.59216 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.34118 0.36471 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.51373 0.54510 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.46275 0.49412 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.06275 0.10980 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.38039 0.42745 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.43137 0.48627 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.38431 0.43922 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.44314 0.47451 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.29804 0.35294 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_neg range = { 0.08627 0.14118 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.25882 0.31373 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = close_spacing_low_thickness value = 1.00000 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.98824 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 12
+   }
+  }
+ }
+ xj_f_gaze_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.43137 0.47843 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.30980 0.33333 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_pos range = { 0.50588 0.53725 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.52941 0.57647 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.00000 0.07451 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.23922 0.33333 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.53333 0.60392 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.29804 0.39216 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.56863 0.61569 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.78039 0.86667 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.24706 0.34118 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.01569 0.10980 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_lower_thickness value = 0.97255 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.90196 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 1
+   }
+  }
+ }
+ xj_f_gaze_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50196 0.54902 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.41176 0.43529 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.41961 0.46667 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.37255 0.39608 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.52941 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.34902 0.40392 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.21961 0.31373 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.29020 0.38431 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.46275 0.55686 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.50588 0.55294 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.57647 0.66275 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.05882 0.15294 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.10980 0.20392 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_low_thickness value = 0.92549 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.96078 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 2
+   }
+  }
+ }
+ xj_f_gaze_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50588 0.53725 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.36078 0.38431 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.52941 0.56078 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.44314 0.47451 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.51373 0.54510 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.12549 0.18039 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.03922 0.09412 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.46667 0.52157 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.38824 0.44314 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.60784 0.63922 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.94118 0.98431 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_neg range = { 0.00000 0.03137 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.21569 0.27059 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_lower_thickness value = 1.00000 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_lower_thickness value = 0.97647 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 3
+   }
+  }
+ }
+ xj_f_gaze_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.56078 0.59216 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.30196 0.32549 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_pos range = { 0.50196 0.53725 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.46275 0.49804 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_neg range = { 0.02353 0.11765 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.34902 0.44314 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.55686 0.60392 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.24706 0.34118 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.42353 0.47059 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.68627 0.77255 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_neg range = { 0.01961 0.11373 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.17255 0.26667 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = close_spacing_low_thickness value = 0.97647 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.87059 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 4
+   }
+  }
+ }
+ xj_f_gaze_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.51765 0.56471 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.39608 0.41961 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.54902 0.59608 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.43529 0.48235 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.54902 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.08627 0.18039 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.05490 0.14902 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.40784 0.50196 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.25882 0.35294 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.42353 0.50980 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.15294 0.24706 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.09804 0.19216 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_avg_thickness value = 0.93333 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.85098 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 5
+   }
+  }
+ }
+ xj_f_gaze_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.42745 0.45882 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.34118 0.36471 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.45882 0.49020 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.41176 0.44314 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.54118 0.57255 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.25882 0.31373 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.19608 0.25098 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.36471 0.41961 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.45098 0.50588 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.51373 0.54510 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.82745 0.87451 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.27843 0.33333 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.11765 0.17255 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_low_thickness value = 0.90588 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.86275 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 6
+   }
+  }
+ }
+ xj_f_gaze_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.45098 0.49804 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.41569 0.43922 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.42745 0.47451 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.37255 0.39608 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.52549 0.57255 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.28235 0.37647 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.19216 0.28627 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.33333 0.42745 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.37255 0.46667 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.43922 0.48627 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.66275 0.74902 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.09020 0.18431 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.03529 0.12941 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_lower_thickness value = 0.83137 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.87451 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 7
+   }
+  }
+ }
+ xj_f_gaze_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.45882 0.49804 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.32157 0.34510 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.55294 0.60000 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.47059 0.49804 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50588 0.55294 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.00000 0.08627 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.21569 0.30980 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.49020 0.58431 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.28235 0.37647 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.54510 0.59216 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.56471 0.65098 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.17647 0.27059 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg range = { 0.01569 0.10980 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_lower_thickness value = 0.92941 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.85490 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 8
+   }
+  }
+ }
+ xj_f_gaze_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50980 0.54118 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.40784 0.43137 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.53725 0.56863 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.45098 0.48235 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.46275 0.49412 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.16471 0.21961 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.25098 0.30588 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.33333 0.38824 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.22745 0.28235 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.47451 0.49804 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.51765 0.56471 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.00000 0.03529 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.07843 0.13333 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_avg_thickness value = 0.90196 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.75686 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 9
+   }
+  }
+ }
+ xj_f_gaze_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.44314 0.49020 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.28235 0.30196 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.40784 0.45490 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.52549 0.57255 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.19608 0.29020 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.10196 0.19608 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.55686 0.60392 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.42745 0.52157 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.56078 0.60784 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.86275 0.94902 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.19608 0.29020 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.10196 0.19608 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_lower_thickness value = 0.94118 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_lower_thickness value = 0.94902 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 10
+   }
+  }
+ }
+ xj_f_gaze_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50588 0.55294 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.36863 0.39216 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.56471 0.61176 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.39216 0.43922 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.45882 0.49804 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.22745 0.32157 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.24314 0.33725 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.37255 0.46667 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.21961 0.31373 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.51765 0.56471 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.57255 0.65882 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.00000 0.08627 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.06275 0.15686 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_low_thickness value = 0.96078 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.87059 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 11
+   }
+  }
+ }
+ xj_f_gaze_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.50196 0.52157 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.31373 0.33725 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg range = { 0.47843 0.49804 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.00000 0.04706 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg range = { 0.31765 0.37255 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.49412 0.54902 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.49412 0.54902 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg range = { 0.46667 0.49804 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.38039 0.42745 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_neg range = { 0.00000 0.03137 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.01961 0.07451 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = close_spacing_lower_thickness value = 0.89804 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.77647 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 12
+   }
+  }
+ }
+ xj_f_gaze_13 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg range = { 0.42745 0.47059 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.41569 0.43922 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos range = { 0.51765 0.56471 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.44706 0.49412 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.54118 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.14902 0.24314 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.07451 0.16863 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.41569 0.50980 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.45490 0.54902 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.60392 0.65098 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.85490 0.94118 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.24706 0.34118 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.04314 0.13725 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_avg_thickness value = 0.93725 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.79608 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 13
+   }
+  }
+ }
+ xj_f_gaze_14 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos range = { 0.52549 0.57255 } }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg range = { 0.35686 0.38039 } }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_neg range = { 0.43922 0.48627 } }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg range = { 0.38431 0.43137 } }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos range = { 0.50196 0.54510 } }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos range = { 0.27843 0.37255 } }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos range = { 0.01569 0.10980 } }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg range = { 0.32549 0.41961 } }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg range = { 0.44706 0.54118 } }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos range = { 0.51373 0.56078 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg range = { 0.76471 0.85098 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos range = { 0.03922 0.13333 } }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos range = { 0.12549 0.21961 } }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_low_thickness value = 0.91765 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.94902 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_gaze
+    var:xj_vis_gaze = 14
+   }
+  }
+ }
+}
+xj_founders_bridge = { usage = game priority = 34 selection_behavior = max
+ xj_m_bridge_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.34510 0.43922 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.05882 0.13725 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.13725 0.23137 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.34510 0.43137 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.12157 0.22353 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.07451 0.15294 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.41961 0.51373 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.23529 0.32157 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.27059 0.35686 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 1
+   }
+  }
+ }
+ xj_m_bridge_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.41569 0.50980 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.00000 0.07451 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.02745 0.12157 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.13333 0.21961 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.05098 0.15294 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.04314 0.12157 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.40784 0.50196 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.18431 0.27059 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.25098 0.33725 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 2
+   }
+  }
+ }
+ xj_m_bridge_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.05098 0.10588 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.15294 0.20000 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.14118 0.19608 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.16078 0.21569 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_pos range = { 0.05882 0.11373 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.10980 0.15686 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.04314 0.09804 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.00000 0.04706 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.04314 0.09804 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 3
+   }
+  }
+ }
+ xj_m_bridge_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.48627 0.58039 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.01569 0.09412 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.05882 0.15294 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.31373 0.40000 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.12549 0.22745 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.05098 0.12941 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.55686 0.65098 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.29020 0.37647 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.35294 0.43922 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 4
+   }
+  }
+ }
+ xj_m_bridge_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.18824 0.28235 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.21569 0.29412 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.14510 0.23922 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.46275 0.54902 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.00784 0.10980 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.13333 0.21176 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.23137 0.32549 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.00000 0.06667 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.21961 0.30588 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 5
+   }
+  }
+ }
+ xj_m_bridge_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.19216 0.24706 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.10196 0.14902 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_neg range = { 0.01176 0.06667 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.09412 0.14902 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.01961 0.07451 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.13333 0.18039 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.11373 0.16863 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.32157 0.37647 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.05490 0.10980 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 6
+   }
+  }
+ }
+ xj_m_bridge_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.30588 0.40000 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.10980 0.18824 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.17647 0.27059 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.40392 0.49020 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.05098 0.15294 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.05098 0.12941 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.31765 0.41176 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.12157 0.20784 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.17255 0.25882 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 7
+   }
+  }
+ }
+ xj_m_bridge_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.21569 0.30980 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.06667 0.14510 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.05882 0.15294 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.18824 0.27451 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.00000 0.09804 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.00000 0.04706 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.19608 0.29020 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.09412 0.18039 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.12157 0.20784 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 8
+   }
+  }
+ }
+ xj_m_bridge_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.14902 0.20392 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.18039 0.22745 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.20392 0.25882 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.37255 0.42745 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.00000 0.05098 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.14510 0.19216 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.21569 0.27059 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_pos range = { 0.00000 0.02745 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.14510 0.20000 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 9
+   }
+  }
+ }
+ xj_m_bridge_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.29804 0.39216 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.08627 0.16471 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.12549 0.21961 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.36078 0.44706 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.00000 0.10196 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.00000 0.07843 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.33333 0.42745 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.15686 0.24314 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.20392 0.29020 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 10
+   }
+  }
+ }
+ xj_m_bridge_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.40000 0.49412 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.00000 0.05882 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.07843 0.17255 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.16471 0.25098 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.09412 0.19608 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.03529 0.11373 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.44314 0.53725 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.19216 0.27843 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.25490 0.34118 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 11
+   }
+  }
+ }
+ xj_m_bridge_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.33725 0.39216 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.07059 0.11765 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.08627 0.14118 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.42353 0.47843 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.15686 0.21176 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.01569 0.06275 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.56471 0.61961 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.22745 0.28235 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.32549 0.38039 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 12
+   }
+  }
+ }
+ xj_f_bridge_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.50980 0.60392 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.04706 0.14118 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.08235 0.16863 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.47451 0.56863 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.12941 0.22353 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.01569 0.10980 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.58039 0.67451 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.34510 0.43922 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.34902 0.44314 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 1
+   }
+  }
+ }
+ xj_f_bridge_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.30980 0.40392 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.00000 0.08235 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_neg range = { 0.06275 0.14902 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.09412 0.18824 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.15294 0.24706 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.14118 0.23529 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.38824 0.48235 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.20784 0.30196 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.28235 0.37647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 2
+   }
+  }
+ }
+ xj_f_bridge_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.38039 0.43529 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.04706 0.10196 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.05490 0.10980 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.44706 0.50196 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.20784 0.26275 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.03137 0.08627 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.61176 0.66667 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.30980 0.36471 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.33725 0.39216 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 3
+   }
+  }
+ }
+ xj_f_bridge_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.58431 0.65490 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.06275 0.15686 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.10196 0.18824 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.54902 0.64314 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.07843 0.17255 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.02353 0.11765 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.70588 0.75294 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.40392 0.49804 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.41569 0.50980 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 4
+   }
+  }
+ }
+ xj_f_bridge_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.12941 0.22353 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.16078 0.25490 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.09804 0.18431 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.48235 0.57647 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.00000 0.09020 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.07843 0.17255 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.40000 0.49412 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.09804 0.19216 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.18039 0.27451 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 5
+   }
+  }
+ }
+ xj_f_bridge_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.47843 0.53333 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.11373 0.16863 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_neg range = { 0.02353 0.07843 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.19608 0.25098 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.11373 0.16863 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.07843 0.13333 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.42745 0.48235 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.29412 0.34902 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.22353 0.27843 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 6
+   }
+  }
+ }
+ xj_f_bridge_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.33333 0.42745 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.04706 0.14118 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_neg range = { 0.06275 0.14902 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.08627 0.18039 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.21176 0.30588 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.05882 0.15294 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.31765 0.41176 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.21569 0.30980 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.23922 0.33333 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 7
+   }
+  }
+ }
+ xj_f_bridge_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.31373 0.40784 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.07059 0.16471 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.15294 0.23922 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.50196 0.59608 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.02745 0.12157 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.04314 0.13725 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.38039 0.47451 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.08627 0.18039 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.17647 0.27059 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 8
+   }
+  }
+ }
+ xj_f_bridge_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.27843 0.33333 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.00392 0.05882 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.05882 0.11373 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.33333 0.38824 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.00000 0.05490 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.06275 0.11765 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.31373 0.36863 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.17255 0.22745 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.09804 0.15294 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 9
+   }
+  }
+ }
+ xj_f_bridge_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.60392 0.65490 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.04706 0.14118 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.09020 0.17647 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.43529 0.52941 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.09020 0.18431 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.00000 0.05098 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.45882 0.55294 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.43922 0.53333 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.32941 0.42353 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 10
+   }
+  }
+ }
+ xj_f_bridge_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.18824 0.28235 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos range = { 0.13725 0.23137 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.10980 0.19608 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.27059 0.36471 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_pos range = { 0.00000 0.08627 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg range = { 0.03137 0.12549 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.16471 0.25882 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.04314 0.13725 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.10196 0.19608 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 11
+   }
+  }
+ }
+ xj_f_bridge_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.46667 0.52157 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.00000 0.04706 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.04314 0.09804 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.61569 0.67059 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.11765 0.17255 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.01961 0.07451 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.66667 0.72157 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.36863 0.42353 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.32941 0.38431 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 12
+   }
+  }
+ }
+ xj_f_bridge_13 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.32549 0.41961 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.05490 0.14902 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_neg range = { 0.00784 0.09412 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.19608 0.29020 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.14118 0.23529 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.09412 0.18824 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.46275 0.55686 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.18824 0.28235 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.27059 0.36471 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 13
+   }
+  }
+ }
+ xj_f_bridge_14 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg range = { 0.34510 0.43922 } }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg range = { 0.00000 0.08235 } }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos range = { 0.00784 0.09412 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos range = { 0.22745 0.32157 } }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg range = { 0.07059 0.16471 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos range = { 0.09020 0.18431 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg range = { 0.43922 0.53333 } }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg range = { 0.25098 0.34510 } }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg range = { 0.24314 0.33725 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_bridge
+    var:xj_vis_bridge = 14
+   }
+  }
+ }
+}
+xj_founders_speech = { usage = game priority = 34 selection_behavior = max
+ xj_m_speech_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.45098 0.47451 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.36471 0.38824 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.47843 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.38039 0.40392 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.46667 0.49020 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.20784 0.23137 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 1
+   }
+  }
+ }
+ xj_m_speech_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.51373 0.53725 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.41569 0.43922 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.56078 0.58431 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.44314 0.46667 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.55294 0.57647 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.32157 0.34510 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 2
+   }
+  }
+ }
+ xj_m_speech_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_pos range = { 0.51765 0.52941 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.47843 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.50196 0.52157 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.29412 0.31765 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.04314 0.09020 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.09804 0.15294 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 3
+   }
+  }
+ }
+ xj_m_speech_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.50588 0.52941 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.34902 0.37255 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.54902 0.57255 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.42353 0.44706 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.51765 0.54118 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.23137 0.25490 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 4
+   }
+  }
+ }
+ xj_m_speech_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.46275 0.48627 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.48627 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.43137 0.45490 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.33333 0.35686 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.43529 0.45882 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.20000 0.22353 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 5
+   }
+  }
+ }
+ xj_m_speech_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_pos range = { 0.51765 0.52941 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.58824 0.61176 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_pos range = { 0.50196 0.52157 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.60392 0.62745 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.32549 0.34902 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.04314 0.09020 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.09804 0.15294 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 6
+   }
+  }
+ }
+ xj_m_speech_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.40784 0.43137 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.37647 0.40000 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.47059 0.49412 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.32157 0.34510 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.43529 0.45882 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.17647 0.20000 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 7
+   }
+  }
+ }
+ xj_m_speech_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.50196 0.51373 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_pos range = { 0.51765 0.52941 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.56471 0.58824 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.44706 0.47059 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.53333 0.55686 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.29804 0.32157 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 8
+   }
+  }
+ }
+ xj_m_speech_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.41569 0.43922 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.41569 0.43922 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.43922 0.46275 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.31765 0.34118 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.39608 0.41961 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.23137 0.25490 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.04314 0.09020 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.09804 0.15294 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 9
+   }
+  }
+ }
+ xj_m_speech_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.44706 0.47059 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.52549 0.54902 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.47451 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.50196 0.51373 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.26275 0.28627 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 10
+   }
+  }
+ }
+ xj_m_speech_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.46275 0.48627 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.40784 0.43137 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.54902 0.57255 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.40000 0.42353 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.56863 0.59216 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.29412 0.31765 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.02745 0.10588 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.07451 0.17647 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 11
+   }
+  }
+ }
+ xj_m_speech_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.45098 0.47451 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.40392 0.42745 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.46667 0.49020 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.38039 0.40392 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.45882 0.48235 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.20784 0.23137 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.04314 0.09020 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.09804 0.15294 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = no is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 12
+   }
+  }
+ }
+ xj_f_speech_1 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.45098 0.47451 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.29412 0.30588 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.50196 0.51765 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.38039 0.40392 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.47059 0.49412 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.23529 0.25882 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.17255 0.26667 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.12157 0.21569 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 1
+   }
+  }
+ }
+ xj_f_speech_2 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.53333 0.55686 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.34902 0.37255 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.60392 0.62745 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.48627 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.58431 0.60784 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.32157 0.34510 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.09412 0.18824 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.09412 0.18824 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 2
+   }
+  }
+ }
+ xj_f_speech_3 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.46667 0.49020 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.31765 0.34118 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.56863 0.59216 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.44706 0.47059 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.54118 0.56471 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.24706 0.27059 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.06667 0.12157 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.21961 0.27451 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 3
+   }
+  }
+ }
+ xj_f_speech_4 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.41961 0.44314 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.29412 0.30588 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.44314 0.46667 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.40392 0.42745 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.44314 0.46667 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.13725 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.19216 0.28627 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.23922 0.33333 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 4
+   }
+  }
+ }
+ xj_f_speech_5 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.50196 0.51373 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.40784 0.43137 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.52941 0.55294 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.44314 0.46667 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.20000 0.22353 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_pos range = { 0.03922 0.13333 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_pos range = { 0.00000 0.07451 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 5
+   }
+  }
+ }
+ xj_f_speech_6 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.50980 0.53333 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.36078 0.38431 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.58824 0.61176 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_pos range = { 0.50588 0.52941 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.56078 0.58431 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.27843 0.30196 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.13725 0.19216 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.09412 0.14902 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 6
+   }
+  }
+ }
+ xj_f_speech_7 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.48235 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.29412 0.30588 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.52941 0.55294 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.44314 0.46667 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.56863 0.59216 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.27843 0.30196 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.29020 0.38431 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.16863 0.26275 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 7
+   }
+  }
+ }
+ xj_f_speech_8 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.43137 0.45490 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.36078 0.38431 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg range = { 0.47843 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.36078 0.38431 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.50196 0.52549 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.16471 0.18824 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.14510 0.23922 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.11765 0.21176 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 8
+   }
+  }
+ }
+ xj_f_speech_9 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.50196 0.51765 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.40392 0.42745 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.52157 0.54510 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.43529 0.45882 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.52157 0.54510 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.23922 0.26275 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.00000 0.05098 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_pos range = { 0.10196 0.15686 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 9
+   }
+  }
+ }
+ xj_f_speech_10 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.43137 0.45490 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.29412 0.30588 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.52549 0.54902 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.34902 0.37255 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.47059 0.49412 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.13725 0.16078 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.12549 0.21961 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.21961 0.31373 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 10
+   }
+  }
+ }
+ xj_f_speech_11 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.47451 0.49804 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.35294 0.37647 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.54118 0.56471 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_pos range = { 0.50196 0.51765 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.59216 0.61569 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.25882 0.28235 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.10980 0.20392 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.12157 0.21569 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 11
+   }
+  }
+ }
+ xj_f_speech_12 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg range = { 0.40000 0.42353 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.30980 0.33333 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.50588 0.52941 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.36078 0.38431 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg range = { 0.44314 0.46667 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.17255 0.19608 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.13333 0.18824 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.20392 0.25882 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 12
+   }
+  }
+ }
+ xj_f_speech_13 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.54902 0.57255 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.35686 0.38039 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.60000 0.62353 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_pos range = { 0.52157 0.54510 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.55294 0.57647 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.27451 0.29804 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.16863 0.26275 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.10196 0.19608 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 13
+   }
+  }
+ }
+ xj_f_speech_14 = {
+  dna_modifiers = {
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos range = { 0.50196 0.51373 } }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg range = { 0.29804 0.32157 } }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos range = { 0.57255 0.59608 } }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg range = { 0.47059 0.49412 } }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos range = { 0.50588 0.52941 } }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg range = { 0.28235 0.30588 } }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg range = { 0.14118 0.23529 } }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg range = { 0.10196 0.19608 } }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_speech
+    var:xj_vis_speech = 14
+   }
+  }
+ }
+}
+xj_founders_paint = { usage = game priority = 35 selection_behavior = max
+ xj_f_paint_1 = {
+  dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_moon_paint value = 0.62353 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_paint
+    var:xj_vis_paint = 1
+   }
+  }
+ }
+ xj_f_paint_2 = {
+  dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_lotus_paint value = 0.65098 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_paint
+    var:xj_vis_paint = 2
+   }
+  }
+ }
+ xj_f_paint_3 = {
+  dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_pine_paint value = 0.67843 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_paint
+    var:xj_vis_paint = 3
+   }
+  }
+ }
+ xj_f_paint_4 = {
+  dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_apricot_paint value = 0.70588 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_paint
+    var:xj_vis_paint = 4
+   }
+  }
+ }
+ xj_f_paint_5 = {
+  dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_dawn_paint value = 0.73333 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_paint
+    var:xj_vis_paint = 5
+   }
+  }
+ }
+ xj_f_paint_6 = {
+  dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_tea_paint value = 0.76078 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_paint
+    var:xj_vis_paint = 6
+   }
+  }
+ }
+ xj_f_paint_7 = {
+  dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_amethyst_paint value = 0.78824 }
+  }
+  weight = {
+   base = 0
+   modifier = {
+    add = 100 exists = this is_alive = yes is_female = yes is_adult = yes
+    has_variable = xj_vis_paint
+    var:xj_vis_paint = 7
+   }
+  }
+ }
+}

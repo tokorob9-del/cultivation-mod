@@ -1,0 +1,1008 @@
+﻿xj_custom_dress = { usage = customization interface_position = 7 priority = 110
+ xj_custom_dress_wear_common_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.25098 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_common2_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.74902 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_tang_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_era1_nobility_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_song_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_era2_nobility_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_dao_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_taoist_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_sutra_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_buddhist_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_roy_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_royalty_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_gauze_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = gdp_chinese_nobility_clothes value = 0.74902 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_silk2_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = gdp_chinese_royalty_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_song1_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.13725 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_tang1_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.02745 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_roy1_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.08235 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_song2_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.30588 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_tang2_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.19608 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_roy2_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.25098 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_song3_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.47059 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_tang3_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.36078 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_roy3_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.41569 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_song4_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.63922 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_tang4_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.52941 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_roy4_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.58431 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_song5_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.80392 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_tang5_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.69412 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_roy5_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.74902 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_song6_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.97255 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_tang6_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.86275 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_roy6_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.91765 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_war_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_war_nobility_clothes value = 0.25098 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_war2_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_war_nobility_clothes value = 0.74902 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_common_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.25098 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_common2_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.74902 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_nobleA_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_era1_nobility_clothes value = 0.25098 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_nobleB_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_era2_nobility_clothes value = 0.74902 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_court_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_high_nobility_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_ceremony_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_royalty_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_silk_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = gdp_chinese_nobility_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_dao_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_taoist_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_sutra_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_buddhist_clothes value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_war_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_war_nobility_clothes value = 0.25098 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_dress_wear_war2_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = clothes template = tgp_chinese_war_nobility_clothes value = 0.74902 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+}
+xj_custom_locks = { usage = customization interface_position = 8 priority = 110
+ xj_custom_locks_chinese_1_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.12549 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_2_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.37647 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_3_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.62353 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_4_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.87451 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_buddha_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_rag_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_0 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_hawk_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_1 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_jade_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_2 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_pin_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_3 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_lotus_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_4 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_gold_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_5 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_river_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_6 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_reed_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_7 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_stem_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_8 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_shadow_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_9 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_pearl_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_10 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_flare_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_11 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_gray_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_12 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_book_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_13 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_knot_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_14 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_crown_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_15 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_loose_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_16 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_plain_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_17 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_1_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.05098 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_2_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.14902 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_3_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.25098 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_4_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.34902 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_5_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.45098 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_6_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.54902 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_7_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.65098 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_8_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.74902 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_9_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.85098 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_chinese_10_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = tgp_chinese_hairstyles value = 0.94902 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_buddha_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_locks template = xj_no_locks value = 0.50196 }
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_braid_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_0 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_ring_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_1 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_mist_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_2 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_lily_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_3 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_reed_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_4 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_goldf_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_5 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_wing_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_6 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_low_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_7 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_loop_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_8 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_bow_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_9 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_ribbon_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_10 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_rose_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_11 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_calm_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_12 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_fold_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_13 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_fern_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_14 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_fan_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_15 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_silver_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_16 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_locks_plainf_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_17 value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+}
+xj_custom_jade = { usage = customization interface_position = 9 priority = 110
+ xj_custom_jade_none_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = bare value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_pool_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_pool value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_feather_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_feather value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_eclipse_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_eclipse value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_moon_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_moon value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_mount_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_mount value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_cloud_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_cloud value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_sun_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_sun value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_lotus_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_lotus value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_night_m = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_night value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = no is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_none_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = bare value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_pool_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_pool value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_feather_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_feather value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_eclipse_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_eclipse value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_moon_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_moon value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_mount_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_mount value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_cloud_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_cloud value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_sun_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_sun value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_lotus_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_lotus value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_jade_night_f = {
+   dna_modifiers = {
+ accessory = { mode = add gene = xj_jade template = xj_night value = 0.50196 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+}
+xj_custom_paint = { usage = customization interface_position = 10 priority = 110
+ xj_custom_paint_unpainted_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_unpainted value = 0.00000 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_moon_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_moon_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_apricot_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_apricot_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_orchid_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_orchid_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_amethyst_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_amethyst_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_pine_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_pine_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_lotus_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_lotus_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_dawn_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_dawn_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+ xj_custom_paint_tea_f = {
+   dna_modifiers = {
+ morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+ morph = { mode = add gene = xj_rouge template = xj_tea_paint value = 0.89804 }
+   }
+   is_valid_custom = { trigger_if = { limit = { exists = root } is_female = yes is_adult = yes } }
+   weight = { base = 0 }
+ }
+}

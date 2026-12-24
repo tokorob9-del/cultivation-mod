@@ -1,0 +1,335 @@
+﻿xjj_lake_attire = { usage = game selection_behavior = max priority = 87
+ xjj_attire_wan = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_taoist_clothes value = 0.50196 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_7 value = 0.50196 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_lower_thickness value = 0.95294 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_lower_thickness value = 0.92157 }
+   morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+   morph = { mode = add gene = xj_rouge template = xj_moon_paint value = 0.77255 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes this ?= character:xjj_wan } }
+ }
+ xjj_attire_tian = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_era1_nobility_clothes value = 0.25490 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_8 value = 0.50196 }
+   morph = { mode = replace gene = gene_head_width template = head_width_neg value = 0.46667 }
+   morph = { mode = replace gene = gene_head_height template = head_height_neg value = 0.46667 }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg value = 0.42353 }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos value = 0.63529 }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg value = 0.41961 }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg value = 0.41176 }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg value = 0.39608 }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos value = 0.58431 }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg value = 0.37255 }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg value = 0.41176 }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg value = 0.42745 }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos value = 0.13333 }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos value = 0.07843 }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos value = 0.03137 }
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_neg value = 0.49020 }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos value = 0.51373 }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg value = 0.40784 }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos value = 0.54118 }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg value = 0.42745 }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg value = 0.41176 }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg value = 0.20784 }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos value = 0.29020 }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg value = 0.29020 }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_pos value = 0.60784 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg value = 0.50196 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_forward template = forehead_brow_forward_pos value = 0.03922 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos value = 0.13333 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_neg value = 0.12941 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_width template = forehead_brow_width_pos value = 0.36078 }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_neg value = 0.05882 }
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg value = 0.45098 }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_neg value = 0.03137 }
+   morph = { mode = replace gene = gene_bs_nose_nostril_height template = nose_nostril_height_neg value = 0.17647 }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg value = 0.35686 }
+   morph = { mode = replace gene = gene_bs_nose_profile template = nose_profile_pos value = 0.13333 }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos value = 0.36863 }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg value = 0.20392 }
+   morph = { mode = replace gene = gene_bs_nose_size template = nose_size_neg value = 0.23922 }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg value = 0.10980 }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg value = 0.26667 }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg value = 0.53333 }
+   morph = { mode = replace gene = gene_mouth_corner_depth template = mouth_corner_depth_neg value = 0.49020 }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos value = 0.56863 }
+   morph = { mode = replace gene = gene_mouth_forward template = mouth_forward_neg value = 0.36863 }
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg value = 0.44706 }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg value = 0.34118 }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg value = 0.41961 }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_neg value = 0.49020 }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg value = 0.24706 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_def template = mouth_lower_lip_def_pos value = 0.27059 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos value = 0.18431 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_pad template = mouth_lower_lip_pad_neg value = 0.18431 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg value = 0.11373 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_def template = mouth_philtrum_def_pos value = 0.18431 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_shape template = mouth_philtrum_shape_pos value = 0.06667 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_width template = mouth_philtrum_width_neg value = 0.31373 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_def template = mouth_upper_lip_def_pos value = 0.12157 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_neg value = 0.02745 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_profile template = mouth_upper_lip_profile_pos value = 0.12941 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg value = 0.09412 }
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos value = 0.54510 }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos value = 0.54510 }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_neg value = 0.45490 }
+   morph = { mode = replace gene = gene_forehead_height template = forehead_height_pos value = 0.58431 }
+   morph = { mode = replace gene = gene_head_top_height template = head_top_height_pos value = 0.52157 }
+   morph = { mode = replace gene = gene_head_top_width template = head_top_width_neg value = 0.49020 }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos value = 0.63137 }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg value = 0.29020 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_lower_thickness value = 0.92941 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_low_thickness value = 0.88627 }
+   morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+   morph = { mode = add gene = xj_rouge template = xj_lotus_paint value = 0.59608 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes this ?= character:xjj_tian } }
+ }
+ xjj_attire_rou = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.75294 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_0 value = 0.50196 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = far_spacing_low_thickness value = 0.92941 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.88235 }
+   morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+   morph = { mode = add gene = xj_rouge template = xj_apricot_paint value = 0.47059 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes this ?= character:xjj_rou } }
+ }
+ xjj_attire_feng = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_war_nobility_clothes value = 0.50196 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_war_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_1 value = 0.50196 }
+   accessory = { mode = add gene = beards template = no_beard value = 0.50196 }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos value = 0.50196 }
+   morph = { mode = replace gene = gene_head_height template = head_height_pos value = 0.55686 }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg value = 0.45490 }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos value = 0.54510 }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_pos value = 0.54510 }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg value = 0.49412 }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg value = 0.49804 }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos value = 0.66667 }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg value = 0.41961 }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg value = 0.44706 }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_pos value = 0.27843 }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos value = 0.18431 }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos value = 0.05882 }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_neg value = 0.03922 }
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos value = 0.58039 }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos value = 0.53725 }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg value = 0.41569 }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_neg value = 0.49020 }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_pos value = 0.50980 }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg value = 0.28627 }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_pos value = 0.28627 }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos value = 0.11373 }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg value = 0.30588 }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg value = 0.45098 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg value = 0.50980 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_forward template = forehead_brow_forward_pos value = 0.30588 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_neg value = 0.01569 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos value = 0.23529 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_width template = forehead_brow_width_pos value = 0.44706 }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos value = 0.12941 }
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg value = 0.30588 }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos value = 0.20784 }
+   morph = { mode = replace gene = gene_bs_nose_nostril_height template = nose_nostril_height_neg value = 0.10196 }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg value = 0.19216 }
+   morph = { mode = replace gene = gene_bs_nose_profile template = nose_profile_pos value = 0.23529 }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos value = 0.41569 }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg value = 0.09412 }
+   morph = { mode = replace gene = gene_bs_nose_size template = nose_size_neg value = 0.05490 }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_neg value = 0.06275 }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg value = 0.09412 }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg value = 0.24706 }
+   morph = { mode = replace gene = gene_mouth_corner_depth template = mouth_corner_depth_pos value = 0.54510 }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_pos value = 0.54510 }
+   morph = { mode = replace gene = gene_mouth_forward template = mouth_forward_neg value = 0.42745 }
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_pos value = 0.50196 }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg value = 0.48235 }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg value = 0.41961 }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos value = 0.51765 }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg value = 0.28235 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_def template = mouth_lower_lip_def_pos value = 0.24706 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos value = 0.14902 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_pad template = mouth_lower_lip_pad_neg value = 0.18824 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg value = 0.10588 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_def template = mouth_philtrum_def_pos value = 0.28235 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_shape template = mouth_philtrum_shape_pos value = 0.08235 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_width template = mouth_philtrum_width_neg value = 0.08235 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_def template = mouth_upper_lip_def_pos value = 0.21176 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos value = 0.00392 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_profile template = mouth_upper_lip_profile_pos value = 0.18824 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg value = 0.16863 }
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_neg value = 0.44706 }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_neg value = 0.47843 }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos value = 0.52157 }
+   morph = { mode = replace gene = gene_forehead_height template = forehead_height_pos value = 0.50196 }
+   morph = { mode = replace gene = gene_head_top_height template = head_top_height_pos value = 0.57647 }
+   morph = { mode = replace gene = gene_head_top_width template = head_top_width_pos value = 0.54118 }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos value = 0.58431 }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_pos value = 0.58039 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = close_spacing_avg_thickness value = 0.97647 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.97255 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes this ?= character:xjj_feng } }
+ }
+ xjj_attire_ling = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.13725 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_2 value = 0.50196 }
+   accessory = { mode = add gene = beards template = no_beard value = 0.50196 }
+   morph = { mode = replace gene = gene_head_width template = head_width_pos value = 0.50980 }
+   morph = { mode = replace gene = gene_head_height template = head_height_pos value = 0.54902 }
+   morph = { mode = replace gene = gene_head_profile template = head_profile_neg value = 0.43529 }
+   morph = { mode = replace gene = gene_jaw_angle template = jaw_angle_pos value = 0.66667 }
+   morph = { mode = replace gene = gene_jaw_forward template = jaw_forward_neg value = 0.49804 }
+   morph = { mode = replace gene = gene_jaw_height template = jaw_height_neg value = 0.47451 }
+   morph = { mode = replace gene = gene_jaw_width template = jaw_width_neg value = 0.43922 }
+   morph = { mode = replace gene = gene_chin_forward template = chin_forward_pos value = 0.66275 }
+   morph = { mode = replace gene = gene_chin_height template = chin_height_neg value = 0.41176 }
+   morph = { mode = replace gene = gene_chin_width template = chin_width_neg value = 0.42353 }
+   morph = { mode = replace gene = gene_bs_jaw_def template = jaw_def_neg value = 0.12549 }
+   morph = { mode = replace gene = gene_bs_cheek_forward template = cheek_forward_pos value = 0.09412 }
+   morph = { mode = replace gene = gene_bs_cheek_height template = cheek_height_pos value = 0.03137 }
+   morph = { mode = replace gene = gene_bs_cheek_width template = cheek_width_pos value = 0.04706 }
+   morph = { mode = replace gene = gene_eye_angle template = eye_angle_pos value = 0.50588 }
+   morph = { mode = replace gene = gene_eye_depth template = eye_depth_pos value = 0.53725 }
+   morph = { mode = replace gene = gene_eye_height template = eye_height_neg value = 0.41176 }
+   morph = { mode = replace gene = gene_eye_distance template = eye_distance_pos value = 0.50980 }
+   morph = { mode = replace gene = gene_eye_shut template = eye_shut_neg value = 0.46667 }
+   morph = { mode = replace gene = gene_bs_eye_corner_depth template = eye_corner_depth_neg value = 0.47451 }
+   morph = { mode = replace gene = gene_bs_eye_fold_shape template = eye_fold_shape_neg value = 0.25882 }
+   morph = { mode = replace gene = gene_bs_eye_size template = eye_size_pos value = 0.18039 }
+   morph = { mode = replace gene = gene_bs_eye_upper_lid_size template = eye_upper_lid_size_neg value = 0.43922 }
+   morph = { mode = replace gene = gene_forehead_brow_height template = forehead_brow_height_neg value = 0.49412 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_curve template = forehead_brow_curve_neg value = 0.59216 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_forward template = forehead_brow_forward_pos value = 0.29804 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_inner_height template = forehead_brow_inner_height_pos value = 0.08627 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_outer_height template = forehead_brow_outer_height_pos value = 0.10196 }
+   morph = { mode = replace gene = gene_bs_forehead_brow_width template = forehead_brow_width_pos value = 0.33725 }
+   morph = { mode = replace gene = gene_bs_nose_forward template = nose_forward_pos value = 0.16471 }
+   morph = { mode = replace gene = gene_bs_nose_height template = nose_height_neg value = 0.42353 }
+   morph = { mode = replace gene = gene_bs_nose_length template = nose_length_pos value = 0.16078 }
+   morph = { mode = replace gene = gene_bs_nose_nostril_height template = nose_nostril_height_neg value = 0.13725 }
+   morph = { mode = replace gene = gene_bs_nose_nostril_width template = nose_nostril_width_neg value = 0.21569 }
+   morph = { mode = replace gene = gene_bs_nose_profile template = nose_profile_pos value = 0.17255 }
+   morph = { mode = replace gene = gene_bs_nose_ridge_angle template = nose_ridge_angle_pos value = 0.36078 }
+   morph = { mode = replace gene = gene_bs_nose_ridge_width template = nose_ridge_width_neg value = 0.01961 }
+   morph = { mode = replace gene = gene_bs_nose_size template = nose_size_neg value = 0.01961 }
+   morph = { mode = replace gene = gene_bs_nose_tip_angle template = nose_tip_angle_pos value = 0.03529 }
+   morph = { mode = replace gene = gene_bs_nose_tip_forward template = nose_tip_forward_neg value = 0.26275 }
+   morph = { mode = replace gene = gene_bs_nose_tip_width template = nose_tip_width_neg value = 0.42353 }
+   morph = { mode = replace gene = gene_mouth_corner_depth template = mouth_corner_depth_pos value = 0.53333 }
+   morph = { mode = replace gene = gene_mouth_corner_height template = mouth_corner_height_neg value = 0.47059 }
+   morph = { mode = replace gene = gene_mouth_forward template = mouth_forward_neg value = 0.41176 }
+   morph = { mode = replace gene = gene_mouth_height template = mouth_height_neg value = 0.47059 }
+   morph = { mode = replace gene = gene_mouth_width template = mouth_width_neg value = 0.43529 }
+   morph = { mode = replace gene = gene_mouth_upper_lip_size template = mouth_upper_lip_size_neg value = 0.41961 }
+   morph = { mode = replace gene = gene_mouth_lower_lip_size template = mouth_lower_lip_size_pos value = 0.51373 }
+   morph = { mode = replace gene = gene_mouth_open template = mouth_open_neg value = 0.25490 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_def template = mouth_lower_lip_def_pos value = 0.30980 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_full template = mouth_lower_lip_full_pos value = 0.13725 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_pad template = mouth_lower_lip_pad_neg value = 0.07059 }
+   morph = { mode = replace gene = gene_bs_mouth_lower_lip_width template = mouth_lower_lip_width_neg value = 0.07059 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_def template = mouth_philtrum_def_pos value = 0.32941 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_shape template = mouth_philtrum_shape_pos value = 0.12549 }
+   morph = { mode = replace gene = gene_bs_mouth_philtrum_width template = mouth_philtrum_width_neg value = 0.16078 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_def template = mouth_upper_lip_def_pos value = 0.29412 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_full template = mouth_upper_lip_full_pos value = 0.06275 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_profile template = mouth_upper_lip_profile_pos value = 0.12941 }
+   morph = { mode = replace gene = gene_bs_mouth_upper_lip_width template = mouth_upper_lip_width_neg value = 0.19216 }
+   morph = { mode = replace gene = gene_forehead_angle template = forehead_angle_pos value = 0.50980 }
+   morph = { mode = replace gene = gene_forehead_roundness template = forehead_roundness_pos value = 0.51373 }
+   morph = { mode = replace gene = gene_forehead_width template = forehead_width_pos value = 0.55686 }
+   morph = { mode = replace gene = gene_forehead_height template = forehead_height_pos value = 0.56078 }
+   morph = { mode = replace gene = gene_head_top_height template = head_top_height_pos value = 0.54118 }
+   morph = { mode = replace gene = gene_head_top_width template = head_top_width_pos value = 0.52941 }
+   morph = { mode = replace gene = gene_neck_length template = neck_length_pos value = 0.65098 }
+   morph = { mode = replace gene = gene_neck_width template = neck_width_neg value = 0.45490 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_avg_thickness value = 0.97647 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.97255 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes has_character_flag = xjj_ling } }
+ }
+ xjj_attire_dong = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.32941 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_3 value = 0.50196 }
+   accessory = { mode = add gene = beards template = no_beard value = 0.50196 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_avg_thickness value = 0.97647 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.97255 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes this ?= character:xjj_dong } }
+ }
+ xjj_attire_lu = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_era2_nobility_clothes value = 0.25098 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_3 value = 0.50196 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_low_thickness value = 0.92157 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_avg_thickness value = 0.89804 }
+   morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+   morph = { mode = add gene = xj_rouge template = xj_orchid_paint value = 0.65098 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes has_character_flag = xjj_lu } }
+ }
+ xjj_attire_yu = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.25098 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_12 value = 0.50196 }
+   morph = { mode = replace gene = gene_eyebrows_shape template = avg_spacing_lower_thickness value = 0.88627 }
+   morph = { mode = replace gene = gene_eyebrows_fullness template = layer_2_lower_thickness value = 0.86275 }
+   morph = { mode = add gene = gene_makeup template = no_makeup value = 0 }
+   morph = { mode = add gene = xj_rouge template = xj_apricot_paint value = 0.63529 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes has_character_flag = xjj_yu } }
+ }
+ xjj_attire_xuan = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_era1_nobility_clothes value = 0.75294 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_13 value = 0.50196 }
+   accessory = { mode = add gene = beards template = no_beard value = 0.50196 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this is_adult = yes this ?= character:xj_4 } }
+ }
+}

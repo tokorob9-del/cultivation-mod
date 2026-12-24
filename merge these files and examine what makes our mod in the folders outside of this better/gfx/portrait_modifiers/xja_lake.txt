@@ -1,0 +1,25 @@
+﻿xja_lake_clothes = { usage = game selection_behavior = max priority = 87
+ xja_dress_jingming = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.41961 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = xj_locks template = xj_locks_4 value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.50196 }
+   accessory = { mode = add gene = beards template = no_beard value = 0.50196 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this age >= 12 exists = character:xja_jingming this = character:xja_jingming } }
+ }
+ xja_dress_zheyan = {
+  dna_modifiers = {
+   accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.12157 }
+   accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+   accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+   accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+   accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.50196 }
+   accessory = { mode = add gene = beards template = tgp_chinese_beards value = 0.29804 }
+  }
+  weight = { base = 0 modifier = { add = 3000 exists = this age >= 12 exists = character:xja_zheyan this = character:xja_zheyan } }
+ }
+}

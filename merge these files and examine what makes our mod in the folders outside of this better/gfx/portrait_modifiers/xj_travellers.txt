@@ -1,0 +1,372 @@
+﻿xj_visitors_hair = { usage = game priority = 86 selection_behavior = max
+ xj_visit_hair_m_1 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_0 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 1 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_2 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_1 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 2 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_3 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_2 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 3 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_4 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_3 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 4 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_5 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_4 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 5 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_6 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_6 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 6 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_7 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_8 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 7 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_8 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_9 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 8 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_9 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_10 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 9 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_10 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_13 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 10 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_11 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_14 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 11 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_m_12 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_17 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_hair var:xj_vis_hair = 12 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_1 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_0 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 1 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_2 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_1 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 2 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_3 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_2 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 3 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_4 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_3 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 4 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_5 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_4 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 5 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_6 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_5 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 6 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_7 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_7 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 7 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_8 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_9 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 8 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_9 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_10 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 9 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_10 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_11 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 10 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_11 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_13 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 11 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_hair_f_12 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = hairstyles template = no_hairstyles value = 0.50196 }
+ accessory = { mode = add gene = xj_locks template = xj_locks_14 value = 0.50196 }
+ accessory = { mode = add gene = headgear template = no_headgear value = 0.50196 }
+ accessory = { mode = add gene = cloaks template = no_cloak value = 0.50196 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_hair var:xj_vis_hair = 12 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+}
+xj_visitors_dye = { usage = game priority = 86 selection_behavior = max
+ xj_visit_dye_m_1 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.25098 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 1 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_m_2 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.80392 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 2 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_m_3 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.13725 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 3 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_m_4 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.36078 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 4 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_m_5 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.08235 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 5 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_m_6 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.69412 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 6 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_m_7 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_ministers value = 0.30588 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 7 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_m_8 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.74902 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = no has_variable = xj_vis_dye var:xj_vis_dye = 8 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_1 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_commoner_clothes value = 0.25098 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 1 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_2 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_era1_nobility_clothes value = 0.25098 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 2 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_3 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_era2_nobility_clothes value = 0.74902 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 3 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_4 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_taoist_clothes value = 0.50196 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 4 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_5 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_era2_nobility_clothes value = 0.74902 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 5 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_6 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_taoist_clothes value = 0.50196 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.75294 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 6 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_7 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_era2_nobility_clothes value = 0.74902 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 7 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+ xj_visit_dye_f_8 = {
+ dna_modifiers = {
+  accessory = { mode = add gene = clothes template = tgp_chinese_high_nobility_clothes value = 0.50196 }
+ accessory = { mode = add gene = legwear template = tgp_chinese_nobility_legwear value = 0.25098 }
+ }
+ weight = { base = 0 modifier = { add = 20 exists = this is_alive = yes is_adult = yes is_from_ruler_designer = no
+  is_female = yes has_variable = xj_vis_dye var:xj_vis_dye = 8 NOT = { OR = { faith = faith:xj_line_lotus has_trait = xj_b1 has_trait = xj_b2 has_trait = xj_b3 has_trait = xj_b4 } } } }
+}
+}
