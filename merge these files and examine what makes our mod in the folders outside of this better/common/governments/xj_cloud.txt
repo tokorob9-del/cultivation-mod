@@ -1,0 +1,15 @@
+﻿xj_cave_government = {
+ government_rules = {
+  rulers_should_have_dynasty = no
+  disable_regnal_numbers = yes
+  court_generate_spouses = no
+  use_title_tier_modifiers = no
+  dynasty_named_realms = no
+ }
+ royal_court = none
+ mechanic_type = feudal
+ primary_holding = castle_holding
+ vassal_contract_group = feudal_vassal
+ color = { 0.184 0.32 0.37 }
+ build_queue_reserve_categories = { gold }
+}

@@ -1,0 +1,13 @@
+﻿c_nf_xj_xiaofu = {
+ color = { 89 117 135 }
+ capital = c_xj_shudu
+ dlc_feature = all_under_heaven
+ ai_primary_priority = { add = -1000 }
+}
+d_xj_wufu = {
+ color = { 117 85 64 }
+ capital = c_xj_shudu
+ definite_form = yes
+ can_create = { always = no }
+ can_create_on_partition = { always = no }
+}

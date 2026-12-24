@@ -1,0 +1,242 @@
+﻿xjj_ling = {
+ template = "asian"
+ using = "han"
+ visible = no
+ skin_color = { 1 = { 0.42353 0.28235 0.42745 0.28627 } }
+ eye_color = { 1 = { 0.27451 0.87451 0.27843 0.87843 } }
+ hair_color = { 1 = { 0.05490 0.95294 0.05882 0.95686 } }
+ gene_head_width = { 1 = { name = head_width_pos range = { 0.50980 0.50980 } } }
+ gene_head_height = { 1 = { name = head_height_pos range = { 0.54902 0.54902 } } }
+ gene_head_profile = { 1 = { name = head_profile_neg range = { 0.43529 0.43529 } } }
+ gene_jaw_angle = { 1 = { name = jaw_angle_pos range = { 0.66667 0.66667 } } }
+ gene_jaw_forward = { 1 = { name = jaw_forward_neg range = { 0.49804 0.49804 } } }
+ gene_jaw_height = { 1 = { name = jaw_height_neg range = { 0.47451 0.47451 } } }
+ gene_jaw_width = { 1 = { name = jaw_width_neg range = { 0.43922 0.43922 } } }
+ gene_chin_forward = { 1 = { name = chin_forward_pos range = { 0.66275 0.66275 } } }
+ gene_chin_height = { 1 = { name = chin_height_neg range = { 0.41176 0.41176 } } }
+ gene_chin_width = { 1 = { name = chin_width_neg range = { 0.42353 0.42353 } } }
+ gene_bs_jaw_def = { 1 = { name = jaw_def_neg range = { 0.12549 0.12549 } } }
+ gene_bs_cheek_forward = { 1 = { name = cheek_forward_pos range = { 0.09412 0.09412 } } }
+ gene_bs_cheek_height = { 1 = { name = cheek_height_pos range = { 0.03137 0.03137 } } }
+ gene_bs_cheek_width = { 1 = { name = cheek_width_pos range = { 0.04706 0.04706 } } }
+ gene_eye_angle = { 1 = { name = eye_angle_pos range = { 0.50588 0.50588 } } }
+ gene_eye_depth = { 1 = { name = eye_depth_pos range = { 0.53725 0.53725 } } }
+ gene_eye_height = { 1 = { name = eye_height_neg range = { 0.41176 0.41176 } } }
+ gene_eye_distance = { 1 = { name = eye_distance_pos range = { 0.50980 0.50980 } } }
+ gene_eye_shut = { 1 = { name = eye_shut_neg range = { 0.46667 0.46667 } } }
+ gene_bs_eye_corner_depth = { 1 = { name = eye_corner_depth_neg range = { 0.47451 0.47451 } } }
+ gene_bs_eye_fold_shape = { 1 = { name = eye_fold_shape_neg range = { 0.25882 0.25882 } } }
+ gene_bs_eye_size = { 1 = { name = eye_size_pos range = { 0.18039 0.18039 } } }
+ gene_bs_eye_upper_lid_size = { 1 = { name = eye_upper_lid_size_neg range = { 0.43922 0.43922 } } }
+ gene_forehead_brow_height = { 1 = { name = forehead_brow_height_neg range = { 0.49412 0.49412 } } }
+ gene_bs_forehead_brow_curve = { 1 = { name = forehead_brow_curve_neg range = { 0.59216 0.59216 } } }
+ gene_bs_forehead_brow_forward = { 1 = { name = forehead_brow_forward_pos range = { 0.29804 0.29804 } } }
+ gene_bs_forehead_brow_inner_height = { 1 = { name = forehead_brow_inner_height_pos range = { 0.08627 0.08627 } } }
+ gene_bs_forehead_brow_outer_height = { 1 = { name = forehead_brow_outer_height_pos range = { 0.10196 0.10196 } } }
+ gene_bs_forehead_brow_width = { 1 = { name = forehead_brow_width_pos range = { 0.33725 0.33725 } } }
+ gene_bs_nose_forward = { 1 = { name = nose_forward_pos range = { 0.16471 0.16471 } } }
+ gene_bs_nose_height = { 1 = { name = nose_height_neg range = { 0.42353 0.42353 } } }
+ gene_bs_nose_length = { 1 = { name = nose_length_pos range = { 0.16078 0.16078 } } }
+ gene_bs_nose_nostril_height = { 1 = { name = nose_nostril_height_neg range = { 0.13725 0.13725 } } }
+ gene_bs_nose_nostril_width = { 1 = { name = nose_nostril_width_neg range = { 0.21569 0.21569 } } }
+ gene_bs_nose_profile = { 1 = { name = nose_profile_pos range = { 0.17255 0.17255 } } }
+ gene_bs_nose_ridge_angle = { 1 = { name = nose_ridge_angle_pos range = { 0.36078 0.36078 } } }
+ gene_bs_nose_ridge_width = { 1 = { name = nose_ridge_width_neg range = { 0.01961 0.01961 } } }
+ gene_bs_nose_size = { 1 = { name = nose_size_neg range = { 0.01961 0.01961 } } }
+ gene_bs_nose_tip_angle = { 1 = { name = nose_tip_angle_pos range = { 0.03529 0.03529 } } }
+ gene_bs_nose_tip_forward = { 1 = { name = nose_tip_forward_neg range = { 0.26275 0.26275 } } }
+ gene_bs_nose_tip_width = { 1 = { name = nose_tip_width_neg range = { 0.42353 0.42353 } } }
+ gene_mouth_corner_depth = { 1 = { name = mouth_corner_depth_pos range = { 0.53333 0.53333 } } }
+ gene_mouth_corner_height = { 1 = { name = mouth_corner_height_neg range = { 0.47059 0.47059 } } }
+ gene_mouth_forward = { 1 = { name = mouth_forward_neg range = { 0.41176 0.41176 } } }
+ gene_mouth_height = { 1 = { name = mouth_height_neg range = { 0.47059 0.47059 } } }
+ gene_mouth_width = { 1 = { name = mouth_width_neg range = { 0.43529 0.43529 } } }
+ gene_mouth_upper_lip_size = { 1 = { name = mouth_upper_lip_size_neg range = { 0.41961 0.41961 } } }
+ gene_mouth_lower_lip_size = { 1 = { name = mouth_lower_lip_size_pos range = { 0.51373 0.51373 } } }
+ gene_mouth_open = { 1 = { name = mouth_open_neg range = { 0.25490 0.25490 } } }
+ gene_bs_mouth_lower_lip_def = { 1 = { name = mouth_lower_lip_def_pos range = { 0.30980 0.30980 } } }
+ gene_bs_mouth_lower_lip_full = { 1 = { name = mouth_lower_lip_full_pos range = { 0.13725 0.13725 } } }
+ gene_bs_mouth_lower_lip_pad = { 1 = { name = mouth_lower_lip_pad_neg range = { 0.07059 0.07059 } } }
+ gene_bs_mouth_lower_lip_width = { 1 = { name = mouth_lower_lip_width_neg range = { 0.07059 0.07059 } } }
+ gene_bs_mouth_philtrum_def = { 1 = { name = mouth_philtrum_def_pos range = { 0.32941 0.32941 } } }
+ gene_bs_mouth_philtrum_shape = { 1 = { name = mouth_philtrum_shape_pos range = { 0.12549 0.12549 } } }
+ gene_bs_mouth_philtrum_width = { 1 = { name = mouth_philtrum_width_neg range = { 0.16078 0.16078 } } }
+ gene_bs_mouth_upper_lip_def = { 1 = { name = mouth_upper_lip_def_pos range = { 0.29412 0.29412 } } }
+ gene_bs_mouth_upper_lip_full = { 1 = { name = mouth_upper_lip_full_pos range = { 0.06275 0.06275 } } }
+ gene_bs_mouth_upper_lip_profile = { 1 = { name = mouth_upper_lip_profile_pos range = { 0.12941 0.12941 } } }
+ gene_bs_mouth_upper_lip_width = { 1 = { name = mouth_upper_lip_width_neg range = { 0.19216 0.19216 } } }
+ gene_forehead_angle = { 1 = { name = forehead_angle_pos range = { 0.50980 0.50980 } } }
+ gene_forehead_roundness = { 1 = { name = forehead_roundness_pos range = { 0.51373 0.51373 } } }
+ gene_forehead_width = { 1 = { name = forehead_width_pos range = { 0.55686 0.55686 } } }
+ gene_forehead_height = { 1 = { name = forehead_height_pos range = { 0.56078 0.56078 } } }
+ gene_head_top_height = { 1 = { name = head_top_height_pos range = { 0.54118 0.54118 } } }
+ gene_head_top_width = { 1 = { name = head_top_width_pos range = { 0.52941 0.52941 } } }
+ gene_neck_length = { 1 = { name = neck_length_pos range = { 0.65098 0.65098 } } }
+ gene_neck_width = { 1 = { name = neck_width_neg range = { 0.45490 0.45490 } } }
+ gene_hair_type = { 1 = { name = hair_straight_thin_beard range = { 0.67843 0.67843 } } }
+ gene_eyebrows_shape = { 1 = { name = avg_spacing_avg_thickness range = { 0.97647 0.97647 } } }
+ gene_eyebrows_fullness = { 1 = { name = layer_2_avg_thickness range = { 0.97255 0.97255 } } }
+ gene_baldness = { 1 = { name = male_pattern_baldness range = { 0.00000 0.00000 } } }
+}
+xjj_lu = {
+ template = "asian"
+ using = "han"
+ visible = no
+ skin_color = { 1 = { 0.38824 0.25490 0.39216 0.25882 } }
+ eye_color = { 1 = { 0.29020 0.86667 0.29412 0.87059 } }
+ hair_color = { 1 = { 0.05098 0.94118 0.05490 0.94510 } }
+ gene_head_width = { 1 = { name = head_width_neg range = { 0.46275 0.46275 } } }
+ gene_head_height = { 1 = { name = head_height_pos range = { 0.52549 0.52549 } } }
+ gene_head_profile = { 1 = { name = head_profile_neg range = { 0.43529 0.43529 } } }
+ gene_jaw_angle = { 1 = { name = jaw_angle_pos range = { 0.56471 0.56471 } } }
+ gene_jaw_forward = { 1 = { name = jaw_forward_neg range = { 0.42353 0.42353 } } }
+ gene_jaw_height = { 1 = { name = jaw_height_neg range = { 0.44706 0.44706 } } }
+ gene_jaw_width = { 1 = { name = jaw_width_neg range = { 0.43137 0.43137 } } }
+ gene_chin_forward = { 1 = { name = chin_forward_pos range = { 0.59608 0.59608 } } }
+ gene_chin_height = { 1 = { name = chin_height_neg range = { 0.37255 0.37255 } } }
+ gene_chin_width = { 1 = { name = chin_width_neg range = { 0.42353 0.42353 } } }
+ gene_bs_jaw_def = { 1 = { name = jaw_def_neg range = { 0.43529 0.43529 } } }
+ gene_bs_cheek_forward = { 1 = { name = cheek_forward_pos range = { 0.07451 0.07451 } } }
+ gene_bs_cheek_height = { 1 = { name = cheek_height_pos range = { 0.02353 0.02353 } } }
+ gene_bs_cheek_width = { 1 = { name = cheek_width_pos range = { 0.04706 0.04706 } } }
+ gene_eye_angle = { 1 = { name = eye_angle_pos range = { 0.50980 0.50980 } } }
+ gene_eye_depth = { 1 = { name = eye_depth_pos range = { 0.52941 0.52941 } } }
+ gene_eye_height = { 1 = { name = eye_height_neg range = { 0.39608 0.39608 } } }
+ gene_eye_distance = { 1 = { name = eye_distance_pos range = { 0.54118 0.54118 } } }
+ gene_eye_shut = { 1 = { name = eye_shut_neg range = { 0.40000 0.40000 } } }
+ gene_bs_eye_corner_depth = { 1 = { name = eye_corner_depth_neg range = { 0.43529 0.43529 } } }
+ gene_bs_eye_fold_shape = { 1 = { name = eye_fold_shape_neg range = { 0.13725 0.13725 } } }
+ gene_bs_eye_size = { 1 = { name = eye_size_pos range = { 0.31765 0.31765 } } }
+ gene_bs_eye_upper_lid_size = { 1 = { name = eye_upper_lid_size_neg range = { 0.24314 0.24314 } } }
+ gene_forehead_brow_height = { 1 = { name = forehead_brow_height_pos range = { 0.58039 0.58039 } } }
+ gene_bs_forehead_brow_curve = { 1 = { name = forehead_brow_curve_neg range = { 0.52941 0.52941 } } }
+ gene_bs_forehead_brow_forward = { 1 = { name = forehead_brow_forward_pos range = { 0.07059 0.07059 } } }
+ gene_bs_forehead_brow_inner_height = { 1 = { name = forehead_brow_inner_height_pos range = { 0.11373 0.11373 } } }
+ gene_bs_forehead_brow_outer_height = { 1 = { name = forehead_brow_outer_height_neg range = { 0.09020 0.09020 } } }
+ gene_bs_forehead_brow_width = { 1 = { name = forehead_brow_width_pos range = { 0.33333 0.33333 } } }
+ gene_bs_nose_forward = { 1 = { name = nose_forward_neg range = { 0.08627 0.08627 } } }
+ gene_bs_nose_height = { 1 = { name = nose_height_neg range = { 0.47451 0.47451 } } }
+ gene_bs_nose_length = { 1 = { name = nose_length_pos range = { 0.11373 0.11373 } } }
+ gene_bs_nose_nostril_height = { 1 = { name = nose_nostril_height_neg range = { 0.18431 0.18431 } } }
+ gene_bs_nose_nostril_width = { 1 = { name = nose_nostril_width_neg range = { 0.37255 0.37255 } } }
+ gene_bs_nose_profile = { 1 = { name = nose_profile_pos range = { 0.14902 0.14902 } } }
+ gene_bs_nose_ridge_angle = { 1 = { name = nose_ridge_angle_pos range = { 0.41176 0.41176 } } }
+ gene_bs_nose_ridge_width = { 1 = { name = nose_ridge_width_neg range = { 0.16078 0.16078 } } }
+ gene_bs_nose_size = { 1 = { name = nose_size_neg range = { 0.22353 0.22353 } } }
+ gene_bs_nose_tip_angle = { 1 = { name = nose_tip_angle_neg range = { 0.07451 0.07451 } } }
+ gene_bs_nose_tip_forward = { 1 = { name = nose_tip_forward_neg range = { 0.36863 0.36863 } } }
+ gene_bs_nose_tip_width = { 1 = { name = nose_tip_width_neg range = { 0.56078 0.56078 } } }
+ gene_mouth_corner_depth = { 1 = { name = mouth_corner_depth_neg range = { 0.49412 0.49412 } } }
+ gene_mouth_corner_height = { 1 = { name = mouth_corner_height_pos range = { 0.51373 0.51373 } } }
+ gene_mouth_forward = { 1 = { name = mouth_forward_neg range = { 0.37647 0.37647 } } }
+ gene_mouth_height = { 1 = { name = mouth_height_neg range = { 0.44706 0.44706 } } }
+ gene_mouth_width = { 1 = { name = mouth_width_neg range = { 0.36078 0.36078 } } }
+ gene_mouth_upper_lip_size = { 1 = { name = mouth_upper_lip_size_neg range = { 0.40000 0.40000 } } }
+ gene_mouth_lower_lip_size = { 1 = { name = mouth_lower_lip_size_neg range = { 0.47843 0.47843 } } }
+ gene_mouth_open = { 1 = { name = mouth_open_neg range = { 0.25098 0.25098 } } }
+ gene_bs_mouth_lower_lip_def = { 1 = { name = mouth_lower_lip_def_pos range = { 0.20392 0.20392 } } }
+ gene_bs_mouth_lower_lip_full = { 1 = { name = mouth_lower_lip_full_pos range = { 0.09020 0.09020 } } }
+ gene_bs_mouth_lower_lip_pad = { 1 = { name = mouth_lower_lip_pad_neg range = { 0.16863 0.16863 } } }
+ gene_bs_mouth_lower_lip_width = { 1 = { name = mouth_lower_lip_width_neg range = { 0.16078 0.16078 } } }
+ gene_bs_mouth_philtrum_def = { 1 = { name = mouth_philtrum_def_pos range = { 0.18824 0.18824 } } }
+ gene_bs_mouth_philtrum_shape = { 1 = { name = mouth_philtrum_shape_pos range = { 0.07451 0.07451 } } }
+ gene_bs_mouth_philtrum_width = { 1 = { name = mouth_philtrum_width_neg range = { 0.32157 0.32157 } } }
+ gene_bs_mouth_upper_lip_def = { 1 = { name = mouth_upper_lip_def_pos range = { 0.16078 0.16078 } } }
+ gene_bs_mouth_upper_lip_full = { 1 = { name = mouth_upper_lip_full_neg range = { 0.10196 0.10196 } } }
+ gene_bs_mouth_upper_lip_profile = { 1 = { name = mouth_upper_lip_profile_pos range = { 0.09412 0.09412 } } }
+ gene_bs_mouth_upper_lip_width = { 1 = { name = mouth_upper_lip_width_neg range = { 0.12549 0.12549 } } }
+ gene_forehead_angle = { 1 = { name = forehead_angle_pos range = { 0.50196 0.50196 } } }
+ gene_forehead_roundness = { 1 = { name = forehead_roundness_pos range = { 0.56078 0.56078 } } }
+ gene_forehead_width = { 1 = { name = forehead_width_neg range = { 0.49020 0.49020 } } }
+ gene_forehead_height = { 1 = { name = forehead_height_pos range = { 0.60000 0.60000 } } }
+ gene_head_top_height = { 1 = { name = head_top_height_pos range = { 0.55294 0.55294 } } }
+ gene_head_top_width = { 1 = { name = head_top_width_neg range = { 0.49804 0.49804 } } }
+ gene_neck_length = { 1 = { name = neck_length_pos range = { 0.65098 0.65098 } } }
+ gene_neck_width = { 1 = { name = neck_width_neg range = { 0.29804 0.29804 } } }
+ gene_eyebrows_shape = { 1 = { name = avg_spacing_low_thickness range = { 0.92157 0.92157 } } }
+ gene_eyebrows_fullness = { 1 = { name = layer_2_avg_thickness range = { 0.89804 0.89804 } } }
+ complexion = { 1 = { name = complexion_smooth_1 range = { 0.90588 0.90588 } } }
+ gene_hair_type = { 1 = { name = hair_straight_thin_beard range = { 0.59216 0.59216 } } }
+ gene_baldness = { 1 = { name = male_pattern_baldness range = { 0.00000 0.00000 } } }
+}
+xjj_yu = {
+ template = "asian"
+ using = "han"
+ visible = no
+ skin_color = { 1 = { 0.42353 0.28235 0.42745 0.28627 } }
+ eye_color = { 1 = { 0.22745 0.85882 0.23137 0.86275 } }
+ hair_color = { 1 = { 0.05098 0.94902 0.05490 0.95294 } }
+ gene_head_width = { 1 = { name = head_width_pos range = { 0.50196 0.50196 } } }
+ gene_head_height = { 1 = { name = head_height_neg range = { 0.43922 0.43922 } } }
+ gene_head_profile = { 1 = { name = head_profile_neg range = { 0.40784 0.40784 } } }
+ gene_jaw_angle = { 1 = { name = jaw_angle_pos range = { 0.54510 0.54510 } } }
+ gene_jaw_forward = { 1 = { name = jaw_forward_neg range = { 0.40392 0.40392 } } }
+ gene_jaw_height = { 1 = { name = jaw_height_neg range = { 0.38431 0.38431 } } }
+ gene_jaw_width = { 1 = { name = jaw_width_neg range = { 0.43137 0.43137 } } }
+ gene_chin_forward = { 1 = { name = chin_forward_pos range = { 0.56863 0.56863 } } }
+ gene_chin_height = { 1 = { name = chin_height_neg range = { 0.35294 0.35294 } } }
+ gene_chin_width = { 1 = { name = chin_width_neg range = { 0.42745 0.42745 } } }
+ gene_bs_jaw_def = { 1 = { name = jaw_def_neg range = { 0.45098 0.45098 } } }
+ gene_bs_cheek_forward = { 1 = { name = cheek_forward_pos range = { 0.15294 0.15294 } } }
+ gene_bs_cheek_height = { 1 = { name = cheek_height_pos range = { 0.10588 0.10588 } } }
+ gene_bs_cheek_width = { 1 = { name = cheek_width_pos range = { 0.10588 0.10588 } } }
+ gene_eye_angle = { 1 = { name = eye_angle_pos range = { 0.54902 0.54902 } } }
+ gene_eye_depth = { 1 = { name = eye_depth_pos range = { 0.51765 0.51765 } } }
+ gene_eye_height = { 1 = { name = eye_height_neg range = { 0.39216 0.39216 } } }
+ gene_eye_distance = { 1 = { name = eye_distance_pos range = { 0.52941 0.52941 } } }
+ gene_eye_shut = { 1 = { name = eye_shut_neg range = { 0.45490 0.45490 } } }
+ gene_bs_eye_corner_depth = { 1 = { name = eye_corner_depth_neg range = { 0.44314 0.44314 } } }
+ gene_bs_eye_fold_shape = { 1 = { name = eye_fold_shape_neg range = { 0.21569 0.21569 } } }
+ gene_bs_eye_size = { 1 = { name = eye_size_pos range = { 0.22745 0.22745 } } }
+ gene_bs_eye_upper_lid_size = { 1 = { name = eye_upper_lid_size_neg range = { 0.25882 0.25882 } } }
+ gene_forehead_brow_height = { 1 = { name = forehead_brow_height_pos range = { 0.55686 0.55686 } } }
+ gene_bs_forehead_brow_curve = { 1 = { name = forehead_brow_curve_neg range = { 0.63922 0.63922 } } }
+ gene_bs_forehead_brow_forward = { 1 = { name = forehead_brow_forward_pos range = { 0.04314 0.04314 } } }
+ gene_bs_forehead_brow_inner_height = { 1 = { name = forehead_brow_inner_height_pos range = { 0.10588 0.10588 } } }
+ gene_bs_forehead_brow_outer_height = { 1 = { name = forehead_brow_outer_height_neg range = { 0.02353 0.02353 } } }
+ gene_bs_forehead_brow_width = { 1 = { name = forehead_brow_width_pos range = { 0.41176 0.41176 } } }
+ gene_bs_nose_forward = { 1 = { name = nose_forward_neg range = { 0.05882 0.05882 } } }
+ gene_bs_nose_height = { 1 = { name = nose_height_neg range = { 0.44314 0.44314 } } }
+ gene_bs_nose_length = { 1 = { name = nose_length_neg range = { 0.06667 0.06667 } } }
+ gene_bs_nose_nostril_height = { 1 = { name = nose_nostril_height_neg range = { 0.16078 0.16078 } } }
+ gene_bs_nose_nostril_width = { 1 = { name = nose_nostril_width_neg range = { 0.32941 0.32941 } } }
+ gene_bs_nose_profile = { 1 = { name = nose_profile_pos range = { 0.18039 0.18039 } } }
+ gene_bs_nose_ridge_angle = { 1 = { name = nose_ridge_angle_pos range = { 0.43529 0.43529 } } }
+ gene_bs_nose_ridge_width = { 1 = { name = nose_ridge_width_neg range = { 0.18431 0.18431 } } }
+ gene_bs_nose_size = { 1 = { name = nose_size_neg range = { 0.22745 0.22745 } } }
+ gene_bs_nose_tip_angle = { 1 = { name = nose_tip_angle_neg range = { 0.09020 0.09020 } } }
+ gene_bs_nose_tip_forward = { 1 = { name = nose_tip_forward_neg range = { 0.33333 0.33333 } } }
+ gene_bs_nose_tip_width = { 1 = { name = nose_tip_width_neg range = { 0.52941 0.52941 } } }
+ gene_mouth_corner_depth = { 1 = { name = mouth_corner_depth_pos range = { 0.51765 0.51765 } } }
+ gene_mouth_corner_height = { 1 = { name = mouth_corner_height_pos range = { 0.54902 0.54902 } } }
+ gene_mouth_forward = { 1 = { name = mouth_forward_neg range = { 0.38039 0.38039 } } }
+ gene_mouth_height = { 1 = { name = mouth_height_neg range = { 0.45882 0.45882 } } }
+ gene_mouth_width = { 1 = { name = mouth_width_neg range = { 0.30980 0.30980 } } }
+ gene_mouth_upper_lip_size = { 1 = { name = mouth_upper_lip_size_neg range = { 0.39608 0.39608 } } }
+ gene_mouth_lower_lip_size = { 1 = { name = mouth_lower_lip_size_neg range = { 0.48627 0.48627 } } }
+ gene_mouth_open = { 1 = { name = mouth_open_neg range = { 0.23922 0.23922 } } }
+ gene_bs_mouth_lower_lip_def = { 1 = { name = mouth_lower_lip_def_pos range = { 0.21176 0.21176 } } }
+ gene_bs_mouth_lower_lip_full = { 1 = { name = mouth_lower_lip_full_pos range = { 0.18039 0.18039 } } }
+ gene_bs_mouth_lower_lip_pad = { 1 = { name = mouth_lower_lip_pad_neg range = { 0.15294 0.15294 } } }
+ gene_bs_mouth_lower_lip_width = { 1 = { name = mouth_lower_lip_width_neg range = { 0.15686 0.15686 } } }
+ gene_bs_mouth_philtrum_def = { 1 = { name = mouth_philtrum_def_pos range = { 0.14118 0.14118 } } }
+ gene_bs_mouth_philtrum_shape = { 1 = { name = mouth_philtrum_shape_pos range = { 0.07451 0.07451 } } }
+ gene_bs_mouth_philtrum_width = { 1 = { name = mouth_philtrum_width_neg range = { 0.25490 0.25490 } } }
+ gene_bs_mouth_upper_lip_def = { 1 = { name = mouth_upper_lip_def_pos range = { 0.10196 0.10196 } } }
+ gene_bs_mouth_upper_lip_full = { 1 = { name = mouth_upper_lip_full_neg range = { 0.05490 0.05490 } } }
+ gene_bs_mouth_upper_lip_profile = { 1 = { name = mouth_upper_lip_profile_pos range = { 0.10196 0.10196 } } }
+ gene_bs_mouth_upper_lip_width = { 1 = { name = mouth_upper_lip_width_neg range = { 0.13333 0.13333 } } }
+ gene_forehead_angle = { 1 = { name = forehead_angle_pos range = { 0.53725 0.53725 } } }
+ gene_forehead_roundness = { 1 = { name = forehead_roundness_pos range = { 0.59216 0.59216 } } }
+ gene_forehead_width = { 1 = { name = forehead_width_pos range = { 0.50196 0.50196 } } }
+ gene_forehead_height = { 1 = { name = forehead_height_pos range = { 0.58039 0.58039 } } }
+ gene_head_top_height = { 1 = { name = head_top_height_pos range = { 0.53333 0.53333 } } }
+ gene_head_top_width = { 1 = { name = head_top_width_neg range = { 0.49412 0.49412 } } }
+ gene_neck_length = { 1 = { name = neck_length_pos range = { 0.62745 0.62745 } } }
+ gene_neck_width = { 1 = { name = neck_width_neg range = { 0.31373 0.31373 } } }
+ gene_eyebrows_shape = { 1 = { name = avg_spacing_lower_thickness range = { 0.88627 0.88627 } } }
+ gene_eyebrows_fullness = { 1 = { name = layer_2_lower_thickness range = { 0.86275 0.86275 } } }
+ complexion = { 1 = { name = complexion_smooth_1 range = { 0.90588 0.90588 } } }
+ gene_hair_type = { 1 = { name = hair_straight_thin_beard range = { 0.59216 0.59216 } } }
+ gene_baldness = { 1 = { name = male_pattern_baldness range = { 0.00000 0.00000 } } }
+}

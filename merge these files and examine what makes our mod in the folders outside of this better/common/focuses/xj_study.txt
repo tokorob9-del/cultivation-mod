@@ -1,0 +1,12 @@
+﻿xj_breath_focus = { lifestyle = xj_dao_lifestyle modifier = { learning = 1 } auto_selection_weight = { value = 14 } }
+xj_craft_focus = { lifestyle = xj_dao_lifestyle modifier = { stewardship = 1 } auto_selection_weight = { value = 14 } }
+xj_law_focus = {
+ lifestyle = xj_dao_lifestyle
+ modifier = { monthly_piety = 0.15 }
+ auto_selection_weight = {
+  value = 14
+  if = { limit = { xjq_ai_proper_seat = yes NOT = { has_perk = xj_echo_perk } } add = 240 }
+ }
+}
+xj_prayer_focus = { lifestyle = xj_sutra_lifestyle modifier = { monthly_piety = 0.20 } auto_selection_weight = { value = 14 } }
+xj_wheel_focus = { lifestyle = xj_sutra_lifestyle modifier = { learning = 1 } auto_selection_weight = { value = 14 } }

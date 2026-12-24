@@ -1,0 +1,160 @@
+﻿xj_three_government = {
+ government_rules = {
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  
+  
+ }
+ royal_court = any
+ mechanic_type = feudal
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding  }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ 
+ vassal_contract_group = xjp_peak_pact
+ flags = { xjp_bound xjp_order_peak government_is_feudal government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_crown_authority government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ color = { 0.251 0.3647 0.4667 }
+ build_queue_reserve_categories = { gold }
+}
+xj_gate_government = {
+ government_rules = {
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  
+  
+ }
+ royal_court = any
+ mechanic_type = feudal
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding  }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ 
+ vassal_contract_group = xjp_peak_pact
+ flags = { xjp_bound xjp_order_peak government_is_feudal government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_crown_authority government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ color = { 0.4745 0.5294 0.2902 }
+ build_queue_reserve_categories = { gold }
+}
+xj_clans_government = {
+ government_rules = { noble_families = yes landless_playable = yes
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  
+  
+ }
+ royal_court = any
+ mechanic_type = clan
+ domicile_type = xjp_ancestral_estate
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding  }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ house_unity = clan_house_unity
+ house_power = {
+  value = 0
+  if = {
+   limit = { exists = house_head }
+   add = { value = list_size:house_member multiply = 3 desc = members_in_realm_desc }
+   if = {
+    limit = { house_head = { government_has_flag = government_has_influence influence_level >= 1 } }
+    add = { value = house_head.influence_level multiply = 5 desc = house_head_influence_level_desc }
+   }
+  }
+ }
+ vassal_contract_group = xjp_kin_pact
+ flags = { government_has_influence xjp_bound xjp_order_kin government_uses_domicile_but_not_adventurer government_is_clan government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_crown_authority government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ color = { 0.5843 0.3961 0.302 }
+ build_queue_reserve_categories = { gold }
+}
+xj_abbey_government = {
+ government_rules = {
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  
+  court_generate_spouses = no
+ }
+ royal_court = any
+ mechanic_type = feudal
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding church_holding }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ 
+ vassal_contract_group = xjp_monk_pact
+ flags = { xjp_bound xjp_order_monk government_is_feudal government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_crown_authority government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ color = { 0.6353 0.4706 0.2588 }
+ build_queue_reserve_categories = { gold }
+}
+xj_court_government = {
+ government_rules = {
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  
+  
+ }
+ royal_court = any
+ mechanic_type = feudal
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding  }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ 
+ vassal_contract_group = xjp_court_pact
+ flags = { xjp_bound xjp_order_court government_is_feudal government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_crown_authority government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ color = { 0.4902 0.2706 0.2863 }
+ build_queue_reserve_categories = { gold }
+}
+xj_valley_government = {
+ government_rules = {
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  
+  
+ }
+ royal_court = any
+ mechanic_type = clan
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding  }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ 
+ vassal_contract_group = xjp_tribe_pact
+ flags = { xjp_bound xjp_order_tribe government_is_clan government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_crown_authority government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ color = { 0.4667 0.3333 0.4549 }
+ build_queue_reserve_categories = { gold }
+}
+xj_sea_government = {
+ government_rules = {
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  profit_trade_routes = yes
+  
+ }
+ royal_court = any
+ mechanic_type = feudal
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding city_holding }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ 
+ vassal_contract_group = xjp_peak_pact
+ flags = { xjp_bound xjp_order_peak government_is_feudal government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_crown_authority government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ color = { 0.1961 0.4941 0.5333 }
+ build_queue_reserve_categories = { gold }
+}
+xj_n_celestial_government = {
+ government_rules = {
+  create_cadet_branches = yes rulers_should_have_dynasty = yes disable_regnal_numbers = yes
+  legitimacy = yes dynasty_named_realms = no distribution_trade_routes = yes
+  allow_as_base_for_baronies = no
+ }
+ royal_court = any
+ mechanic_type = administrative
+ main_administrative_tier = duchy
+ min_appointment_tier = county
+ minimum_provincial_maa_tier = county
+ title_maa_setup = vassals_and_top_liege
+ primary_holding = castle_holding
+ valid_holdings = { temple_citadel_holding }
+ required_county_holdings = { castle_holding city_holding church_holding }
+ vassal_contract_group = xjp_court_pact
+ flags = { xjp_bound xjp_order_court government_has_influence government_is_settled government_is_settled_non_tribal government_uses_domain_limit government_uses_legitimacy government_uses_royal_court government_has_regal_household_district }
+ character_modifier = { vassal_limit = 10 monthly_influence = 0.65 }
+ ai_ruler_desired_kingdom_titles = { value = -1 }
+ color = { 0.432 0.323 0.481 }
+ build_queue_reserve_categories = { gold }
+}

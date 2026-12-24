@@ -1,0 +1,99 @@
+﻿#Ordering here is also ordering in the game.
+#Every District that is locked by another district must appear above that district.
+#Keep Color Groups Together
+
+castle_holding = {
+	primary_district = castle_holding_district
+
+	districts = {
+		xjc_farm_district
+		xjc_forest_district
+		xjc_fair_district
+		xjc_drill_district
+	}
+}
+
+tribal_holding = {
+	primary_district = tribal_holding_district
+
+	districts = {
+		xjc_farm_district
+		xjc_forest_district
+		xjc_fair_district
+		xjc_drill_district
+	}
+
+	parameters = {
+		no_sprawl
+	}
+}
+
+city_holding = {
+	primary_district = city_holding_district
+
+	can_be_inherited = yes
+
+	districts = {
+		xjc_farm_district
+		xjc_forest_district
+		xjc_fair_district
+		xjc_drill_district
+	}
+}
+
+church_holding = {
+	primary_district = temple_holding_district
+
+	can_be_inherited = yes
+
+	districts = {
+		xjc_farm_district
+		xjc_forest_district
+		xjc_fair_district
+		xjc_drill_district
+	}
+}
+
+temple_citadel_holding = {
+	primary_district = temple_citadel_holding_district
+
+	can_be_inherited = yes
+
+	districts = {
+		xjc_farm_district
+		xjc_forest_district
+		xjc_fair_district
+		xjc_drill_district
+	}
+}
+
+nomad_holding = {
+	primary_district = nomad_holding_district
+	counts_toward_domain_limit_if_disabled = no
+	can_be_inherited = yes
+	required_heir_government_types = { nomad_government }
+
+	parameters = {
+		no_sprawl
+		no_buildings
+		no_levies
+		county_fertility
+	}
+}
+
+herder_holding = {
+	primary_district = herder_holding_district 
+	counts_toward_domain_limit_if_disabled = no
+	can_be_inherited = yes
+	required_heir_government_types = {
+		nomad_government
+		herder_government
+	}
+	
+	parameters = {
+		no_sprawl
+		no_buildings
+		no_levies
+		county_fertility
+	}
+}

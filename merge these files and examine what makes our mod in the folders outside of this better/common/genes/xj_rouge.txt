@@ -1,0 +1,130 @@
+﻿special_genes = { morph_genes = { xj_rouge = { xj_unpainted = { index = 0 }
+ xj_moon_paint = {
+  index = 1
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_moon.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+ xj_apricot_paint = {
+  index = 2
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_apricot.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+ xj_orchid_paint = {
+  index = 3
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_orchid.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+ xj_amethyst_paint = {
+  index = 4
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_amethyst.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+ xj_pine_paint = {
+  index = 5
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_pine.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+ xj_lotus_paint = {
+  index = 6
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_lotus.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+ xj_dawn_paint = {
+  index = 7
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_dawn.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+ xj_tea_paint = {
+  index = 8
+  male = {}
+  female = {
+   decal = {
+    body_part = head
+    textures = { diffuse = "gfx/models/portraits/xj/xj_rouge_tea.dds" }
+    blend_modes = { diffuse = replace }
+    alpha_curve = { { 0.0 0.0 } { 1.0 1.0 } }
+    priority = 3
+    decal_apply_order = post_skin_color
+   }
+  }
+  boy = male
+  girl = male
+ }
+} } }

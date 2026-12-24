@@ -1,0 +1,3404 @@
+﻿e_xj_jiangnan = {
+ can_create = { xjc_can_name_empire = yes }
+ can_create_on_partition = { always = no }
+ color = { 40 98 113 }
+ capital = c_xj_qingsui
+ k_xj_chi = {
+  color = { 51 137 132 }
+  capital = c_xj_qingsui
+  definite_form = yes
+  d_xj_qing = {
+   color = { 76 158 145 }
+   capital = c_xj_qingsui
+   c_xj_xuetang = {
+    color = { 91 154 135 }
+    b_xj_xuetang_1 = { province = 13 color = { 91 154 135 } }
+    b_xj_xuetang_2 = { province = 14 color = { 91 154 135 } }
+   }
+   c_xj_qingsui = {
+    color = { 52 135 123 }
+    b_xj_qingsui_1 = { province = 24 color = { 52 135 123 } }
+    b_xj_qingsui_2 = { province = 25 color = { 52 135 123 } }
+    b_xj_qingsui_3 = { province = 26 color = { 52 135 123 } }
+   }
+   c_xj_qingpeak = {
+    color = { 82 153 132 }
+    b_xj_qingpeak_1 = { province = 27 color = { 82 153 132 } }
+    b_xj_qingpeak_2 = { province = 28 color = { 82 153 132 } }
+    b_xj_qingpeak_3 = { province = 29 color = { 82 153 132 } }
+   }
+   c_xj_yuehu = {
+    color = { 84 169 172 }
+    b_xj_yuehu_1 = { province = 30 color = { 84 169 172 } }
+   }
+   c_xjj_wan = {
+    color = { 95 150 164 }
+    definite_form = yes
+    can_be_named_after_dynasty = no
+    b_xj_yuehu_2 = { province = 31 color = { 84 169 172 } }
+    b_xj_yuehu_3 = { province = 32 color = { 84 169 172 } }
+   }
+  }
+  d_xj_li = {
+   color = { 59 142 159 }
+   capital = c_xj_lijing
+   c_xj_lijing = {
+    color = { 37 134 147 }
+    b_xj_lijing_1 = { province = 1 color = { 37 134 147 } }
+   }
+   c_xjj_tian = {
+    color = { 57 121 133 }
+    definite_form = yes
+    can_be_named_after_dynasty = no
+    b_xj_lijing_2 = { province = 2 color = { 37 134 147 } }
+   }
+   c_xj_jingyang = {
+    color = { 62 145 153 }
+    b_xj_jingyang_1 = { province = 3 color = { 62 145 153 } }
+    b_xj_jingyang_2 = { province = 4 color = { 62 145 153 } }
+   }
+   c_xj_lidao = {
+    color = { 62 136 135 }
+    b_xj_lidao_1 = { province = 5 color = { 62 136 135 } }
+    b_xj_lidao_2 = { province = 6 color = { 62 136 135 } }
+    b_xj_lidao_3 = { province = 12 color = { 62 136 135 } }
+   }
+   c_xj_lichuan = {
+    color = { 66 133 145 }
+    b_xj_lichuan_1 = { province = 7 color = { 66 133 145 } }
+    b_xj_lichuan_2 = { province = 8 color = { 66 133 145 } }
+   }
+   c_xj_jia = {
+    color = { 69 140 120 }
+    b_xj_jia_1 = { province = 9 color = { 69 140 120 } }
+    b_xj_jia_2 = { province = 10 color = { 69 140 120 } }
+   }
+   c_xj_ren = {
+    color = { 83 127 146 }
+    b_xj_ren_1 = { province = 11 color = { 83 127 146 } }
+   }
+  }
+  d_xj_wan = {
+   color = { 216 158 69 }
+   capital = c_xj_huaqian
+   c_xj_huaqian = {
+    color = { 216 158 69 }
+    b_xj_huaqian_1 = { province = 15 color = { 216 158 69 } }
+    b_xj_huaqian_2 = { province = 16 color = { 216 158 69 } }
+   }
+   c_xj_dongli = {
+    color = { 203 147 58 }
+    b_xj_dongli_1 = { province = 17 color = { 203 147 58 } }
+    b_xj_dongli_2 = { province = 18 color = { 203 147 58 } }
+   }
+   c_xj_wantian = {
+    color = { 214 154 85 }
+    b_xj_wantian_1 = { province = 19 color = { 214 154 85 } }
+    b_xj_wantian_2 = { province = 20 color = { 214 154 85 } }
+   }
+  }
+  d_xj_mei = {
+   color = { 115 128 87 }
+   capital = c_xj_dalishan
+   c_xj_dalishan = {
+    color = { 78 150 130 }
+    b_xj_dalishan_1 = { province = 21 color = { 78 150 130 } }
+    b_xj_dalishan_2 = { province = 22 color = { 78 150 130 } }
+    b_xj_dalishan_3 = { province = 23 color = { 78 150 130 } }
+   }
+   c_xj_meichi = {
+    color = { 82 125 132 }
+    b_xj_meichi_1 = { province = 33 color = { 82 125 132 } }
+    b_xj_meichi_2 = { province = 34 color = { 82 125 132 } }
+    b_xj_meichi_3 = { province = 35 color = { 82 125 132 } }
+   }
+  }
+  d_xj_xia = {
+   color = { 85 150 120 }
+   capital = c_xj_lixia
+   c_xj_lixia = {
+    color = { 98 157 118 }
+    b_xj_lixia_1 = { province = 36 color = { 98 157 118 } }
+    b_xj_lixia_2 = { province = 37 color = { 98 157 118 } }
+    b_xj_lixia_3 = { province = 38 color = { 98 157 118 } }
+   }
+   c_xj_taoyun = {
+    color = { 69 112 78 }
+    b_xj_taoyun_1 = { province = 39 color = { 69 112 78 } }
+    b_xj_taoyun_2 = { province = 40 color = { 69 112 78 } }
+    b_xj_taoyun_3 = { province = 41 color = { 69 112 78 } }
+   }
+   c_xj_fang = {
+    color = { 131 155 88 }
+    b_xj_fang_1 = { province = 42 color = { 131 155 88 } }
+    b_xj_fang_2 = { province = 43 color = { 131 155 88 } }
+    b_xj_fang_3 = { province = 44 color = { 131 155 88 } }
+   }
+  }
+  d_xj_lin = {
+   color = { 51 137 132 }
+   capital = c_xj_xunlin
+   c_xj_xunlin = {
+    color = { 45 130 138 }
+    b_xj_xunlin_1 = { province = 244 color = { 45 130 138 } }
+    b_xj_xunlin_2 = { province = 245 color = { 45 130 138 } }
+    b_xj_xunlin_3 = { province = 246 color = { 45 130 138 } }
+    b_xj_xunlin_4 = { province = 802 color = { 45 130 138 } }
+    b_xj_xunlin_5 = { province = 803 color = { 45 130 138 } }
+    b_xj_xunlin_6 = { province = 804 color = { 45 130 138 } }
+    b_xj_xunlin_7 = { province = 805 color = { 45 130 138 } }
+    b_xj_xunlin_8 = { province = 806 color = { 45 130 138 } }
+   }
+   c_xj_juntai = {
+    color = { 39 126 132 }
+    b_xj_juntai_1 = { province = 247 color = { 39 126 132 } }
+    b_xj_juntai_2 = { province = 248 color = { 39 126 132 } }
+    b_xj_juntai_3 = { province = 249 color = { 39 126 132 } }
+    b_xj_juntai_4 = { province = 808 color = { 39 126 132 } }
+    b_xj_juntai_5 = { province = 809 color = { 39 126 132 } }
+    b_xj_juntai_6 = { province = 810 color = { 39 126 132 } }
+   }
+   c_xj_fengshan = {
+    color = { 36 150 119 }
+    b_xj_fengshan_1 = { province = 250 color = { 36 150 119 } }
+    b_xj_fengshan_2 = { province = 251 color = { 36 150 119 } }
+    b_xj_fengshan_3 = { province = 252 color = { 36 150 119 } }
+    b_xj_fengshan_4 = { province = 812 color = { 36 150 119 } }
+    b_xj_fengshan_5 = { province = 813 color = { 36 150 119 } }
+    b_xj_fengshan_6 = { province = 814 color = { 36 150 119 } }
+   }
+   c_xj_newbz = {
+    color = { 51 137 132 }
+    b_xj_newbz_1 = { province = 484 color = { 51 137 132 } }
+    b_xj_newbz_2 = { province = 1492 color = { 51 137 132 } }
+    b_xj_newbz_3 = { province = 1493 color = { 51 137 132 } }
+    b_xj_newbz_4 = { province = 1494 color = { 51 137 132 } }
+    b_xj_newbz_5 = { province = 1495 color = { 51 137 132 } }
+    b_xj_newbz_6 = { province = 1496 color = { 51 137 132 } }
+   }
+   c_xj_newca = {
+    color = { 51 137 132 }
+    b_xj_newca_1 = { province = 485 color = { 51 137 132 } }
+    b_xj_newca_2 = { province = 1497 color = { 51 137 132 } }
+    b_xj_newca_3 = { province = 1498 color = { 51 137 132 } }
+    b_xj_newca_4 = { province = 1499 color = { 51 137 132 } }
+    b_xj_newca_5 = { province = 1500 color = { 51 137 132 } }
+    b_xj_newca_6 = { province = 1501 color = { 51 137 132 } }
+    b_xj_newca_7 = { province = 1502 color = { 51 137 132 } }
+    b_xj_newca_8 = { province = 807 color = { 51 137 132 } }
+    b_xj_newca_9 = { province = 878 color = { 51 137 132 } }
+    b_xj_newca_10 = { province = 902 color = { 51 137 132 } }
+   }
+   c_xj_newcb = {
+    color = { 51 137 132 }
+    b_xj_newcb_1 = { province = 486 color = { 51 137 132 } }
+    b_xj_newcb_2 = { province = 1503 color = { 51 137 132 } }
+    b_xj_newcb_3 = { province = 1504 color = { 51 137 132 } }
+    b_xj_newcb_4 = { province = 1505 color = { 51 137 132 } }
+    b_xj_newcb_5 = { province = 1506 color = { 51 137 132 } }
+    b_xj_newcb_6 = { province = 1507 color = { 51 137 132 } }
+    b_xj_newcb_7 = { province = 1508 color = { 51 137 132 } }
+    b_xj_newcb_8 = { province = 1509 color = { 51 137 132 } }
+    b_xj_newcb_9 = { province = 811 color = { 51 137 132 } }
+   }
+  }
+  d_xj_simin = {
+   color = { 51 137 132 }
+   capital = c_xj_simin
+   c_xj_simin = {
+    color = { 58 129 118 }
+    b_xj_simin_1 = { province = 253 color = { 58 129 118 } }
+    b_xj_simin_2 = { province = 254 color = { 58 129 118 } }
+    b_xj_simin_3 = { province = 255 color = { 58 129 118 } }
+    b_xj_simin_4 = { province = 815 color = { 58 129 118 } }
+    b_xj_simin_5 = { province = 816 color = { 58 129 118 } }
+    b_xj_simin_6 = { province = 817 color = { 58 129 118 } }
+    b_xj_simin_7 = { province = 818 color = { 58 129 118 } }
+    b_xj_simin_8 = { province = 819 color = { 58 129 118 } }
+    b_xj_simin_9 = { province = 820 color = { 58 129 118 } }
+   }
+   c_xj_qingchi = {
+    color = { 65 135 131 }
+    b_xj_qingchi_1 = { province = 256 color = { 65 135 131 } }
+    b_xj_qingchi_2 = { province = 257 color = { 65 135 131 } }
+    b_xj_qingchi_3 = { province = 821 color = { 65 135 131 } }
+    b_xj_qingchi_4 = { province = 822 color = { 65 135 131 } }
+    b_xj_qingchi_5 = { province = 823 color = { 65 135 131 } }
+    b_xj_qingchi_6 = { province = 824 color = { 65 135 131 } }
+    b_xj_qingchi_7 = { province = 825 color = { 65 135 131 } }
+   }
+   c_xj_quang = {
+    color = { 57 145 126 }
+    b_xj_quang_1 = { province = 259 color = { 57 145 126 } }
+    b_xj_quang_2 = { province = 260 color = { 57 145 126 } }
+    b_xj_quang_3 = { province = 261 color = { 57 145 126 } }
+    b_xj_quang_4 = { province = 826 color = { 57 145 126 } }
+    b_xj_quang_5 = { province = 828 color = { 57 145 126 } }
+    b_xj_quang_6 = { province = 829 color = { 57 145 126 } }
+    b_xj_quang_7 = { province = 830 color = { 57 145 126 } }
+   }
+   c_xj_shui = {
+    color = { 65 124 122 }
+    b_xj_shui_1 = { province = 262 color = { 65 124 122 } }
+    b_xj_shui_2 = { province = 263 color = { 65 124 122 } }
+    b_xj_shui_3 = { province = 264 color = { 65 124 122 } }
+    b_xj_shui_4 = { province = 831 color = { 65 124 122 } }
+    b_xj_shui_5 = { province = 832 color = { 65 124 122 } }
+    b_xj_shui_6 = { province = 833 color = { 65 124 122 } }
+    b_xj_shui_7 = { province = 834 color = { 65 124 122 } }
+    b_xj_shui_8 = { province = 835 color = { 65 124 122 } }
+    b_xj_shui_9 = { province = 836 color = { 65 124 122 } }
+   }
+   c_xj_bilu = {
+    color = { 65 135 131 }
+    b_xj_bilu_1 = { province = 258 color = { 65 135 131 } }
+    b_xj_bilu_2 = { province = 1102 color = { 65 135 131 } }
+    b_xj_bilu_3 = { province = 1103 color = { 65 135 131 } }
+    b_xj_bilu_4 = { province = 1104 color = { 65 135 131 } }
+    b_xj_bilu_5 = { province = 1105 color = { 65 135 131 } }
+    b_xj_bilu_6 = { province = 1106 color = { 65 135 131 } }
+    b_xj_bilu_7 = { province = 1107 color = { 65 135 131 } }
+   }
+   c_xj_newcc = {
+    color = { 51 137 132 }
+    b_xj_newcc_1 = { province = 487 color = { 51 137 132 } }
+    b_xj_newcc_2 = { province = 1510 color = { 51 137 132 } }
+    b_xj_newcc_3 = { province = 1511 color = { 51 137 132 } }
+    b_xj_newcc_4 = { province = 1512 color = { 51 137 132 } }
+    b_xj_newcc_5 = { province = 1513 color = { 51 137 132 } }
+    b_xj_newcc_6 = { province = 1514 color = { 51 137 132 } }
+    b_xj_newcc_7 = { province = 1515 color = { 51 137 132 } }
+    b_xj_newcc_8 = { province = 1516 color = { 51 137 132 } }
+    b_xj_newcc_9 = { province = 1517 color = { 51 137 132 } }
+    b_xj_newcc_10 = { province = 827 color = { 51 137 132 } }
+   }
+   c_xj_newcd = {
+    color = { 51 137 132 }
+    b_xj_newcd_1 = { province = 488 color = { 51 137 132 } }
+    b_xj_newcd_2 = { province = 1518 color = { 51 137 132 } }
+    b_xj_newcd_3 = { province = 1519 color = { 51 137 132 } }
+    b_xj_newcd_4 = { province = 1520 color = { 51 137 132 } }
+    b_xj_newcd_5 = { province = 1521 color = { 51 137 132 } }
+    b_xj_newcd_6 = { province = 1522 color = { 51 137 132 } }
+    b_xj_newcd_7 = { province = 1523 color = { 51 137 132 } }
+    b_xj_newcd_8 = { province = 1524 color = { 51 137 132 } }
+   }
+  }
+  d_xj_linghai = {
+   color = { 51 137 132 }
+   capital = c_xj_linghai
+   c_xj_linghai = {
+    color = { 40 127 129 }
+    b_xj_linghai_1 = { province = 265 color = { 40 127 129 } }
+    b_xj_linghai_2 = { province = 266 color = { 40 127 129 } }
+    b_xj_linghai_3 = { province = 267 color = { 40 127 129 } }
+    b_xj_linghai_4 = { province = 837 color = { 40 127 129 } }
+    b_xj_linghai_5 = { province = 838 color = { 40 127 129 } }
+    b_xj_linghai_6 = { province = 839 color = { 40 127 129 } }
+    b_xj_linghai_7 = { province = 840 color = { 40 127 129 } }
+    b_xj_linghai_8 = { province = 841 color = { 40 127 129 } }
+    b_xj_linghai_9 = { province = 842 color = { 40 127 129 } }
+    b_xj_linghai_10 = { province = 1529 color = { 40 127 129 } }
+   }
+   c_xj_yishan = {
+    color = { 47 137 147 }
+    b_xj_yishan_1 = { province = 268 color = { 47 137 147 } }
+    b_xj_yishan_2 = { province = 269 color = { 47 137 147 } }
+    b_xj_yishan_3 = { province = 270 color = { 47 137 147 } }
+    b_xj_yishan_4 = { province = 843 color = { 47 137 147 } }
+    b_xj_yishan_5 = { province = 844 color = { 47 137 147 } }
+    b_xj_yishan_6 = { province = 845 color = { 47 137 147 } }
+    b_xj_yishan_7 = { province = 846 color = { 47 137 147 } }
+    b_xj_yishan_8 = { province = 847 color = { 47 137 147 } }
+    b_xj_yishan_9 = { province = 848 color = { 47 137 147 } }
+   }
+   c_xj_lingqiu = {
+    color = { 38 150 144 }
+    b_xj_lingqiu_1 = { province = 271 color = { 38 150 144 } }
+    b_xj_lingqiu_2 = { province = 272 color = { 38 150 144 } }
+    b_xj_lingqiu_3 = { province = 273 color = { 38 150 144 } }
+    b_xj_lingqiu_4 = { province = 849 color = { 38 150 144 } }
+    b_xj_lingqiu_5 = { province = 850 color = { 38 150 144 } }
+    b_xj_lingqiu_6 = { province = 851 color = { 38 150 144 } }
+    b_xj_lingqiu_7 = { province = 852 color = { 38 150 144 } }
+    b_xj_lingqiu_8 = { province = 853 color = { 38 150 144 } }
+   }
+   c_xj_songbo = {
+    color = { 62 150 140 }
+    b_xj_songbo_1 = { province = 274 color = { 62 150 140 } }
+    b_xj_songbo_2 = { province = 275 color = { 62 150 140 } }
+    b_xj_songbo_3 = { province = 276 color = { 62 150 140 } }
+    b_xj_songbo_4 = { province = 854 color = { 62 150 140 } }
+    b_xj_songbo_5 = { province = 855 color = { 62 150 140 } }
+    b_xj_songbo_6 = { province = 856 color = { 62 150 140 } }
+    b_xj_songbo_7 = { province = 857 color = { 62 150 140 } }
+    b_xj_songbo_8 = { province = 858 color = { 62 150 140 } }
+    b_xj_songbo_9 = { province = 859 color = { 62 150 140 } }
+   }
+   c_xj_newce = {
+    color = { 51 137 132 }
+    b_xj_newce_1 = { province = 489 color = { 51 137 132 } }
+    b_xj_newce_2 = { province = 1525 color = { 51 137 132 } }
+    b_xj_newce_3 = { province = 1526 color = { 51 137 132 } }
+    b_xj_newce_4 = { province = 1527 color = { 51 137 132 } }
+    b_xj_newce_5 = { province = 1528 color = { 51 137 132 } }
+    b_xj_newce_6 = { province = 1530 color = { 51 137 132 } }
+    b_xj_newce_7 = { province = 1531 color = { 51 137 132 } }
+    b_xj_newce_8 = { province = 1532 color = { 51 137 132 } }
+    b_xj_newce_9 = { province = 1533 color = { 51 137 132 } }
+    b_xj_newce_10 = { province = 1069 color = { 51 137 132 } }
+   }
+   c_xj_newcf = {
+    color = { 51 137 132 }
+    b_xj_newcf_1 = { province = 490 color = { 51 137 132 } }
+    b_xj_newcf_2 = { province = 1534 color = { 51 137 132 } }
+    b_xj_newcf_3 = { province = 1535 color = { 51 137 132 } }
+    b_xj_newcf_4 = { province = 1536 color = { 51 137 132 } }
+    b_xj_newcf_5 = { province = 1537 color = { 51 137 132 } }
+    b_xj_newcf_6 = { province = 1538 color = { 51 137 132 } }
+    b_xj_newcf_7 = { province = 1539 color = { 51 137 132 } }
+    b_xj_newcf_8 = { province = 1540 color = { 51 137 132 } }
+   }
+   c_xj_newcg = {
+    color = { 51 137 132 }
+    b_xj_newcg_1 = { province = 491 color = { 51 137 132 } }
+    b_xj_newcg_2 = { province = 1541 color = { 51 137 132 } }
+    b_xj_newcg_3 = { province = 1542 color = { 51 137 132 } }
+    b_xj_newcg_4 = { province = 1543 color = { 51 137 132 } }
+    b_xj_newcg_5 = { province = 1544 color = { 51 137 132 } }
+    b_xj_newcg_6 = { province = 1545 color = { 51 137 132 } }
+    b_xj_newcg_7 = { province = 1546 color = { 51 137 132 } }
+    b_xj_newcg_8 = { province = 1547 color = { 51 137 132 } }
+    b_xj_newcg_9 = { province = 1101 color = { 51 137 132 } }
+   }
+  }
+  d_xj_beidan = {
+   color = { 58 145 134 }
+   capital = c_xj_xuann
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_xuann = {
+    color = { 58 145 134 }
+    b_xj_xuann_1 = { province = 406 color = { 58 145 134 } }
+    b_xj_xuann_2 = { province = 407 color = { 58 145 134 } }
+    b_xj_xuann_3 = { province = 408 color = { 58 145 134 } }
+   }
+  }
+  d_xj_taie = {
+   color = { 67 148 126 }
+   capital = c_xj_xiaobei
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_xiaobei = {
+    color = { 67 148 126 }
+    b_xj_xiaobei_1 = { province = 412 color = { 67 148 126 } }
+    b_xj_xiaobei_2 = { province = 413 color = { 67 148 126 } }
+    b_xj_xiaobei_3 = { province = 414 color = { 67 148 126 } }
+   }
+  }
+  d_xj_fenmart = {
+   color = { 71 133 115 }
+   capital = c_xj_fenshi
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_fenshi = {
+    color = { 71 133 115 }
+    b_xj_fenshi_1 = { province = 1076 color = { 71 133 115 } }
+    b_xj_fenshi_2 = { province = 1078 color = { 71 133 115 } }
+   }
+  }
+ }
+ k_xj_jin = {
+  color = { 188 128 58 }
+  capital = c_xj_newax
+  definite_form = yes
+  d_xj_dao = {
+   color = { 187 140 72 }
+   capital = c_xj_newax
+   c_xj_newax = {
+    color = { 187 140 72 }
+    b_xj_newax_1 = { province = 456 color = { 187 140 72 } }
+    b_xj_newax_2 = { province = 1292 color = { 187 140 72 } }
+    b_xj_newax_3 = { province = 1293 color = { 187 140 72 } }
+    b_xj_newax_4 = { province = 1294 color = { 187 140 72 } }
+    b_xj_newax_5 = { province = 1295 color = { 187 140 72 } }
+    b_xj_newax_6 = { province = 1296 color = { 187 140 72 } }
+    b_xj_newax_7 = { province = 1297 color = { 187 140 72 } }
+    b_xj_newax_8 = { province = 1298 color = { 187 140 72 } }
+    b_xj_newax_9 = { province = 1299 color = { 187 140 72 } }
+   }
+   c_xj_newba = {
+    color = { 187 140 72 }
+    b_xj_newba_1 = { province = 459 color = { 187 140 72 } }
+    b_xj_newba_2 = { province = 1315 color = { 187 140 72 } }
+    b_xj_newba_3 = { province = 1316 color = { 187 140 72 } }
+    b_xj_newba_4 = { province = 1317 color = { 187 140 72 } }
+    b_xj_newba_5 = { province = 1318 color = { 187 140 72 } }
+    b_xj_newba_6 = { province = 1319 color = { 187 140 72 } }
+    b_xj_newba_7 = { province = 1320 color = { 187 140 72 } }
+    b_xj_newba_8 = { province = 1321 color = { 187 140 72 } }
+    b_xj_newba_9 = { province = 626 color = { 187 140 72 } }
+    b_xj_newba_10 = { province = 1329 color = { 187 140 72 } }
+   }
+   c_xj_newbb = {
+    color = { 187 140 72 }
+    b_xj_newbb_1 = { province = 460 color = { 187 140 72 } }
+    b_xj_newbb_2 = { province = 1322 color = { 187 140 72 } }
+    b_xj_newbb_3 = { province = 1324 color = { 187 140 72 } }
+    b_xj_newbb_4 = { province = 1325 color = { 187 140 72 } }
+    b_xj_newbb_5 = { province = 1326 color = { 187 140 72 } }
+    b_xj_newbb_6 = { province = 1327 color = { 187 140 72 } }
+    b_xj_newbb_7 = { province = 149 color = { 187 140 72 } }
+    b_xj_newbb_8 = { province = 624 color = { 187 140 72 } }
+    b_xj_newbb_9 = { province = 641 color = { 187 140 72 } }
+   }
+  }
+  d_xj_hua = {
+   color = { 179 76 57 }
+   capital = c_xj_huazhong
+   c_xj_huazhong = {
+    color = { 180 83 57 }
+    b_xj_huazhong_1 = { province = 55 color = { 180 83 57 } }
+    b_xj_huazhong_2 = { province = 56 color = { 180 83 57 } }
+    b_xj_huazhong_3 = { province = 57 color = { 180 83 57 } }
+   }
+   c_xj_guli = {
+    color = { 180 83 57 }
+    b_xj_guli_1 = { province = 58 color = { 180 83 57 } }
+    b_xj_guli_2 = { province = 59 color = { 180 83 57 } }
+   }
+   c_xja_xicha = {
+    color = { 58 118 92 }
+    b_xj_guli_3 = { province = 60 color = { 58 118 92 } }
+   }
+   c_xj_fenyang = {
+    color = { 190 109 79 }
+    b_xj_fenyang_1 = { province = 61 color = { 190 109 79 } }
+    b_xj_fenyang_2 = { province = 62 color = { 190 109 79 } }
+    b_xj_fenyang_3 = { province = 63 color = { 190 109 79 } }
+   }
+  }
+  d_xj_bei = {
+   color = { 185 149 80 }
+   capital = c_xj_baiku
+   c_xj_baiku = {
+    color = { 185 153 86 }
+    b_xj_baiku_1 = { province = 64 color = { 185 153 86 } }
+    b_xj_baiku_2 = { province = 65 color = { 185 153 86 } }
+    b_xj_baiku_3 = { province = 66 color = { 185 153 86 } }
+   }
+   c_xj_jiang = {
+    color = { 203 159 120 }
+    b_xj_jiang_1 = { province = 67 color = { 203 159 120 } }
+    b_xj_jiang_2 = { province = 68 color = { 203 159 120 } }
+    b_xj_jiang_3 = { province = 69 color = { 203 159 120 } }
+   }
+  }
+  d_xj_tangjin = {
+   color = { 183 136 64 }
+   capital = c_xj_zim
+   c_xj_tangdao = {
+    color = { 183 136 64 }
+    b_xj_tangdao_1 = { province = 45 color = { 183 136 64 } }
+    b_xj_tangdao_2 = { province = 46 color = { 183 136 64 } }
+    b_xj_tangdao_3 = { province = 47 color = { 183 136 64 } }
+   }
+   c_xj_zim = {
+    color = { 183 136 64 }
+    b_xj_zim_1 = { province = 48 color = { 183 136 64 } }
+    b_xj_zim_2 = { province = 49 color = { 183 136 64 } }
+    b_xj_zim_3 = { province = 50 color = { 183 136 64 } }
+   }
+   c_xj_luo = {
+    color = { 183 136 64 }
+    b_xj_luo_1 = { province = 51 color = { 183 136 64 } }
+    b_xj_luo_2 = { province = 52 color = { 183 136 64 } }
+   }
+   c_xj_feitang = {
+    color = { 183 136 64 }
+    b_xj_feitang_1 = { province = 53 color = { 183 136 64 } }
+    b_xj_feitang_2 = { province = 54 color = { 183 136 64 } }
+   }
+   c_xj_kou = {
+    color = { 183 136 64 }
+    b_xj_kou_1 = { province = 680 color = { 183 136 64 } }
+    b_xj_kou_2 = { province = 181 color = { 183 136 64 } }
+    b_xj_kou_3 = { province = 182 color = { 183 136 64 } }
+    b_xj_kou_4 = { province = 183 color = { 183 136 64 } }
+    b_xj_kou_5 = { province = 679 color = { 183 136 64 } }
+    b_xj_kou_6 = { province = 681 color = { 183 136 64 } }
+    b_xj_kou_7 = { province = 682 color = { 183 136 64 } }
+    b_xj_kou_8 = { province = 683 color = { 183 136 64 } }
+    b_xj_kou_9 = { province = 684 color = { 183 136 64 } }
+    b_xj_kou_10 = { province = 645 color = { 183 136 64 } }
+   }
+   c_xj_newbw = {
+    color = { 183 136 64 }
+    b_xj_newbw_1 = { province = 481 color = { 183 136 64 } }
+    b_xj_newbw_2 = { province = 1474 color = { 183 136 64 } }
+    b_xj_newbw_3 = { province = 1475 color = { 183 136 64 } }
+    b_xj_newbw_4 = { province = 1476 color = { 183 136 64 } }
+    b_xj_newbw_5 = { province = 1477 color = { 183 136 64 } }
+    b_xj_newbw_6 = { province = 1478 color = { 183 136 64 } }
+    b_xj_newbw_7 = { province = 1479 color = { 183 136 64 } }
+   }
+   c_xj_newbx = {
+    color = { 183 136 64 }
+    b_xj_newbx_1 = { province = 482 color = { 183 136 64 } }
+    b_xj_newbx_2 = { province = 1480 color = { 183 136 64 } }
+    b_xj_newbx_3 = { province = 1481 color = { 183 136 64 } }
+    b_xj_newbx_4 = { province = 1482 color = { 183 136 64 } }
+    b_xj_newbx_5 = { province = 1483 color = { 183 136 64 } }
+    b_xj_newbx_6 = { province = 1484 color = { 183 136 64 } }
+    b_xj_newbx_7 = { province = 1485 color = { 183 136 64 } }
+    b_xj_newbx_8 = { province = 635 color = { 183 136 64 } }
+    b_xj_newbx_9 = { province = 1323 color = { 183 136 64 } }
+   }
+  }
+ }
+ k_xj_yu = {
+  color = { 180 153 76 }
+  capital = c_xj_shangqing
+  definite_form = yes
+  d_xj_xi = {
+   color = { 180 153 76 }
+   capital = c_xj_xiping
+   c_xj_xiping = {
+    color = { 178 153 89 }
+    b_xj_xiping_1 = { province = 70 color = { 178 153 89 } }
+    b_xj_xiping_2 = { province = 71 color = { 178 153 89 } }
+    b_xj_xiping_3 = { province = 72 color = { 178 153 89 } }
+    b_xj_xiping_4 = { province = 75 color = { 178 153 89 } }
+   }
+   c_xj_long = {
+    color = { 153 131 67 }
+    b_xj_long_1 = { province = 73 color = { 153 131 67 } }
+    b_xj_long_2 = { province = 74 color = { 153 131 67 } }
+   }
+   c_xj_wang = {
+    color = { 197 162 80 }
+    b_xj_wang_1 = { province = 76 color = { 197 162 80 } }
+    b_xj_wang_2 = { province = 77 color = { 197 162 80 } }
+    b_xj_wang_3 = { province = 78 color = { 197 162 80 } }
+   }
+  }
+  d_xj_jinyu = {
+   color = { 180 153 76 }
+   capital = c_xj_jinfeng
+   c_xj_jingdao = {
+    color = { 180 153 76 }
+    b_xj_jingdao_1 = { province = 157 color = { 180 153 76 } }
+    b_xj_jingdao_2 = { province = 158 color = { 180 153 76 } }
+    b_xj_jingdao_3 = { province = 159 color = { 180 153 76 } }
+    b_xj_jingdao_4 = { province = 639 color = { 180 153 76 } }
+    b_xj_jingdao_5 = { province = 640 color = { 180 153 76 } }
+    b_xj_jingdao_6 = { province = 642 color = { 180 153 76 } }
+    b_xj_jingdao_7 = { province = 643 color = { 180 153 76 } }
+    b_xj_jingdao_8 = { province = 702 color = { 180 153 76 } }
+   }
+   c_xj_liulihai = {
+    color = { 180 153 76 }
+    b_xj_liulihai_1 = { province = 196 color = { 180 153 76 } }
+    b_xj_liulihai_2 = { province = 197 color = { 180 153 76 } }
+    b_xj_liulihai_3 = { province = 198 color = { 180 153 76 } }
+    b_xj_liulihai_4 = { province = 709 color = { 180 153 76 } }
+    b_xj_liulihai_5 = { province = 710 color = { 180 153 76 } }
+    b_xj_liulihai_6 = { province = 711 color = { 180 153 76 } }
+    b_xj_liulihai_7 = { province = 712 color = { 180 153 76 } }
+   }
+   c_xj_jinfeng = {
+    color = { 181 147 66 }
+    b_xj_jinfeng_1 = { province = 214 color = { 181 147 66 } }
+    b_xj_jinfeng_2 = { province = 215 color = { 181 147 66 } }
+    b_xj_jinfeng_3 = { province = 744 color = { 181 147 66 } }
+    b_xj_jinfeng_4 = { province = 745 color = { 181 147 66 } }
+    b_xj_jinfeng_5 = { province = 746 color = { 181 147 66 } }
+    b_xj_jinfeng_6 = { province = 747 color = { 181 147 66 } }
+    b_xj_jinfeng_7 = { province = 748 color = { 181 147 66 } }
+   }
+   c_xj_guyan = {
+    color = { 165 155 89 }
+    b_xj_guyan_1 = { province = 217 color = { 165 155 89 } }
+    b_xj_guyan_2 = { province = 218 color = { 165 155 89 } }
+    b_xj_guyan_3 = { province = 219 color = { 165 155 89 } }
+    b_xj_guyan_4 = { province = 749 color = { 165 155 89 } }
+    b_xj_guyan_5 = { province = 750 color = { 165 155 89 } }
+    b_xj_guyan_6 = { province = 751 color = { 165 155 89 } }
+    b_xj_guyan_7 = { province = 752 color = { 165 155 89 } }
+    b_xj_guyan_8 = { province = 753 color = { 165 155 89 } }
+   }
+   c_xj_mo = {
+    color = { 179 160 86 }
+    b_xj_mo_1 = { province = 220 color = { 179 160 86 } }
+    b_xj_mo_2 = { province = 221 color = { 179 160 86 } }
+    b_xj_mo_3 = { province = 222 color = { 179 160 86 } }
+    b_xj_mo_4 = { province = 754 color = { 179 160 86 } }
+    b_xj_mo_5 = { province = 755 color = { 179 160 86 } }
+    b_xj_mo_6 = { province = 756 color = { 179 160 86 } }
+    b_xj_mo_7 = { province = 757 color = { 179 160 86 } }
+   }
+   c_xj_shangqing = {
+    color = { 181 147 66 }
+    b_xj_shangqing_1 = { province = 216 color = { 181 147 66 } }
+    b_xj_shangqing_2 = { province = 1108 color = { 181 147 66 } }
+    b_xj_shangqing_3 = { province = 1109 color = { 181 147 66 } }
+    b_xj_shangqing_4 = { province = 1110 color = { 181 147 66 } }
+    b_xj_shangqing_5 = { province = 1111 color = { 181 147 66 } }
+    b_xj_shangqing_6 = { province = 1112 color = { 181 147 66 } }
+   }
+   c_xj_newbr = {
+    color = { 180 153 76 }
+    b_xj_newbr_1 = { province = 476 color = { 180 153 76 } }
+    b_xj_newbr_2 = { province = 1439 color = { 180 153 76 } }
+    b_xj_newbr_3 = { province = 1440 color = { 180 153 76 } }
+    b_xj_newbr_4 = { province = 1441 color = { 180 153 76 } }
+    b_xj_newbr_5 = { province = 1442 color = { 180 153 76 } }
+    b_xj_newbr_6 = { province = 1443 color = { 180 153 76 } }
+    b_xj_newbr_7 = { province = 1444 color = { 180 153 76 } }
+    b_xj_newbr_8 = { province = 1445 color = { 180 153 76 } }
+   }
+   c_xj_newbs = {
+    color = { 180 153 76 }
+    b_xj_newbs_1 = { province = 477 color = { 180 153 76 } }
+    b_xj_newbs_2 = { province = 1446 color = { 180 153 76 } }
+    b_xj_newbs_3 = { province = 1447 color = { 180 153 76 } }
+    b_xj_newbs_4 = { province = 1448 color = { 180 153 76 } }
+    b_xj_newbs_5 = { province = 1449 color = { 180 153 76 } }
+    b_xj_newbs_6 = { province = 1450 color = { 180 153 76 } }
+    b_xj_newbs_7 = { province = 1451 color = { 180 153 76 } }
+    b_xj_newbs_8 = { province = 1452 color = { 180 153 76 } }
+   }
+   c_xj_newbt = {
+    color = { 180 153 76 }
+    b_xj_newbt_1 = { province = 478 color = { 180 153 76 } }
+    b_xj_newbt_2 = { province = 1453 color = { 180 153 76 } }
+    b_xj_newbt_3 = { province = 1454 color = { 180 153 76 } }
+    b_xj_newbt_4 = { province = 1455 color = { 180 153 76 } }
+    b_xj_newbt_5 = { province = 1456 color = { 180 153 76 } }
+    b_xj_newbt_6 = { province = 1457 color = { 180 153 76 } }
+    b_xj_newbt_7 = { province = 1458 color = { 180 153 76 } }
+   }
+   c_xj_newby = {
+    color = { 180 153 76 }
+    b_xj_newby_1 = { province = 483 color = { 180 153 76 } }
+    b_xj_newby_2 = { province = 1486 color = { 180 153 76 } }
+    b_xj_newby_3 = { province = 1487 color = { 180 153 76 } }
+    b_xj_newby_4 = { province = 1488 color = { 180 153 76 } }
+    b_xj_newby_5 = { province = 1489 color = { 180 153 76 } }
+    b_xj_newby_6 = { province = 1490 color = { 180 153 76 } }
+    b_xj_newby_7 = { province = 1491 color = { 180 153 76 } }
+   }
+  }
+ }
+ k_xj_shan = {
+  color = { 114 97 134 }
+  capital = c_xj_shanyue
+  definite_form = yes
+  d_xj_yue = {
+   color = { 137 118 146 }
+   capital = c_xj_shanyue
+   c_xj_shanyue = {
+    color = { 149 111 114 }
+    b_xj_shanyue_1 = { province = 79 color = { 149 111 114 } }
+    b_xj_shanyue_2 = { province = 80 color = { 149 111 114 } }
+    b_xj_shanyue_3 = { province = 81 color = { 149 111 114 } }
+   }
+   c_xj_daxi = {
+    color = { 115 104 123 }
+    b_xj_daxi_1 = { province = 82 color = { 115 104 123 } }
+    b_xj_daxi_2 = { province = 83 color = { 115 104 123 } }
+    b_xj_daxi_3 = { province = 84 color = { 115 104 123 } }
+   }
+   c_xj_nangu = {
+    color = { 127 120 135 }
+    b_xj_nangu_1 = { province = 85 color = { 127 120 135 } }
+    b_xj_nangu_2 = { province = 86 color = { 127 120 135 } }
+    b_xj_nangu_3 = { province = 87 color = { 127 120 135 } }
+   }
+  }
+ }
+ k_xj_xiuyue = {
+  color = { 167 123 73 }
+  capital = c_xj_hanbei
+  definite_form = yes
+  d_xj_yan = {
+   color = { 167 123 73 }
+   capital = c_xj_yan
+   c_xj_yan = {
+    color = { 174 123 85 }
+    b_xj_yan_1 = { province = 124 color = { 174 123 85 } }
+    b_xj_yan_2 = { province = 125 color = { 174 123 85 } }
+    b_xj_yan_3 = { province = 584 color = { 174 123 85 } }
+    b_xj_yan_4 = { province = 585 color = { 174 123 85 } }
+    b_xj_yan_5 = { province = 586 color = { 174 123 85 } }
+    b_xj_yan_6 = { province = 587 color = { 174 123 85 } }
+   }
+   c_xj_shen = {
+    color = { 164 135 82 }
+    b_xj_shen_1 = { province = 127 color = { 164 135 82 } }
+    b_xj_shen_2 = { province = 128 color = { 164 135 82 } }
+    b_xj_shen_3 = { province = 129 color = { 164 135 82 } }
+    b_xj_shen_4 = { province = 589 color = { 164 135 82 } }
+    b_xj_shen_5 = { province = 590 color = { 164 135 82 } }
+   }
+   c_xj_beiyan = {
+    color = { 175 131 84 }
+    b_xj_beiyan_1 = { province = 130 color = { 175 131 84 } }
+    b_xj_beiyan_2 = { province = 131 color = { 175 131 84 } }
+    b_xj_beiyan_3 = { province = 132 color = { 175 131 84 } }
+    b_xj_beiyan_4 = { province = 591 color = { 175 131 84 } }
+    b_xj_beiyan_5 = { province = 592 color = { 175 131 84 } }
+    b_xj_beiyan_6 = { province = 593 color = { 175 131 84 } }
+    b_xj_beiyan_7 = { province = 594 color = { 175 131 84 } }
+    b_xj_beiyan_8 = { province = 595 color = { 175 131 84 } }
+    b_xj_beiyan_9 = { province = 596 color = { 175 131 84 } }
+    b_xj_beiyan_10 = { province = 597 color = { 175 131 84 } }
+   }
+   c_xj_hanbei = {
+    color = { 174 123 85 }
+    b_xj_hanbei_1 = { province = 126 color = { 174 123 85 } }
+    b_xj_hanbei_2 = { province = 1113 color = { 174 123 85 } }
+    b_xj_hanbei_3 = { province = 1115 color = { 174 123 85 } }
+    b_xj_hanbei_4 = { province = 1116 color = { 174 123 85 } }
+    b_xj_hanbei_5 = { province = 1117 color = { 174 123 85 } }
+   }
+   c_xj_newar = {
+    color = { 167 123 73 }
+    b_xj_newar_1 = { province = 450 color = { 167 123 73 } }
+    b_xj_newar_2 = { province = 1251 color = { 167 123 73 } }
+    b_xj_newar_3 = { province = 1252 color = { 167 123 73 } }
+    b_xj_newar_4 = { province = 1253 color = { 167 123 73 } }
+    b_xj_newar_5 = { province = 1254 color = { 167 123 73 } }
+    b_xj_newar_6 = { province = 1255 color = { 167 123 73 } }
+    b_xj_newar_7 = { province = 1256 color = { 167 123 73 } }
+    b_xj_newar_8 = { province = 1257 color = { 167 123 73 } }
+    b_xj_newar_9 = { province = 1258 color = { 167 123 73 } }
+   }
+   c_xj_newas = {
+    color = { 167 123 73 }
+    b_xj_newas_1 = { province = 451 color = { 167 123 73 } }
+    b_xj_newas_2 = { province = 1259 color = { 167 123 73 } }
+    b_xj_newas_3 = { province = 1260 color = { 167 123 73 } }
+    b_xj_newas_4 = { province = 1261 color = { 167 123 73 } }
+    b_xj_newas_5 = { province = 1262 color = { 167 123 73 } }
+    b_xj_newas_6 = { province = 1263 color = { 167 123 73 } }
+    b_xj_newas_7 = { province = 1264 color = { 167 123 73 } }
+    b_xj_newas_8 = { province = 1265 color = { 167 123 73 } }
+    b_xj_newas_9 = { province = 588 color = { 167 123 73 } }
+   }
+   c_xj_newat = {
+    color = { 167 123 73 }
+    b_xj_newat_1 = { province = 452 color = { 167 123 73 } }
+    b_xj_newat_2 = { province = 1266 color = { 167 123 73 } }
+    b_xj_newat_3 = { province = 1267 color = { 167 123 73 } }
+    b_xj_newat_4 = { province = 1268 color = { 167 123 73 } }
+    b_xj_newat_5 = { province = 1269 color = { 167 123 73 } }
+    b_xj_newat_6 = { province = 1270 color = { 167 123 73 } }
+    b_xj_newat_7 = { province = 1271 color = { 167 123 73 } }
+    b_xj_newat_8 = { province = 1272 color = { 167 123 73 } }
+   }
+   c_xj_newau = {
+    color = { 167 123 73 }
+    b_xj_newau_1 = { province = 453 color = { 167 123 73 } }
+    b_xj_newau_2 = { province = 1273 color = { 167 123 73 } }
+    b_xj_newau_3 = { province = 1274 color = { 167 123 73 } }
+    b_xj_newau_4 = { province = 1275 color = { 167 123 73 } }
+    b_xj_newau_5 = { province = 1276 color = { 167 123 73 } }
+    b_xj_newau_6 = { province = 1277 color = { 167 123 73 } }
+    b_xj_newau_7 = { province = 1278 color = { 167 123 73 } }
+   }
+   c_xj_qingcen = {
+    color = { 139 146 125 }
+    b_xj_qingcen_1 = { province = 1114 color = { 139 146 125 } }
+    b_xj_qingcen_2 = { province = 1118 color = { 139 146 125 } }
+   }
+  }
+  d_xj_yuebei = {
+   color = { 167 123 73 }
+   capital = c_xj_yuebei
+   c_xj_yuebei = {
+    color = { 162 121 62 }
+    b_xj_yuebei_1 = { province = 133 color = { 162 121 62 } }
+    b_xj_yuebei_2 = { province = 134 color = { 162 121 62 } }
+    b_xj_yuebei_3 = { province = 135 color = { 162 121 62 } }
+    b_xj_yuebei_4 = { province = 598 color = { 162 121 62 } }
+    b_xj_yuebei_5 = { province = 599 color = { 162 121 62 } }
+    b_xj_yuebei_6 = { province = 600 color = { 162 121 62 } }
+    b_xj_yuebei_7 = { province = 601 color = { 162 121 62 } }
+    b_xj_yuebei_8 = { province = 1340 color = { 162 121 62 } }
+   }
+   c_xj_xiaoling = {
+    color = { 152 113 77 }
+    b_xj_xiaoling_1 = { province = 136 color = { 152 113 77 } }
+    b_xj_xiaoling_2 = { province = 137 color = { 152 113 77 } }
+    b_xj_xiaoling_3 = { province = 138 color = { 152 113 77 } }
+    b_xj_xiaoling_4 = { province = 603 color = { 152 113 77 } }
+    b_xj_xiaoling_5 = { province = 604 color = { 152 113 77 } }
+    b_xj_xiaoling_6 = { province = 605 color = { 152 113 77 } }
+    b_xj_xiaoling_7 = { province = 606 color = { 152 113 77 } }
+   }
+   c_xj_tingtao = {
+    color = { 173 127 84 }
+    b_xj_tingtao_1 = { province = 139 color = { 173 127 84 } }
+    b_xj_tingtao_2 = { province = 140 color = { 173 127 84 } }
+    b_xj_tingtao_3 = { province = 141 color = { 173 127 84 } }
+    b_xj_tingtao_4 = { province = 607 color = { 173 127 84 } }
+    b_xj_tingtao_5 = { province = 608 color = { 173 127 84 } }
+    b_xj_tingtao_6 = { province = 609 color = { 173 127 84 } }
+    b_xj_tingtao_7 = { province = 610 color = { 173 127 84 } }
+    b_xj_tingtao_8 = { province = 611 color = { 173 127 84 } }
+   }
+   c_xj_bulling = {
+    color = { 167 123 73 }
+    b_xj_bulling_1 = { province = 172 color = { 167 123 73 } }
+    b_xj_bulling_2 = { province = 173 color = { 167 123 73 } }
+    b_xj_bulling_3 = { province = 174 color = { 167 123 73 } }
+    b_xj_bulling_4 = { province = 663 color = { 167 123 73 } }
+    b_xj_bulling_5 = { province = 664 color = { 167 123 73 } }
+    b_xj_bulling_6 = { province = 665 color = { 167 123 73 } }
+    b_xj_bulling_7 = { province = 666 color = { 167 123 73 } }
+    b_xj_bulling_8 = { province = 667 color = { 167 123 73 } }
+    b_xj_bulling_9 = { province = 965 color = { 167 123 73 } }
+    b_xj_bulling_10 = { province = 967 color = { 167 123 73 } }
+   }
+   c_xj_newav = {
+    color = { 167 123 73 }
+    b_xj_newav_1 = { province = 454 color = { 167 123 73 } }
+    b_xj_newav_2 = { province = 1279 color = { 167 123 73 } }
+    b_xj_newav_3 = { province = 1280 color = { 167 123 73 } }
+    b_xj_newav_4 = { province = 1281 color = { 167 123 73 } }
+    b_xj_newav_5 = { province = 1282 color = { 167 123 73 } }
+    b_xj_newav_6 = { province = 1283 color = { 167 123 73 } }
+    b_xj_newav_7 = { province = 1284 color = { 167 123 73 } }
+   }
+   c_xj_newaw = {
+    color = { 167 123 73 }
+    b_xj_newaw_1 = { province = 455 color = { 167 123 73 } }
+    b_xj_newaw_2 = { province = 1285 color = { 167 123 73 } }
+    b_xj_newaw_3 = { province = 1286 color = { 167 123 73 } }
+    b_xj_newaw_4 = { province = 1287 color = { 167 123 73 } }
+    b_xj_newaw_5 = { province = 1288 color = { 167 123 73 } }
+    b_xj_newaw_6 = { province = 1289 color = { 167 123 73 } }
+    b_xj_newaw_7 = { province = 1290 color = { 167 123 73 } }
+    b_xj_newaw_8 = { province = 1291 color = { 167 123 73 } }
+    b_xj_newaw_9 = { province = 602 color = { 167 123 73 } }
+   }
+   c_xj_newbd = {
+    color = { 167 123 73 }
+    b_xj_newbd_1 = { province = 462 color = { 167 123 73 } }
+    b_xj_newbd_2 = { province = 1334 color = { 167 123 73 } }
+    b_xj_newbd_3 = { province = 1335 color = { 167 123 73 } }
+    b_xj_newbd_4 = { province = 1336 color = { 167 123 73 } }
+    b_xj_newbd_5 = { province = 1337 color = { 167 123 73 } }
+    b_xj_newbd_6 = { province = 1338 color = { 167 123 73 } }
+    b_xj_newbd_7 = { province = 1339 color = { 167 123 73 } }
+   }
+   c_xj_newbe = {
+    color = { 167 123 73 }
+    b_xj_newbe_1 = { province = 463 color = { 167 123 73 } }
+    b_xj_newbe_2 = { province = 1341 color = { 167 123 73 } }
+    b_xj_newbe_3 = { province = 1342 color = { 167 123 73 } }
+    b_xj_newbe_4 = { province = 1343 color = { 167 123 73 } }
+    b_xj_newbe_5 = { province = 1344 color = { 167 123 73 } }
+    b_xj_newbe_6 = { province = 1345 color = { 167 123 73 } }
+   }
+  }
+ }
+ k_xj_xu = {
+  color = { 78 119 149 }
+  capital = c_xj_chengyun
+  definite_form = yes
+  can_create = { always = no }
+  can_create_on_partition = { always = no }
+  d_xj_cheng = {
+   color = { 85 127 145 }
+   capital = c_xj_chengyun
+   definite_form = yes
+   c_xj_chengyun = {
+    color = { 85 127 145 }
+    b_xj_chengyun_1 = { province = 142 color = { 85 127 145 } }
+    b_xj_chengyun_2 = { province = 143 color = { 85 127 145 } }
+    b_xj_chengyun_3 = { province = 144 color = { 85 127 145 } }
+    b_xj_chengyun_4 = { province = 612 color = { 85 127 145 } }
+    b_xj_chengyun_5 = { province = 613 color = { 85 127 145 } }
+    b_xj_chengyun_6 = { province = 614 color = { 85 127 145 } }
+    b_xj_chengyun_7 = { province = 615 color = { 85 127 145 } }
+    b_xj_chengyun_8 = { province = 616 color = { 85 127 145 } }
+    b_xj_chengyun_9 = { province = 617 color = { 85 127 145 } }
+    b_xj_chengyun_10 = { province = 618 color = { 85 127 145 } }
+   }
+   c_xj_longting = {
+    color = { 85 127 145 }
+    b_xj_longting_1 = { province = 166 color = { 85 127 145 } }
+    b_xj_longting_2 = { province = 167 color = { 85 127 145 } }
+    b_xj_longting_3 = { province = 168 color = { 85 127 145 } }
+    b_xj_longting_4 = { province = 652 color = { 85 127 145 } }
+    b_xj_longting_5 = { province = 653 color = { 85 127 145 } }
+    b_xj_longting_6 = { province = 654 color = { 85 127 145 } }
+    b_xj_longting_7 = { province = 655 color = { 85 127 145 } }
+    b_xj_longting_8 = { province = 656 color = { 85 127 145 } }
+    b_xj_longting_9 = { province = 657 color = { 85 127 145 } }
+   }
+  }
+  d_xj_fudong = {
+   color = { 85 124 105 }
+   capital = c_xj_xiaoshi
+   definite_form = yes
+   c_xj_baijiang = {
+    color = { 85 124 105 }
+    b_xj_baijiang_1 = { province = 145 color = { 85 124 105 } }
+    b_xj_baijiang_2 = { province = 146 color = { 85 124 105 } }
+    b_xj_baijiang_3 = { province = 147 color = { 85 124 105 } }
+    b_xj_baijiang_4 = { province = 619 color = { 85 124 105 } }
+    b_xj_baijiang_5 = { province = 620 color = { 85 124 105 } }
+    b_xj_baijiang_6 = { province = 621 color = { 85 124 105 } }
+    b_xj_baijiang_7 = { province = 622 color = { 85 124 105 } }
+    b_xj_baijiang_8 = { province = 623 color = { 85 124 105 } }
+   }
+   c_xj_xiaoshi = {
+    color = { 85 124 105 }
+    b_xj_xiaoshi_1 = { province = 148 color = { 85 124 105 } }
+    b_xj_xiaoshi_2 = { province = 150 color = { 85 124 105 } }
+    b_xj_xiaoshi_3 = { province = 625 color = { 85 124 105 } }
+    b_xj_xiaoshi_4 = { province = 627 color = { 85 124 105 } }
+   }
+   c_xj_funan = {
+    color = { 85 124 105 }
+    b_xj_funan_1 = { province = 154 color = { 85 124 105 } }
+    b_xj_funan_2 = { province = 155 color = { 85 124 105 } }
+    b_xj_funan_3 = { province = 156 color = { 85 124 105 } }
+    b_xj_funan_4 = { province = 634 color = { 85 124 105 } }
+    b_xj_funan_5 = { province = 636 color = { 85 124 105 } }
+    b_xj_funan_6 = { province = 637 color = { 85 124 105 } }
+    b_xj_funan_7 = { province = 638 color = { 85 124 105 } }
+   }
+   c_xj_daohe = {
+    color = { 85 124 105 }
+    b_xj_daohe_1 = { province = 160 color = { 85 124 105 } }
+    b_xj_daohe_2 = { province = 161 color = { 85 124 105 } }
+    b_xj_daohe_3 = { province = 162 color = { 85 124 105 } }
+    b_xj_daohe_4 = { province = 644 color = { 85 124 105 } }
+    b_xj_daohe_5 = { province = 646 color = { 85 124 105 } }
+    b_xj_daohe_6 = { province = 647 color = { 85 124 105 } }
+   }
+   c_xj_newbc = {
+    color = { 85 124 105 }
+    b_xj_newbc_1 = { province = 461 color = { 85 124 105 } }
+    b_xj_newbc_2 = { province = 1328 color = { 85 124 105 } }
+    b_xj_newbc_3 = { province = 1330 color = { 85 124 105 } }
+    b_xj_newbc_4 = { province = 1331 color = { 85 124 105 } }
+    b_xj_newbc_5 = { province = 1332 color = { 85 124 105 } }
+    b_xj_newbc_6 = { province = 1333 color = { 85 124 105 } }
+   }
+  }
+  d_xj_du = {
+   color = { 116 109 147 }
+   capital = c_xj_duxian
+   definite_form = yes
+   c_xj_duxian = {
+    color = { 116 109 147 }
+    b_xj_duxian_1 = { province = 163 color = { 116 109 147 } }
+    b_xj_duxian_2 = { province = 164 color = { 116 109 147 } }
+    b_xj_duxian_3 = { province = 165 color = { 116 109 147 } }
+    b_xj_duxian_4 = { province = 648 color = { 116 109 147 } }
+    b_xj_duxian_5 = { province = 649 color = { 116 109 147 } }
+    b_xj_duxian_6 = { province = 650 color = { 116 109 147 } }
+    b_xj_duxian_7 = { province = 651 color = { 116 109 147 } }
+   }
+   c_xj_pinglu = {
+    color = { 116 109 147 }
+    b_xj_pinglu_1 = { province = 169 color = { 116 109 147 } }
+    b_xj_pinglu_2 = { province = 170 color = { 116 109 147 } }
+    b_xj_pinglu_3 = { province = 171 color = { 116 109 147 } }
+    b_xj_pinglu_4 = { province = 658 color = { 116 109 147 } }
+    b_xj_pinglu_5 = { province = 659 color = { 116 109 147 } }
+    b_xj_pinglu_6 = { province = 660 color = { 116 109 147 } }
+    b_xj_pinglu_7 = { province = 661 color = { 116 109 147 } }
+    b_xj_pinglu_8 = { province = 662 color = { 116 109 147 } }
+   }
+  }
+  d_xj_jiang = {
+   color = { 152 108 75 }
+   capital = c_xj_jiangdong
+   definite_form = yes
+   c_xj_jiangdong = {
+    color = { 152 108 75 }
+    b_xj_jiangdong_1 = { province = 175 color = { 152 108 75 } }
+    b_xj_jiangdong_2 = { province = 176 color = { 152 108 75 } }
+    b_xj_jiangdong_3 = { province = 177 color = { 152 108 75 } }
+    b_xj_jiangdong_4 = { province = 668 color = { 152 108 75 } }
+    b_xj_jiangdong_5 = { province = 669 color = { 152 108 75 } }
+    b_xj_jiangdong_6 = { province = 670 color = { 152 108 75 } }
+    b_xj_jiangdong_7 = { province = 671 color = { 152 108 75 } }
+    b_xj_jiangdong_8 = { province = 672 color = { 152 108 75 } }
+    b_xj_jiangdong_9 = { province = 673 color = { 152 108 75 } }
+    b_xj_jiangdong_10 = { province = 1346 color = { 152 108 75 } }
+   }
+   c_xj_baiyuan = {
+    color = { 152 108 75 }
+    b_xj_baiyuan_1 = { province = 178 color = { 152 108 75 } }
+    b_xj_baiyuan_2 = { province = 179 color = { 152 108 75 } }
+    b_xj_baiyuan_3 = { province = 180 color = { 152 108 75 } }
+    b_xj_baiyuan_4 = { province = 674 color = { 152 108 75 } }
+    b_xj_baiyuan_5 = { province = 675 color = { 152 108 75 } }
+    b_xj_baiyuan_6 = { province = 676 color = { 152 108 75 } }
+    b_xj_baiyuan_7 = { province = 677 color = { 152 108 75 } }
+    b_xj_baiyuan_8 = { province = 678 color = { 152 108 75 } }
+   }
+   c_xj_newbf = {
+    color = { 152 108 75 }
+    b_xj_newbf_1 = { province = 464 color = { 152 108 75 } }
+    b_xj_newbf_2 = { province = 1347 color = { 152 108 75 } }
+    b_xj_newbf_3 = { province = 1348 color = { 152 108 75 } }
+    b_xj_newbf_4 = { province = 1349 color = { 152 108 75 } }
+    b_xj_newbf_5 = { province = 1350 color = { 152 108 75 } }
+    b_xj_newbf_6 = { province = 1351 color = { 152 108 75 } }
+   }
+  }
+ }
+ k_xj_wu = {
+  color = { 148 111 67 }
+  capital = c_xj_shudu
+  definite_form = yes
+  can_create = { always = no }
+  can_create_on_partition = { always = no }
+ }
+ k_xj_changhuai = {
+  color = { 97 129 111 }
+  capital = c_xj_newbp
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_changhuai = {
+   color = { 97 129 111 }
+   capital = c_xj_newbp
+   definite_form = yes
+   c_xj_newbp = {
+    color = { 97 129 111 }
+    b_xj_newbp_1 = { province = 474 color = { 148 111 67 } }
+    b_xj_newbp_3 = { province = 1425 color = { 148 111 67 } }
+    b_xj_newbp_4 = { province = 1426 color = { 148 111 67 } }
+    b_xj_newbp_6 = { province = 1428 color = { 148 111 67 } }
+   }
+   c_xj_shudu = {
+    color = { 116 96 103 }
+    b_xj_newbp_8 = { province = 1430 color = { 148 111 67 } }
+    b_xj_newbp_2 = { province = 1424 color = { 148 111 67 } }
+    b_xj_newbp_5 = { province = 1427 color = { 148 111 67 } }
+   }
+   c_xj_shubei = {
+    color = { 115 95 102 }
+    b_xj_newbp_7 = { province = 1429 color = { 148 111 67 } }
+    b_xj_newbp_9 = { province = 1431 color = { 148 111 67 } }
+   }
+   c_xj_tanshan = {
+    color = { 112 109 88 }
+    b_xj_yuechi_9 = { province = 695 color = { 151 109 76 } }
+    b_xj_yuechi_4 = { province = 690 color = { 151 109 76 } }
+    b_xj_yuechi_10 = { province = 1416 color = { 151 109 76 } }
+   }
+   c_xj_yuechi = {
+    color = { 120 111 75 }
+    b_xj_yuechi_1 = { province = 187 color = { 151 109 76 } }
+    b_xj_yuechi_2 = { province = 188 color = { 151 109 76 } }
+    b_xj_yuechi_3 = { province = 189 color = { 151 109 76 } }
+    b_xj_yuechi_5 = { province = 691 color = { 151 109 76 } }
+    b_xj_yuechi_6 = { province = 692 color = { 151 109 76 } }
+    b_xj_yuechi_7 = { province = 693 color = { 151 109 76 } }
+    b_xj_yuechi_8 = { province = 694 color = { 151 109 76 } }
+   }
+   c_xj_newbq = {
+    color = { 107 127 93 }
+    b_xj_newbq_1 = { province = 475 color = { 148 111 67 } }
+    b_xj_newbq_3 = { province = 1433 color = { 148 111 67 } }
+    b_xj_newbq_5 = { province = 1435 color = { 148 111 67 } }
+    b_xj_newbq_6 = { province = 1436 color = { 148 111 67 } }
+    b_xj_newbq_8 = { province = 1438 color = { 148 111 67 } }
+   }
+   c_xj_shudong = {
+    color = { 118 98 105 }
+    b_xj_newbq_2 = { province = 1432 color = { 148 111 67 } }
+    b_xj_newbq_4 = { province = 1434 color = { 148 111 67 } }
+    b_xj_newbq_7 = { province = 1437 color = { 148 111 67 } }
+   }
+  }
+  d_xj_dalou = {
+   color = { 145 129 69 }
+   capital = c_xj_gang
+   definite_form = yes
+   c_xj_gang = {
+    color = { 145 129 69 }
+    b_xj_gang_1 = { province = 190 color = { 158 105 77 } }
+    b_xj_gang_2 = { province = 191 color = { 158 105 77 } }
+    b_xj_gang_3 = { province = 192 color = { 158 105 77 } }
+    b_xj_gang_4 = { province = 696 color = { 158 105 77 } }
+    b_xj_gang_5 = { province = 697 color = { 158 105 77 } }
+    b_xj_gang_6 = { province = 698 color = { 158 105 77 } }
+    b_xj_gang_7 = { province = 699 color = { 158 105 77 } }
+    b_xj_gang_8 = { province = 700 color = { 158 105 77 } }
+    b_xj_gang_9 = { province = 701 color = { 158 105 77 } }
+   }
+   c_xj_newbk = {
+    color = { 144 121 87 }
+    b_xj_newbk_1 = { province = 469 color = { 148 111 67 } }
+    b_xj_newbk_4 = { province = 1386 color = { 148 111 67 } }
+    b_xj_newbk_7 = { province = 1389 color = { 148 111 67 } }
+    b_xj_newbk_8 = { province = 1390 color = { 148 111 67 } }
+   }
+   c_xj_miaozhou = {
+    color = { 116 121 105 }
+    b_xj_newbk_5 = { province = 1387 color = { 148 111 67 } }
+    b_xj_newbk_2 = { province = 1384 color = { 148 111 67 } }
+    b_xj_newbk_3 = { province = 1385 color = { 148 111 67 } }
+    b_xj_newbk_6 = { province = 1388 color = { 148 111 67 } }
+    b_xj_newbk_9 = { province = 1391 color = { 148 111 67 } }
+   }
+  }
+  d_xj_liuli = {
+   color = { 148 98 92 }
+   capital = c_xj_duchuan
+   definite_form = yes
+   c_xj_duchuan = {
+    color = { 148 98 92 }
+    b_xj_duchuan_1 = { province = 202 color = { 148 111 67 } }
+    b_xj_duchuan_2 = { province = 203 color = { 148 111 67 } }
+    b_xj_duchuan_3 = { province = 204 color = { 148 111 67 } }
+    b_xj_duchuan_4 = { province = 720 color = { 148 111 67 } }
+    b_xj_duchuan_7 = { province = 723 color = { 148 111 67 } }
+    b_xj_duchuan_8 = { province = 724 color = { 148 111 67 } }
+    b_xj_duchuan_9 = { province = 725 color = { 148 111 67 } }
+   }
+   c_xj_newbi = {
+    color = { 142 119 85 }
+    b_xj_newbi_1 = { province = 467 color = { 148 111 67 } }
+    b_xj_newbi_2 = { province = 1367 color = { 148 111 67 } }
+    b_xj_newbi_3 = { province = 1368 color = { 148 111 67 } }
+    b_xj_newbi_4 = { province = 1369 color = { 148 111 67 } }
+    b_xj_newbi_5 = { province = 1370 color = { 148 111 67 } }
+    b_xj_newbi_6 = { province = 1371 color = { 148 111 67 } }
+    b_xj_newbi_7 = { province = 1372 color = { 148 111 67 } }
+    b_xj_newbi_8 = { province = 1373 color = { 148 111 67 } }
+    b_xj_newbi_9 = { province = 1374 color = { 148 111 67 } }
+   }
+   c_xj_chuanling = {
+    color = { 138 101 69 }
+    b_xj_duchuan_5 = { province = 721 color = { 148 111 67 } }
+    b_xj_duchuan_6 = { province = 722 color = { 148 111 67 } }
+    b_xj_duchuan_10 = { province = 726 color = { 148 111 67 } }
+   }
+  }
+  d_xj_guang = {
+   color = { 129 123 81 }
+   capital = c_xj_guangye
+   definite_form = yes
+   c_xj_guangye = {
+    color = { 129 123 81 }
+    b_xj_guangye_1 = { province = 205 color = { 163 113 54 } }
+    b_xj_guangye_2 = { province = 206 color = { 163 113 54 } }
+    b_xj_guangye_4 = { province = 727 color = { 163 113 54 } }
+    b_xj_guangye_6 = { province = 730 color = { 163 113 54 } }
+   }
+   c_xj_hanjia = {
+    color = { 140 97 95 }
+    b_xj_guangye_3 = { province = 207 color = { 163 113 54 } }
+    b_xj_guangye_5 = { province = 728 color = { 163 113 54 } }
+    b_xj_guangye_7 = { province = 731 color = { 163 113 54 } }
+   }
+   c_xj_newbo = {
+    color = { 105 125 91 }
+    b_xj_newbo_1 = { province = 473 color = { 148 111 67 } }
+    b_xj_newbo_9 = { province = 729 color = { 148 111 67 } }
+    b_xj_newbo_2 = { province = 1417 color = { 148 111 67 } }
+    b_xj_newbo_3 = { province = 1418 color = { 148 111 67 } }
+    b_xj_newbo_4 = { province = 1419 color = { 148 111 67 } }
+    b_xj_newbo_5 = { province = 1420 color = { 148 111 67 } }
+    b_xj_newbo_6 = { province = 1421 color = { 148 111 67 } }
+    b_xj_newbo_7 = { province = 1422 color = { 148 111 67 } }
+    b_xj_newbo_8 = { province = 1423 color = { 148 111 67 } }
+   }
+   c_xj_feisha = {
+    color = { 141 98 96 }
+    b_xj_feisha_1 = { province = 208 color = { 145 119 63 } }
+    b_xj_feisha_2 = { province = 209 color = { 145 119 63 } }
+    b_xj_feisha_3 = { province = 210 color = { 145 119 63 } }
+    b_xj_feisha_4 = { province = 732 color = { 145 119 63 } }
+    b_xj_feisha_5 = { province = 733 color = { 145 119 63 } }
+    b_xj_feisha_6 = { province = 734 color = { 145 119 63 } }
+    b_xj_feisha_7 = { province = 735 color = { 145 119 63 } }
+    b_xj_feisha_8 = { province = 736 color = { 145 119 63 } }
+   }
+   c_xj_newbl = {
+    color = { 145 122 88 }
+    b_xj_newbl_1 = { province = 470 color = { 148 111 67 } }
+    b_xj_newbl_2 = { province = 1392 color = { 148 111 67 } }
+    b_xj_newbl_3 = { province = 1393 color = { 148 111 67 } }
+    b_xj_newbl_4 = { province = 1394 color = { 148 111 67 } }
+    b_xj_newbl_5 = { province = 1395 color = { 148 111 67 } }
+    b_xj_newbl_6 = { province = 1396 color = { 148 111 67 } }
+    b_xj_newbl_7 = { province = 1397 color = { 148 111 67 } }
+    b_xj_newbl_8 = { province = 1398 color = { 148 111 67 } }
+    b_xj_newbl_9 = { province = 1399 color = { 148 111 67 } }
+   }
+   c_xj_qibei = {
+    color = { 129 100 73 }
+    b_xj_newbm_2 = { province = 1400 color = { 148 111 67 } }
+    b_xj_newbm_3 = { province = 1401 color = { 148 111 67 } }
+    b_xj_newbm_7 = { province = 1405 color = { 148 111 67 } }
+   }
+   c_xj_newbu = {
+    color = { 111 97 97 }
+    b_xj_newbu_1 = { province = 479 color = { 148 111 67 } }
+    b_xj_newbu_3 = { province = 1460 color = { 148 111 67 } }
+    b_xj_newbu_4 = { province = 1461 color = { 148 111 67 } }
+    b_xj_newbu_5 = { province = 1462 color = { 148 111 67 } }
+    b_xj_newbu_6 = { province = 1463 color = { 148 111 67 } }
+    b_xj_newbu_8 = { province = 1465 color = { 148 111 67 } }
+   }
+  }
+  d_xj_jiankan = {
+   color = { 144 88 62 }
+   capital = c_xj_newbv
+   definite_form = yes
+   c_xj_newbv = {
+    color = { 144 88 62 }
+    b_xj_newbv_1 = { province = 480 color = { 148 111 67 } }
+    b_xj_newbv_3 = { province = 1468 color = { 148 111 67 } }
+    b_xj_newbv_4 = { province = 1469 color = { 148 111 67 } }
+    b_xj_newbv_6 = { province = 1471 color = { 148 111 67 } }
+    b_xj_newbv_8 = { province = 1473 color = { 148 111 67 } }
+   }
+   c_xj_shuxi = {
+    color = { 110 99 95 }
+    b_xj_newbv_2 = { province = 1467 color = { 148 111 67 } }
+    b_xj_newbv_5 = { province = 1470 color = { 148 111 67 } }
+    b_xj_newbv_7 = { province = 1472 color = { 148 111 67 } }
+   }
+  }
+  d_xj_hualao = {
+   color = { 150 93 71 }
+   capital = c_xj_hualao
+   definite_form = yes
+   c_xj_hualao = {
+    color = { 150 93 71 }
+    b_xj_hualao_1 = { province = 184 color = { 148 111 67 } }
+    b_xj_hualao_4 = { province = 685 color = { 148 111 67 } }
+   }
+   c_xj_huabei = {
+    color = { 118 109 73 }
+    b_xj_hualao_2 = { province = 185 color = { 148 111 67 } }
+    b_xj_hualao_6 = { province = 687 color = { 148 111 67 } }
+    b_xj_hualao_8 = { province = 689 color = { 148 111 67 } }
+   }
+   c_xj_huanan = {
+    color = { 119 110 74 }
+    b_xj_hualao_3 = { province = 186 color = { 148 111 67 } }
+    b_xj_hualao_5 = { province = 686 color = { 148 111 67 } }
+    b_xj_hualao_7 = { province = 688 color = { 148 111 67 } }
+   }
+  }
+  d_xj_shuguan = {
+   color = { 103 117 97 }
+   capital = c_xj_newbh
+   definite_form = yes
+   c_xj_newbh = {
+    color = { 103 117 97 }
+    b_xj_newbh_1 = { province = 466 color = { 148 111 67 } }
+    b_xj_newbh_2 = { province = 1359 color = { 148 111 67 } }
+    b_xj_newbh_6 = { province = 1363 color = { 148 111 67 } }
+   }
+   c_xj_yiling = {
+    color = { 137 99 83 }
+    b_xj_newbh_8 = { province = 1365 color = { 148 111 67 } }
+    b_xj_newbh_4 = { province = 1361 color = { 148 111 67 } }
+    b_xj_newbh_7 = { province = 1364 color = { 148 111 67 } }
+   }
+   c_xj_wuchuan = {
+    color = { 122 119 98 }
+    b_xj_shang_6 = { province = 705 color = { 153 103 76 } }
+    b_xj_shang_7 = { province = 706 color = { 153 103 76 } }
+    b_xj_shang_10 = { province = 1353 color = { 153 103 76 } }
+   }
+   c_xj_shang = {
+    color = { 126 117 81 }
+    b_xj_shang_1 = { province = 193 color = { 153 103 76 } }
+    b_xj_shang_2 = { province = 194 color = { 153 103 76 } }
+    b_xj_shang_3 = { province = 195 color = { 153 103 76 } }
+    b_xj_shang_4 = { province = 703 color = { 153 103 76 } }
+    b_xj_shang_5 = { province = 704 color = { 153 103 76 } }
+    b_xj_shang_8 = { province = 707 color = { 153 103 76 } }
+    b_xj_shang_9 = { province = 708 color = { 153 103 76 } }
+   }
+   c_xj_mingya = {
+    color = { 197 155 78 }
+    b_xj_newbh_5 = { province = 1362 color = { 148 111 67 } }
+    b_xj_newbh_3 = { province = 1360 color = { 148 111 67 } }
+    b_xj_newbh_9 = { province = 1366 color = { 148 111 67 } }
+   }
+  }
+  d_xj_qize = {
+   color = { 89 128 146 }
+   capital = c_xj_duoling
+   definite_form = yes
+   c_xj_duoling = {
+    color = { 89 128 146 }
+    b_xj_duoling_1 = { province = 1410 color = { 112 130 108 } }
+    b_xj_duoling_3 = { province = 1407 color = { 112 130 108 } }
+    b_xj_duoling_4 = { province = 1409 color = { 112 130 108 } }
+    b_xj_duoling_2 = { province = 1414 color = { 112 130 108 } }
+   }
+   c_xj_newbn = {
+    color = { 147 124 90 }
+    b_xj_newbn_1 = { province = 472 color = { 148 111 67 } }
+    b_xj_newbn_2 = { province = 1408 color = { 148 111 67 } }
+    b_xj_newbn_3 = { province = 1411 color = { 148 111 67 } }
+    b_xj_newbn_4 = { province = 1412 color = { 148 111 67 } }
+    b_xj_newbn_5 = { province = 1413 color = { 148 111 67 } }
+    b_xj_newbn_6 = { province = 1415 color = { 148 111 67 } }
+   }
+   c_xj_newbm = {
+    color = { 146 123 89 }
+    b_xj_newbm_1 = { province = 471 color = { 148 111 67 } }
+    b_xj_newbm_4 = { province = 1402 color = { 148 111 67 } }
+    b_xj_newbm_5 = { province = 1403 color = { 148 111 67 } }
+    b_xj_newbm_6 = { province = 1404 color = { 148 111 67 } }
+    b_xj_newbm_8 = { province = 1406 color = { 148 111 67 } }
+   }
+   c_xj_huanyan = {
+    color = { 144 101 99 }
+    b_xj_huanyan_1 = { province = 211 color = { 163 119 75 } }
+    b_xj_huanyan_2 = { province = 212 color = { 163 119 75 } }
+    b_xj_huanyan_3 = { province = 213 color = { 163 119 75 } }
+    b_xj_huanyan_4 = { province = 737 color = { 163 119 75 } }
+    b_xj_huanyan_5 = { province = 738 color = { 163 119 75 } }
+    b_xj_huanyan_6 = { province = 739 color = { 163 119 75 } }
+    b_xj_huanyan_7 = { province = 740 color = { 163 119 75 } }
+    b_xj_huanyan_8 = { province = 741 color = { 163 119 75 } }
+    b_xj_huanyan_9 = { province = 742 color = { 163 119 75 } }
+    b_xj_huanyan_10 = { province = 743 color = { 163 119 75 } }
+   }
+   c_xj_tujun = {
+    color = { 153 101 139 }
+    b_xj_newbu_2 = { province = 1459 color = { 148 111 67 } }
+    b_xj_newbu_7 = { province = 1464 color = { 148 111 67 } }
+    b_xj_newbu_9 = { province = 1466 color = { 148 111 67 } }
+   }
+  }
+ }
+ k_xj_chenyu = {
+  color = { 156 106 89 }
+  capital = c_xj_tongmo
+  definite_form = yes
+  d_xj_yuya = {
+   color = { 156 106 89 }
+   capital = c_xj_tongmo
+   c_xj_tongmo = {
+    color = { 163 111 101 }
+    b_xj_tongmo_1 = { province = 223 color = { 163 111 101 } }
+    b_xj_tongmo_2 = { province = 224 color = { 163 111 101 } }
+    b_xj_tongmo_3 = { province = 225 color = { 163 111 101 } }
+    b_xj_tongmo_4 = { province = 758 color = { 163 111 101 } }
+    b_xj_tongmo_5 = { province = 759 color = { 163 111 101 } }
+    b_xj_tongmo_6 = { province = 760 color = { 163 111 101 } }
+    b_xj_tongmo_7 = { province = 761 color = { 163 111 101 } }
+    b_xj_tongmo_8 = { province = 762 color = { 163 111 101 } }
+    b_xj_tongmo_9 = { province = 797 color = { 163 111 101 } }
+   }
+   c_xj_yuyang = {
+    color = { 168 118 91 }
+    b_xj_yuyang_1 = { province = 226 color = { 168 118 91 } }
+    b_xj_yuyang_2 = { province = 227 color = { 168 118 91 } }
+    b_xj_yuyang_3 = { province = 228 color = { 168 118 91 } }
+    b_xj_yuyang_4 = { province = 763 color = { 168 118 91 } }
+    b_xj_yuyang_5 = { province = 764 color = { 168 118 91 } }
+    b_xj_yuyang_6 = { province = 765 color = { 168 118 91 } }
+    b_xj_yuyang_7 = { province = 766 color = { 168 118 91 } }
+    b_xj_yuyang_8 = { province = 767 color = { 168 118 91 } }
+    b_xj_yuyang_9 = { province = 768 color = { 168 118 91 } }
+   }
+   c_xj_chengang = {
+    color = { 157 110 84 }
+    b_xj_chengang_1 = { province = 229 color = { 157 110 84 } }
+    b_xj_chengang_2 = { province = 230 color = { 157 110 84 } }
+    b_xj_chengang_3 = { province = 231 color = { 157 110 84 } }
+    b_xj_chengang_4 = { province = 769 color = { 157 110 84 } }
+    b_xj_chengang_5 = { province = 770 color = { 157 110 84 } }
+    b_xj_chengang_6 = { province = 771 color = { 157 110 84 } }
+    b_xj_chengang_7 = { province = 772 color = { 157 110 84 } }
+    b_xj_chengang_8 = { province = 773 color = { 157 110 84 } }
+    b_xj_chengang_9 = { province = 774 color = { 157 110 84 } }
+    b_xj_chengang_10 = { province = 775 color = { 157 110 84 } }
+   }
+  }
+ }
+ k_xj_chang = {
+  color = { 136 112 84 }
+  capital = c_xj_helin
+  definite_form = yes
+  d_xj_helin = {
+   color = { 136 112 84 }
+   capital = c_xj_helin
+   c_xj_helin = {
+    color = { 140 102 96 }
+    b_xj_helin_1 = { province = 232 color = { 140 102 96 } }
+    b_xj_helin_2 = { province = 233 color = { 140 102 96 } }
+    b_xj_helin_3 = { province = 234 color = { 140 102 96 } }
+    b_xj_helin_4 = { province = 776 color = { 140 102 96 } }
+    b_xj_helin_5 = { province = 777 color = { 140 102 96 } }
+    b_xj_helin_6 = { province = 778 color = { 140 102 96 } }
+    b_xj_helin_7 = { province = 779 color = { 140 102 96 } }
+    b_xj_helin_8 = { province = 781 color = { 140 102 96 } }
+    b_xj_helin_9 = { province = 782 color = { 140 102 96 } }
+   }
+   c_xj_helinshan = {
+    color = { 143 123 74 }
+    b_xj_helinshan_1 = { province = 235 color = { 143 123 74 } }
+    b_xj_helinshan_2 = { province = 236 color = { 143 123 74 } }
+    b_xj_helinshan_3 = { province = 237 color = { 143 123 74 } }
+    b_xj_helinshan_4 = { province = 783 color = { 143 123 74 } }
+    b_xj_helinshan_5 = { province = 784 color = { 143 123 74 } }
+    b_xj_helinshan_6 = { province = 785 color = { 143 123 74 } }
+    b_xj_helinshan_7 = { province = 786 color = { 143 123 74 } }
+    b_xj_helinshan_8 = { province = 787 color = { 143 123 74 } }
+    b_xj_helinshan_9 = { province = 788 color = { 143 123 74 } }
+   }
+   c_xj_cangwu = {
+    color = { 148 125 82 }
+    b_xj_cangwu_1 = { province = 238 color = { 148 125 82 } }
+    b_xj_cangwu_2 = { province = 239 color = { 148 125 82 } }
+    b_xj_cangwu_3 = { province = 240 color = { 148 125 82 } }
+    b_xj_cangwu_4 = { province = 789 color = { 148 125 82 } }
+    b_xj_cangwu_5 = { province = 790 color = { 148 125 82 } }
+    b_xj_cangwu_6 = { province = 791 color = { 148 125 82 } }
+    b_xj_cangwu_7 = { province = 792 color = { 148 125 82 } }
+    b_xj_cangwu_8 = { province = 793 color = { 148 125 82 } }
+    b_xj_cangwu_9 = { province = 794 color = { 148 125 82 } }
+    b_xj_cangwu_10 = { province = 780 color = { 148 125 82 } }
+   }
+   c_xj_shuang = {
+    color = { 136 118 71 }
+    b_xj_shuang_1 = { province = 241 color = { 136 118 71 } }
+    b_xj_shuang_2 = { province = 242 color = { 136 118 71 } }
+    b_xj_shuang_3 = { province = 243 color = { 136 118 71 } }
+    b_xj_shuang_4 = { province = 795 color = { 136 118 71 } }
+    b_xj_shuang_5 = { province = 796 color = { 136 118 71 } }
+    b_xj_shuang_6 = { province = 798 color = { 136 118 71 } }
+    b_xj_shuang_7 = { province = 799 color = { 136 118 71 } }
+    b_xj_shuang_8 = { province = 800 color = { 136 118 71 } }
+    b_xj_shuang_9 = { province = 801 color = { 136 118 71 } }
+   }
+   c_xj_newck = {
+    color = { 136 112 84 }
+    b_xj_newck_1 = { province = 495 color = { 136 112 84 } }
+    b_xj_newck_2 = { province = 1569 color = { 136 112 84 } }
+    b_xj_newck_3 = { province = 1570 color = { 136 112 84 } }
+    b_xj_newck_4 = { province = 1571 color = { 136 112 84 } }
+    b_xj_newck_5 = { province = 1572 color = { 136 112 84 } }
+    b_xj_newck_6 = { province = 1573 color = { 136 112 84 } }
+    b_xj_newck_7 = { province = 1574 color = { 136 112 84 } }
+    b_xj_newck_8 = { province = 1575 color = { 136 112 84 } }
+   }
+   c_xj_newcl = {
+    color = { 136 112 84 }
+    b_xj_newcl_1 = { province = 496 color = { 136 112 84 } }
+    b_xj_newcl_2 = { province = 1576 color = { 136 112 84 } }
+    b_xj_newcl_3 = { province = 1577 color = { 136 112 84 } }
+    b_xj_newcl_4 = { province = 1578 color = { 136 112 84 } }
+    b_xj_newcl_5 = { province = 1579 color = { 136 112 84 } }
+    b_xj_newcl_6 = { province = 1580 color = { 136 112 84 } }
+    b_xj_newcl_7 = { province = 1581 color = { 136 112 84 } }
+    b_xj_newcl_8 = { province = 1582 color = { 136 112 84 } }
+   }
+  }
+ }
+ k_xj_xuan = {
+  color = { 155 145 74 }
+  capital = c_xj_shanji
+  definite_form = yes
+  d_xj_shanji = {
+   color = { 155 145 74 }
+   capital = c_xj_shanji
+   c_xj_shanji = {
+    color = { 170 145 59 }
+    b_xj_shanji_1 = { province = 277 color = { 170 145 59 } }
+    b_xj_shanji_2 = { province = 278 color = { 170 145 59 } }
+    b_xj_shanji_3 = { province = 279 color = { 170 145 59 } }
+    b_xj_shanji_4 = { province = 860 color = { 170 145 59 } }
+    b_xj_shanji_5 = { province = 861 color = { 170 145 59 } }
+    b_xj_shanji_6 = { province = 862 color = { 170 145 59 } }
+    b_xj_shanji_7 = { province = 863 color = { 170 145 59 } }
+    b_xj_shanji_8 = { province = 864 color = { 170 145 59 } }
+   }
+   c_xj_yuexi = {
+    color = { 155 151 60 }
+    b_xj_yuexi_1 = { province = 280 color = { 155 151 60 } }
+    b_xj_yuexi_2 = { province = 281 color = { 155 151 60 } }
+    b_xj_yuexi_3 = { province = 282 color = { 155 151 60 } }
+    b_xj_yuexi_4 = { province = 865 color = { 155 151 60 } }
+    b_xj_yuexi_5 = { province = 866 color = { 155 151 60 } }
+    b_xj_yuexi_6 = { province = 867 color = { 155 151 60 } }
+    b_xj_yuexi_7 = { province = 868 color = { 155 151 60 } }
+    b_xj_yuexi_8 = { province = 870 color = { 155 151 60 } }
+    b_xj_yuexi_9 = { province = 871 color = { 155 151 60 } }
+   }
+   c_xj_maiji = {
+    color = { 147 142 68 }
+    b_xj_maiji_1 = { province = 283 color = { 147 142 68 } }
+    b_xj_maiji_2 = { province = 284 color = { 147 142 68 } }
+    b_xj_maiji_3 = { province = 285 color = { 147 142 68 } }
+    b_xj_maiji_4 = { province = 872 color = { 147 142 68 } }
+    b_xj_maiji_5 = { province = 873 color = { 147 142 68 } }
+    b_xj_maiji_6 = { province = 874 color = { 147 142 68 } }
+    b_xj_maiji_7 = { province = 875 color = { 147 142 68 } }
+    b_xj_maiji_8 = { province = 876 color = { 147 142 68 } }
+    b_xj_maiji_9 = { province = 877 color = { 147 142 68 } }
+    b_xj_maiji_10 = { province = 869 color = { 147 142 68 } }
+   }
+   c_xj_huai = {
+    color = { 167 153 79 }
+    b_xj_huai_1 = { province = 286 color = { 167 153 79 } }
+    b_xj_huai_2 = { province = 287 color = { 167 153 79 } }
+    b_xj_huai_3 = { province = 288 color = { 167 153 79 } }
+    b_xj_huai_4 = { province = 879 color = { 167 153 79 } }
+    b_xj_huai_5 = { province = 880 color = { 167 153 79 } }
+    b_xj_huai_6 = { province = 881 color = { 167 153 79 } }
+    b_xj_huai_7 = { province = 882 color = { 167 153 79 } }
+    b_xj_huai_8 = { province = 883 color = { 167 153 79 } }
+    b_xj_huai_9 = { province = 1548 color = { 167 153 79 } }
+   }
+   c_xj_newch = {
+    color = { 155 145 74 }
+    b_xj_newch_1 = { province = 492 color = { 155 145 74 } }
+    b_xj_newch_2 = { province = 1549 color = { 155 145 74 } }
+    b_xj_newch_3 = { province = 1550 color = { 155 145 74 } }
+    b_xj_newch_4 = { province = 1551 color = { 155 145 74 } }
+    b_xj_newch_5 = { province = 1552 color = { 155 145 74 } }
+    b_xj_newch_6 = { province = 1553 color = { 155 145 74 } }
+   }
+  }
+ }
+ k_xj_zi = {
+  color = { 133 95 146 }
+  capital = c_xj_yufu
+  definite_form = yes
+  d_xj_yufu = {
+   color = { 133 95 146 }
+   capital = c_xj_yufu
+   c_xj_yufu = {
+    color = { 134 99 134 }
+    b_xj_yufu_1 = { province = 289 color = { 134 99 134 } }
+    b_xj_yufu_2 = { province = 290 color = { 134 99 134 } }
+    b_xj_yufu_3 = { province = 291 color = { 134 99 134 } }
+    b_xj_yufu_4 = { province = 884 color = { 134 99 134 } }
+    b_xj_yufu_5 = { province = 885 color = { 134 99 134 } }
+    b_xj_yufu_6 = { province = 886 color = { 134 99 134 } }
+    b_xj_yufu_7 = { province = 887 color = { 134 99 134 } }
+    b_xj_yufu_8 = { province = 888 color = { 134 99 134 } }
+    b_xj_yufu_9 = { province = 889 color = { 134 99 134 } }
+   }
+   c_xj_ziyan = {
+    color = { 132 87 134 }
+    b_xj_ziyan_1 = { province = 292 color = { 132 87 134 } }
+    b_xj_ziyan_2 = { province = 293 color = { 132 87 134 } }
+    b_xj_ziyan_3 = { province = 294 color = { 132 87 134 } }
+    b_xj_ziyan_4 = { province = 890 color = { 132 87 134 } }
+    b_xj_ziyan_5 = { province = 891 color = { 132 87 134 } }
+    b_xj_ziyan_6 = { province = 892 color = { 132 87 134 } }
+    b_xj_ziyan_7 = { province = 893 color = { 132 87 134 } }
+    b_xj_ziyan_8 = { province = 894 color = { 132 87 134 } }
+    b_xj_ziyan_9 = { province = 895 color = { 132 87 134 } }
+   }
+   c_xj_taqing = {
+    color = { 128 106 137 }
+    b_xj_taqing_1 = { province = 295 color = { 128 106 137 } }
+    b_xj_taqing_2 = { province = 296 color = { 128 106 137 } }
+    b_xj_taqing_3 = { province = 297 color = { 128 106 137 } }
+    b_xj_taqing_4 = { province = 897 color = { 128 106 137 } }
+    b_xj_taqing_5 = { province = 898 color = { 128 106 137 } }
+    b_xj_taqing_6 = { province = 899 color = { 128 106 137 } }
+    b_xj_taqing_7 = { province = 900 color = { 128 106 137 } }
+    b_xj_taqing_8 = { province = 901 color = { 128 106 137 } }
+   }
+   c_xj_zhonggao = {
+    color = { 134 93 149 }
+    b_xj_zhonggao_1 = { province = 298 color = { 134 93 149 } }
+    b_xj_zhonggao_2 = { province = 299 color = { 134 93 149 } }
+    b_xj_zhonggao_3 = { province = 300 color = { 134 93 149 } }
+    b_xj_zhonggao_4 = { province = 903 color = { 134 93 149 } }
+    b_xj_zhonggao_5 = { province = 904 color = { 134 93 149 } }
+    b_xj_zhonggao_6 = { province = 905 color = { 134 93 149 } }
+    b_xj_zhonggao_7 = { province = 906 color = { 134 93 149 } }
+    b_xj_zhonggao_8 = { province = 907 color = { 134 93 149 } }
+    b_xj_zhonggao_9 = { province = 908 color = { 134 93 149 } }
+   }
+   c_xj_newcj = {
+    color = { 133 95 146 }
+    b_xj_newcj_1 = { province = 494 color = { 133 95 146 } }
+    b_xj_newcj_2 = { province = 1561 color = { 133 95 146 } }
+    b_xj_newcj_3 = { province = 1562 color = { 133 95 146 } }
+    b_xj_newcj_4 = { province = 1563 color = { 133 95 146 } }
+    b_xj_newcj_5 = { province = 1564 color = { 133 95 146 } }
+    b_xj_newcj_6 = { province = 1565 color = { 133 95 146 } }
+    b_xj_newcj_7 = { province = 1566 color = { 133 95 146 } }
+    b_xj_newcj_8 = { province = 1567 color = { 133 95 146 } }
+    b_xj_newcj_9 = { province = 1568 color = { 133 95 146 } }
+    b_xj_newcj_10 = { province = 896 color = { 133 95 146 } }
+   }
+  }
+ }
+ k_xj_jian = {
+  color = { 62 143 136 }
+  capital = c_xj_jingchuan
+  definite_form = yes
+  d_xj_jing = {
+   color = { 62 143 136 }
+   capital = c_xj_jingchuan
+   c_xj_jingchuan = {
+    color = { 64 149 144 }
+    b_xj_jingchuan_1 = { province = 301 color = { 64 149 144 } }
+    b_xj_jingchuan_2 = { province = 302 color = { 64 149 144 } }
+    b_xj_jingchuan_3 = { province = 303 color = { 64 149 144 } }
+    b_xj_jingchuan_4 = { province = 909 color = { 64 149 144 } }
+    b_xj_jingchuan_5 = { province = 910 color = { 64 149 144 } }
+    b_xj_jingchuan_6 = { province = 911 color = { 64 149 144 } }
+    b_xj_jingchuan_7 = { province = 912 color = { 64 149 144 } }
+    b_xj_jingchuan_8 = { province = 913 color = { 64 149 144 } }
+    b_xj_jingchuan_9 = { province = 915 color = { 64 149 144 } }
+    b_xj_jingchuan_10 = { province = 922 color = { 64 149 144 } }
+   }
+   c_xj_yuchuan = {
+    color = { 48 133 143 }
+    b_xj_yuchuan_1 = { province = 304 color = { 48 133 143 } }
+    b_xj_yuchuan_2 = { province = 305 color = { 48 133 143 } }
+    b_xj_yuchuan_3 = { province = 916 color = { 48 133 143 } }
+    b_xj_yuchuan_4 = { province = 917 color = { 48 133 143 } }
+    b_xj_yuchuan_5 = { province = 918 color = { 48 133 143 } }
+    b_xj_yuchuan_6 = { province = 921 color = { 48 133 143 } }
+   }
+   c_xj_guzhou = {
+    color = { 49 149 131 }
+    b_xj_guzhou_1 = { province = 307 color = { 49 149 131 } }
+    b_xj_guzhou_2 = { province = 308 color = { 49 149 131 } }
+    b_xj_guzhou_3 = { province = 309 color = { 49 149 131 } }
+    b_xj_guzhou_4 = { province = 923 color = { 49 149 131 } }
+    b_xj_guzhou_5 = { province = 924 color = { 49 149 131 } }
+    b_xj_guzhou_6 = { province = 925 color = { 49 149 131 } }
+    b_xj_guzhou_7 = { province = 914 color = { 49 149 131 } }
+    b_xj_guzhou_8 = { province = 1057 color = { 49 149 131 } }
+   }
+   c_xj_shijian = {
+    color = { 73 147 126 }
+    b_xj_shijian_1 = { province = 310 color = { 73 147 126 } }
+    b_xj_shijian_2 = { province = 311 color = { 73 147 126 } }
+    b_xj_shijian_3 = { province = 312 color = { 73 147 126 } }
+    b_xj_shijian_4 = { province = 926 color = { 73 147 126 } }
+    b_xj_shijian_5 = { province = 927 color = { 73 147 126 } }
+    b_xj_shijian_6 = { province = 928 color = { 73 147 126 } }
+   }
+   c_xj_chenghua = {
+    color = { 56 136 130 }
+    b_xj_chenghua_1 = { province = 306 color = { 56 136 130 } }
+    b_xj_chenghua_2 = { province = 919 color = { 56 136 130 } }
+    b_xj_chenghua_3 = { province = 920 color = { 56 136 130 } }
+   }
+  }
+  d_xj_longshu = {
+   color = { 72 139 131 }
+   capital = c_xj_newbg
+   c_xj_newbg = {
+    color = { 72 139 131 }
+    b_xj_newbg_1 = { province = 465 color = { 72 139 131 } }
+    b_xj_newbg_2 = { province = 1352 color = { 72 139 131 } }
+    b_xj_newbg_3 = { province = 1354 color = { 72 139 131 } }
+    b_xj_newbg_4 = { province = 1355 color = { 72 139 131 } }
+    b_xj_newbg_5 = { province = 1356 color = { 72 139 131 } }
+    b_xj_newbg_6 = { province = 1357 color = { 72 139 131 } }
+    b_xj_newbg_7 = { province = 1358 color = { 72 139 131 } }
+   }
+  }
+ }
+ k_xj_kui = {
+  color = { 87 109 107 }
+  capital = c_xj_linhai
+  definite_form = yes
+  d_xj_linhai = {
+   color = { 87 109 107 }
+   capital = c_xj_linhai
+   c_xj_linhai = {
+    color = { 84 114 119 }
+    b_xj_linhai_1 = { province = 313 color = { 84 114 119 } }
+    b_xj_linhai_2 = { province = 314 color = { 84 114 119 } }
+    b_xj_linhai_3 = { province = 315 color = { 84 114 119 } }
+    b_xj_linhai_4 = { province = 929 color = { 84 114 119 } }
+    b_xj_linhai_5 = { province = 930 color = { 84 114 119 } }
+    b_xj_linhai_6 = { province = 931 color = { 84 114 119 } }
+    b_xj_linhai_7 = { province = 932 color = { 84 114 119 } }
+    b_xj_linhai_8 = { province = 933 color = { 84 114 119 } }
+    b_xj_linhai_9 = { province = 952 color = { 84 114 119 } }
+   }
+   c_xj_huyi = {
+    color = { 72 120 101 }
+    b_xj_huyi_1 = { province = 316 color = { 72 120 101 } }
+    b_xj_huyi_2 = { province = 317 color = { 72 120 101 } }
+    b_xj_huyi_3 = { province = 318 color = { 72 120 101 } }
+    b_xj_huyi_4 = { province = 935 color = { 72 120 101 } }
+    b_xj_huyi_5 = { province = 939 color = { 72 120 101 } }
+    b_xj_huyi_6 = { province = 940 color = { 72 120 101 } }
+   }
+   c_xj_huaijia = {
+    color = { 99 104 98 }
+    b_xj_huaijia_1 = { province = 319 color = { 99 104 98 } }
+    b_xj_huaijia_2 = { province = 320 color = { 99 104 98 } }
+    b_xj_huaijia_3 = { province = 321 color = { 99 104 98 } }
+    b_xj_huaijia_4 = { province = 941 color = { 99 104 98 } }
+    b_xj_huaijia_5 = { province = 942 color = { 99 104 98 } }
+    b_xj_huaijia_6 = { province = 943 color = { 99 104 98 } }
+    b_xj_huaijia_7 = { province = 944 color = { 99 104 98 } }
+    b_xj_huaijia_8 = { province = 945 color = { 99 104 98 } }
+   }
+   c_xj_qiaojun = {
+    color = { 87 97 106 }
+    b_xj_qiaojun_1 = { province = 322 color = { 87 97 106 } }
+    b_xj_qiaojun_2 = { province = 323 color = { 87 97 106 } }
+    b_xj_qiaojun_3 = { province = 324 color = { 87 97 106 } }
+    b_xj_qiaojun_4 = { province = 946 color = { 87 97 106 } }
+    b_xj_qiaojun_5 = { province = 947 color = { 87 97 106 } }
+    b_xj_qiaojun_6 = { province = 948 color = { 87 97 106 } }
+    b_xj_qiaojun_7 = { province = 949 color = { 87 97 106 } }
+    b_xj_qiaojun_8 = { province = 950 color = { 87 97 106 } }
+    b_xj_qiaojun_9 = { province = 951 color = { 87 97 106 } }
+    b_xj_qiaojun_10 = { province = 937 color = { 87 97 106 } }
+   }
+   c_xj_newci = {
+    color = { 87 109 107 }
+    b_xj_newci_1 = { province = 493 color = { 87 109 107 } }
+    b_xj_newci_2 = { province = 1554 color = { 87 109 107 } }
+    b_xj_newci_3 = { province = 1555 color = { 87 109 107 } }
+    b_xj_newci_4 = { province = 1556 color = { 87 109 107 } }
+    b_xj_newci_5 = { province = 1557 color = { 87 109 107 } }
+    b_xj_newci_6 = { province = 1558 color = { 87 109 107 } }
+    b_xj_newci_7 = { province = 1559 color = { 87 109 107 } }
+    b_xj_newci_8 = { province = 1560 color = { 87 109 107 } }
+   }
+   c_xj_loufeng = {
+    color = { 97 109 106 }
+    b_xj_loufeng_1 = { province = 936 color = { 97 109 106 } }
+    b_xj_loufeng_2 = { province = 934 color = { 97 109 106 } }
+    b_xj_loufeng_3 = { province = 938 color = { 97 109 106 } }
+   }
+  }
+ }
+ k_xj_xue = {
+  color = { 120 146 166 }
+  capital = c_xj_xueji
+  definite_form = yes
+  d_xj_xueji = {
+   color = { 120 146 166 }
+   capital = c_xj_xueji
+   c_xj_xueji = {
+    color = { 106 151 179 }
+    b_xj_xueji_1 = { province = 325 color = { 106 151 179 } }
+    b_xj_xueji_2 = { province = 326 color = { 106 151 179 } }
+    b_xj_xueji_3 = { province = 327 color = { 106 151 179 } }
+    b_xj_xueji_4 = { province = 953 color = { 106 151 179 } }
+    b_xj_xueji_5 = { province = 954 color = { 106 151 179 } }
+    b_xj_xueji_6 = { province = 955 color = { 106 151 179 } }
+    b_xj_xueji_7 = { province = 956 color = { 106 151 179 } }
+    b_xj_xueji_8 = { province = 957 color = { 106 151 179 } }
+    b_xj_xueji_9 = { province = 960 color = { 106 151 179 } }
+   }
+   c_xj_jiyu = {
+    color = { 134 157 171 }
+    b_xj_jiyu_1 = { province = 328 color = { 134 157 171 } }
+    b_xj_jiyu_2 = { province = 329 color = { 134 157 171 } }
+    b_xj_jiyu_3 = { province = 330 color = { 134 157 171 } }
+    b_xj_jiyu_4 = { province = 958 color = { 134 157 171 } }
+    b_xj_jiyu_5 = { province = 959 color = { 134 157 171 } }
+    b_xj_jiyu_6 = { province = 961 color = { 134 157 171 } }
+    b_xj_jiyu_7 = { province = 962 color = { 134 157 171 } }
+    b_xj_jiyu_8 = { province = 963 color = { 134 157 171 } }
+    b_xj_jiyu_9 = { province = 1079 color = { 134 157 171 } }
+   }
+   c_xj_baiya = {
+    color = { 117 146 152 }
+    b_xj_baiya_1 = { province = 331 color = { 117 146 152 } }
+    b_xj_baiya_2 = { province = 332 color = { 117 146 152 } }
+    b_xj_baiya_3 = { province = 333 color = { 117 146 152 } }
+    b_xj_baiya_4 = { province = 964 color = { 117 146 152 } }
+    b_xj_baiya_5 = { province = 966 color = { 117 146 152 } }
+    b_xj_baiya_6 = { province = 968 color = { 117 146 152 } }
+    b_xj_baiya_7 = { province = 969 color = { 117 146 152 } }
+   }
+  }
+ }
+ k_xj_heng = {
+  color = { 171 84 70 }
+  capital = c_xj_hengdong
+  definite_form = yes
+  d_xj_hengdong = {
+   color = { 171 84 70 }
+   capital = c_xj_hengdong
+   c_xj_hengdong = {
+    color = { 163 91 66 }
+    b_xj_hengdong_1 = { province = 334 color = { 163 91 66 } }
+    b_xj_hengdong_2 = { province = 335 color = { 163 91 66 } }
+    b_xj_hengdong_3 = { province = 336 color = { 163 91 66 } }
+    b_xj_hengdong_4 = { province = 970 color = { 163 91 66 } }
+    b_xj_hengdong_5 = { province = 972 color = { 163 91 66 } }
+    b_xj_hengdong_6 = { province = 973 color = { 163 91 66 } }
+    b_xj_hengdong_7 = { province = 974 color = { 163 91 66 } }
+    b_xj_hengdong_8 = { province = 975 color = { 163 91 66 } }
+   }
+   c_xj_kuiyang = {
+    color = { 170 86 56 }
+    b_xj_kuiyang_1 = { province = 337 color = { 170 86 56 } }
+    b_xj_kuiyang_2 = { province = 338 color = { 170 86 56 } }
+    b_xj_kuiyang_3 = { province = 339 color = { 170 86 56 } }
+    b_xj_kuiyang_4 = { province = 976 color = { 170 86 56 } }
+    b_xj_kuiyang_5 = { province = 977 color = { 170 86 56 } }
+    b_xj_kuiyang_6 = { province = 978 color = { 170 86 56 } }
+    b_xj_kuiyang_7 = { province = 979 color = { 170 86 56 } }
+    b_xj_kuiyang_8 = { province = 980 color = { 170 86 56 } }
+    b_xj_kuiyang_9 = { province = 971 color = { 170 86 56 } }
+   }
+   c_xj_hengxi = {
+    color = { 167 88 72 }
+    b_xj_hengxi_1 = { province = 340 color = { 167 88 72 } }
+    b_xj_hengxi_2 = { province = 341 color = { 167 88 72 } }
+    b_xj_hengxi_3 = { province = 342 color = { 167 88 72 } }
+    b_xj_hengxi_4 = { province = 981 color = { 167 88 72 } }
+    b_xj_hengxi_5 = { province = 982 color = { 167 88 72 } }
+    b_xj_hengxi_6 = { province = 983 color = { 167 88 72 } }
+    b_xj_hengxi_7 = { province = 984 color = { 167 88 72 } }
+    b_xj_hengxi_8 = { province = 985 color = { 167 88 72 } }
+    b_xj_hengxi_9 = { province = 986 color = { 167 88 72 } }
+    b_xj_hengxi_10 = { province = 987 color = { 167 88 72 } }
+   }
+   c_xj_lian = {
+    color = { 168 73 65 }
+    b_xj_lian_1 = { province = 343 color = { 168 73 65 } }
+    b_xj_lian_2 = { province = 344 color = { 168 73 65 } }
+    b_xj_lian_3 = { province = 345 color = { 168 73 65 } }
+    b_xj_lian_4 = { province = 988 color = { 168 73 65 } }
+    b_xj_lian_5 = { province = 989 color = { 168 73 65 } }
+    b_xj_lian_6 = { province = 990 color = { 168 73 65 } }
+    b_xj_lian_7 = { province = 991 color = { 168 73 65 } }
+    b_xj_lian_8 = { province = 992 color = { 168 73 65 } }
+    b_xj_lian_9 = { province = 993 color = { 168 73 65 } }
+   }
+   c_xj_newcm = {
+    color = { 171 84 70 }
+    b_xj_newcm_1 = { province = 497 color = { 171 84 70 } }
+    b_xj_newcm_2 = { province = 1583 color = { 171 84 70 } }
+    b_xj_newcm_3 = { province = 1584 color = { 171 84 70 } }
+    b_xj_newcm_4 = { province = 1585 color = { 171 84 70 } }
+    b_xj_newcm_5 = { province = 1586 color = { 171 84 70 } }
+    b_xj_newcm_6 = { province = 1587 color = { 171 84 70 } }
+    b_xj_newcm_7 = { province = 1588 color = { 171 84 70 } }
+    b_xj_newcm_8 = { province = 1589 color = { 171 84 70 } }
+   }
+   c_xj_newcn = {
+    color = { 171 84 70 }
+    b_xj_newcn_1 = { province = 498 color = { 171 84 70 } }
+    b_xj_newcn_2 = { province = 1590 color = { 171 84 70 } }
+    b_xj_newcn_3 = { province = 1591 color = { 171 84 70 } }
+    b_xj_newcn_4 = { province = 1592 color = { 171 84 70 } }
+    b_xj_newcn_5 = { province = 1593 color = { 171 84 70 } }
+    b_xj_newcn_6 = { province = 1594 color = { 171 84 70 } }
+    b_xj_newcn_7 = { province = 1595 color = { 171 84 70 } }
+    b_xj_newcn_8 = { province = 1596 color = { 171 84 70 } }
+    b_xj_newcn_9 = { province = 1597 color = { 171 84 70 } }
+   }
+   c_xj_newco = {
+    color = { 171 84 70 }
+    b_xj_newco_1 = { province = 499 color = { 171 84 70 } }
+    b_xj_newco_2 = { province = 1598 color = { 171 84 70 } }
+    b_xj_newco_3 = { province = 1599 color = { 171 84 70 } }
+    b_xj_newco_4 = { province = 1600 color = { 171 84 70 } }
+    b_xj_newco_5 = { province = 1601 color = { 171 84 70 } }
+    b_xj_newco_6 = { province = 1602 color = { 171 84 70 } }
+    b_xj_newco_7 = { province = 1603 color = { 171 84 70 } }
+    b_xj_newco_8 = { province = 1604 color = { 171 84 70 } }
+    b_xj_newco_9 = { province = 1605 color = { 171 84 70 } }
+   }
+  }
+ }
+ k_xj_nan = {
+  color = { 134 96 112 }
+  capital = c_xj_wuguo
+  definite_form = yes
+  d_xj_wush = {
+   color = { 134 96 112 }
+   capital = c_xj_wuguo
+   c_xj_wuguo = {
+    color = { 147 95 111 }
+    b_xj_wuguo_1 = { province = 346 color = { 147 95 111 } }
+    b_xj_wuguo_2 = { province = 347 color = { 147 95 111 } }
+    b_xj_wuguo_3 = { province = 348 color = { 147 95 111 } }
+    b_xj_wuguo_4 = { province = 994 color = { 147 95 111 } }
+    b_xj_wuguo_5 = { province = 995 color = { 147 95 111 } }
+    b_xj_wuguo_6 = { province = 996 color = { 147 95 111 } }
+    b_xj_wuguo_7 = { province = 997 color = { 147 95 111 } }
+    b_xj_wuguo_8 = { province = 998 color = { 147 95 111 } }
+    b_xj_wuguo_9 = { province = 999 color = { 147 95 111 } }
+    b_xj_wuguo_10 = { province = 1000 color = { 147 95 111 } }
+   }
+   c_xj_wushan = {
+    color = { 123 81 101 }
+    b_xj_wushan_1 = { province = 349 color = { 123 81 101 } }
+    b_xj_wushan_2 = { province = 350 color = { 123 81 101 } }
+    b_xj_wushan_3 = { province = 351 color = { 123 81 101 } }
+    b_xj_wushan_4 = { province = 1001 color = { 123 81 101 } }
+    b_xj_wushan_5 = { province = 1002 color = { 123 81 101 } }
+    b_xj_wushan_6 = { province = 1004 color = { 123 81 101 } }
+    b_xj_wushan_7 = { province = 1005 color = { 123 81 101 } }
+    b_xj_wushan_8 = { province = 1006 color = { 123 81 101 } }
+    b_xj_wushan_9 = { province = 1007 color = { 123 81 101 } }
+    b_xj_wushan_10 = { province = 1621 color = { 123 81 101 } }
+   }
+   c_xj_dahe = {
+    color = { 127 92 112 }
+    b_xj_dahe_1 = { province = 352 color = { 127 92 112 } }
+    b_xj_dahe_2 = { province = 353 color = { 127 92 112 } }
+    b_xj_dahe_3 = { province = 354 color = { 127 92 112 } }
+    b_xj_dahe_4 = { province = 1009 color = { 127 92 112 } }
+    b_xj_dahe_5 = { province = 1010 color = { 127 92 112 } }
+    b_xj_dahe_6 = { province = 1011 color = { 127 92 112 } }
+    b_xj_dahe_7 = { province = 1012 color = { 127 92 112 } }
+    b_xj_dahe_8 = { province = 1013 color = { 127 92 112 } }
+   }
+   c_xj_yuwo = {
+    color = { 132 85 114 }
+    b_xj_yuwo_1 = { province = 355 color = { 132 85 114 } }
+    b_xj_yuwo_2 = { province = 356 color = { 132 85 114 } }
+    b_xj_yuwo_3 = { province = 357 color = { 132 85 114 } }
+    b_xj_yuwo_4 = { province = 1014 color = { 132 85 114 } }
+    b_xj_yuwo_5 = { province = 1015 color = { 132 85 114 } }
+    b_xj_yuwo_6 = { province = 1016 color = { 132 85 114 } }
+    b_xj_yuwo_7 = { province = 1017 color = { 132 85 114 } }
+    b_xj_yuwo_8 = { province = 1018 color = { 132 85 114 } }
+    b_xj_yuwo_9 = { province = 1019 color = { 132 85 114 } }
+    b_xj_yuwo_10 = { province = 1634 color = { 132 85 114 } }
+   }
+   c_xj_newcp = {
+    color = { 134 96 112 }
+    b_xj_newcp_1 = { province = 500 color = { 134 96 112 } }
+    b_xj_newcp_2 = { province = 1606 color = { 134 96 112 } }
+    b_xj_newcp_3 = { province = 1607 color = { 134 96 112 } }
+    b_xj_newcp_4 = { province = 1608 color = { 134 96 112 } }
+    b_xj_newcp_5 = { province = 1609 color = { 134 96 112 } }
+    b_xj_newcp_6 = { province = 1610 color = { 134 96 112 } }
+    b_xj_newcp_7 = { province = 1611 color = { 134 96 112 } }
+    b_xj_newcp_8 = { province = 1612 color = { 134 96 112 } }
+    b_xj_newcp_9 = { province = 1613 color = { 134 96 112 } }
+    b_xj_newcp_10 = { province = 1614 color = { 134 96 112 } }
+   }
+   c_xj_newcq = {
+    color = { 134 96 112 }
+    b_xj_newcq_1 = { province = 501 color = { 134 96 112 } }
+    b_xj_newcq_2 = { province = 1615 color = { 134 96 112 } }
+    b_xj_newcq_3 = { province = 1616 color = { 134 96 112 } }
+    b_xj_newcq_4 = { province = 1617 color = { 134 96 112 } }
+    b_xj_newcq_5 = { province = 1618 color = { 134 96 112 } }
+    b_xj_newcq_6 = { province = 1619 color = { 134 96 112 } }
+    b_xj_newcq_7 = { province = 1620 color = { 134 96 112 } }
+    b_xj_newcq_8 = { province = 1622 color = { 134 96 112 } }
+    b_xj_newcq_9 = { province = 1623 color = { 134 96 112 } }
+    b_xj_newcq_10 = { province = 1003 color = { 134 96 112 } }
+   }
+   c_xj_newcr = {
+    color = { 134 96 112 }
+    b_xj_newcr_1 = { province = 502 color = { 134 96 112 } }
+    b_xj_newcr_2 = { province = 1624 color = { 134 96 112 } }
+    b_xj_newcr_3 = { province = 1625 color = { 134 96 112 } }
+    b_xj_newcr_4 = { province = 1626 color = { 134 96 112 } }
+    b_xj_newcr_5 = { province = 1627 color = { 134 96 112 } }
+    b_xj_newcr_6 = { province = 1628 color = { 134 96 112 } }
+    b_xj_newcr_7 = { province = 1629 color = { 134 96 112 } }
+    b_xj_newcr_8 = { province = 1630 color = { 134 96 112 } }
+    b_xj_newcr_9 = { province = 1631 color = { 134 96 112 } }
+    b_xj_newcr_10 = { province = 1632 color = { 134 96 112 } }
+   }
+   c_xj_newcs = {
+    color = { 134 96 112 }
+    b_xj_newcs_1 = { province = 503 color = { 134 96 112 } }
+    b_xj_newcs_2 = { province = 1633 color = { 134 96 112 } }
+    b_xj_newcs_3 = { province = 1635 color = { 134 96 112 } }
+    b_xj_newcs_4 = { province = 1636 color = { 134 96 112 } }
+    b_xj_newcs_5 = { province = 1637 color = { 134 96 112 } }
+    b_xj_newcs_6 = { province = 1638 color = { 134 96 112 } }
+    b_xj_newcs_7 = { province = 1639 color = { 134 96 112 } }
+   }
+  }
+  d_xj_xiatai = {
+   color = { 134 96 112 }
+   capital = c_xj_xiatai
+   c_xj_xiatai = {
+    color = { 120 82 103 }
+    b_xj_xiatai_1 = { province = 358 color = { 120 82 103 } }
+    b_xj_xiatai_2 = { province = 359 color = { 120 82 103 } }
+    b_xj_xiatai_3 = { province = 360 color = { 120 82 103 } }
+    b_xj_xiatai_4 = { province = 1020 color = { 120 82 103 } }
+    b_xj_xiatai_5 = { province = 1021 color = { 120 82 103 } }
+    b_xj_xiatai_6 = { province = 1022 color = { 120 82 103 } }
+    b_xj_xiatai_7 = { province = 1023 color = { 120 82 103 } }
+    b_xj_xiatai_8 = { province = 1024 color = { 120 82 103 } }
+    b_xj_xiatai_9 = { province = 1025 color = { 120 82 103 } }
+    b_xj_xiatai_10 = { province = 1663 color = { 120 82 103 } }
+   }
+   c_xj_sulu = {
+    color = { 133 85 111 }
+    b_xj_sulu_1 = { province = 361 color = { 133 85 111 } }
+    b_xj_sulu_2 = { province = 362 color = { 133 85 111 } }
+    b_xj_sulu_3 = { province = 363 color = { 133 85 111 } }
+    b_xj_sulu_4 = { province = 1026 color = { 133 85 111 } }
+    b_xj_sulu_5 = { province = 1027 color = { 133 85 111 } }
+    b_xj_sulu_6 = { province = 1028 color = { 133 85 111 } }
+    b_xj_sulu_7 = { province = 1029 color = { 133 85 111 } }
+    b_xj_sulu_8 = { province = 1030 color = { 133 85 111 } }
+    b_xj_sulu_9 = { province = 1031 color = { 133 85 111 } }
+    b_xj_sulu_10 = { province = 1032 color = { 133 85 111 } }
+   }
+   c_xj_lingdi = {
+    color = { 126 86 97 }
+    b_xj_lingdi_1 = { province = 364 color = { 126 86 97 } }
+    b_xj_lingdi_2 = { province = 365 color = { 126 86 97 } }
+    b_xj_lingdi_3 = { province = 366 color = { 126 86 97 } }
+    b_xj_lingdi_4 = { province = 1033 color = { 126 86 97 } }
+    b_xj_lingdi_5 = { province = 1034 color = { 126 86 97 } }
+    b_xj_lingdi_6 = { province = 1035 color = { 126 86 97 } }
+    b_xj_lingdi_7 = { province = 1036 color = { 126 86 97 } }
+    b_xj_lingdi_8 = { province = 1037 color = { 126 86 97 } }
+   }
+   c_xj_newct = {
+    color = { 134 96 112 }
+    b_xj_newct_1 = { province = 504 color = { 134 96 112 } }
+    b_xj_newct_2 = { province = 1640 color = { 134 96 112 } }
+    b_xj_newct_3 = { province = 1641 color = { 134 96 112 } }
+    b_xj_newct_4 = { province = 1642 color = { 134 96 112 } }
+    b_xj_newct_5 = { province = 1643 color = { 134 96 112 } }
+    b_xj_newct_6 = { province = 1644 color = { 134 96 112 } }
+    b_xj_newct_7 = { province = 1645 color = { 134 96 112 } }
+    b_xj_newct_8 = { province = 1646 color = { 134 96 112 } }
+    b_xj_newct_9 = { province = 1647 color = { 134 96 112 } }
+    b_xj_newct_10 = { province = 1648 color = { 134 96 112 } }
+   }
+   c_xj_newcu = {
+    color = { 134 96 112 }
+    b_xj_newcu_1 = { province = 505 color = { 134 96 112 } }
+    b_xj_newcu_2 = { province = 1649 color = { 134 96 112 } }
+    b_xj_newcu_3 = { province = 1650 color = { 134 96 112 } }
+    b_xj_newcu_4 = { province = 1651 color = { 134 96 112 } }
+    b_xj_newcu_5 = { province = 1652 color = { 134 96 112 } }
+    b_xj_newcu_6 = { province = 1653 color = { 134 96 112 } }
+    b_xj_newcu_7 = { province = 1654 color = { 134 96 112 } }
+    b_xj_newcu_8 = { province = 1655 color = { 134 96 112 } }
+    b_xj_newcu_9 = { province = 1656 color = { 134 96 112 } }
+    b_xj_newcu_10 = { province = 1657 color = { 134 96 112 } }
+   }
+   c_xj_newcv = {
+    color = { 134 96 112 }
+    b_xj_newcv_1 = { province = 506 color = { 134 96 112 } }
+    b_xj_newcv_2 = { province = 1658 color = { 134 96 112 } }
+    b_xj_newcv_3 = { province = 1659 color = { 134 96 112 } }
+    b_xj_newcv_4 = { province = 1660 color = { 134 96 112 } }
+    b_xj_newcv_5 = { province = 1661 color = { 134 96 112 } }
+    b_xj_newcv_6 = { province = 1662 color = { 134 96 112 } }
+    b_xj_newcv_7 = { province = 1664 color = { 134 96 112 } }
+    b_xj_newcv_8 = { province = 1665 color = { 134 96 112 } }
+    b_xj_newcv_9 = { province = 1666 color = { 134 96 112 } }
+    b_xj_newcv_10 = { province = 1668 color = { 134 96 112 } }
+   }
+   c_xj_newcw = {
+    color = { 134 96 112 }
+    b_xj_newcw_1 = { province = 507 color = { 134 96 112 } }
+    b_xj_newcw_2 = { province = 1667 color = { 134 96 112 } }
+    b_xj_newcw_3 = { province = 1669 color = { 134 96 112 } }
+    b_xj_newcw_4 = { province = 1670 color = { 134 96 112 } }
+    b_xj_newcw_5 = { province = 1671 color = { 134 96 112 } }
+    b_xj_newcw_6 = { province = 1672 color = { 134 96 112 } }
+    b_xj_newcw_7 = { province = 1673 color = { 134 96 112 } }
+    b_xj_newcw_8 = { province = 1674 color = { 134 96 112 } }
+    b_xj_newcw_9 = { province = 1675 color = { 134 96 112 } }
+   }
+  }
+  d_xj_zhu = {
+   color = { 134 96 112 }
+   capital = c_xj_zhuluo
+   c_xj_zhuluo = {
+    color = { 127 105 116 }
+    b_xj_zhuluo_1 = { province = 367 color = { 127 105 116 } }
+    b_xj_zhuluo_2 = { province = 368 color = { 127 105 116 } }
+    b_xj_zhuluo_3 = { province = 369 color = { 127 105 116 } }
+    b_xj_zhuluo_4 = { province = 1039 color = { 127 105 116 } }
+    b_xj_zhuluo_5 = { province = 1040 color = { 127 105 116 } }
+    b_xj_zhuluo_6 = { province = 1041 color = { 127 105 116 } }
+    b_xj_zhuluo_7 = { province = 1042 color = { 127 105 116 } }
+    b_xj_zhuluo_8 = { province = 1043 color = { 127 105 116 } }
+    b_xj_zhuluo_9 = { province = 1044 color = { 127 105 116 } }
+    b_xj_zhuluo_10 = { province = 1008 color = { 127 105 116 } }
+   }
+   c_xj_baijia = {
+    color = { 120 108 123 }
+    b_xj_baijia_1 = { province = 370 color = { 120 108 123 } }
+    b_xj_baijia_2 = { province = 371 color = { 120 108 123 } }
+    b_xj_baijia_3 = { province = 372 color = { 120 108 123 } }
+    b_xj_baijia_4 = { province = 1046 color = { 120 108 123 } }
+    b_xj_baijia_5 = { province = 1047 color = { 120 108 123 } }
+    b_xj_baijia_6 = { province = 1048 color = { 120 108 123 } }
+    b_xj_baijia_7 = { province = 1049 color = { 120 108 123 } }
+    b_xj_baijia_8 = { province = 1050 color = { 120 108 123 } }
+    b_xj_baijia_9 = { province = 1051 color = { 120 108 123 } }
+    b_xj_baijia_10 = { province = 1700 color = { 120 108 123 } }
+   }
+   c_xj_nanj = {
+    color = { 146 103 113 }
+    b_xj_nanj_1 = { province = 373 color = { 146 103 113 } }
+    b_xj_nanj_2 = { province = 374 color = { 146 103 113 } }
+    b_xj_nanj_3 = { province = 375 color = { 146 103 113 } }
+    b_xj_nanj_4 = { province = 1053 color = { 146 103 113 } }
+    b_xj_nanj_5 = { province = 1054 color = { 146 103 113 } }
+    b_xj_nanj_6 = { province = 1055 color = { 146 103 113 } }
+    b_xj_nanj_7 = { province = 1056 color = { 146 103 113 } }
+   }
+   c_xj_newcx = {
+    color = { 134 96 112 }
+    b_xj_newcx_1 = { province = 508 color = { 134 96 112 } }
+    b_xj_newcx_2 = { province = 1676 color = { 134 96 112 } }
+    b_xj_newcx_3 = { province = 1677 color = { 134 96 112 } }
+    b_xj_newcx_4 = { province = 1678 color = { 134 96 112 } }
+    b_xj_newcx_5 = { province = 1679 color = { 134 96 112 } }
+    b_xj_newcx_6 = { province = 1680 color = { 134 96 112 } }
+    b_xj_newcx_7 = { province = 1681 color = { 134 96 112 } }
+    b_xj_newcx_8 = { province = 1682 color = { 134 96 112 } }
+    b_xj_newcx_9 = { province = 1683 color = { 134 96 112 } }
+    b_xj_newcx_10 = { province = 1684 color = { 134 96 112 } }
+   }
+   c_xj_newcy = {
+    color = { 134 96 112 }
+    b_xj_newcy_1 = { province = 509 color = { 134 96 112 } }
+    b_xj_newcy_2 = { province = 1685 color = { 134 96 112 } }
+    b_xj_newcy_3 = { province = 1686 color = { 134 96 112 } }
+    b_xj_newcy_4 = { province = 1687 color = { 134 96 112 } }
+    b_xj_newcy_5 = { province = 1688 color = { 134 96 112 } }
+    b_xj_newcy_6 = { province = 1689 color = { 134 96 112 } }
+    b_xj_newcy_7 = { province = 1690 color = { 134 96 112 } }
+    b_xj_newcy_8 = { province = 1691 color = { 134 96 112 } }
+    b_xj_newcy_9 = { province = 1692 color = { 134 96 112 } }
+    b_xj_newcy_10 = { province = 1052 color = { 134 96 112 } }
+   }
+   c_xj_newcz = {
+    color = { 134 96 112 }
+    b_xj_newcz_1 = { province = 510 color = { 134 96 112 } }
+    b_xj_newcz_2 = { province = 1693 color = { 134 96 112 } }
+    b_xj_newcz_3 = { province = 1694 color = { 134 96 112 } }
+    b_xj_newcz_4 = { province = 1695 color = { 134 96 112 } }
+    b_xj_newcz_5 = { province = 1696 color = { 134 96 112 } }
+    b_xj_newcz_6 = { province = 1697 color = { 134 96 112 } }
+    b_xj_newcz_7 = { province = 1698 color = { 134 96 112 } }
+    b_xj_newcz_8 = { province = 1699 color = { 134 96 112 } }
+    b_xj_newcz_9 = { province = 1045 color = { 134 96 112 } }
+   }
+   c_xj_newda = {
+    color = { 134 96 112 }
+    b_xj_newda_1 = { province = 511 color = { 134 96 112 } }
+    b_xj_newda_2 = { province = 1701 color = { 134 96 112 } }
+    b_xj_newda_3 = { province = 1702 color = { 134 96 112 } }
+    b_xj_newda_4 = { province = 1703 color = { 134 96 112 } }
+    b_xj_newda_5 = { province = 1704 color = { 134 96 112 } }
+    b_xj_newda_6 = { province = 1705 color = { 134 96 112 } }
+    b_xj_newda_7 = { province = 1706 color = { 134 96 112 } }
+    b_xj_newda_8 = { province = 1038 color = { 134 96 112 } }
+   }
+   c_xj_newdb = {
+    color = { 134 96 112 }
+    b_xj_newdb_1 = { province = 512 color = { 134 96 112 } }
+    b_xj_newdb_2 = { province = 1707 color = { 134 96 112 } }
+    b_xj_newdb_3 = { province = 1708 color = { 134 96 112 } }
+    b_xj_newdb_4 = { province = 1709 color = { 134 96 112 } }
+    b_xj_newdb_5 = { province = 1710 color = { 134 96 112 } }
+    b_xj_newdb_6 = { province = 1711 color = { 134 96 112 } }
+    b_xj_newdb_7 = { province = 1712 color = { 134 96 112 } }
+    b_xj_newdb_8 = { province = 1713 color = { 134 96 112 } }
+    b_xj_newdb_9 = { province = 1714 color = { 134 96 112 } }
+    b_xj_newdb_10 = { province = 1715 color = { 134 96 112 } }
+   }
+  }
+ }
+ k_xj_hai = {
+  color = { 83 125 152 }
+  capital = c_xj_chijiao
+  definite_form = yes
+  can_create = { always = no }
+  can_create_on_partition = { always = no }
+  d_xj_chiis = {
+   color = { 173 84 64 }
+   capital = c_xj_chijiao
+   definite_form = yes
+   c_xj_chijiao = {
+    color = { 173 84 64 }
+    b_xj_chijiao_1 = { province = 376 color = { 173 84 64 } }
+    b_xj_chijiao_2 = { province = 377 color = { 173 84 64 } }
+    b_xj_chijiao_3 = { province = 1058 color = { 173 84 64 } }
+   }
+   c_xj_eastreef = {
+    color = { 187 118 95 }
+    b_xj_eastreef_1 = { province = 378 color = { 187 118 95 } }
+   }
+  }
+  d_xj_chunyi = {
+   color = { 132 152 165 }
+   capital = c_xj_jiaoshi
+   definite_form = yes
+   c_xj_yuan = {
+    color = { 112 136 145 }
+    b_xj_yuan_1 = { province = 379 color = { 112 136 145 } }
+    b_xj_yuan_2 = { province = 380 color = { 112 136 145 } }
+    b_xj_yuan_3 = { province = 381 color = { 112 136 145 } }
+   }
+   c_xj_jiaoshi = {
+    color = { 132 152 165 }
+    b_xj_jiaoshi_1 = { province = 382 color = { 132 152 165 } }
+    b_xj_jiaoshi_2 = { province = 383 color = { 132 152 165 } }
+    b_xj_jiaoshi_3 = { province = 384 color = { 132 152 165 } }
+    b_xj_jiaoshi_4 = { province = 1059 color = { 132 152 165 } }
+   }
+  }
+  d_xj_chong = {
+   color = { 72 134 129 }
+   capital = c_xj_chongzhou
+   definite_form = yes
+   c_xj_chongzhou = {
+    color = { 72 134 129 }
+    b_xj_chongzhou_1 = { province = 385 color = { 72 134 129 } }
+    b_xj_chongzhou_2 = { province = 386 color = { 72 134 129 } }
+    b_xj_chongzhou_3 = { province = 387 color = { 72 134 129 } }
+    b_xj_chongzhou_4 = { province = 1060 color = { 72 134 129 } }
+    b_xj_chongzhou_5 = { province = 1061 color = { 72 134 129 } }
+    b_xj_chongzhou_6 = { province = 1062 color = { 72 134 129 } }
+    b_xj_chongzhou_7 = { province = 1063 color = { 72 134 129 } }
+   }
+  }
+  d_xj_diyang = {
+   color = { 181 144 91 }
+   capital = c_xj_shiqi
+   definite_form = yes
+   c_xj_shiqi = {
+    color = { 181 144 91 }
+    b_xj_shiqi_1 = { province = 388 color = { 181 144 91 } }
+    b_xj_shiqi_2 = { province = 389 color = { 181 144 91 } }
+    b_xj_shiqi_3 = { province = 390 color = { 181 144 91 } }
+    b_xj_shiqi_4 = { province = 1064 color = { 181 144 91 } }
+    b_xj_shiqi_5 = { province = 1065 color = { 181 144 91 } }
+    b_xj_shiqi_6 = { province = 1066 color = { 181 144 91 } }
+   }
+  }
+  d_xj_hanisle = {
+   color = { 106 128 96 }
+   capital = c_xj_folk
+   definite_form = yes
+   c_xj_folk = {
+    color = { 106 128 96 }
+    b_xj_folk_1 = { province = 391 color = { 106 128 96 } }
+    b_xj_folk_2 = { province = 392 color = { 106 128 96 } }
+    b_xj_folk_3 = { province = 393 color = { 106 128 96 } }
+   }
+  }
+  d_xj_south = {
+   color = { 108 85 127 }
+   capital = c_xj_ting
+   definite_form = yes
+   c_xj_ting = {
+    color = { 108 85 127 }
+    b_xj_ting_1 = { province = 394 color = { 108 85 127 } }
+    b_xj_ting_2 = { province = 395 color = { 108 85 127 } }
+    b_xj_ting_3 = { province = 396 color = { 108 85 127 } }
+    b_xj_ting_4 = { province = 1067 color = { 108 85 127 } }
+   }
+  }
+  d_xj_nanshun = {
+   color = { 137 79 59 }
+   capital = c_xj_song
+   definite_form = yes
+   c_xj_song = {
+    color = { 137 79 59 }
+    b_xj_song_1 = { province = 397 color = { 137 79 59 } }
+    b_xj_song_2 = { province = 399 color = { 137 79 59 } }
+   }
+  }
+  d_xj_konghai = {
+   color = { 188 135 60 }
+   capital = c_xj_konghai
+   definite_form = yes
+   c_xj_konghai = {
+    color = { 188 135 60 }
+    b_xj_konghai_1 = { province = 398 color = { 188 135 60 } }
+    b_xj_konghai_2 = { province = 1068 color = { 188 135 60 } }
+   }
+  }
+  d_xj_lvfang = {
+   color = { 138 146 86 }
+   capital = c_xj_lvfang
+   definite_form = yes
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_lvfang = {
+    color = { 138 146 86 }
+    b_xj_lvfang_1 = { province = 400 color = { 138 146 86 } }
+    b_xj_lvfang_2 = { province = 401 color = { 138 146 86 } }
+    b_xj_lvfang_3 = { province = 402 color = { 138 146 86 } }
+   }
+  }
+  d_xj_zongquan = {
+   color = { 78 130 155 }
+   capital = c_xj_xizhu
+   definite_form = yes
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_xizhu = {
+    color = { 78 130 155 }
+    b_xj_xizhu_1 = { province = 403 color = { 78 130 155 } }
+    b_xj_xizhu_2 = { province = 404 color = { 78 130 155 } }
+    b_xj_xizhu_3 = { province = 405 color = { 78 130 155 } }
+   }
+  }
+  d_xj_fenkuai = {
+   color = { 141 115 89 }
+   capital = c_xj_qianwan
+   definite_form = yes
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_qianwan = {
+    color = { 141 115 89 }
+    b_xj_qianwan_1 = { province = 415 color = { 141 115 89 } }
+    b_xj_qianwan_2 = { province = 416 color = { 141 115 89 } }
+    b_xj_qianwan_3 = { province = 417 color = { 141 115 89 } }
+    b_xj_qianwan_4 = { province = 1075 color = { 141 115 89 } }
+    b_xj_qianwan_5 = { province = 1077 color = { 141 115 89 } }
+   }
+  }
+  d_xj_wuluo = {
+   color = { 146 96 89 }
+   capital = c_xj_dongfu
+   definite_form = yes
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_dongfu = {
+    color = { 168 96 69 }
+    b_xj_dongfu_1 = { province = 427 color = { 168 96 69 } }
+    b_xj_dongfu_2 = { province = 428 color = { 168 96 69 } }
+    b_xj_dongfu_3 = { province = 429 color = { 168 96 69 } }
+    b_xj_dongfu_4 = { province = 1092 color = { 168 96 69 } }
+    b_xj_dongfu_5 = { province = 1094 color = { 168 96 69 } }
+    b_xj_dongfu_6 = { province = 1095 color = { 168 96 69 } }
+    b_xj_dongfu_7 = { province = 1096 color = { 168 96 69 } }
+   }
+   c_xj_foxcape = {
+    color = { 146 113 150 }
+    b_xj_foxcape_1 = { province = 1091 color = { 146 113 150 } }
+    b_xj_foxcape_2 = { province = 1093 color = { 146 113 150 } }
+    b_xj_foxcape_3 = { province = 1097 color = { 146 113 150 } }
+   }
+  }
+ }
+ k_xj_north = {
+  color = { 83 113 132 }
+  capital = c_xj_heaven
+  definite_form = yes
+  can_create = { always = no }
+  can_create_on_partition = { always = no }
+  d_xj_beiha = {
+   color = { 88 136 151 }
+   capital = c_xj_heaven
+   definite_form = yes
+   c_xj_heaven = {
+    color = { 88 136 151 }
+    b_xj_heaven_1 = { province = 409 color = { 88 136 151 } }
+    b_xj_heaven_2 = { province = 410 color = { 88 136 151 } }
+    b_xj_heaven_3 = { province = 411 color = { 88 136 151 } }
+    b_xj_heaven_4 = { province = 1070 color = { 88 136 151 } }
+    b_xj_heaven_5 = { province = 1071 color = { 88 136 151 } }
+    b_xj_heaven_6 = { province = 1072 color = { 88 136 151 } }
+    b_xj_heaven_7 = { province = 1073 color = { 88 136 151 } }
+    b_xj_heaven_8 = { province = 1074 color = { 88 136 151 } }
+   }
+  }
+  d_xj_changliu = {
+   color = { 103 140 115 }
+   capital = c_xj_li
+   definite_form = yes
+   c_xj_li = {
+    color = { 103 140 115 }
+    b_xj_li_1 = { province = 418 color = { 103 140 115 } }
+    b_xj_li_2 = { province = 419 color = { 103 140 115 } }
+    b_xj_li_3 = { province = 420 color = { 103 140 115 } }
+   }
+  }
+  d_xj_yin = {
+   color = { 112 94 116 }
+   capital = c_xj_yinzhou
+   definite_form = yes
+   c_xj_yinzhou = {
+    color = { 112 94 116 }
+    b_xj_yinzhou_1 = { province = 421 color = { 112 94 116 } }
+    b_xj_yinzhou_2 = { province = 422 color = { 112 94 116 } }
+    b_xj_yinzhou_3 = { province = 423 color = { 112 94 116 } }
+    b_xj_yinzhou_4 = { province = 1080 color = { 112 94 116 } }
+    b_xj_yinzhou_5 = { province = 1083 color = { 112 94 116 } }
+    b_xj_yinzhou_6 = { province = 1085 color = { 112 94 116 } }
+    b_xj_yinzhou_7 = { province = 1087 color = { 112 94 116 } }
+   }
+  }
+  d_xj_yinnan = {
+   color = { 154 118 87 }
+   capital = c_xj_yintai
+   definite_form = yes
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_yintai = {
+    color = { 154 118 87 }
+    b_xj_yintai_1 = { province = 424 color = { 154 118 87 } }
+    b_xj_yintai_2 = { province = 425 color = { 154 118 87 } }
+    b_xj_yintai_3 = { province = 426 color = { 154 118 87 } }
+    b_xj_yintai_4 = { province = 1088 color = { 154 118 87 } }
+    b_xj_yintai_5 = { province = 1089 color = { 154 118 87 } }
+    b_xj_yintai_6 = { province = 1090 color = { 154 118 87 } }
+    b_xj_yintai_7 = { province = 1084 color = { 154 118 87 } }
+   }
+  }
+  d_xj_longpu = {
+   color = { 67 97 118 }
+   capital = c_xj_longpu
+   definite_form = yes
+   can_create = { always = no }
+   can_create_on_partition = { always = no }
+   c_xj_longpu = {
+    color = { 67 97 118 }
+    b_xj_longpu_1 = { province = 1081 color = { 67 97 118 } }
+    b_xj_longpu_2 = { province = 1082 color = { 67 97 118 } }
+    b_xj_longpu_3 = { province = 1086 color = { 67 97 118 } }
+   }
+  }
+  d_xj_jiuqiu = {
+   color = { 99 119 161 }
+   capital = c_xj_jiuqiu
+   definite_form = yes
+   c_xj_jiuqiu = {
+    color = { 99 119 161 }
+    b_xj_jiuqiu_1 = { province = 430 color = { 99 119 161 } }
+    b_xj_jiuqiu_2 = { province = 431 color = { 99 119 161 } }
+    b_xj_jiuqiu_3 = { province = 432 color = { 99 119 161 } }
+    b_xj_jiuqiu_4 = { province = 1098 color = { 99 119 161 } }
+   }
+   c_xj_gaoxuan = {
+    color = { 137 149 187 }
+    b_xj_gaoxuan_1 = { province = 1099 color = { 137 149 187 } }
+    b_xj_gaoxuan_2 = { province = 1100 color = { 137 149 187 } }
+   }
+  }
+ }
+}
+e_xj_zhao = {
+ can_create = { xjc_can_name_empire = yes }
+ can_create_on_partition = { always = no }
+ color = { 105 83 127 }
+ capital = c_xj_newab
+ definite_form = yes
+ k_xj_zhao = {
+  color = { 116 95 135 }
+  capital = c_xj_newab
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_zhaodu = {
+   color = { 116 95 135 }
+   capital = c_xj_newab
+   definite_form = yes
+   c_xj_newab = {
+    color = { 133 111 150 }
+    b_xj_newab_1 = { province = 434 color = { 133 111 150 } }
+    b_xj_newab_2 = { province = 1128 color = { 133 111 150 } }
+    b_xj_newab_5 = { province = 1131 color = { 133 111 150 } }
+    b_xj_newab_6 = { province = 1132 color = { 133 111 150 } }
+    b_xj_newab_8 = { province = 1134 color = { 133 111 150 } }
+    b_xj_newab_9 = { province = 1135 color = { 133 111 150 } }
+   }
+   c_xj_newaa = {
+    color = { 118 104 151 }
+    b_xj_newaa_1 = { province = 433 color = { 118 104 151 } }
+    b_xj_newaa_3 = { province = 1121 color = { 118 104 151 } }
+    b_xj_newaa_4 = { province = 1122 color = { 118 104 151 } }
+    b_xj_newaa_5 = { province = 1123 color = { 118 104 151 } }
+    b_xj_newaa_6 = { province = 1124 color = { 118 104 151 } }
+    b_xj_newaa_9 = { province = 1127 color = { 118 104 151 } }
+   }
+   c_xj_n_mianchi = {
+    color = { 97 102 129 }
+    b_xj_ping_7 = { province = 533 color = { 97 102 129 } }
+    b_xj_ping_5 = { province = 531 color = { 97 102 129 } }
+    b_xj_ping_8 = { province = 534 color = { 97 102 129 } }
+    b_xj_ping_10 = { province = 1120 color = { 97 102 129 } }
+   }
+   c_xj_ping = {
+    color = { 109 92 136 }
+    b_xj_ping_1 = { province = 97 color = { 109 92 136 } }
+    b_xj_ping_2 = { province = 98 color = { 109 92 136 } }
+    b_xj_ping_3 = { province = 99 color = { 109 92 136 } }
+    b_xj_ping_4 = { province = 530 color = { 109 92 136 } }
+    b_xj_ping_6 = { province = 532 color = { 109 92 136 } }
+    b_xj_ping_9 = { province = 535 color = { 109 92 136 } }
+   }
+   c_xj_n_xiaoshan = {
+    color = { 112 109 128 }
+    b_xj_newaa_2 = { province = 1119 color = { 112 109 128 } }
+    b_xj_newaa_7 = { province = 1125 color = { 112 109 128 } }
+    b_xj_newaa_8 = { province = 1126 color = { 112 109 128 } }
+    b_xj_newaa_10 = { province = 554 color = { 112 109 128 } }
+   }
+  }
+  d_xj_n_baima = {
+   color = { 183 138 99 }
+   capital = c_xj_newae
+   definite_form = yes
+   c_xj_newae = {
+    color = { 167 136 111 }
+    b_xj_newae_1 = { province = 437 color = { 167 136 111 } }
+    b_xj_newae_4 = { province = 1154 color = { 167 136 111 } }
+    b_xj_newae_5 = { province = 1155 color = { 167 136 111 } }
+    b_xj_newae_6 = { province = 1156 color = { 167 136 111 } }
+   }
+   c_xj_n_jingsouth = {
+    color = { 194 133 117 }
+    b_xj_newab_7 = { province = 1133 color = { 194 133 117 } }
+    b_xj_newab_3 = { province = 1129 color = { 194 133 117 } }
+    b_xj_newab_4 = { province = 1130 color = { 194 133 117 } }
+    b_xj_newab_10 = { province = 1151 color = { 194 133 117 } }
+   }
+  }
+  d_xj_luoying = {
+   color = { 116 95 135 }
+   capital = c_xj_gugu
+   definite_form = yes
+   c_xj_gugu = {
+    color = { 97 89 142 }
+    b_xj_gugu_1 = { province = 91 color = { 97 89 142 } }
+    b_xj_gugu_3 = { province = 93 color = { 97 89 142 } }
+    b_xj_gugu_5 = { province = 520 color = { 97 89 142 } }
+    b_xj_gugu_7 = { province = 522 color = { 97 89 142 } }
+   }
+   c_xj_raoshan = {
+    color = { 103 110 139 }
+    b_xj_raoshan_1 = { province = 94 color = { 103 110 139 } }
+    b_xj_raoshan_2 = { province = 95 color = { 103 110 139 } }
+    b_xj_raoshan_3 = { province = 96 color = { 103 110 139 } }
+    b_xj_raoshan_4 = { province = 524 color = { 103 110 139 } }
+    b_xj_raoshan_5 = { province = 525 color = { 103 110 139 } }
+    b_xj_raoshan_6 = { province = 527 color = { 103 110 139 } }
+    b_xj_raoshan_7 = { province = 528 color = { 103 110 139 } }
+    b_xj_raoshan_8 = { province = 529 color = { 103 110 139 } }
+    b_xj_raoshan_9 = { province = 514 color = { 103 110 139 } }
+   }
+   c_xj_n_yinwall = {
+    color = { 103 110 139 }
+    b_xj_gugu_8 = { province = 523 color = { 103 110 139 } }
+    b_xj_gugu_2 = { province = 92 color = { 103 110 139 } }
+   }
+   c_xj_n_jiaoshan = {
+    color = { 112 96 141 }
+    b_xj_gugu_6 = { province = 521 color = { 112 96 141 } }
+    b_xj_gugu_4 = { province = 519 color = { 112 96 141 } }
+   }
+   c_xj_n_yunpu = {
+    color = { 97 102 129 }
+    b_xj_newae_7 = { province = 1157 color = { 97 102 129 } }
+    b_xj_newae_3 = { province = 1153 color = { 97 102 129 } }
+    b_xj_newae_2 = { province = 1152 color = { 97 102 129 } }
+   }
+   c_xj_newad = {
+    color = { 124 86 148 }
+    b_xj_newad_1 = { province = 436 color = { 124 86 148 } }
+    b_xj_newad_2 = { province = 1144 color = { 124 86 148 } }
+    b_xj_newad_3 = { province = 1145 color = { 124 86 148 } }
+    b_xj_newad_6 = { province = 1148 color = { 124 86 148 } }
+   }
+   c_xj_n_juancheng = {
+    color = { 103 110 139 }
+    b_xj_newad_5 = { province = 1147 color = { 103 110 139 } }
+    b_xj_newad_4 = { province = 1146 color = { 103 110 139 } }
+    b_xj_newad_7 = { province = 1149 color = { 103 110 139 } }
+    b_xj_newad_8 = { province = 1150 color = { 103 110 139 } }
+   }
+   c_xj_n_weijun = {
+    color = { 100 80 121 }
+    b_xj_n_weijun_1 = { province = 1924 color = { 100 80 121 } }
+    b_xj_n_weijun_2 = { province = 1925 color = { 100 80 121 } }
+    b_xj_n_weijun_3 = { province = 1926 color = { 100 80 121 } }
+    b_xj_n_weijun_4 = { province = 1927 color = { 100 80 121 } }
+    b_xj_n_weijun_5 = { province = 1928 color = { 100 80 121 } }
+   }
+  }
+  d_xj_luo = {
+   color = { 116 95 135 }
+   capital = c_xj_luoxia
+   definite_form = yes
+   c_xj_luoxia = {
+    color = { 130 107 145 }
+    b_xj_luoxia_1 = { province = 88 color = { 130 107 145 } }
+    b_xj_luoxia_2 = { province = 89 color = { 130 107 145 } }
+    b_xj_luoxia_3 = { province = 90 color = { 130 107 145 } }
+    b_xj_luoxia_4 = { province = 513 color = { 130 107 145 } }
+    b_xj_luoxia_5 = { province = 515 color = { 130 107 145 } }
+    b_xj_luoxia_6 = { province = 516 color = { 130 107 145 } }
+    b_xj_luoxia_7 = { province = 517 color = { 130 107 145 } }
+    b_xj_luoxia_8 = { province = 518 color = { 130 107 145 } }
+   }
+   c_xj_chenjiang = {
+    color = { 133 98 124 }
+    b_xj_chenjiang_1 = { province = 109 color = { 133 98 124 } }
+    b_xj_chenjiang_2 = { province = 110 color = { 133 98 124 } }
+    b_xj_chenjiang_3 = { province = 111 color = { 133 98 124 } }
+    b_xj_chenjiang_4 = { province = 556 color = { 133 98 124 } }
+    b_xj_chenjiang_5 = { province = 557 color = { 133 98 124 } }
+    b_xj_chenjiang_6 = { province = 558 color = { 133 98 124 } }
+    b_xj_chenjiang_7 = { province = 559 color = { 133 98 124 } }
+    b_xj_chenjiang_8 = { province = 560 color = { 133 98 124 } }
+    b_xj_chenjiang_9 = { province = 1229 color = { 133 98 124 } }
+   }
+   c_xj_newac = {
+    color = { 109 79 149 }
+    b_xj_newac_1 = { province = 435 color = { 109 79 149 } }
+    b_xj_newac_2 = { province = 1136 color = { 109 79 149 } }
+    b_xj_newac_3 = { province = 1137 color = { 109 79 149 } }
+    b_xj_newac_4 = { province = 1139 color = { 109 79 149 } }
+    b_xj_newac_5 = { province = 1140 color = { 109 79 149 } }
+    b_xj_newac_6 = { province = 1141 color = { 109 79 149 } }
+    b_xj_newac_7 = { province = 1142 color = { 109 79 149 } }
+    b_xj_newac_8 = { province = 526 color = { 109 79 149 } }
+   }
+   c_xj_newaf = {
+    color = { 115 100 146 }
+    b_xj_newaf_1 = { province = 438 color = { 115 100 146 } }
+    b_xj_newaf_2 = { province = 1159 color = { 115 100 146 } }
+    b_xj_newaf_3 = { province = 1160 color = { 115 100 146 } }
+    b_xj_newaf_4 = { province = 1161 color = { 115 100 146 } }
+    b_xj_newaf_5 = { province = 1162 color = { 115 100 146 } }
+    b_xj_newaf_6 = { province = 1163 color = { 115 100 146 } }
+    b_xj_newaf_7 = { province = 1164 color = { 115 100 146 } }
+    b_xj_newaf_8 = { province = 555 color = { 115 100 146 } }
+    b_xj_newaf_9 = { province = 1138 color = { 115 100 146 } }
+   }
+   c_xj_sha = {
+    color = { 118 104 151 }
+    b_xj_sha_1 = { province = 199 color = { 118 104 151 } }
+    b_xj_sha_2 = { province = 200 color = { 118 104 151 } }
+    b_xj_sha_3 = { province = 201 color = { 118 104 151 } }
+    b_xj_sha_4 = { province = 713 color = { 118 104 151 } }
+    b_xj_sha_5 = { province = 714 color = { 118 104 151 } }
+    b_xj_sha_6 = { province = 715 color = { 118 104 151 } }
+    b_xj_sha_7 = { province = 716 color = { 118 104 151 } }
+    b_xj_sha_8 = { province = 717 color = { 118 104 151 } }
+    b_xj_sha_9 = { province = 718 color = { 118 104 151 } }
+    b_xj_sha_10 = { province = 719 color = { 118 104 151 } }
+   }
+   c_xj_newbj = {
+    color = { 97 76 116 }
+    b_xj_newbj_1 = { province = 468 color = { 97 76 116 } }
+    b_xj_newbj_2 = { province = 1375 color = { 97 76 116 } }
+    b_xj_newbj_3 = { province = 1376 color = { 97 76 116 } }
+    b_xj_newbj_4 = { province = 1377 color = { 97 76 116 } }
+    b_xj_newbj_5 = { province = 1378 color = { 97 76 116 } }
+    b_xj_newbj_6 = { province = 1379 color = { 97 76 116 } }
+    b_xj_newbj_7 = { province = 1380 color = { 97 76 116 } }
+    b_xj_newbj_8 = { province = 1381 color = { 97 76 116 } }
+    b_xj_newbj_9 = { province = 1382 color = { 97 76 116 } }
+    b_xj_newbj_10 = { province = 1383 color = { 97 76 116 } }
+   }
+   c_xj_tianxia = {
+    color = { 100 80 121 }
+    b_xj_tianxia_1 = { province = 1165 color = { 100 80 121 } }
+    b_xj_tianxia_2 = { province = 1158 color = { 100 80 121 } }
+   }
+  }
+  d_xj_yinghua = {
+   color = { 116 95 135 }
+   capital = c_xj_newaj
+   definite_form = yes
+   c_xj_newaj = {
+    color = { 97 89 142 }
+    b_xj_newaj_1 = { province = 442 color = { 97 89 142 } }
+    b_xj_newaj_4 = { province = 1189 color = { 97 89 142 } }
+    b_xj_newaj_5 = { province = 1190 color = { 97 89 142 } }
+    b_xj_newaj_6 = { province = 1191 color = { 97 89 142 } }
+    b_xj_newaj_8 = { province = 1193 color = { 97 89 142 } }
+    b_xj_newaj_9 = { province = 1194 color = { 97 89 142 } }
+   }
+  }
+  d_xj_n_hekou = {
+   color = { 116 95 135 }
+   capital = c_xj_n_payang
+   definite_form = yes
+   c_xj_n_payang = {
+    color = { 115 113 133 }
+    b_xj_newaj_7 = { province = 1192 color = { 115 113 133 } }
+    b_xj_newaj_2 = { province = 1187 color = { 115 113 133 } }
+    b_xj_newaj_3 = { province = 1188 color = { 115 113 133 } }
+    b_xj_newaj_10 = { province = 1143 color = { 115 113 133 } }
+   }
+   c_xj_ya = {
+    color = { 100 80 121 }
+    b_xj_ya_1 = { province = 151 color = { 100 80 121 } }
+    b_xj_ya_2 = { province = 152 color = { 100 80 121 } }
+    b_xj_ya_3 = { province = 153 color = { 100 80 121 } }
+    b_xj_ya_4 = { province = 629 color = { 100 80 121 } }
+    b_xj_ya_5 = { province = 630 color = { 100 80 121 } }
+    b_xj_ya_6 = { province = 631 color = { 100 80 121 } }
+    b_xj_ya_7 = { province = 632 color = { 100 80 121 } }
+    b_xj_ya_8 = { province = 633 color = { 100 80 121 } }
+   }
+   c_xj_neway = {
+    color = { 127 77 127 }
+    b_xj_neway_1 = { province = 457 color = { 127 77 127 } }
+    b_xj_neway_2 = { province = 1300 color = { 127 77 127 } }
+    b_xj_neway_3 = { province = 1301 color = { 127 77 127 } }
+    b_xj_neway_4 = { province = 1302 color = { 127 77 127 } }
+    b_xj_neway_5 = { province = 1303 color = { 127 77 127 } }
+    b_xj_neway_6 = { province = 1304 color = { 127 77 127 } }
+    b_xj_neway_7 = { province = 1305 color = { 127 77 127 } }
+    b_xj_neway_8 = { province = 1306 color = { 127 77 127 } }
+   }
+   c_xj_newaz = {
+    color = { 103 84 126 }
+    b_xj_newaz_1 = { province = 458 color = { 103 84 126 } }
+    b_xj_newaz_2 = { province = 1307 color = { 103 84 126 } }
+    b_xj_newaz_3 = { province = 1308 color = { 103 84 126 } }
+    b_xj_newaz_4 = { province = 1309 color = { 103 84 126 } }
+    b_xj_newaz_5 = { province = 1310 color = { 103 84 126 } }
+    b_xj_newaz_6 = { province = 1311 color = { 103 84 126 } }
+    b_xj_newaz_7 = { province = 1312 color = { 103 84 126 } }
+    b_xj_newaz_8 = { province = 1313 color = { 103 84 126 } }
+    b_xj_newaz_9 = { province = 1314 color = { 103 84 126 } }
+    b_xj_newaz_10 = { province = 628 color = { 103 84 126 } }
+   }
+  }
+  d_xj_lotus = {
+   color = { 153 113 92 }
+   capital = c_xj_lianhua
+   definite_form = yes
+   c_xj_lianhua = {
+    color = { 152 131 90 }
+    b_xj_lianhua_1 = { province = 100 color = { 152 131 90 } }
+    b_xj_lianhua_2 = { province = 101 color = { 152 131 90 } }
+    b_xj_lianhua_3 = { province = 102 color = { 152 131 90 } }
+    b_xj_lianhua_4 = { province = 536 color = { 152 131 90 } }
+    b_xj_lianhua_5 = { province = 537 color = { 152 131 90 } }
+    b_xj_lianhua_6 = { province = 538 color = { 152 131 90 } }
+    b_xj_lianhua_7 = { province = 539 color = { 152 131 90 } }
+    b_xj_lianhua_8 = { province = 540 color = { 152 131 90 } }
+    b_xj_lianhua_9 = { province = 541 color = { 152 131 90 } }
+   }
+   c_xj_baima = {
+    color = { 158 113 87 }
+    b_xj_baima_1 = { province = 103 color = { 158 113 87 } }
+    b_xj_baima_2 = { province = 104 color = { 158 113 87 } }
+    b_xj_baima_3 = { province = 105 color = { 158 113 87 } }
+    b_xj_baima_4 = { province = 542 color = { 158 113 87 } }
+    b_xj_baima_5 = { province = 543 color = { 158 113 87 } }
+    b_xj_baima_6 = { province = 544 color = { 158 113 87 } }
+    b_xj_baima_7 = { province = 545 color = { 158 113 87 } }
+    b_xj_baima_8 = { province = 546 color = { 158 113 87 } }
+   }
+   c_xj_bishui = {
+    color = { 164 95 84 }
+    b_xj_bishui_1 = { province = 106 color = { 164 95 84 } }
+    b_xj_bishui_2 = { province = 107 color = { 164 95 84 } }
+    b_xj_bishui_3 = { province = 108 color = { 164 95 84 } }
+    b_xj_bishui_4 = { province = 547 color = { 164 95 84 } }
+    b_xj_bishui_5 = { province = 548 color = { 164 95 84 } }
+    b_xj_bishui_6 = { province = 549 color = { 164 95 84 } }
+    b_xj_bishui_7 = { province = 550 color = { 164 95 84 } }
+    b_xj_bishui_8 = { province = 551 color = { 164 95 84 } }
+    b_xj_bishui_9 = { province = 552 color = { 164 95 84 } }
+    b_xj_bishui_10 = { province = 553 color = { 164 95 84 } }
+   }
+   c_xj_newag = {
+    color = { 167 125 102 }
+    b_xj_newag_1 = { province = 439 color = { 167 125 102 } }
+    b_xj_newag_2 = { province = 1166 color = { 167 125 102 } }
+    b_xj_newag_3 = { province = 1167 color = { 167 125 102 } }
+    b_xj_newag_4 = { province = 1168 color = { 167 125 102 } }
+    b_xj_newag_5 = { province = 1169 color = { 167 125 102 } }
+    b_xj_newag_6 = { province = 1170 color = { 167 125 102 } }
+    b_xj_newag_7 = { province = 1171 color = { 167 125 102 } }
+    b_xj_newag_8 = { province = 1172 color = { 167 125 102 } }
+   }
+   c_xj_newah = {
+    color = { 143 132 101 }
+    b_xj_newah_1 = { province = 440 color = { 143 132 101 } }
+    b_xj_newah_2 = { province = 1173 color = { 143 132 101 } }
+    b_xj_newah_3 = { province = 1174 color = { 143 132 101 } }
+    b_xj_newah_4 = { province = 1175 color = { 143 132 101 } }
+    b_xj_newah_5 = { province = 1176 color = { 143 132 101 } }
+    b_xj_newah_6 = { province = 1177 color = { 143 132 101 } }
+    b_xj_newah_7 = { province = 1178 color = { 143 132 101 } }
+    b_xj_newah_8 = { province = 1179 color = { 143 132 101 } }
+   }
+   c_xj_newai = {
+    color = { 158 100 100 }
+    b_xj_newai_1 = { province = 441 color = { 158 100 100 } }
+    b_xj_newai_2 = { province = 1180 color = { 158 100 100 } }
+    b_xj_newai_3 = { province = 1181 color = { 158 100 100 } }
+    b_xj_newai_4 = { province = 1182 color = { 158 100 100 } }
+    b_xj_newai_5 = { province = 1183 color = { 158 100 100 } }
+    b_xj_newai_6 = { province = 1184 color = { 158 100 100 } }
+    b_xj_newai_7 = { province = 1185 color = { 158 100 100 } }
+    b_xj_newai_8 = { province = 1186 color = { 158 100 100 } }
+   }
+  }
+  d_xj_n_jin = {
+   color = { 140 77 88 }
+   capital = c_xj_n_jin
+   definite_form = yes
+   c_xj_n_jin = {
+    color = { 151 59 80 }
+    b_xj_n_jin_1 = { province = 1890 color = { 151 59 80 } }
+    b_xj_n_jin_2 = { province = 1891 color = { 151 59 80 } }
+    b_xj_n_jin_3 = { province = 1892 color = { 151 59 80 } }
+    b_xj_n_jin_4 = { province = 1893 color = { 151 59 80 } }
+    b_xj_n_jin_5 = { province = 1894 color = { 151 59 80 } }
+    b_xj_n_jin_6 = { province = 1895 color = { 151 59 80 } }
+   }
+   c_xj_n_jinbei = {
+    color = { 136 91 81 }
+    b_xj_n_jinbei_1 = { province = 1884 color = { 136 91 81 } }
+    b_xj_n_jinbei_2 = { province = 1885 color = { 136 91 81 } }
+    b_xj_n_jinbei_3 = { province = 1886 color = { 136 91 81 } }
+    b_xj_n_jinbei_4 = { province = 1887 color = { 136 91 81 } }
+    b_xj_n_jinbei_5 = { province = 1888 color = { 136 91 81 } }
+    b_xj_n_jinbei_6 = { province = 1889 color = { 136 91 81 } }
+   }
+   c_xj_n_jinnan = {
+    color = { 148 94 75 }
+    b_xj_n_jinnan_1 = { province = 1918 color = { 148 94 75 } }
+    b_xj_n_jinnan_2 = { province = 1919 color = { 148 94 75 } }
+    b_xj_n_jinnan_3 = { province = 1920 color = { 148 94 75 } }
+    b_xj_n_jinnan_4 = { province = 1921 color = { 148 94 75 } }
+    b_xj_n_jinnan_5 = { province = 1922 color = { 148 94 75 } }
+    b_xj_n_jinnan_6 = { province = 1923 color = { 148 94 75 } }
+   }
+  }
+  d_xj_n_yanmen = {
+   color = { 116 95 135 }
+   capital = c_xj_n_yanmen
+   definite_form = yes
+   c_xj_n_yanmen = {
+    color = { 109 92 136 }
+    b_xj_n_yanmen_1 = { province = 1839 color = { 109 92 136 } }
+    b_xj_n_yanmen_2 = { province = 1840 color = { 109 92 136 } }
+    b_xj_n_yanmen_3 = { province = 1841 color = { 109 92 136 } }
+    b_xj_n_yanmen_4 = { province = 1842 color = { 109 92 136 } }
+    b_xj_n_yanmen_5 = { province = 1843 color = { 109 92 136 } }
+    b_xj_n_yanmen_6 = { province = 1844 color = { 109 92 136 } }
+   }
+   c_xj_n_feiyan = {
+    color = { 109 105 123 }
+    b_xj_n_feiyan_1 = { province = 1912 color = { 109 105 123 } }
+    b_xj_n_feiyan_2 = { province = 1913 color = { 109 105 123 } }
+    b_xj_n_feiyan_3 = { province = 1914 color = { 109 105 123 } }
+    b_xj_n_feiyan_4 = { province = 1915 color = { 109 105 123 } }
+    b_xj_n_feiyan_5 = { province = 1916 color = { 109 105 123 } }
+    b_xj_n_feiyan_6 = { province = 1917 color = { 109 105 123 } }
+   }
+  }
+ }
+ k_xj_n_bolie = {
+  color = { 144 103 69 }
+  capital = c_xj_n_qibei
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_n_qibei = {
+   color = { 144 103 69 }
+   capital = c_xj_n_qibei
+   definite_form = yes
+   c_xj_n_qibei = {
+    color = { 149 116 51 }
+    b_xj_n_qibei_1 = { province = 1946 color = { 149 116 51 } }
+    b_xj_n_qibei_2 = { province = 1947 color = { 149 116 51 } }
+    b_xj_n_qibei_3 = { province = 1948 color = { 149 116 51 } }
+    b_xj_n_qibei_4 = { province = 1949 color = { 149 116 51 } }
+    b_xj_n_qibei_5 = { province = 1950 color = { 149 116 51 } }
+    b_xj_n_qibei_6 = { province = 1951 color = { 149 116 51 } }
+   }
+   c_xj_n_yanqi = {
+    color = { 134 109 52 }
+    b_xj_n_yanqi_1 = { province = 1941 color = { 134 109 52 } }
+    b_xj_n_yanqi_2 = { province = 1942 color = { 134 109 52 } }
+    b_xj_n_yanqi_3 = { province = 1943 color = { 134 109 52 } }
+    b_xj_n_yanqi_4 = { province = 1944 color = { 134 109 52 } }
+    b_xj_n_yanqi_5 = { province = 1945 color = { 134 109 52 } }
+   }
+   c_xj_n_qihai = {
+    color = { 125 84 50 }
+    b_xj_n_qihai_1 = { province = 1952 color = { 125 84 50 } }
+    b_xj_n_qihai_2 = { province = 1953 color = { 125 84 50 } }
+    b_xj_n_qihai_3 = { province = 1954 color = { 125 84 50 } }
+    b_xj_n_qihai_4 = { province = 1955 color = { 125 84 50 } }
+    b_xj_n_qihai_5 = { province = 1956 color = { 125 84 50 } }
+    b_xj_n_qihai_6 = { province = 1957 color = { 125 84 50 } }
+   }
+  }
+  d_xj_n_dayang = {
+   color = { 154 92 39 }
+   capital = c_xj_n_dongping
+   definite_form = yes
+   c_xj_n_dongping = {
+    color = { 168 91 36 }
+    b_xj_n_dongping_1 = { province = 1935 color = { 168 91 36 } }
+    b_xj_n_dongping_2 = { province = 1936 color = { 168 91 36 } }
+    b_xj_n_dongping_3 = { province = 1937 color = { 168 91 36 } }
+    b_xj_n_dongping_4 = { province = 1938 color = { 168 91 36 } }
+    b_xj_n_dongping_5 = { province = 1939 color = { 168 91 36 } }
+    b_xj_n_dongping_6 = { province = 1940 color = { 168 91 36 } }
+   }
+  }
+ }
+ k_xj_n_tiefu = {
+  color = { 143 82 66 }
+  capital = c_xj_n_hetao
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_n_hetao = {
+   color = { 143 82 66 }
+   capital = c_xj_n_hetao
+   definite_form = yes
+   c_xj_n_hetao = {
+    color = { 145 65 69 }
+    b_xj_n_hetao_1 = { province = 1827 color = { 145 65 69 } }
+    b_xj_n_hetao_2 = { province = 1828 color = { 145 65 69 } }
+    b_xj_n_hetao_3 = { province = 1829 color = { 145 65 69 } }
+    b_xj_n_hetao_4 = { province = 1830 color = { 145 65 69 } }
+    b_xj_n_hetao_5 = { province = 1831 color = { 145 65 69 } }
+    b_xj_n_hetao_6 = { province = 1832 color = { 145 65 69 } }
+    b_xj_n_hetao_7 = { province = 1833 color = { 145 65 69 } }
+   }
+   c_xj_n_moxi = {
+    color = { 127 80 78 }
+    b_xj_n_moxi_1 = { province = 1776 color = { 127 80 78 } }
+    b_xj_n_moxi_2 = { province = 1777 color = { 127 80 78 } }
+    b_xj_n_moxi_3 = { province = 1778 color = { 127 80 78 } }
+    b_xj_n_moxi_4 = { province = 1779 color = { 127 80 78 } }
+    b_xj_n_moxi_5 = { province = 1780 color = { 127 80 78 } }
+   }
+   c_xj_n_hexi = {
+    color = { 130 97 70 }
+    b_xj_n_hexi_1 = { province = 1822 color = { 130 97 70 } }
+    b_xj_n_hexi_2 = { province = 1823 color = { 130 97 70 } }
+    b_xj_n_hexi_3 = { province = 1824 color = { 130 97 70 } }
+    b_xj_n_hexi_4 = { province = 1825 color = { 130 97 70 } }
+    b_xj_n_hexi_5 = { province = 1826 color = { 130 97 70 } }
+   }
+   c_xj_n_longkou = {
+    color = { 148 82 61 }
+    b_xj_n_longkou_1 = { province = 1874 color = { 148 82 61 } }
+    b_xj_n_longkou_2 = { province = 1875 color = { 148 82 61 } }
+    b_xj_n_longkou_3 = { province = 1876 color = { 148 82 61 } }
+    b_xj_n_longkou_4 = { province = 1877 color = { 148 82 61 } }
+    b_xj_n_longkou_5 = { province = 1878 color = { 148 82 61 } }
+   }
+   c_xj_n_hedong = {
+    color = { 124 89 60 }
+    b_xj_n_hedong_1 = { province = 1879 color = { 124 89 60 } }
+    b_xj_n_hedong_2 = { province = 1880 color = { 124 89 60 } }
+    b_xj_n_hedong_3 = { province = 1881 color = { 124 89 60 } }
+    b_xj_n_hedong_4 = { province = 1882 color = { 124 89 60 } }
+    b_xj_n_hedong_5 = { province = 1883 color = { 124 89 60 } }
+   }
+  }
+ }
+}
+e_xj_n_beidi = {
+ can_create = { xjc_can_name_empire = yes }
+ can_create_on_partition = { always = no }
+ color = { 79 106 123 }
+ capital = c_xj_n_yandu
+ definite_form = yes
+ k_xj_n_yan = {
+  color = { 57 97 142 }
+  capital = c_xj_n_yandu
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_n_yan = {
+   color = { 57 97 142 }
+   capital = c_xj_n_yandu
+   definite_form = yes
+   c_xj_n_yandu = {
+    color = { 41 108 141 }
+    b_xj_n_yandu_1 = { province = 1850 color = { 41 108 141 } }
+    b_xj_n_yandu_2 = { province = 1851 color = { 41 108 141 } }
+    b_xj_n_yandu_3 = { province = 1852 color = { 41 108 141 } }
+    b_xj_n_yandu_4 = { province = 1853 color = { 41 108 141 } }
+    b_xj_n_yandu_5 = { province = 1854 color = { 41 108 141 } }
+    b_xj_n_yandu_6 = { province = 1855 color = { 41 108 141 } }
+    b_xj_n_yandu_7 = { province = 1856 color = { 41 108 141 } }
+   }
+   c_xj_n_yanbei = {
+    color = { 62 84 150 }
+    b_xj_n_yanbei_1 = { province = 1799 color = { 62 84 150 } }
+    b_xj_n_yanbei_2 = { province = 1800 color = { 62 84 150 } }
+    b_xj_n_yanbei_3 = { province = 1801 color = { 62 84 150 } }
+    b_xj_n_yanbei_4 = { province = 1802 color = { 62 84 150 } }
+    b_xj_n_yanbei_5 = { province = 1803 color = { 62 84 150 } }
+    b_xj_n_yanbei_6 = { province = 1804 color = { 62 84 150 } }
+   }
+   c_xj_n_shenfu = {
+    color = { 56 115 140 }
+    b_xj_n_shenfu_1 = { province = 1857 color = { 56 115 140 } }
+    b_xj_n_shenfu_2 = { province = 1858 color = { 56 115 140 } }
+    b_xj_n_shenfu_3 = { province = 1859 color = { 56 115 140 } }
+    b_xj_n_shenfu_4 = { province = 1860 color = { 56 115 140 } }
+    b_xj_n_shenfu_5 = { province = 1861 color = { 56 115 140 } }
+    b_xj_n_shenfu_6 = { province = 1862 color = { 56 115 140 } }
+   }
+   c_xj_n_you = {
+    color = { 59 93 132 }
+    b_xj_n_you_1 = { province = 1902 color = { 59 93 132 } }
+    b_xj_n_you_2 = { province = 1903 color = { 59 93 132 } }
+    b_xj_n_you_3 = { province = 1904 color = { 59 93 132 } }
+    b_xj_n_you_4 = { province = 1905 color = { 59 93 132 } }
+    b_xj_n_you_5 = { province = 1906 color = { 59 93 132 } }
+   }
+  }
+  d_xj_n_mercy = {
+   color = { 64 126 133 }
+   capital = c_xj_n_liaobei
+   definite_form = yes
+   c_xj_n_liaobei = {
+    color = { 78 112 130 }
+    b_xj_n_liaobei_1 = { province = 1863 color = { 78 112 130 } }
+    b_xj_n_liaobei_2 = { province = 1864 color = { 78 112 130 } }
+    b_xj_n_liaobei_3 = { province = 1865 color = { 78 112 130 } }
+    b_xj_n_liaobei_4 = { province = 1866 color = { 78 112 130 } }
+    b_xj_n_liaobei_5 = { province = 1867 color = { 78 112 130 } }
+   }
+   c_xj_n_liaodong = {
+    color = { 60 127 139 }
+    b_xj_n_liaodong_1 = { province = 1810 color = { 60 127 139 } }
+    b_xj_n_liaodong_2 = { province = 1811 color = { 60 127 139 } }
+    b_xj_n_liaodong_3 = { province = 1812 color = { 60 127 139 } }
+    b_xj_n_liaodong_4 = { province = 1813 color = { 60 127 139 } }
+    b_xj_n_liaodong_5 = { province = 1814 color = { 60 127 139 } }
+    b_xj_n_liaodong_6 = { province = 1815 color = { 60 127 139 } }
+   }
+   c_xj_n_feishu = {
+    color = { 72 130 133 }
+    b_xj_n_feishu_1 = { province = 1845 color = { 72 130 133 } }
+    b_xj_n_feishu_2 = { province = 1846 color = { 72 130 133 } }
+    b_xj_n_feishu_3 = { province = 1847 color = { 72 130 133 } }
+    b_xj_n_feishu_4 = { province = 1848 color = { 72 130 133 } }
+    b_xj_n_feishu_5 = { province = 1849 color = { 72 130 133 } }
+   }
+  }
+  d_xj_n_jushe = {
+   color = { 83 91 114 }
+   capital = c_xj_n_jushe
+   definite_form = yes
+   c_xj_n_jushe = {
+    color = { 100 94 103 }
+    b_xj_n_jushe_1 = { province = 1907 color = { 100 94 103 } }
+    b_xj_n_jushe_2 = { province = 1908 color = { 100 94 103 } }
+    b_xj_n_jushe_3 = { province = 1909 color = { 100 94 103 } }
+    b_xj_n_jushe_4 = { province = 1910 color = { 100 94 103 } }
+    b_xj_n_jushe_5 = { province = 1911 color = { 100 94 103 } }
+   }
+  }
+  d_xj_n_bazhou = {
+   color = { 57 97 142 }
+   capital = c_xj_n_bazhou
+   definite_form = yes
+   c_xj_n_bazhou = {
+    color = { 44 86 133 }
+    b_xj_n_bazhou_1 = { province = 1896 color = { 44 86 133 } }
+    b_xj_n_bazhou_2 = { province = 1897 color = { 44 86 133 } }
+    b_xj_n_bazhou_3 = { province = 1898 color = { 44 86 133 } }
+    b_xj_n_bazhou_4 = { province = 1899 color = { 44 86 133 } }
+    b_xj_n_bazhou_5 = { province = 1900 color = { 44 86 133 } }
+    b_xj_n_bazhou_6 = { province = 1901 color = { 44 86 133 } }
+   }
+   c_xj_n_liaocheng = {
+    color = { 56 89 127 }
+    b_xj_n_liaocheng_1 = { province = 1929 color = { 56 89 127 } }
+    b_xj_n_liaocheng_2 = { province = 1930 color = { 56 89 127 } }
+    b_xj_n_liaocheng_3 = { province = 1931 color = { 56 89 127 } }
+    b_xj_n_liaocheng_4 = { province = 1932 color = { 56 89 127 } }
+    b_xj_n_liaocheng_5 = { province = 1933 color = { 56 89 127 } }
+    b_xj_n_liaocheng_6 = { province = 1934 color = { 56 89 127 } }
+   }
+  }
+  d_xj_n_liao = {
+   color = { 61 123 109 }
+   capital = c_xj_n_liao
+   definite_form = yes
+   c_xj_n_liao = {
+    color = { 42 117 116 }
+    b_xj_n_liao_1 = { province = 1805 color = { 42 117 116 } }
+    b_xj_n_liao_2 = { province = 1806 color = { 42 117 116 } }
+    b_xj_n_liao_3 = { province = 1807 color = { 42 117 116 } }
+    b_xj_n_liao_4 = { province = 1808 color = { 42 117 116 } }
+    b_xj_n_liao_5 = { province = 1809 color = { 42 117 116 } }
+   }
+  }
+ }
+ k_xj_n_dai = {
+  color = { 60 111 117 }
+  capital = c_xj_n_shengle
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_n_shengle = {
+   color = { 60 111 117 }
+   capital = c_xj_n_shengle
+   definite_form = yes
+   c_xj_n_shengle = {
+    color = { 59 116 128 }
+    b_xj_n_shengle_1 = { province = 1781 color = { 59 116 128 } }
+    b_xj_n_shengle_2 = { province = 1782 color = { 59 116 128 } }
+    b_xj_n_shengle_3 = { province = 1783 color = { 59 116 128 } }
+    b_xj_n_shengle_4 = { province = 1784 color = { 59 116 128 } }
+    b_xj_n_shengle_5 = { province = 1785 color = { 59 116 128 } }
+    b_xj_n_shengle_6 = { province = 1786 color = { 59 116 128 } }
+    b_xj_n_shengle_7 = { province = 1787 color = { 59 116 128 } }
+   }
+   c_xj_n_daimo = {
+    color = { 74 123 127 }
+    b_xj_n_daimo_1 = { province = 1788 color = { 74 123 127 } }
+    b_xj_n_daimo_2 = { province = 1789 color = { 74 123 127 } }
+    b_xj_n_daimo_3 = { province = 1790 color = { 74 123 127 } }
+    b_xj_n_daimo_4 = { province = 1791 color = { 74 123 127 } }
+    b_xj_n_daimo_5 = { province = 1792 color = { 74 123 127 } }
+   }
+   c_xj_n_dainan = {
+    color = { 77 101 119 }
+    b_xj_n_dainan_1 = { province = 1834 color = { 77 101 119 } }
+    b_xj_n_dainan_2 = { province = 1835 color = { 77 101 119 } }
+    b_xj_n_dainan_3 = { province = 1836 color = { 77 101 119 } }
+    b_xj_n_dainan_4 = { province = 1837 color = { 77 101 119 } }
+    b_xj_n_dainan_5 = { province = 1838 color = { 77 101 119 } }
+   }
+  }
+  d_xj_n_mobei = {
+   color = { 60 111 117 }
+   capital = c_xj_n_shamo
+   definite_form = yes
+   c_xj_n_shamo = {
+    color = { 50 130 126 }
+    b_xj_n_shamo_1 = { province = 1793 color = { 50 130 126 } }
+    b_xj_n_shamo_2 = { province = 1794 color = { 50 130 126 } }
+    b_xj_n_shamo_3 = { province = 1795 color = { 50 130 126 } }
+    b_xj_n_shamo_4 = { province = 1796 color = { 50 130 126 } }
+    b_xj_n_shamo_5 = { province = 1797 color = { 50 130 126 } }
+    b_xj_n_shamo_6 = { province = 1798 color = { 50 130 126 } }
+   }
+  }
+ }
+}
+e_xj_n_xilong = {
+ can_create = { xjc_can_name_empire = yes }
+ can_create_on_partition = { always = no }
+ color = { 131 109 104 }
+ capital = c_xj_n_jizhong
+ definite_form = yes
+ k_xj_chen = {
+  color = { 149 110 133 }
+  capital = c_xj_n_jizhong
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_n_ji = {
+   color = { 149 110 133 }
+   capital = c_xj_n_jizhong
+   definite_form = yes
+   c_xj_n_jizhong = {
+    color = { 142 107 134 }
+    b_xj_guanhua_7 = { province = 565 color = { 142 107 134 } }
+    b_xj_guanhua_3 = { province = 114 color = { 142 107 134 } }
+    b_xj_guanhua_5 = { province = 563 color = { 142 107 134 } }
+    b_xj_guanhua_6 = { province = 564 color = { 142 107 134 } }
+   }
+   c_xj_guoji = {
+    color = { 145 98 152 }
+    b_xj_guoji_1 = { province = 118 color = { 145 98 152 } }
+    b_xj_guoji_2 = { province = 119 color = { 145 98 152 } }
+    b_xj_guoji_3 = { province = 120 color = { 145 98 152 } }
+    b_xj_guoji_4 = { province = 572 color = { 145 98 152 } }
+    b_xj_guoji_5 = { province = 573 color = { 145 98 152 } }
+    b_xj_guoji_6 = { province = 574 color = { 145 98 152 } }
+    b_xj_guoji_7 = { province = 575 color = { 145 98 152 } }
+    b_xj_guoji_8 = { province = 576 color = { 145 98 152 } }
+    b_xj_guoji_9 = { province = 577 color = { 145 98 152 } }
+   }
+   c_xj_xiyuan = {
+    color = { 151 119 149 }
+    b_xj_xiyuan_1 = { province = 121 color = { 151 119 149 } }
+    b_xj_xiyuan_2 = { province = 122 color = { 151 119 149 } }
+    b_xj_xiyuan_3 = { province = 123 color = { 151 119 149 } }
+    b_xj_xiyuan_4 = { province = 578 color = { 151 119 149 } }
+    b_xj_xiyuan_5 = { province = 579 color = { 151 119 149 } }
+    b_xj_xiyuan_6 = { province = 580 color = { 151 119 149 } }
+    b_xj_xiyuan_7 = { province = 581 color = { 151 119 149 } }
+    b_xj_xiyuan_8 = { province = 582 color = { 151 119 149 } }
+    b_xj_xiyuan_9 = { province = 583 color = { 151 119 149 } }
+   }
+   c_xj_newal = {
+    color = { 160 118 138 }
+    b_xj_newal_1 = { province = 444 color = { 160 118 138 } }
+    b_xj_newal_2 = { province = 1204 color = { 160 118 138 } }
+    b_xj_newal_3 = { province = 1205 color = { 160 118 138 } }
+    b_xj_newal_4 = { province = 1206 color = { 160 118 138 } }
+    b_xj_newal_5 = { province = 1207 color = { 160 118 138 } }
+    b_xj_newal_6 = { province = 1208 color = { 160 118 138 } }
+    b_xj_newal_7 = { province = 1209 color = { 160 118 138 } }
+    b_xj_newal_8 = { province = 1210 color = { 160 118 138 } }
+    b_xj_newal_9 = { province = 1211 color = { 160 118 138 } }
+   }
+   c_xj_newan = {
+    color = { 151 93 136 }
+    b_xj_newan_1 = { province = 446 color = { 151 93 136 } }
+    b_xj_newan_2 = { province = 1220 color = { 151 93 136 } }
+    b_xj_newan_3 = { province = 1221 color = { 151 93 136 } }
+    b_xj_newan_4 = { province = 1222 color = { 151 93 136 } }
+    b_xj_newan_5 = { province = 1223 color = { 151 93 136 } }
+    b_xj_newan_6 = { province = 1224 color = { 151 93 136 } }
+    b_xj_newan_7 = { province = 1225 color = { 151 93 136 } }
+    b_xj_newan_8 = { province = 1226 color = { 151 93 136 } }
+    b_xj_newan_9 = { province = 1227 color = { 151 93 136 } }
+   }
+   c_xj_newap = {
+    color = { 142 107 134 }
+    b_xj_newap_1 = { province = 448 color = { 142 107 134 } }
+    b_xj_newap_2 = { province = 1236 color = { 142 107 134 } }
+    b_xj_newap_3 = { province = 1237 color = { 142 107 134 } }
+    b_xj_newap_4 = { province = 1238 color = { 142 107 134 } }
+    b_xj_newap_5 = { province = 1239 color = { 142 107 134 } }
+    b_xj_newap_6 = { province = 1240 color = { 142 107 134 } }
+    b_xj_newap_7 = { province = 1241 color = { 142 107 134 } }
+    b_xj_newap_8 = { province = 1242 color = { 142 107 134 } }
+    b_xj_newap_9 = { province = 1230 color = { 142 107 134 } }
+   }
+   c_xj_newaq = {
+    color = { 157 114 133 }
+    b_xj_newaq_1 = { province = 449 color = { 157 114 133 } }
+    b_xj_newaq_2 = { province = 1243 color = { 157 114 133 } }
+    b_xj_newaq_3 = { province = 1244 color = { 157 114 133 } }
+    b_xj_newaq_4 = { province = 1245 color = { 157 114 133 } }
+    b_xj_newaq_5 = { province = 1246 color = { 157 114 133 } }
+    b_xj_newaq_6 = { province = 1247 color = { 157 114 133 } }
+    b_xj_newaq_7 = { province = 1248 color = { 157 114 133 } }
+    b_xj_newaq_8 = { province = 1249 color = { 157 114 133 } }
+    b_xj_newaq_9 = { province = 1250 color = { 157 114 133 } }
+   }
+  }
+  d_xj_guan = {
+   color = { 149 110 133 }
+   capital = c_xj_guanhua
+   definite_form = yes
+   c_xj_guanhua = {
+    color = { 133 95 119 }
+    b_xj_guanhua_1 = { province = 112 color = { 133 95 119 } }
+    b_xj_guanhua_2 = { province = 113 color = { 133 95 119 } }
+    b_xj_guanhua_4 = { province = 561 color = { 133 95 119 } }
+    b_xj_guanhua_8 = { province = 566 color = { 133 95 119 } }
+   }
+   c_xj_newao = {
+    color = { 166 100 135 }
+    b_xj_newao_1 = { province = 447 color = { 166 100 135 } }
+    b_xj_newao_2 = { province = 1228 color = { 166 100 135 } }
+    b_xj_newao_3 = { province = 1231 color = { 166 100 135 } }
+    b_xj_newao_4 = { province = 1232 color = { 166 100 135 } }
+    b_xj_newao_5 = { province = 1233 color = { 166 100 135 } }
+    b_xj_newao_6 = { province = 1234 color = { 166 100 135 } }
+    b_xj_newao_7 = { province = 1235 color = { 166 100 135 } }
+   }
+  }
+  d_xj_n_long = {
+   color = { 149 110 133 }
+   capital = c_xj_newak
+   definite_form = yes
+   c_xj_newak = {
+    color = { 145 111 139 }
+    b_xj_newak_1 = { province = 443 color = { 145 111 139 } }
+    b_xj_newak_4 = { province = 1197 color = { 145 111 139 } }
+    b_xj_newak_6 = { province = 1199 color = { 145 111 139 } }
+    b_xj_newak_7 = { province = 1200 color = { 145 111 139 } }
+    b_xj_newak_9 = { province = 1202 color = { 145 111 139 } }
+    b_xj_newak_10 = { province = 1203 color = { 145 111 139 } }
+   }
+   c_xj_yubei = {
+    color = { 139 116 116 }
+    b_xj_yubei_1 = { province = 115 color = { 139 116 116 } }
+    b_xj_yubei_2 = { province = 116 color = { 139 116 116 } }
+    b_xj_yubei_3 = { province = 117 color = { 139 116 116 } }
+    b_xj_yubei_4 = { province = 567 color = { 139 116 116 } }
+    b_xj_yubei_5 = { province = 568 color = { 139 116 116 } }
+    b_xj_yubei_6 = { province = 569 color = { 139 116 116 } }
+    b_xj_yubei_7 = { province = 570 color = { 139 116 116 } }
+    b_xj_yubei_8 = { province = 571 color = { 139 116 116 } }
+    b_xj_yubei_9 = { province = 562 color = { 139 116 116 } }
+   }
+   c_xj_n_kunlong = {
+    color = { 154 110 128 }
+    b_xj_newak_2 = { province = 1195 color = { 154 110 128 } }
+    b_xj_newak_3 = { province = 1196 color = { 154 110 128 } }
+    b_xj_newak_5 = { province = 1198 color = { 154 110 128 } }
+    b_xj_newak_8 = { province = 1201 color = { 154 110 128 } }
+   }
+   c_xj_newam = {
+    color = { 136 125 137 }
+    b_xj_newam_1 = { province = 445 color = { 136 125 137 } }
+    b_xj_newam_2 = { province = 1212 color = { 136 125 137 } }
+    b_xj_newam_3 = { province = 1213 color = { 136 125 137 } }
+    b_xj_newam_4 = { province = 1214 color = { 136 125 137 } }
+    b_xj_newam_5 = { province = 1215 color = { 136 125 137 } }
+    b_xj_newam_6 = { province = 1216 color = { 136 125 137 } }
+    b_xj_newam_7 = { province = 1217 color = { 136 125 137 } }
+    b_xj_newam_8 = { province = 1218 color = { 136 125 137 } }
+    b_xj_newam_9 = { province = 1219 color = { 136 125 137 } }
+   }
+  }
+ }
+ k_xj_n_liang = {
+  color = { 154 140 106 }
+  capital = c_xj_n_dunku
+  definite_form = yes
+  can_create_on_partition = { always = no }
+  d_xj_n_dunku = {
+   color = { 136 84 62 }
+   capital = c_xj_n_dunku
+   definite_form = yes
+   c_xj_n_dunku = {
+    color = { 147 92 67 }
+    b_xj_n_dunku_1 = { province = 1816 color = { 147 92 67 } }
+    b_xj_n_dunku_2 = { province = 1817 color = { 147 92 67 } }
+    b_xj_n_dunku_3 = { province = 1818 color = { 147 92 67 } }
+    b_xj_n_dunku_4 = { province = 1819 color = { 147 92 67 } }
+    b_xj_n_dunku_5 = { province = 1820 color = { 147 92 67 } }
+    b_xj_n_dunku_6 = { province = 1821 color = { 147 92 67 } }
+   }
+   c_xj_n_liangbei = {
+    color = { 144 75 75 }
+    b_xj_n_liangbei_1 = { province = 1771 color = { 144 75 75 } }
+    b_xj_n_liangbei_2 = { province = 1772 color = { 144 75 75 } }
+    b_xj_n_liangbei_3 = { province = 1773 color = { 144 75 75 } }
+    b_xj_n_liangbei_4 = { province = 1774 color = { 144 75 75 } }
+    b_xj_n_liangbei_5 = { province = 1775 color = { 144 75 75 } }
+   }
+  }
+  d_xj_n_qiang = {
+   color = { 196 151 82 }
+   capital = c_xj_n_qiang
+   definite_form = yes
+   c_xj_n_qiang = {
+    color = { 186 144 78 }
+    b_xj_n_qiang_1 = { province = 1868 color = { 186 144 78 } }
+    b_xj_n_qiang_2 = { province = 1869 color = { 186 144 78 } }
+    b_xj_n_qiang_3 = { province = 1870 color = { 186 144 78 } }
+    b_xj_n_qiang_4 = { province = 1871 color = { 186 144 78 } }
+    b_xj_n_qiang_5 = { province = 1872 color = { 186 144 78 } }
+    b_xj_n_qiang_6 = { province = 1873 color = { 186 144 78 } }
+   }
+  }
+ }
+}
