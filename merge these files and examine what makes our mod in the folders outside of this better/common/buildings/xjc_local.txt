@@ -1,0 +1,239 @@
+﻿xjc_farm_01 = {
+ construction_time = 410
+ type_icon = regular_buildings/farm_estates.dds
+ cost_gold = 34
+ next_building = xjc_farm_02
+ can_construct_potential = { OR = { terrain = farmlands terrain = plains terrain = wetlands } }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 62 is_at_war = no } } }
+ province_modifier = { monthly_agricultural_tax = 0.13 }
+ levy = 18
+ ai_value = { base = 100 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 62 is_at_war = no } } } } }
+}
+xjc_farm_02 = {
+ construction_time = 560
+ type_icon = regular_buildings/communal_mill.dds
+ cost_gold = 64
+ can_construct_potential = { OR = { terrain = farmlands terrain = plains terrain = wetlands } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_crop }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 104 is_at_war = no } } }
+ province_modifier = { monthly_agricultural_tax = 0.21 building_slots_for_host_district = 1 }
+ levy = 22
+ ai_value = { base = 54 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 104 is_at_war = no } } } } }
+}
+xjc_forest_01 = {
+ construction_time = 410
+ type_icon = regular_buildings/workers_camps.dds
+ cost_gold = 34
+ next_building = xjc_forest_02
+ can_construct_potential = { OR = { terrain = forest terrain = hills terrain = mountains terrain = desert } }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 62 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = 0.12 }
+ levy = 14
+ ai_value = { base = 100 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 62 is_at_war = no } } } } }
+}
+xjc_forest_02 = {
+ construction_time = 560
+ type_icon = regular_buildings/scout_camps.dds
+ cost_gold = 64
+ can_construct_potential = { OR = { terrain = forest terrain = hills terrain = mountains terrain = desert } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_crop }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 104 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = 0.18 stationed_archers_toughness_mult = 0.05 building_slots_for_host_district = 1 }
+ levy = 18
+ ai_value = { base = 54 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 104 is_at_war = no } } } } }
+}
+xjc_fair_01 = {
+ construction_time = 455
+ type_icon = regular_buildings/day_market.dds
+ cost_gold = 43
+ next_building = xjc_fair_02
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 71 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = 0.10 }
+ ai_value = { base = 42 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 71 is_at_war = no } } } } }
+}
+xjc_fair_02 = {
+ construction_time = 640
+ type_icon = regular_buildings/market_villages.dds
+ cost_gold = 80
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_fair has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 130 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = 0.19 supply_limit_mult = 0.08 }
+ ai_value = { base = 36 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 130 is_at_war = no } } } } }
+}
+xjc_drill_01 = {
+ construction_time = 450
+ type_icon = regular_buildings/militia.dds
+ cost_gold = 42
+ next_building = xjc_drill_02
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_levy }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 70 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.04 stationed_maa_toughness_mult = 0.04 }
+ levy = 38 max_garrison = 45
+ ai_value = { base = 67 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 70 is_at_war = no } } } } }
+}
+xjc_drill_02 = {
+ construction_time = 680
+ type_icon = regular_buildings/barracks.dds
+ cost_gold = 88
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_arm has_cultural_era_or_later = culture_era_high_medieval current_year >= 1007 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 153 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.08 stationed_maa_toughness_mult = 0.08 }
+ levy = 50 max_garrison = 75
+ ai_value = { base = 34 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 153 is_at_war = no } } } } }
+}
+xjc_south_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/communal_mill.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { culture ?= { has_cultural_parameter = xjc_south_custom } OR = { terrain = farmlands terrain = plains terrain = wetlands } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_south has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } }
+ province_modifier = { monthly_agricultural_tax = 0.18 supply_limit_mult = 0.12 }
+ ai_value = { base = 61 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } } } }
+}
+xjc_shu_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/watch_tower_district.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { culture ?= { has_cultural_parameter = xjc_shu_custom } OR = { terrain = hills terrain = mountains } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_shu has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 155 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.05 stationed_archers_damage_mult = 0.08 supply_limit_mult = 0.10 }
+ ai_value = { base = 35 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 155 is_at_war = no } } } } }
+}
+xjc_north_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/postmasters_office.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { culture ?= { has_cultural_parameter = xjc_north_custom }  }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_north has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } }
+ province_modifier = { supply_limit_mult = 0.2 stationed_light_cavalry_toughness_mult = 0.08 }
+ max_garrison = 48
+ ai_value = { base = 61 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } } } }
+}
+xjc_desert_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/wholesale_market.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { culture ?= { has_cultural_parameter = xjc_desert_custom } OR = { terrain = desert terrain = hills terrain = mountains terrain = plains } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_desert has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } }
+ province_modifier = { monthly_mining_tax = 0.21 }
+ ai_value = { base = 61 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } } } }
+}
+xjc_ridge_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/watch_tower_district.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { culture ?= { has_cultural_parameter = xjc_ridge_custom } OR = { terrain = forest terrain = hills terrain = mountains } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_ridge has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } }
+ province_modifier = { stationed_skirmishers_toughness_mult = 0.10 stationed_archers_damage_mult = 0.06 }
+ max_garrison = 48
+ ai_value = { base = 61 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } } } }
+}
+xjc_valley_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/militia_musterhouses.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { culture ?= { has_cultural_parameter = xjc_valley_custom }  }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_valley has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } }
+ province_modifier = { stationed_skirmishers_damage_mult = 0.08 supply_limit_mult = 0.12 }
+ max_garrison = 48
+ ai_value = { base = 61 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } } } }
+}
+xjc_sea_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/tradeport.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { culture ?= { has_cultural_parameter = xjc_sea_custom } geographical_region = world_xjc_isles }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_sea has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = 0.16 supply_limit_mult = 0.12 }
+ ai_value = { base = 61 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 120 is_at_war = no } } } } }
+}
+xjc_kin_hall_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/family_lineage_archive.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { scope:holder ?= { xjp_landed = yes xjp_kin = yes exists = capital_province } this = scope:holder.capital_province }
+ is_enabled = { scope:holder ?= { xjp_landed = yes xjp_kin = yes exists = capital_province } this = scope:holder.capital_province scope:holder ?= { has_variable = xj_rice var:xj_rice >= 6 } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_roll has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.06 stationed_archers_toughness_mult = 0.04 }
+ ai_value = { base = 22 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } } } }
+}
+xjc_peak_hall_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/watch_tower_district.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { scope:holder ?= { xjp_landed = yes xjp_peak = yes exists = capital_province } this = scope:holder.capital_province }
+ is_enabled = { scope:holder ?= { xjp_landed = yes xjp_peak = yes exists = capital_province } this = scope:holder.capital_province scope:holder ?= { has_variable = xj_rice var:xj_rice >= 6 } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_roll has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.06 stationed_pikemen_toughness_mult = 0.08 }
+ max_garrison = 56
+ ai_value = { base = 22 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } } } }
+}
+xjc_court_hall_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/surveyors_hall.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { scope:holder ?= { xjp_landed = yes xjp_court = yes exists = capital_province } this = scope:holder.capital_province }
+ is_enabled = { scope:holder ?= { xjp_landed = yes xjp_court = yes exists = capital_province } this = scope:holder.capital_province scope:holder ?= { has_variable = xj_rice var:xj_rice >= 6 } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_roll has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.06 supply_limit_mult = 0.18 }
+ max_garrison = 24
+ ai_value = { base = 22 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } } } }
+}
+xjc_monk_hall_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/temple_viharas.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { scope:holder ?= { xjp_landed = yes xjp_monk = yes exists = capital_province } this = scope:holder.capital_province }
+ is_enabled = { scope:holder ?= { xjp_landed = yes xjp_monk = yes exists = capital_province } this = scope:holder.capital_province scope:holder ?= { has_variable = xj_rice var:xj_rice >= 6 } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_roll has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.06 travel_danger = -5 supply_limit_mult = 0.09 }
+ ai_value = { base = 22 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } } } }
+}
+xjc_tribe_hall_01 = {
+ construction_time = 600
+ type_icon = regular_buildings/scout_camps.dds
+ cost_gold = 72
+ district_level_requirement = 2
+ can_construct_potential = { scope:holder ?= { xjp_landed = yes xjp_tribe = yes exists = capital_province } this = scope:holder.capital_province }
+ is_enabled = { scope:holder ?= { xjp_landed = yes xjp_tribe = yes exists = capital_province } this = scope:holder.capital_province scope:holder ?= { has_variable = xj_rice var:xj_rice >= 6 } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_roll has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.06 stationed_skirmishers_damage_mult = 0.08 }
+ levy = 34
+ ai_value = { base = 22 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 157 is_at_war = no } } } } }
+}
+xjc_guard_01 = {
+ construction_time = 890
+ type_icon = regular_buildings/hill_forts.dds
+ cost_gold = 130
+ district_level_requirement = 3
+ can_construct_potential = { this = scope:holder.capital_province }
+ is_enabled = { this = scope:holder.capital_province scope:holder ?= { xjp_landed = yes xj_rank >= 3 xj_has_form = yes has_variable = xj_rice var:xj_rice >= 12 } }
+ can_construct_showing_failures_only = { culture ?= { has_innovation = innovation_xjc_flag has_cultural_era_or_later = culture_era_late_medieval current_year >= 1117 }  }
+ can_construct = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 240 is_at_war = no } } }
+ province_modifier = { monthly_civic_tax = -0.13 fort_level = 1 }
+ max_garrison = 75
+ ai_value = { base = 12 modifier = { factor = 0 NOT = { trigger_if = { limit = { scope:holder ?= { is_ai = yes } } scope:holder = { gold >= 240 is_at_war = no } } } } }
+}

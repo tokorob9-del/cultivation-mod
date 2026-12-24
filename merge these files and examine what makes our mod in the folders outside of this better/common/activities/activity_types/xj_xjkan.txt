@@ -1,0 +1,126 @@
+﻿activity_xj_daling = {
+ is_shown = { xj_prove_visible = yes xj_kan_pilgrimage = yes }
+ activity_group_type = grand
+ is_single_location = no
+ num_pickable_phases = 1
+ max_pickable_phases_per_province = 1
+ ai_select_num_provinces = { value = 1 }
+ on_enter_passive_state = {
+  if = {
+   limit = { this = scope:host scope:activity = { NOT = { has_current_phase = phase_xj_daling_harbor } } }
+   scope:activity = { progress_activity_phase_after = { days = 1 } }
+  }
+ }
+ sort_order = 213
+ can_always_plan = no
+ can_start_showing_failures_only = {
+  is_available = yes is_at_war = no is_imprisoned = no is_physically_able = yes
+  custom_tooltip = { text = xj_kan_proof_rule_tt xj_kan_dais = yes xj_kan_resolve = yes } 
+  xj_provisions = yes
+  custom_tooltip = { text = xj_kan_start_mode_tt OR = { xj_kan_scheme = yes AND = { xj_kan_xiao = yes var:xj_witness >= 4 } AND = { xj_kan_six = yes var:xj_witness >= 3 } } } 
+  NOT = { is_activity_type_on_cooldown = activity_xj_daling }
+ }
+ is_valid = { scope:host = { is_alive = yes is_landed = yes is_physically_able = yes is_imprisoned = no has_trait = xj_r21 } }
+ on_start = { scope:host = { xj_kan_begin = yes } }
+ on_invalidated = {
+  scope:host = { if = { limit = { has_character_flag = xj_kan_live } xj_clear_gold = yes } }
+  invalidation_imprisoned_effect = yes
+  invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes
+  invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ province_filter = all
+ ai_province_filter = all
+ is_location_valid = {
+   has_holding = yes
+   OR = { this = title:b_xj_heaven_1.title_province this = title:b_xj_newat_1.title_province }
+   NOT = { this = scope:host.capital_province }
+ }
+ province_description = { first_valid = {
+   triggered_desc = { trigger = { this = title:b_xj_heaven_1.title_province } desc = activity_xj_daling_island }
+   triggered_desc = { trigger = { this = title:b_xj_newat_1.title_province } desc = activity_xj_daling_port }
+   desc = activity_xj_daling_province_desc
+ } }
+ province_score = { value = 60 }
+ cooldown = { years = 12 }
+ cost = { gold = { add = { value = 85 desc = activity_xj_daling_cost } } }
+ ui_predicted_cost = { gold = { value = 85 } }
+ max_guest_arrival_delay_time = { days = 45 }
+ max_guests = 6
+ allow_zero_guest_invites = yes
+ open_invite = no
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_close_family } }
+ can_be_activity_guest = { is_adult = yes is_healthy = yes xj_rank < 5 in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 45 }
+ ai_check_interval = 8
+ ai_will_do = { value = 0 if = { limit = { xj_kan_dais = yes xj_provisions = yes gold >= 85 OR = { xj_kan_scheme = yes AND = { xj_has_jade = yes var:xj_witness >= 4 var:xj_tuition >= 4 var:xj_clue >= 9 } } } add = 55 } }
+ ai_will_select_province = { value = 15 }
+ phases = {
+  phase_xj_daling_harbor = {
+   is_predefined = no
+   ai_will_do = { value = 100 }
+   order = 1
+   location_source = pickable
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 50 } }
+     xj_kan_phase_1 = yes
+    }
+    
+   }
+  }
+phase_xj_daling_rift = {
+   is_predefined = yes
+   order = 2
+   location_source = scripted
+   select_scripted_location = { title:b_xj_jiang_1.title_province = { save_scope_as = province } }
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 54 } }
+     xj_kan_phase_2 = yes
+    }
+    else = { xj_sign_in = yes }
+   }
+  }
+phase_xj_daling_beckon = {
+   is_predefined = yes
+   order = 3
+   location_source = scripted
+   select_scripted_location = { title:b_xj_jiang_1.title_province = { save_scope_as = province } }
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 34 } }
+     xj_kan_phase_3 = yes
+    }
+    
+   }
+  }
+phase_xj_daling_echo = {
+   is_predefined = yes
+   order = 4
+   location_source = scripted
+   select_scripted_location = { title:b_xj_jiang_1.title_province = { save_scope_as = province } }
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 21 } }
+     xj_kan_phase_4 = yes
+    }
+    
+   }
+  }
+ }
+ on_complete = {
+    if = { limit = { this = scope:host } xj_kan_complete = yes }
+    else = { xj_witness_gold = yes }
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xj_daling.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_river.dds" environment = "environment_tgp_chinese_corridor_night" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_chinese_corridor_night" }
+ window_characters = { host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } } }
+}

@@ -1,0 +1,6 @@
+﻿# 原版骨饰在身价过二十时退出选择，地理材料又依赖原地图。玄鉴各地可用普通兽骨。
+xjd_beast_bone = {
+ group = decoration_material_inlay_HSB
+ trigger = { scope:wealth >= 20 }
+ weight = 1
+}

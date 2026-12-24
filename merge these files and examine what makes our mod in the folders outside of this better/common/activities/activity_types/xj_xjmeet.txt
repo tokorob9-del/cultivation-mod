@@ -1,0 +1,255 @@
+﻿activity_xj_exchange = {
+ is_shown = { is_ruler = yes is_adult = yes is_landed = yes highest_held_title_tier >= tier_county xj_rank < 5  }
+ activity_group_type = activities
+ sort_order = 122
+ can_always_plan = no
+ can_start_showing_failures_only = { is_available = yes is_at_war = no NOT = { is_activity_type_on_cooldown = activity_xj_exchange } }
+ is_valid = { scope:host = { is_alive = yes is_physically_able = yes is_landed = yes } }
+ on_invalidated = {
+  invalidation_imprisoned_effect = yes
+  invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes
+  invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ province_filter = domain
+ ai_province_filter = capital
+ is_location_valid = { has_holding = yes }
+ province_description = { desc = activity_xj_exchange_province_desc }
+ province_score = { value = 20 }
+ max_province_icons = 5
+ cooldown = { months = 18 }
+ cost = { gold = { add = { value = 9 desc = activity_xj_exchange_cost } } }
+ ui_predicted_cost = { gold = { value = 9 } }
+ max_guest_arrival_delay_time = { days = 35 }
+ max_guests = 6
+ allow_zero_guest_invites = yes
+ open_invite = no
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_close_family 1 = activity_invite_rule_knights } }
+ can_be_activity_guest = { is_adult = yes is_healthy = yes xj_rank < 5 in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 45 }
+ ai_check_interval = 84
+ ai_will_do = { value = 4 if = { limit = { OR = { gold < 90 is_at_war = yes has_character_flag = xj_banquet } } multiply = 0 } }
+ ai_will_select_province = { value = 10 }
+ phases = {
+  phase_xj_exchange = {
+   is_predefined = yes
+   location_source = pickable
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 18 } }
+     xj_food_init = yes
+     trigger_event = { id = xjmeet.0001 } 
+    }
+    else = {
+     if = { limit = { is_ai = no } xj_food_init = yes trigger_event = { id = xjmeet.0009 }  }
+    }
+   }
+  }
+ }
+ on_complete = {
+  if = { limit = { this = scope:host } xj_receipt = yes add_character_flag = { flag = xj_banquet days = 600 } }
+  else = { add_prestige = 4 }
+  add_stress = -5
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xj_exchange.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_river.dds" environment = "environment_tgp_docks_asia" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_docks_asia" }
+ window_characters = {
+  host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } }
+ }
+}
+
+activity_xj_council = {
+ is_shown = { is_ruler = yes is_adult = yes is_landed = yes highest_held_title_tier >= tier_county xj_rank < 5 xj_is_monk = no }
+ activity_group_type = activities
+ sort_order = 121
+ can_always_plan = no
+ can_start_showing_failures_only = { is_available = yes is_at_war = no NOT = { is_activity_type_on_cooldown = activity_xj_council } }
+ is_valid = { scope:host = { is_alive = yes is_physically_able = yes is_landed = yes } }
+ on_invalidated = {
+  invalidation_imprisoned_effect = yes
+  invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes
+  invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ province_filter = domain
+ ai_province_filter = capital
+ is_location_valid = { has_holding = yes }
+ province_description = { desc = activity_xj_council_province_desc }
+ province_score = { value = 20 }
+ max_province_icons = 5
+ cooldown = { months = 30 }
+ cost = { gold = { add = { value = 12 desc = activity_xj_council_cost } } }
+ ui_predicted_cost = { gold = { value = 12 } }
+ max_guest_arrival_delay_time = { days = 35 }
+ max_guests = 6
+ allow_zero_guest_invites = yes
+ open_invite = no
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_close_family 1 = activity_invite_rule_knights } }
+ can_be_activity_guest = { is_adult = yes is_healthy = yes xj_rank < 5 in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 45 }
+ ai_check_interval = 84
+ ai_will_do = { value = 4 if = { limit = { OR = { gold < 90 is_at_war = yes has_character_flag = xj_banquet } } multiply = 0 } }
+ ai_will_select_province = { value = 10 }
+ phases = {
+  phase_xj_council = {
+   is_predefined = yes
+   location_source = pickable
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 24 } }
+     xj_food_init = yes
+     trigger_event = { id = xjmeet.0002 } 
+    }
+    else = {
+     if = { limit = { is_ai = no } xj_food_init = yes trigger_event = { id = xjmeet.0009 }  }
+    }
+   }
+  }
+ }
+ on_complete = {
+  if = { limit = { this = scope:host } add_prestige = 10 add_character_flag = { flag = xj_banquet days = 600 } }
+  else = { add_prestige = 4 }
+  add_stress = -5
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xj_council.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_study.dds" environment = "environment_tgp_courtyard_asia" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_courtyard_asia" }
+ window_characters = {
+  host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } }
+ }
+}
+
+activity_xj_swords = {
+ is_shown = { is_ruler = yes is_adult = yes is_landed = yes highest_held_title_tier >= tier_county xj_rank < 5 xj_is_monk = no xj_rank >= 1 }
+ activity_group_type = activities
+ sort_order = 120
+ can_always_plan = no
+ can_start_showing_failures_only = { is_available = yes is_at_war = no NOT = { is_activity_type_on_cooldown = activity_xj_swords } }
+ is_valid = { scope:host = { is_alive = yes is_physically_able = yes is_landed = yes } }
+ on_invalidated = {
+  invalidation_imprisoned_effect = yes
+  invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes
+  invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ province_filter = domain
+ ai_province_filter = capital
+ is_location_valid = { has_holding = yes }
+ province_description = { desc = activity_xj_swords_province_desc }
+ province_score = { value = 20 }
+ max_province_icons = 5
+ cooldown = { months = 36 }
+ cost = { gold = { add = { value = 15 desc = activity_xj_swords_cost } } }
+ ui_predicted_cost = { gold = { value = 15 } }
+ max_guest_arrival_delay_time = { days = 35 }
+ max_guests = 6
+ allow_zero_guest_invites = yes
+ open_invite = no
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_close_family 1 = activity_invite_rule_knights } }
+ can_be_activity_guest = { is_adult = yes is_healthy = yes xj_rank < 5 in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 45 }
+ ai_check_interval = 84
+ ai_will_do = { value = 4 if = { limit = { OR = { gold < 90 is_at_war = yes has_character_flag = xj_banquet } } multiply = 0 } }
+ ai_will_select_province = { value = 10 }
+ phases = {
+  phase_xj_swords = {
+   is_predefined = yes
+   location_source = pickable
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 12 } }
+     xj_food_init = yes
+     trigger_event = { id = xjmeet.0003 } 
+    }
+    else = {
+     if = { limit = { is_ai = no } xj_food_init = yes trigger_event = { id = xjmeet.0009 }  }
+    }
+   }
+  }
+ }
+ on_complete = {
+  if = { limit = { this = scope:host } add_prestige = 12 add_character_flag = { flag = xj_banquet days = 600 } }
+  else = { add_prestige = 4 }
+  add_stress = -5
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xj_swords.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_sword.dds" environment = "environment_tgp_garden_asia" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_garden_asia" }
+ window_characters = {
+  host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } }
+ }
+}
+
+activity_xj_vigil = {
+ is_shown = { is_ruler = yes is_adult = yes is_landed = yes highest_held_title_tier >= tier_county xj_rank < 5  }
+ activity_group_type = activities
+ sort_order = 119
+ can_always_plan = no
+ can_start_showing_failures_only = { is_available = yes is_at_war = no NOT = { is_activity_type_on_cooldown = activity_xj_vigil } }
+ is_valid = { scope:host = { is_alive = yes is_physically_able = yes is_landed = yes } }
+ on_invalidated = {
+  invalidation_imprisoned_effect = yes
+  invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes
+  invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ province_filter = domain
+ ai_province_filter = capital
+ is_location_valid = { has_holding = yes }
+ province_description = { desc = activity_xj_vigil_province_desc }
+ province_score = { value = 20 }
+ max_province_icons = 5
+ cooldown = { months = 24 }
+ cost = { gold = { add = { value = 8 desc = activity_xj_vigil_cost } } }
+ ui_predicted_cost = { gold = { value = 8 } }
+ max_guest_arrival_delay_time = { days = 35 }
+ max_guests = 6
+ allow_zero_guest_invites = yes
+ open_invite = no
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_close_family 1 = activity_invite_rule_knights } }
+ can_be_activity_guest = { is_adult = yes is_healthy = yes xj_rank < 5 in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 45 }
+ ai_check_interval = 84
+ ai_will_do = { value = 4 if = { limit = { OR = { gold < 90 is_at_war = yes has_character_flag = xj_banquet } } multiply = 0 } }
+ ai_will_select_province = { value = 10 }
+ phases = {
+  phase_xj_vigil = {
+   is_predefined = yes
+   location_source = pickable
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 15 } }
+     xj_food_init = yes
+     trigger_event = { id = xjmeet.0004 } 
+    }
+    else = {
+     if = { limit = { is_ai = no } xj_food_init = yes trigger_event = { id = xjmeet.0009 }  }
+    }
+   }
+  }
+ }
+ on_complete = {
+  if = { limit = { this = scope:host } add_piety = 10 add_character_flag = { flag = xj_banquet days = 600 } }
+  else = { add_prestige = 4 }
+  add_stress = -5
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xj_vigil.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_vigil.dds" environment = "environment_tgp_chinese_corridor_night" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_chinese_corridor_night" }
+ window_characters = {
+  host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } }
+ }
+}

@@ -1,0 +1,109 @@
+﻿activity_xj_seek = {
+ is_shown = { xj_might_seek = yes }
+ activity_group_type = grand
+ is_single_location = no
+ num_pickable_phases = 1
+ max_pickable_phases_per_province = 1
+ ai_select_num_provinces = { value = 1 }
+ on_enter_passive_state = {
+  if = {
+   limit = { this = scope:host scope:activity = { NOT = { has_current_phase = phase_xj_seek_water } } }
+   scope:activity = { progress_activity_phase_after = { days = 1 } }
+  }
+ }
+ sort_order = 205
+ can_always_plan = no
+ can_start_showing_failures_only = {
+  is_available = yes is_at_war = no xj_stores_seek = yes
+  NOT = { is_activity_type_on_cooldown = activity_xj_seek }
+ }
+ is_valid = { scope:host = { is_alive = yes is_landed = yes is_physically_able = yes is_imprisoned = no xj_in_dust = yes } }
+ on_start = { scope:host = { xj_depart = yes } }
+ on_invalidated = {
+  scope:host = { xj_sweep_trail = yes }
+  invalidation_imprisoned_effect = yes
+  invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes
+  invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ province_filter = all
+ ai_province_filter = all
+ is_location_valid = {
+  has_holding = yes
+  OR = { this = title:b_xj_chongzhou_1.title_province this = title:b_xj_newbp_1.title_province this = title:b_xj_ziyan_1.title_province }
+  NOT = { this = scope:host.capital_province }
+ }
+ province_description = { first_valid = {
+  triggered_desc = { trigger = { this = title:b_xj_chongzhou_1.title_province } desc = activity_xj_seek_sea }
+  triggered_desc = { trigger = { this = title:b_xj_newbp_1.title_province } desc = activity_xj_seek_peak }
+  desc = activity_xj_seek_forge
+ } }
+ province_score = { value = 50 }
+ cooldown = { years = 12 }
+ cost = { gold = { add = { value = 65 desc = activity_xj_seek_cost } } }
+ ui_predicted_cost = { gold = { value = 65 } }
+ max_guest_arrival_delay_time = { days = 20 }
+ max_guests = 3
+ allow_zero_guest_invites = yes
+ open_invite = no
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_close_family } }
+ can_be_activity_guest = { is_adult = yes is_healthy = yes xj_rank < 5 in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 32 }
+ ai_check_interval = 48
+ ai_will_do = { value = 0 if = { limit = { gold >= 180 exists = primary_spouse primary_spouse = { is_ai = yes } NOT = { any_child = { is_alive = yes } } xj_parents_ready = yes xj_stores_seek = yes } add = 12 } }
+ ai_will_select_province = { value = 12 }
+ phases = {
+  phase_xj_seek_water = {
+   is_predefined = no
+   ai_will_do = { value = 100 }
+   order = 1
+   location_source = pickable
+   
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 48 } }
+     if = { limit = { scope:province = title:b_xj_chongzhou_1.title_province } set_variable = { name = xj_dock value = 1 } trigger_event = { id = xjseek.0001 }  } else_if = { limit = { scope:province = title:b_xj_newbp_1.title_province } set_variable = { name = xj_dock value = 2 } trigger_event = { id = xjseek.0002 }  } else_if = { limit = { scope:province = title:b_xj_ziyan_1.title_province } set_variable = { name = xj_dock value = 3 } trigger_event = { id = xjseek.0003 }  } 
+    }
+   }
+  }
+phase_xj_seek_season = {
+   is_predefined = yes
+   order = 2
+   location_source = scripted
+   select_scripted_location = { if = { limit = { capital_province = title:b_xj_yuehu_1.title_province } title:b_xj_yuechi_1.title_province = { save_scope_as = province } }  else = { title:b_xj_yuehu_1.title_province = { save_scope_as = province } } }
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 72 } }
+     set_variable = { name = xj_leg value = 2 } trigger_event = { id = xjseek.0004 } 
+    }
+   }
+  }
+phase_xj_seek_hearth = {
+   is_predefined = yes
+   order = 3
+   location_source = scripted
+   select_scripted_location = { root.capital_province = { save_scope_as = province } }
+   on_phase_active = {
+    if = {
+     limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 7 } }
+     set_variable = { name = xj_leg value = 3 } trigger_event = { id = xjseek.0005 } 
+    }
+   }
+  }
+ }
+ on_complete = {
+  if = { limit = { this = scope:host } xj_homeward = yes
+   if = { limit = { is_ai = yes xj_may_conceive = yes primary_spouse = { is_ai = yes } } xj_kindling = yes }
+  }
+  else = { xj_init = yes change_variable = { name = xj_clue add = 1 } add_stress = -8 }
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xj_seek.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_mirror.dds" environment = "environment_tgp_garden_asia" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_garden_asia" }
+ window_characters = { host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } } }
+}

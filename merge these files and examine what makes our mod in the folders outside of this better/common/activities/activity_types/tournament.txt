@@ -1,0 +1,182 @@
+﻿# 【推演补写】盛大活动，按真人当场所在与同境设限。章795、796。
+activity_tournament = {
+ activity_group_type = grand
+ is_single_location = yes
+ is_shown = {
+  highest_held_title_tier > tier_barony is_landed = yes
+  has_dlc_feature = tours_and_tournaments has_dlc_feature = advanced_activities
+  is_playable_character = yes xj_field_rank < 5
+  trigger_if = { limit = { is_ai = yes } years_from_game_start >= 4 is_at_war = no short_term_gold >= 175 }
+ }
+ can_start_showing_failures_only = {
+  NOT = { is_activity_type_on_cooldown = activity_tournament }
+  is_available_adult = yes
+  custom_tooltip = { text = xjat_cultivator_tt xjb_fit = yes }
+ }
+ is_valid = { scope:host = { xjb_fit = yes is_landed = yes is_physically_able = yes } }
+ on_invalidated = {
+  invalidation_imprisoned_effect = yes invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ cooldown = { years = 8 }
+ cost = { gold = { add = { value = 48 desc = xjat_host_expense } } }
+ ui_predicted_cost = { gold = { value = 48 } }
+ province_filter = capital
+ ai_province_filter = capital
+ is_location_valid = {
+  exists = county
+  custom_tooltip = { text = xjat_place_tt this = scope:host.capital_province }
+ }
+ max_province_icons = 1
+ province_description = { desc = activity_tournament_province_desc }
+ province_score = { value = 30 }
+ header_background = "gfx/interface/illustrations/decisions/xj_field.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_field.dds" environment = "environment_tgp_chinese_corridor_night" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_chinese_corridor_night" }
+ window_characters = { host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } } }
+ options = {
+  tournament_option_accommodations = {
+   tournament_accommodations_bad = { is_shown = { always = no } ai_will_do = { value = 0 } }
+   tournament_accommodations_normal = { default = yes ai_will_do = { value = 20 } }
+   tournament_accommodations_good = {
+    cost = { gold = { add = { value = 8 desc = tournament_accommodations_good } } }
+    ai_will_do = { value = 5 }
+   }
+  }
+  tournament_option_prizes = {
+   tournament_prizes_bad = { is_shown = { always = no } ai_will_do = { value = 0 } }
+   tournament_prizes_normal = { default = yes ai_will_do = { value = 40 } }
+   tournament_prizes_good = {
+    cost = { gold = { add = { value = 12 desc = tournament_prizes_good } } }
+    ai_will_do = { value = 12 }
+   }
+   tournament_prizes_very_good = { is_shown = { always = no } ai_will_do = { value = 0 } }
+   tournament_prizes_splendid = { is_shown = { always = no } ai_will_do = { value = 0 } }
+  }
+ }
+ wait_time_before_start = { days = 35 }
+ max_guest_arrival_delay_time = { days = 45 }
+ max_guests = 24
+ allow_zero_guest_invites = yes
+ open_invite = yes
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_vassals 1 = activity_invite_neighbouring_rulers 1 = activity_invite_rule_courtiers } }
+ can_be_activity_guest = { xjb_fit = yes in_diplomatic_range = scope:host }
+ host_intents = { default = xjat_host_intent intents = { xjat_host_intent } }
+ guest_intents = { default = xjat_visit_intent intents = { xjat_visit_intent } }
+ guest_join_chance = { base = 65 modifier = { add = 25 xj_rank = scope:host.xj_rank } }
+ ai_check_interval = 60
+ ai_will_do = {
+  value = 0
+  if = { limit = { xjb_fit = yes short_term_gold >= 185 is_at_war = no
+    OR = { any_courtier = { xjb_fit = yes xj_rank = prev.xj_rank } any_neighboring_top_liege_realm_owner = { xjb_fit = yes xj_rank = prev.xj_rank } }
+    NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 }
+   }
+   add = 4
+  }
+ }
+ ai_will_select_province = { value = 20 }
+ guest_subsets = { contestant spectator qualified winner second_place third_place semi_finalist finalist team_alpha team_beta team_alpha_captain team_beta_captain competed }
+ special_guests = {
+  special_guest_champion = {
+   is_required = no
+   can_pick = { xjb_fit = yes xj_rank = scope:host.xj_rank employer ?= scope:host }
+  }
+ }
+ activity_planner_widgets = {
+  xjat_board = "activity_plugin_center"
+  xjat_selection = "planner_details_header"
+ }
+ num_pickable_phases = 1
+ phases = {
+
+  tournament_phase_duel = {
+   is_shown = {}
+   can_pick = {}
+   ai_will_do = { value = 45 }
+   on_enter_phase = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 3 } }
+    }
+   }
+   on_end = {
+    if = { limit = { this = scope:host scope:activity = { has_variable = xjat_pending NOT = { has_variable = xjat_ended } } }
+     save_scope_as = xjat_owner xjat_dismiss = yes
+    }
+   }
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 26 } }
+     xjat_open = { MODE = 1 }
+    }
+   }
+  }
+  tournament_phase_melee = {
+   is_shown = {}
+   can_pick = {}
+   ai_will_do = { value = 12 }
+   on_enter_phase = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 3 } }
+    }
+   }
+   on_end = {
+    if = { limit = { this = scope:host scope:activity = { has_variable = xjat_pending NOT = { has_variable = xjat_ended } } }
+     save_scope_as = xjat_owner xjat_dismiss = yes
+    }
+   }
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 16 } }
+     xjat_open = { MODE = 2 }
+    }
+   }
+  }
+  tournament_phase_archery = {
+   is_shown = {}
+   can_pick = {}
+   ai_will_do = { value = 33 }
+   on_enter_phase = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 3 } }
+    }
+   }
+   on_end = {
+    if = { limit = { this = scope:host scope:activity = { has_variable = xjat_pending NOT = { has_variable = xjat_ended } } }
+     save_scope_as = xjat_owner xjat_dismiss = yes
+    }
+   }
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 16 } }
+     xjat_open = { MODE = 3 }
+    }
+   }
+  }
+  tournament_phase_board_game = {
+   is_shown = {}
+   can_pick = {}
+   ai_will_do = { value = 36 }
+   on_enter_phase = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 3 } }
+    }
+   }
+   on_end = {
+    if = { limit = { this = scope:host scope:activity = { has_variable = xjat_pending NOT = { has_variable = xjat_ended } } }
+     save_scope_as = xjat_owner xjat_dismiss = yes
+    }
+   }
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 16 } }
+     xjat_open = { MODE = 4 }
+    }
+   }
+  }
+  tournament_phase_recital = { is_shown = { always = no } can_pick = { always = no } }
+  tournament_phase_joust = { is_shown = { always = no } can_pick = { always = no } }
+  tournament_phase_wrestling = { is_shown = { always = no } can_pick = { always = no } }
+  tournament_phase_horse_race = { is_shown = { always = no } can_pick = { always = no } }
+  tournament_phase_ceremony = { is_shown = { always = no } can_pick = { always = no } }
+ }
+}

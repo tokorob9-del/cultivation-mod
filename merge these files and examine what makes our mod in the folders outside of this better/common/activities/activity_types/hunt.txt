@@ -1,0 +1,129 @@
+﻿# 【推演补写】保留 special_type 的引擎键；不再调用原来选择欧洲猎物与制作战利品的流程。
+activity_hunt = {
+ is_single_location = yes
+ is_shown = {
+  is_landed = yes is_playable_character = yes highest_held_title_tier > tier_barony
+  OR = { xjb_hunter_mortal = yes xjb_hunter_low = yes xjb_hunter_high = yes }
+  trigger_if = { limit = { is_ai = yes } years_from_game_start >= 3 is_at_war = no short_term_gold >= 90 }
+ }
+ can_start_showing_failures_only = {
+  NOT = { is_activity_type_on_cooldown = activity_hunt }
+  is_available_adult = yes
+  trigger_if = { limit = { xj_rank = 4 } custom_tooltip = { text = xjb_big_tt xjb_has_report = yes } }
+ }
+ is_valid = {
+  scope:host = { is_alive = yes is_landed = yes is_physically_able = yes is_imprisoned = no xj_field_rank < 5 }
+ }
+ on_invalidated = {
+  scope:host = { xjb_hunt_done = yes }
+  invalidation_imprisoned_effect = yes invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes invalidation_unlanded_effect = yes
+ }
+ on_host_death = { invalidation_host_death_effect = yes }
+ cooldown = { years = 4 }
+ cost = { gold = { add = { value = 6 desc = xjb_cost } } }
+ ui_predicted_cost = { gold = { value = 6 } }
+ province_filter = domicile_realm
+ ai_province_filter = domicile_domain
+ is_location_valid = {
+  exists = county
+  trigger_if = { limit = { scope:special_option ?= flag:hunt_type_legendary }
+   custom_tooltip = { text = xjb_dest_tt county ?= { xjb_bigcounty = yes } }
+  }
+  trigger_if = { limit = { scope:special_option ?= flag:hunt_type_falconry }
+   custom_tooltip = { text = xjb_land_tt xjb_hill_ground = yes }
+  }
+ }
+ max_province_icons = 5
+ province_description = { first_valid = {
+  triggered_desc = { trigger = { scope:host = { xjb_hunter_mortal = yes } } desc = xjb_calm }
+  triggered_desc = { trigger = { county ?= { xjb_bigcounty = yes } } desc = xjb_great }
+  triggered_desc = { trigger = { xjb_south = yes } desc = xjb_bad_air }
+  triggered_desc = { trigger = { xjb_lakeshore = yes } desc = xjb_lake }
+  triggered_desc = { trigger = { xjb_island = yes } desc = xjb_sea }
+  triggered_desc = { trigger = { xjb_waters = yes } desc = xjb_lake }
+  desc = xjb_peak
+ } }
+ province_score = {
+  value = 5
+  if = { limit = { xjb_hill_ground = yes } add = 15 }
+  if = { limit = { county ?= { has_county_modifier = hunt_sighting_standard_modifier } } add = 20 }
+  if = { limit = { county ?= { xjb_bigcounty = yes } } add = 45 }
+ }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xj_swords.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_field.dds" environment = "environment_tgp_chinese_corridor_night" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_chinese_corridor_night" }
+ window_characters = { host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } } }
+ special_option_category = special_type
+ options = {
+  special_type = {
+   hunt_type_nerge = { is_shown = { always = no } is_valid = { always = no } ai_will_do = { value = 0 } }
+   hunt_type_standard = {
+    default = { xjb_hunter_mortal = yes }
+    is_shown = { xjb_hunter_mortal = yes }
+    is_valid = { xjb_hunter_mortal = yes }
+    ai_will_do = { value = 50 }
+   }
+   hunt_type_falconry = {
+    default = { xjb_hunter_low = yes }
+    is_shown = { xjb_hunter_low = yes }
+    is_valid = { xjb_hunter_low = yes }
+    ai_will_do = { value = 45 }
+   }
+   hunt_type_legendary = {
+    default = { xj_rank = 4 }
+    is_shown = { xjb_hunter_high = yes }
+    is_valid = { xjb_hunter_high = yes custom_tooltip = { text = xjb_big_tt xjb_has_report = yes } }
+    ai_will_do = { value = 12 if = { limit = { xj_rank = 4 } add = 60 } }
+   }
+  }
+  hunt_option_attendants = {
+   hunt_attendants_few = { default = yes ai_will_do = { value = 50 } }
+   hunt_attendants_normal = {
+    is_shown = { xjb_hunter_mortal = no }
+    cost = { gold = { add = { value = 3 desc = hunt_attendants_normal } } }
+    ai_will_do = { value = 10 }
+   }
+   hunt_attendants_many = {
+    is_shown = { xjb_hunter_mortal = no }
+    cost = { gold = { add = { value = 7 desc = hunt_attendants_many } } }
+    ai_will_do = { value = 3 }
+   }
+  }
+ }
+ max_guest_arrival_delay_time = { days = 30 }
+ max_guests = 5
+ allow_zero_guest_invites = yes
+ open_invite = no
+ guest_invite_rules = { defaults = { 1 = activity_invite_rule_close_family 1 = activity_invite_rule_friends } }
+ can_be_activity_guest = { is_adult = yes is_incapable = no xj_field_rank < 5 in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 48 }
+ ai_check_interval = 48
+ ai_will_do = {
+  value = 0
+  if = { limit = { xjb_open_hunt = yes short_term_gold >= 100 is_at_war = no
+    NOR = { has_character_modifier = xj_torn_channels has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } }
+   add = 4
+   if = { limit = { prowess >= 17 } add = 4 }
+   if = { limit = { xjb_has_report = yes xjb_hunter_high = yes } add = 12 }
+  }
+ }
+ ai_will_select_province = { value = 10 if = { limit = { county ?= { xjb_bigcounty = yes } } add = 55 } }
+ phases = {
+  hunt_phase = {
+   is_predefined = yes
+   is_shown = {}
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = {
+      progress_activity_phase_after = { days = 24 }
+      activity_location = { save_scope_as = xjb_site }
+     }
+     xjb_arrive = yes
+    }
+   }
+  }
+ }
+ on_complete = { scope:host = { xjb_hunt_done = yes } }
+}

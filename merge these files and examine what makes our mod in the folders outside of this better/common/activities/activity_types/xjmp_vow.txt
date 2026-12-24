@@ -1,0 +1,88 @@
+﻿activity_xjmp_vow = {
+ is_shown = {
+  is_landed = yes xj_is_monk = yes xjgs_proven = no has_trait_with_flag = xjmt_stage_4 xjgs_special = no
+  OR = { xjgs_path = yes xjfs_south = yes AND = { xjfs_seven = yes xjgd_owner = yes } }
+ }
+ activity_group_type = grand
+ is_single_location = yes
+ sort_order = 216
+ can_always_plan = no
+ can_start_showing_failures_only = {
+  is_available = yes is_at_war = no is_imprisoned = no is_physically_able = yes piety >= 40
+  custom_tooltip = { text = activity_xjmp_vow_threshold xjmp_vow_body = yes }
+  NOR = { has_character_flag = xjmp_awaiting is_activity_type_on_cooldown = activity_xjmp_vow }
+ }
+ is_valid = { scope:host = { xjmp_vow_body = yes is_physically_able = yes } }
+ on_start = { scope:host = { xjmp_start_vow = yes } }
+ on_invalidated = {
+  scope:host ?= { xjmp_abort = yes }
+  invalidation_imprisoned_effect = yes
+  invalidation_incapable_effect = yes
+  invalidation_host_isolated_effect = yes
+  invalidation_unlanded_effect = yes
+ }
+ on_host_death = { scope:host ?= { xjmp_reset = yes } invalidation_host_death_effect = yes }
+ province_filter = domain
+ ai_province_filter = domain
+ is_location_valid = {
+  has_holding = yes
+  OR = { this = scope:host.capital_province county.holder ?= scope:host }
+ }
+ province_score = { value = 25 if = { limit = { this = scope:host.capital_province } add = 100 } }
+ province_description = { desc = activity_xjmp_vow_province_desc }
+ cooldown = { years = 12 }
+ cost = { piety = { add = { value = 40 desc = activity_xjmp_vow_cost } } }
+ ui_predicted_cost = { piety = { value = 40 } }
+ max_guest_arrival_delay_time = { days = 42 }
+ max_guests = 4
+ allow_zero_guest_invites = yes open_invite = no
+ guest_invite_rules = { rules = { 1 = activity_invite_rule_friends 1 = activity_invite_rule_close_family } }
+ can_be_activity_guest = { is_adult = yes is_healthy = yes xj_is_monk = yes xjgs_proven = no faith = scope:host.faith in_diplomatic_range = scope:host }
+ host_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_intents = { default = reduce_stress_intent intents = { reduce_stress_intent } }
+ guest_join_chance = { base = 45 }
+ ai_check_interval = 8
+ ai_will_do = { value = 0 if = { limit = { xjmp_vow_open = yes piety >= 80 } add = 90 } }
+ ai_will_select_province = { value = 0 if = { limit = { this = scope:host.capital_province } add = 200 } }
+ phases = {
+  phase_xjmp_collate = {
+   is_predefined = yes
+   order = 1
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 91 } }
+     xjmp_do_collate = yes
+    }
+    else_if = { limit = { xj_is_monk = yes faith = scope:host.faith xjgs_proven = no NOT = { has_trait_with_flag = xjmt_stage_1 } }
+     scope:host = { add_character_flag = { flag = xjmp_witness years = 4 } }
+    }
+   }
+  }
+  phase_xjmp_preach = {
+   is_predefined = yes
+   order = 2
+   on_enter_phase = { if = { limit = { this = scope:host } scope:activity = { progress_activity_phase_after = { days = 1 } } } }
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 108 } }
+     xjmp_do_preach = yes
+    }
+   }
+  }
+  phase_xjmp_manifest = {
+   is_predefined = yes
+   order = 3
+   on_enter_phase = { if = { limit = { this = scope:host } scope:activity = { progress_activity_phase_after = { days = 1 } } } }
+   on_phase_active = {
+    if = { limit = { this = scope:host }
+     scope:activity = { progress_activity_phase_after = { days = 30 } }
+     xjmp_do_manifest = yes
+    }
+   }
+  }
+ }
+ on_complete = { if = { limit = { this = scope:host } xjmp_leave = yes } }
+ header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_xjmp_vow.dds"
+ background = { texture = "gfx/interface/illustrations/event_scenes/xj_vigil.dds" environment = "environment_tgp_chinese_corridor_night" ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_chinese_corridor_night" }
+ window_characters = { host = { camera = camera_body effect = { scope:host = { add_to_list = characters } } scripted_animation = { animation = thinking } } }
+}
