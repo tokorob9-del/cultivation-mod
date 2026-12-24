@@ -1,0 +1,18 @@
+﻿xjmt_house = {
+ xj_is_monk = yes is_alive = yes this != scope:xjmt_reader
+ OR = {
+  var:xjmt_teacher ?= scope:xjmt_reader var:xj_master ?= scope:xjmt_reader var:xjfs_lord ?= scope:xjmt_reader
+  scope:xjmt_reader.var:xjgs_student ?= this scope:xjmt_reader.var:xjq_successor ?= this
+  AND = { faith = scope:xjmt_reader.faith OR = { employer ?= scope:xjmt_reader liege ?= scope:xjmt_reader } }
+ }
+}
+xjmt_filter = {
+ is_alive = yes xj_is_monk = yes
+ trigger_if = { limit = { scope:xjmt_reader.var:xjmt_group ?= 1 } xjgs_path = yes }
+ trigger_if = { limit = { scope:xjmt_reader.var:xjmt_group ?= 2 } xjfs_current = yes }
+ trigger_if = { limit = { scope:xjmt_reader.var:xjmt_facet ?= 1 } has_trait_with_flag = xjmt_stage_1 }
+ trigger_if = { limit = { scope:xjmt_reader.var:xjmt_facet ?= 2 } has_trait_with_flag = xjmt_stage_2 }
+ trigger_if = { limit = { scope:xjmt_reader.var:xjmt_facet ?= 3 } has_trait_with_flag = xjmt_stage_3 }
+ trigger_if = { limit = { scope:xjmt_reader.var:xjmt_facet ?= 4 } has_trait_with_flag = xjmt_stage_4 xjgs_proven = no }
+ trigger_if = { limit = { scope:xjmt_reader.var:xjmt_facet ?= 5 } has_trait_with_flag = xjmt_form }
+}

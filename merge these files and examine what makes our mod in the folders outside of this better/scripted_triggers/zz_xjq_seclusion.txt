@@ -1,0 +1,78 @@
+﻿# 【推演补写】只挡金丹、道胎本人。影身仍按原规矩。保留 1.21.2 原条件。
+ai_activity_coronation_check = {
+	xj_upper_body = no
+	#Every other activity must be blocked until an uncrowned AI crowns themselves
+	trigger_if = {
+		limit = {
+			is_ai = yes
+		}
+		NOT = {
+			has_realm_law = uncrowned
+		}
+	}
+}
+
+# 【推演补写】只挡金丹、道胎本人。影身仍按原规矩。保留 1.21.2 原条件。
+activity_is_valid_tournament_contestant = {
+	xj_upper_body = no
+	involved_activity ?= { has_activity_type = activity_tournament }
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	# Exclude clergy who don't fight
+	clergy_can_fight_check_trigger = yes
+	# Has not opted out
+	NOR = {
+		has_character_flag = tournament_not_competing
+		is_in_guest_subset = { name = spectator }
+	}
+	trigger_if = {
+		limit = {
+			involved_activity = {
+				NOR = {
+					has_current_phase = tournament_phase_horse_race
+					has_current_phase = tournament_phase_board_game
+					has_current_phase = tournament_phase_recital
+				}
+			}
+		}
+		# Only martial sex competes
+		can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = involved_activity.activity_host }
+		NOR = {
+			has_trait = wounded_2
+			has_trait = wounded_3
+		}
+	}
+	# Mulan is clever enough not to reveal themselves
+	trigger_if = {
+		limit = {
+			involved_activity = { has_current_phase = tournament_phase_wrestling }
+		}
+		NOT = { has_character_modifier = ignores_gender_army_rules }
+	}
+	NOT = {
+		has_trait = incapable
+	}
+	trigger_if = {
+		limit = {
+			NOT = {
+				involved_activity = { has_current_phase = tournament_phase_horse_race }
+			}
+		}
+		NOR = {
+			has_trait = blind
+			has_trait = infirm
+		}
+	}
+	trigger_if = { # Blind and maimed people don't do archery
+	    limit = {
+	        NOT = {
+	            involved_activity = { has_current_phase = tournament_phase_archery }
+	        }
+	    }
+	    NOR = {
+	        has_trait = blind
+	        has_trait = maimed
+	    }
+	} 
+}

@@ -1,0 +1,71 @@
+﻿xj_qing_connected = {
+ character:xj_1201 ?= { is_alive = yes has_title = title:e_xj_guo_water xj_open_sky = yes } character:xj_1205 ?= { is_alive = yes is_imprisoned = no has_trait = xj_suishadow has_title = title:c_xj_bilu any_liege_or_above = { has_title = title:k_xj_chi } }
+}
+
+xj_qing_receives = {
+ has_title = title:k_xj_chi is_imprisoned = no xj_qing_connected = yes NOT = { has_global_variable = xj_qing_letter } character:xj_1201 = { xj_can_transmit = yes }
+}
+
+xj_sui_time = {
+ current_date >= 935.1.1 xj_qing_connected = yes NOT = { has_global_variable = xj_sui_arrived }
+}
+
+xj_xu_road = {
+ capital_county ?= { OR = { this = title:c_xj_lijing this = title:c_xj_jingyang this = title:c_xj_lidao this = title:c_xj_lichuan this = title:c_xj_jia this = title:c_xj_ren this = title:c_xj_xuetang this = title:c_xj_huaqian this = title:c_xj_dongli this = title:c_xj_wantian this = title:c_xj_dalishan this = title:c_xj_qingsui this = title:c_xj_qingpeak this = title:c_xj_yuehu this = title:c_xj_meichi this = title:c_xj_lixia this = title:c_xj_taoyun this = title:c_xj_fang this = title:c_xj_huazhong this = title:c_xj_guli this = title:c_xja_xicha this = title:c_xj_fenyang this = title:c_xj_xiping this = title:c_xj_long this = title:c_xj_wang this = title:c_xj_luoxia this = title:c_xj_gugu this = title:c_xj_raoshan this = title:c_xj_ping this = title:c_xj_lianhua this = title:c_xj_baima this = title:c_xj_bishui this = title:c_xj_chenjiang this = title:c_xj_yan this = title:c_xj_shen this = title:c_xj_beiyan this = title:c_xj_yuebei this = title:c_xj_xiaoling this = title:c_xj_tingtao this = title:c_xj_ya this = title:c_xj_jingdao this = title:c_xj_bulling this = title:c_xj_liulihai this = title:c_xj_sha this = title:c_xj_jinfeng this = title:c_xj_guyan this = title:c_xj_mo this = title:c_xj_shanji this = title:c_xj_yuexi this = title:c_xj_maiji this = title:c_xj_huai this = title:c_xj_shangqing this = title:c_xj_hanbei this = title:c_xj_newaa this = title:c_xj_newab this = title:c_xj_newac this = title:c_xj_newad this = title:c_xj_newae this = title:c_xj_newaf this = title:c_xj_newag this = title:c_xj_newah this = title:c_xj_newai this = title:c_xj_newaj this = title:c_xj_newar this = title:c_xj_newas this = title:c_xj_newat this = title:c_xj_newau this = title:c_xj_newav this = title:c_xj_newaw this = title:c_xj_neway this = title:c_xj_newaz this = title:c_xj_newbd this = title:c_xj_newbe this = title:c_xj_newbj this = title:c_xj_newbr this = title:c_xj_newbs this = title:c_xj_newbt this = title:c_xj_newby this = title:c_xj_newch this = title:c_xj_tianxia this = title:c_xj_qingcen this = title:c_xj_tangdao this = title:c_xj_zim this = title:c_xj_luo this = title:c_xj_feitang this = title:c_xj_baiku this = title:c_xj_jiang this = title:c_xj_chengyun this = title:c_xj_baijiang this = title:c_xj_xiaoshi this = title:c_xj_funan this = title:c_xj_daohe this = title:c_xj_duxian this = title:c_xj_longting this = title:c_xj_pinglu this = title:c_xj_jiangdong this = title:c_xj_baiyuan this = title:c_xj_kou this = title:c_xj_newax this = title:c_xj_newba this = title:c_xj_newbb this = title:c_xj_newbc this = title:c_xj_newbf this = title:c_xj_newbw this = title:c_xj_newbx } }
+}
+
+xj_may_cave_fu = {
+ has_title = title:c_xj_funan has_global_variable = xj_mifan_oath NOT = { has_global_variable = xj_cave_fu } title:d_xj_fudong = { holder ?= { OR = { has_title = title:c_xj_funan AND = { exists = title:c_xj_funan.holder is_liege_or_above_of = title:c_xj_funan.holder } } } }
+}
+
+xj_backing_fu = {
+ title:k_xj_jin = { holder ?= { is_alive = yes } }
+}
+
+xj_may_cave_mi = {
+ has_title = title:c_xj_baijiang has_global_variable = xj_mifan_oath NOT = { has_global_variable = xj_cave_mi } title:d_xj_fudong = { holder ?= { OR = { has_title = title:c_xj_baijiang AND = { exists = title:c_xj_baijiang.holder is_liege_or_above_of = title:c_xj_baijiang.holder } } } }
+}
+
+xj_backing_mi = {
+ title:d_xj_du = { holder ?= { is_alive = yes } } has_global_variable = xj_school_du
+}
+
+xj_may_cave_fan = {
+ has_title = title:c_xj_newbc has_global_variable = xj_mifan_oath NOT = { has_global_variable = xj_cave_fan } title:d_xj_fudong = { holder ?= { OR = { has_title = title:c_xj_newbc AND = { exists = title:c_xj_newbc.holder is_liege_or_above_of = title:c_xj_newbc.holder } } } }
+}
+
+xj_backing_fan = {
+ title:d_xj_cheng = { holder ?= { is_alive = yes } } has_global_variable = xj_school_cheng
+}
+
+xj_can_unite_caves = {
+ OR = { has_title = title:c_xj_funan AND = { exists = title:c_xj_funan.holder is_liege_or_above_of = title:c_xj_funan.holder } } OR = { has_title = title:c_xj_baijiang AND = { exists = title:c_xj_baijiang.holder is_liege_or_above_of = title:c_xj_baijiang.holder } }
+}
+
+xj_huai_terms_cheng = {
+ is_ai = no is_independent_ruler = yes primary_title = title:d_xj_cheng is_at_war = no is_imprisoned = no is_tributary = no highest_held_title_tier < tier_kingdom has_global_variable = xj_huai_offer_land title:k_xj_zhao = { holder ?= { is_independent_ruler = yes is_at_war = no is_imprisoned = no } }
+}
+
+xj_huai_answer_cheng = {
+ has_title = title:d_xj_cheng has_global_variable = xj_huai_invite has_global_variable = xj_school_cheng NOT = { has_global_variable = xj_huai_signed_cheng } title:k_xj_zhao = { holder ?= { is_independent_ruler = yes is_alive = yes } } NOT = { has_title = title:k_xj_zhao }
+}
+
+xj_huai_terms_du = {
+ is_ai = no is_independent_ruler = yes primary_title = title:d_xj_du is_at_war = no is_imprisoned = no is_tributary = no highest_held_title_tier < tier_kingdom has_global_variable = xj_huai_offer_land title:k_xj_zhao = { holder ?= { is_independent_ruler = yes is_at_war = no is_imprisoned = no } }
+}
+
+xj_huai_answer_du = {
+ has_title = title:d_xj_du has_global_variable = xj_huai_invite has_global_variable = xj_school_du NOT = { has_global_variable = xj_huai_signed_du } title:k_xj_zhao = { holder ?= { is_independent_ruler = yes is_alive = yes } } NOT = { has_title = title:k_xj_zhao }
+}
+
+xj_huai_terms_hai = {
+ is_ai = no is_independent_ruler = yes primary_title = title:c_xj_bulling is_at_war = no is_imprisoned = no is_tributary = no highest_held_title_tier < tier_kingdom has_global_variable = xj_huai_offer_land title:k_xj_zhao = { holder ?= { is_independent_ruler = yes is_at_war = no is_imprisoned = no } }
+}
+
+xj_huai_answer_hai = {
+ has_title = title:c_xj_bulling has_global_variable = xj_huai_invite has_global_variable = xj_school_hai NOT = { has_global_variable = xj_huai_signed_hai } title:k_xj_zhao = { holder ?= { is_independent_ruler = yes is_alive = yes } } NOT = { has_title = title:k_xj_zhao }
+}
+
+xj_sanxi_lord = {
+ OR = { has_title = title:c_xj_baijiang AND = { exists = title:c_xj_baijiang.holder is_liege_or_above_of = title:c_xj_baijiang.holder } } OR = { has_title = title:c_xj_duxian AND = { exists = title:c_xj_duxian.holder is_liege_or_above_of = title:c_xj_duxian.holder } } OR = { has_title = title:c_xj_bulling AND = { exists = title:c_xj_bulling.holder is_liege_or_above_of = title:c_xj_bulling.holder } }
+}

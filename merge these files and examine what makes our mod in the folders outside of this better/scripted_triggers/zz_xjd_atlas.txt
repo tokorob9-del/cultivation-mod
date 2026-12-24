@@ -1,0 +1,183 @@
+﻿# 00_gdp_guelph_ghibelline_triggers
+gg_hre_causes_additional_tyranny_trigger = {
+	save_temporary_scope_as = gg_tyranny_hre
+	situation:guelph_ghibelline ?= { 
+		NOT = { situation_current_phase = ghibelline_advantage }
+	}
+	has_variable = ghibelline_leader
+	always = no
+	$TARGET$ = {
+		is_ghibelline_trigger = no
+		OR = {
+			is_vassal_of = scope:gg_tyranny_hre
+			liege ?= { is_vassal_of = scope:gg_tyranny_hre }
+		}
+		primary_title = {
+			title_province = { geographical_region = gdp_guelph_ghibelline_northern_italy_region }
+		}
+	}
+}
+
+# 00_religious_triggers
+refusing_conversion_is_crime_trigger = {
+	
+		
+		rite = {
+			trigger_if = { # Only apply imprisonment reason if actor's rite is not the state rite
+				limit = {
+					$CHARACTER$ = {
+						top_liege = { government_allows = state_faith }
+						rite = $CHARACTER$.top_liege.primary_title.state_rite
+					}
+				}
+				always = no
+			}
+			OR = {
+				rite_religion_tag = christianity_religion
+				rite_religion_tag = islam_religion
+				rite_religion_tag = judaism_religion
+				rite_religion_tag = zoroastrianism_religion
+			}
+			NOT = {
+				rite_hostility_level = {
+					target = $CHARACTER$.rite
+					value <= faith_astray_level
+				}
+			}
+		}
+	
+}
+
+# 00_scheme_triggers
+has_access_to_claim_throne_scheme_trigger = {
+	OR = {
+		has_perk = meritocracy_perk
+		AND = {
+			is_diarch_of_target = $TARGET$
+			$TARGET$ = {
+				NOT = { has_diarchy_parameter = can_be_instantly_dismissed }
+			}
+		}
+		AND = {
+			is_powerful_vassal_of = $TARGET$
+			any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = unlocks_claim_throne_for_powerful_vassals
+				is_secondary_character_involvement_involved_trigger = {
+					CHAR = $TARGET$
+				}
+			}
+		}
+		AND = {
+			any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = unlocks_claim_throne_for_all
+				is_secondary_character_involvement_involved_trigger = {
+					CHAR = $TARGET$
+				}
+			}
+		}
+		AND = {
+			exists = title:d_sunni.holder
+			is_vassal_of = title:d_sunni.holder
+			any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = unlocks_claim_throne_for_caliph_vassals
+			}
+		}
+		has_character_flag = confederation_claim_throne
+	}
+	trigger_if = {
+		limit = {
+			government_has_flag = government_is_celestial
+		}
+		NOT = {
+			always = no
+		}
+	}
+	NOT = { government_has_flag = government_is_republic }
+}
+
+# 07_ep3_triggers
+ep3_admin_faction_trigger = {
+	trigger_if = { # Enabled for all admin realms with EP3
+		limit = { has_ep3_dlc_trigger = yes }
+		$FACTION_TARGET$ = { government_has_mechanic = administrative }
+	}
+	trigger_else = { # Enabled for Byzantium without EP3
+		$FACTION_TARGET$ = { always = no }
+	}
+}
+
+# 10_tgp_japan_triggers
+tgp_blocked_action_against_tenno_trigger = {
+	custom_description = {
+		text = tgp_blocked_ruler_against_ceremonial_action_trigger
+		NAND = {
+			$TARGET$ = { always = no }
+			$TARGET$.top_liege = $ACTOR$.top_liege
+		}
+	}
+}
+
+# 10_tgp_triggers
+tgp_celestial_military_governor_can_join_war_trigger = {
+	save_temporary_scope_as = joining_governor
+	OR = {
+		vassal_contract_has_flag = celestial_military_appointment
+		vassal_contract_has_flag = meritocratic_military_appointment
+		
+	}
+	NOR = {
+		scope:joining_governor = $TARGET_GOVERNOR$
+		scope:joining_governor = $MINISTER_OF_WAR$
+		any_war_ally = { this = $TARGET_GOVERNOR$ }
+		is_at_war_with = $TARGET_GOVERNOR$
+		is_at_war_with = $MINISTER_OF_WAR$
+		$TARGET_GOVERNOR$ = {
+			any_war_enemy = {
+				OR = {
+					is_vassal_of = scope:joining_governor
+					is_liege_or_above_of = scope:joining_governor
+					is_allied_to = scope:joining_governor
+					is_tributary_of = scope:joining_governor
+					is_at_war_with = scope:joining_governor
+				}
+			}
+		}
+	}
+}
+
+# tgp_silk_road_triggers
+silk_road_innovation_trigger = {
+	# DLCs which enable The Silk Road situation
+	OR = {
+		has_tgp_dlc_trigger = yes
+		has_gdp_dlc_trigger = yes
+	}
+	OR = {
+		# Chinese
+		has_cultural_pillar = heritage_chinese
+		# Discovered via Silk Road
+		any_in_list = {
+			variable = silk_road_unlocked_innovations
+			this = culture_innovation:innovation_$INNOVATION$
+		}
+		AND = {
+			culture:han ?= { has_innovation = innovation_$INNOVATION$ }
+			# Sinophilic tradition with AUH
+			trigger_if = {
+				limit = { has_tgp_dlc_trigger = yes }
+				has_cultural_parameter = may_adopt_silk_road_innovations
+			}
+			# Heritage fallback without AUH
+			trigger_else = {
+				OR = {
+					has_cultural_pillar = heritage_buyeo
+					has_cultural_pillar = heritage_korean
+					has_cultural_pillar = heritage_viet
+				}
+			}
+		}
+	}
+}

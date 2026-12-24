@@ -1,0 +1,33 @@
+﻿xjo_host_2 = { OR = { AND = { is_alive = yes xj_practices = yes NOT = { has_trait = xj_wu_body } xj_rank >= 2 } house ?= { any_house_member = { is_alive = yes xj_practices = yes NOT = { has_trait = xj_wu_body } xj_rank >= 2 } } } }
+xjo_host_3 = { OR = { AND = { is_alive = yes xj_practices = yes NOT = { has_trait = xj_wu_body } xj_rank >= 3 } house ?= { any_house_member = { is_alive = yes xj_practices = yes NOT = { has_trait = xj_wu_body } xj_rank >= 3 } } } }
+xjo_host_4 = { OR = { AND = { is_alive = yes xj_practices = yes NOT = { has_trait = xj_wu_body } xj_rank >= 4 } house ?= { any_house_member = { is_alive = yes xj_practices = yes NOT = { has_trait = xj_wu_body } xj_rank >= 4 } } } }
+xjo_guest_arrived = {
+ is_courtier_of = scope:liege
+ NOT = { house ?= scope:liege.house }
+ NOT = { has_trait = xj_wu_body }
+ OR = {
+  AND = { xj_practices = yes xj_is_monk = no xj_rank >= 2 xj_rank < 5 }
+  has_trait_with_flag = xjmt_stage_1
+  has_trait_with_flag = xjmt_stage_2
+ }
+ trigger_if = {
+  limit = { scope:liege = { has_government = xj_clans_government } }
+  trigger_if = { limit = { xj_rank >= 4 } scope:liege = { xjo_host_4 = yes } }
+  trigger_else_if = { limit = { OR = { xj_rank >= 3 has_trait_with_flag = xjmt_stage_2 } } scope:liege = { xjo_host_3 = yes } }
+  trigger_else = { scope:liege = { xjo_host_2 = yes } }
+ }
+}
+xjo_opens_peak = { is_landed = yes has_government = xj_clans_government highest_held_title_tier >= tier_duchy sub_realm_size >= 3 exists = house }
+xjo_funds_peak = { xjo_host_3 = yes }
+xjo_opens_guest = { is_landed = yes OR = { has_government = xj_gate_government has_government = xj_sea_government AND = { has_government = xj_clans_government exists = house } } }
+xjo_funds_guest = { highest_held_title_tier >= tier_duchy trigger_if = { limit = { has_government = xj_clans_government } xjo_host_2 = yes } }
+xjo_opens_robes = { is_landed = yes has_government = xj_abbey_government }
+xjo_funds_robes = { highest_held_title_tier >= tier_duchy }
+xjo_opens_boat = { is_landed = yes has_government = xj_three_government has_title = title:k_xj_chi }
+xjo_funds_boat = { highest_held_title_tier >= tier_kingdom }
+xjo_may_mu = { xj_practices = yes xj_is_monk = no NOT = { has_trait = xj_wu_body } xj_rank = 1 }
+xjo_may_qian = { xj_practices = yes xj_is_monk = no NOT = { has_trait = xj_wu_body } xj_rank = 2 }
+xjo_may_zheng = { xj_practices = yes xj_is_monk = no NOT = { has_trait = xj_wu_body } house ?= scope:liege.house is_close_or_extended_family_of = scope:liege xj_rank >= 1 xj_rank < 4 }
+xjo_may_guest = { xjo_guest_arrived = yes }
+xjo_may_robes = { xj_is_monk = yes faith = scope:liege.faith NOT = { has_trait_with_flag = xjmt_stage_1 } }
+xjo_may_boat = { xj_practices = yes xj_is_monk = no NOT = { has_trait = xj_wu_body } xj_rank >= 2 xj_rank < 5 }

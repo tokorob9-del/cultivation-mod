@@ -1,0 +1,75 @@
+﻿
+xjd_threshold = {
+ OR = { has_trait = xj_r15 has_trait = xj_r18 has_trait = xj_r19 }
+}
+
+
+xjd_rank_ok = {
+ xjd_threshold = yes prev.xj_rank >= xj_rank trigger_if = { limit = { has_trait = xj_r15 } prev.xj_rank >= 3 } trigger_else = { prev.xj_rank >= 4 }
+}
+
+
+xjd_eligible = {
+ is_ai = no is_alive = yes is_adult = yes xj_practices = yes xj_is_monk = no xj_rank > 0 xj_rank < 6
+}
+
+
+xjd_busy = {
+ OR = { is_imprisoned = yes has_character_modifier = xj_burn has_character_flag = xj_collapsing has_character_flag = xj_gathering has_character_flag = xj_sealing has_trait = xj_suishadow AND = { exists = var:xj_foe has_variable = xj_drawn } xj_ntx_stay = yes xj_xx_keep = yes }
+}
+
+
+xjd_active = {
+ xjd_eligible = yes OR = { var:xjd_mode ?= 1 var:xjd_mode ?= 2 } xjd_busy = no
+}
+
+
+xjd_can_refine = {
+ xj_homeready = yes xj_holds_power = yes var:xjd_mode ?= 2 OR = { AND = { has_trait = xj_r19 var:xj_other = 0 } has_trait = xj_r20 }
+}
+
+
+xjd_shifu = {
+ is_ai = no is_alive = yes xj_is_monk = yes age >= 12 xjgs_proven = no OR = { xjgs_path = yes xjfs_current = yes } NOT = { has_trait_with_flag = xjmt_stage_4 }
+}
+
+
+xjd_retreat = {
+ xjd_shifu = yes xjgs_safe = yes xjgs_is_free = yes xjd_busy = no OR = { var:xjd_prayer ?= 1 var:xjd_prayer ?= 2 } NOT = { has_character_flag = xjd_lock }
+}
+
+
+xjd_seat = {
+ xjfs_rise = yes trigger_if = { limit = { xjfs_sworn = yes xjfs_patron = no } var:xj_mercy >= 150 var:xj_lamp >= 3 }
+}
+
+
+xjd_salute = {
+ xjfs_call = yes NOT = { has_character_flag = xjfs_to_form } xjfs_has_candidate = yes var:xj_mercy >= 12
+}
+
+
+xjd_relic = {
+ xjfs_call = yes xjfs_seven = yes xjfs_has_elder = no NOT = { has_character_flag = xjfs_to_form } var:xj_mercy >= 20 var:xj_lamp >= 2
+}
+
+
+xjd_monastic = {
+ xj_is_monk = yes is_alive = yes
+}
+
+
+xjd_hand1 = {
+ xjd_monastic = yes xj_field_rank >= 1
+}
+
+
+xjd_hand2 = {
+ xjd_monastic = yes xj_field_rank >= 3
+}
+
+
+xjd_hand3 = {
+ xjd_monastic = yes xj_field_rank >= 4
+}
+

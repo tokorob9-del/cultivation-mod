@@ -1,0 +1,24 @@
+﻿xjj_available = { is_alive = yes is_married = no is_betrothed = no is_concubine = no is_imprisoned = no }
+xjj_parent = {
+ is_alive = yes is_adult = yes can_have_children = yes
+ is_imprisoned = no
+ NOR = { has_character_flag = xj_cradle has_character_flag = xj_heir_done }
+}
+xjj_infant_room = {
+ is_pregnant = no
+ NOT = { any_child = { age < 1 } }
+}
+xjj_pair_son = {
+ has_game_rule = xjj_annals
+ this = character:xj_2
+ xjj_parent = yes
+ exists = house dynasty = dynasty:xj_house_1
+ is_spouse_of = character:xjj_rou
+ character:xjj_rou ?= { xjj_parent = yes }
+ NOT = { has_global_variable = xjj_born_son }
+ OR = { is_landed = yes court_owner ?= { is_alive = yes is_landed = yes } }
+}
+xjj_ready_son = {
+ xjj_pair_son = yes
+ character:xjj_rou ?= { xjj_infant_room = yes }
+}

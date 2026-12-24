@@ -1,0 +1,36 @@
+﻿# 今释转生。择人时可至十二岁，已寄者未满十六岁且未入道时仍可承接。
+xjbt_current = {
+ xjfs_current = yes xjgs_proven = no
+ OR = { has_trait_with_flag = xjmt_stage_4 has_perk = xj_bowl_perk }
+}
+xjbt_can_choose = {
+ xjbt_current = yes is_alive = yes has_perk = xj_bowl_perk var:xj_mercy >= 12
+}
+xjbt_untrained = {
+ is_alive = yes age < 16 xj_beginner = yes xjgs_protected = no NOT = { has_trait_with_flag = xj_cultivated_body }
+}
+xjbt_chosen = {
+ exists = var:xj_vessel
+ var:xj_vessel ?= { xjbt_untrained = yes }
+}
+xjbt_free_child = {
+ xjbt_untrained = yes age <= 12
+ trigger_if = { limit = { exists = var:xjbt_owner }
+  NOT = { var:xjbt_owner = { is_alive = yes xjbt_current = yes var:xj_vessel ?= prev } }
+ }
+}
+xjbt_in_house = {
+ exists = var:xjbt_guest
+ var:xjbt_guest ?= { xjbt_free_child = yes is_courtier_of = prev }
+}
+xjbt_temple = {
+ custom_tooltip = { text = xjbt_now_tt is_alive = yes is_ruler = yes is_landed = yes xjfs_current = yes xjgs_proven = no }
+}
+xjbt_can_find = {
+ xjbt_temple = yes is_imprisoned = no is_incapable = no exists = capital_province
+ custom_tooltip = { text = xjbt_one_guest xjbt_in_house = no }
+ custom_tooltip = { text = xjbt_cooldown NOT = { has_character_flag = xjbt_visited } }
+}
+xjbt_bind_guest = {
+ custom_tooltip = { text = xjbt_cost xjbt_can_choose = yes xjbt_in_house = yes }
+}

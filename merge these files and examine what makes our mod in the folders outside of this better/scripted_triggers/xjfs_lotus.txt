@@ -1,0 +1,121 @@
+﻿# 283、399、739、1079、1080。七相有座次，倥海是小释土。只在实际证为法相后享有无地可玩性。
+xjfs_current = { xj_is_monk = yes xjgs_path = no xjmt_north = yes }
+xjfs_south = { xjfs_current = yes faith = faith:xj_line_konghai }
+xjfs_seven = {
+ xjfs_current = yes
+ OR = {
+  faith = faith:xj_line_lotus faith = faith:xj_line_precept faith = faith:xj_line_wrath faith = faith:xj_line_desire
+  faith = faith:xj_line_void faith = faith:xj_line_mercy faith = faith:xj_line_mu
+ }
+}
+xjfs_leads = { xjfs_current = yes has_trait_with_flag = xjmt_stage_4 is_alive = yes NOT = { has_character_flag = xjmp_independent } }
+xjfs_open = { NOT = { faith = { has_variable = xjfs_silent } } }
+xjfs_junior = { xjfs_current = yes OR = { has_trait_with_flag = xjmt_stage_2 has_trait = xj_b3 } }
+xjfs_ruler = { xjfs_current = yes is_alive = yes xjgs_proven = no }
+xjfs_speaker = { xjfs_leads = yes xjfs_open = yes is_imprisoned = no is_incapable = no }
+xjfs_patron = {
+ var:xjfs_lord ?= {
+  xjfs_speaker = yes this != prev faith = prev.faith
+  NOT = { is_at_war_with = prev } opinion = { target = prev value >= 0 }
+ }
+}
+xjfs_has_elder = {
+ custom_tooltip = { text = xjfs_has_elder_tt 
+ any_in_global_list = { variable = xjfs_masters xjfs_leads = yes faith = prev.faith this != prev }
+ }
+}
+
+xjfs_has_candidate = {
+ custom_tooltip = { text = xjfs_has_candidate_tt 
+ any_in_global_list = {
+  variable = xjfs_masters xjfs_speaker = yes faith = prev.faith this != prev
+  NOT = { is_at_war_with = prev } opinion = { target = prev value >= 0 }
+ }
+ }
+}
+
+xjfs_sworn = {
+ xjfs_junior = yes xjfs_open = yes
+ OR = {
+  xjfs_patron = yes
+  AND = { xjfs_has_elder = no has_character_flag = xjfs_to_form xjfs_seven = yes }
+ }
+}
+xjfs_active = {
+ xjfs_current = yes xjfs_open = yes xjgs_proven = no
+ var:xj_karma < 6
+ OR = {
+  xjfs_sworn = yes
+  AND = { xjfs_seven = yes has_trait_with_flag = xjmt_stage_4 has_character_flag = xjfs_image }
+ }
+}
+# 【推演补写】容量按本脉在世摩诃计。每脉二席，倥海一席，交一处旧金地可扩一席。离席即空，不扣永久计数。
+xjfs_room = {
+ custom_tooltip = { text = xjfs_room_tt 
+ OR = {
+  AND = {
+   xjfs_south = yes
+   NOT = { faith = { has_variable = xjfs_expanded } }
+   NOT = { any_in_global_list = { variable = xjfs_masters xjfs_leads = yes xjgs_proven = no faith = prev.faith } }
+  }
+  AND = {
+   OR = { AND = { xjfs_south = yes faith = { has_variable = xjfs_expanded } } AND = { xjfs_south = no NOT = { faith = { has_variable = xjfs_expanded } } } }
+   NOT = { any_in_global_list = { variable = xjfs_masters count >= 2 xjfs_leads = yes xjgs_proven = no faith = prev.faith } }
+  }
+  AND = {
+   xjfs_south = no faith = { has_variable = xjfs_expanded }
+   NOT = { any_in_global_list = { variable = xjfs_masters count >= 3 xjfs_leads = yes xjgs_proven = no faith = prev.faith } }
+  }
+ }
+ }
+}
+
+xjfs_southern_help = {
+ xjfs_south = yes
+ OR = { xjfs_patron = yes has_title = title:c_xj_konghai AND = { xjfs_has_elder = no var:xj_lamp >= 3 } }
+}
+xjfs_low = {
+ xjfs_junior = yes has_trait_with_flag = xjmt_stage_2 xjgs_safe = yes age >= 16
+ xjfs_open = yes var:xj_mercy >= 54 var:xj_karma < 6
+ OR = { xjfs_sworn = yes xjfs_southern_help = yes }
+}
+xjfs_next = {
+ xjfs_junior = yes has_trait = xj_b3 xjgs_safe = yes xjfs_open = yes
+ var:xj_mercy >= 24 var:xj_lamp >= 1 var:xj_karma < 6
+ NOT = { has_character_flag = xjfs_wait } var:xjfs_rank < 3
+ OR = { xjfs_sworn = yes xjfs_southern_help = yes }
+}
+xjfs_rise = {
+ xjfs_junior = yes has_trait = xj_b3 is_adult = yes xjgs_safe = yes xjfs_open = yes xjfs_room = yes
+ var:xj_mercy >= 90 var:xj_karma < 3 var:xjfs_rank >= 3
+ NOT = { has_character_flag = xjfs_wait }
+ OR = { xjfs_patron = yes xjfs_southern_help = yes
+  AND = { xjfs_sworn = yes xjfs_has_elder = no var:xj_lamp >= 3 var:xj_mercy >= 150 }
+ }
+}
+xjfs_great = {
+ xjfs_junior = yes has_trait_with_flag = xjmt_stage_2 xjfs_seven = yes xjfs_patron = yes xjfs_room = yes
+ xjgs_safe = yes is_adult = yes var:xj_mercy >= 156 var:xj_karma < 3 var:xj_lamp >= 5
+ OR = { has_character_flag = xjq_old_memory var:xj_turn >= 2 AND = { learning >= 16 piety >= 400 } }
+ NOT = { has_character_flag = xjfs_wait }
+}
+xjfs_call = { xjgs_safe = yes xjfs_current = yes xjfs_junior = yes xjfs_open = yes xjfs_patron = no NOT = { has_character_flag = xjfs_changed } }
+xjfs_image_ok = { xjfs_speaker = yes xjfs_seven = yes xjgs_proven = no xjgs_safe = yes var:xj_mercy >= 18 var:xj_karma < 5 NOT = { has_character_flag = xjfs_image } }
+xjmp_heir_ready = {
+ OR = { xjfs_seven = yes AND = { xjfs_south = yes OR = { has_title = title:c_xj_konghai xjgd_owner = yes } } }
+ xjfs_leads = yes xjfs_open = yes xjgs_proven = no is_ruler = yes
+ var:xj_turn >= 9 var:xj_lamp >= 6 var:xj_karma < 3 var:xj_mercy >= 150 has_character_flag = xj_land
+ NOT = { has_character_modifier = xjgs_veil }
+ NOT = { faith.var:xjfs_occupant ?= { is_alive = yes has_trait = xjfs_form } }
+}
+xjfs_can_succeed = { xjgs_safe = yes xjmp_heir_ready = yes }
+xjfs_kneel_ok = {
+ scope:actor != scope:recipient scope:actor = { xjfs_call = yes var:xj_mercy >= 12 }
+ scope:recipient = { xjfs_speaker = yes faith = scope:actor.faith NOT = { is_at_war_with = scope:actor }
+ opinion = { target = scope:actor value >= 0 } }
+}
+xjfs_lift_ok = {
+ scope:actor != scope:recipient scope:actor = { OR = { xjfs_speaker = yes AND = { has_character_flag = xjmp_independent xjmt_still = yes } } var:xj_mercy >= 30 }
+ scope:recipient = { xjfs_junior = yes xjgs_safe = yes faith = scope:actor.faith NOT = { is_at_war_with = scope:actor }
+ opinion = { target = scope:actor value >= 0 } }
+}

@@ -1,0 +1,85 @@
+﻿# 仅黎夏萧氏蜀中这一房。庄园、洞天和别房均不计入吴地郡署。
+xjw_blood = {
+ has_tgp_dlc_trigger = yes is_alive = yes
+ house ?= house:house_xj_xiaowu
+}
+xjw_head = {
+ xjw_blood = yes is_ruler = yes is_house_head = yes
+}
+xjw_person = {
+ xjw_head = yes is_adult = yes is_imprisoned = no is_incapable = no
+}
+xjw_purple = {
+ OR = { has_trait = xj_r19 has_trait = xj_r20 has_trait = xj_r21 }
+}
+xjw_covets_return = {
+ xjw_head = yes xjw_purple = yes
+ NOT = { has_global_variable = xjw_rebuilt }
+ NOT = { exists = title:k_xj_wu.holder }
+}
+xjw_credential = {
+ exists = global_var:xjw_token
+ any_character_artifact = { has_variable = xjw_wu_token this = global_var:xjw_token }
+}
+xjw_county = {
+ tier = tier_county is_landless_type_title = no is_noble_family_title = no
+ OR = { this = title:c_xj_hualao this = title:c_xj_huabei this = title:c_xj_huanan this = title:c_xj_yuechi this = title:c_xj_gang this = title:c_xj_shang this = title:c_xj_duchuan this = title:c_xj_guangye this = title:c_xj_hanjia this = title:c_xj_feisha this = title:c_xj_huanyan this = title:c_xj_newbh this = title:c_xj_newbi this = title:c_xj_newbk this = title:c_xj_newbl this = title:c_xj_newbm this = title:c_xj_newbn this = title:c_xj_newbo this = title:c_xj_newbp this = title:c_xj_newbq this = title:c_xj_newbu this = title:c_xj_newbv this = title:c_xj_tanshan this = title:c_xj_wuchuan this = title:c_xj_chuanling this = title:c_xj_mingya this = title:c_xj_yiling this = title:c_xj_miaozhou this = title:c_xj_qibei this = title:c_xj_duoling this = title:c_xj_shubei this = title:c_xj_shudu this = title:c_xj_shudong this = title:c_xj_tujun this = title:c_xj_shuxi }
+}
+xjw_in_shu = {
+ any_held_title = { xjw_county = yes }
+}
+xjw_territory = {
+ any_sub_realm_county = { count >= 4 xjw_county = yes }
+}
+xjw_sponsor = {
+ liege ?= { has_title = title:k_xj_changhuai is_alive = yes is_at_war = no is_independent_ruler = yes }
+}
+xjw_common = {
+ xjw_person = yes xjw_covets_return = yes xjw_credential = yes
+ xjw_in_shu = yes xjw_territory = yes
+ highest_held_title_tier < tier_kingdom
+ influence >= 150 is_at_war = no
+ NOT = { has_character_flag = xjw_interdict }
+}
+xjw_seal_open = {
+ xjw_common = yes xjw_sponsor = yes
+ OR = { has_title = title:d_xj_wufu NOT = { exists = title:d_xj_wufu.holder } }
+}
+xjw_rise_open = {
+ xjw_common = yes
+ OR = {
+  is_independent_ruler = yes
+  AND = { xjw_sponsor = yes xjp_mortal = yes liege ?= { xjp_mortal = yes } }
+ }
+}
+xjw_valid_start = {
+ scope:attacker = {
+  has_character_flag = xjw_banner
+  xjw_rise_open = yes
+  liege ?= scope:defender
+ }
+ scope:defender = { has_title = title:k_xj_changhuai }
+}
+xjw_rebel_valid = {
+ xjw_covets_return = yes xjw_person = yes
+ xjw_credential = yes xjw_in_shu = yes xjw_territory = yes
+ highest_held_title_tier < tier_kingdom
+ has_character_flag = xjw_war
+ liege ?= scope:defender
+}
+xjw_authority = {
+ xjw_person = yes xjw_covets_return = yes is_at_war = no
+ highest_held_title_tier < tier_kingdom
+ NOT = { has_character_flag = xjw_interdict }
+ OR = {
+  is_independent_ruler = yes
+  AND = {
+   xjw_sponsor = yes
+   OR = {
+    has_title = title:d_xj_wufu
+    NOT = { exists = title:d_xj_wufu.holder }
+    AND = { xjp_mortal = yes liege ?= { xjp_mortal = yes } }
+   }
+  }
+ }
+}

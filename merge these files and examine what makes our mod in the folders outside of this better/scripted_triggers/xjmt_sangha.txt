@@ -1,0 +1,15 @@
+﻿xjmt_north = { OR = { faith = faith:xj_line_lotus faith = faith:xj_line_precept faith = faith:xj_line_wrath faith = faith:xj_line_desire faith = faith:xj_line_void faith = faith:xj_line_mercy faith = faith:xj_line_mu faith = faith:xj_line_konghai } }
+xjmt_unassigned = { xj_is_monk = yes xjgs_path = no xjmt_north = no }
+xjmt_may_recover_old = {
+ xjmt_unassigned = yes
+ NOR = { has_trait = xj_b3 has_trait = xj_b4 xjgs_proven = yes has_variable = xjfs_rank has_variable = xjfs_lord has_character_flag = xjfs_to_form }
+}
+xjmt_unclear = {
+ xj_is_monk = yes
+ OR = {
+  xjmt_unassigned = yes
+  AND = { xjgs_path = yes NOT = { faith = faith:xj_line_liao } }
+  AND = { xjgs_proven = yes NOT = { has_trait_with_flag = xjmt_form } }
+  NOT = { has_variable = xjmt_line }
+ }
+}

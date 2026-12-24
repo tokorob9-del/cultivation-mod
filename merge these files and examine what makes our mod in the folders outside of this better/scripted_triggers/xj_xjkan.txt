@@ -1,0 +1,172 @@
+﻿xj_kan_school = {
+ OR = { has_trait = xj_path_creek has_trait = xj_path_cloud has_trait = xj_path_river }
+}
+
+xj_kan_stock = {
+ var:xj_other = 0 xj_foreign_count = 0
+ OR = {
+  AND = { has_trait = xj_path_creek has_trait = xj_base_creek has_trait = xj_power_creek }
+  AND = { has_trait = xj_path_cloud has_trait = xj_base_cloud has_trait = xj_power_cloud }
+  AND = { has_trait = xj_path_river has_trait = xj_base_river has_trait = xj_power_river }
+ }
+}
+
+xj_kan_threshold = {
+ xj_kan_stock = yes var:xj_ways = 4 xj_actual_arts = 4 xj_home_count = 3 NOR = { has_trait = xj_kan_vast has_trait = xj_kan_peril }
+}
+
+xj_kan_pure = {
+ xj_kan_stock = yes var:xj_ways = 5 xj_actual_arts = 5 xj_home_count = 4 NOR = { has_trait = xj_kan_vast has_trait = xj_kan_peril }
+}
+
+xj_kan_old = {
+ xj_kan_pure = yes NOT = { has_trait = xj_path_river }
+}
+
+xj_kan_six = {
+ xj_kan_stock = yes var:xj_ways = 6 xj_actual_arts = 6 xj_home_count = 4 OR = { AND = { has_trait = xj_kan_vast NOR = { has_trait = xj_kan_peril has_trait = xj_path_river } } AND = { has_trait = xj_path_river has_trait = xj_kan_peril NOT = { has_trait = xj_kan_vast } } }
+}
+
+xj_kan_xiao = {
+ this = character:xj_501 has_trait = xj_path_creek xj_kan_old = yes
+}
+
+xj_kan_resolve = {
+ OR = { xj_kan_xiao = yes AND = { xj_kan_six = yes NOT = { has_global_variable = xj_kan_settled } } AND = { xj_kan_old = yes OR = { has_global_variable = xj_kan_settled has_title = title:e_xj_guo_waterkan } } }
+}
+
+xj_kan_pilgrimage = {
+ xj_kan_school = yes var:xj_other = 0 NOT = { has_global_variable = xj_kan_settled }
+}
+
+xj_kan_dais = {
+ xj_kan_school = yes var:xj_route = 1 NOT = { has_global_variable = xj_kan_settled }
+}
+
+xj_kan_alive = {
+ character:xj_1613 = { is_alive = yes has_title = title:e_xj_run_waterkan }
+}
+
+xj_kan_hidden = {
+ character:xj_1601 = { is_alive = yes has_title = title:e_xj_guo_hidden }
+}
+
+xj_kan_play = {
+ has_trait = xj_r21 xj_kan_school = yes xj_is_monk = no is_landed = yes
+}
+
+xj_kan_family = {
+ this = character:xj_501 has_trait = xj_path_creek xj_rank = 4 NOR = { has_character_flag = xj_kan_snow has_character_flag = xj_kan_release has_trait = xj_creek_art_2 has_character_flag = xj_gathering }
+}
+
+xj_kan_decided = {
+ OR = { has_character_flag = xj_kan_snow has_character_flag = xj_kan_release }
+}
+
+xj_kan_alone = {
+ xj_kan_family = yes var:xj_tuition >= 4 var:xj_witness >= 2 xj_remaining > 6
+}
+
+xj_kan_can_try = {
+ xj_kan_play = yes xj_kan_pure = yes OR = { has_trait = xj_path_river NOT = { has_global_variable = xj_kan_settled } } xj_has_manual = yes var:xj_qi >= 65 var:xj_clue >= 5 var:xj_tuition >= 4 gold >= 35 is_imprisoned = no is_physically_able = yes xj_remaining > 3 NOR = { has_character_modifier = xj_kan_rest has_character_modifier = xj_fault has_character_modifier = xj_silence has_character_flag = xj_refined has_character_flag = xj_gathering }
+}
+
+xj_kan_summon_tide = {
+ xj_kan_six = yes NOT = { has_trait = xj_path_river } xj_can_channel = yes var:xj_power >= 4 OR = { has_character_modifier = xj_silence has_character_modifier = xj_fault }
+}
+
+xj_kan_summon_risk = {
+ xj_kan_six = yes has_trait = xj_path_river xj_can_channel = yes var:xj_power >= 4 is_at_war = yes NOT = { has_character_modifier = xj_silence }
+}
+
+xj_kan_match = {
+ has_character_flag = xj_kan_live xj_kan_dais = yes xj_kan_resolve = yes has_variable = xj_kann var:xj_ways = var:xj_kann
+}
+
+xj_kan_last = {
+ xj_kan_match = yes xj_gold_release = yes
+}
+
+xj_kan_scheme = {
+ xj_daling_time = yes xj_kan_xiao = yes has_character_flag = xj_kan_snow xj_kan_alive = yes xj_kan_hidden = yes character:xj_1204 = { is_alive = yes has_title = title:h_xj_tai_rainbow } character:xj_1201 = { is_alive = yes has_title = title:e_xj_guo_water }
+}
+
+xj_kan_end_old = {
+ xj_kan_scheme = yes var:xj_gfirst = 1 var:xj_gbridle = 1 var:xj_gdrum = 1
+}
+
+xj_kan_end_hide = {
+ xj_kan_xiao = yes xj_kan_hidden = yes var:xj_gfirst = 2 var:xj_gbridle = 1 var:xj_gdrum = 2
+}
+
+xj_kan_end_give = {
+ xj_kan_six = yes var:xj_gfirst = 3 var:xj_gbridle = 3 var:xj_gdrum = 3
+}
+
+xj_kan_end_return = {
+ xj_kan_xiao = yes var:xj_gbridle = 2 var:xj_gdrum = 4
+}
+
+xj_kan_risk = {
+ OR = { xj_kan_end_hide = yes xj_kan_end_give = yes } xj_has_jade = yes xj_remaining > 16
+}
+
+xj_kan_offer_1_1 = {
+ xj_kan_match = yes xj_phase_1 = yes var:xj_gfirst = 0 xj_kan_scheme = yes
+}
+
+xj_kan_offer_1_2 = {
+ xj_kan_match = yes xj_phase_1 = yes var:xj_gfirst = 0 xj_kan_xiao = yes var:xj_witness >= 4
+}
+
+xj_kan_offer_1_3 = {
+ xj_kan_match = yes xj_phase_1 = yes var:xj_gfirst = 0 xj_kan_six = yes var:xj_witness >= 3
+}
+
+xj_kan_offer_2_1 = {
+ xj_kan_match = yes xj_phase_2 = yes var:xj_gbridle = 0 xj_kan_xiao = yes var:xj_gfirst <= 2
+}
+
+xj_kan_offer_2_2 = {
+ xj_kan_match = yes xj_phase_2 = yes var:xj_gbridle = 0 xj_kan_xiao = yes var:xj_gfirst <= 2 exists = primary_heir
+}
+
+xj_kan_offer_2_3 = {
+ xj_kan_match = yes xj_phase_2 = yes var:xj_gbridle = 0 xj_kan_six = yes var:xj_gfirst = 3 var:xj_tuition >= 4
+}
+
+xj_kan_offer_3_1 = {
+ xj_kan_match = yes xj_phase_3 = yes var:xj_gdrum = 0 xj_kan_scheme = yes var:xj_gfirst = 1 var:xj_gbridle = 1
+}
+
+xj_kan_offer_3_2 = {
+ xj_kan_match = yes xj_phase_3 = yes var:xj_gdrum = 0 xj_kan_xiao = yes var:xj_gfirst = 2 var:xj_gbridle = 1 xj_kan_hidden = yes var:xj_clue >= 4
+}
+
+xj_kan_offer_3_3 = {
+ xj_kan_match = yes xj_phase_3 = yes var:xj_gdrum = 0 xj_kan_six = yes var:xj_gfirst = 3 var:xj_gbridle = 3 var:xj_clue >= 4
+}
+
+xj_kan_offer_3_4 = {
+ xj_kan_match = yes xj_phase_3 = yes var:xj_gdrum = 0 xj_kan_xiao = yes var:xj_gbridle = 2 exists = primary_heir
+}
+
+xj_kan_offer_4_1 = {
+ xj_kan_match = yes xj_phase_4 = yes var:xj_gdecision = 0 xj_kan_end_old = yes
+}
+
+xj_kan_offer_4_2 = {
+ xj_kan_match = yes xj_phase_4 = yes var:xj_gdecision = 0 xj_kan_risk = yes var:xj_kanrate > 0 xj_kan_odds >= var:xj_kanrate
+}
+
+xj_kan_offer_4_3 = {
+ xj_kan_match = yes xj_phase_4 = yes var:xj_gdecision = 0 xj_kan_end_return = yes exists = primary_heir
+}
+
+xj_kan_win = {
+ xj_kan_last = yes var:xj_kanout = 2 has_character_flag = xj_kan_success OR = { xj_kan_end_hide = yes xj_kan_end_give = yes }
+}
+
+xj_kan_transferable = {
+ this = character:xj_2 is_alive = yes is_ruler = yes has_trait = xj_path_moon xj_rank >= 1 xj_rank < 3 NOT = { has_character_flag = xj_river_set }
+}

@@ -1,0 +1,8 @@
+﻿xj_five_arts = {
+ xj_holds_power = yes
+ has_variable = xj_ways
+ OR = {
+  AND = { var:xj_ways = 5 xj_actual_arts = 5 NOR = { has_trait = xj_kan_vast has_trait = xj_kan_peril } }
+  xj_kan_six = yes
+ }
+}

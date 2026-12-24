@@ -1,0 +1,84 @@
+﻿xjxf_house = {
+ is_alive = yes is_imprisoned = no this ?= character:xjj_feng dynasty ?= dynasty:xj_house_1 OR = { is_ruler = yes court_owner ?= { dynasty ?= dynasty:xj_house_1 is_landed = yes } }
+}
+xjxf_mother = {
+ global_var:xjj_yu ?= { is_alive = yes is_imprisoned = no is_adult = yes has_character_flag = xjxf_pair }
+}
+xjxf_child = {
+ global_var:xjxf_yan ?= { is_alive = yes father ?= character:xjj_feng mother ?= global_var:xjj_yu }
+}
+xjxf_city = {
+ title:c_xj_lixia.holder ?= { is_alive = yes } title:d_xj_tangjin.holder ?= { is_alive = yes } NOT = { title:c_xj_lixia.holder ?= title:d_xj_tangjin.holder }
+}
+xjxf_siege = {
+ xjxf_city = yes title:c_xj_lixia.holder ?= { NOR = { is_allied_to = title:d_xj_tangjin.holder is_vassal_or_below_of = title:d_xj_tangjin.holder is_liege_or_above_of = title:d_xj_tangjin.holder } }
+}
+xjxf_speaker = {
+ has_game_rule = xjj_annals is_alive = yes is_ruler = yes is_imprisoned = no is_incapable = no dynasty ?= dynasty:xj_house_1 OR = { this ?= character:xjj_feng AND = { has_title = title:d_xj_li character:xjj_feng ?= { is_ai = yes } } }
+}
+xjxf_together = {
+ xjxf_mother = yes xjxf_child = yes global_var:xjj_yu ?= { is_ai = yes is_ruler = no } global_var:xjxf_yan ?= { is_ai = yes is_ruler = no is_imprisoned = no is_adult = no }
+}
+xjxf_promise = {
+ has_game_rule = xjj_annals is_ai = yes is_married = no is_betrothed = no OR = { AND = { this ?= character:xjj_feng age < 21 NOT = { has_character_flag = xjxf_0003_done } } AND = { has_character_flag = xjj_yu age < 22 character:xjj_feng ?= { is_alive = yes age < 21 } } AND = { has_character_flag = xjxf_pair character:xjj_feng ?= { is_alive = yes age < 27 NOT = { has_character_flag = xjxf_0005_done } } } AND = { this ?= character:xjj_feng has_character_flag = xjxf_0003_done age < 55 NOT = { has_character_flag = xjxf_0007_done } } }
+}
+xjxf_engage = {
+ xjj_available = yes is_adult = yes global_var:xjj_yu ?= { xjj_available = yes is_ai = yes is_ruler = no is_adult = yes age >= 18 is_pregnant = no } NOT = { has_global_variable = xjxf_yan }
+}
+xjxf_sealed = {
+ any_character_artifact = { has_variable = xjxf_item }
+}
+xjxf_ties = {
+ character:xjj_wan ?= { is_alive = yes dynasty ?= dynasty:xj_house_72 } OR = { character:xj_1061 ?= { is_alive = yes xj_rank >= 4 } character:xjj_wan ?= { xj_rank >= 3 } }
+}
+xjxf_riders = {
+ xjxf_city = yes character:xj_612 ?= { is_alive = yes is_imprisoned = no is_ai = yes xj_rank >= 2 xj_rank <= 3 dynasty ?= dynasty:xj_house_13 OR = { this ?= title:d_xj_tangjin.holder is_vassal_or_below_of = title:d_xj_tangjin.holder is_courtier_of = title:d_xj_tangjin.holder } NOR = { dynasty ?= dynasty:xj_house_1 is_liege_or_above_of = character:xjj_feng is_allied_to = character:xjj_feng is_close_family_of = character:xjj_feng } }
+}
+xjxf_door = {
+ xjxf_together = yes global_var:xjj_yu ?= { xjj_available = yes custom_tooltip = { text = xj8_feng_home_yu court_owner ?= title:c_xj_lixia.holder } } global_var:xjxf_yan ?= { custom_tooltip = { text = xj8_feng_home_yan court_owner ?= title:c_xj_lixia.holder } }
+}
+xjxf_safe = {
+ xjxf_house = yes is_adult = yes xjj_available = yes can_have_children = yes
+}
+xjxf_0001_can = {
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 12 age < 15 }  character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0001_done } }
+}
+xjxf_0002_can = {
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 15 age < 22 xj_practices = yes has_trait = xj_path_metal xj_rank < 3 }  character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0002_done } }
+}
+xjxf_0003_can = {
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 18 age < 21 xjxf_engage = yes xj_practices = yes } xjxf_city = yes global_var:xjj_yu ?= { custom_tooltip = { text = xj8_feng_home_yu court_owner ?= title:c_xj_lixia.holder } } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0003_done } }
+}
+xjxf_0004_can = {
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 21 age < 31 xj_rank >= 2 has_trait = xj_path_metal xjxf_sealed = no } NOT = { has_global_variable = xjxf_made } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0004_done } }
+}
+xjxf_0005_can = {
+ NOT = { character:xjj_feng ?= { has_character_flag = xj_feng_story } }
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 24 age < 27 xjxf_door = yes } xjxf_siege = yes character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0005_done } }
+}
+xjxf_0006_can = {
+ NOT = { character:xjj_feng ?= { has_character_flag = xj_feng_story } }
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes has_character_flag = xjxf_0005_done age >= 25 age < 31 } has_global_variable = xjxf_bo global_var:xjj_yu ?= { is_alive = no } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0006_done } }
+}
+xjxf_0007_can = {
+ NOT = { character:xjj_feng ?= { has_character_flag = xj_feng_story } }
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 34 xjxf_safe = yes xj_rank >= 3 xj_rank < 5 } xjxf_ties = yes NOT = { has_global_variable = xjxf_he } NOT = { global_var:xjj_yu ?= { is_alive = yes has_character_flag = xjxf_pair } } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0007_done } }
+}
+xjxf_0008_can = {
+ NOT = { character:xjj_feng ?= { has_character_flag = xj_feng_story } }
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 41 xj_rank >= 3 xj_rank < 5 } character:xjj_wan ?= { is_alive = yes is_imprisoned = no xj_rank >= 3 } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0008_done } }
+}
+xjxf_0009_can = {
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes has_character_flag = xjxf_search age >= 42 xjxf_child = yes } global_var:xjxf_yan ?= { is_alive = yes is_imprisoned = no is_adult = yes } character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0009_done } }
+}
+xjxf_0010_can = {
+ NOT = { character:xjj_feng ?= { has_character_flag = xj_feng_story } }
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes age >= 80 age < 100 xj_rank = 3 has_trait = xj_path_metal } exists = title:d_xj_qing.holder character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0010_done } }
+}
+xjxf_recipient = {
+ global_var:xjxf_qin ?= { is_alive = yes dynasty ?= dynasty:xj_house_1 father ?= character:xjj_feng }
+}
+xjxf_0011_can = {
+ NOT = { character:xjj_feng ?= { has_character_flag = xj_feng_story } }
+ xjxf_speaker = yes character:xjj_feng ?= { xjxf_house = yes has_character_flag = xjxf_spent is_ruler = no is_ai = yes }  character:xjj_feng ?= { NOT = { has_character_flag = xjxf_0011_done } }
+}

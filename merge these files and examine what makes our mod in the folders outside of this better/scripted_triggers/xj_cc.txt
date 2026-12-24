@@ -1,0 +1,372 @@
+﻿xj_cc_di = {
+ OR = { AND = { this = character:xj_1615 has_trait = xj_r23 } AND = { has_trait = xj_r22 has_character_flag = xj_exalted } }
+}
+xj_cc_xian = {
+ has_trait = xj_r23 xj_cc_di = no
+}
+xj_cc_jun = {
+ has_trait = xj_r22 xj_cc_di = no NOT = { has_character_flag = xj_unplaced }
+}
+xj_cc_upper = {
+ is_alive = yes OR = { has_trait = xj_r22 has_trait = xj_r23 }
+}
+xj_cc_known = {
+ is_alive = yes OR = { has_trait = xj_r20 has_trait = xj_r21 } xj_is_monk = no has_variable = xj_ways var:xj_ways >= 5 xj_five_known = yes
+}
+xj_cc_of_moon = {
+ has_trait = xj_path_moon
+}
+xj_cc_to_moon = {
+ var:xj_other >= 1 has_trait = xj_path_dark has_trait = xj_moon_art_2
+}
+xj_cc_of_frost = {
+ has_trait = xj_path_frost
+}
+xj_cc_to_frost = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_moon has_trait = xj_frost_art_1 } AND = { has_trait = xj_path_cold has_trait = xj_frost_art_1 } }
+}
+xj_cc_of_dark = {
+ has_trait = xj_path_dark
+}
+xj_cc_to_dark = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_hidden has_trait = xj_dark_art_1 } AND = { has_trait = xj_path_deep has_trait = xj_dark_art_1 } }
+}
+xj_cc_of_solar = {
+ has_trait = xj_path_solar
+}
+xj_cc_to_solar = {
+ var:xj_other >= 1 has_trait = xj_path_change has_trait = xj_solar_art_1
+}
+xj_cc_of_change = {
+ has_trait = xj_path_change
+}
+xj_cc_to_change = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_sun has_trait = xj_change_art_1 } AND = { has_trait = xj_path_dawn has_trait = xj_change_art_1 } }
+}
+xj_cc_of_sun = {
+ has_trait = xj_path_sun
+}
+xj_cc_to_sun = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_moon has_trait = xj_sun_art_1 } AND = { has_trait = xj_path_solar has_trait = xj_sun_art_2 } AND = { has_trait = xj_path_change has_trait = xj_sun_art_2 } AND = { has_trait = xj_path_fire has_trait = xj_sun_art_2 } AND = { has_trait = xj_path_flame has_trait = xj_sun_art_2 } AND = { has_trait = xj_path_dawn has_trait = xj_sun_art_2 } }
+}
+xj_cc_of_gold = {
+ has_trait = xj_path_gold
+}
+xj_cc_to_gold = {
+ always = no
+}
+xj_cc_of_freegold = {
+ has_trait = xj_path_freegold
+}
+xj_cc_to_freegold = {
+ var:xj_other >= 1 has_trait = xj_path_metal has_trait = xj_freegold_art_1
+}
+xj_cc_of_vault = {
+ has_trait = xj_path_vault
+}
+xj_cc_to_vault = {
+ always = no
+}
+xj_cc_of_collect = {
+ has_trait = xj_path_collect
+}
+xj_cc_to_collect = {
+ always = no
+}
+xj_cc_of_metal = {
+ has_trait = xj_path_metal
+}
+xj_cc_to_metal = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_gold has_trait = xj_metal_art_2 } AND = { has_trait = xj_path_thunder has_trait = xj_metal_art_1 } AND = { has_trait = xj_path_freegold has_trait = xj_metal_art_1 } }
+}
+xj_cc_of_wood = {
+ has_trait = xj_path_wood
+}
+xj_cc_to_wood = {
+ always = no
+}
+xj_cc_of_keep = {
+ has_trait = xj_path_keep
+}
+xj_cc_to_keep = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_wood has_trait = xj_keep_art_1 } AND = { has_trait = xj_path_earth has_trait = xj_keep_art_1 } }
+}
+xj_cc_of_sprout = {
+ has_trait = xj_path_sprout
+}
+xj_cc_to_sprout = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_branch has_trait = xj_sprout_art_1 } AND = { has_trait = xj_path_rainbow has_trait = xj_sprout_art_1 } AND = { has_trait = xj_path_keep has_trait = xj_sprout_art_1 } }
+}
+xj_cc_of_branch = {
+ has_trait = xj_path_branch
+}
+xj_cc_to_branch = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_wood has_trait = xj_branch_art_1 } AND = { has_trait = xj_path_sprout has_trait = xj_branch_art_2 } AND = { has_trait = xj_path_keep has_trait = xj_branch_art_1 } }
+}
+xj_cc_of_reform = {
+ has_trait = xj_path_reform
+}
+xj_cc_to_reform = {
+ var:xj_other >= 1 has_trait = xj_path_sprout has_trait = xj_reform_art_1
+}
+xj_cc_of_waterkan = {
+ OR = { AND = { has_trait = xj_path_creek } AND = { has_trait = xj_path_cloud } AND = { has_trait = xj_path_river } }
+}
+xj_cc_to_waterkan = {
+ always = no
+}
+xj_cc_of_weak = {
+ has_trait = xj_path_weak
+}
+xj_cc_to_weak = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_dark has_trait = xj_weak_art_2 } AND = { has_trait = xj_path_branch has_trait = xj_weak_art_1 } AND = { has_trait = xj_path_cloud has_trait = xj_weak_art_1 } AND = { has_trait = xj_path_hidden has_trait = xj_weak_art_1 } AND = { has_trait = xj_path_river has_trait = xj_weak_art_1 } }
+}
+xj_cc_of_hidden = {
+ has_trait = xj_path_hidden
+}
+xj_cc_to_hidden = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_water has_trait = xj_weak_art_0 } AND = { has_trait = xj_path_weak has_trait = xj_hidden_art_1 } AND = { has_trait = xj_path_vitalfire has_trait = xj_hidden_art_1 } }
+}
+xj_cc_of_merge = {
+ has_trait = xj_path_merge
+}
+xj_cc_to_merge = {
+ always = no
+}
+xj_cc_of_water = {
+ has_trait = xj_path_water
+}
+xj_cc_to_water = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_cold has_trait = xj_water_art_1 } AND = { has_trait = xj_path_weak has_trait = xj_water_art_1 } AND = { has_trait = xj_path_creek has_trait = xj_water_art_2 } }
+}
+xj_cc_of_fire = {
+ has_trait = xj_path_fire
+}
+xj_cc_to_fire = {
+ always = no
+}
+xj_cc_of_truefire = {
+ has_trait = xj_path_truefire
+}
+xj_cc_to_truefire = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_cinnabar has_trait = xj_truefire_art_1 } AND = { has_trait = xj_path_fire has_trait = xj_truefire_art_1 } AND = { has_trait = xj_path_embers has_trait = xj_truefire_art_1 } AND = { has_trait = xj_path_vitalfire has_trait = xj_truefire_art_1 } }
+}
+xj_cc_of_vitalfire = {
+ has_trait = xj_path_vitalfire
+}
+xj_cc_to_vitalfire = {
+ var:xj_other >= 1 has_trait = xj_path_truefire has_trait = xj_vitalfire_art_1
+}
+xj_cc_of_twin = {
+ has_trait = xj_path_twin
+}
+xj_cc_to_twin = {
+ var:xj_other >= 1 has_trait = xj_path_merge has_trait = xj_twin_art_1
+}
+xj_cc_of_embers = {
+ has_trait = xj_path_embers
+}
+xj_cc_to_embers = {
+ var:xj_other >= 1 has_trait = xj_path_twin has_trait = xj_embers_art_1
+}
+xj_cc_of_mountain = {
+ has_trait = xj_path_mountain
+}
+xj_cc_to_mountain = {
+ always = no
+}
+xj_cc_of_wutu = {
+ has_trait = xj_path_wutu
+}
+xj_cc_to_wutu = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_mountain has_trait = xj_wutu_art_1 } AND = { has_trait = xj_path_earth has_trait = xj_wutu_art_1 } }
+}
+xj_cc_of_earth = {
+ has_trait = xj_path_earth
+}
+xj_cc_to_earth = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_cinnabar has_trait = xj_earth_art_1 } AND = { has_trait = xj_path_wutu has_trait = xj_earth_art_1 } AND = { has_trait = xj_path_soil has_trait = xj_earth_art_1 } }
+}
+xj_cc_of_return = {
+ has_trait = xj_path_return
+}
+xj_cc_to_return = {
+ var:xj_other >= 1 has_trait = xj_path_wutu has_trait = xj_return_art_1
+}
+xj_cc_of_soil = {
+ has_trait = xj_path_soil
+}
+xj_cc_to_soil = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_mountain has_trait = xj_soil_art_1 } AND = { has_trait = xj_path_verdant has_trait = xj_soil_art_1 } AND = { has_trait = xj_path_embers has_trait = xj_soil_art_1 } }
+}
+xj_cc_of_clear = {
+ has_trait = xj_path_clear
+}
+xj_cc_to_clear = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_frost has_trait = xj_clear_art_2 } AND = { has_trait = xj_path_real has_trait = xj_clear_art_1 } }
+}
+xj_cc_of_deep = {
+ has_trait = xj_path_deep
+}
+xj_cc_to_deep = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_witch has_trait = xj_deep_art_1 } AND = { has_trait = xj_path_lower has_trait = xj_deep_art_1 } }
+}
+xj_cc_of_omen = {
+ has_trait = xj_path_omen
+}
+xj_cc_to_omen = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_upper has_trait = xj_omen_art_2 } AND = { has_trait = xj_path_flower has_trait = xj_omen_art_1 } }
+}
+xj_cc_of_wrath = {
+ has_trait = xj_path_wrath
+}
+xj_cc_to_wrath = {
+ var:xj_other >= 1 has_trait = xj_path_deep has_trait = xj_wrath_art_1
+}
+xj_cc_of_cold = {
+ has_trait = xj_path_cold
+}
+xj_cc_to_cold = {
+ var:xj_other >= 1 has_trait = xj_path_frost has_trait = xj_cold_art_1
+}
+xj_cc_of_dawn = {
+ has_trait = xj_path_dawn
+}
+xj_cc_to_dawn = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_rainbow has_trait = xj_dawn_art_1 } AND = { has_trait = xj_path_reform has_trait = xj_dawn_art_1 } AND = { has_trait = xj_path_wrath has_trait = xj_dawn_art_1 } }
+}
+xj_cc_of_real = {
+ has_trait = xj_path_real
+}
+xj_cc_to_real = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_purple has_trait = xj_real_art_1 } AND = { has_trait = xj_path_clear has_trait = xj_real_art_1 } AND = { has_trait = xj_path_exile has_trait = xj_real_art_1 } }
+}
+xj_cc_of_purple = {
+ has_trait = xj_path_purple
+}
+xj_cc_to_purple = {
+ var:xj_other >= 1 has_trait = xj_path_real has_trait = xj_purple_art_1
+}
+xj_cc_of_upper = {
+ has_trait = xj_path_upper
+}
+xj_cc_to_upper = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_clear has_trait = xj_upper_art_1 } AND = { has_trait = xj_path_flower has_trait = xj_upper_art_1 } }
+}
+xj_cc_of_lower = {
+ has_trait = xj_path_lower
+}
+xj_cc_to_lower = {
+ var:xj_other >= 1 has_trait = xj_path_exile has_trait = xj_lower_art_1
+}
+xj_cc_of_exile = {
+ has_trait = xj_path_exile
+}
+xj_cc_to_exile = {
+ var:xj_other >= 1 has_trait = xj_path_lower has_trait = xj_exile_art_1
+}
+xj_cc_of_flower = {
+ has_trait = xj_path_flower
+}
+xj_cc_to_flower = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_upper has_trait = xj_flower_art_1 } AND = { has_trait = xj_path_omen has_trait = xj_flower_art_1 } AND = { has_trait = xj_path_warden has_trait = xj_flower_art_1 } }
+}
+xj_cc_of_mystic = {
+ has_trait = xj_path_mystic
+}
+xj_cc_to_mystic = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_cloud has_trait = xj_mystic_art_1 } AND = { has_trait = xj_path_flash has_trait = xj_mystic_art_1 } }
+}
+xj_cc_of_flash = {
+ has_trait = xj_path_flash
+}
+xj_cc_to_flash = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_mystic has_trait = xj_flash_art_1 } AND = { has_trait = xj_path_thunder has_trait = xj_flash_art_2 } }
+}
+xj_cc_of_thunder = {
+ has_trait = xj_path_thunder
+}
+xj_cc_to_thunder = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_metal has_trait = xj_thunder_art_1 } AND = { has_trait = xj_path_mystic has_trait = xj_thunder_art_1 } }
+}
+xj_cc_of_shadow = {
+ has_trait = xj_path_shadow
+}
+xj_cc_to_shadow = {
+ var:xj_other >= 1 has_trait = xj_path_witch has_trait = xj_shadow_art_1
+}
+xj_cc_of_witch = {
+ has_trait = xj_path_witch
+}
+xj_cc_to_witch = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_flame has_trait = xj_witch_art_1 } AND = { has_trait = xj_path_shadow has_trait = xj_witch_art_1 } }
+}
+xj_cc_of_jade = {
+ has_trait = xj_path_jade
+}
+xj_cc_to_jade = {
+ var:xj_other >= 1 has_trait = xj_path_shadow has_trait = xj_jade_art_1
+}
+xj_cc_of_flame = {
+ has_trait = xj_path_flame
+}
+xj_cc_to_flame = {
+ var:xj_other >= 1 has_trait = xj_path_paradox has_trait = xj_flame_art_1
+}
+xj_cc_of_warden = {
+ has_trait = xj_path_warden
+}
+xj_cc_to_warden = {
+ var:xj_other >= 1 has_trait = xj_path_sky has_trait = xj_warden_art_1
+}
+xj_cc_of_cinnabar = {
+ has_trait = xj_path_cinnabar
+}
+xj_cc_to_cinnabar = {
+ var:xj_other >= 1 has_trait = xj_path_truefire has_trait = xj_cinnabar_art_1
+}
+xj_cc_of_sky = {
+ has_trait = xj_path_sky
+}
+xj_cc_to_sky = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_verdant has_trait = xj_sky_art_1 } AND = { has_trait = xj_path_jade has_trait = xj_sky_art_1 } AND = { has_trait = xj_path_paradox has_trait = xj_sky_art_1 } AND = { has_trait = xj_path_omen has_trait = xj_sky_art_2 } }
+}
+xj_cc_of_paradox = {
+ has_trait = xj_path_paradox
+}
+xj_cc_to_paradox = {
+ var:xj_other >= 1 has_trait = xj_path_sky has_trait = xj_paradox_art_1
+}
+xj_cc_of_verdant = {
+ has_trait = xj_path_verdant
+}
+xj_cc_to_verdant = {
+ var:xj_other >= 1 OR = { AND = { has_trait = xj_path_jade has_trait = xj_verdant_art_1 } AND = { has_trait = xj_path_soil has_trait = xj_verdant_art_1 } }
+}
+xj_cc_of_rainbow = {
+ has_trait = xj_path_rainbow
+}
+xj_cc_to_rainbow = {
+ var:xj_other >= 1 has_trait = xj_path_purple has_trait = xj_rainbow_art_1
+}
+xj_cc_of_blade = {
+ xj_sought_star = yes
+}
+xj_cc_to_blade = {
+ always = no
+}
+xj_cc_of_lost = {
+ always = no
+}
+xj_cc_to_lost = {
+ always = no
+}
+xj_cc_any_kin = {
+ has_variable = xj_cc_n_kin var:xj_cc_n_kin > 0
+}
+xj_cc_any_guest = {
+ has_variable = xj_cc_n_guest var:xj_cc_n_guest > 0
+}
+xj_cc_any_people = {
+ has_variable = xj_cc_n_people var:xj_cc_n_people > 0
+}

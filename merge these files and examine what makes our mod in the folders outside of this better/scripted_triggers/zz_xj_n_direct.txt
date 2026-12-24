@@ -1,0 +1,10 @@
+﻿xj_n_direct_under_patron = {
+ OR = {
+  AND = { liege ?= { has_title = title:e_xj_zhao } OR = { primary_title ?= title:c_xj_n_jingsouth primary_title ?= title:c_xj_bishui primary_title ?= title:d_xj_n_dayang primary_title ?= title:d_xj_lotus primary_title ?= title:d_xj_n_baima primary_title ?= title:d_xj_n_jin primary_title ?= title:d_xj_yinghua } }
+  AND = { liege ?= { has_title = title:k_xj_xiuyue } OR = { primary_title ?= title:c_xj_shen primary_title ?= title:c_xj_qingcen } }
+  AND = { liege ?= { has_title = title:k_xj_chi } OR = { primary_title ?= title:c_xj_bilu } }
+  AND = { liege ?= { has_title = title:k_xj_jin } OR = { primary_title ?= title:c_xj_fenyang } }
+  AND = { liege ?= { has_title = title:k_xj_changhuai } OR = { primary_title ?= title:c_xj_tanshan primary_title ?= title:c_xj_miaozhou primary_title ?= title:c_xj_shuxi primary_title ?= title:c_xj_shudong primary_title ?= title:c_xj_chuanling primary_title ?= title:c_xj_qibei primary_title ?= title:c_xj_yuechi primary_title ?= title:c_xj_newbq primary_title ?= title:c_nf_xj_xiaofu } }
+  AND = { liege ?= { has_title = title:d_xj_lotus } OR = { primary_title ?= title:c_xj_newaz } }
+ }
+}

@@ -1,0 +1,20 @@
+﻿xjq_in_heaven = {
+ has_character_flag = xj_hidden_court xj_upper_body = yes is_alive = yes
+ has_government = xj_cave_government
+ primary_title ?= { xj_sacred_title = yes }
+}
+# 不能因郡县易手便把敌家算作嫡传。
+xjq_still_bound = {
+ xjb_old_line = yes 
+}
+xjq_recipient = {
+ is_alive = yes is_adult = yes is_imprisoned = no is_ruler = yes is_landed = yes
+ xj_practices = yes xj_rank >= 1 xj_rank < 5
+ NOR = { has_trait = xj_suishadow has_character_modifier = xj_post has_character_modifier = xj_escort has_character_modifier = xjb_pact has_character_flag = xj_noted has_variable = xj_backer has_character_modifier = xjq_hiding }
+}
+
+# 只开放给已经掌握正果的洞天 AI。结璘、余位、闰位、道胎、玩家都不自动选。
+xjq_ai_proper_seat = {
+ is_ai = yes has_trait = xj_r22 xjq_in_heaven = yes
+ var:xj_route ?= 1 xj_seat_mine = yes
+}

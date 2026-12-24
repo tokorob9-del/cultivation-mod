@@ -1,0 +1,388 @@
+﻿xjb_at_home = {
+ is_alive = yes is_imprisoned = no is_travelling = no is_commanding_army = no
+ NOT = { has_character_flag = xj_gathering }
+}
+xjb_safe_kin = {
+ is_alive = yes xj_upper_body = no this != scope:xjq_lord
+ opinion = { target = scope:xjq_lord value > -50 }
+ scope:xjq_lord = { opinion = { target = prev value > -50 } }
+ NOR = {
+  has_relation_rival = scope:xjq_lord
+  has_relation_nemesis = scope:xjq_lord
+  is_at_war_with = scope:xjq_lord
+ }
+}
+xjb_old_line = {
+ xjb_safe_kin = yes
+ OR = {
+  var:xj_master ?= scope:xjq_lord
+  scope:xjq_lord.var:xjq_successor ?= this
+  AND = { exists = house scope:xjq_lord.house ?= house }
+  var:xjb_oath ?= scope:xjq_lord
+  var:xjb_owner ?= scope:xjq_lord
+  var:xj_inspiration ?= scope:xjq_lord
+ }
+}
+
+xjb_one_share = {
+ trigger_if = { limit = { $KIN$ = { has_trait = xj_r6 } } var:xj_rice < 12 }
+ trigger_else = { OR = { var:xj_rice < 72 var:xj_drug < 6 var:xj_tuition < 2 var:xj_clue < 2 } }
+ xjq_in_charge = { CHILD = $KIN$ }
+ xjq_afford = { CHILD = $KIN$ }
+}
+xjb_pair_live = {
+ xjb_at_home = yes
+ scope:xjb_first ?= { xjq_needs_grain = yes }
+ scope:xjb_second ?= { xjq_needs_grain = yes }
+ scope:xjb_first != scope:xjb_second
+ xjb_one_share = { KIN = scope:xjb_first }
+ xjb_one_share = { KIN = scope:xjb_second }
+ OR = {
+  AND = { scope:xjb_first = { has_trait = xj_r6 } scope:xjb_second = { has_trait = xj_r6 } }
+  AND = { scope:xjb_first = { has_trait = xj_r15 } scope:xjb_second = { has_trait = xj_r15 } }
+ }
+}
+
+xjb_has_standing = {
+ is_alive = yes this != root is_adult = yes is_imprisoned = no xj_rank >= 2
+ NOR = { has_relation_rival = root has_relation_nemesis = root is_at_war_with = root }
+}
+
+# 在求金者身上复核。真君传旨时已付法力，不重复扣款，闭关、力竭、身死、转敌、已有他人占用时均不得力。
+xjb_able = {
+ is_alive = yes is_imprisoned = no xj_open_sky = yes var:xj_power >= 1
+}
+xjb_escort_now = {
+ custom_tooltip = { text = xjg_live_escort
+  AND = {
+ has_character_flag = xj_gathering
+ has_character_modifier = xjb_pact
+ var:xjb_oath ?= {
+  xjb_able = yes
+  var:xjb_guarding ?= prev
+  NOR = { is_at_war_with = prev has_relation_rival = prev has_relation_nemesis = prev }
+  OR = { is_ai = no opinion = { target = prev value >= -10 } }
+ }
+  }
+ }
+}
+xjb_protected = {
+ OR = { has_character_modifier = xj_escort xjb_escort_now = yes }
+}
+xjb_may_guard = {
+ is_alive = yes has_character_flag = xj_gathering has_character_modifier = xjb_pact
+ var:xjb_oath ?= {
+  xjb_able = yes
+  NOR = { has_variable = xjb_guarding is_at_war_with = prev has_relation_rival = prev has_relation_nemesis = prev }
+ }
+}
+
+xjb_has_bottle = {
+ has_variable = xjb_owner
+ any_character_artifact = { var:xjb_imprint ?= prev.var:xjb_owner var:xjb_finder ?= prev has_variable = xj_obj_balm }
+}
+xjb_can_claim = {
+ is_alive = yes is_ai = yes is_landed = yes is_adult = yes is_imprisoned = no
+ this != scope:xjb_finder in_diplomatic_range = scope:xjb_finder
+ xjb_fit = yes xjb_at_home = yes xj_rank >= 2
+ OR = {
+  AND = { exists = house scope:xjb_finder.var:xjb_owner.house ?= house }
+  var:xj_master ?= scope:xjb_finder.var:xjb_owner
+  scope:xjb_finder.var:xjb_owner.var:xjq_successor ?= this
+  has_relation_rival = scope:xjb_finder
+  has_relation_nemesis = scope:xjb_finder
+  is_at_war_with = scope:xjb_finder
+  opinion = { target = scope:xjb_finder value <= -35 }
+ }
+}
+xjb_bottle_live = {
+ xjb_at_home = yes is_adult = yes xj_rank < 5 xjb_has_bottle = yes
+ scope:xjb_foe ?= { xjb_can_claim = yes }
+ scope:xjb_bottle ?= { artifact_owner ?= root var:xjb_finder ?= root var:xjb_imprint ?= root.var:xjb_owner }
+}
+
+xjb_fit = {
+ is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no
+ xj_practices = yes xj_rank >= 1 xj_rank < 5
+ NOR = { has_character_flag = xj_collapsing has_character_flag = xj_gathering has_character_modifier = xjq_hiding }
+}
+xjb_young = { xjb_fit = yes xj_rank < 3 }
+xjb_foundation = { xjb_fit = yes xj_rank = 3 }
+xjb_purple = { xjb_fit = yes xj_rank = 4 }
+xjb_good_sword = { xj_sword_hand = yes xj_sword_force >= 2 }
+xjb_hard_hand = { OR = { xjb_good_sword = yes prowess >= 20 } }
+
+xjb_inventory = { OR = { xjb_n_meat > 0 xjb_n_core > 0 xjb_n_bits > 0 xjb_n_great > 0 xjb_n_rare > 0 } }
+
+xjb_eats = {
+ is_alive = yes xj_practices = yes xj_rank = 1 age >= 6
+ NOT = { has_character_flag = xjb_fed }
+}
+xjb_mouth = {
+ xjb_eats = yes is_ruler = no
+ OR = {
+  var:xj_master ?= scope:xjb_host
+  father ?= scope:xjb_host mother ?= scope:xjb_host
+  AND = { exists = house house ?= scope:xjb_host.house }
+ }
+}
+
+xjb_hunter_mortal = { xj_rank = 0 xj_upper_body = no }
+xjb_hunter_low = { xjb_fit = yes xj_rank <= 3 }
+xjb_hunter_high = { xjb_fit = yes xj_rank >= 3 }
+xjb_bigcounty = {
+ OR = { var:animal_type ?= flag:xjb_cave has_county_modifier = hunt_sighting_legendary_modifier has_county_modifier = hunt_sighting_dangerous_modifier }
+}
+xjb_has_report = { any_sub_realm_county = { xjb_bigcounty = yes } }
+xjb_open_hunt = {
+ is_landed = yes is_ruler = yes is_adult = yes is_imprisoned = no is_incapable = no
+ OR = { xjb_hunter_mortal = yes xjb_hunter_low = yes AND = { xjb_hunter_high = yes xjb_has_report = yes } }
+}
+xjb_south = {
+ OR = {
+  terrain = jungle
+  county ?= {
+   OR = {
+    title:k_xj_nan = { is_de_jure_liege_or_above_target = prev }
+    title:k_xj_shan = { is_de_jure_liege_or_above_target = prev }
+   }
+  }
+ }
+}
+xjb_lakeshore = {
+ county ?= {
+  OR = { this = title:c_xj_lijing this = title:c_xj_lichuan this = title:c_xj_meichi this = title:c_xj_yuehu }
+ }
+}
+xjb_waters = {
+ OR = { xjb_lakeshore = yes is_riverside_province = yes terrain = wetlands }
+}
+xjb_island = {
+ OR = { is_coastal = yes county ?= { title:k_xj_hai = { is_de_jure_liege_or_above_target = prev } } }
+}
+xjb_hill_ground = {
+ OR = {
+  xjb_south = yes xjb_island = yes xjb_waters = yes
+  terrain = hills terrain = mountains terrain = forest terrain = jungle terrain = taiga terrain = drylands
+  county ?= { OR = { this = title:c_xj_dalishan this = title:c_xj_quang var:animal_type ?= flag:xjb_beast has_county_modifier = hunt_sighting_standard_modifier xjb_bigcounty = yes } }
+ }
+}
+xjb_helper_ok = {
+ xjb_fit = yes is_ai = yes this != scope:xjb_leader
+ OR = { AND = { exists = house house ?= scope:xjb_leader.house } father ?= scope:xjb_leader mother ?= scope:xjb_leader }
+ trigger_if = { limit = { scope:xjb_leader = { has_character_flag = xjb_grand_hunt } } xj_rank >= 3 }
+ trigger_else = { xj_rank <= 3 }
+}
+
+xjb_report_allowed = {
+ is_alive = yes is_landed = yes is_adult = yes is_imprisoned = no is_ruler = yes
+ xj_practices = yes xj_rank >= 1 xj_rank < 5
+ NOR = { has_character_flag = recent_hunt_sighting has_character_flag = disabled_hunt_sightings_flag }
+}
+
+xjb_arrived = {
+ has_character_flag = xjb_outside
+ exists = scope:xjb_site.county is_alive = yes is_imprisoned = no
+ trigger_if = { limit = { has_character_flag = xjb_grand_hunt }
+  xjb_hunter_high = yes scope:xjb_site.county = { xjb_bigcounty = yes }
+ }
+ trigger_else = { xjb_hunter_low = yes scope:xjb_site = { xjb_hill_ground = yes } }
+}
+xjb_can_send = {
+ xjb_arrived = yes
+ scope:xjb_helper ?= { xjb_helper_ok = yes }
+ scope:activity ?= { any_attending_character = { this = scope:xjb_helper } }
+}
+
+xjb_free = {
+ xjb_at_home = yes
+ NOR = { exists = involved_activity has_character_flag = xjb_busy has_character_modifier = xj_torn_channels has_character_flag = xjb_outside }
+}
+xjb_near_feud = {
+ is_alive = yes is_ai = yes this != scope:xjb_leader
+ NOR = { has_relation_nemesis = scope:xjb_leader has_relation_rival = scope:xjb_leader }
+}
+xjb_local_risk = {
+ xjb_young = yes xjb_at_home = yes
+ scope:xjb_place.holder ?= this
+}
+
+xjb_contractor = {
+ xjb_fit = yes xj_rank >= 2 xj_rank < 4 is_ai = yes
+ this != scope:xjb_leader is_landed = yes
+ NOR = { is_liege_or_above_of = scope:xjb_leader is_vassal_or_below_of = scope:xjb_leader }
+}
+xjb_can_reward = {
+ is_incapable = no exists = capital_county exists = scope:xjb_leader
+ is_ai = yes is_alive = yes is_ruler = yes is_landed = yes is_adult = yes is_imprisoned = no
+ gold >= 39 this != scope:xjb_leader xj_field_rank < 5
+ NOR = { is_at_war_with = scope:xjb_leader has_relation_nemesis = scope:xjb_leader has_relation_rival = scope:xjb_leader }
+ OR = { any_war_enemy = { xjb_contractor = yes } xjb_has_report = yes }
+}
+# 外聘不得请到自家上下级。无外人可请时，只有直属主君可以另行召见。
+xjb_pays = {
+ xjb_can_reward = yes
+ NOT = { is_liege_or_above_of = scope:xjb_leader }
+ NOT = { is_vassal_or_below_of = scope:xjb_leader }
+}
+xjb_may_order = {
+ xjb_can_reward = yes
+ scope:xjb_leader.liege ?= this
+}
+xjb_receive = {
+ this = scope:xjb_leader xjb_foundation = yes xjb_at_home = yes
+ is_ruler = yes is_landed = yes
+ NOR = { exists = involved_activity has_character_modifier = xj_torn_channels has_character_flag = xjb_outside }
+}
+xjb_wet_land = {
+ OR = { this = title:c_xj_shui this = title:c_xj_yuehu this = title:c_xj_lichuan this = title:c_xj_meichi this = title:c_xj_lijing is_riverside_county = yes is_coastal_county = yes }
+}
+xjb_eligible_job = {
+ xjb_receive = yes
+ NOT = { exists = scope:xjb_caller }
+ scope:xjb_hirer ?= { xjb_pays = yes }
+ NOT = { exists = scope:xjb_foe }
+ scope:xjb_place ?= { xjb_bigcounty = yes holder ?= { OR = { this = scope:xjb_hirer is_vassal_or_below_of = scope:xjb_hirer } } }
+}
+xjb_external_war = {
+ xjb_receive = yes
+ NOT = { exists = scope:xjb_caller }
+ scope:xjb_hirer ?= { xjb_pays = yes }
+ scope:xjb_foe ?= { xjb_contractor = yes is_at_war_with = scope:xjb_hirer }
+ scope:xjb_hirer.capital_county ?= scope:xjb_place
+}
+xjb_own_cave = {
+ xjb_receive = yes
+ NOT = { exists = scope:xjb_hirer }
+ scope:xjb_caller ?= { xjb_may_order = yes }
+ NOT = { exists = scope:xjb_foe }
+ scope:xjb_place ?= { xjb_bigcounty = yes holder ?= { OR = { this = scope:xjb_caller is_vassal_or_below_of = scope:xjb_caller } } }
+}
+xjb_own_war = {
+ xjb_receive = yes
+ NOT = { exists = scope:xjb_hirer }
+ scope:xjb_caller ?= { xjb_may_order = yes }
+ scope:xjb_foe ?= { xjb_contractor = yes is_at_war_with = scope:xjb_caller }
+ scope:xjb_caller.capital_county ?= scope:xjb_place
+}
+
+# 真人、真行程、真货。随从中另有修士或护卫便不拦截。
+xjb_unescorted = {
+ xjb_fit = yes xj_rank >= 2 xj_rank <= 3
+ current_travel_plan ?= {
+  travel_plan_owner ?= prev
+  NOT = { any_entourage_character = { this != prev.travel_plan_owner OR = { xj_field_rank >= 1 prowess >= 10 } } }
+ }
+ OR = { xj_has_pill = yes xj_has_balm = yes xjb_n_rare >= 1 }
+ NOT = { has_character_flag = xjb_stopped }
+}
+xjb_balance_due = {
+ scope:xjb_foe ?= { is_alive = yes is_ai = yes this != scope:xjb_leader }
+ OR = {
+  scope:xjb_loot ?= { artifact_owner ?= scope:xjb_foe }
+  AND = { NOT = { exists = scope:xjb_loot } scope:xjb_foe = { xjb_n_rare >= 1 } }
+ }
+}
+xjb_land_ambush = {
+ xjb_foundation = yes xjb_at_home = yes xjb_balance_due = yes
+ scope:xjb_foe = { xjb_unescorted = yes is_travelling = yes location ?= scope:xjb_site }
+ scope:xjb_site.county.holder ?= this
+ scope:xjb_foe = { NOT = { is_liege_or_above_of = scope:xjb_leader } }
+}
+xjb_family_can_act = {
+ this != scope:xjb_leader this != scope:xjb_foe is_ai = yes is_adult = yes is_alive = yes is_imprisoned = no xj_rank < 5
+}
+
+xjb_summoner = {
+ is_alive = yes is_imprisoned = no this != scope:xjb_leader
+ NOR = { has_relation_rival = scope:xjb_leader has_relation_nemesis = scope:xjb_leader is_at_war_with = scope:xjb_leader }
+ OR = {
+  AND = { is_landed = yes scope:xjb_leader = { is_vassal_or_below_of = prev } }
+  AND = { xjb_able = yes OR = {
+   scope:xjb_leader.var:xjb_oath ?= this
+   scope:xjb_leader.var:xj_inspiration ?= this
+   scope:xjb_leader.var:xjb_owner ?= this
+   scope:xjb_leader.var:xjq_watched ?= this
+  } }
+ }
+}
+xjb_rebel = {
+ is_alive = yes is_ai = yes is_imprisoned = no is_landed = yes this != scope:xjb_leader
+ xjb_fit = yes xj_rank >= 3 is_at_war_with = scope:xjb_caller
+ OR = { is_vassal_or_below_of = scope:xjb_caller AND = { is_at_war_with_liege = yes liege ?= scope:xjb_caller } }
+}
+xjb_call_live = {
+ xjb_purple = yes xjb_at_home = yes scope:xjb_caller ?= { xjb_summoner = yes }
+ exists = scope:xjb_place.holder
+ trigger_if = { limit = { exists = scope:xjb_foe }
+  scope:xjb_foe = { xjb_rebel = yes capital_county ?= scope:xjb_place }
+ }
+ trigger_else = {
+  scope:xjb_place = {
+   xjb_bigcounty = yes
+   holder ?= { OR = { this = scope:xjb_caller is_vassal_or_below_of = scope:xjb_caller this = scope:xjb_leader is_vassal_or_below_of = scope:xjb_leader } }
+  }
+ }
+}
+xjb_broken = {
+ # 暴露只与战争、领地遭占或失序有关。
+ OR = { is_at_war = yes capital_county ?= { OR = { county_control < 45 any_county_province = { is_occupied = yes } } } }
+}
+xjb_fellow = {
+ is_ai = yes xjb_purple = yes xjb_at_home = yes is_landed = yes this != scope:xjb_leader
+ NOR = { is_at_war_with = scope:xjb_leader has_relation_nemesis = scope:xjb_leader has_character_flag = xjb_explored has_character_modifier = xj_torn_channels }
+ NOR = { is_liege_or_above_of = scope:xjb_leader is_vassal_or_below_of = scope:xjb_leader }
+}
+xjb_keybearer = {
+ is_alive = yes xj_practices = yes xj_rank >= 1 xj_rank < 4 is_adult = yes is_imprisoned = no xjb_at_home = yes xj_has_manual = yes
+ xjq_line_key > 0 xjq_line_key = scope:xjb_leader.xjq_line_key
+}
+xjb_lock = {
+ # 两位上修若已有真本，不需再查引路人。没有引路人时不生成其人物条件提示。
+ trigger_if = {
+  limit = { xj_has_manual = yes xjq_line_key > 0 }
+  always = yes
+ }
+ trigger_else_if = {
+  limit = { scope:xjb_fellow ?= { xj_has_manual = yes xjq_line_key > 0 xjq_line_key = scope:xjb_leader.xjq_line_key } }
+  always = yes
+ }
+ trigger_else_if = {
+  limit = { exists = scope:xjb_guide }
+  scope:xjb_guide = { xjb_keybearer = yes employer ?= scope:xjb_leader }
+ }
+ trigger_else = { always = no }
+}
+xjb_ruin_live = {
+ xjb_purple = yes xjb_at_home = yes xjb_broken = yes xjb_lock = yes
+ scope:xjb_fellow ?= { xjb_fellow = yes }
+ capital_county ?= scope:xjb_place
+ NOT = { has_character_flag = xjb_explored }
+}
+# 两名修士须有余力应战。旧府在动手前已封口，过路者已有被截标记，不能再取开局条件判断当事物。
+xjdc_free = {
+ xjb_fit = yes xj_friendly_spar = yes
+ NOR = { has_variable = xj_foe has_character_flag = xj_red_duel }
+}
+xjdc_valid = {
+ exists = scope:xjdc_case exists = scope:xjb_fighter exists = scope:xjb_foe exists = scope:xj_enemy this = scope:xjb_fighter
+ xjb_fit = yes has_character_flag = xj_red_duel
+ scope:xjb_foe ?= { this = scope:xj_enemy this != scope:xjb_fighter xjb_fit = yes }
+ trigger_if = { limit = { scope:xjdc_case = 1 } exists = scope:xjb_finder exists = scope:xjb_bottle xjb_bottle_live = yes }
+ trigger_else_if = { limit = { scope:xjdc_case = 2 }
+  scope:xjb_principal ?= { is_alive = yes } exists = scope:xjb_leader exists = scope:xjb_place
+  OR = {
+   AND = { exists = scope:xjb_hirer scope:xjb_principal ?= scope:xjb_hirer xjb_external_war = yes }
+   AND = { exists = scope:xjb_caller scope:xjb_principal ?= scope:xjb_caller xjb_own_war = yes }
+  }
+ }
+ trigger_else_if = { limit = { scope:xjdc_case = 3 } exists = scope:xjb_leader xjb_balance_due = yes exists = scope:xjb_site }
+ trigger_else_if = { limit = { scope:xjdc_case = 4 } scope:xjb_collector ?= scope:xjb_foe }
+ trigger_else_if = { limit = { scope:xjdc_case = 5 } exists = scope:xjb_place exists = scope:xjb_leader exists = scope:xjb_caller xjb_call_live = yes }
+ trigger_else_if = { limit = { scope:xjdc_case = 6 } exists = scope:xjb_fellow exists = scope:xjb_place scope:xjb_foe ?= scope:xjb_fellow }
+ trigger_else = { OR = {
+  AND = { scope:xjdc_case = 7 scope:xjb_foe ?= { xjys_unrelated = yes is_landed = yes xj_rank = 2 NOT = { has_variable = xjys_spring } } }
+  AND = { scope:xjdc_case = 8 scope:xjb_foe ?= { xjys_unrelated = yes xj_rank = 2 } }
+  AND = { scope:xjdc_case = 9 scope:xjb_foe ?= { xjys_unrelated = yes has_trait = xuanjian_sword_dao xj_rank = 3 } }
+ } }
+}

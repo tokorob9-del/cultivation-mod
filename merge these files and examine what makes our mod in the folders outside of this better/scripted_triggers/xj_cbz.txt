@@ -1,0 +1,55 @@
+﻿xj_cbz_hero = {
+ this ?= character:xj_1057 is_alive = yes is_landed = yes is_imprisoned = no xj_is_monk = no dynasty ?= dynasty:xj_house_7 has_game_rule = xjj_annals has_character_flag = xj_cbz_story
+}
+
+xj_cbz_jiao = {
+ is_alive = yes is_imprisoned = no is_adult = yes xj_rank >= 2 xj_rank < 4 xj_is_monk = no has_first_name = xj_cj_jiao father ?= character:xj_4 dynasty ?= dynasty:xj_house_1
+}
+
+xj_cbz_lake = {
+ character:xj_4 ?= { any_child = { xj_cbz_jiao = yes } }
+}
+
+xj_cbz_seat = {
+ has_trait = xj_path_water has_trait = xj_r21 xj_five_known = yes xj_way2 = yes NOR = { has_character_flag = xj_sealing has_character_flag = xj_gathering }
+}
+
+xj_cbz_mirror = {
+ xj_cbz_contact = yes intrigue >= 18 learning >= 15 var:xj_witness >= 4 var:xj_clue >= 5 var:xj_left >= 65
+}
+
+xj_cbz_marked = {
+ is_alive = yes is_imprisoned = no has_character_flag = xj_cbz_probed father ?= character:xj_4 dynasty ?= dynasty:xj_house_1
+}
+
+xj_cbz_contact = {
+ has_character_flag = xj_cbz_seen character:xj_4 ?= { any_child = { xj_cbz_marked = yes xj_cbz_jiao = yes } }
+}
+
+xj_cbz_book = {
+ any_character_artifact = { has_variable = xj_cbz_ritual }
+}
+
+xj_cbz_twig = {
+ any_character_artifact = { has_variable = xj_cbz_branch }
+}
+
+xj_cbz_east_altar = {
+ xj_cbz_hero = yes var:xj_cbz_step ?= 5 NOT = { has_character_flag = xj_cbz_dialog } xj_rank = 4 has_trait = xj_path_water has_global_variable = xj_cbz_east
+}
+
+xj_cbz_first = {
+ xj_cbz_east_altar = yes xj_cbz_balance = 0
+}
+
+xj_cbz_second = {
+ xj_cbz_east_altar = yes xj_cbz_balance = 300
+}
+
+xj_cbz_idle = {
+ NOT = { has_character_flag = xj_cbz_stalking }
+}
+
+xj_cbz_fund = {
+ xj_cbz_book = yes var:xj_power >= 4 var:xj_clue >= 2
+}

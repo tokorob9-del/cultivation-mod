@@ -1,0 +1,22 @@
+﻿xjmt_can_teach = {
+ xjmt_allowed = yes var:xj_mercy >= 30
+ scope:xjmt_envoy ?= { xjmt_under = yes xjgs_safe = yes }
+ OR = {
+  AND = { xjgs_path = yes scope:xjmt_envoy ?= { xjgs_path = yes NOT = { has_character_flag = xjgs_seen } } }
+  AND = { xjfs_current = yes OR = { xjfs_speaker = yes has_character_flag = xjmp_independent }
+   scope:xjmt_envoy ?= { xjfs_junior = yes opinion = { target = scope:xjmt_lord value >= 0 } }
+  }
+ }
+}
+xjmt_can_guard = {
+ xjmt_allowed = yes var:xj_mercy >= 24
+ scope:xjmt_envoy ?= { xjmt_under = yes is_landed = yes is_adult = yes
+  NOT = { has_character_modifier = xjmt_aegis }
+ }
+}
+xjmt_can_aid = {
+ xjmt_allowed = yes NOT = { has_character_modifier = xjmp_promise } var:xj_mercy >= 36 xjfs_seven = yes NOT = { has_character_flag = xjmp_independent }
+ scope:xjmt_envoy ?= { xjmt_under = yes xjfs_speaker = yes
+  var:xj_karma < 5 NOT = { has_character_flag = xjfs_image }
+ }
+}

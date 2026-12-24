@@ -1,0 +1,71 @@
+﻿xj_feng_hero = {
+ this ?= character:xjj_feng xjxf_house = yes has_game_rule = xjj_annals has_character_flag = xj_feng_story
+}
+
+xj_feng_siege = {
+ xjxf_door = yes xjxf_siege = yes NOT = { has_global_variable = xjxf_bo }
+}
+
+xj_feng_aid = {
+ xj_feng_siege = yes var:xj_power >= 4 OR = { has_character_flag = xjxf_open AND = { intrigue >= 16 var:xj_clue >= 3 } }
+}
+
+xj_feng_fit = {
+ is_alive = yes is_imprisoned = no xj_is_monk = no has_trait = xj_path_metal xj_rank = 3
+}
+
+xj_feng_wed = {
+ xjxf_safe = yes xjxf_ties = yes NOT = { has_global_variable = xjxf_he } NOT = { xjxf_mother = yes }
+}
+
+xj_feng_heir = {
+ xjxf_recipient = yes
+}
+
+xj_feng_bow = {
+ xjxf_sealed = yes xj_feng_fit = yes
+}
+
+xj_feng_child = {
+ xjxf_child = yes global_var:xjxf_yan ?= { is_adult = yes is_imprisoned = no xj_is_monk = no }
+}
+
+xj_feng_resist = {
+ xj_feng_bow = yes OR = { prowess >= 55 AND = { has_trait = xj_r18 has_character_modifier = xj_feng_arrow_intent_modifier } } var:xj_power >= 6 var:xj_clue >= 4
+}
+
+xj_feng_fall = {
+ xj_feng_fit = yes var:xj_witness >= 3 var:xj_power >= 4
+}
+
+xj_feng_pledge = {
+ has_character_flag = xj_feng_saved xj_feng_child = yes any_character_artifact = { has_variable = xj_feng_goose }
+}
+
+xj_feng_married = {
+ xjxf_mother = yes global_var:xjj_yu ?= { is_spouse_of = character:xjj_feng }
+}
+
+xj_feng_kin = {
+ is_alive = yes is_landed = yes dynasty ?= dynasty:xj_house_1 NOT = { this ?= character:xjj_feng }
+}
+
+xj_feng_haven = {
+ OR = { title:d_xj_li.holder ?= { xj_feng_kin = yes } character:xj_4 ?= { xj_feng_kin = yes } dynasty:xj_house_1.dynast ?= { xj_feng_kin = yes } }
+}
+
+xj_feng_owe = {
+ has_global_variable = xj_feng_debt xj_feng_haven = yes
+}
+
+xj_feng_home = {
+ has_global_variable = xj_feng_fallen has_trait = xj_b3 xjfs_current = yes xj_feng_haven = yes
+}
+
+xj_feng_shield = {
+ has_global_variable = xj_feng_white any_character_artifact = { has_variable = xjxf_item has_variable = xj_feng_shenbai }
+}
+
+xj_feng_print = {
+ has_global_variable = xj_ntx_sea any_character_artifact = { has_variable = xj_ntx_seal }
+}

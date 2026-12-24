@@ -1,0 +1,40 @@
+﻿xjgs_path = {
+ xj_is_monk = yes
+ OR = { has_trait = xjgs_sutra has_trait_with_flag = xjmt_legacy AND = { faith = faith:xj_line_liao NOT = { has_trait = xjfs_form } } }
+}
+xjgs_proven = { OR = { has_trait = xj_zhibei_faxiang has_trait = xjgs_body has_trait = xjfs_form } }
+xjgs_safe = {
+ is_alive = yes is_imprisoned = no is_incapable = no is_travelling = no is_at_war = no
+ NOT = { exists = involved_activity }
+}
+xjgs_own = {
+ xjgs_path = yes has_trait = xjgs_sutra xjgs_proven = no xjgs_safe = yes
+}
+xjgs_first = {
+ xjgs_own = yes age >= 12 has_trait_with_flag = xjmt_stage_1 var:xj_mercy >= 24
+ has_trait_xp = { trait = xjgs_sutra value >= 20 }
+}
+xjgs_second = {
+ xjgs_own = yes is_adult = yes has_trait_with_flag = xjmt_stage_2 var:xj_mercy >= 108 var:xj_karma < 3
+ has_trait_xp = { trait = xjgs_sutra value >= 60 }
+ has_character_flag = xjgs_bond
+}
+xjgs_focus = {
+ xjgs_own = yes has_trait_with_flag = xjmt_stage_4 NOT = { has_variable = xjgs_hand }
+}
+xjmp_prayer_ready = {
+ xjgs_path = yes has_trait = xjgs_sutra xjgs_proven = no has_trait_with_flag = xjmt_stage_4 is_adult = yes
+ has_trait_xp = { trait = xjgs_sutra value >= 90 }
+ var:xj_mercy >= 120 var:xj_karma < 3
+ has_variable = xjgs_hand has_character_flag = xjgs_bond
+ NOR = { has_character_flag = xjgs_maturing has_character_modifier = xjgs_veil has_character_modifier = xjjt_wound has_character_flag = xjq_changing }
+}
+xjgs_last = { xjgs_safe = yes xjmp_prayer_ready = yes }
+xjgs_special = { this ?= global_var:xjj_tian var:xjjt_path ?= 3 }
+xjgs_is_free = { NOR = { has_character_flag = xjgs_busy has_character_flag = xj_homily } }
+xjgs_meditate = { xjgs_path = yes xjgs_safe = yes xjgs_is_free = yes }
+xjgs_maha = { xjgs_path = yes has_trait_with_flag = xjmt_stage_4 }
+xjgs_old_monk = { xjgs_path = yes is_alive = yes }
+xjgs_protected = {
+ OR = { has_trait = xjjt_ghost AND = { has_character_flag = xjj_tian has_game_rule = xjj_annals } }
+}

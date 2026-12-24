@@ -1,0 +1,7 @@
+﻿xjc_unassigned = {
+ is_alive = yes is_landed = yes highest_held_title_tier >= tier_county
+ exists = capital_county exists = primary_title
+ NOT = { has_character_flag = xj_hidden_court }
+ OR = { has_government = administrative_government has_government = celestial_government has_government = clan_government has_government = ecclesiastical_government has_government = feudal_government has_government = herder_government has_government = holy_order_government has_government = japan_administrative_government has_government = japan_feudal_government has_government = landless_adventurer_government has_government = mandala_government has_government = mercenary_government has_government = merchant_government has_government = meritocratic_government has_government = monastic_holy_order_government has_government = nomad_government has_government = republic_government has_government = steppe_admin_government has_government = theocracy_government has_government = tribal_government has_government = wanua_government }
+ any_held_title = { tier = tier_county is_landless_type_title = no is_noble_family_title = no }
+}

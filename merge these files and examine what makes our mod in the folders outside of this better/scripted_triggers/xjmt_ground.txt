@@ -1,0 +1,21 @@
+﻿xjmt_dignity = {
+ tier = tier_empire is_landless_type_title = yes
+ OR = { has_variable = xjq_spirit this = title:e_xjjt_lotus }
+}
+xjmt_seated = {
+ xjgs_proven = yes primary_title ?= { xjmt_dignity = yes }
+ var:xjmt_ground ?= primary_title
+}
+xjmt_still = { xjmt_seated = yes xjq_in_heaven = yes xjq_needs_handover = no }
+xjmt_allowed = {
+ xjmt_still = yes xjgs_safe = yes NOT = { has_character_flag = xjmt_spoken }
+ OR = { xjgs_path = yes xjfs_south = yes xjfs_open = yes has_character_flag = xjmp_independent }
+}
+xjmt_disciple = {
+ xjq_valid_deputy = yes is_adult = yes faith = scope:xjq_elder.faith xj_is_monk = yes is_incapable = no
+}
+xjmt_under = {
+ is_alive = yes is_imprisoned = no is_incapable = no xjgs_proven = no xj_is_monk = yes
+ this != scope:xjmt_lord faith = scope:xjmt_lord.faith age >= 12
+ NOT = { is_at_war_with = scope:xjmt_lord }
+}

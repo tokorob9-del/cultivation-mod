@@ -1,0 +1,177 @@
+﻿xjg_cultivator = {
+ is_alive = yes is_adult = yes is_ruler = yes xj_is_monk = no
+ xj_rank = 4 xj_practices = yes
+ NOR = { has_trait = xj_suishadow has_character_flag = xj_hidden_court }
+}
+xjg_free = {
+ is_imprisoned = no is_incapable = no is_physically_able = yes
+ NOR = {
+  has_character_flag = xj_gathering has_character_flag = xj_sealing has_character_flag = xj_kan_live
+  has_character_flag = xj_collapsing has_character_flag = xjg_waiting
+  has_character_modifier = xj_torn_channels has_character_modifier = xj_sword_wound
+  has_character_modifier = xj_burn has_character_modifier = xj_fault has_character_modifier = xj_silence
+  has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3
+  exists = var:xj_foe exists = involved_activity is_travelling = yes is_commanding_army = yes
+ }
+}
+xjg_peer = {
+ is_alive = yes xj_field_rank = 4
+ OR = {
+  AND = { xj_rank = 4 var:xj_ways >= 3 xj_actual_arts >= 3 }
+  has_trait_with_flag = xjmt_stage_4
+ }
+}
+xjg_risk = {
+ NOT = { scope:xjs_terms ?= flag:spar }
+ xj_duel_here = yes var:xj_round = 4 var:xj_gap = 0 xj_escaped = no
+ OR = { xj_duel_up = yes xj_duel_down = yes }
+ trigger_if = {
+  limit = { exists = scope:xjat_step }
+  exists = scope:xjat_kind scope:xjat_kind = 1 xjat_pair_live = yes
+ }
+ trigger_else = { has_character_flag = xj_red_duel }
+ xjg_peer = yes
+ scope:xj_enemy = { xjs_other = yes }
+}
+xjg_can_unite = {
+ xjg_cultivator = yes xjg_free = yes xj_five_known = yes xj_has_manual = yes
+ NOT = { has_character_flag = xjg_allied_five }
+ var:xj_qi >= 20 var:xj_tuition >= 3 var:xj_witness >= 2
+}
+
+# 《服丹》《一梦》《宝土位别》《山下星辰》。按当前本命道途复核，借参异法不改门庭。
+xjg_lunar = {
+ custom_tooltip = { text = xjg_lunar_tt
+  OR = { has_trait = xj_path_moon has_trait = xj_path_frost has_trait = xj_path_dark has_trait = xj_path_weak has_trait = xj_path_cold }
+ }
+}
+xjg_solar = {
+ custom_tooltip = { text = xjg_solar_tt
+  OR = { has_trait = xj_path_solar has_trait = xj_path_change has_trait = xj_path_sun }
+  xjg_lunar = no
+ }
+}
+xjg_moon_known = { xjg_lunar = yes has_character_flag = xjq_read_jielin }
+xjg_sun_known = { xjg_solar = yes has_character_flag = xjg_read_sun }
+xjg_trained = {
+ custom_tooltip = { text = xjg_trained_tt
+  OR = { xjg_moon_known = yes xjg_sun_known = yes }
+ }
+}
+xjg_can_study_sun = {
+ xjg_solar = yes xjg_sun_known = no xjg_cultivator = yes xjg_free = yes xj_has_manual = yes
+ var:xj_qi >= 20 var:xj_tuition >= 3 var:xj_leaf >= 2 var:xj_witness >= 3
+}
+xjg_can_study_sword = {
+ xjg_lunar = no xjg_solar = no xj_sought_star = yes xjg_free = yes xj_has_manual = yes
+ NOT = { has_character_flag = xjg_read_blade }
+ var:xj_qi >= 20 var:xj_tuition >= 3 var:xj_leaf >= 2
+}
+xjg_sword_known = {
+ custom_tooltip = { text = xjg_sword_known_tt
+  OR = {
+   xjg_trained = yes
+   AND = { xjg_lunar = no xjg_solar = no has_character_flag = xjg_read_blade }
+  }
+ }
+}
+xjg_prepare = {
+ xjg_cultivator = yes is_ai = no xjg_trained = yes xjg_free = yes
+ NOR = { has_character_flag = xj_follow_star has_character_flag = xjg_depart }
+}
+xjg_intent = {
+ has_character_flag = xjg_depart xjg_trained = yes
+ NOR = { has_character_flag = xj_follow_star has_character_flag = xj_kan_live }
+}
+xjg_chosen = {
+ OR = {
+  xjg_intent = yes
+  AND = { has_character_flag = xj_follow_star xj_can_turn_star = yes xjq_line_key > 0 }
+  AND = { NOR = { has_character_flag = xjg_depart has_character_flag = xj_follow_star } xj_claimable = yes xj_goal_id > 0 }
+ }
+}
+xjg_kept = {
+ OR = {
+  AND = {
+   var:xj_gmode = 5 has_character_flag = xj_follow_star
+   NOR = { has_character_flag = xjg_by_light has_character_flag = xj_kan_live }
+   xj_can_turn_star = yes xjq_line_key > 0 var:xj_gtarget = xjq_line_key
+  }
+  # 旧档已到坛前的长庚仍按原先锁定的席位复核。
+  AND = { has_character_flag = xjg_by_light xjg_intent = yes var:xj_gmode = 4 var:xj_gtarget = xjq_line_key }
+  AND = {
+   NOR = { has_character_flag = xjg_by_light has_character_flag = xjg_depart }
+   var:xj_gmode >= 1 var:xj_gmode <= 3 var:xj_route = var:xj_gmode var:xj_borrow = var:xj_gborrow
+   xj_claimable = yes xj_goal_id = var:xj_gtarget
+  }
+ }
+}
+
+xjg_pillar = {
+ is_alive = yes is_ruler = yes xj_is_monk = no xj_upper_body = yes
+ NOT = { has_character_flag = xj_unplaced }
+ OR = { xjc_gold_seat = yes xjc_tai_seat = yes }
+}
+xjg_sheltered = {
+ exists = var:xjg_anchor
+ var:xjg_anchor ?= { xjg_pillar = yes var:xjg_client ?= prev }
+}
+xjg_vacancy = { NOR = { xj_way1 = yes xj_way2 = yes xj_way3 = yes } }
+xjg_jammed = {
+ OR = { xjg_vacancy = yes has_character_flag = xjg_missed has_character_modifier = xj_golden_scar }
+}
+xjg_wants_shelter = {
+ OR = {
+  AND = {
+   xjg_cultivator = yes is_landed = yes has_trait = xj_r21 highest_held_title_tier >= tier_county
+   xjg_jammed = yes xj_five_known = yes xj_ready = yes
+   var:xj_rice >= 90 var:xj_power >= 8 var:xj_tuition >= 3 var:xj_witness >= 4
+   NOR = { has_character_modifier = xj_golden_scar has_character_flag = xjg_depart has_character_flag = xj_follow_star }
+  }
+  AND = {
+   has_trait = xjg_shendan has_trait = xj_r22 xjq_in_heaven = yes has_character_flag = xj_unplaced
+   var:xj_tuition >= 3 var:xj_clue >= 5
+  }
+ }
+ is_alive = yes is_at_war = no
+ is_imprisoned = no is_incapable = no is_physically_able = yes
+ NOR = {
+  has_character_flag = xj_gathering has_character_flag = xj_sealing has_character_flag = xj_kan_live
+  has_character_flag = xj_collapsing has_character_modifier = xj_silence has_character_modifier = xj_fault
+  has_character_modifier = xj_burn has_character_modifier = xj_torn_channels has_character_modifier = xj_sword_wound
+  has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3
+  exists = var:xj_foe exists = involved_activity is_travelling = yes is_commanding_army = yes
+ }
+}
+xjg_can_ask = {
+ xjg_wants_shelter = yes custom_tooltip = { text = xjg_no_guide_tt xjg_sheltered = no } NOT = { has_character_flag = xjg_waiting }
+}
+xjg_related = {
+ OR = {
+  AND = { xjq_line_key > 0 xjq_line_key = scope:xjg_petitioner.xjq_line_key }
+  AND = { exists = dynasty dynasty ?= scope:xjg_petitioner.dynasty }
+  scope:xjg_petitioner.var:xj_master ?= this
+  var:xjq_home.holder ?= scope:xjg_petitioner
+ }
+}
+xjg_can_patronize = {
+ is_alive = yes this != scope:xjg_petitioner
+ xjq_in_heaven = yes xjg_pillar = yes xj_open_sky = yes
+ xjg_related = yes is_imprisoned = no
+ NOR = {
+  has_relation_rival = scope:xjg_petitioner has_relation_nemesis = scope:xjg_petitioner
+  is_at_war_with = scope:xjg_petitioner
+  opinion = { target = scope:xjg_petitioner value < -10 }
+  has_character_flag = xjg_waiting
+ }
+}
+xjg_willing = {
+ is_ai = yes xjg_can_patronize = yes
+ NOT = { exists = var:xjg_client }
+}
+xjg_sealed = {
+ has_character_flag = xjg_inducting has_character_flag = xjg_waiting
+ xjg_sheltered = yes has_trait = xj_r21 xjg_wants_shelter = yes
+}
+
+xjg_at_second = { xjg_intent = yes xj_phase_2 = yes var:xj_gbridle = 0 }

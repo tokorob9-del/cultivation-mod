@@ -1,0 +1,85 @@
+﻿xj_sky_reader = {
+ is_alive = yes is_adult = yes is_ruler = yes is_imprisoned = no
+ xj_rank < 5 NOT = { has_character_modifier = xj_sky_wait }
+ gold >= 15 has_variable = xj_rice var:xj_rice >= 8
+}
+
+xj_trace_0 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_0 } exists = character:xj_1201 character:xj_1201 = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_trace_1 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_1 } exists = character:xj_1202 character:xj_1202 = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_trace_2 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_2 } exists = character:xj_1203 character:xj_1203 = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_trace_3 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_3 } exists = character:xj_1204 character:xj_1204 = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_trace_4 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_4 } exists = character:xj_1601 character:xj_1601 = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_trace_5 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_5 } exists = character:xj_1605 character:xj_1605 = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_trace_6 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_6 } exists = character:xj_1603 character:xj_1603 = { is_alive = yes xj_open_sky = yes } OR = { NOT = { has_variable = xj_bills } var:xj_bills < 6 }
+}
+
+xj_trace_7 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_7 } exists = character:xj_1606 character:xj_1606 = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_trace_8 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_8 }
+}
+
+xj_trace_9 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_9 }
+}
+
+xj_trace_10 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_10 }
+}
+
+xj_trace_11 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_11 }
+}
+
+xj_trace_12 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_12 }
+}
+
+xj_trace_13 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_13 }
+}
+
+xj_trace_14 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_14 }
+}
+
+xj_trace_15 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_15 }
+}
+
+xj_trace_16 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_16 }
+}
+
+xj_trace_17 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_17 }
+}
+
+xj_trace_18 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_18 }
+}
+
+xj_trace_19 = {
+ xj_sky_reader = yes NOT = { has_character_flag = xj_traced_19 }
+}

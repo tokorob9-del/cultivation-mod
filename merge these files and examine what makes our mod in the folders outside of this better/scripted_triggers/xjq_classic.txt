@@ -1,0 +1,25 @@
+﻿# 不以血缘、信仰或一招神通顶替修习。师父去世或离宗，已修之法仍在。
+xjq_other_way = {
+ OR = { xjg_trained = yes AND = { has_character_flag = xj_follow_star xjg_sword_known = yes } }
+}
+xjq_south_line = {
+ OR = { has_title = title:d_xj_chunyi has_title = title:d_xj_guan }
+}
+xjq_see_classic = {
+ custom_tooltip = { text = xjq_lineage_hint 
+ OR = {
+  xjq_south_line = yes
+  var:xj_witness >= 3
+  liege ?= { xjq_south_line = yes }
+  has_trait = xj_moon_art_4
+  var:xj_master ?= { is_alive = yes OR = { xjg_moon_known = yes xjq_south_line = yes } }
+ }
+ }
+}
+xjq_can_read = {
+ xj_rank = 4 xj_practices = yes xj_is_monk = no
+ xjg_lunar = yes xjg_free = yes xjg_moon_known = no
+ xjq_see_classic = yes xj_has_manual = yes
+ var:xj_qi >= 20 var:xj_tuition >= 3 var:xj_leaf >= 2
+ NOR = { has_character_flag = xj_gathering has_character_modifier = xj_burn has_character_modifier = xj_fault has_character_flag = xj_sealing is_imprisoned = yes }
+}

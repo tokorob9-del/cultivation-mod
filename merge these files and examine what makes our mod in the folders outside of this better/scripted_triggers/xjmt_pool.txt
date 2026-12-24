@@ -1,0 +1,18 @@
+﻿# 【推演补写】《人间事》按现行释门身份取人，所拜法相不充作使僧。
+xjmt_abbot = {
+ has_government = xj_abbey_government
+ xjgs_proven = no
+ OR = { xjgs_path = yes xjfs_current = yes }
+}
+xjmt_warden = {
+ xjys_present = yes is_ruler = no xj_is_monk = yes xjgs_proven = no
+ faith = root.faith
+}
+xjmt_bearer = {
+ xjys_stranger = yes has_trait = xj_b4 xjfs_seven = yes
+ xjfs_open = yes xjgs_proven = no is_landed = yes
+}
+xjmt_near_temple = {
+ xjys_stranger = yes xjmt_abbot = yes
+ OR = { has_relation_rival = root opinion = { target = root value <= -20 } }
+}

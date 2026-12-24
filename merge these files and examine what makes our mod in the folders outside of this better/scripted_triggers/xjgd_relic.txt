@@ -1,0 +1,47 @@
+﻿xjmp_bound_ground = {
+ has_variable = xjgd_old var:xjmp_holder ?= { is_alive = yes has_trait = xjfs_form has_character_flag = xjmp_independent }
+}
+xjgd_old_ground = {
+ tier = tier_county has_variable = xjgd_old xjmp_bound_ground = no
+}
+xjgd_owner = { any_held_title = { xjgd_old_ground = yes } }
+xjgd_location = {
+ global_var:xjgd_left > 0 is_landed = yes xjgd_owner = no
+ capital_county ?= { tier = tier_county holder ?= prev NOT = { has_variable = xjgd_old } }
+}
+xjgd_manual = {
+ xj_is_monk = yes is_landed = yes xjgs_proven = no NOT = { has_trait_with_flag = xjmt_stage_1 }
+}
+xjgd_can_seek = {
+ xjgd_manual = yes xjgd_location = yes xjgs_safe = yes
+ NOT = { has_character_flag = xjgd_sought } var:xj_mercy >= 18
+}
+xjgd_mine = {
+ scope:xjgd_place ?= { xjgd_old_ground = yes holder ?= prev }
+}
+xjgd_study = {
+ xjgd_mine = yes xj_is_monk = yes xjgs_safe = yes NOT = { has_character_flag = xjgd_confronted }
+ NOT = { scope:xjgd_place ?= { has_variable = xjgd_used } }
+}
+xjgd_can_hide = {
+ xjgd_mine = yes xjgs_safe = yes xj_is_monk = yes var:xj_mercy >= 15
+ NOT = { has_character_flag = xjgd_confronted }
+ scope:xjgd_place ?= { has_variable = xjgd_out }
+}
+xjgd_join = {
+ xjgd_mine = yes xjgs_safe = yes xjfs_current = yes xjgs_proven = no
+ OR = { xjfs_seven = yes xjfs_south = yes }
+ NOT = { faith = { has_variable = xjfs_expanded } }
+ NOT = { has_character_flag = xjgd_confronted }
+ OR = { has_trait_with_flag = xjmt_stage_4 has_trait = xj_b3 }
+}
+xjgd_public = { any_held_title = { xjgd_old_ground = yes has_variable = xjgd_out } }
+xjgd_watching = {
+ xjfs_seven = yes xjfs_speaker = yes is_ruler = yes var:xj_mercy >= 20
+ is_at_war = no NOT = { has_character_flag = xjgd_sent }
+}
+xjgd_open_door = { xjgd_public = yes xjgs_safe = yes NOR = { has_character_flag = xjgd_spared has_character_flag = xjgd_confronted } }
+xjgd_survives = {
+ xjgd_mine = yes xjgs_safe = yes scope:xjgd_place ?= { has_variable = xjgd_out }
+ scope:xjgd_taker ?= { xjfs_seven = yes xjfs_speaker = yes this != prev NOT = { is_at_war_with = prev } }
+}

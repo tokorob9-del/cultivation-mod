@@ -1,0 +1,95 @@
+﻿# 同一套人间与太虚的界限。已开战的派系交由战争复核，不在途中强制逐人。
+xjw_faction_opponent = {
+ trigger_if = {
+  limit = { exists = $OPPONENT$ }
+  custom_tooltip = {
+   text = xj_no_conquest_desc
+   $OPPONENT$ = { xj_war_untouchable = no }
+   OR = { xj_upper_body = yes $OPPONENT$ = { xj_upper_body = no } }
+  }
+ }
+}
+common_character_validity_trigger = {
+	trigger_if = {
+        limit = { NOT = { joined_faction ?= { faction_is_at_war = yes } } }
+        xjw_faction_opponent = { OPPONENT = $FACTION_TARGET$ }
+    }
+	custom_description = {
+		text = "FACTION_CANT_JOIN_CREATE_IMPRISONED"
+		trigger_if = {
+			limit = {
+				joined_faction ?= {
+					faction_is_at_war = yes
+				}
+			}
+		}
+		trigger_else = {
+			is_imprisoned = no
+		}
+	}
+
+	OR = {
+		$FACTION_TARGET$ = liege
+		any_character_active_contract = {
+			task_contract_target = $FACTION_TARGET$
+		}
+	}
+	highest_held_title_tier > tier_barony
+
+	#Not blocked through events
+	custom_description = {
+		text = character_blocked_from_joining
+		NOT = {
+			has_character_flag = joining_faction_block
+		}
+	}
+	
+	# You cannot start a faction against your bloc members
+	trigger_if = {
+		limit = {
+			government_is_japanese_trigger = yes
+			$FACTION_TARGET$ = { government_is_japanese_trigger = yes }
+			exists = house.house_confederation
+			exists = $FACTION_TARGET$.house.house_confederation
+		}
+		custom_tooltip = {
+			text = house_confederation_faction_blocker_tt
+			house.house_confederation != $FACTION_TARGET$.house.house_confederation
+		}
+	}
+	
+	NOT = { has_relation_blood_brother = $FACTION_TARGET$ }
+}
+base_faction_trigger = {
+	xjw_faction_opponent = { OPPONENT = scope:target }
+	is_incapable = no
+	NOT = { has_truce = scope:target }
+	NOT = { is_at_war_with = scope:target }
+	can_join_or_create_faction_against = {
+		who = scope:target
+		faction = $FACTION_TYPE$
+	}
+	scope:target = { NOT = { has_strong_hook = root } }
+	trigger_if = {
+		limit = {
+			government_has_flag = government_is_republic
+		}
+		is_landed = yes
+	}
+}
+# 郡县民变不能对太虚立战书。只拦起事，不改民怨和地面郡县的治理。
+immune_to_factions_trigger = {
+ OR = {
+  xj_war_untouchable = yes
+  xj_upper_body = yes
+  AND = {
+	has_variable = {
+		# Genghis Khan is immune to factions
+		name = is_temujin
+		# Seljuk leader is immune to factions too
+		name = is_seljuk
+	}
+
+  }
+ }
+}

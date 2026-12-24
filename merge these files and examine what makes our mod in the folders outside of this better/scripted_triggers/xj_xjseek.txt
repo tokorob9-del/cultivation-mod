@@ -1,0 +1,103 @@
+﻿xj_keeps_east = {
+ any_character_artifact = { has_variable = xj_obj_east }
+}
+
+xj_keeps_hill = {
+ any_character_artifact = { has_variable = xj_obj_hill }
+}
+
+xj_keeps_dew = {
+ any_character_artifact = { has_variable = xj_obj_dew }
+}
+
+xj_keeps_tide = {
+ any_character_artifact = { has_variable = xj_obj_tide }
+}
+
+xj_keeps_booklet = {
+ any_character_artifact = { has_variable = xj_obj_booklet }
+}
+
+xj_keeps_elixir = {
+ any_character_artifact = { has_variable = xj_obj_elixir }
+}
+
+xj_carries_yuan = {
+ OR = { xj_keeps_east = yes xj_keeps_hill = yes xj_keeps_dew = yes }
+}
+
+xj_new_dew = {
+ NOR = { has_global_variable = xj_found_dew exists = global_var:xj_cache_dew }
+}
+
+xj_might_seek = {
+ NOT = { has_trait = xj_suishadow } is_landed = yes is_adult = yes age >= 18 highest_held_title_tier >= tier_county
+ OR = { xj_rank >= 4 AND = { exists = primary_spouse primary_spouse = { xj_rank >= 4 } } }
+ xj_is_monk = no
+}
+
+xj_stores_seek = {
+ custom_tooltip = { text = xj_seek_stores_tt has_variable = xj_rice var:xj_rice >= 24 has_variable = xj_clue var:xj_clue >= 4 } custom_tooltip = { text = xj_seek_body_tt xj_in_dust = yes } custom_tooltip = { text = xj_seek_rest_tt NOR = { has_character_flag = xj_heir_done has_character_flag = xj_cradle has_character_flag = xj_resting } }
+}
+
+xj_sea_house = {
+ OR = { has_government = xj_sea_government xj_port_hai = yes }
+}
+
+xj_forge_doctor = {
+ OR = { has_trait = xj_path_cinnabar has_trait = xj_path_sun xj_port_zi = yes }
+}
+
+xj_wind_window = {
+ OR = {
+ AND = { current_month >= 2 current_month <= 4 }
+ AND = { current_month >= 8 current_month <= 10 }
+}
+}
+
+xj_wind_hand = {
+ OR = { has_character_modifier = xj_sea_lantern has_trait = xj_path_water has_trait = xj_path_hidden has_trait = xj_path_weak has_trait = xj_path_sky has_trait = xj_path_dark has_trait = xj_path_sun }
+}
+
+xj_on_quay = {
+ has_character_flag = xj_seeking var:xj_leg = 1 NOT = { has_character_flag = xj_taken }
+}
+
+xj_before_lake = {
+ has_character_flag = xj_seeking var:xj_leg = 2 NOT = { has_character_flag = xj_watched }
+}
+
+xj_parent_fit = {
+ is_alive = yes is_adult = yes age >= 18 is_imprisoned = no is_physically_able = yes
+ xj_in_dust = yes xj_is_monk = no
+ NOR = {
+  has_trait = eunuch_1 has_trait = celibate has_trait = infertile has_trait = devoted
+  has_character_flag = xj_resting has_character_flag = xj_heir_done has_character_flag = xj_cradle
+ }
+ OR = { xj_rank >= 4 can_have_children = yes }
+ trigger_if = { limit = { is_female = yes } is_pregnant = no }
+}
+
+xj_parents_ready = {
+ xj_parent_fit = yes exists = primary_spouse
+ primary_spouse = { xj_parent_fit = yes primary_spouse = prev }
+ OR = { xj_rank >= 4 primary_spouse = { xj_rank >= 4 } }
+ OR = {
+  AND = { is_female = yes primary_spouse = { is_female = no } }
+  AND = { is_female = no primary_spouse = { is_female = yes } }
+ }
+}
+
+xj_may_conceive = {
+ xj_parents_ready = yes xj_carries_yuan = yes has_character_modifier = xj_lake_mist
+ primary_spouse = { OR = { is_ai = yes var:xj_vowed_to ?= prev } }
+ has_variable = xj_power var:xj_power >= 6
+}
+
+xj_warm_yang = {
+ OR = { has_trait = xj_path_sun primary_spouse ?= { has_trait = xj_path_sun } }
+}
+
+xj_cold_yin = {
+ OR = { has_trait = xj_path_dark primary_spouse ?= { has_trait = xj_path_dark } }
+}

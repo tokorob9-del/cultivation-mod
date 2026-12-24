@@ -1,0 +1,34 @@
+﻿xj_n_sovereign = {
+ is_alive = yes is_landed = yes is_independent_ruler = yes
+ primary_title ?= title:e_xj_zhao
+ has_government = xj_n_celestial_government
+}
+xj_n_seven = {
+ OR = {
+  faith = faith:xj_line_mu faith = faith:xj_line_lotus faith = faith:xj_line_wrath
+  faith = faith:xj_line_desire faith = faith:xj_line_precept faith = faith:xj_line_void faith = faith:xj_line_mercy
+ }
+}
+xj_n_eligible = {
+ is_alive = yes is_adult = yes is_imprisoned = no is_landed = yes
+ liege ?= { primary_title ?= title:e_xj_zhao }
+ has_government = xj_abbey_government xj_is_monk = yes xj_n_seven = yes
+ highest_held_title_tier >= tier_county
+ NOT = { has_character_flag = xj_n_sealed_gate }
+ is_diarch_valid_trigger = yes
+ is_diarch_able_trigger = yes
+}
+xj_n_needs_council = {
+ xj_n_sovereign = yes
+ title:e_xj_zhao = { NOT = { has_variable = xj_n_restored } }
+ any_vassal = { xj_n_eligible = yes }
+}
+xj_n_can_restore = {
+ xj_n_sovereign = yes is_at_war = no is_adult = yes is_imprisoned = no
+ xj_practices = yes xj_rank >= 4 prestige >= 500 influence >= 100
+ title:e_xj_zhao = { NOT = { has_variable = xj_n_restored } }
+ OR = {
+  AND = { has_diarchy_type = xj_n_guard diarchy_swing <= 30 }
+  AND = { has_active_diarchy = no xj_n_needs_council = no }
+ }
+}

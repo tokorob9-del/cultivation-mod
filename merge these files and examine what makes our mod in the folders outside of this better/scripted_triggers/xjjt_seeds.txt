@@ -1,0 +1,11 @@
+﻿xjjt_is_girl = { OR = { this ?= global_var:xjj_tian has_character_flag = xjj_tian this ?= character:xjj_tian } }
+xjjt_guardian = {
+ is_alive = yes dynasty ?= dynasty:xj_house_1 has_title = title:d_xj_li
+}
+xjjt_share_open = {
+ OR = { this ?= global_var:xjj_tian xjjt_last_seed = no }
+}
+xjjt_gift_kin = {
+ custom_tooltip = { text = xj_xx_held_tt NOT = { this ?= character:xj_4 xj_xx_reserved = yes } }
+ is_alive = yes dynasty ?= dynasty:xj_house_1 age >= 6 NOT = { has_trait = xj_seed }
+}

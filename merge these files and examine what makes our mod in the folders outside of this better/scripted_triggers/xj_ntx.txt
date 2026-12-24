@@ -1,0 +1,39 @@
+﻿xj_ntx_hero = {
+ this ?= character:xj_1061 is_alive = yes is_landed = yes is_imprisoned = no xj_is_monk = no dynasty ?= dynasty:xj_house_72 has_game_rule = xjj_annals has_character_flag = xj_ntx_story
+}
+
+xj_ntx_stay = {
+ has_game_rule = xjj_annals this ?= character:xj_1061 xj_rank = 4 is_ai = yes has_trait = xj_r19 has_character_flag = xj_ntx_story xjsy_checked_ntx > 0 NOT = { has_global_variable = xj_ntx_tainted }
+}
+
+xj_ntx_wan = {
+ character:xjj_wan ?= { is_alive = yes is_imprisoned = no dynasty ?= dynasty:xj_house_72 xj_is_monk = no }
+}
+
+xj_ntx_feng = {
+ character:xjj_feng ?= { is_alive = yes xj_feng_hero = yes xj_feng_fit = yes }
+}
+
+xj_ntx_holds = {
+ any_character_artifact = { has_variable = xj_ntx_seal }
+}
+
+xj_ntx_lords = {
+ title:k_xj_chi.holder ?= { is_alive = yes is_ai = yes dynasty ?= dynasty:xj_house_7 NOT = { this ?= character:xj_1061 } highest_held_title_tier = tier_kingdom }
+}
+
+xj_ntx_power = {
+ xj_ntx_holds = yes xj_ntx_wan = yes xj_ntx_lords = yes diplomacy >= 16 prestige >= 800 var:xj_witness >= 4 var:xj_clue >= 3 NOR = { has_global_variable = xj_cbz_guard has_global_variable = xj_cbz_raid } OR = { has_global_variable = xj_cbz_east NOT = { character:xj_1057 ?= { is_alive = yes } } }
+}
+
+xj_ntx_dark = {
+ has_trait = xj_r19 has_trait = xj_path_water xj_ntx_holds = yes learning >= 18 var:xj_clue >= 6 var:xj_witness >= 3 gold >= 100 xj_actual_arts < 5 NOT = { has_trait = xj_water_art_1 }
+}
+
+xj_ntx_kin = {
+ xj_ntx_wan = yes xj_ntx_feng = yes xj_ntx_holds = yes diplomacy >= 16 prestige >= 500 var:xj_witness >= 3 title:d_xj_li.holder ?= { is_alive = yes dynasty ?= dynasty:xj_house_1 } NOR = { has_global_variable = xj_cbz_tax has_global_variable = xj_cbz_raid }
+}
+
+xj_ntx_end = {
+ OR = { is_ai = yes player_heir ?= { is_alive = yes dynasty ?= dynasty:xj_house_72 } }
+}

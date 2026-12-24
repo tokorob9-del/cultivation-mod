@@ -1,0 +1,10 @@
+﻿can_have_acclamation_succession_law_trigger = {
+	NOT = { has_government = xj_n_celestial_government }
+	has_ep3_dlc_trigger = yes
+	top_liege = this
+	government_has_mechanic = administrative
+	NOR = {
+		government_has_flag = government_has_merit
+		government_has_flag = government_is_japan_administrative
+	}
+}

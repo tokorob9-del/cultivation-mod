@@ -1,0 +1,30 @@
+﻿xjq_door = {
+ OR = { has_trait = xj_root has_trait = xj_seed }
+}
+xjq_entry = {
+ age >= 7 xj_beginner = yes xjq_door = yes
+}
+xjq_line_match = {
+ has_trait = xjq_blood
+ has_variable = xjq_line
+ var:xjq_line > 0
+ xjq_line_key = var:xjq_line
+}
+xjq_ascendant = {
+ OR = { has_trait = xj_r22 has_trait = xj_r23 }
+ NOR = { has_trait = xj_jielin has_trait = xjg_yuyi has_trait = xjg_changgeng has_trait = xjg_shendan }
+ trigger_if = { limit = { is_alive = yes } NOT = { has_character_flag = xj_unplaced } }
+}
+xjq_from_elder = { OR = { xjq_ascendant = yes has_trait = xjq_blood } }
+
+xjq_young_kin = {
+ is_ai = yes is_alive = yes age >= 7 age <= 19 has_dynasty = yes dynasty = dynasty:xj_house_1
+ xj_beginner = yes NOT = { has_trait = xj_seed }
+ NOR = { has_character_flag = xjj_tian this ?= character:xjj_fu this ?= character:xjj_ye this ?= character:xjj_xie this ?= character:xjj_qiu }
+}
+
+# 第597、1141章。【推演补写】名号属于本人，先过三法、道行等原有各关，未得位之前不干预求金。
+xjq_baoshu_water = {
+ has_trait = xjq_baoshu this = character:xj_1057 has_trait = xj_path_water
+ xj_rank = 4 var:xj_other ?= 0 var:xj_ways ?= 3
+}

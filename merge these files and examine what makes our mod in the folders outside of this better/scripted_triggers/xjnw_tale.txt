@@ -1,0 +1,63 @@
+﻿xjnw_person = {
+ this ?= character:xjj_wan has_trait = xj_path_cold xj_practices = yes is_alive = yes
+}
+xjnw_friend = {
+ title:d_xj_li.holder ?= { is_alive = yes is_imprisoned = no dynasty ?= dynasty:xj_house_1 } title:d_xj_li.holder ?= { is_adult = yes } NOT = { this ?= title:d_xj_li.holder } NOT = { is_at_war_with = title:d_xj_li.holder }
+}
+xjnw_junior = {
+ is_alive = yes is_imprisoned = no age >= 6 OR = { var:xj_master ?= character:xjj_wan AND = { dynasty ?= dynasty:xj_house_72 age < 40 } }
+}
+xjnw_ready = {
+ is_alive = yes is_landed = yes is_imprisoned = no is_incapable = no is_travelling = no NOT = { exists = involved_activity }
+}
+xjnw_pacts = {
+ OR = { diplomacy >= 16 any_ally = { count >= 2 is_alive = yes xj_rank = 4 xj_practices = yes is_imprisoned = no } }
+}
+xjnw_peak_owned = {
+ title:c_xj_yuehu.holder ?= { is_alive = yes OR = { this = character:xjj_wan dynasty ?= dynasty:xj_house_72 top_liege ?= character:xjj_wan.top_liege } }
+}
+xjnw_partner = {
+ xjnw_friend = yes NOT = { is_allied_to = title:d_xj_li.holder } title:d_xj_li.holder ?= { is_ai = yes }
+}
+xjnw_0010_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no age >= 24 age < 38 xj_rank < 4 NOT = { has_character_flag = xjnw_0010_done }
+}
+xjnw_0011_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no age >= 39 character:xjj_feng ?= { is_alive = yes is_imprisoned = no age >= 20 age < 24 xjxf_house = yes NOT = { has_character_flag = xjxf_0005_done } xjxf_mother = yes xjxf_child = yes } xjxf_siege = yes NOT = { has_character_flag = xjnw_0011_done }
+}
+xjnw_0001_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no xj_rank >= 3 xj_rank < 5 age >= 55 NOT = { has_character_flag = xjnw_0001_done }
+}
+xjnw_0002_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no has_character_flag = xjnw_0001_done xjnw_friend = yes OR = { age >= 64 has_character_flag = xjnw_prepared character:xjj_feng ?= { has_character_flag = xjxf_union } } NOT = { has_character_flag = xjnw_0002_done }
+}
+xjnw_0003_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no xj_rank = 4 has_trait = xj_cold_art_1 NOT = { has_character_flag = xjnw_0003_done }
+}
+xjnw_0101_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no xj_rank = 4 has_trait = xj_cold_art_1 has_character_flag = xjnw_0003_done OR = { has_character_flag = xjnw_further has_character_flag = xjnw_0005_done } OR = { AND = { var:xj_witness >= 2 has_variable = xjb_rare var:xjb_rare >= 1 } var:xj_merits >= 3 } NOT = { has_character_flag = xjnw_0101_done }
+}
+xjnw_0013_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no has_character_flag = xjnw_0003_done NOT = { has_character_flag = xjnw_new } xj_rank = 4 has_trait = xj_cold_art_1 title:d_xj_konghai.holder ?= { is_alive = yes is_landed = yes NOT = { this ?= character:xjj_wan } OR = { xj_is_monk = yes has_government = xj_abbey_government } } NOT = { is_allied_to = title:d_xj_konghai.holder } NOT = { has_character_flag = xjnw_0013_done }
+}
+xjnw_0004_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no has_character_flag = xjnw_0013_done xj_rank = 4 has_trait = xj_cold_art_1 title:d_xj_konghai.holder ?= { is_alive = yes is_landed = yes NOT = { this ?= character:xjj_wan } OR = { xj_is_monk = yes has_government = xj_abbey_government } } NOT = { is_allied_to = title:d_xj_konghai.holder } NOT = { has_character_flag = xjnw_0004_done }
+}
+xjnw_0005_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no has_character_flag = xjnw_0003_done xj_rank = 4 has_trait = xj_cold_art_1 NOT = { has_character_flag = xjnw_new } OR = { has_character_flag = xjnw_0004_done NOT = { has_character_flag = xjnw_recent } } NOT = { has_character_flag = xjnw_0005_done }
+}
+xjnw_0012_can = {
+ xjnw_person = yes has_game_rule = xjj_annals is_landed = yes is_imprisoned = no xj_rank >= 3 age >= 49 NOT = { has_global_variable = xjnw_zhao } NOT = { has_character_flag = xjnw_0012_done }
+}
+xjnw_boat_allowed = {
+ xjnw_person = yes xjnw_ready = yes xj_rank = 4 has_trait = xj_cold_art_1 var:xj_power >= 2 NOT = { has_character_flag = xjnw_boat_lock } is_at_war = no
+}
+xjnw_hunt_allowed = {
+ xjnw_person = yes xjnw_ready = yes xj_rank = 4 has_trait = xj_cold_art_1 OR = { is_at_war = yes AND = { has_character_flag = xjnw_crossed NOT = { has_character_flag = xjnw_0004_done } } } var:xj_merits >= 2 prestige >= 60 NOT = { has_character_flag = xjnw_hunt_lock }
+}
+xjnw_teach_allowed = {
+ xjnw_person = yes xjnw_ready = yes xj_rank >= 3 var:xj_power >= 2 any_courtier = { xjnw_junior = yes } NOT = { has_character_flag = xjnw_teach_lock } is_at_war = no
+}
+xjnw_legacy_allowed = {
+ xjnw_person = yes xjnw_ready = yes has_character_flag = xjnw_0001_done xjnw_friend = yes OR = { var:xj_merits >= 2 AND = { has_character_flag = xjnw_prepared var:xj_merits >= 1 } } NOT = { has_character_flag = xjnw_legacy_lock }
+}

@@ -1,0 +1,83 @@
+﻿xj_candidate_clue = {
+ is_alive = yes is_landed = yes is_adult = yes is_imprisoned = no xj_rank >= 1 xj_rank < 5 gold >= 18 var:xj_rice >= 10 var:xj_clue >= 1 NOT = { has_character_modifier = xj_faded_reply }
+}
+
+xj_oracle_1601 = {
+ exists = character:xj_1601 character:xj_1601 = { is_alive = yes has_title = title:e_xj_guo_hidden } character:xj_1601 = { xj_open_sky = yes } character:xj_1601 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_hidden faith = faith:xj_line_tide }
+}
+
+xj_oracle_1602 = {
+ exists = character:xj_1602 character:xj_1602 = { is_alive = yes has_title = title:e_xj_guo_merge } character:xj_1602 = { xj_open_sky = yes } character:xj_1602 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_merge faith = faith:xj_line_tide }
+}
+
+xj_oracle_1603 = {
+ exists = character:xj_1603 character:xj_1603 = { is_alive = yes has_title = title:e_xj_guo_freegold } character:xj_1603 = { xj_open_sky = yes } character:xj_1603 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_freegold faith = faith:xj_line_jin }
+}
+
+xj_oracle_1605 = {
+ exists = character:xj_1605 character:xj_1605 = { is_alive = yes has_title = title:e_xj_cave_taiyi } character:xj_1605 = { xj_open_sky = yes } character:xj_1605 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_earth has_trait = xj_path_return faith = faith:xj_line_changhuai }
+}
+
+xj_oracle_1606 = {
+ exists = character:xj_1606 character:xj_1606 = { is_alive = yes has_title = title:e_xj_cave_zhencui } character:xj_1606 = { xj_open_sky = yes } character:xj_1606 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_real faith = faith:xj_line_observe }
+}
+
+xj_oracle_1607 = {
+ exists = character:xj_1607 character:xj_1607 = { is_alive = yes has_title = title:e_xj_cave_yangmi } character:xj_1607 = { xj_open_sky = yes } character:xj_1607 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_sun faith = faith:xj_line_ming }
+}
+
+xj_oracle_1608 = {
+ exists = character:xj_1608 character:xj_1608 = { is_alive = yes has_title = title:e_xj_run_dawn } character:xj_1608 = { xj_open_sky = yes } character:xj_1608 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_change has_trait = xj_path_dawn has_trait = xj_dragon }
+}
+
+xj_oracle_1609 = {
+ exists = character:xj_1609 character:xj_1609 = { is_alive = yes has_title = title:e_xj_cave_beiyao } character:xj_1609 = { xj_open_sky = yes } character:xj_1609 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } OR = { has_trait = xj_path_change faith = faith:xj_line_shaoyang }
+}
+
+xj_oracle_1611 = {
+ exists = character:xj_1611 character:xj_1611 = { is_alive = yes has_title = title:h_xj_cave_nether } character:xj_1611 = { xj_open_sky = yes } character:xj_1611 = { NOR = { has_character_flag = xj_spoke has_character_flag = xj_court_busy } } has_trait = xj_r21 xj_five_arts = yes has_character_modifier = xj_breached
+}
+
+xj_source_alive = {
+ has_variable = xj_inspiration var:xj_inspiration = { is_alive = yes xj_open_sky = yes }
+}
+
+xj_tide_knows = {
+ OR = { has_trait = xj_path_dawn has_trait = xj_path_change has_trait = xj_path_merge has_trait = xj_path_hidden has_trait = xj_path_weak has_trait = xj_path_water has_trait = xj_path_creek has_trait = xj_path_cloud has_trait = xj_path_river }
+}
+
+xj_hear_1608 = {
+ xj_candidate_clue = yes exists = character:xj_1608 character:xj_1608 = { is_alive = yes has_title = title:e_xj_run_dawn } character:xj_1608 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1608 }
+}
+
+xj_hear_1602 = {
+ xj_candidate_clue = yes exists = character:xj_1602 character:xj_1602 = { is_alive = yes has_title = title:e_xj_guo_merge } character:xj_1602 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1602 }
+}
+
+xj_hear_1601 = {
+ xj_candidate_clue = yes exists = character:xj_1601 character:xj_1601 = { is_alive = yes has_title = title:e_xj_guo_hidden } character:xj_1601 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1601 }
+}
+
+xj_hear_1609 = {
+ xj_candidate_clue = yes exists = character:xj_1609 character:xj_1609 = { is_alive = yes has_title = title:e_xj_cave_beiyao } character:xj_1609 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1609 }
+}
+
+xj_hear_1607 = {
+ xj_candidate_clue = yes exists = character:xj_1607 character:xj_1607 = { is_alive = yes has_title = title:e_xj_cave_yangmi } character:xj_1607 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1607 }
+}
+
+xj_hear_1603 = {
+ xj_candidate_clue = yes exists = character:xj_1603 character:xj_1603 = { is_alive = yes has_title = title:e_xj_guo_freegold } character:xj_1603 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1603 }
+}
+
+xj_hear_1605 = {
+ xj_candidate_clue = yes exists = character:xj_1605 character:xj_1605 = { is_alive = yes has_title = title:e_xj_cave_taiyi } character:xj_1605 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1605 }
+}
+
+xj_hear_1606 = {
+ xj_candidate_clue = yes exists = character:xj_1606 character:xj_1606 = { is_alive = yes has_title = title:e_xj_cave_zhencui } character:xj_1606 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1606 }
+}
+
+xj_hear_1611 = {
+ xj_candidate_clue = yes exists = character:xj_1611 character:xj_1611 = { is_alive = yes has_title = title:h_xj_cave_nether } character:xj_1611 = { xj_open_sky = yes } NOT = { has_character_flag = xj_heard_1611 }
+}

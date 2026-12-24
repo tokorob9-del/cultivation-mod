@@ -1,0 +1,27 @@
+﻿xj_xp_hero = {
+ this ?= character:xj_1 is_alive = yes is_landed = yes is_imprisoned = no xj_is_monk = no dynasty ?= dynasty:xj_house_1 has_game_rule = xjj_annals has_character_flag = xj_xp_story
+}
+
+xj_xp_heir = {
+ exists = player_heir player_heir = { is_alive = yes dynasty ?= dynasty:xj_house_1 }
+}
+
+xj_xp_loyal = {
+ character:xjj_ye ?= { is_alive = yes is_ai = yes is_landed = no is_imprisoned = no court_owner ?= character:xj_1 } has_character_flag = xj_xp_trusted
+}
+
+xj_xp_swallow = {
+ has_trait = xj_seed has_character_modifier = xj_xp_bisi_yansheng_modifier xj_rank < 3 xj_xp_heir = yes
+}
+
+xj_xp_kept = {
+ has_character_modifier = xj_xp_locust_curse_body_modifier
+}
+
+xj_xp_waiting = {
+ has_game_rule = xjj_annals is_alive = yes has_character_flag = xj_xp_story OR = { var:xj_xp_step ?= 7 var:xj_xp_step ?= 8 var:xj_xp_step ?= 9 var:xj_xp_step ?= 10 var:xj_xp_step ?= 101 var:xj_xp_step ?= 102 var:xj_xp_step ?= 201 var:xj_xp_step ?= 301 var:xj_xp_step ?= 302 }
+}
+
+xj_xp_camp = {
+ this ?= character:xj_1 is_alive = yes is_landed = yes has_trait = xj_seed xj_is_monk = no
+}

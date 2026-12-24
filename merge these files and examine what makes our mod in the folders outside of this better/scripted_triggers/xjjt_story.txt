@@ -1,0 +1,195 @@
+﻿# 故事状态随景恬，不随当时的家主。以下局部触发器不改通用婚配和修行。
+xjjt_head = {
+ is_alive = yes is_ruler = yes dynasty ?= dynasty:xj_house_1
+ is_imprisoned = no is_incapable = no
+ OR = {
+  AND = { this ?= character:xjj_tian is_ai = no }
+  AND = { has_title = title:c_xjj_tian is_ai = no character:xjj_tian ?= { is_alive = no } }
+  AND = { has_title = title:d_xj_li NOT = { this ?= character:xjj_tian } NOR = { global_var:xjj_tian ?= { is_alive = yes is_ai = no } title:c_xjj_tian.holder ?= { is_ai = no dynasty ?= dynasty:xj_house_1 } } }
+ }
+}
+xjjt_alive = {
+ has_character_flag = xjj_tian this ?= global_var:xjj_tian dynasty ?= dynasty:xj_house_1
+ is_alive = yes is_imprisoned = no is_incapable = no
+}
+xjjt_home = {
+ OR = {
+  is_courtier_of = title:d_xj_li.holder
+  court_owner ?= { dynasty ?= dynasty:xj_house_1 }
+  AND = { is_ruler = yes dynasty ?= dynasty:xj_house_1 }
+ }
+}
+xjjt_free = {
+ xjj_available = yes is_incapable = no is_adult = yes OR = { is_ai = yes this ?= character:xjj_tian }
+ is_travelling = no NOT = { exists = involved_activity } xjjt_home = yes
+}
+xjjt_plain = {
+ xj_beginner = yes NOR = { has_trait = xj_root has_trait = xj_seed has_trait = xjjt_ghost }
+}
+xjjt_couple = {
+ is_spouse_of = character:xjj_dong
+ character:xjj_dong ?= { is_alive = yes is_imprisoned = no is_incapable = no is_ai = yes }
+}
+xjjt_marriable = {
+ xjjt_free = yes NOT = { is_close_family_of = character:xjj_dong }
+ character:xjj_dong ?= { xjjt_free = yes xj_practices = yes }
+}
+xjjt_undecided = {
+ xjjt_alive = yes xjjt_home = yes xjjt_plain = yes
+ has_character_flag = xjjt_dream var:xjjt_path ?= 0
+ is_married = no is_betrothed = no
+}
+xjjt_mortal = { var:xjjt_path ?= 1 xjjt_plain = yes }
+xjjt_seed_open = {
+ xjjt_head = yes gold >= 50
+ title:d_xj_li.holder ?= { is_alive = yes dynasty ?= dynasty:xj_house_1 NOT = { this = character:xjj_tian } }
+ global_var:xjj_tian ?= { xjjt_undecided = yes age >= 7 age < 16 }
+ has_global_variable = xj_seeds global_var:xj_seeds < xj_xx_room
+}
+xjjt_alt_open = {
+ xjjt_head = yes global_var:xjj_tian ?= { xjjt_undecided = yes age >= 12 age < 16 }
+ OR = { gold >= 8 piety >= 60 }
+}
+xjjt_heretic = {
+ OR = {
+  AND = { var:xjjt_path ?= 3 xj_is_monk = yes }
+  AND = { var:xjjt_path ?= 4 has_trait = xj_wu_body }
+  AND = { var:xjjt_path ?= 5 has_trait = xjjt_ghost }
+ }
+}
+xjjt_daoxiu = {
+ var:xjjt_path ?= 2 has_trait = xj_seed xj_practices = yes
+ OR = { has_trait = xj_path_moon has_trait = xj_path_paradox }
+}
+xjjt_revelation = {
+ xjjt_daoxiu = yes
+ has_trait = xj_path_paradox NOT = { has_trait = xj_path_moon }
+}
+xjjt_can_switch = {
+ xjjt_daoxiu = yes
+ OR = {
+  xjjt_revelation = yes
+  AND = { has_trait = xj_r15 has_trait = xj_path_moon NOR = { has_trait = xj_path_paradox has_trait = xj_base_moon has_trait = xj_power_moon } }
+ }
+}
+xjjt_idle = { NOT = { has_global_variable = xjjt_busy } }
+xjjt_dark_room = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= {
+  xjjt_alive = yes xjjt_home = yes xjjt_mortal = yes
+  has_character_flag = xjjt_archive NOT = { has_character_flag = xjjt_book }
+  age >= 16 age < 50
+ }
+}
+xjjt_can_ride = {
+ xjjt_head = yes is_at_war = no
+ global_var:xjj_tian ?= {
+  xjjt_alive = yes xjjt_home = yes xjjt_mortal = yes xjjt_couple = yes age >= 50
+  is_travelling = no NOR = { exists = involved_activity has_character_flag = xjjt_west has_character_flag = xjjt_end }
+  has_character_flag = xjjt_ink
+ }
+ character:xjj_dong ?= { is_travelling = no is_at_war = no NOT = { exists = involved_activity } }
+}
+xjjt_scene_0001 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes xjjt_plain = yes age >= 6 age < 16 NOT = { has_character_flag = xjjt_dream } }
+}
+xjjt_scene_0002 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes xjjt_marriable = yes xjjt_plain = yes age >= 16 age < 24 var:xjjt_path ?= 0 has_character_flag = xjjt_dream }
+}
+xjjt_scene_0003 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes xjjt_mortal = yes xjjt_couple = yes age >= 25 has_character_flag = xjjt_wed NOT = { has_character_flag = xjjt_ink } }
+}
+xjjt_scene_0004 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes xjjt_mortal = yes xjjt_couple = yes age >= 65 has_character_flag = xjjt_west NOT = { has_character_flag = xjjt_end } }
+}
+xjjt_scene_0005 = {
+ xjjt_head = yes
+ has_global_variable = xjjt_incense character:xjj_tian ?= { is_alive = no } NOT = { has_global_variable = xjjt_buried }
+}
+xjjt_scene_0101 = {
+ xjjt_head = yes
+ xjjt_seed_open = yes
+}
+xjjt_scene_0102 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes xjjt_daoxiu = yes is_adult = yes age < 24 is_married = no is_betrothed = no NOT = { has_character_flag = xjjt_sword } } character:xjj_dong ?= { is_alive = yes is_adult = yes is_imprisoned = no }
+}
+xjjt_scene_0103 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes xjjt_daoxiu = yes OR = { has_trait = xj_r15 AND = { xj_rank >= 3 xj_rank < 5 } } NOT = { has_character_flag = xjjt_thunder } }
+}
+xjjt_scene_0201 = {
+ xjjt_head = yes
+ xjjt_alt_open = yes
+}
+xjjt_scene_0202 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes is_adult = yes xjjt_heretic = yes NOT = { has_character_flag = xjjt_great } NOT = { has_character_flag = xjjt_away } trigger_if = { limit = { var:xjjt_path ?= 3 } NOT = { has_trait_with_flag = xjmt_stage_1 } } }
+}
+xjjt_scene_0301 = {
+ xjjt_head = yes
+ xjjt_final_ready = yes
+}
+xjjt_scene_0302 = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_alive = yes OR = { has_trait = xj_zhibei_zhenjun has_trait = xj_zhibei_faxiang } NOT = { has_character_flag = xjjt_venerated } }
+}
+xjjt_keep_free = {
+ has_game_rule = xjj_annals
+ OR = {
+  xjxf_promise = yes
+  AND = {
+   this ?= character:xjj_dong age < 21
+   OR = {
+    AND = { current_date < 873.1.1 NOT = { has_global_variable = xjj_tian } }
+    global_var:xjj_tian ?= { is_alive = yes age <= 16 OR = { NOT = { has_variable = xjjt_path } var:xjjt_path ?= 0 } }
+   }
+  }
+  AND = { has_character_flag = xjj_tian age <= 16 NOR = { has_character_flag = xjjt_sword has_character_flag = xjjt_declined has_character_flag = xjjt_wed } }
+ }
+}
+xjjt_sky_free = { NOR = { has_global_variable = xj_leap_sky exists = title:e_xj_run_sky.holder } }
+xjjt_flame_free = { NOR = { has_global_variable = xj_leap_flame exists = title:e_xj_run_flame.holder } }
+xjjt_attempt = {
+ xjjt_alive = yes is_adult = yes is_physically_able = yes is_travelling = no is_at_war = no
+ has_character_flag = xjjt_dream has_character_flag = xjjt_will
+ NOR = {
+  exists = involved_activity has_character_modifier = xjjt_wound has_character_modifier = xj_silence
+  has_character_modifier = xj_fault has_character_modifier = xj_golden_scar has_character_flag = xj_collapsing
+  has_character_flag = xj_follow_star has_character_flag = xj_gathering has_character_flag = xj_sealing has_character_flag = xj_hidden_court
+  has_trait = xj_zhibei_zhenjun has_trait = xj_zhibei_faxiang
+ }
+}
+xjjt_ready_paradox = {
+ xjjt_revelation = yes has_character_flag = xjjt_thunder has_trait = xj_base_paradox has_trait = xj_power_paradox
+ has_trait = xj_r21 xj_five_known = yes xj_ready = yes
+ xj_has_gold = yes var:xj_rice >= 90 var:xj_clue >= 5 var:xj_power >= 8
+ var:xj_other <= 1 var:xj_ways = 5
+ OR = { xj_way2 = yes AND = { var:xj_other = 1 OR = { xj_guest1 = yes xj_guest2 = yes } } }
+}
+xjjt_ready_lotus = {
+ var:xjjt_path ?= 3 has_trait_with_flag = xjmt_stage_4 has_character_flag = xjjt_great
+ faith = faith:xj_line_liao xjgs_last = yes NOT = { exists = title:e_xjjt_lotus.holder }
+}
+xjjt_can_aid = {
+ var:xj_rice >= 60 piety >= 120
+ trigger_if = { limit = { this ?= global_var:xjj_tian }
+  trigger_if = { limit = { var:xjjt_path ?= 2 } var:xj_rice >= 150 }
+ }
+ trigger_else = { var:xj_power >= 8 }
+}
+xjjt_final_ready = {
+ xjjt_head = yes
+ global_var:xjj_tian ?= { xjjt_attempt = yes OR = { xjjt_ready_paradox = yes xjjt_ready_lotus = yes } }
+}
+xjjt_last_seed = {
+  has_global_variable = xj_seeds global_var:xj_seeds = xj_cj_final_seed
+  global_var:xjj_tian ?= {
+   has_character_flag = xjj_tian dynasty ?= dynasty:xj_house_1 age < 16 is_alive = yes xjjt_plain = yes xjjt_home = yes
+   is_married = no is_betrothed = no OR = { NOT = { has_variable = xjjt_path } var:xjjt_path ?= 0 }
+  }
+ }

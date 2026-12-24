@@ -1,0 +1,11 @@
+﻿xja_family = {
+ this = character:xja_jingming
+ xjq_entry = yes
+ father ?= {
+  this = character:xja_zheyan is_alive = yes is_imprisoned = no
+  has_character_modifier = xja_suwei
+  OR = { employer ?= character:xja_jingming
+   has_relation_ward = character:xja_jingming }
+ }
+}
+xja_jade_path = { has_character_modifier = xja_suwei has_trait = xj_path_jade }

@@ -1,0 +1,51 @@
+﻿xj_xx_hero = {
+ this ?= character:xj_4 is_alive = yes is_landed = yes is_imprisoned = no xj_is_monk = no dynasty ?= dynasty:xj_house_1 has_game_rule = xjj_annals has_character_flag = xj_xx_story
+}
+
+xj_xx_reserved = {
+ has_game_rule = xjj_annals current_date < 876.1.1 character:xj_4 ?= { is_alive = yes dynasty ?= dynasty:xj_house_1 xj_is_monk = no has_character_flag = xj_xx_story var:xj_xx_step ?= 1 NOT = { has_trait = xj_seed } }
+}
+
+xj_xx_may_receive = {
+ OR = { has_trait = xj_seed AND = { has_global_variable = xj_seeds global_var:xj_seeds < xj_cj_cap xjjt_last_seed = no } }
+}
+
+xj_xx_on_road = {
+ OR = { has_trait = xj_path_moon has_trait = xj_path_water xj_beginner = yes }
+}
+
+xj_xx_heir = {
+ exists = player_heir player_heir = { is_alive = yes dynasty ?= dynasty:xj_house_1 }
+}
+
+xj_xx_heir_grown = {
+ any_child = { is_alive = yes xj_rank >= 3 xj_is_monk = no dynasty ?= dynasty:xj_house_1 }
+}
+
+xj_xx_next = {
+ OR = { xj_xx_heir_grown = yes dynasty ?= { any_dynasty_member = { is_alive = yes is_adult = yes age < root.age NOT = { this = root } xj_is_monk = no xj_rank >= 3 } } }
+}
+
+xj_xx_chance = {
+ has_trait = xj_r15 has_character_modifier = xj_xx_chiying_baotai_modifier has_character_flag = xj_xx_pool gold >= 65 var:xj_rice >= 30 var:xj_clue >= 4 var:xj_drug >= 4
+}
+
+xj_xx_deep = {
+ has_character_modifier = xj_xx_hengzhu_pellets_modifier
+}
+
+xj_xx_keep = {
+ is_ai = yes this ?= character:xj_4 has_game_rule = xjj_annals has_character_flag = xj_xx_story xjsy_checked_xx > 0 OR = { AND = { has_trait = xj_r6 NOT = { has_character_flag = xj_xx_pool } } AND = { has_trait = xj_r15 OR = { xjsy_checked_xx <= 8 xj_xx_deep = yes } } }
+}
+
+xj_xx_beyond = {
+ any_child = { is_alive = no has_first_name = xj_xx_xiu } global_var:xj_cj_heir ?= { is_alive = yes father ?= root } NOT = { character:xj_2 ?= { is_alive = yes } }
+}
+
+xj_xx_pieces = {
+ has_game_rule = xjj_annals has_global_variable = xj_xx_lots is_alive = yes is_landed = yes dynasty ?= dynasty:xj_house_1 any_character_artifact = { has_variable = xj_xx_lots } any_character_artifact = { has_variable = xj_xx_knife }
+}
+
+xj_xx_readable = {
+ xj_xx_pieces = yes is_imprisoned = no is_incapable = no is_adult = yes
+}

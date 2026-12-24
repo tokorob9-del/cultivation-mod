@@ -1,0 +1,12 @@
+﻿can_contract_disease_trigger = {
+ can_contract_disease_trait_scope_trigger = { DISEASE = trait:$DISEASE$ }
+ NAND = {
+  has_trait_with_flag = xj_cultivated_body
+  OR = { trait:$DISEASE$ = trait:gout_ridden trait:$DISEASE$ = trait:cancer }
+ }
+}
+xj_aged_in_error = {
+ has_trait_with_flag = xj_cultivated_body
+ has_trait_with_flag = age_related_ailment
+ is_alive = yes
+}

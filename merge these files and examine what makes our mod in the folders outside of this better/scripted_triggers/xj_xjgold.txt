@@ -1,0 +1,141 @@
+﻿xj_five_known = {
+ custom_tooltip = { text = xjnw_check_xj_five_known xj_five_arts = yes xj_own_base = yes OR = { AND = { has_trait = xj_path_moon has_trait = xj_power_moon } AND = { has_trait = xj_path_frost has_trait = xj_power_frost } AND = { has_trait = xj_path_dark has_trait = xj_power_dark } AND = { has_trait = xj_path_solar has_trait = xj_power_solar } AND = { has_trait = xj_path_change has_trait = xj_power_change } AND = { has_trait = xj_path_sun has_trait = xj_power_sun } AND = { has_trait = xj_path_upper has_trait = xj_power_upper } AND = { has_trait = xj_path_cold OR = { has_trait = xj_power_cold AND = { this ?= character:xjj_wan has_trait = xj_cold_art_1 } } } AND = { has_trait = xj_path_purple has_trait = xj_power_purple } AND = { has_trait = xj_path_gold has_trait = xj_power_gold } AND = { has_trait = xj_path_metal has_trait = xj_power_metal } AND = { has_trait = xj_path_cinnabar has_trait = xj_power_cinnabar } AND = { has_trait = xj_path_wood has_trait = xj_power_wood } AND = { has_trait = xj_path_branch has_trait = xj_power_branch } AND = { has_trait = xj_path_sprout has_trait = xj_power_sprout } AND = { has_trait = xj_path_mountain has_trait = xj_power_mountain } AND = { has_trait = xj_path_earth has_trait = xj_power_earth } AND = { has_trait = xj_path_wutu has_trait = xj_power_wutu } AND = { has_trait = xj_path_water has_trait = xj_power_water } AND = { has_trait = xj_path_weak has_trait = xj_power_weak } AND = { has_trait = xj_path_merge has_trait = xj_power_merge } AND = { has_trait = xj_path_creek has_trait = xj_power_creek } AND = { has_trait = xj_path_cloud has_trait = xj_power_cloud } AND = { has_trait = xj_path_verdant has_trait = xj_power_verdant } AND = { has_trait = xj_path_fire has_trait = xj_power_fire } AND = { has_trait = xj_path_truefire has_trait = xj_power_truefire } AND = { has_trait = xj_path_flame has_trait = xj_power_flame } AND = { has_trait = xj_path_mystic has_trait = xj_power_mystic } AND = { has_trait = xj_path_flash has_trait = xj_power_flash } AND = { has_trait = xj_path_thunder has_trait = xj_power_thunder } AND = { has_trait = xj_path_witch has_trait = xj_power_witch } AND = { has_trait = xj_path_shadow has_trait = xj_power_shadow } AND = { has_trait = xj_path_jade has_trait = xj_power_jade } AND = { has_trait = xj_path_paradox has_trait = xj_power_paradox } AND = { has_trait = xj_path_sky has_trait = xj_power_sky } AND = { has_trait = xj_path_rainbow has_trait = xj_power_rainbow } AND = { has_trait = xj_path_vault has_trait = xj_power_vault } AND = { has_trait = xj_path_collect has_trait = xj_power_collect } AND = { has_trait = xj_path_freegold has_trait = xj_power_freegold } AND = { has_trait = xj_path_keep has_trait = xj_power_keep } AND = { has_trait = xj_path_reform has_trait = xj_power_reform } AND = { has_trait = xj_path_hidden has_trait = xj_power_hidden } AND = { has_trait = xj_path_twin has_trait = xj_power_twin } AND = { has_trait = xj_path_embers has_trait = xj_power_embers } AND = { has_trait = xj_path_return has_trait = xj_power_return } AND = { has_trait = xj_path_soil has_trait = xj_power_soil } AND = { has_trait = xj_path_clear has_trait = xj_power_clear } AND = { has_trait = xj_path_real has_trait = xj_power_real } AND = { has_trait = xj_path_dawn has_trait = xj_power_dawn } AND = { has_trait = xj_path_omen has_trait = xj_power_omen } AND = { has_trait = xj_path_flower has_trait = xj_power_flower } AND = { has_trait = xj_path_deep has_trait = xj_power_deep } AND = { has_trait = xj_path_lower has_trait = xj_power_lower } AND = { has_trait = xj_path_wrath has_trait = xj_power_wrath } AND = { has_trait = xj_path_exile has_trait = xj_power_exile } AND = { has_trait = xj_path_warden has_trait = xj_power_warden } AND = { has_trait = xj_path_blade has_trait = xj_power_blade } AND = { has_trait = xj_path_vitalfire has_trait = xj_power_vitalfire } AND = { has_trait = xj_path_river has_trait = xj_power_river } } OR = { AND = { var:xj_other = 0 xj_foreign_count = 0 xj_home_count = 4 } AND = { var:xj_other = 1 xj_foreign_count = 1 xj_home_count = 3 } AND = { var:xj_other = 2 xj_foreign_count = 2 xj_home_count = 2 } } }
+}
+
+xj_yuan_five = {
+ this = character:xj_1501 NOT = { has_character_flag = xj_follow_star } has_trait = xj_r21 has_trait = xj_path_jade var:xj_route = 1 var:xj_other = 0 xj_five_known = yes has_trait = xj_power_jade has_trait = xj_jade_art_1 has_trait = xj_jade_art_2 has_trait = xj_jade_art_3 has_trait = xj_jade_art_4
+}
+
+xj_yuan_moment = {
+ xj_yuan_five = yes var:xj_gsite = 1 var:xj_gfirst = 4 var:xj_gbridle = 4 var:xj_gdrum = 4 xj_claimable = yes
+}
+
+xj_prove_visible = {
+ is_alive = yes is_adult = yes is_landed = yes highest_held_title_tier >= tier_county xj_is_monk = no has_trait = xj_r21 NOR = { has_character_flag = xj_hidden_court has_trait = xj_suishadow }
+}
+
+xj_provisions = {
+ trigger_if = { limit = { has_character_flag = xj_follow_star } xj_can_turn_star = yes } custom_tooltip = { text = xj_law_five_tt has_trait = xj_r21 xj_five_known = yes } custom_tooltip = { text = xj_law_route_tt xjg_chosen = yes NOT = { has_character_flag = xjg_waiting } } custom_tooltip = { text = xj_law_reserve_tt xj_ready = yes var:xj_rice >= 90 var:xj_clue >= 5 var:xj_power >= 8 xj_has_gold = yes } custom_tooltip = { text = xj_law_pure_tt NOR = { has_character_modifier = xj_silence has_character_modifier = xj_fault has_character_modifier = xj_golden_scar has_character_flag = xj_collapsing has_character_flag = xj_gathering } }
+}
+
+xj_gold_still = {
+ has_character_flag = xj_gathering has_variable = xj_gtarget
+       xj_prove_visible = yes is_imprisoned = no is_physically_able = yes
+       trigger_if = { limit = { has_character_flag = xj_follow_star } xj_can_turn_star = yes }
+       has_trait = xj_r21 xj_ready = yes xj_five_known = yes xj_has_gold = yes
+       xjg_kept = yes NOT = { has_character_flag = xjg_waiting }
+       trigger_if = { limit = { OR = { xj_kan_dais = yes has_character_flag = xj_kan_live } } xj_kan_match = yes }
+       NOR = { has_character_modifier = xj_silence has_character_modifier = xj_fault has_character_flag = xj_collapsing }
+}
+
+xj_gold_commit = {
+ NOR = { has_character_flag = xj_follow_star has_character_flag = xjg_depart has_character_flag = xjg_by_light } xj_gold_still = yes trigger_if = { limit = { xj_kan_dais = yes } has_character_flag = xj_kan_permit xj_kan_win = yes } var:xj_gphase = 4 var:xj_gdecision = 1 has_character_flag = xj_sealing var:xj_gformed = 1 var:xj_gattained = 1
+}
+
+xj_gold_without_seat = {
+ NOT = { has_character_flag = xj_kan_live } xjq_other_way = yes has_character_flag = xj_sealing has_character_flag = xj_gathering var:xj_gphase = 4 var:xj_gdecision = 1 var:xj_gformed = 1 var:xj_gattained = 0 var:xj_route = 4 xj_five_known = yes has_trait = xj_r21
+}
+
+xj_place_attuned = {
+ OR = { AND = { var:xj_gsite = 1 OR = { has_trait = xj_path_jade has_trait = xj_path_water has_trait = xj_path_weak has_trait = xj_path_creek has_trait = xj_path_cloud has_trait = xj_path_river has_trait = xj_path_merge has_trait = xj_path_hidden has_trait = xj_path_dawn } } AND = { var:xj_gsite = 2 OR = { has_trait = xj_path_mystic has_trait = xj_path_flash has_trait = xj_path_thunder has_trait = xj_path_fire has_trait = xj_path_truefire has_trait = xj_path_embers has_trait = xj_path_vitalfire has_trait = xj_path_twin } } AND = { var:xj_gsite = 3 OR = { has_trait = xj_path_moon has_trait = xj_path_frost has_trait = xj_path_dark has_trait = xj_path_sun has_trait = xj_path_solar has_trait = xj_path_change has_trait = xj_path_sky has_trait = xj_path_upper has_trait = xj_path_lower has_trait = xj_path_clear has_trait = xj_path_deep has_trait = xj_path_real has_trait = xj_path_wrath has_trait = xj_path_exile has_trait = xj_path_omen has_trait = xj_path_purple has_trait = xj_path_flower has_trait = xj_path_cold has_trait = xj_path_rainbow has_trait = xj_path_paradox has_trait = xj_path_warden } } AND = { var:xj_gsite = 4 OR = { has_trait = xj_path_gold has_trait = xj_path_freegold has_trait = xj_path_metal has_trait = xj_path_vault has_trait = xj_path_collect has_trait = xj_path_earth has_trait = xj_path_mountain has_trait = xj_path_soil has_trait = xj_path_verdant has_trait = xj_path_return has_trait = xj_path_wutu has_trait = xj_path_wood has_trait = xj_path_branch has_trait = xj_path_sprout has_trait = xj_path_keep has_trait = xj_path_reform has_trait = xj_path_shadow has_trait = xj_path_witch has_trait = xj_path_flame has_trait = xj_path_cinnabar } } }
+}
+
+xj_tide_guidance = {
+ xj_tide_knows = yes xj_source_alive = yes has_character_modifier = xj_sounding
+}
+
+xj_gold_warded = {
+ OR = { xj_yuan_moment = yes AND = { xj_safe_veil = yes NOT = { var:xj_gdrum = 3 } } }
+}
+
+xj_suitable_mare = {
+ OR = { AND = { var:xj_route = 3 OR = { has_trait = xj_path_metal has_trait = xj_path_water has_trait = xj_path_soil has_trait = xj_path_reform has_trait = xj_path_embers } } AND = { var:xj_route > 1 OR = { has_trait = xj_path_truefire has_trait = xj_path_freegold has_trait = xj_path_keep has_trait = xj_path_weak has_trait = xj_path_wutu } } }
+}
+
+xj_approved_odds = {
+ var:xj_gpass >= var:xj_gshowpass var:xj_gchance >= var:xj_gshown var:xj_gseat >= var:xj_gshowseat
+}
+
+xj_learned_schedule = {
+ var:xj_gsite = 1 xj_yuan_five = yes
+}
+
+xj_phase_1 = {
+ has_character_flag = xj_gathering var:xj_gphase = 1  NOT = { has_character_flag = xj_gwithdraw } var:xj_gdecision = 0 xj_gold_still = yes
+}
+
+xj_phase_2 = {
+ has_character_flag = xj_gathering var:xj_gphase = 2 var:xj_gfirst >= 1 NOT = { has_character_flag = xj_gwithdraw } var:xj_gdecision = 0 xj_gold_still = yes
+}
+
+xj_phase_3 = {
+ has_character_flag = xj_gathering var:xj_gphase = 3 NOT = { var:xj_gbridle = 0 } NOT = { has_character_flag = xj_gwithdraw } var:xj_gdecision = 0 xj_gold_still = yes
+}
+
+xj_phase_4 = {
+ has_character_flag = xj_gathering var:xj_gphase = 4 var:xj_gdrum >= 1 NOT = { has_character_flag = xj_gwithdraw } var:xj_gdecision = 0 xj_gold_still = yes
+}
+
+xj_offer_1_1 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_1 = yes var:xj_gfirst = 0 var:xj_witness >= 4
+}
+
+xj_offer_1_2 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_1 = yes var:xj_gfirst = 0 var:xj_merits >= 6
+}
+
+xj_offer_1_3 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_1 = yes var:xj_gfirst = 0
+}
+
+xj_offer_1_4 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_1 = yes var:xj_gfirst = 0 xj_learned_schedule = yes
+}
+
+xj_offer_2_1 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_2 = yes var:xj_gbridle = 0 var:xj_route = 1 var:xj_tuition >= 4
+}
+
+xj_offer_2_2 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_2 = yes var:xj_gbridle = 0 var:xj_route = 2 var:xj_leaf >= 5
+}
+
+xj_offer_2_3 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_2 = yes var:xj_gbridle = 0 var:xj_route = 3 var:xj_clue >= 4
+}
+
+xj_offer_2_4 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_2 = yes var:xj_gbridle = 0 xj_learned_schedule = yes var:xj_gfirst = 4
+}
+
+xj_offer_3_1 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_3 = yes var:xj_gdrum = 0 xj_safe_veil = yes
+}
+
+xj_offer_3_2 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_3 = yes var:xj_gdrum = 0 xj_safe_veil = no xj_has_jade = yes
+}
+
+xj_offer_3_3 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_3 = yes NOT = { has_character_flag = xj_follow_star } var:xj_gdrum = 0 NOT = { has_global_variable = xj_boundary }
+}
+
+xj_offer_3_4 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_3 = yes var:xj_gdrum = 0 xj_learned_schedule = yes var:xj_gbridle = 4
+}
+
+xj_offer_3_5 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_3 = yes var:xj_gdrum = 0 xj_safe_veil = no
+}
+
+xj_offer_4_1 = {
+ NOT = { has_character_flag = xj_kan_live } xj_phase_4 = yes var:xj_gdecision = 0 var:xj_gshown > 0 var:xj_gshowpass > 0 var:xj_gdecision = 0
+}
+
+xj_gold_release = {
+ xj_gold_still = yes var:xj_gfirst >= 1 NOT = { var:xj_gbridle = 0 } var:xj_gdrum >= 1 var:xj_gphase = 4 var:xj_gdecision = 1 NOT = { has_character_flag = xj_gwithdraw }
+}
+
+xj_three_sides = {
+ AND = { AND = { exists = character:xj_1201 character:xj_1201 = { is_alive = yes xj_open_sky = yes } } AND = { exists = character:xj_1202 character:xj_1202 = { is_alive = yes xj_open_sky = yes } } AND = { exists = character:xj_1605 character:xj_1605 = { is_alive = yes xj_open_sky = yes } } }
+}

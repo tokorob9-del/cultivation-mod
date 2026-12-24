@@ -1,0 +1,59 @@
+﻿# 【推演补写】399、1080、1137、1381、1426、1492、1563 章。立教、法相应否各依其途。
+xjmp_free_place = {
+ xjgd_owner = yes
+ var:xjmp_visited ?= { xjgd_old_ground = yes holder ?= prev }
+}
+xjmp_own_course = {
+ xjfs_seven = yes has_trait = xj_b4 var:xj_turn >= 9
+ OR = {
+  xjfs_open = no
+  faith.var:xjfs_occupant ?= { is_alive = yes has_trait = xjfs_form }
+  AND = { xjmp_vow_open = yes xjmp_grove_open = no }
+ }
+}
+xjmp_free_ready = {
+ xjfs_seven = yes xjfs_leads = yes xjgs_proven = no
+ is_adult = yes var:xj_turn >= 9 var:xj_mercy >= 180 var:xj_lamp >= 9 var:xj_karma = 0
+ xjmp_free_place = yes
+ NOR = { has_character_modifier = xjgs_veil has_character_flag = xjq_changing }
+}
+xjmp_license = {
+ is_ruler = yes is_landed = yes is_alive = yes is_imprisoned = no is_incapable = no
+ is_at_war = no is_adult = yes xjgs_proven = no has_trait_with_flag = xjmt_stage_4
+ xjgs_special = no
+}
+xjmp_vow_body = {
+ xjmp_license = yes
+ OR = {
+  xjmp_prayer_ready = yes
+  AND = { xjfs_south = yes xjmp_heir_ready = yes }
+  xjmp_free_ready = yes
+ }
+}
+xjmp_grove_body = { xjmp_license = yes xjfs_seven = yes xjmp_heir_ready = yes }
+xjmp_vow_open = {
+ xjmp_vow_body = yes xjgs_safe = yes
+ NOR = { has_character_flag = xjmp_awaiting is_activity_type_on_cooldown = activity_xjmp_vow }
+}
+xjmp_grove_open = {
+ xjmp_grove_body = yes xjgs_safe = yes
+ NOR = { has_character_flag = xjmp_awaiting is_activity_type_on_cooldown = activity_xjmp_grove }
+}
+xjmp_is_solo = {
+ has_character_flag = xjmp_alone xjmp_free_ready = yes xjgs_safe = yes
+}
+xjmp_current_proof = {
+ has_character_flag = xjmp_resolving xjmp_license = yes
+ OR = {
+  AND = { has_character_flag = xjmp_seven xjfs_seven = yes xjfs_can_succeed = yes }
+  AND = { has_character_flag = xjmp_sea xjfs_south = yes xjfs_can_succeed = yes }
+  xjmp_is_solo = yes
+ }
+}
+xjmp_vow_type = {
+ OR = {
+  AND = { has_character_flag = xjmp_ancient xjgs_path = yes }
+  AND = { has_character_flag = xjmp_sea xjfs_south = yes }
+  AND = { has_character_flag = xjmp_alone xjfs_seven = yes }
+ }
+}

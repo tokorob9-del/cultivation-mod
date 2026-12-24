@@ -1,0 +1,51 @@
+﻿xjat_pairable = {
+ xjb_fit = yes is_ai = yes
+ trigger_if = { limit = { scope:xjat_kind = 1 } xjat_free_hand = yes xj_field_rank = scope:xjat_owner.xj_field_rank }
+ xj_rank = scope:xjat_owner.xj_rank
+ NOT = { this = scope:xjat_main }
+ trigger_if = { limit = { exists = scope:xjat_vs } NOT = { this = scope:xjat_vs } }
+ trigger_if = { limit = { exists = scope:xjat_third } NOT = { this = scope:xjat_third } }
+}
+xjat_active = {
+ exists = scope:activity
+ scope:activity = { is_current_phase_active = yes has_variable = xjat_pending NOT = { has_variable = xjat_ended } }
+ exists = scope:xjat_owner
+ scope:xjat_owner = { xjb_fit = yes is_landed = yes }
+}
+xjat_contender = {
+ xjb_fit = yes xj_rank = scope:xjat_owner.xj_rank
+ OR = {
+  this = scope:xjat_owner
+  AND = { exists = involved_activity involved_activity = scope:activity location ?= scope:xjat_owner.location }
+  AND = { is_ai = yes employer ?= scope:xjat_owner is_travelling = no location ?= scope:xjat_owner.location NOT = { exists = involved_activity } }
+ }
+}
+xjat_can_proceed = {
+ xjat_active = yes
+ this = scope:xjat_main
+ scope:activity = { NOT = { has_variable = xjat_started } }
+ trigger_if = { limit = { scope:xjat_kind = 1 } xjat_free_hand = yes scope:xjat_vs ?= { xjat_free_hand = yes } }
+ xjat_contender = yes
+ exists = scope:xjat_vs
+ scope:xjat_vs = { xjat_contender = yes NOT = { this = scope:xjat_main } }
+}
+xjat_team = {
+ is_alive = yes is_adult = yes is_incapable = no is_imprisoned = no
+ NOT = { this = scope:xjat_lead }
+ OR = { liege ?= scope:xjat_lead employer ?= scope:xjat_lead
+  AND = { has_dynasty = yes scope:xjat_lead = { has_dynasty = yes } dynasty ?= scope:xjat_lead.dynasty } }
+}
+xjat_free_hand = {
+ xj_friendly_spar = yes
+ NOR = { has_variable = xj_foe has_character_flag = xj_red_duel }
+}
+xjat_pair_live = {
+ exists = scope:xjat_pilot exists = scope:activity exists = scope:xjat_owner
+ xjat_active = yes
+ this = scope:xjat_pilot
+ scope:activity.var:xjat_in_ring ?= this
+ exists = scope:xj_enemy
+ xjat_contender = yes
+ scope:xj_enemy = { xjat_contender = yes NOT = { this = scope:xjat_pilot } }
+ xj_field_rank = scope:xj_enemy.xj_field_rank
+}

@@ -1,0 +1,179 @@
+﻿xj_sword_qi = {
+ has_trait = xuanjian_sword_dao has_trait_xp = { trait = xuanjian_sword_dao value >= 25 }
+}
+
+xj_sword_yuan = {
+ has_trait = xuanjian_sword_dao has_trait_xp = { trait = xuanjian_sword_dao value >= 60 }
+}
+
+xj_sword_intent = {
+ has_trait = xuanjian_sword_dao has_trait_xp = { trait = xuanjian_sword_dao value >= 90 }
+}
+
+xj_live_intent = {
+ xj_sword_intent = yes NOR = { has_character_flag = xj_sword_lost has_character_flag = xj_sword_veiled }
+}
+
+xj_sword_hand = {
+ has_trait = xuanjian_sword_dao xj_rank >= 1 xj_rank < 5 is_alive = yes age >= 9 is_imprisoned = no is_physically_able = yes
+}
+
+xj_sword_shelf = {
+ OR = { any_character_artifact = { OR = { has_variable = xj_sword_text has_variable = xj_manual_blade has_variable = xj_last_edge } } house.house_head ?= { any_character_artifact = { OR = { has_variable = xj_sword_text has_variable = xj_manual_blade has_variable = xj_last_edge } } } dynasty.dynast ?= { any_character_artifact = { OR = { has_variable = xj_sword_text has_variable = xj_manual_blade has_variable = xj_last_edge } } } any_close_family_member = { is_alive = yes house = prev.house any_character_artifact = { OR = { has_variable = xj_sword_text has_variable = xj_manual_blade has_variable = xj_last_edge } } } AND = { trigger_if = { limit = { exists = var:xj_master } var:xj_master ?= { is_alive = yes any_character_artifact = { OR = { has_variable = xj_sword_text has_variable = xj_manual_blade has_variable = xj_last_edge } } } } trigger_else = { always = no } } liege ?= { any_character_artifact = { OR = { has_variable = xj_sword_text has_variable = xj_manual_blade has_variable = xj_last_edge } } } top_liege ?= { any_character_artifact = { OR = { has_variable = xj_sword_text has_variable = xj_manual_blade has_variable = xj_last_edge } } } }
+}
+
+xj_sword_peak = {
+ OR = { any_character_artifact = { OR = { has_variable = xj_peak_text has_variable = xj_manual_blade AND = { has_variable = xj_last_edge has_variable = xj_strong_edge } } } house.house_head ?= { any_character_artifact = { OR = { has_variable = xj_peak_text has_variable = xj_manual_blade AND = { has_variable = xj_last_edge has_variable = xj_strong_edge } } } } dynasty.dynast ?= { any_character_artifact = { OR = { has_variable = xj_peak_text has_variable = xj_manual_blade AND = { has_variable = xj_last_edge has_variable = xj_strong_edge } } } } any_close_family_member = { is_alive = yes house = prev.house any_character_artifact = { OR = { has_variable = xj_peak_text has_variable = xj_manual_blade AND = { has_variable = xj_last_edge has_variable = xj_strong_edge } } } } AND = { trigger_if = { limit = { exists = var:xj_master } var:xj_master ?= { is_alive = yes any_character_artifact = { OR = { has_variable = xj_peak_text has_variable = xj_manual_blade AND = { has_variable = xj_last_edge has_variable = xj_strong_edge } } } } } trigger_else = { always = no } } liege ?= { any_character_artifact = { OR = { has_variable = xj_peak_text has_variable = xj_manual_blade AND = { has_variable = xj_last_edge has_variable = xj_strong_edge } } } } top_liege ?= { any_character_artifact = { OR = { has_variable = xj_peak_text has_variable = xj_manual_blade AND = { has_variable = xj_last_edge has_variable = xj_strong_edge } } } } }
+}
+
+xj_sword_relic = {
+ OR = { any_character_artifact = { has_variable = xj_last_edge } house.house_head ?= { any_character_artifact = { has_variable = xj_last_edge } } dynasty.dynast ?= { any_character_artifact = { has_variable = xj_last_edge } } any_close_family_member = { is_alive = yes house = prev.house any_character_artifact = { has_variable = xj_last_edge } } }
+}
+
+xj_sword_pedigree = {
+ OR = { any_character_artifact = { has_variable = xj_last_edge has_variable = xj_last_lesson } house.house_head ?= { any_character_artifact = { has_variable = xj_last_edge has_variable = xj_last_lesson } } dynasty.dynast ?= { any_character_artifact = { has_variable = xj_last_edge has_variable = xj_last_lesson } } any_close_family_member = { is_alive = yes house = prev.house any_character_artifact = { has_variable = xj_last_edge has_variable = xj_last_lesson } } }
+}
+
+xj_blade_in_hand = {
+ any_equipped_character_artifact = { artifact_type = sword  }
+}
+
+xj_blade_whole = {
+ any_equipped_character_artifact = { artifact_type = sword ep1_artifact_durability_higher_equal_percent_trigger = { PERCENT = 0.35 } }
+}
+
+xj_blade_fine = {
+ any_equipped_character_artifact = { artifact_type = sword ep1_artifact_durability_higher_equal_percent_trigger = { PERCENT = 0.35 } OR = { rarity = famed rarity = illustrious has_variable = xj_honed_twice } }
+}
+
+xj_blade_spirit = {
+ any_equipped_character_artifact = { artifact_type = sword ep1_artifact_durability_higher_equal_percent_trigger = { PERCENT = 0.35 } has_variable = xj_honed_twice }
+}
+
+xj_blade_own_relic = {
+ any_character_artifact = { has_variable = xj_last_edge }
+}
+
+xj_blade_can_draw = {
+ OR = { xj_blade_own_relic = yes house.house_head ?= { xj_blade_own_relic = yes } }
+}
+
+xj_blade_locks = {
+ any_equipped_character_artifact = { artifact_type = sword has_variable = xj_last_edge }
+}
+
+xj_sword_next = {
+ has_trait = xuanjian_sword_dao has_trait_xp = { trait = xuanjian_sword_dao value < 89 }
+      trigger_if = { limit = { has_trait_xp = { trait = xuanjian_sword_dao value >= 24 } } xj_rank >= 2 }
+      trigger_if = { limit = { has_trait_xp = { trait = xuanjian_sword_dao value >= 59 } } xj_rank >= 3 has_trait = sword_prodigy has_character_flag = xj_sword_proven has_character_flag = xj_sword_bloodnow }
+}
+
+xj_sword_ready = {
+ xj_sword_yuan = yes has_trait = sword_prodigy has_trait_xp = { trait = xuanjian_sword_dao value >= 89 } xj_sword_intent = no xj_rank >= 3 xj_rank < 5 has_character_flag = xj_sword_recent var:xj_edge_fights >= 4 OR = { xj_sword_peak = yes xj_blade_spirit = yes }
+}
+
+xj_choose_style = {
+ xj_sword_hand = yes OR = { xj_rank >= 3 xj_sword_yuan = yes } NOR = { has_trait = sword_style_artifact has_trait = sword_style_spell has_character_flag = xj_choice_asked }
+}
+
+xj_sword_candidate = {
+ is_alive = yes age >= 9 is_imprisoned = no xj_practices = yes xj_rank >= 1 xj_rank < 5 is_physically_able = yes NOR = { has_trait = xuanjian_sword_dao has_character_flag = xj_sword_given_up }
+}
+
+xj_sword_hunted = {
+ is_ruler = yes is_adult = yes OR = { has_character_modifier = xj_sword_oath AND = { xj_rank = 3 xj_sword_yuan = yes highest_held_title_tier <= tier_duchy } } NOR = { has_character_flag = xj_summoned has_character_flag = xj_sword_veiled has_character_flag = xj_sword_lost }
+}
+
+xj_white_hidden = {
+ this = character:xj_1510 NOT = { has_global_variable = xj_white_known }
+}
+
+xj_jian_lit = {
+ OR = { is_alive = yes any_in_global_list = { variable = xj_sealed_swords has_variable = xj_last_edge var:xj_testator ?= prev } }
+}
+
+xj_jian_left = {
+ is_alive = no xj_jian_lit = yes
+}
+
+xj_jian_gray = {
+ xj_jian_lit = no
+}
+
+xj_jian_today = {
+ is_alive = yes
+}
+
+xj_jian_listed = {
+ is_target_in_global_variable_list = { name = xj_jian_history target = this }
+}
+
+xj_sword_use = {
+ xj_duel_here = yes var:xj_drawn = 0 xj_sword_hand = yes OR = { NOT = { has_trait = sword_style_artifact } xj_blade_whole = yes }
+}
+
+xj_sword_rescue = {
+ xj_duel_here = yes has_character_flag = xj_red_duel var:xj_relicuse = 0 xj_blade_can_draw = yes OR = { var:xj_gap < 0 var:xj_score < 0 }
+}
+
+xj_sword_menu = {
+ OR = { xj_sword_use = yes xj_sword_rescue = yes }
+}
+
+xj_sword_finish = {
+ xj_duel_here = yes has_character_flag = xj_red_duel xj_live_intent = yes var:xj_gap = 0 var:xj_score >= 5 var:xj_drawn = 1 xj_duel_up = yes
+}
+
+xj_sword_commander = {
+ xj_field_pair = yes xj_sword_hand = yes xj_sword_qi = yes NOT = { xj_outweighed = yes }
+}
+
+xj_seek_commander = {
+ xj_sword_yuan = yes is_alive = yes xj_blade_whole = yes has_trait = sword_style_artifact has_perk = xj_blade_chapter_4_perk
+        NOR = { has_character_flag = xj_cut_once has_character_modifier = xj_red_line }
+        scope:xj_opp ?= {
+          xj_field_rank = prev.xj_field_rank is_alive = yes xj_rank < 5
+          xj_defense_help = no
+          NOT = { has_character_flag = xj_spared }
+        }
+}
+
+xj_ruler_in_hand = {
+ any_equipped_character_artifact = { artifact_type = sword has_variable = xj_blue_steel }
+}
+
+xj_moon_path = {
+ this = character:xj_5 is_alive = yes is_landed = yes xj_sword_hand = yes current_date >= 885.1.1 current_date < 890.1.1 has_character_flag = xj_south has_character_flag = xj_peak_form xj_rank >= 2 xj_rank < 4 xj_sword_qi = yes xj_sword_intent = no has_trait = sword_prodigy xj_ruler_in_hand = yes NOT = { has_character_flag = xj_moon_asked }
+}
+
+xj_moon_kept = {
+ this = character:xj_2 any_character_artifact = { has_variable = xj_blue_steel has_variable = xj_last_edge }
+}
+
+xj_sought_star = {
+ is_alive = yes xj_rank = 4 xj_live_intent = yes has_character_flag = xj_cut_zifu xj_is_monk = no
+}
+
+xj_can_turn_star = {
+ xj_sought_star = yes xjg_sword_known = yes NOR = { has_character_flag = xjg_depart has_character_flag = xjg_waiting } xj_kan_dais = no xj_prove_visible = yes xj_five_known = yes xj_blade_whole = yes
+}
+
+xj_read_white = {
+ this = character:xj_1510 is_alive = yes xj_rank = 4 has_trait = xj_path_gold xj_white_hidden = yes has_character_flag = xj_sword_lost NOR = { has_character_flag = xj_white_scroll has_character_flag = xj_white_wait }
+}
+
+xj_marsh_teacher = {
+ character:xj_1512 ?= { is_alive = yes is_landed = yes xj_earthbound = yes xj_live_intent = yes has_character_modifier = xj_marsh_gate xj_sword_peak = yes }
+}
+
+xj_marsh_reader = {
+ xj_earthbound = yes NOT = { this = character:xj_1512 } xj_marsh_teacher = yes xj_sword_peak = no xj_practices = yes OR = { xj_sword_hand = yes xj_sword_candidate = yes } NOT = { has_character_flag = xj_marsh_read }
+}
+
+xj_wooden_jade = {
+ this = character:xj_1501 is_alive = yes xj_earthbound = yes xj_live_intent = yes has_trait = xj_path_jade any_equipped_character_artifact = { artifact_type = sword has_variable = xj_jade_wood ep1_artifact_durability_higher_equal_percent_trigger = { PERCENT = 0.35 } }
+}
+
+xj_sword_host = {
+ xj_live_intent = yes xj_jian_listed = yes xj_earthbound = yes NOT = { has_character_flag = xj_duel_rest }
+}

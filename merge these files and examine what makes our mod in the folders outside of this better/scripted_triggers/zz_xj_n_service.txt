@@ -1,0 +1,268 @@
+﻿xj_n_leave_office_first = {
+    NOR = {
+        has_court_position = xj_n_guoshi_court_position
+        has_court_position = xj_n_neishi_court_position
+        has_court_position = xj_n_xianyi_court_position
+        government_has_flag = xjp_bound
+    }
+    trigger_if = {
+        limit = { is_ai = yes }
+        NOR = {
+            has_trait = xj_qingshi
+            has_trait = xj_original
+            xj_practices = yes
+            xj_is_monk = yes
+            xj_upper_body = yes
+        }
+    }
+}
+gdp_sponsor_merchant_company_candidate_trigger = {
+	custom_tooltip = { text = xj_n_in_service xj_n_leave_office_first = yes }
+	is_courtier_of = $SPONSOR$
+	is_ruler = no
+	is_lowborn = no
+	location ?= $SPONSOR$.capital_province
+	is_travelling = no
+	is_available_quick = {
+		adult = yes
+		incapable = no
+		imprisoned = no
+	}
+	health >= fine_health
+	NOR = {
+		any_heir_title = { }
+		is_parent_of = $SPONSOR$
+		is_child_of = $SPONSOR$
+		is_sibling_of = $SPONSOR$
+		is_consort_of = $SPONSOR$
+	}
+}
+gdp_is_valid_for_merchant_trigger = {
+	custom_tooltip = { text = xj_n_in_service xj_n_leave_office_first = yes }
+	save_temporary_scope_as = potential_merchant_temp
+	trigger_if = {
+		limit = {
+			# If you are a Patrician you should absolutely have this option
+			NOT = { government_allows = profit_trade_routes }
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					is_ai = yes
+					NOT = { government_has_mechanic = administrative }
+					NOT = { top_liege = this }
+					is_landed = yes
+				}
+			}
+			custom_tooltip = {
+				text = adventurer_not_nf_head_trigger_tt
+				NOT = {
+					any_held_title = { is_noble_family_title = yes }
+				}
+			}
+		}
+	}
+	# Not in line for ceremonial liege
+	trigger_if = {
+		limit = { tgp_realm_has_ceremonial_liege_trigger = yes }
+		custom_tooltip = {
+			text = tgp_japan_imperial_branch_decision_imperial_heir_trigger
+			NOT = {
+				ceremonial_liege_title = {
+					place_in_line_of_succession = {
+						target = scope:potential_merchant_temp
+						value <= 4
+					}
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = { is_ai = yes }
+		is_available_quick = {
+			adult = yes
+			incapable = no
+			imprisoned = no
+		}
+		age < 60 # Won't immediately die
+		health >= fine_health # Healthy enough to venture forth
+		highest_skill_value >= decent_skill_rating
+		# Can't be completely unwilling to go outside.
+		OR = {
+			ai_boldness >= low_negative_ai_value
+			ai_energy >= low_negative_ai_value
+		}
+		NOR = {
+			has_trait = content # Too chill to trade
+			has_trait = craven # Too scared to trade
+			has_trait = lazy # Too lazy to trade
+		}
+		# Block admin members of noble families
+		NOT = {
+			house ?= {
+				any_house_member = {
+					any_held_title = { is_noble_family_title = yes }
+				}
+			}
+			NOT = { government_allows = profit_trade_routes }
+		}
+	}
+}
+gdp_pool_character_valid_for_merchant_company_trigger = {
+	custom_tooltip = { text = xj_n_in_service xj_n_leave_office_first = yes }
+	is_ai = yes
+	is_ruler = no
+	is_lowborn = no
+	exists = location
+	is_available_quick = {
+		adult = yes
+		incapable = no
+		imprisoned = no
+	}
+	age < 60
+	health >= fine_health
+	highest_skill_value >= decent_skill_rating
+	OR = {
+		ai_boldness >= low_negative_ai_value
+		ai_energy >= low_negative_ai_value
+	}
+	NOR = {
+		has_trait = content
+		has_trait = craven
+		has_trait = lazy
+	}
+	NOR = {
+		any_heir_title = { }
+		any_held_title = {
+			gdp_merchant_company_title_trigger = yes
+		}
+	}
+}
+is_valid_for_laampdom = {
+	custom_tooltip = { text = xj_n_in_service xj_n_leave_office_first = yes }
+	save_temporary_scope_as = potential_laamp_temp
+	trigger_if = {
+		limit = {
+			NAND = {
+				is_ai = no
+				government_has_mechanic = administrative
+				top_liege = this
+				is_landed = no
+			}
+		}
+		custom_tooltip = {
+			text = adventurer_not_nf_head_trigger_tt
+			NOT = {
+				any_held_title = { is_noble_family_title = yes }
+			}
+		}
+		is_landless_ruler = no # Admin gov vassals should not become laamps
+	}
+	trigger_if = {
+		limit = { tgp_realm_has_ceremonial_liege_trigger = yes }
+		custom_tooltip = {
+			text = tgp_japan_imperial_branch_decision_imperial_heir_trigger
+			NOT = {
+				ceremonial_liege_title = {
+					place_in_line_of_succession = {
+						target = scope:potential_laamp_temp
+						value <= 4
+					}
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = { is_ai = yes }
+		trigger_if = {
+			limit = {
+				NOT = { exists = scope:allow_imprisoned_landless }
+			}
+			is_imprisoned = no # Must be free
+		}
+		is_adult = yes # Old enough to venture forth
+		age < 60 # Young enough to venture forth
+		health >= fine_health # Healthy enough to venture forth
+		OR = {
+			highest_skill_value >= decent_skill_rating
+			prowess >= decent_skill_rating
+		}
+		# Can't be completely unwilling to go outside.
+		OR = {
+			ai_boldness >= low_negative_ai_value
+			ai_energy >= low_negative_ai_value
+		}
+		NOR = {
+			has_trait = content # Too chill to adventure
+			has_trait = craven # Too scared to adventure
+			has_trait = lazy # Too lazy to adventure
+		}
+		# Block admin members of noble families
+		NOT = {
+			house ?= {
+				any_house_member = {
+					any_held_title = { is_noble_family_title = yes }
+				}
+			}
+		}
+	}
+}
+ai_can_valid_to_create_laamp_trigger = {
+	custom_tooltip = { text = xj_n_in_service xj_n_leave_office_first = yes }
+	save_temporary_scope_as = char_temp
+	OR = {
+		# General checking.
+		NOT = { has_global_variable_list = laamps_tally }
+		global_variable_list_size = {
+			name = laamps_tally
+			value < max_desired_laamps_value
+		}
+		# Player-relevant.
+		any_player = {
+			OR = {
+				is_close_or_extended_family_of = scope:char_temp
+				is_consort_of = scope:char_temp
+				has_important_relationship_with_character_trigger = { CHARACTER = scope:char_temp }
+				is_allied_in_war = scope:char_temp
+				is_allied_to = scope:char_temp
+				is_at_war_with = scope:char_temp
+			}
+		}
+		# Encourage legitimists.
+		AND = {
+			any_claim = { tier >= tier_kingdom }
+			global_variable_list_size = {
+				name = laamps_tally
+				value < {
+					value = max_desired_laamps_value
+					multiply = 1.25
+				}
+			}
+		}
+	}
+}
+barony_is_valid_for_holy_order_lease_trigger = {
+	$CHARACTER$ = { NOT = { government_has_flag = xjp_bound } }
+	NOT = { county.holder ?= { government_has_flag = xjp_bound } }
+	title_province = {
+		OR = {
+			has_holding_type = castle_holding
+			has_holding_type = city_holding
+		}
+	}
+	trigger_if = {
+		limit = {
+			holder.primary_title.tier != tier_barony
+		}
+		can_be_leased_out = yes
+	}
+	trigger_if = {
+		limit = {
+			NOT = { holder = $CHARACTER$ }
+		}
+		holder.primary_title.tier = tier_barony
+	}
+	NOT = {
+		is_leased_out = yes
+	}
+}

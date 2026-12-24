@@ -1,0 +1,44 @@
+﻿allowed_to_be_granted_titles_by = {
+ trigger_if = {
+  limit = { scope:landed_title = { tier >= tier_county } }
+  custom_tooltip = { text = xjc_grant_local_tt
+   OR = { NOT = { exists = scope:government_type } scope:government_type ?= { government_type_has_flag = xjp_bound } }
+   NOR = { has_government = theocracy_government has_government = ecclesiastical_government has_government = republic_government has_government = merchant_government }
+  }
+ }
+ trigger_if = {
+  limit = { scope:landed_title = { tier >= tier_empire } }
+  custom_tooltip = { text = xjc_dignity_tt scope:landed_title = { xj_sacred_title = no } xjc_rank_match = { TARGET = scope:landed_title } }
+ }
+
+	trigger_if = {
+		limit = {
+			scope:landed_title = {
+				tier <= tier_county
+				title_province = { has_holding_type = church_holding }
+			}
+			scope:liege.rite = {
+				NOT = { rite_has_parameter = lay_clergy }
+			}
+		}
+		custom_tooltip = {
+			text = grant_title_clerical_gender_tt
+			can_be_granted_theocratic_titles_by = { RULER = scope:liege }
+		}
+	}
+	trigger_else = {
+		can_be_granted_titles_by = { RULER = scope:liege }
+	}
+}
+is_grant_government_shown = { scope:government_type = { government_type_has_flag = xjp_bound } }
+is_grant_government_valid = { scope:government_type = { government_type_has_flag = xjp_bound } }
+can_create_title = {
+ trigger_if = {
+  limit = { scope:title = { tier >= tier_empire } }
+  custom_tooltip = {
+   text = xjc_dignity_tt
+   scope:title = { xj_sacred_title = no }
+   xjc_rank_match = { TARGET = scope:title }
+  }
+ }
+}

@@ -1,0 +1,325 @@
+﻿# 具名的旧事件仍走足额分例。这里单独检查每一件，已有的永远不重造。
+xj8_dependent = {
+ is_alive = yes is_ruler = no is_imprisoned = no xj_practices = yes xj_is_monk = no
+ xj_ready = yes xj_upper_body = no NOT = { has_character_flag = xj_collapsing }
+}
+xj8_missing_book = {
+ OR = { AND = { has_trait = xj_r15 xja_jade_path = no } has_trait = xj_r18 has_trait = xj_r19 has_trait = xj_r20 has_trait = xj_r21 }
+ xj_has_manual = no
+}
+xj8_missing_pill = { has_trait = xj_r15 xj_has_pill = no }
+xj8_short = {
+ xj8_dependent = yes
+ OR = {
+  AND = { has_trait = xj_r6 var:xj_rice < 6 }
+  AND = { has_trait = xj_r15 OR = { var:xj_rice < 20 xj8_missing_book = yes xj_has_pill = no } }
+  AND = { has_trait = xj_r18 xj_own_base = yes NOT = { has_character_modifier = xjys_moon_vow }
+   OR = { var:xj_rice < 45 xj_has_manual = no xj_has_purple = no var:xj_clue < 3 } }
+ }
+}
+xj8_eligible = {
+ scope:xjq_junior ?= {
+  xj8_short = yes this != $HEAD$
+  in_diplomatic_range = $HEAD$
+  xj_receives_from = { VISITOR = $HEAD$ }
+  NOT = { is_at_war_with = $HEAD$ }
+ }
+ is_imprisoned = no
+ xjh_teacher = { CHILD = scope:xjq_junior }
+}
+xj8_get_rice = {
+ OR = { has_trait = xj_r6 has_trait = xj_r15 has_trait = xj_r18 }
+ xju_rice_gap > 0
+}
+xj8_rice_ok = {
+ scope:xjq_junior = { xj8_get_rice = yes }
+ var:xj_rice >= scope:xjq_junior.xj8_pay
+}
+xj8_copy_here = {
+ xjq_line_key > 0 xjq_line_key = scope:xjq_junior.xjq_line_key xj_has_manual = yes
+}
+xj8_book_ok = {
+ scope:xjq_junior = { xj8_missing_book = yes }
+ OR = {
+  AND = { xj8_copy_here = yes var:xj_tuition >= 1 var:xj_rice >= 8 }
+  AND = { var:xj_tuition >= 2 gold >= 12 }
+ }
+}
+xj8_pill_ok = {
+ xj_rank >= 3 scope:xjq_junior = { xj8_missing_pill = yes }
+ var:xj_rice >= 8 var:xj_drug >= 3 var:xj_clue >= 1
+}
+xj8_chart_ok = {
+ xj_rank >= 3 scope:xjq_junior = { has_trait = xj_r18 xj_has_purple = no }
+ var:xj_leaf >= 3 var:xj_tuition >= 2
+}
+xj8_hint_ok = {
+ xj_rank >= 3 scope:xjq_junior = { has_trait = xj_r18 xju_clue3 > 0 }
+ var:xj_clue >= scope:xjq_junior.xju_clue3
+}
+xj8_gift_ok = {
+ is_female = yes dynasty ?= dynasty:xj_house_1 dynasty ?= { has_dynasty_modifier = xjjt_tuition }
+}
+
+xj8_no_harvest = {
+ OR = { is_landed = no highest_held_title_tier < tier_county }
+}
+xj8_old_pages = {
+ OR = { has_trait = xj_r19 has_trait = xj_r20 has_trait = xj_r21 }
+ var:xj_ways < 5 OR = { xj_space = yes AND = { has_trait = xj_r19 xjsy_door = yes } } var:xj_qi >= 15
+}
+xj8_needs_work = {
+ is_alive = yes is_ai = yes is_imprisoned = no xj_practices = yes xj_is_monk = no
+ NOR = { has_character_flag = xj_collapsing has_character_modifier = xj_burn }
+ OR = {
+  AND = { has_trait = xj_r6 xj_ready = yes var:xj_rice < 6 }
+  AND = { has_trait = xj_r15 xj_ready = yes OR = { xj8_missing_book = yes xj_has_pill = no var:xj_rice < 20 } }
+  AND = { has_trait = xj_r18 xj_ready = yes xj_own_base = yes NOT = { has_character_modifier = xjys_moon_vow }
+   OR = { var:xj_rice < 45 xj_has_manual = no xj_has_purple = no var:xj_clue < 3 } }
+  AND = { xj8_old_pages = yes OR = { xj_has_manual = no var:xj_tuition < 3 } }
+ }
+}
+xj8_teacher_copy = {
+ var:xj_master ?= {
+  is_alive = yes is_imprisoned = no xj_practices = yes xj_is_monk = no
+  xj_has_manual = yes xjq_line_key = prev.xjq_line_key
+  xj_receives_from = { VISITOR = prev }
+ }
+}
+
+xj8_repair_base = { is_ai = yes has_trait = xj_r18 xj_practices = yes xj_is_monk = no NOR = { has_trait = xj_base_moon has_trait = xj_base_frost has_trait = xj_base_dark has_trait = xj_base_solar has_trait = xj_base_change has_trait = xj_base_sun has_trait = xj_base_upper has_trait = xj_base_cold has_trait = xj_base_purple has_trait = xj_base_gold has_trait = xj_base_metal has_trait = xj_base_cinnabar has_trait = xj_base_wood has_trait = xj_base_branch has_trait = xj_base_sprout has_trait = xj_base_mountain has_trait = xj_base_earth has_trait = xj_base_wutu OR = { has_trait = xj_base_water has_trait = xj_base_dongquan } has_trait = xj_base_weak has_trait = xj_base_merge has_trait = xj_base_creek has_trait = xj_base_cloud has_trait = xj_base_verdant has_trait = xj_base_fire has_trait = xj_base_truefire has_trait = xj_base_flame has_trait = xj_base_mystic has_trait = xj_base_flash has_trait = xj_base_thunder has_trait = xj_base_witch has_trait = xj_base_shadow has_trait = xj_base_jade has_trait = xj_base_paradox has_trait = xj_base_sky has_trait = xj_base_rainbow has_trait = xj_base_vault has_trait = xj_base_collect has_trait = xj_base_freegold has_trait = xj_base_keep has_trait = xj_base_reform has_trait = xj_base_hidden has_trait = xj_base_twin has_trait = xj_base_embers has_trait = xj_base_return has_trait = xj_base_soil has_trait = xj_base_clear has_trait = xj_base_real has_trait = xj_base_dawn has_trait = xj_base_omen has_trait = xj_base_flower has_trait = xj_base_deep has_trait = xj_base_lower has_trait = xj_base_wrath has_trait = xj_base_exile has_trait = xj_base_warden has_trait = xj_base_blade has_trait = xj_base_vitalfire has_trait = xj_base_river } }
+
+xj8_mortal_teacher = {
+ is_alive = yes is_imprisoned = no xj_practices = yes xj_is_monk = no xj_rank >= 2 xj_upper_body = no
+ NOT = { has_character_flag = xj_collapsing }
+}
+xj8_ready_pupil = {
+ is_alive = yes is_imprisoned = no age >= 7 xj_is_monk = no xj_upper_body = no
+ NOT = { has_character_flag = xj_collapsing }
+ OR = { xj_practices = yes xjq_entry = yes }
+}
+xj8_fellow = {
+ trigger_if = {
+  limit = { exists = var:xj_master exists = $OTHER$.var:xj_master }
+  this != $OTHER$ var:xj_master = $OTHER$.var:xj_master
+  var:xj_master != this var:xj_master != $OTHER$
+ }
+ trigger_else = { always = no }
+}
+xj8_schoolmate = {
+ this != $OTHER$
+ OR = {
+  var:xj_master ?= $OTHER$
+  $OTHER$.var:xj_master ?= this
+  xj8_fellow = { OTHER = $OTHER$ }
+ }
+}
+xj8_meet = {
+ is_alive = yes is_imprisoned = no this != $OTHER$
+ $OTHER$ = { is_alive = yes is_imprisoned = no }
+ in_diplomatic_range = $OTHER$
+ xj_receives_from = { VISITOR = $OTHER$ }
+ NOR = { is_at_war_with = $OTHER$ has_relation_rival = $OTHER$ has_relation_nemesis = $OTHER$ }
+}
+
+xj8_not_below = {
+ this != $JUNIOR$
+ NOR = {
+  var:xj_master ?= $JUNIOR$
+  var:xj_master.var:xj_master ?= $JUNIOR$
+  var:xj_master.var:xj_master.var:xj_master ?= $JUNIOR$
+  var:xj_master.var:xj_master.var:xj_master.var:xj_master ?= $JUNIOR$
+  var:xj_master.var:xj_master.var:xj_master.var:xj_master.var:xj_master ?= $JUNIOR$
+  var:xj_master.var:xj_master.var:xj_master.var:xj_master.var:xj_master.var:xj_master ?= $JUNIOR$
+  var:xj_master.var:xj_master.var:xj_master.var:xj_master.var:xj_master.var:xj_master.var:xj_master ?= $JUNIOR$
+ }
+}
+
+xj8_can_admit = {
+ is_alive = yes is_imprisoned = no xj_practices = yes xj_is_monk = no xj_rank >= 2
+ OR = { xj_upper_body = no xj_open_sky = yes }
+ xj_rank > $CHILD$.xj_rank
+ xj8_not_below = { JUNIOR = $CHILD$ }
+ NOT = { has_character_flag = xj_collapsing }
+ $CHILD$ = { xj8_ready_pupil = yes xj_has_master = no }
+}
+
+xj8_own_child = {
+ is_alive = yes is_ai = yes is_ruler = no this != $HEAD$
+ OR = { father ?= $HEAD$ mother ?= $HEAD$ $HEAD$ = { is_grandparent_of = prev }
+  AND = { exists = house house ?= $HEAD$.house employer ?= $HEAD$ } }
+}
+xj8_present = {
+ var:xj_rice >= 12 xj_has_master = yes
+ $JUNIOR$ = { xj8_own_child = { HEAD = $HEAD$ } xj8_meet = { OTHER = $HEAD$ } }
+ var:xj_master = {
+  is_ai = yes xj8_mortal_teacher = yes
+  xj8_meet = { OTHER = $HEAD$ }
+  xj8_meet = { OTHER = $JUNIOR$ }
+  xj8_can_admit = { CHILD = $JUNIOR$ }
+  opinion = { target = $HEAD$ value >= 0 }
+ }
+}
+
+xj8_lacks_copy = {
+ OR = {
+  AND = { $OWNER$ = { has_trait = xj_path_moon } NOT = { any_character_artifact = { has_variable = xj_manual_moon } } }
+  AND = { $OWNER$ = { has_trait = xj_path_frost } NOT = { any_character_artifact = { has_variable = xj_manual_frost } } }
+  AND = { $OWNER$ = { has_trait = xj_path_dark } NOT = { any_character_artifact = { has_variable = xj_manual_dark } } }
+  AND = { $OWNER$ = { has_trait = xj_path_solar } NOT = { any_character_artifact = { has_variable = xj_manual_solar } } }
+  AND = { $OWNER$ = { has_trait = xj_path_change } NOT = { any_character_artifact = { has_variable = xj_manual_change } } }
+  AND = { $OWNER$ = { has_trait = xj_path_sun } NOT = { any_character_artifact = { has_variable = xj_manual_sun } } }
+  AND = { $OWNER$ = { has_trait = xj_path_upper } NOT = { any_character_artifact = { has_variable = xj_manual_upper } } }
+  AND = { $OWNER$ = { has_trait = xj_path_cold } NOT = { any_character_artifact = { has_variable = xj_manual_cold } } }
+  AND = { $OWNER$ = { has_trait = xj_path_purple } NOT = { any_character_artifact = { has_variable = xj_manual_purple } } }
+  AND = { $OWNER$ = { has_trait = xj_path_gold } NOT = { any_character_artifact = { has_variable = xj_manual_gold } } }
+  AND = { $OWNER$ = { has_trait = xj_path_metal } NOT = { any_character_artifact = { has_variable = xj_manual_metal } } }
+  AND = { $OWNER$ = { has_trait = xj_path_cinnabar } NOT = { any_character_artifact = { has_variable = xj_manual_cinnabar } } }
+  AND = { $OWNER$ = { has_trait = xj_path_wood } NOT = { any_character_artifact = { has_variable = xj_manual_wood } } }
+  AND = { $OWNER$ = { has_trait = xj_path_branch } NOT = { any_character_artifact = { has_variable = xj_manual_branch } } }
+  AND = { $OWNER$ = { has_trait = xj_path_sprout } NOT = { any_character_artifact = { has_variable = xj_manual_sprout } } }
+  AND = { $OWNER$ = { has_trait = xj_path_mountain } NOT = { any_character_artifact = { has_variable = xj_manual_mountain } } }
+  AND = { $OWNER$ = { has_trait = xj_path_earth } NOT = { any_character_artifact = { has_variable = xj_manual_earth } } }
+  AND = { $OWNER$ = { has_trait = xj_path_wutu } NOT = { any_character_artifact = { has_variable = xj_manual_wutu } } }
+  AND = { $OWNER$ = { has_trait = xj_path_water } NOT = { any_character_artifact = { has_variable = xj_manual_water } } }
+  AND = { $OWNER$ = { has_trait = xj_path_weak } NOT = { any_character_artifact = { has_variable = xj_manual_weak } } }
+  AND = { $OWNER$ = { has_trait = xj_path_merge } NOT = { any_character_artifact = { has_variable = xj_manual_merge } } }
+  AND = { $OWNER$ = { has_trait = xj_path_creek } NOT = { any_character_artifact = { has_variable = xj_manual_creek } } }
+  AND = { $OWNER$ = { has_trait = xj_path_cloud } NOT = { any_character_artifact = { has_variable = xj_manual_cloud } } }
+  AND = { $OWNER$ = { has_trait = xj_path_verdant } NOT = { any_character_artifact = { has_variable = xj_manual_verdant } } }
+  AND = { $OWNER$ = { has_trait = xj_path_fire } NOT = { any_character_artifact = { has_variable = xj_manual_fire } } }
+  AND = { $OWNER$ = { has_trait = xj_path_truefire } NOT = { any_character_artifact = { has_variable = xj_manual_truefire } } }
+  AND = { $OWNER$ = { has_trait = xj_path_flame } NOT = { any_character_artifact = { has_variable = xj_manual_flame } } }
+  AND = { $OWNER$ = { has_trait = xj_path_mystic } NOT = { any_character_artifact = { has_variable = xj_manual_mystic } } }
+  AND = { $OWNER$ = { has_trait = xj_path_flash } NOT = { any_character_artifact = { has_variable = xj_manual_flash } } }
+  AND = { $OWNER$ = { has_trait = xj_path_thunder } NOT = { any_character_artifact = { has_variable = xj_manual_thunder } } }
+  AND = { $OWNER$ = { has_trait = xj_path_witch } NOT = { any_character_artifact = { has_variable = xj_manual_witch } } }
+  AND = { $OWNER$ = { has_trait = xj_path_shadow } NOT = { any_character_artifact = { has_variable = xj_manual_shadow } } }
+  AND = { $OWNER$ = { has_trait = xj_path_jade } NOT = { any_character_artifact = { has_variable = xj_manual_jade } } }
+  AND = { $OWNER$ = { has_trait = xj_path_paradox } NOT = { any_character_artifact = { has_variable = xj_manual_paradox } } }
+  AND = { $OWNER$ = { has_trait = xj_path_sky } NOT = { any_character_artifact = { has_variable = xj_manual_sky } } }
+  AND = { $OWNER$ = { has_trait = xj_path_rainbow } NOT = { any_character_artifact = { has_variable = xj_manual_rainbow } } }
+  AND = { $OWNER$ = { has_trait = xj_path_vault } NOT = { any_character_artifact = { has_variable = xj_manual_vault } } }
+  AND = { $OWNER$ = { has_trait = xj_path_collect } NOT = { any_character_artifact = { has_variable = xj_manual_collect } } }
+  AND = { $OWNER$ = { has_trait = xj_path_freegold } NOT = { any_character_artifact = { has_variable = xj_manual_freegold } } }
+  AND = { $OWNER$ = { has_trait = xj_path_keep } NOT = { any_character_artifact = { has_variable = xj_manual_keep } } }
+  AND = { $OWNER$ = { has_trait = xj_path_reform } NOT = { any_character_artifact = { has_variable = xj_manual_reform } } }
+  AND = { $OWNER$ = { has_trait = xj_path_hidden } NOT = { any_character_artifact = { has_variable = xj_manual_hidden } } }
+  AND = { $OWNER$ = { has_trait = xj_path_twin } NOT = { any_character_artifact = { has_variable = xj_manual_twin } } }
+  AND = { $OWNER$ = { has_trait = xj_path_embers } NOT = { any_character_artifact = { has_variable = xj_manual_embers } } }
+  AND = { $OWNER$ = { has_trait = xj_path_return } NOT = { any_character_artifact = { has_variable = xj_manual_return } } }
+  AND = { $OWNER$ = { has_trait = xj_path_soil } NOT = { any_character_artifact = { has_variable = xj_manual_soil } } }
+  AND = { $OWNER$ = { has_trait = xj_path_clear } NOT = { any_character_artifact = { has_variable = xj_manual_clear } } }
+  AND = { $OWNER$ = { has_trait = xj_path_real } NOT = { any_character_artifact = { has_variable = xj_manual_real } } }
+  AND = { $OWNER$ = { has_trait = xj_path_dawn } NOT = { any_character_artifact = { has_variable = xj_manual_dawn } } }
+  AND = { $OWNER$ = { has_trait = xj_path_omen } NOT = { any_character_artifact = { has_variable = xj_manual_omen } } }
+  AND = { $OWNER$ = { has_trait = xj_path_flower } NOT = { any_character_artifact = { has_variable = xj_manual_flower } } }
+  AND = { $OWNER$ = { has_trait = xj_path_deep } NOT = { any_character_artifact = { has_variable = xj_manual_deep } } }
+  AND = { $OWNER$ = { has_trait = xj_path_lower } NOT = { any_character_artifact = { has_variable = xj_manual_lower } } }
+  AND = { $OWNER$ = { has_trait = xj_path_wrath } NOT = { any_character_artifact = { has_variable = xj_manual_wrath } } }
+  AND = { $OWNER$ = { has_trait = xj_path_exile } NOT = { any_character_artifact = { has_variable = xj_manual_exile } } }
+  AND = { $OWNER$ = { has_trait = xj_path_warden } NOT = { any_character_artifact = { has_variable = xj_manual_warden } } }
+  AND = { $OWNER$ = { has_trait = xj_path_blade } NOT = { any_character_artifact = { has_variable = xj_manual_blade } } }
+  AND = { $OWNER$ = { has_trait = xj_path_vitalfire } NOT = { any_character_artifact = { has_variable = xj_manual_vitalfire } } }
+  AND = { $OWNER$ = { has_trait = xj_path_river } NOT = { any_character_artifact = { has_variable = xj_manual_river } } }
+ }
+}
+
+xj8_converse = {
+ is_alive = yes is_ai = no is_imprisoned = no xj_is_monk = no xj_practices = yes xj_upper_body = no
+ $GUEST$ = {
+  xj8_meet = { OTHER = $HOST$ }
+  xj_practices = yes xj_is_monk = no xj_upper_body = no
+  OR = { xj8_schoolmate = { OTHER = $HOST$ }
+   AND = { xj_rank >= 2 xj_has_manual = yes $HOST$ = { xj8_lacks_copy = { OWNER = $GUEST$ } } }
+  }
+ }
+}
+xj8_receive_lesson = {
+ is_alive = yes xj_is_monk = no xj_practices = yes
+ var:xj_master ?= $TUTOR$
+ $TUTOR$ = { xj8_mortal_teacher = yes xj_rank > prev.xj_rank }
+ NOR = { has_character_flag = xj8_lectured has_character_modifier = xj_burn has_character_flag = xj_collapsing }
+}
+xj8_peer_discuss = {
+ xj8_fellow = { OTHER = $PEER$ }
+ NOT = { has_character_flag = xj8_discussed }
+ $PEER$ = { NOT = { has_character_flag = xj8_discussed } }
+}
+xj8_willing = {
+ OR = {
+  AND = { xj8_schoolmate = { OTHER = $HOST$ } opinion = { target = $HOST$ value >= 0 } }
+  opinion = { target = $HOST$ value >= 30 }
+ }
+}
+
+xj8_keep = {
+ xj_rank >= 3 xj_has_manual = yes xj_is_monk = no
+ $HEIR$ = { is_alive = yes xj_practices = yes xj_rank >= 2 xj_is_monk = no var:xj_master ?= $HEAD$ }
+ NOT = { var:xj8_deposit ?= { is_alive = yes xj_practices = yes xj_is_monk = no var:xj_master ?= $HEAD$ } }
+}
+xj8_ward_candidate = {
+ is_alive = yes is_ai = yes is_ruler = no age >= 7 age < 18
+ xj8_ready_pupil = yes xj_has_master = no
+ NOT = { has_variable = xj8_pledged_to }
+ xj_rank < $FRIEND$.xj_rank this != $FRIEND$
+}
+
+xj8_peak_visit = {
+ this ?= character:xj_5 var:xj_master ?= character:xj_411 is_alive = yes
+ is_imprisoned = no xj_is_monk = no xj_rank = 1
+ NOT = { has_character_flag = xj8_entered_peak }
+ character:xj_413 ?= { is_alive = yes var:xj_master ?= character:xj_411 }
+ character:xj_412 ?= { is_alive = yes var:xj_master ?= character:xj_411 }
+ character:xj_411 ?= { is_alive = yes }
+}
+
+xj8_school_head = {
+ is_ai = yes is_alive = yes is_landed = yes highest_held_title_tier >= tier_county
+ is_at_war = no is_adult = yes xj8_mortal_teacher = yes
+ xj_rank < 5 xjq_line_key > 0 var:xj_rice >= 66 var:xj_tuition >= 2
+ NOR = { has_character_flag = xj8_school_year has_character_modifier = xj_burn }
+}
+xj8_school_young = {
+ is_ai = yes is_alive = yes is_ruler = no age >= 7 age <= 20
+ is_courtier_of = $MASTER$
+ xj_practices = yes xj_is_monk = no xj_has_master = no
+ faith = $MASTER$.faith xjq_line_key = $MASTER$.xjq_line_key
+ OR = { is_child_of = $MASTER$ AND = { exists = house house ?= $MASTER$.house } }
+ NOR = {
+  has_variable = xj8_pledged_to has_variable = xj8_previous has_variable = xj_master
+  has_character_flag = xjj_tian has_character_flag = xjj_feng has_character_flag = xjj_ling
+  this ?= character:xja_jingming this ?= character:xj_5 this ?= character:xjj_wan
+  any_player = {
+   OR = { is_close_family_of = prev is_spouse_of = prev
+    AND = { exists = house house ?= prev.house } }
+  }
+ }
+ xj8_meet = { OTHER = $MASTER$ }
+ xj_rank < $MASTER$.xj_rank
+}
+xj8_gate_visit = {
+ is_ai = yes xj_practices = yes is_imprisoned = no xj_is_monk = no
+ OR = { has_trait = xj_r15 has_trait = xj_r18 } xj_can_step = yes var:xj_power >= 2
+ trigger_if = { limit = { has_trait = xj_r15 } xj_has_pill = yes }
+ xj_has_master = yes
+ var:xj_master ?= {
+  is_ai = yes xj8_mortal_teacher = yes xj_rank > prev.xj_rank
+  opinion = { target = prev value >= 10 }
+  in_diplomatic_range = prev
+  NOR = { is_at_war_with = prev has_relation_rival = prev has_relation_nemesis = prev }
+ }
+ NOT = { has_character_flag = xj8_lectured }
+}
+
+xj8_moon_peak = {
+ xjnw_person = yes
+ has_game_rule = xjj_annals
+ is_landed = yes is_imprisoned = no
+ age >= 55 xj_rank >= 3 xj_rank < 5
+ has_character_flag = xjnw_0012_done
+ NOT = { has_character_flag = xj8_moon_judged }
+ NOT = { has_global_variable = xj8_lin }
+ global_var:xjnw_zhao ?= { is_alive = yes age >= 20 is_imprisoned = no var:xj_master ?= character:xjj_wan }
+}
+

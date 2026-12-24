@@ -1,0 +1,56 @@
+﻿# 只认仙道紫府。巫体与摩诃虽同斗法位阶，不得冒充“斩紫府”。
+xjs_purple = { OR = { has_trait = xj_r19 has_trait = xj_r20 has_trait = xj_r21 } }
+xjs_can_vow = {
+ xj_can_turn_star = yes xjq_line_key > 0
+ NOR = { has_character_flag = xj_gathering has_character_flag = xj_sealing
+         has_character_flag = xj_follow_star has_character_flag = xj_kan_live }
+}
+xjs_swordsman = { is_alive = yes xjs_purple = yes xj_is_monk = no xj_live_intent = yes }
+xjs_other = {
+ this != prev xjg_peer = yes
+ NOR = { house ?= prev.house is_liege_or_above_of = prev is_vassal_or_below_of = prev }
+}
+# 按角色本人核对旧名册。新局每次击杀先登记，不能事后补剑意、换装备冒领。
+xjs_old_victim = {
+ is_alive = no xjs_purple = yes
+ death_reason = death_duel
+ prev = { NOT = { is_target_in_variable_list = { name = xjs_checked target = prev } } }
+}
+xjs_recall_ok = {
+ is_ai = no xjs_swordsman = yes
+ NOT = { has_character_flag = xj_cut_zifu }
+ any_killed_character = { xjs_old_victim = yes }
+}
+
+xjs_fighter = {
+ xj_earthbound = yes
+ NOR = { has_variable = xj_foe has_character_flag = xj_red_duel has_variable = engaged_in_single_combat
+         has_character_flag = xj_gathering has_character_flag = xj_sealing }
+}
+xjs_dao_pair = {
+ scope:xjs_fixed = flag:no
+ NOT = { scope:xjs_fatal = flag:practice }
+ OR = { scope:sc_initiator = scope:sc_attacker scope:sc_initiator = scope:sc_defender }
+ scope:sc_attacker = { xjs_fighter = yes }
+ scope:sc_defender = { xjs_fighter = yes }
+ # 不把有专属后续的无伤剧情比试当成生死斗。需要接管的常规约斗由原互动明示。
+ OR = {
+  exists = scope:xjs_challenge exists = scope:xjs_terms
+  scope:xjs_fatal = flag:always scope:xjs_fatal = flag:possible scope:xjs_fatal = flag:default
+ }
+}
+xjs_mortal_bout = {
+ OR = {
+  scope:fatality = flag:always
+  AND = {
+   scope:fatality = flag:default
+   scope:sc_attacker = {
+    OR = {
+     AND = { is_ruler = yes government_has_flag = government_is_tribal }
+     AND = { is_ruler = no court_owner ?= { government_has_flag = government_is_tribal } }
+     AND = { is_ruler = no host ?= { government_has_flag = government_is_tribal } }
+    }
+   }
+  }
+ }
+}

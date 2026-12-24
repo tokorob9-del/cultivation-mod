@@ -1,0 +1,50 @@
+﻿xjq_needs_grain = {
+ is_alive = yes is_ruler = no is_imprisoned = no xj_practices = yes xj_ready = yes
+ OR = {
+  AND = { has_trait = xj_r6 var:xj_rice < 6 NOT = { has_character_flag = xj_collapsing } }
+  AND = { has_trait = xj_r15 xja_jade_path = no xj_has_manual = no xj_has_pill = no NOT = { has_character_flag = xj_collapsing } }
+ }
+}
+xjh_teacher = {
+ is_alive = yes is_ruler = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_upper_body = no xj_is_monk = no
+ OR = {
+  AND = {
+   is_ai = no
+   OR = { is_spouse_of = $CHILD$ is_grandparent_of = $CHILD$ }
+  }
+  $CHILD$.var:xj_master ?= this
+  $CHILD$.father ?= this
+  $CHILD$.mother ?= this
+  AND = { exists = house $CHILD$.house ?= house $CHILD$.employer ?= this }
+ }
+}
+xjq_in_charge = {
+ xjh_teacher = { CHILD = $CHILD$ }
+ NOT = { has_character_flag = xjq_paid_school }
+}
+xjh_may_manage = {
+ is_ai = no is_alive = yes is_ruler = yes is_landed = yes
+ xj_practices = yes xj_rank >= 2 xj_upper_body = no xj_is_monk = no
+}
+xjq_afford = {
+ trigger_if = { limit = { $CHILD$ = { has_trait = xj_r6 } } var:xj_rice >= 6 }
+ trigger_else = {
+  xj_rank >= 3 xj_has_manual = yes xjq_line_key > 0 xjq_line_key = $CHILD$.xjq_line_key
+  var:xj_rice >= 36 var:xj_tuition >= 1 var:xj_clue >= 1 var:xj_drug >= 3
+ }
+}
+xjq_ai_sponsor = {
+ is_ai = yes is_at_war = no is_imprisoned = no
+ xjq_in_charge = { CHILD = scope:xjq_junior }
+ xjq_afford = { CHILD = scope:xjq_junior }
+ # 既有 AI 领主仍只资助每人的首次求米。玩家可待其养好经脉后再拨。
+ trigger_if = {
+  limit = { scope:xjq_junior = { has_trait = xj_r6 } }
+  scope:xjq_junior = { NOT = { has_character_flag = xjq_grain_once } }
+ }
+ var:xj_rice >= 80
+ trigger_if = {
+  limit = { scope:xjq_junior = { has_trait = xj_r15 } }
+  var:xj_rice >= 140 var:xj_drug >= 6 var:xj_tuition >= 3 var:xj_clue >= 4
+ }
+}

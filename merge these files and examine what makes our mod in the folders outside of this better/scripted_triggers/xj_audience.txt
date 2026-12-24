@@ -1,0 +1,54 @@
+﻿xj_upper_body = {
+ OR = { has_trait = xj_r22 has_trait = xj_r23 xjgs_proven = yes }
+ NOT = { has_trait = xj_suishadow }
+}
+xj_receives_from = {
+ trigger_if = {
+  limit = { xj_upper_body = yes }
+  $VISITOR$ = { xj_upper_body = yes }
+  trigger_if = {
+   limit = { has_trait = xj_r23 }
+   $VISITOR$ = { has_trait = xj_r23 }
+  }
+ }
+}
+xj_direct_contact = {
+ trigger_if = {
+  limit = { exists = scope:recipient }
+  scope:recipient = {
+   xj_receives_from = { VISITOR = scope:actor }
+   trigger_if = {
+    limit = { exists = scope:puppet_or_actor scope:puppet_or_actor != scope:actor }
+    xj_receives_from = { VISITOR = scope:puppet_or_actor }
+   }
+  }
+ }
+}
+xj_indirect_contact = {
+ trigger_if = {
+  limit = { exists = scope:secondary_actor }
+  scope:secondary_actor = { xj_receives_from = { VISITOR = scope:actor } }
+ }
+ trigger_if = {
+  limit = { exists = scope:secondary_recipient }
+  scope:secondary_recipient = { xj_receives_from = { VISITOR = scope:actor } }
+ }
+}
+xj_scheme_reaches_person = {
+ trigger_if = {
+  limit = { exists = scope:target }
+  scope:target = { xjgs_proven = no xj_receives_from = { VISITOR = scope:owner } }
+ }
+}
+xj_scheme_reaches_holder = {
+ trigger_if = {
+  limit = { exists = scope:target }
+  scope:target = {
+   xj_sacred_title = no
+   trigger_if = {
+    limit = { exists = holder }
+    holder = { xjgs_proven = no xj_receives_from = { VISITOR = scope:owner } }
+   }
+  }
+ }
+}

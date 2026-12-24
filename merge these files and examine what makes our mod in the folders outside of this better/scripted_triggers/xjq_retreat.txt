@@ -1,0 +1,34 @@
+﻿xjq_mortal_title = {
+ tier >= tier_county is_landless_type_title = no is_noble_family_title = no
+ xj_sacred_title = no
+}
+xjq_can_withdraw = {
+ is_alive = yes xj_upper_body = yes is_ruler = yes
+ is_at_war = no is_imprisoned = no is_travelling = no
+ NOR = { exists = involved_activity has_character_flag = xj_gathering has_character_flag = xjq_changing }
+ OR = {
+  any_held_title = { xj_sacred_title = yes is_landless_type_title = yes }
+  has_character_flag = xj_unplaced
+ }
+}
+xjq_needs_handover = {
+ xj_upper_body = yes is_ruler = yes
+ OR = {
+  NOT = { has_character_flag = xj_hidden_court }
+  NOT = { has_government = xj_cave_government }
+  any_held_title = { xjq_mortal_title = yes }
+  any_vassal = { is_landed = yes }
+ }
+}
+xjq_valid_deputy = {
+ this != scope:xjq_elder is_alive = yes is_imprisoned = no
+ NOR = { xj_upper_body = yes has_character_flag = xj_hidden_court has_trait = xj_suishadow has_trait = incapable }
+ OR = {
+  is_ruler = no
+  AND = { liege ?= scope:xjq_elder highest_held_title_tier < scope:xjq_origin.tier }
+ }
+}
+xjq_kin_deputy = {
+ xjq_valid_deputy = yes
+ exists = house house = scope:xjq_elder.house
+}

@@ -1,0 +1,272 @@
+﻿xjp_enrolled = {
+ OR = { has_government = xj_clans_government has_government = xj_three_government has_government = xj_gate_government has_government = xj_sea_government OR = { has_government = xj_court_government has_government = xj_n_celestial_government } has_government = xj_abbey_government has_government = xj_valley_government }
+}
+
+xjp_landed = {
+ is_alive = yes is_landed = yes highest_held_title_tier >= tier_county exists = capital_county NOT = { has_character_flag = xj_hidden_court } xjp_enrolled = yes
+}
+
+xjp_special = {
+ OR = { primary_title ?= title:c_xj_feitang primary_title ?= title:d_xj_lin primary_title ?= title:c_xj_juntai primary_title ?= title:c_xj_fengshan primary_title ?= title:c_xj_newbz primary_title ?= title:c_xj_newca primary_title ?= title:c_xj_newcb primary_title ?= title:c_xj_wushan primary_title ?= title:d_xj_diyang primary_title ?= title:d_xj_nanshun }
+}
+
+xjp_kin = {
+ xjp_enrolled = yes OR = { primary_title ?= title:c_xj_feitang primary_title ?= title:d_xj_lin primary_title ?= title:c_xj_juntai primary_title ?= title:c_xj_fengshan primary_title ?= title:c_xj_newbz primary_title ?= title:c_xj_newca primary_title ?= title:c_xj_newcb AND = { xjp_special = no has_government = xj_clans_government } }
+}
+
+xjp_peak = {
+ xjp_enrolled = yes OR = { primary_title ?= title:c_xj_wushan AND = { xjp_special = no OR = { has_government = xj_three_government has_government = xj_gate_government has_government = xj_sea_government } } }
+}
+
+xjp_court = {
+ xjp_enrolled = yes OR = { primary_title ?= title:d_xj_diyang primary_title ?= title:d_xj_nanshun AND = { xjp_special = no OR = { has_government = xj_court_government has_government = xj_n_celestial_government } } }
+}
+
+xjp_monk = {
+ xjp_enrolled = yes xjp_special = no has_government = xj_abbey_government
+}
+
+xjp_tribe = {
+ xjp_enrolled = yes xjp_special = no has_government = xj_valley_government
+}
+
+xjp_branch = {
+ xjp_kin = yes exists = house OR = {
+ AND = { OR = { primary_title ?= title:c_xj_jingyang primary_title ?= title:c_xj_lidao primary_title ?= title:c_xj_lichuan } exists = title:c_xj_lijing.holder house ?= title:c_xj_lijing.holder.house top_liege = title:c_xj_lijing.holder.top_liege title:c_xj_lijing.holder = { xjp_kin = yes } }
+ AND = { OR = { primary_title ?= title:c_xj_dongli primary_title ?= title:c_xj_wantian } exists = title:c_xj_huaqian.holder house ?= title:c_xj_huaqian.holder.house top_liege = title:c_xj_huaqian.holder.top_liege title:c_xj_huaqian.holder = { xjp_kin = yes } }
+ AND = { OR = { primary_title ?= title:d_xj_mei primary_title ?= title:c_xj_fang } exists = title:c_xj_lixia.holder house ?= title:c_xj_lixia.holder.house top_liege = title:c_xj_lixia.holder.top_liege title:c_xj_lixia.holder = { xjp_kin = yes } }
+ AND = { primary_title ?= title:c_xj_guli exists = title:c_xj_huazhong.holder house ?= title:c_xj_huazhong.holder.house top_liege = title:c_xj_huazhong.holder.top_liege title:c_xj_huazhong.holder = { xjp_kin = yes } }
+ AND = { OR = { primary_title ?= title:c_xj_yuyang primary_title ?= title:c_xj_chengang } exists = title:c_xj_tongmo.holder house ?= title:c_xj_tongmo.holder.house top_liege = title:c_xj_tongmo.holder.top_liege title:c_xj_tongmo.holder = { xjp_kin = yes } }
+ AND = { primary_title ?= title:c_xj_juntai exists = title:c_xj_xunlin.holder house ?= title:c_xj_xunlin.holder.house top_liege = title:c_xj_xunlin.holder.top_liege title:c_xj_xunlin.holder = { xjp_kin = yes } }
+ }
+}
+
+xjp_sworn = {
+ exists = liege var:xjp_sworn_to ?= liege liege = { is_alive = yes xjp_tribe = yes } xjp_tribe = yes
+}
+
+xjp_keeper = {
+ has_tgp_dlc_trigger = yes has_government = xj_clans_government xjp_landed = yes xjp_kin = yes
+ exists = house house.house_head ?= this exists = liege
+ NOT = { exists = domicile } NOT = { any_held_title = { is_noble_family_title = yes } }
+ liege = { xjp_landed = yes xj_upper_body = no }
+}
+
+xjp_can_estate = {
+ has_tgp_dlc_trigger = yes any_held_title = { is_noble_family_title = yes }
+}
+
+xjp_child = {
+ is_alive = yes is_imprisoned = no age >= 6 age < 26 house ?= prev.house xj_upper_body = no NOT = { has_character_modifier = xjp_pupil }
+}
+
+xjp_deposit = {
+ exists = house var:xj_rice >= 6 xjp_store <= 54 NOT = { has_character_flag = xjp_deposited }
+}
+
+xjp_school = {
+ exists = house xjp_store >= 6 any_child = { xjp_child = yes } NOT = { has_character_flag = xjp_taught }
+}
+
+xjp_ready = {
+ NOT = { has_character_flag = xjp_burden } is_imprisoned = no
+}
+
+xjp_can_swear = {
+ xjp_tribe = yes exists = liege liege = { xjp_tribe = yes is_alive = yes xj_upper_body = no }
+ xjp_sworn = no is_imprisoned = no NOT = { has_character_flag = xjp_broken } NOT = { is_at_war_with = liege }
+}
+
+xjp_quorum = {
+ xjp_tribe = yes any_vassal = { count >= 2 xjp_sworn = yes is_imprisoned = no NOT = { is_at_war_with = liege } }
+}
+
+xjp_serving = {
+ exists = var:xjp_deputy var:xjp_deputy = { is_alive = yes is_imprisoned = no liege ?= prev xj_upper_body = no }
+}
+
+xjp_mortal = {
+ xjp_landed = yes xj_upper_body = no xj_war_untouchable = no NOT = { has_trait = xj_suishadow }
+}
+
+xjp_senior = {
+ xjp_mortal = yes xj_rank >= 4 age >= 16 is_imprisoned = no
+}
+
+xjp_may_ask = {
+ xjp_mortal = yes is_imprisoned = no age >= 16 is_at_war = no
+ NOT = { has_character_flag = xjp_refile }
+ NOT = { has_variable = xjp_county }
+ NOT = { has_variable = xjp_queue }
+ NOT = { top_liege = { has_title = title:k_xj_xiuyue } }
+ trigger_if = {
+  limit = { top_liege = { has_title = title:k_xj_shan } }
+  is_independent_ruler = yes
+  xjp_tribe = yes
+  title:d_xj_wush.holder ?= { xjp_senior = yes xjp_tribe = yes }
+ }
+ trigger_if = { limit = { xjp_tribe = yes } xjp_quorum = yes }
+}
+
+# 【推演补写】两座独立海岛隔水争界。只认海岛区划内的治所及亲领之县。
+# 近海按当前图幅 550 像素，裁事者距两家治所各不逾 1100。游戏按距离的平方读取。
+xjp_island_lord = {
+ is_independent_ruler = yes
+ capital_county ?= { title_province ?= { geographical_region = world_xjc_isles } }
+ NOT = { has_title = title:k_xj_shan }
+}
+
+# 县级作用域。调用方传入固定的人物作用域，不能把内层的 prev 当请命者。
+xjp_near_island = {
+ trigger_if = {
+  limit = {
+   tier = tier_county title_province ?= { geographical_region = world_xjc_isles }
+   holder ?= { xjp_island_lord = yes }
+   $ARM$ = { xjp_island_lord = yes }
+  }
+  squared_distance = { target = $ARM$.capital_county value <= 302500 }
+ }
+ trigger_else = { always = no }
+}
+
+# 仅用于两家俱无上家的海岛。不可由自己、对手、同房、盟家或正在与两家交兵者裁断。
+xjp_sea_signer = {
+ xjp_island_lord = yes xjp_senior = yes
+ this != $ARM$ this != $FOE$
+ $ARM$ = { xjp_island_lord = yes }
+ $FOE$ = { xjp_island_lord = yes }
+ NOR = {
+  is_at_war_with = $ARM$ is_at_war_with = $FOE$
+  is_allied_to = $ARM$ is_allied_to = $FOE$
+  AND = { exists = house OR = { house ?= $ARM$.house house ?= $FOE$.house } }
+ }
+ capital_county = {
+  squared_distance = { target = $ARM$.capital_county value <= 1210000 }
+  squared_distance = { target = $FOE$.capital_county value <= 1210000 }
+ }
+}
+
+# 仅从各自治所找人，多领几处岛也只算一次。
+xjp_island_seat = {
+ holder ?= { capital_county ?= prev xjp_sea_signer = { ARM = $ARM$ FOE = $FOE$ } }
+}
+
+xjp_border = {
+ tier = tier_county xj_sacred_title = no is_landless_type_title = no
+ trigger_if = {
+  limit = { tier = tier_county }
+  OR = {
+   any_neighboring_county = { holder ?= { OR = { this = $ARM$ liege ?= $ARM$ } } }
+   xjp_near_island = { ARM = $ARM$ }
+  }
+ }
+ trigger_else = { always = no }
+}
+
+xjp_pair = {
+ xjp_mortal = yes this != $ARM$
+ OR = {
+  AND = { is_independent_ruler = yes $ARM$ = { is_independent_ruler = yes } }
+  AND = { exists = liege liege ?= $ARM$.liege }
+ }
+ NAND = { top_liege = { has_title = title:k_xj_xiuyue } top_liege = $ARM$.top_liege }
+ NAND = { character:xj_1701 ?= { is_alive = yes } top_liege = { has_title = title:k_xj_changhuai } top_liege = $ARM$.top_liege }
+ NAND = { top_liege = { has_title = title:k_xj_shan } top_liege = $ARM$.top_liege }
+ NAND = { house ?= $ARM$.house exists = house }
+ NAND = { has_title = title:d_xj_li $ARM$ = { has_title = title:d_xj_wan } }
+ NAND = { has_title = title:d_xj_wan $ARM$ = { has_title = title:d_xj_li } }
+}
+
+xjp_can_sign = {
+ xjp_senior = yes this != $ARM$ this != $FOE$
+ trigger_if = {
+  limit = { $ARM$ = { has_title = title:k_xj_shan } }
+  has_title = title:d_xj_wush
+  xjp_tribe = yes
+  $ARM$ = { xjp_quorum = yes is_independent_ruler = yes }
+  $FOE$ = { NOR = { has_title = title:k_xj_chi has_title = title:k_xj_nan } }
+ }
+ NOT = { is_at_war_with = $ARM$ }
+ OR = {
+  AND = { has_title = title:d_xj_wush $ARM$ = { has_title = title:k_xj_shan } }
+  this ?= $ARM$.liege
+  this = $ARM$.top_liege
+  AND = { liege ?= $ARM$ $ARM$ = { is_independent_ruler = yes xjp_senior = yes } xjp_peak = yes }
+  AND = { has_title = title:d_xj_jinyu top_liege = $ARM$.top_liege top_liege = { has_title = title:k_xj_yu } }
+  xjp_sea_signer = { ARM = $ARM$ FOE = $FOE$ }
+ }
+}
+
+xjp_has_judge = {
+ OR = {
+  AND = { has_title = title:k_xj_shan title:d_xj_wush.holder ?= { xjp_can_sign = { ARM = $ARM$ FOE = $FOE$ } } }
+  liege ?= { xjp_can_sign = { ARM = $ARM$ FOE = $FOE$ } }
+  top_liege = { xjp_can_sign = { ARM = $ARM$ FOE = $FOE$ } }
+  AND = { is_independent_ruler = yes any_vassal = { xjp_can_sign = { ARM = $ARM$ FOE = $FOE$ } } }
+  title:d_xj_jinyu.holder ?= { xjp_can_sign = { ARM = $ARM$ FOE = $FOE$ } }
+  AND = {
+   $ARM$ = { xjp_island_lord = yes }
+   $FOE$ = { xjp_island_lord = yes }
+   any_county_in_region = { region = world_xjc_isles xjp_island_seat = { ARM = $ARM$ FOE = $FOE$ } }
+  }
+ }
+}
+
+xjp_can_face = {
+ xjp_pair = { ARM = $ARM$ }
+ NOT = { is_at_war_with = $ARM$ }
+ NOT = { is_allied_to = $ARM$ }
+ any_held_title = { xjp_border = { ARM = $ARM$ } NOT = { has_variable = xjp_reserved } }
+}
+
+xjp_hearing = {
+ exists = scope:xjp_arm exists = scope:xjp_foe exists = scope:xjp_field
+ xjp_can_sign = { ARM = scope:xjp_arm FOE = scope:xjp_foe }
+ scope:xjp_arm = { custom_tooltip = { text = xjp_same_petition_tt var:xjp_queue ?= scope:xjp_field } xjp_mortal = yes is_at_war = no is_imprisoned = no NOT = { has_variable = xjp_county } }
+ scope:xjp_foe = { xjp_can_face = { ARM = scope:xjp_arm } }
+ scope:xjp_field = { holder ?= scope:xjp_foe xjp_border = { ARM = scope:xjp_arm } NOT = { has_variable = xjp_reserved } }
+}
+
+xjp_binding = {
+ xjp_mortal = yes
+ exists = var:xjp_county exists = var:xjp_rival exists = var:xjp_author
+ var:xjp_patron ?= top_liege
+ var:xjp_other ?= var:xjp_rival.top_liege
+ save_temporary_scope_as = xjp_bound_arm
+ var:xjp_rival = { save_temporary_scope_as = xjp_bound_foe xjp_pair = { ARM = scope:xjp_bound_arm } }
+ var:xjp_author = { xjp_can_sign = { ARM = scope:xjp_bound_arm FOE = scope:xjp_bound_foe } }
+ var:xjp_county = { tier = tier_county holder ?= prev.var:xjp_rival var:xjp_reserved ?= prev xj_sacred_title = no }
+ trigger_if = { limit = { xjp_tribe = yes } xjp_quorum = yes }
+}
+
+xjp_unspent = {
+ NOT = { has_variable = xjp_used }
+ xjp_binding = yes is_imprisoned = no is_at_war = no
+ save_temporary_scope_as = xjp_issuing_arm
+ var:xjp_county = { OR = { is_neighbor_to_realm = prev xjp_near_island = { ARM = scope:xjp_issuing_arm } } }
+}
+
+xjp_peak_fit = {
+ xjp_mortal = yes age >= 16 is_imprisoned = no xjp_peak = yes xj_rank >= 2
+}
+
+xjp_peak_rule = {
+ xjp_mortal = yes xjp_peak = yes highest_held_title_tier >= tier_duchy highest_held_title_tier <= tier_kingdom primary_title = { xj_sacred_title = no is_landless_type_title = no NOT = { has_title_law_flag = elective_succession_law } }
+}
+
+xjp_monk_fit = {
+ xjp_mortal = yes age >= 16 is_imprisoned = no xjp_monk = yes
+}
+
+xjp_monk_rule = {
+ xjp_mortal = yes xjp_monk = yes highest_held_title_tier >= tier_duchy highest_held_title_tier <= tier_kingdom primary_title = { xj_sacred_title = no is_landless_type_title = no NOT = { has_title_law_flag = elective_succession_law } }
+}
+
+xjp_tribe_fit = {
+ xjp_mortal = yes age >= 16 is_imprisoned = no xjp_tribe = yes
+}
+
+xjp_tribe_rule = {
+ xjp_mortal = yes xjp_tribe = yes highest_held_title_tier >= tier_duchy highest_held_title_tier <= tier_kingdom primary_title = { xj_sacred_title = no is_landless_type_title = no NOT = { has_title_law_flag = elective_succession_law } }
+}
+

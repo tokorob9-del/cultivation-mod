@@ -1,0 +1,51 @@
+﻿xj_cj_eligible = {
+ is_alive = yes is_landed = yes dynasty ?= dynasty:xj_house_1 NOT = { this ?= character:xj_5 }
+}
+
+xj_cj_hero = {
+ this ?= character:xj_5 is_alive = yes is_landed = yes is_imprisoned = no xj_is_monk = no has_game_rule = xjj_annals has_character_flag = xj_cj_story
+}
+
+xj_cj_to_lake = {
+ has_character_flag = xj_cj_letter character:xjj_wan ?= { is_alive = yes xj_is_monk = no } character:xj_1061 ?= { is_alive = yes is_imprisoned = no xj_is_monk = no xj_rank >= 4 } xj_rank < 3 has_trait = xj_path_moon
+}
+
+xj_cj_can_join = {
+ any_ally = { is_alive = yes is_imprisoned = no xj_is_monk = no xj_rank >= 4 }
+}
+
+xj_cj_kin_son = {
+ is_male = yes is_alive = yes dynasty ?= dynasty:xj_house_1 has_trait = xj_root father ?= character:xj_4 xj_is_monk = no
+}
+
+xj_cj_seed_open = {
+ has_global_variable = xj_seeds global_var:xj_seeds < xj_cj_cap
+}
+
+xj_cj_faithful = {
+ xj_is_monk = no OR = { has_trait = xj_path_moon AND = { has_character_flag = xj_cj_plain has_trait = xj_path_blade } }
+}
+
+xj_cj_son = {
+ global_var:xj_cj_candidate ?= { xj_cj_kin_son = yes }
+}
+
+xj_cj_jiao = {
+ xj_cj_son = yes global_var:xj_cj_candidate ?= { has_first_name = xj_cj_jiao }
+}
+
+xj_cj_entrance = {
+ this ?= character:xj_5 has_game_rule = xjj_annals is_alive = yes is_landed = yes is_imprisoned = no xj_is_monk = no has_trait = xj_path_moon current_date < 869.1.1 NOT = { has_character_flag = xj_cj_story } has_character_flag = xj8_entered_peak var:xj_master ?= character:xj_411
+}
+
+xj_cj_has_home = {
+ OR = { title:d_xj_li.holder ?= { xj_cj_eligible = yes } character:xj_1 ?= { xj_cj_eligible = yes } character:xj_2 ?= { xj_cj_eligible = yes } character:xj_4 ?= { xj_cj_eligible = yes } dynasty:xj_house_1.dynast ?= { xj_cj_eligible = yes } }
+}
+
+xj_cj_remit = {
+ gold >= 5 xj_cj_has_home = yes
+}
+
+xj_cj_receiver = {
+ character:xj_2 ?= { is_alive = yes } character:xj_2 ?= { xj_cj_eligible = yes }
+}

@@ -1,0 +1,43 @@
+﻿xj_ty_hero = {
+ this ?= character:xj_2 is_alive = yes is_landed = yes is_imprisoned = no has_game_rule = xjj_annals xj_is_monk = no has_character_flag = xj_ty_story
+}
+
+xj_ty_river = {
+ has_trait = xj_path_river xj_is_monk = no
+}
+
+xj_ty_ling = {
+ global_var:xjj_ling ?= { father ?= character:xj_2 mother ?= character:xjj_rou is_alive = yes has_character_flag = xjj_ling }
+}
+
+xj_ty_danger = {
+ xj_ty_ling = yes global_var:xjj_ling ?= { is_ai = yes is_adult = yes is_imprisoned = no is_landed = no xj_rank < 4 xj_is_monk = no }
+}
+
+xj_ty_sword = {
+ global_var:xj_blade_once_moon ?= { artifact_owner ?= character:xj_2 }
+}
+
+xj_ty_rescue = {
+ character:xj_5 ?= { is_alive = yes is_imprisoned = no xj_rank >= 3 xj_is_monk = no has_nickname = nick_xj_guyue_sword_immortal OR = { var:xj_cj_step ?= 304 var:xj_cj_step ?= 305 global_var:xj_cj_post ?= 304 global_var:xj_cj_post ?= 305 } }
+}
+
+xj_ty_true_fall = {
+ xj_ty_sword = yes global_var:xj_cj_post ?= 12 character:xj_413 ?= { is_alive = yes } NOT = { character:xj_1 ?= { is_alive = yes } } has_global_variable = xj_xp_fallen NOT = { character:xj_5 ?= { is_alive = yes } }
+}
+
+xj_ty_canon = {
+ xj_ty_true_fall = yes has_trait = xj_seed has_character_modifier = xj_ty_changhai_talisman_modifier any_character_artifact = { has_variable = xj_cj_sui } xj_rank < 3
+}
+
+xj_ty_almanac = {
+ is_alive = yes var:xj_ty_step > 0 has_game_rule = xjj_annals has_character_flag = xj_ty_story
+}
+
+xj_ty_can_bet = {
+ has_trait = xj_r18 gold >= 40 var:xj_rice >= 24 var:xj_clue >= 3
+}
+
+xj_ty_kin = {
+ global_var:xj_cj_heir ?= { is_alive = yes has_character_flag = xj_cj_grandson dynasty ?= dynasty:xj_house_1 }
+}

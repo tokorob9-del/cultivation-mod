@@ -1,0 +1,39 @@
+﻿# 【推演补写】只挡金丹、道胎本人。影身仍按原规矩。保留 1.21.2 原条件。
+can_be_activity_guest = {
+	xj_upper_body = no
+	is_available_allow_travelling = yes
+	# If travelling then it must be already to this activity after it has been created
+	trigger_if = {
+		limit = {
+			NAND = {
+				exists = scope:host.involved_activity
+				exists = current_travel_plan.travel_plan_activity
+				scope:host.involved_activity = current_travel_plan.travel_plan_activity
+			}
+		}
+		is_travelling = no
+	}
+	# Diarchs with official responsibilities can't come out to play, unless within their liege's realm.
+	trigger_if = {
+		limit = {
+			OR = {
+				is_diarch = yes
+				is_designated_diarch = yes
+			}
+			#If you have promised a grand wedding, you must be able to go through with it!
+			NOR = {
+				has_promised_a_grand_wedding = yes
+				has_been_promised_grand_wedding = yes
+				liege = {
+					has_diarchy_type = grand_secretariat
+				}
+			}
+		}
+		scope:host.involved_activity.activity_location.county.holder ?= {
+			OR = {
+				this = root.liege
+				any_liege_or_above = { this = root.liege }
+			}
+		}
+	}
+}

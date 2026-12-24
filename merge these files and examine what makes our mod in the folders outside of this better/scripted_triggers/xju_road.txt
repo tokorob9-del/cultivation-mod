@@ -1,0 +1,14 @@
+﻿xju_can_gold = {
+ xj_prove_visible = yes xj_kan_pilgrimage = no
+ is_available = yes is_at_war = no is_imprisoned = no is_physically_able = yes xj_kan_dais = no xj_provisions = yes
+  NOT = { is_activity_type_on_cooldown = activity_xj_prove }
+}
+
+xju_can_kan = {
+ xj_prove_visible = yes xj_kan_pilgrimage = yes
+ is_available = yes is_at_war = no is_imprisoned = no is_physically_able = yes
+  custom_tooltip = { text = xj_kan_proof_rule_tt xj_kan_dais = yes xj_kan_resolve = yes } 
+  xj_provisions = yes
+  custom_tooltip = { text = xj_kan_start_mode_tt OR = { xj_kan_scheme = yes AND = { xj_kan_xiao = yes var:xj_witness >= 4 } AND = { xj_kan_six = yes var:xj_witness >= 3 } } } 
+  NOT = { is_activity_type_on_cooldown = activity_xj_daling }
+}

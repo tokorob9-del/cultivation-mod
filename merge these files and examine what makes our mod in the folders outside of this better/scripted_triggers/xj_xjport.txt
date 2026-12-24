@@ -1,0 +1,95 @@
+﻿xj_has_caravan = {
+ any_trade_route = { count >= 1 }
+}
+
+xj_port_li = {
+ capital_county ?= { OR = { this = title:c_xj_lijing this = title:c_xj_jingyang this = title:c_xj_lidao this = title:c_xj_lichuan this = title:c_xj_jia this = title:c_xj_ren } }
+}
+
+xj_port_abbey = {
+ capital_county ?= { OR = { this = title:c_xj_lianhua this = title:c_xj_newae this = title:c_xj_newag this = title:c_xj_newaz this = title:c_xj_newbb this = title:c_xj_newcx this = title:c_xj_konghai } }
+}
+
+xj_port_chi = {
+ capital_county ?= { OR = { this = title:c_xj_xuetang this = title:c_xj_huaqian this = title:c_xj_dongli this = title:c_xj_wantian this = title:c_xj_dalishan this = title:c_xj_qingsui this = title:c_xj_qingpeak this = title:c_xj_yuehu this = title:c_xj_meichi this = title:c_xj_lixia this = title:c_xj_taoyun this = title:c_xj_fang this = title:c_xj_xunlin this = title:c_xj_juntai this = title:c_xj_fengshan this = title:c_xj_simin this = title:c_xj_qingchi this = title:c_xj_quang this = title:c_xj_shui this = title:c_xj_linghai this = title:c_xj_yishan this = title:c_xj_lingqiu this = title:c_xj_songbo this = title:c_xj_xuann this = title:c_xj_xiaobei this = title:c_xj_bilu this = title:c_xj_newbz this = title:c_xj_newca this = title:c_xj_newcb this = title:c_xj_newcc this = title:c_xj_newcd this = title:c_xj_newce this = title:c_xj_newcf this = title:c_xj_newcg this = title:c_xj_fenshi } }
+}
+
+xj_port_yu = {
+ capital_county ?= { OR = { this = title:c_xj_xiping this = title:c_xj_long this = title:c_xj_wang this = title:c_xj_jingdao this = title:c_xj_liulihai this = title:c_xj_jinfeng this = title:c_xj_guyan this = title:c_xj_mo this = title:c_xj_shangqing this = title:c_xj_newbr this = title:c_xj_newbs this = title:c_xj_newbt this = title:c_xj_newby } }
+}
+
+xj_port_xiuyue = {
+ capital_county ?= { OR = { this = title:c_xj_yan this = title:c_xj_shen this = title:c_xj_beiyan this = title:c_xj_yuebei this = title:c_xj_xiaoling this = title:c_xj_tingtao this = title:c_xj_bulling this = title:c_xj_hanbei this = title:c_xj_newar this = title:c_xj_newas this = title:c_xj_newat this = title:c_xj_newau this = title:c_xj_newav this = title:c_xj_newaw this = title:c_xj_newbd this = title:c_xj_newbe this = title:c_xj_qingcen } }
+}
+
+xj_port_jin = {
+ capital_county ?= { OR = { this = title:c_xj_tangdao this = title:c_xj_zim this = title:c_xj_luo this = title:c_xj_feitang this = title:c_xj_huazhong this = title:c_xj_guli this = title:c_xja_xicha this = title:c_xj_fenyang this = title:c_xj_baiku this = title:c_xj_jiang this = title:c_xj_kou this = title:c_xj_newax this = title:c_xj_newba this = title:c_xj_newbw this = title:c_xj_newbx } }
+}
+
+xj_port_shan = {
+ capital_county ?= { OR = { this = title:c_xj_shanyue this = title:c_xj_daxi this = title:c_xj_nangu } }
+}
+
+xj_port_zhao = {
+ capital_county ?= { OR = { this = title:c_xj_luoxia this = title:c_xj_gugu this = title:c_xj_raoshan this = title:c_xj_ping this = title:c_xj_baima this = title:c_xj_bishui this = title:c_xj_chenjiang this = title:c_xj_ya this = title:c_xj_sha this = title:c_xj_newaa this = title:c_xj_newab this = title:c_xj_newac this = title:c_xj_newad this = title:c_xj_newaf this = title:c_xj_newah this = title:c_xj_newai this = title:c_xj_newaj this = title:c_xj_neway this = title:c_xj_newbj } }
+}
+
+xj_port_chen = {
+ capital_county ?= { OR = { this = title:c_xj_guanhua this = title:c_xj_yubei this = title:c_xj_guoji this = title:c_xj_xiyuan this = title:c_xj_newak this = title:c_xj_newal this = title:c_xj_newam this = title:c_xj_newan this = title:c_xj_newao this = title:c_xj_newap this = title:c_xj_newaq } }
+}
+
+xj_port_xu = {
+ capital_county ?= { OR = { this = title:c_xj_chengyun this = title:c_xj_baijiang this = title:c_xj_xiaoshi this = title:c_xj_funan this = title:c_xj_daohe this = title:c_xj_duxian this = title:c_xj_longting this = title:c_xj_pinglu this = title:c_xj_jiangdong this = title:c_xj_baiyuan this = title:c_xj_newbc this = title:c_xj_newbf } }
+}
+
+xj_port_wu = {
+ capital_county ?= { OR = { this = title:c_xj_hualao this = title:c_xj_huabei this = title:c_xj_huanan this = title:c_xj_hanjia this = title:c_xj_tanshan this = title:c_xj_wuchuan this = title:c_xj_chuanling this = title:c_xj_mingya this = title:c_xj_yiling this = title:c_xj_miaozhou this = title:c_xj_qibei this = title:c_xj_shubei this = title:c_xj_shudu this = title:c_xj_shudong this = title:c_xj_tujun this = title:c_xj_shuxi this = title:c_xj_yuechi this = title:c_xj_gang this = title:c_xj_shang this = title:c_xj_duchuan this = title:c_xj_guangye this = title:c_xj_feisha this = title:c_xj_huanyan this = title:c_xj_newbh this = title:c_xj_newbi this = title:c_xj_newbk this = title:c_xj_newbl this = title:c_xj_newbm this = title:c_xj_newbn this = title:c_xj_newbo this = title:c_xj_newbp this = title:c_xj_newbq this = title:c_xj_newbu this = title:c_xj_newbv this = title:c_xj_duoling } }
+}
+
+xj_port_chenyu = {
+ capital_county ?= { OR = { this = title:c_xj_tongmo this = title:c_xj_yuyang this = title:c_xj_chengang } }
+}
+
+xj_port_chang = {
+ capital_county ?= { OR = { this = title:c_xj_helin this = title:c_xj_helinshan this = title:c_xj_cangwu this = title:c_xj_shuang this = title:c_xj_newck this = title:c_xj_newcl } }
+}
+
+xj_port_xuan = {
+ capital_county ?= { OR = { this = title:c_xj_shanji this = title:c_xj_yuexi this = title:c_xj_maiji this = title:c_xj_huai this = title:c_xj_newch } }
+}
+
+xj_port_zi = {
+ capital_county ?= { OR = { this = title:c_xj_yufu this = title:c_xj_ziyan this = title:c_xj_taqing this = title:c_xj_zhonggao this = title:c_xj_newcj } }
+}
+
+xj_port_jian = {
+ capital_county ?= { OR = { this = title:c_xj_jingchuan this = title:c_xj_yuchuan this = title:c_xj_guzhou this = title:c_xj_shijian this = title:c_xj_newbg this = title:c_xj_chenghua } }
+}
+
+xj_port_kui = {
+ capital_county ?= { OR = { this = title:c_xj_linhai this = title:c_xj_huyi this = title:c_xj_huaijia this = title:c_xj_qiaojun this = title:c_xj_newci this = title:c_xj_loufeng } }
+}
+
+xj_port_xue = {
+ capital_county ?= { OR = { this = title:c_xj_xueji this = title:c_xj_jiyu this = title:c_xj_baiya } }
+}
+
+xj_port_heng = {
+ capital_county ?= { OR = { this = title:c_xj_hengdong this = title:c_xj_kuiyang this = title:c_xj_hengxi this = title:c_xj_lian this = title:c_xj_newcm this = title:c_xj_newcn this = title:c_xj_newco } }
+}
+
+xj_port_nan = {
+ capital_county ?= { OR = { this = title:c_xj_wuguo this = title:c_xj_wushan this = title:c_xj_dahe this = title:c_xj_yuwo this = title:c_xj_xiatai this = title:c_xj_sulu this = title:c_xj_lingdi this = title:c_xj_zhuluo this = title:c_xj_baijia this = title:c_xj_nanj this = title:c_xj_newcp this = title:c_xj_newcq this = title:c_xj_newcr this = title:c_xj_newcs this = title:c_xj_newct this = title:c_xj_newcu this = title:c_xj_newcv this = title:c_xj_newcw this = title:c_xj_newcy this = title:c_xj_newcz this = title:c_xj_newda this = title:c_xj_newdb } }
+}
+
+xj_port_hai = {
+ capital_county ?= { OR = { this = title:c_xj_chijiao this = title:c_xj_yuan this = title:c_xj_jiaoshi this = title:c_xj_chongzhou this = title:c_xj_shiqi this = title:c_xj_folk this = title:c_xj_ting this = title:c_xj_song this = title:c_xj_lvfang this = title:c_xj_xizhu this = title:c_xj_qianwan this = title:c_xj_dongfu this = title:c_xj_eastreef this = title:c_xj_foxcape } }
+}
+
+xj_port_north = {
+ capital_county ?= { OR = { this = title:c_xj_heaven this = title:c_xj_li this = title:c_xj_yinzhou this = title:c_xj_yintai this = title:c_xj_jiuqiu this = title:c_xj_longpu this = title:c_xj_gaoxuan } }
+}
+
+xj_port_luo = {
+ capital_county ?= { OR = { this = title:c_xj_tianxia } }
+}

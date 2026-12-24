@@ -1,0 +1,1147 @@
+﻿# 【推演补写】史事各有时地。正选与落笔复核分开，身份不合不递补。
+
+xjys_free = {
+ is_alive = yes is_adult = yes is_incapable = no is_imprisoned = no
+ is_travelling = no is_commanding_army = no
+ NOR = { has_character_flag = xjmp_awaiting exists = involved_activity has_variable = xj_foe has_character_flag = xj_red_duel
+  has_character_flag = xj_collapsing has_character_flag = xj_gathering has_character_flag = xjb_busy
+  has_character_flag = xjb_outside has_character_modifier = xj_torn_channels
+  has_character_modifier = xjq_hiding has_character_modifier = xj_seclusion }
+}
+
+xjys_player = {
+ is_ai = no is_ruler = yes xjys_free = yes
+ OR = { xjq_in_heaven = yes AND = { is_landed = yes highest_held_title_tier >= tier_county exists = capital_county exists = capital_province } }
+ NOT = { has_character_flag = xjys_shown }
+}
+
+xjys_monk = {
+ OR = { xj_is_monk = yes has_government = xj_abbey_government }
+}
+
+xjys_wu = {
+ OR = { has_trait = xj_wu_body has_government = xj_valley_government }
+}
+
+xjys_house = {
+ OR = { has_government = xj_clans_government has_government = xj_sea_government has_government = xj_gate_government has_government = xj_three_government has_government = xj_court_government has_government = xj_n_celestial_government }
+}
+
+xjys_fields = {
+ xjys_house = yes NOT = { culture = culture:xjc_desert }
+}
+
+xjys_market = {
+ xjys_house = yes is_landed = yes
+}
+
+xjys_sect = {
+ OR = { has_government = xj_gate_government has_government = xj_three_government }
+}
+
+xjys_south = {
+ OR = { culture = culture:xjc_south culture = culture:xjc_valley culture = culture:xjc_ridge }
+}
+
+xjys_sea = {
+ culture = culture:xjc_sea capital_province = { is_coastal = yes }
+}
+
+xjys_talent = {
+ OR = { has_trait = xjq_quick has_trait = xjq_body has_trait = xjq_insight has_trait = xj_seed has_trait = xjq_blood has_trait = sword_prodigy has_trait = xjq_baoshu }
+}
+
+xjys_present = {
+ this != root is_alive = yes is_ai = yes is_adult = yes is_incapable = no
+ is_imprisoned = no is_travelling = no is_commanding_army = no
+ NOR = { has_character_flag = xjmp_awaiting exists = involved_activity has_variable = xj_foe has_character_flag = xj_red_duel
+ has_character_flag = xj_collapsing has_character_flag = xj_gathering has_character_flag = xjb_busy
+ has_character_modifier = xj_seclusion has_character_modifier = xjq_hiding }
+}
+
+xjys_can_send = {
+ this != root is_alive = yes is_ai = yes is_adult = yes is_incapable = no
+ is_imprisoned = no is_travelling = no
+ NOR = { exists = involved_activity has_variable = xj_foe has_character_flag = xj_red_duel
+ has_character_flag = xj_collapsing has_character_flag = xj_gathering has_character_flag = xjb_busy
+ has_character_modifier = xj_seclusion has_character_modifier = xjq_hiding }
+}
+
+xjys_unrelated = {
+ this != root
+ NOR = { is_liege_or_above_of = root is_close_or_extended_family_of = root is_spouse_of = root
+ AND = { exists = dynasty exists = root.dynasty dynasty = root.dynasty } }
+ trigger_if = { limit = { is_ruler = yes } root = { NOT = { is_liege_or_above_of = prev } } }
+}
+
+xjys_stranger = {
+ xjys_present = yes xjys_unrelated = yes xj_upper_body = no
+ NOT = { is_at_war_with = root }
+}
+
+xjys_captive = {
+ this != root is_alive = yes is_ai = yes is_adult = yes is_imprisoned = yes
+ xjys_unrelated = yes xj_upper_body = no is_incapable = no
+}
+
+xjys_kin = {
+ this != root is_alive = yes is_ai = yes is_imprisoned = no is_travelling = no
+ is_commanding_army = no is_incapable = no xj_upper_body = no
+ exists = dynasty dynasty = root.dynasty
+ NOR = { is_liege_or_above_of = root exists = involved_activity has_variable = xj_foe
+ has_character_flag = xj_gathering has_character_modifier = xjq_hiding }
+}
+
+xjys_young = {
+ xjys_kin = yes age >= 7 age <= 29 xj_rank >= 1 xj_practices = yes
+}
+
+xjys_above = {
+ xjys_present = yes is_liege_or_above_of = root xjys_sect = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_rank <= 4
+}
+
+xjys_before_jade = {
+ OR = { has_trait = xj_r1 has_trait = xj_r2 has_trait = xj_r3 has_trait = xj_r4 }
+}
+
+xjys_aware = {
+ xj_practices = yes OR = { has_trait = xj_r5 has_trait = xj_r6 xj_rank >= 2 }
+}
+
+xjys_jade = {
+ OR = { xjys_aware = yes
+  any_courtier = { xjys_kin = yes xjys_aware = yes } }
+}
+
+xjys_opener = {
+ xjys_stranger = yes xjys_aware = yes is_at_war = no opinion = { target = root value >= 0 }
+}
+
+xjys_grade_0 = {
+ xj_rank = 0 xjys_monk = no xjys_wu = no xj_beast = no xj_upper_body = no is_landed = yes exists = capital_county exists = capital_province xjq_door = no xj_practices = no
+}
+
+xjys_grade_1 = {
+ xj_rank = 1 xjys_monk = no xjys_wu = no xj_beast = no xj_upper_body = no is_landed = yes exists = capital_county exists = capital_province xj_practices = yes
+}
+
+xjys_grade_2 = {
+ xj_rank = 2 xjys_monk = no xjys_wu = no xj_beast = no xj_upper_body = no is_landed = yes exists = capital_county exists = capital_province xj_practices = yes
+}
+
+xjys_grade_3 = {
+ xj_rank = 3 xjys_monk = no xjys_wu = no xj_beast = no xj_upper_body = no is_landed = yes exists = capital_county exists = capital_province xj_practices = yes
+}
+
+xjys_grade_4 = {
+ xj_rank = 4 xjys_monk = no xjys_wu = no xj_beast = no xj_upper_body = no is_landed = yes exists = capital_county exists = capital_province xj_practices = yes
+}
+
+xjys_grade_5 = {
+ xj_rank = 5 xjq_in_heaven = yes xj_open_sky = yes
+}
+
+xjys_grade_6 = {
+ is_landed = yes exists = capital_county exists = capital_province xj_rank < 5 xjgs_proven = no
+  OR = { xjys_wu = yes xjys_monk = yes }
+}
+
+xjys_living_seat = {
+ xj_seat_free = no OR = { AND = { has_trait = xj_path_moon global_var:xj_seat_moon ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_frost global_var:xj_seat_frost ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_dark global_var:xj_seat_dark ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_solar global_var:xj_seat_solar ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_change global_var:xj_seat_change ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_sun global_var:xj_seat_sun ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_upper global_var:xj_seat_upper ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_cold global_var:xj_seat_cold ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_purple global_var:xj_seat_purple ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_gold global_var:xj_seat_gold ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_metal global_var:xj_seat_metal ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_cinnabar global_var:xj_seat_cinnabar ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_wood global_var:xj_seat_wood ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_branch global_var:xj_seat_branch ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_sprout global_var:xj_seat_sprout ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_mountain global_var:xj_seat_mountain ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_earth global_var:xj_seat_earth ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_wutu global_var:xj_seat_wutu ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_water global_var:xj_seat_water ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_weak global_var:xj_seat_weak ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_merge global_var:xj_seat_merge ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_creek global_var:xj_seat_waterkan ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_cloud global_var:xj_seat_waterkan ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_verdant global_var:xj_seat_verdant ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_fire global_var:xj_seat_fire ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_truefire global_var:xj_seat_truefire ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_flame global_var:xj_seat_flame ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_mystic global_var:xj_seat_mystic ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_flash global_var:xj_seat_flash ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_thunder global_var:xj_seat_thunder ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_witch global_var:xj_seat_witch ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_shadow global_var:xj_seat_shadow ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_jade global_var:xj_seat_jade ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_paradox global_var:xj_seat_paradox ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_sky global_var:xj_seat_sky ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_rainbow global_var:xj_seat_rainbow ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_vault global_var:xj_seat_vault ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_collect global_var:xj_seat_collect ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_freegold global_var:xj_seat_freegold ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_keep global_var:xj_seat_keep ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_reform global_var:xj_seat_reform ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_hidden global_var:xj_seat_hidden ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_twin global_var:xj_seat_twin ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_embers global_var:xj_seat_embers ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_return global_var:xj_seat_return ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_soil global_var:xj_seat_soil ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_clear global_var:xj_seat_clear ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_real global_var:xj_seat_real ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_dawn global_var:xj_seat_dawn ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_omen global_var:xj_seat_omen ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_flower global_var:xj_seat_flower ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_deep global_var:xj_seat_deep ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_lower global_var:xj_seat_lower ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_wrath global_var:xj_seat_wrath ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_exile global_var:xj_seat_exile ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_warden global_var:xj_seat_warden ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_blade global_var:xj_seat_blade ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_vitalfire global_var:xj_seat_vitalfire ?= { is_alive = yes this != prev xj_upper_body = yes } } AND = { has_trait = xj_path_river global_var:xj_seat_waterkan ?= { is_alive = yes this != prev xj_upper_body = yes } } }
+}
+
+xjys_can_0001 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0001 } xjys_grade_1 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_live_0001 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_can_0002 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0002 } xjys_grade_2 = yes is_at_war = no OR = { culture = culture:xjc_south culture = culture:xjc_shu culture = culture:xjc_ridge culture = culture:xjc_valley }
+}
+
+xjys_live_0002 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no OR = { culture = culture:xjc_south culture = culture:xjc_shu culture = culture:xjc_ridge culture = culture:xjc_valley }
+}
+
+xjys_can_0003 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0003 } xjys_grade_1 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_live_0003 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_can_0004 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0004 } xjys_grade_1 = yes is_at_war = no xjys_house = yes xjys_before_jade = yes NOT = { xjys_jade = yes } NOT = { has_character_flag = xjys_sack }
+}
+
+xjys_live_0004 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes xjys_before_jade = yes NOT = { xjys_jade = yes } NOT = { has_character_flag = xjys_sack }
+}
+
+xjys_can_0005 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0005 } xjys_grade_1 = yes is_at_war = no xjys_fields = yes
+}
+
+xjys_live_0005 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_fields = yes
+}
+
+xjys_can_0006 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0006 } xjys_grade_1 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_live_0006 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_can_0007 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0007 } xjys_grade_1 = yes is_at_war = no xjys_house = yes NOT = { has_character_flag = xjys_redfruit }
+}
+
+xjys_live_0007 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes NOT = { has_character_flag = xjys_redfruit }
+}
+
+xjys_can_0008 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0008 } xjys_grade_2 = yes is_at_war = no xjys_market = yes OR = { gold >= 10 AND = { var:xj_merits >= 2 any_spouse = { xjys_present = yes xj_practices = yes xj_rank >= 1 NOT = { AND = { exists = house house = root.house } } } } xjb_n_bits >= 1 }
+}
+
+xjys_live_0008 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no xjys_market = yes
+}
+
+xjys_can_0009 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0009 } xjys_grade_2 = yes is_at_war = no OR = { culture = culture:xjc_south culture = culture:xjc_sea culture = culture:xjc_shu culture = culture:xjc_north } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 2 is_at_war = no }
+}
+
+xjys_live_0009 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no OR = { culture = culture:xjc_south culture = culture:xjc_sea culture = culture:xjc_shu culture = culture:xjc_north } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 2 is_at_war = no }
+}
+
+xjys_can_0010 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0010 } xjys_grade_2 = yes is_at_war = no xjys_market = yes any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes age >= 100 is_male = yes xj_practices = yes xj_rank = 2 is_at_war = no }
+}
+
+xjys_live_0010 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no xjys_market = yes exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes age >= 100 is_male = yes xj_practices = yes xj_rank = 2 is_at_war = no }
+}
+
+xjys_can_0011 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0011 } xjys_grade_1 = yes is_at_war = no xjys_house = yes OR = { has_character_modifier = xj_ward any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes xj_practices = yes xj_rank >= 1 xj_rank <= 3 opinion = { target = root value >= 0 } is_at_war = no is_landed = yes can_add_hook = { type = favor_hook target = root } } }
+}
+
+xjys_live_0011 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes OR = { has_character_modifier = xj_ward any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes xj_practices = yes xj_rank >= 1 xj_rank <= 3 opinion = { target = root value >= 0 } is_at_war = no is_landed = yes can_add_hook = { type = favor_hook target = root } } }
+}
+
+xjys_can_0012 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0012 } xjys_grade_2 = yes is_at_war = no xjys_house = yes NOT = { has_variable = xjys_spring } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xjdc_free = yes xj_rank = 2 is_at_war = no NOT = { has_variable = xjys_spring } }
+}
+
+xjys_live_0012 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no xjys_house = yes NOT = { has_variable = xjys_spring } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xjdc_free = yes xj_rank = 2 is_at_war = no NOT = { has_variable = xjys_spring } }
+}
+
+xjys_can_0013 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0013 } xjys_grade_1 = yes is_at_war = no xjys_market = yes
+}
+
+xjys_live_0013 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_market = yes
+}
+
+xjys_can_0014 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0014 } xjys_grade_1 = yes is_at_war = no NOT = { has_character_modifier = xj_ward } NOT = { has_variable = xjys_flag_debt } liege ?= { xjys_above = yes }
+}
+
+xjys_live_0014 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no NOT = { has_character_modifier = xj_ward } NOT = { has_variable = xjys_flag_debt } exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes }
+}
+
+xjys_can_0015 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0015 } xjys_grade_1 = yes is_at_war = no xjys_house = yes capital_province = { xjb_hill_ground = yes is_coastal = no } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 1 xj_rank <= 2 is_at_war = no }
+}
+
+xjys_live_0015 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes capital_province = { xjb_hill_ground = yes is_coastal = no } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 1 xj_rank <= 2 is_at_war = no }
+}
+
+xjys_can_0016 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0016 } xjys_grade_2 = yes is_at_war = no capital_province = { xjb_lakeshore = yes }
+}
+
+xjys_live_0016 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no capital_province = { xjb_lakeshore = yes }
+}
+
+xjys_can_0017 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0017 } xjys_grade_2 = yes is_at_war = no xjys_house = yes any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_rank = 2 xj_practices = yes is_at_war = no opinion = { target = root value <= -10 } NOT = { is_allied_to = root } }
+}
+
+xjys_live_0017 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no xjys_house = yes exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_rank = 2 xj_practices = yes is_at_war = no opinion = { target = root value <= -10 } NOT = { is_allied_to = root } }
+}
+
+xjys_can_0018 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0018 } xjys_grade_2 = yes is_at_war = no any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_rank >= 1 xj_rank <= 3 xj_practices = yes is_at_war = no }
+}
+
+xjys_live_0018 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_rank >= 1 xj_rank <= 3 xj_practices = yes is_at_war = no }
+}
+
+xjys_can_0019 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0019 } xjys_grade_2 = yes is_at_war = no OR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 has_character_flag = xj_duel_rest }
+}
+
+xjys_live_0019 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no OR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 has_character_flag = xj_duel_rest }
+}
+
+xjys_can_0020 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0020 } xjys_grade_1 = yes is_at_war = no xjb_n_meat >= 1 father ?= { xjys_present = yes is_alive = yes xjm_mortal = yes xj_rank = 0 xj_is_monk = no xj_practices = no age >= 50 is_courtier_of = root } OR = { xjb_n_meat >= 2 xjb_n_meat >= 1 }
+}
+
+xjys_live_0020 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjb_n_meat >= 1 exists = scope:xjys_a father ?= scope:xjys_a scope:xjys_a ?= { xjys_present = yes is_alive = yes xjm_mortal = yes xj_rank = 0 xj_is_monk = no xj_practices = no age >= 50 is_courtier_of = root }
+}
+
+xjys_can_0021 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0021 } xjys_grade_2 = yes is_at_war = no var:xj_rice >= 6 NOT = { has_character_flag = xjq_paid_school } any_courtier = { xjys_young = yes has_trait = xj_r6 xjq_needs_grain = yes OR = { is_child_of = root var:xj_master ?= root AND = { exists = house house = root.house } } }
+}
+
+xjys_live_0021 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no var:xj_rice >= 6 NOT = { has_character_flag = xjq_paid_school } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_young = yes has_trait = xj_r6 xjq_needs_grain = yes OR = { is_child_of = root var:xj_master ?= root AND = { exists = house house = root.house } } }
+}
+
+xjys_can_0022 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0022 } xjys_grade_1 = yes is_at_war = no xjys_house = yes any_child = { is_male = yes is_courtier_of = root xj_rank = 1 is_child_of = root xj_practices = yes xjys_kin = yes age >= 16 age <= 50 NOT = { xjys_talent = yes } any_sibling = { is_male = yes is_courtier_of = root xj_rank = 1 is_child_of = root xj_practices = yes xjys_kin = yes xjys_talent = yes age >= 8 age <= 28 age < prev.age xjq_yearly > prev.xjq_yearly } }
+}
+
+xjys_live_0022 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes exists = scope:xjys_a any_child = { this = scope:xjys_a } scope:xjys_a ?= { is_male = yes is_courtier_of = root xj_rank = 1 is_child_of = root xj_practices = yes xjys_kin = yes age >= 16 age <= 50 NOT = { xjys_talent = yes } } exists = scope:xjys_b scope:xjys_a ?= { any_sibling = { this = scope:xjys_b } } scope:xjys_b ?= { is_male = yes is_courtier_of = root xj_rank = 1 is_child_of = root xj_practices = yes xjys_kin = yes xjys_talent = yes age >= 8 age <= 28 age < scope:xjys_a.age xjq_yearly > scope:xjys_a.xjq_yearly }
+}
+
+xjys_can_0023 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0023 } xjys_grade_1 = yes is_at_war = no xjys_house = yes exists = dynasty any_courtier = { age >= 7 age <= 13 is_alive = yes is_ai = yes is_ruler = no is_imprisoned = no is_travelling = no xjq_door = yes xj_rank = 0 xj_is_monk = no xjys_unrelated = yes NOT = { exists = var:xj_master } }
+}
+
+xjys_live_0023 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes exists = dynasty exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { age >= 7 age <= 13 is_alive = yes is_ai = yes is_ruler = no is_imprisoned = no is_travelling = no xjq_door = yes xj_rank = 0 xj_is_monk = no xjys_unrelated = yes NOT = { exists = var:xj_master } }
+}
+
+xjys_can_0024 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0024 } xjys_grade_1 = yes is_at_war = no xjys_house = yes any_courtier = { this != root is_ai = yes age >= 8 is_alive = yes is_imprisoned = no is_travelling = no has_trait = xj_r1 xj_practices = yes var:xj_master ?= root }
+}
+
+xjys_live_0024 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { this != root is_ai = yes age >= 8 is_alive = yes is_imprisoned = no is_travelling = no has_trait = xj_r1 xj_practices = yes var:xj_master ?= root }
+}
+
+xjys_can_0025 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0025 } xjys_grade_2 = yes is_at_war = no any_courtier = { xjys_young = yes age >= 9 age <= 19 xj_rank <= 2 xjys_talent = yes NOT = { has_trait = xuanjian_sword_dao } }
+}
+
+xjys_live_0025 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_young = yes age >= 9 age <= 19 xj_rank <= 2 xjys_talent = yes NOT = { has_trait = xuanjian_sword_dao } }
+}
+
+xjys_can_0026 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0026 } xjys_grade_2 = yes is_at_war = no any_courtier = { xjys_young = yes age >= 9 age <= 21 xj_rank = 1 xj_has_master = no xjys_talent = yes NOT = { has_relation_mentor = root } } liege ?= { xjys_above = yes xj_rank >= 2 }
+}
+
+xjys_live_0026 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_young = yes age >= 9 age <= 21 xj_rank = 1 xj_has_master = no xjys_talent = yes NOT = { has_relation_mentor = root } } exists = scope:xjys_b liege ?= scope:xjys_b scope:xjys_b ?= { xjys_above = yes xj_rank >= 2 }
+}
+
+xjys_can_0027 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0027 } xjys_grade_2 = yes is_at_war = no any_courtier = { xjys_young = yes xj_rank <= 2 var:xj_master ?= root.liege } liege ?= { xjys_above = yes xj_rank >= 2 } liege ?= { any_vassal = { xjys_present = yes xj_rank >= 2 xj_rank < 5 xj_practices = yes NOT = { is_close_family_of = root } NOT = { is_liege_or_above_of = root } this != root is_landed = yes } }
+}
+
+xjys_live_0027 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_young = yes xj_rank <= 2 var:xj_master ?= root.liege } exists = scope:xjys_b liege ?= scope:xjys_b scope:xjys_b ?= { xjys_above = yes xj_rank >= 2 } exists = scope:xjys_c liege ?= { any_vassal = { this = scope:xjys_c } } scope:xjys_c ?= { xjys_present = yes xj_rank >= 2 xj_rank < 5 xj_practices = yes NOT = { is_close_family_of = root } NOT = { is_liege_or_above_of = root } this != root is_landed = yes }
+}
+
+xjys_can_0028 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0028 } xjys_grade_2 = yes is_at_war = no any_courtier = { xjys_young = yes xj_has_master = yes xj_rank <= 2 var:xj_master ?= { xjys_present = yes xj_practices = yes xj_rank >= 2 xj_rank <= 4 xj_rank > prev.xj_rank } }
+}
+
+xjys_live_0028 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_young = yes xj_has_master = yes xj_rank <= 2 } exists = scope:xjys_b scope:xjys_a.var:xj_master ?= scope:xjys_b scope:xjys_b ?= { xjys_present = yes xj_practices = yes xj_rank >= 2 xj_rank <= 4 xj_rank > scope:xjys_a.xj_rank }
+}
+
+xjys_can_0029 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0029 } xjys_grade_1 = yes is_at_war = no xjys_house = yes any_courtier = { xjys_kin = yes is_child_of = root xj_rank = 0 age = 7 xj_is_monk = no xjq_door = no } any_courtier = { xjys_young = yes xjys_talent = yes has_trait = xj_r1 NOT = { is_child_of = root } }
+}
+
+xjys_live_0029 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes is_child_of = root xj_rank = 0 age = 7 xj_is_monk = no xjq_door = no } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { xjys_young = yes xjys_talent = yes has_trait = xj_r1 NOT = { is_child_of = root } }
+}
+
+xjys_can_0030 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0030 } xjys_grade_1 = yes is_at_war = no xjys_house = yes NOT = { has_character_flag = xjys_wait_wed } any_courtier = { xjys_kin = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no xj_practices = yes xj_rank = 1 age >= 18 age <= 42 save_temporary_scope_as = xjys_groom root = { any_courtier = { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes is_ruler = no xjq_door = yes xj_rank = 0 xj_beginner = yes age >= 18 age <= 40 NOT = { is_close_or_extended_family_of = scope:xjys_groom } can_marry_character_trigger = { CHARACTER = scope:xjys_groom } } } }
+}
+
+xjys_live_0030 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes NOT = { has_character_flag = xjys_wait_wed } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no xj_practices = yes xj_rank = 1 age >= 18 age <= 42 } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes is_ruler = no xjq_door = yes xj_rank = 0 xj_beginner = yes age >= 18 age <= 40 NOT = { is_close_or_extended_family_of = scope:xjys_a } can_marry_character_trigger = { CHARACTER = scope:xjys_a } }
+}
+
+xjys_can_0031 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0031 } xjys_grade_1 = yes is_at_war = no has_government = xj_clans_government exists = dynasty
+}
+
+xjys_live_0031 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no has_government = xj_clans_government exists = dynasty
+}
+
+xjys_can_0032 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0032 } xjys_grade_1 = yes is_at_war = no xjys_house = yes has_character_modifier = xj_ward any_spouse = { xjys_present = yes is_spouse_of = root any_sibling = { xjys_present = yes is_male = yes is_courtier_of = root is_ruler = no age < prev.age NOT = { is_close_family_of = root } } }
+}
+
+xjys_live_0032 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes has_character_modifier = xj_ward exists = scope:xjys_a any_spouse = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes is_spouse_of = root } exists = scope:xjys_b scope:xjys_a ?= { any_sibling = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_present = yes is_male = yes is_courtier_of = root is_ruler = no age < scope:xjys_a.age NOT = { is_close_family_of = root } }
+}
+
+xjys_can_0033 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0033 } xjys_grade_1 = yes is_at_war = no liege ?= { xjys_above = yes }
+}
+
+xjys_live_0033 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes }
+}
+
+xjys_can_0034 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0034 } xjys_grade_1 = yes is_at_war = no xjys_house = yes capital_province = { xjb_south = yes } NOT = { OR = { culture = culture:xjc_ridge culture = culture:xjc_valley } }
+}
+
+xjys_live_0034 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes capital_province = { xjb_south = yes } NOT = { OR = { culture = culture:xjc_ridge culture = culture:xjc_valley } }
+}
+
+xjys_can_0035 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0035 } xjys_grade_1 = yes is_at_war = no xjys_house = yes NOT = { has_variable = xjys_rents } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_at_war = yes is_landed = yes xj_practices = yes xj_rank >= 1 xj_rank <= 3 OR = { has_government = xj_clans_government has_government = xj_sea_government } any_war_enemy = { xjys_stranger = yes is_ruler = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_rank <= 4 } }
+}
+
+xjys_live_0035 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_house = yes NOT = { has_variable = xjys_rents } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_at_war = yes is_landed = yes xj_practices = yes xj_rank >= 1 xj_rank <= 3 OR = { has_government = xj_clans_government has_government = xj_sea_government } } exists = scope:xjys_b scope:xjys_a ?= { any_war_enemy = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_stranger = yes is_ruler = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_rank <= 4 }
+}
+
+xjys_can_0036 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0036 } xjys_grade_2 = yes is_at_war = no var:xj_clue >= 1 liege ?= { xjys_above = yes }
+}
+
+xjys_live_0036 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no var:xj_clue >= 1 exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes }
+}
+
+xjys_can_0037 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0037 } xjys_grade_2 = yes is_at_war = no xjp_due > 0 capital_province = { OR = { xjb_waters = yes is_coastal = yes } } OR = { gold >= 2 var:xj_rice >= 2 } liege ?= { xjys_above = yes } OR = { gold >= 2 liege ?= { any_courtier = { xjys_kin = yes xj_practices = yes xj_rank >= 1 } } var:xj_rice >= 2 }
+}
+
+xjys_live_0037 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no xjp_due > 0 capital_province = { OR = { xjb_waters = yes is_coastal = yes } } OR = { gold >= 2 var:xj_rice >= 2 } exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes }
+}
+
+xjys_can_0038 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0038 } xjys_grade_2 = yes is_at_war = no has_character_flag = xjys_plain_pill NOT = { has_character_modifier = xjys_rest } NOT = { has_character_modifier = xj_burn }
+}
+
+xjys_live_0038 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no has_character_flag = xjys_plain_pill NOT = { has_character_modifier = xjys_rest } NOT = { has_character_modifier = xj_burn }
+}
+
+xjys_can_0039 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0039 } xjys_grade_2 = yes is_at_war = no has_character_modifier = xj_ward liege ?= { xjys_above = yes } liege ?= { any_vassal = { xjys_present = yes xj_practices = yes xj_rank = 2 is_landed = yes NOT = { is_liege_or_above_of = root } NOT = { is_close_or_extended_family_of = root } } }
+}
+
+xjys_live_0039 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no has_character_modifier = xj_ward exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes } exists = scope:xjys_b liege ?= { any_vassal = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_present = yes xj_practices = yes xj_rank = 2 is_landed = yes NOT = { is_liege_or_above_of = root } NOT = { is_close_or_extended_family_of = root } }
+}
+
+xjys_can_0040 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0040 } xjys_grade_2 = yes is_at_war = no any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes exists = dynasty xj_practices = yes xj_rank = 2 OR = { has_trait = wrathful has_trait = arbitrary has_character_modifier = xj_burn has_character_modifier = xj_fault } is_at_war = no xjdc_free = yes }
+}
+
+xjys_live_0040 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes exists = dynasty xj_practices = yes xj_rank = 2 OR = { has_trait = wrathful has_trait = arbitrary has_character_modifier = xj_burn has_character_modifier = xj_fault } is_at_war = no xjdc_free = yes }
+}
+
+xjys_can_0041 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0041 } xjys_grade_2 = yes is_at_war = no has_character_modifier = xj_guarded NOT = { has_character_modifier = xj_ward } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes OR = { has_government = xj_clans_government has_government = xj_sea_government } xj_practices = yes xj_rank >= 1 xj_rank < 3 NOT = { has_character_modifier = xj_guarded } }
+}
+
+xjys_live_0041 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no has_character_modifier = xj_guarded NOT = { has_character_modifier = xj_ward } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes OR = { has_government = xj_clans_government has_government = xj_sea_government } xj_practices = yes xj_rank >= 1 xj_rank < 3 NOT = { has_character_modifier = xj_guarded } }
+}
+
+xjys_can_0042 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0042 } xjys_grade_2 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = dynasty NOT = { has_variable = xjys_ten } any_pool_guest = { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no is_ruler = no xj_practices = yes xj_rank = 2 age >= 18 age <= 82 OR = { has_trait = xj_r10 has_trait = xj_r11 has_trait = xj_r12 } save_temporary_scope_as = xjys_groom root = { any_courtier = { xjys_kin = yes is_courtier_of = root is_child_of = root is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes age >= 18 age <= 42 NOT = { is_close_or_extended_family_of = scope:xjys_groom } can_marry_character_trigger = { CHARACTER = scope:xjys_groom } } } }
+}
+
+xjys_live_0042 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = dynasty NOT = { has_variable = xjys_ten } exists = scope:xjys_a any_pool_guest = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no is_ruler = no xj_practices = yes xj_rank = 2 age >= 18 age <= 82 OR = { has_trait = xj_r10 has_trait = xj_r11 has_trait = xj_r12 } } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { xjys_kin = yes is_courtier_of = root is_child_of = root is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes age >= 18 age <= 42 NOT = { is_close_or_extended_family_of = scope:xjys_a } can_marry_character_trigger = { CHARACTER = scope:xjys_a } }
+}
+
+xjys_can_0043 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0043 } xjys_grade_2 = yes is_at_war = no any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_rank <= 4 gold < 12 OR = { root.var:xj_master ?= this root = { has_relation_friend = prev } has_hook = root } }
+}
+
+xjys_live_0043 = {
+ xjys_free = yes xjys_grade_2 = yes is_at_war = no exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_rank <= 4 gold < 12 OR = { root.var:xj_master ?= this root = { has_relation_friend = prev } has_hook = root } }
+}
+
+xjys_can_0044 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0044 } xjys_grade_1 = yes is_at_war = no xjys_market = yes var:xj_drug >= 1 any_pool_guest = { xjys_stranger = yes xj_practices = yes xj_rank >= 2 xj_rank <= 3 OR = { has_perk = xj_pills_perk has_character_flag = xj_kiln xj_has_pill = yes } } OR = { var:xj_drug >= 1 var:xj_drug >= 1 var:xj_drug >= 1 }
+}
+
+xjys_live_0044 = {
+ xjys_free = yes xjys_grade_1 = yes is_at_war = no xjys_market = yes var:xj_drug >= 1 exists = scope:xjys_a any_pool_guest = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes xj_practices = yes xj_rank >= 2 xj_rank <= 3 OR = { has_perk = xj_pills_perk has_character_flag = xj_kiln xj_has_pill = yes } }
+}
+
+xjys_can_0045 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0045 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } xjys_fields = yes any_child = { xjys_kin = yes is_courtier_of = root is_child_of = root xjys_present = yes is_male = yes is_married = yes any_sibling = { xjys_kin = yes is_courtier_of = root is_child_of = root xjys_present = yes is_male = yes is_married = yes age < prev.age } }
+}
+
+xjys_live_0045 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } xjys_fields = yes exists = scope:xjys_a any_child = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes is_courtier_of = root is_child_of = root xjys_present = yes is_male = yes is_married = yes } exists = scope:xjys_b scope:xjys_a ?= { any_sibling = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_kin = yes is_courtier_of = root is_child_of = root xjys_present = yes is_male = yes is_married = yes age < scope:xjys_a.age }
+}
+
+xjys_can_0046 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0046 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } any_pool_guest = { xjys_present = yes xjys_stranger = yes xjm_mortal = yes xj_rank = 0 xj_practices = no is_male = yes learning >= 14 is_ruler = no age >= 40 age <= 73 } any_courtier = { xjys_kin = yes age >= 6 age <= 13 is_adult = no NOT = { any_relation = { type = guardian always = yes } } }
+}
+
+xjys_live_0046 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = scope:xjys_a any_pool_guest = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes xjys_stranger = yes xjm_mortal = yes xj_rank = 0 xj_practices = no is_male = yes learning >= 14 is_ruler = no age >= 40 age <= 73 } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { xjys_kin = yes age >= 6 age <= 13 is_adult = no NOT = { any_relation = { type = guardian always = yes } } }
+}
+
+xjys_can_0047 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0047 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } any_courtier = { xjys_kin = yes age >= 6 age <= 12 father ?= { is_alive = no is_sibling_of = root } }
+}
+
+xjys_live_0047 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes age >= 6 age <= 12 father ?= { is_alive = no is_sibling_of = root } }
+}
+
+xjys_can_0048 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0048 } xjys_grade_0 = yes is_at_war = no xjys_fields = yes
+}
+
+xjys_live_0048 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no xjys_fields = yes
+}
+
+xjys_can_0049 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0049 } xjys_grade_0 = yes is_at_war = no xjys_fields = yes capital_province = { xjb_south = yes } any_courtier = { xjys_kin = yes xjm_mortal = yes xj_rank = 0 xj_practices = no is_adult = yes age >= 40 is_ruler = no NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } }
+}
+
+xjys_live_0049 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no xjys_fields = yes capital_province = { xjb_south = yes } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes xjm_mortal = yes xj_rank = 0 xj_practices = no is_adult = yes age >= 40 is_ruler = no NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } }
+}
+
+xjys_can_0050 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0050 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no age >= 18 any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes OR = { has_government = xj_clans_government has_government = xj_sea_government } gold >= 12 is_landed = yes exists = dynasty xj_rank >= 0 xj_rank <= 2 any_child = { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes age >= 18 age <= 38 exists = house is_ruler = no is_courtier_of = prev can_marry_character_trigger = { CHARACTER = root } } }
+}
+
+xjys_live_0050 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no age >= 18 exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes OR = { has_government = xj_clans_government has_government = xj_sea_government } gold >= 12 is_landed = yes exists = dynasty xj_rank >= 0 xj_rank <= 2 } exists = scope:xjys_b scope:xjys_a ?= { any_child = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes age >= 18 age <= 38 exists = house is_ruler = no is_courtier_of = scope:xjys_a can_marry_character_trigger = { CHARACTER = root } }
+}
+
+xjys_can_0051 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0051 } xjys_grade_0 = yes is_at_war = no xjys_fields = yes
+}
+
+xjys_live_0051 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no xjys_fields = yes
+}
+
+xjys_can_0052 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0052 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } any_courtier = { xjys_present = yes is_ruler = no prowess >= 10 xjm_mortal = yes xj_rank = 0 xj_practices = no NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } }
+}
+
+xjys_live_0052 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes is_ruler = no prowess >= 10 xjm_mortal = yes xj_rank = 0 xj_practices = no NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } }
+}
+
+xjys_can_0053 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0053 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } has_character_flag = xjys_fled
+}
+
+xjys_live_0053 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } has_character_flag = xjys_fled
+}
+
+xjys_can_0054 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0054 } xjys_grade_0 = yes is_at_war = no xjys_fields = yes any_courtier = { is_ruler = no xjys_present = yes stewardship >= 5 xjm_mortal = yes xj_rank = 0 xj_practices = no save_temporary_scope_as = xjys_first root = { any_courtier = { is_ruler = no xjys_present = yes stewardship >= 5 xjm_mortal = yes xj_rank = 0 xj_practices = no this != scope:xjys_first } } }
+}
+
+xjys_live_0054 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no xjys_fields = yes exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { is_ruler = no xjys_present = yes stewardship >= 5 xjm_mortal = yes xj_rank = 0 xj_practices = no } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { is_ruler = no xjys_present = yes stewardship >= 5 xjm_mortal = yes xj_rank = 0 xj_practices = no this != scope:xjys_a }
+}
+
+xjys_can_0055 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0055 } xjys_grade_0 = yes is_at_war = no xjys_fields = yes exists = dynasty NOT = { dynasty = { has_variable = xjys_scorch } }
+}
+
+xjys_live_0055 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no xjys_fields = yes exists = dynasty NOT = { dynasty = { has_variable = xjys_scorch } }
+}
+
+xjys_can_0056 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0056 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } any_courtier = { xjys_kin = yes is_ruler = no is_adult = yes is_councillor = no NOT = { is_close_family_of = root } xjm_mortal = yes xj_rank = 0 xj_practices = no NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } }
+}
+
+xjys_live_0056 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes is_ruler = no is_adult = yes is_councillor = no NOT = { is_close_family_of = root } xjm_mortal = yes xj_rank = 0 xj_practices = no NOR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 } }
+}
+
+xjys_can_0057 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0057 } xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_rank <= 3 xjys_sect = yes is_at_war = no } any_courtier = { xjys_kin = yes is_courtier_of = root is_child_of = root age >= 7 age <= 7 xj_beginner = yes xj_rank = 0 NOT = { has_character_flag = xjys_tested } NOT = { has_variable = xj_master } }
+}
+
+xjys_live_0057 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 2 xj_rank <= 3 xjys_sect = yes is_at_war = no } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { xjys_kin = yes is_courtier_of = root is_child_of = root age >= 7 age <= 7 xj_beginner = yes xj_rank = 0 NOT = { has_character_flag = xjys_tested } NOT = { has_variable = xj_master } }
+}
+
+xjys_can_0058 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0058 } xjys_grade_0 = yes is_at_war = no any_pool_guest = { xjys_stranger = yes xjm_mortal = yes xj_rank = 0 xj_practices = no prowess >= 12 is_ruler = no age >= 25 }
+}
+
+xjys_live_0058 = {
+ xjys_free = yes xjys_grade_0 = yes is_at_war = no exists = scope:xjys_a any_pool_guest = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes xjm_mortal = yes xj_rank = 0 xj_practices = no prowess >= 12 is_ruler = no age >= 25 }
+}
+
+xjys_can_0059 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0059 } xjys_grade_3 = yes is_at_war = no xjys_fields = yes liege ?= { xjys_above = yes } liege ?= { any_vassal = { xjys_present = yes is_landed = yes xj_practices = yes xj_rank = 3 this != root NOT = { is_liege_or_above_of = root } NOT = { is_close_or_extended_family_of = root } } }
+}
+
+xjys_live_0059 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no xjys_fields = yes exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes } exists = scope:xjys_b liege ?= { any_vassal = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_present = yes is_landed = yes xj_practices = yes xj_rank = 3 this != root NOT = { is_liege_or_above_of = root } NOT = { is_close_or_extended_family_of = root } }
+}
+
+xjys_can_0060 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0060 } xjys_grade_3 = yes is_at_war = no xjys_house = yes any_courtier = { xjys_kin = yes is_courtier_of = root is_adult = yes has_trait = xj_r15 xjq_needs_grain = yes root = { xjq_in_charge = { CHILD = prev } xjq_afford = { CHILD = prev } } }
+}
+
+xjys_live_0060 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no xjys_house = yes exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes is_courtier_of = root is_adult = yes has_trait = xj_r15 xjq_needs_grain = yes root = { xjq_in_charge = { CHILD = prev } xjq_afford = { CHILD = prev } } }
+}
+
+xjys_can_0061 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0061 } xjys_grade_3 = yes is_at_war = no any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 3 age >= 100 effective_age <= 38 }
+}
+
+xjys_live_0061 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 3 age >= 100 effective_age <= 38 }
+}
+
+xjys_can_0062 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0062 } xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } NOT = { xj_has_balm = yes } any_neighboring_and_across_water_realm_owner = { xjys_present = yes is_landed = yes exists = dynasty dynasty = root.dynasty age > root.age is_at_war = no NOT = { is_liege_or_above_of = root } xj_practices = yes xj_rank = 4 xj_has_balm = yes }
+}
+
+xjys_live_0062 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } NOT = { xj_has_balm = yes } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes is_landed = yes exists = dynasty dynasty = root.dynasty age > root.age is_at_war = no NOT = { is_liege_or_above_of = root } xj_practices = yes xj_rank = 4 xj_has_balm = yes }
+}
+
+xjys_can_0063 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0063 } xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } any_courtier = { xjys_present = yes is_female = yes is_married = no is_ruler = no NOT = { is_spouse_of = root } any_child = { xjys_kin = yes is_male = yes is_courtier_of = root is_adult = no age >= 4 age < 16 save_temporary_scope_as = xjys_minor father ?= { is_alive = no dynasty = root.dynasty has_trait_with_flag = xj_cultivated_body xj_rank = 3 is_spouse_of_even_if_dead = scope:xjys_minor.mother } } }
+}
+
+xjys_live_0063 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes is_female = yes is_married = no is_ruler = no NOT = { is_spouse_of = root } } exists = scope:xjys_b scope:xjys_a ?= { any_child = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_kin = yes is_male = yes is_courtier_of = root is_adult = no age >= 4 age < 16 save_temporary_scope_as = xjys_minor father ?= { is_alive = no dynasty = root.dynasty has_trait_with_flag = xj_cultivated_body xj_rank = 3 is_spouse_of_even_if_dead = scope:xjys_minor.mother } }
+}
+
+xjys_can_0064 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0064 } xjys_grade_3 = yes is_at_war = no xjys_house = yes liege ?= { xjys_above = yes has_character_flag = xjys_victory }
+}
+
+xjys_live_0064 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no xjys_house = yes exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes has_character_flag = xjys_victory }
+}
+
+xjys_can_0065 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0065 } xjys_grade_3 = yes is_at_war = no capital_province = { xjb_island = yes } OR = { gold >= 10 liege ?= { xjys_above = yes } var:xj_power >= 3 }
+}
+
+xjys_live_0065 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no capital_province = { xjb_island = yes }
+}
+
+xjys_can_0066 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0066 } xjys_grade_3 = yes is_at_war = no xjys_house = yes liege ?= { xjys_above = yes } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_practices = yes xj_rank = 3 opinion = { target = root value <= -5 } liege ?= root.liege }
+}
+
+xjys_live_0066 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no xjys_house = yes exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes } exists = scope:xjys_b any_neighboring_and_across_water_realm_owner = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_practices = yes xj_rank = 3 opinion = { target = root value <= -5 } liege ?= root.liege }
+}
+
+xjys_can_0067 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0067 } xjys_grade_3 = yes is_at_war = no any_spouse = { xjys_present = yes is_spouse_of = root is_courtier_of = root OR = { AND = { xjm_mortal = yes xj_rank = 0 xj_practices = no age >= 62 } AND = { xj_practices = yes xj_rank = 2 xj_remaining <= 12 xj_remaining > 0 } } }
+}
+
+xjys_live_0067 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no exists = scope:xjys_a any_spouse = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes is_spouse_of = root is_courtier_of = root OR = { AND = { xjm_mortal = yes xj_rank = 0 xj_practices = no age >= 62 } AND = { xj_practices = yes xj_rank = 2 xj_remaining <= 12 xj_remaining > 0 } } }
+}
+
+xjys_can_0068 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0068 } xjys_grade_3 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_live_0068 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no xjys_house = yes
+}
+
+xjys_can_0069 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0069 } xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } any_courtier = { xjys_kin = yes xjys_talent = yes age >= 18 is_ruler = no is_councillor = no xj_practices = yes xj_rank = 3 NOT = { has_character_modifier = xj_seclusion } }
+}
+
+xjys_live_0069 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes xjys_talent = yes age >= 18 is_ruler = no is_councillor = no xj_practices = yes xj_rank = 3 NOT = { has_character_modifier = xj_seclusion } }
+}
+
+xjys_can_0070 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0070 } xjys_grade_3 = yes is_at_war = no xjys_market = yes
+}
+
+xjys_live_0070 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no xjys_market = yes
+}
+
+xjys_can_0071 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0071 } xjys_grade_3 = yes is_at_war = no capital_province = { xjb_island = yes } NOT = { xj_has_pill = yes } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 3 gold >= 28 NOT = { xj_has_pill = yes } }
+}
+
+xjys_live_0071 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no capital_province = { xjb_island = yes } NOT = { xj_has_pill = yes } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 3 gold >= 28 NOT = { xj_has_pill = yes } }
+}
+
+xjys_can_0072 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0072 } xjys_grade_3 = yes is_at_war = no has_character_modifier = xj_burn NOT = { has_character_modifier = xjys_rest } xj_remaining > 8
+}
+
+xjys_live_0072 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no has_character_modifier = xj_burn NOT = { has_character_modifier = xjys_rest } xj_remaining > 8
+}
+
+xjys_can_0073 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0073 } xjys_grade_3 = yes liege ?= { xjys_above = yes is_at_war = yes }
+}
+
+xjys_live_0073 = {
+ xjys_free = yes xjys_grade_3 = yes exists = scope:xjys_a liege ?= scope:xjys_a scope:xjys_a ?= { xjys_above = yes is_at_war = yes }
+}
+
+xjys_can_0074 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0074 } xjys_grade_3 = yes is_at_war = no NOT = { has_variable = xjys_twenty } any_pool_guest = { xjys_stranger = yes is_ruler = no is_councillor = no is_married = no is_betrothed = no NOT = { any_child = { is_alive = yes } } xj_practices = yes xj_rank = 3 OR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 has_character_modifier = xj_burn } }
+}
+
+xjys_live_0074 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no NOT = { has_variable = xjys_twenty } exists = scope:xjys_a any_pool_guest = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_ruler = no is_councillor = no is_married = no is_betrothed = no NOT = { any_child = { is_alive = yes } } xj_practices = yes xj_rank = 3 OR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 has_character_modifier = xj_burn } }
+}
+
+xjys_can_0075 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0075 } xjys_grade_3 = yes is_at_war = no xjdc_free = yes any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 3 xj_sword_hand = yes xjdc_free = yes is_at_war = no }
+}
+
+xjys_live_0075 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no xjdc_free = yes exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank = 3 xj_sword_hand = yes xjdc_free = yes is_at_war = no }
+}
+
+xjys_can_0076 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0076 } xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } has_character_modifier = xj_ward any_courtier = { xjys_kin = yes is_adult = yes is_ruler = no intrigue >= 9 opinion = { target = root value <= -5 } NOT = { is_close_family_of = root } } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes OR = { has_relation_rival = root opinion = { target = root value <= -20 } } xj_rank >= 2 xj_rank <= 4 xj_practices = yes }
+}
+
+xjys_live_0076 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } has_character_modifier = xj_ward exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes is_adult = yes is_ruler = no intrigue >= 9 opinion = { target = root value <= -5 } NOT = { is_close_family_of = root } } exists = scope:xjys_b any_neighboring_and_across_water_realm_owner = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes is_landed = yes OR = { has_relation_rival = root opinion = { target = root value <= -20 } } xj_rank >= 2 xj_rank <= 4 xj_practices = yes }
+}
+
+xjys_can_0077 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0077 } xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } NOT = { has_variable = xjys_flag_debt } NOT = { has_character_modifier = xj_ward } var:xj_rice >= 8 any_courtier = { xjys_young = yes xjys_talent = yes age >= 12 age <= 26 is_ruler = no is_married = no is_betrothed = no xj_rank <= 2 NOT = { has_variable = xj_master } } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 3 xj_rank <= 4 opinion = { target = root value <= -5 } }
+}
+
+xjys_live_0077 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } NOT = { has_variable = xjys_flag_debt } NOT = { has_character_modifier = xj_ward } var:xj_rice >= 8 exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_young = yes xjys_talent = yes age >= 12 age <= 26 is_ruler = no is_married = no is_betrothed = no xj_rank <= 2 NOT = { has_variable = xj_master } } exists = scope:xjys_b any_neighboring_and_across_water_realm_owner = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes is_landed = yes xjys_stranger = yes is_landed = yes xj_practices = yes xj_rank >= 3 xj_rank <= 4 opinion = { target = root value <= -5 } }
+}
+
+xjys_can_0078 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0078 } xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no age >= 18 any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes exists = dynasty gold >= 25 OR = { has_government = xj_clans_government has_government = xj_sea_government } xj_practices = yes xj_rank >= 3 xj_rank <= 4 any_child = { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes age >= 18 age <= 65 is_ruler = no is_courtier_of = prev can_marry_character_trigger = { CHARACTER = root } } }
+}
+
+xjys_live_0078 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = no age >= 18 exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes exists = dynasty gold >= 25 OR = { has_government = xj_clans_government has_government = xj_sea_government } xj_practices = yes xj_rank >= 3 xj_rank <= 4 } exists = scope:xjys_b scope:xjys_a ?= { any_child = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_stranger = yes is_adult = yes is_married = no is_betrothed = no is_concubine = no is_female = yes age >= 18 age <= 65 is_ruler = no is_courtier_of = scope:xjys_a can_marry_character_trigger = { CHARACTER = root } }
+}
+
+xjys_can_0079 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0079 } xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } any_courtier = { xjys_kin = yes is_adult = yes is_ruler = no age >= 90 xj_practices = yes xj_remaining <= 16 xj_remaining > 0 xj_rank >= 1 xj_rank <= 3 any_grandchild = { xjys_kin = yes is_courtier_of = root age >= 7 age < 20 stewardship < 9 } }
+}
+
+xjys_live_0079 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no OR = { has_government = xj_clans_government has_government = xj_sea_government } exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_kin = yes is_adult = yes is_ruler = no age >= 90 xj_practices = yes xj_remaining <= 16 xj_remaining > 0 xj_rank >= 1 xj_rank <= 3 } exists = scope:xjys_b scope:xjys_a ?= { any_grandchild = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_kin = yes is_courtier_of = root age >= 7 age < 20 stewardship < 9 }
+}
+
+xjys_can_0080 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0080 } xjys_grade_3 = yes is_at_war = no has_character_modifier = xj_ward NOT = { has_variable = xjys_flag_debt } NOT = { has_character_modifier = xjys_rest } any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_rank >= 2 xj_rank <= 3 xj_practices = yes learning >= 13 has_character_modifier = xj_ward }
+}
+
+xjys_live_0080 = {
+ xjys_free = yes xjys_grade_3 = yes is_at_war = no has_character_modifier = xj_ward NOT = { has_variable = xjys_flag_debt } NOT = { has_character_modifier = xjys_rest } exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_landed = yes xj_rank >= 2 xj_rank <= 3 xj_practices = yes learning >= 13 has_character_modifier = xj_ward }
+}
+
+xjys_can_0081 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0081 } OR = { xjys_grade_0 = yes xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no is_independent_ruler = no top_liege ?= { xjys_present = yes has_government = xj_n_celestial_government highest_held_title_tier >= tier_empire is_landed = yes } top_liege ?= { any_councillor = { has_council_position = councillor_marshal is_alive = yes is_adult = yes is_ai = yes is_imprisoned = no this != root NOT = { is_close_family_of = root } has_character_modifier = xj_seclusion } }
+}
+
+xjys_live_0081 = {
+ xjys_free = yes OR = { xjys_grade_0 = yes xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no is_independent_ruler = no exists = scope:xjys_a top_liege ?= scope:xjys_a scope:xjys_a ?= { xjys_present = yes has_government = xj_n_celestial_government highest_held_title_tier >= tier_empire is_landed = yes } exists = scope:xjys_b top_liege ?= { any_councillor = { this = scope:xjys_b } } scope:xjys_b ?= { has_council_position = councillor_marshal is_alive = yes is_adult = yes is_ai = yes is_imprisoned = no this != root NOT = { is_close_family_of = root } has_character_modifier = xj_seclusion }
+}
+
+xjys_can_0082 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0082 } OR = { xjys_grade_0 = yes xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } OR = { has_government = xj_court_government has_government = xj_n_celestial_government }
+}
+
+xjys_live_0082 = {
+ xjys_free = yes OR = { xjys_grade_0 = yes xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } OR = { has_government = xj_court_government has_government = xj_n_celestial_government }
+}
+
+xjys_can_0083 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0083 } OR = { xjys_grade_0 = yes xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no OR = { has_government = xj_court_government has_government = xj_n_celestial_government } any_vassal = { xjys_present = yes xjmt_abbot = yes is_landed = yes NOT = { is_close_family_of = root } opinion = { target = root value <= -5 } }
+}
+
+xjys_live_0083 = {
+ xjys_free = yes OR = { xjys_grade_0 = yes xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no OR = { has_government = xj_court_government has_government = xj_n_celestial_government } exists = scope:xjys_a any_vassal = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes xjmt_abbot = yes is_landed = yes NOT = { is_close_family_of = root } opinion = { target = root value <= -5 } }
+}
+
+xjys_can_0084 = {
+ xjgd_location = yes
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0084 } xjys_grade_6 = yes is_at_war = no xjmt_abbot = yes
+}
+
+xjys_live_0084 = {
+ xjgd_location = yes
+ xjys_free = yes xjys_grade_6 = yes is_at_war = no xjmt_abbot = yes
+}
+
+xjys_can_0085 = {
+ xjfs_current = yes
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0085 } xjys_grade_6 = yes is_at_war = no xjmt_abbot = yes xj_is_shi = yes any_prisoner = { xjys_captive = yes xj_practices = yes is_ruler = no xj_rank >= 2 xj_rank <= 3 xj_is_monk = no xj_is_shi = no prowess >= 15 }
+}
+
+xjys_live_0085 = {
+ xjfs_current = yes
+ xjys_free = yes xjys_grade_6 = yes is_at_war = no xjmt_abbot = yes xj_is_shi = yes exists = scope:xjys_a any_prisoner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_captive = yes xj_practices = yes is_ruler = no xj_rank >= 2 xj_rank <= 3 xj_is_monk = no xj_is_shi = no prowess >= 15 }
+}
+
+xjys_can_0086 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0086 } xjys_grade_6 = yes is_at_war = no xjmt_abbot = yes any_courtier = { xjmt_warden = yes } any_courtier = { xjys_stranger = yes is_ruler = no xj_is_monk = no prowess >= 10 }
+}
+
+xjys_live_0086 = {
+ xjys_free = yes xjys_grade_6 = yes is_at_war = no xjmt_abbot = yes exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjmt_warden = yes } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes is_ruler = no xj_is_monk = no prowess >= 10 }
+}
+
+xjys_can_0087 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0087 } xjys_grade_6 = yes has_government = xj_valley_government
+}
+
+xjys_live_0087 = {
+ xjys_free = yes xjys_grade_6 = yes has_government = xj_valley_government
+}
+
+xjys_can_0088 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0088 } OR = { xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no xj_sword_hand = yes
+}
+
+xjys_live_0088 = {
+ xjys_free = yes OR = { xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no xj_sword_hand = yes
+}
+
+xjys_can_0089 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0089 } OR = { xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no xj_has_balm = no NOT = { has_character_flag = xj_kiln } has_perk = xj_pills_perk var:xj_rice >= 4 var:xj_drug >= 2 any_courtier = { xjys_present = yes is_ruler = no prowess >= 8 } OR = { AND = { var:xj_rice >= 4 var:xj_drug >= 2 var:xj_power >= 2 has_character_modifier = xj_ward } AND = { var:xj_rice >= 4 var:xj_drug >= 2 } var:xj_drug >= 1 }
+}
+
+xjys_live_0089 = {
+ xjys_free = yes OR = { xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no xj_has_balm = no NOT = { has_character_flag = xj_kiln } has_perk = xj_pills_perk var:xj_rice >= 4 var:xj_drug >= 2 exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes is_ruler = no prowess >= 8 }
+}
+
+xjys_can_0090 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0090 } OR = { xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no has_character_modifier = xj_ward NOT = { has_variable = xjys_flag_debt } NOT = { has_character_modifier = xjys_rest } var:xj_leaf >= 1 OR = { has_perk = xj_reform_chapter_2_perk learning >= 13 } OR = { var:xj_leaf >= 1 AND = { var:xj_leaf >= 1 any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes is_landed = yes xj_practices = yes OR = { has_relation_rival = root opinion = { target = root value <= -20 } } } } var:xj_leaf >= 1 }
+}
+
+xjys_live_0090 = {
+ xjys_free = yes OR = { xjys_grade_1 = yes xjys_grade_2 = yes xjys_grade_3 = yes xjys_grade_4 = yes } is_at_war = no has_character_modifier = xj_ward NOT = { has_variable = xjys_flag_debt } NOT = { has_character_modifier = xjys_rest } var:xj_leaf >= 1 OR = { has_perk = xj_reform_chapter_2_perk learning >= 13 }
+}
+
+xjys_can_0091 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0091 } xjys_grade_4 = yes is_at_war = no gold >= 5 any_ruler = { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 highest_held_title_tier >= tier_kingdom exists = capital_county } OR = { gold >= 5 gold >= 15 xjb_n_bits >= 1 }
+}
+
+xjys_live_0091 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no gold >= 5 exists = scope:xjys_a scope:xjys_a ?= { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 highest_held_title_tier >= tier_kingdom exists = capital_county }
+}
+
+xjys_can_0092 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0092 } xjys_grade_4 = yes is_at_war = no any_ruler = { xjys_stranger = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } is_landed = yes OR = { is_allied_to = root has_relation_friend = root AND = { faith = root.faith opinion = { target = root value >= 0 } } AND = { exists = liege liege ?= root.liege } } in_diplomatic_range = root is_ruler = yes is_landed = yes save_temporary_scope_as = xjys_first root = { any_ruler = { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes in_diplomatic_range = root is_ruler = yes is_landed = yes this != scope:xjys_first NOT = { is_close_or_extended_family_of = scope:xjys_first } } } }
+}
+
+xjys_live_0092 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no exists = scope:xjys_a any_ruler = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } is_landed = yes OR = { is_allied_to = root has_relation_friend = root AND = { faith = root.faith opinion = { target = root value >= 0 } } AND = { exists = liege liege ?= root.liege } } in_diplomatic_range = root is_ruler = yes is_landed = yes } exists = scope:xjys_b any_ruler = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes in_diplomatic_range = root is_ruler = yes is_landed = yes this != scope:xjys_a NOT = { is_close_or_extended_family_of = scope:xjys_a } }
+}
+
+xjys_can_0093 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0093 } xjys_grade_4 = yes exists = dynasty any_ruler = { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } } var:xj_backer ?= { this != root is_adult = yes is_alive = yes is_ai = yes is_imprisoned = no xjq_in_heaven = yes xj_open_sky = yes xj_rank = 5 }
+}
+
+xjys_live_0093 = {
+ xjys_free = yes xjys_grade_4 = yes exists = dynasty exists = scope:xjys_a scope:xjys_a ?= { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } } exists = scope:xjys_b var:xj_backer ?= scope:xjys_b scope:xjys_b ?= { this != root is_adult = yes is_alive = yes is_ai = yes is_imprisoned = no xjq_in_heaven = yes xj_open_sky = yes xj_rank = 5 }
+}
+
+xjys_can_0094 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0094 } xjys_grade_4 = yes is_at_war = yes xj_holds_power = yes xj_remaining > 10 xjb_n_rare >= 1 NOT = { has_character_modifier = xj_burn } any_war_enemy = { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 }
+}
+
+xjys_live_0094 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes xj_holds_power = yes xj_remaining > 10 xjb_n_rare >= 1 NOT = { has_character_modifier = xj_burn } exists = scope:xjys_a any_war_enemy = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 }
+}
+
+xjys_can_0095 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0095 } xjys_grade_4 = yes is_at_war = yes any_ally = { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes is_allied_to = root age >= 150 NOT = { any_child = { is_alive = yes xj_rank >= 3 } } xj_has_purple = yes }
+}
+
+xjys_live_0095 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes exists = scope:xjys_a any_ally = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes is_allied_to = root age >= 150 NOT = { any_child = { is_alive = yes xj_rank >= 3 } } xj_has_purple = yes }
+}
+
+xjys_can_0096 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0096 } xjys_grade_4 = yes is_at_war = yes any_vassal = { xjys_present = yes xj_practices = yes xj_rank = 4 OR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 has_character_modifier = xj_burn } age >= 280 is_landed = yes }
+}
+
+xjys_live_0096 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes exists = scope:xjys_a any_vassal = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes xj_practices = yes xj_rank = 4 OR = { has_trait = wounded_1 has_trait = wounded_2 has_trait = wounded_3 has_character_modifier = xj_burn } age >= 280 is_landed = yes }
+}
+
+xjys_can_0097 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0097 } xjys_grade_4 = yes is_at_war = yes any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes opinion = { target = root value >= 0 } save_temporary_scope_as = xjys_first root = { any_neighboring_and_across_water_realm_owner = { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes this != scope:xjys_first has_relation_rival = scope:xjys_first } } }
+}
+
+xjys_live_0097 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes exists = scope:xjys_a any_neighboring_and_across_water_realm_owner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes opinion = { target = root value >= 0 } } exists = scope:xjys_b any_neighboring_and_across_water_realm_owner = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_landed = yes this != scope:xjys_a has_relation_rival = scope:xjys_a }
+}
+
+xjys_can_0098 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0098 } xjys_grade_4 = yes is_at_war = yes var:xj_rice >= 8 any_war_enemy = { xjys_can_send = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 any_held_title = { tier = tier_county any_county_province = { is_occupied = yes barony_controller ?= root } } any_character_war = { primary_attacker = root primary_defender = prev } }
+}
+
+xjys_live_0098 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes var:xj_rice >= 8 exists = scope:xjys_a any_war_enemy = { this = scope:xjys_a } scope:xjys_a ?= { xjys_can_send = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 any_held_title = { tier = tier_county any_county_province = { is_occupied = yes barony_controller ?= root } } any_character_war = { primary_attacker = root primary_defender = prev } }
+}
+
+xjys_can_0099 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0099 } xjys_grade_4 = yes is_at_war = yes xj_holds_power = yes any_war_enemy = { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 }
+}
+
+xjys_live_0099 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes xj_holds_power = yes exists = scope:xjys_a any_war_enemy = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 }
+}
+
+xjys_can_0100 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0100 } xjys_grade_4 = yes is_at_war = no xj_holds_power = yes xj_actual_arts >= 3 xjys_living_seat = yes any_ruler = { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } age > root.age }
+}
+
+xjys_live_0100 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no xj_holds_power = yes xj_actual_arts >= 3 xjys_living_seat = yes exists = scope:xjys_a scope:xjys_a ?= { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } age > root.age }
+}
+
+xjys_can_0101 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0101 } xjys_grade_4 = yes is_at_war = yes any_war_enemy = { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 any_courtier = { xjys_present = yes xjys_unrelated = yes is_ruler = no intrigue >= 14 xj_practices = yes xj_rank = 4 OR = { has_trait = deceitful has_trait = ambitious has_trait = arbitrary } } }
+}
+
+xjys_live_0101 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes exists = scope:xjys_a any_war_enemy = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 } exists = scope:xjys_b scope:xjys_a ?= { any_courtier = { this = scope:xjys_b } } scope:xjys_b ?= { xjys_present = yes xjys_unrelated = yes is_ruler = no intrigue >= 14 xj_practices = yes xj_rank = 4 OR = { has_trait = deceitful has_trait = ambitious has_trait = arbitrary } }
+}
+
+xjys_can_0102 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0102 } xjys_grade_4 = yes any_prisoner = { xjys_captive = yes xj_practices = yes xj_rank = 4 is_ruler = no exists = house xj_has_mirror = yes }
+}
+
+xjys_live_0102 = {
+ xjys_free = yes xjys_grade_4 = yes exists = scope:xjys_a any_prisoner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_captive = yes xj_practices = yes xj_rank = 4 is_ruler = no exists = house xj_has_mirror = yes }
+}
+
+xjys_can_0103 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0103 } xjys_grade_4 = yes is_at_war = yes any_war_enemy = { xjys_can_send = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } exists = dynasty exists = capital_province any_character_war = { primary_attacker = root primary_defender = prev } OR = { capital_province ?= { is_occupied = yes barony_controller ?= root } AND = { save_temporary_scope_as = xjys_city_owner capital_province = { is_occupied = no } root = { any_army = { location = scope:xjys_city_owner.capital_province is_army_in_siege = yes } } } } }
+}
+
+xjys_live_0103 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes exists = scope:xjys_a any_war_enemy = { this = scope:xjys_a } scope:xjys_a ?= { xjys_can_send = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 OR = { has_trait = xj_r21 xj_actual_arts >= 3 } exists = dynasty exists = capital_province any_character_war = { primary_attacker = root primary_defender = prev } OR = { capital_province ?= { is_occupied = yes barony_controller ?= root } AND = { save_temporary_scope_as = xjys_city_owner capital_province = { is_occupied = no } root = { any_army = { location = scope:xjys_city_owner.capital_province is_army_in_siege = yes } } } } } exists = scope:xjys_city_war any_character_war = { this = scope:xjys_city_war primary_attacker = root primary_defender = scope:xjys_a }
+}
+
+xjys_can_0104 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0104 } xjys_grade_4 = yes is_at_war = no NOT = { has_character_modifier = xj_burn }
+}
+
+xjys_live_0104 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no NOT = { has_character_modifier = xj_burn }
+}
+
+xjys_can_0105 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0105 } xjys_grade_4 = yes is_at_war = no OR = { gold >= 5 var:xj_power >= 1 } any_ruler = { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 3 exists = dynasty exists = capital_county OR = { has_trait = xjq_blood xjys_sect = yes } }
+}
+
+xjys_live_0105 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no OR = { gold >= 5 var:xj_power >= 1 } exists = scope:xjys_a scope:xjys_a ?= { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 3 exists = dynasty exists = capital_county OR = { has_trait = xjq_blood xjys_sect = yes } }
+}
+
+xjys_can_0106 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0106 } xjys_grade_4 = yes is_at_war = yes has_character_modifier = xj_ward any_pool_guest = { xjys_stranger = yes xj_practices = yes xj_rank = 4 faith = faith:xj_line_demonsea is_ruler = no is_married = no }
+}
+
+xjys_live_0106 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes has_character_modifier = xj_ward exists = scope:xjys_a any_pool_guest = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes xj_practices = yes xj_rank = 4 faith = faith:xj_line_demonsea is_ruler = no is_married = no }
+}
+
+xjys_can_0107 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0107 } xjys_grade_4 = yes is_at_war = yes has_character_modifier = xj_ward NOT = { has_variable = xjys_flag_debt } any_war_enemy = { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 is_landed = yes any_character_war = { primary_attacker = prev primary_defender = root } NOT = { has_character_modifier = xj_guarded } }
+}
+
+xjys_live_0107 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes has_character_modifier = xj_ward NOT = { has_variable = xjys_flag_debt } exists = scope:xjys_a any_war_enemy = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes xjys_unrelated = yes is_landed = yes is_at_war_with = root xj_practices = yes xj_practices = yes xj_rank = 4 is_landed = yes any_character_war = { primary_attacker = prev primary_defender = root } NOT = { has_character_modifier = xj_guarded } }
+}
+
+xjys_can_0108 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0108 } xjys_grade_4 = yes is_at_war = yes any_pool_guest = { xjys_stranger = yes is_ruler = no is_councillor = no is_married = no is_betrothed = no NOT = { any_child = { is_alive = yes } } xj_practices = yes xj_rank = 4 exists = dynasty any_sibling = { is_alive = yes is_ai = yes is_imprisoned = no is_travelling = no is_ruler = no is_adult = yes is_married = no is_betrothed = no is_councillor = no exists = court_owner court_owner ?= { is_at_war_with = root } xjys_unrelated = yes exists = dynasty dynasty = prev.dynasty } }
+}
+
+xjys_live_0108 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = yes exists = scope:xjys_a any_pool_guest = { this = scope:xjys_a } scope:xjys_a ?= { xjys_stranger = yes is_ruler = no is_councillor = no is_married = no is_betrothed = no NOT = { any_child = { is_alive = yes } } xj_practices = yes xj_rank = 4 exists = dynasty } exists = scope:xjys_b scope:xjys_a ?= { any_sibling = { this = scope:xjys_b } } scope:xjys_b ?= { is_alive = yes is_ai = yes is_imprisoned = no is_travelling = no is_ruler = no is_adult = yes is_married = no is_betrothed = no is_councillor = no exists = court_owner court_owner ?= { is_at_war_with = root } xjys_unrelated = yes exists = dynasty dynasty = scope:xjys_a.dynasty }
+}
+
+xjys_can_0109 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0109 } xjys_grade_4 = yes is_at_war = no any_courtier = { xjys_young = yes OR = { xj_sword_hand = yes xjys_talent = yes } age >= 12 age <= 29 xj_rank <= 3 is_ruler = no NOT = { has_variable = xj_master } } any_pool_guest = { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_ruler = no faith = faith:xj_line_loose }
+}
+
+xjys_live_0109 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_young = yes OR = { xj_sword_hand = yes xjys_talent = yes } age >= 12 age <= 29 xj_rank <= 3 is_ruler = no NOT = { has_variable = xj_master } } exists = scope:xjys_b any_pool_guest = { this = scope:xjys_b } scope:xjys_b ?= { xjys_stranger = yes xj_practices = yes xj_rank = 4 is_ruler = no faith = faith:xj_line_loose }
+}
+
+xjys_can_0110 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0110 } xjys_grade_4 = yes is_at_war = no exists = dynasty dynasty = { has_variable = xjys_scorch } NOT = { dynasty = { has_variable = xjys_recall } } any_ruler = { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 age >= { value = current_year subtract = root.dynasty.var:xjys_scorch add = 60 } }
+}
+
+xjys_live_0110 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no exists = dynasty dynasty = { has_variable = xjys_scorch } NOT = { dynasty = { has_variable = xjys_recall } } exists = scope:xjys_a scope:xjys_a ?= { xjys_stranger = yes in_diplomatic_range = root is_ruler = yes is_landed = yes xj_practices = yes xj_rank = 4 age >= { value = current_year subtract = root.dynasty.var:xjys_scorch add = 60 } }
+}
+
+xjys_can_0111 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0111 } xjys_grade_4 = yes is_at_war = no exists = dynasty dynasty.var:xjys_elder ?= { is_alive = no dynasty = root.dynasty is_adult = yes age >= 60 time_since_death = { years < 2 } } any_courtier = { xjys_kin = yes is_adult = yes age >= 25 age < 60 is_ruler = no xj_practices = yes age < root.age }
+}
+
+xjys_live_0111 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no exists = dynasty exists = scope:xjys_a dynasty.var:xjys_elder ?= scope:xjys_a scope:xjys_a ?= { is_alive = no dynasty = root.dynasty is_adult = yes age >= 60 time_since_death = { years < 2 } } exists = scope:xjys_b any_courtier = { this = scope:xjys_b } scope:xjys_b ?= { xjys_kin = yes is_adult = yes age >= 25 age < 60 is_ruler = no xj_practices = yes age < root.age }
+}
+
+xjys_can_0112 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0112 } xjys_grade_4 = yes is_at_war = no has_character_flag = xjys_victory exists = dynasty any_courtier = { xjys_kin = yes is_adult = yes } any_vassal = { is_alive = yes is_ai = yes is_adult = yes NOT = { dynasty ?= root.dynasty } }
+}
+
+xjys_live_0112 = {
+ xjys_free = yes xjys_grade_4 = yes is_at_war = no has_character_flag = xjys_victory exists = dynasty any_courtier = { xjys_kin = yes is_adult = yes } any_vassal = { is_alive = yes is_ai = yes is_adult = yes NOT = { dynasty ?= root.dynasty } }
+}
+
+xjys_can_0113 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0113 } xjys_grade_5 = yes any_prisoner = { xjys_captive = yes has_character_flag = xjq_veiled has_character_flag = xjq_sign_seen xj_rank >= 2 xj_rank <= 4 xj_practices = yes }
+}
+
+xjys_live_0113 = {
+ xjys_free = yes xjys_grade_5 = yes exists = scope:xjys_a any_prisoner = { this = scope:xjys_a } scope:xjys_a ?= { xjys_captive = yes has_character_flag = xjq_veiled has_character_flag = xjq_sign_seen xj_rank >= 2 xj_rank <= 4 xj_practices = yes }
+}
+
+xjys_can_0114 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0114 } xjys_grade_5 = yes is_at_war = no any_ruler = { this != root is_adult = yes is_alive = yes is_ai = yes is_imprisoned = no xjq_in_heaven = yes xj_open_sky = yes xj_rank = 5 xjys_unrelated = yes NOT = { is_at_war_with = root } }
+}
+
+xjys_live_0114 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no exists = scope:xjys_a scope:xjys_a ?= { this != root is_adult = yes is_alive = yes is_ai = yes is_imprisoned = no xjq_in_heaven = yes xj_open_sky = yes xj_rank = 5 xjys_unrelated = yes NOT = { is_at_war_with = root } }
+}
+
+xjys_can_0115 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0115 } xjys_grade_5 = yes is_at_war = no NOT = { has_variable = xjys_soil_num }
+}
+
+xjys_live_0115 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no NOT = { has_variable = xjys_soil_num }
+}
+
+xjys_can_0116 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0116 } xjys_grade_5 = yes is_at_war = no any_ruler = { this != root is_adult = yes is_alive = yes is_ai = yes is_imprisoned = no xjq_in_heaven = yes xj_open_sky = yes xj_rank = 5 xjys_unrelated = yes NOT = { is_at_war_with = root } }
+}
+
+xjys_live_0116 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no exists = scope:xjys_a scope:xjys_a ?= { this != root is_adult = yes is_alive = yes is_ai = yes is_imprisoned = no xjq_in_heaven = yes xj_open_sky = yes xj_rank = 5 xjys_unrelated = yes NOT = { is_at_war_with = root } }
+}
+
+xjys_can_0117 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0117 } xjys_grade_5 = yes is_at_war = no NOT = { has_character_flag = xjys_river_due }
+}
+
+xjys_live_0117 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no NOT = { has_character_flag = xjys_river_due }
+}
+
+xjys_can_0118 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0118 } xjys_grade_5 = yes is_at_war = no exists = dynasty dynasty.var:xjys_soldier ?= { is_alive = no dynasty = root.dynasty is_adult = yes prowess >= 14 time_since_death = { years < 6 } OR = { death_reason = death_battle death_reason = death_duel } }
+}
+
+xjys_live_0118 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no exists = dynasty exists = scope:xjys_a dynasty.var:xjys_soldier ?= scope:xjys_a scope:xjys_a ?= { is_alive = no dynasty = root.dynasty is_adult = yes prowess >= 14 time_since_death = { years < 6 } OR = { death_reason = death_battle death_reason = death_duel } }
+}
+
+xjys_can_0119 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0119 } xjys_grade_5 = yes is_at_war = no any_courtier = { xjys_present = yes has_character_flag = xjq_veiled has_character_flag = xjq_sign_seen xj_rank >= 2 xj_rank <= 4 xj_practices = yes is_ruler = no NOT = { has_trait = lunatic_1 } }
+}
+
+xjys_live_0119 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no exists = scope:xjys_a any_courtier = { this = scope:xjys_a } scope:xjys_a ?= { xjys_present = yes has_character_flag = xjq_veiled has_character_flag = xjq_sign_seen xj_rank >= 2 xj_rank <= 4 xj_practices = yes is_ruler = no NOT = { has_trait = lunatic_1 } }
+}
+
+xjys_can_0120 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0120 } xjys_grade_5 = yes is_at_war = no any_ruler = { xjmt_bearer = yes }
+}
+
+xjys_live_0120 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no exists = scope:xjys_a scope:xjys_a ?= { xjmt_bearer = yes }
+}
+
+xjys_can_0121 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0121 } xjys_grade_5 = yes is_at_war = no xj_has_purple = yes any_ruler = { xjys_present = yes xj_practices = yes is_landed = yes xj_upper_body = no OR = { var:xj_master ?= root root.var:xjq_successor ?= this var:xj_inspiration ?= root var:xj_backer ?= root var:xjb_oath ?= root var:xjb_owner ?= root var:xjq_watched ?= root AND = { exists = dynasty dynasty ?= root.dynasty } } has_trait = xj_path_moon has_trait = xj_r18 NOT = { has_character_modifier = xjys_moon_vow } NOT = { var:xjys_proscribed ?= root } }
+}
+
+xjys_live_0121 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no xj_has_purple = yes exists = scope:xjys_a scope:xjys_a ?= { xjys_present = yes xj_practices = yes is_landed = yes xj_upper_body = no OR = { var:xj_master ?= root root.var:xjq_successor ?= this var:xj_inspiration ?= root var:xj_backer ?= root var:xjb_oath ?= root var:xjb_owner ?= root var:xjq_watched ?= root AND = { exists = dynasty dynasty ?= root.dynasty } } has_trait = xj_path_moon has_trait = xj_r18 NOT = { has_character_modifier = xjys_moon_vow } NOT = { var:xjys_proscribed ?= root } }
+}
+
+xjys_can_0122 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0122 } xjys_grade_5 = yes is_at_war = no is_alive = yes any_ruler = { xjys_present = yes xj_practices = yes is_landed = yes xj_upper_body = no OR = { var:xj_master ?= root root.var:xjq_successor ?= this var:xj_inspiration ?= root var:xj_backer ?= root var:xjb_oath ?= root var:xjb_owner ?= root var:xjq_watched ?= root AND = { exists = dynasty dynasty ?= root.dynasty } } xj_practices = yes xj_rank = 4 age >= 140 xj_actual_arts >= 1 NOT = { var:xjys_proscribed ?= root } }
+}
+
+xjys_live_0122 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no is_alive = yes exists = scope:xjys_a scope:xjys_a ?= { xjys_present = yes xj_practices = yes is_landed = yes xj_upper_body = no OR = { var:xj_master ?= root root.var:xjq_successor ?= this var:xj_inspiration ?= root var:xj_backer ?= root var:xjb_oath ?= root var:xjb_owner ?= root var:xjq_watched ?= root AND = { exists = dynasty dynasty ?= root.dynasty } } xj_practices = yes xj_rank = 4 age >= 140 xj_actual_arts >= 1 NOT = { var:xjys_proscribed ?= root } }
+}
+
+xjys_can_0123 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0123 } xjys_grade_5 = yes is_at_war = no exists = dynasty NOT = { has_variable = xjys_cradle } dynasty.var:xjys_late ?= { is_alive = no dynasty = root.dynasty is_adult = yes age >= 60 time_since_death = { years < 5 } NOT = { has_trait_with_flag = xjmt_stage_4 } } any_ruler = { xjys_stranger = yes xjys_sect = yes is_landed = yes exists = capital_county exists = primary_title NOT = { faith = root.faith } is_at_war = no xj_rank >= 2 xj_rank <= 4 xj_practices = yes }
+}
+
+xjys_live_0123 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no exists = dynasty NOT = { has_variable = xjys_cradle } exists = scope:xjys_a dynasty.var:xjys_late ?= scope:xjys_a scope:xjys_a ?= { is_alive = no dynasty = root.dynasty is_adult = yes age >= 60 time_since_death = { years < 5 } NOT = { has_trait_with_flag = xjmt_stage_4 } } exists = scope:xjys_b scope:xjys_b ?= { xjys_stranger = yes xjys_sect = yes is_landed = yes exists = capital_county exists = primary_title NOT = { faith = root.faith } is_at_war = no xj_rank >= 2 xj_rank <= 4 xj_practices = yes }
+}
+
+xjys_can_0124 = {
+ xjys_player = yes NOT = { has_character_flag = xjys_seen_0124 } xjys_grade_5 = yes is_at_war = no NOT = { has_character_modifier = xj_burn }
+}
+
+xjys_live_0124 = {
+ xjys_free = yes xjys_grade_5 = yes is_at_war = no NOT = { has_character_modifier = xj_burn }
+}

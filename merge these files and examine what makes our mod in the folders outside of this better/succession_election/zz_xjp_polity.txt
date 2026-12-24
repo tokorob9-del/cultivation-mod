@@ -1,0 +1,60 @@
+﻿xjp_peak_elective = {
+ electors = {
+  character_sets = {
+   xjp_peak_elective_owner = { type = holder }
+   xjp_peak_elective_voters = { type = holder_direct_vassals limit = { xjp_peak_fit = yes } }
+  }
+ }
+ candidates = {
+  character_sets = { xjp_peak_elective_heirs = { type = holder_direct_vassals limit = { xjp_peak_fit = yes } } }
+  candidate_policy = include_all_candidates
+ }
+ elector_vote_strength = { base = 1 }
+ candidate_score = {
+  base = 1
+  modifier = { desc = xjp_peak_elective_bias_0 add = 40 scope:candidate = { xj_rank >= 4 } }
+  modifier = { desc = xjp_peak_elective_bias_1 add = 20 scope:candidate = { var:xj_master ?= scope:holder } }
+  modifier = { desc = xjp_peak_elective_bias_2 add = 10 scope:candidate = { has_character_modifier = xjp_watch } }
+ }
+}
+
+xjp_monk_elective = {
+ electors = {
+  character_sets = {
+   xjp_monk_elective_owner = { type = holder }
+   xjp_monk_elective_voters = { type = holder_direct_vassals limit = { xjp_monk_fit = yes } }
+  }
+ }
+ candidates = {
+  character_sets = { xjp_monk_elective_heirs = { type = holder_direct_vassals limit = { xjp_monk_fit = yes } } }
+  candidate_policy = include_all_candidates
+ }
+ elector_vote_strength = { base = 1 }
+ candidate_score = {
+  base = 1
+  modifier = { desc = xjp_monk_elective_bias_0 add = 40 scope:candidate = { learning >= 12 } }
+  modifier = { desc = xjp_monk_elective_bias_1 add = 20 scope:candidate = { has_character_modifier = xjp_shelter } }
+  modifier = { desc = xjp_monk_elective_bias_2 add = 10 scope:candidate = { has_character_modifier = xjp_sutra } }
+ }
+}
+
+xjp_tribe_elective = {
+ electors = {
+  character_sets = {
+   xjp_tribe_elective_owner = { type = holder }
+   xjp_tribe_elective_voters = { type = holder_direct_vassals limit = { xjp_tribe_fit = yes } }
+  }
+ }
+ candidates = {
+  character_sets = { xjp_tribe_elective_heirs = { type = holder_direct_vassals limit = { xjp_tribe_fit = yes } } }
+  candidate_policy = include_all_candidates
+ }
+ elector_vote_strength = { base = 1 }
+ candidate_score = {
+  base = 1
+  modifier = { desc = xjp_tribe_elective_bias_0 add = 40 scope:candidate = { xjp_sworn = yes } }
+  modifier = { desc = xjp_tribe_elective_bias_1 add = 20 scope:candidate = { martial >= 12 } }
+  modifier = { desc = xjp_tribe_elective_bias_2 add = 10 scope:candidate = { xj_rank >= 2 } }
+ }
+}
+

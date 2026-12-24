@@ -1,0 +1,35 @@
+﻿xjm_mortal = { NOT = { has_trait_with_flag = xj_cultivated_body } }
+xjm_tainted = {
+ xjm_mortal = no
+ OR = { has_trait_with_flag = illness has_character_modifier = infected_wound_modifier has_character_modifier = gangrene_modifier }
+}
+xjm_artist = {
+ is_alive = yes xjm_mortal = no is_imprisoned = no
+ NOR = { has_character_modifier = xj_silence has_character_flag = xj_hidden_court has_trait = xj_suishadow }
+}
+xjm_kin = {
+ is_alive = yes
+ NOT = { is_at_war_with = $HEALER$ }
+ OR = {
+  liege ?= $HEALER$ court_owner ?= $HEALER$ is_spouse_of = $HEALER$
+  AND = { exists = house house ?= $HEALER$.house }
+  var:xj_master ?= $HEALER$ this ?= $HEALER$.var:xj_master
+ }
+}
+xjm_simple = {
+ is_alive = yes
+ OR = {
+  AND = { xjm_mortal = yes OR = { has_trait = ill has_trait = pneumonic has_trait = dysentery } }
+  AND = { has_trait = wounded_1 OR = { xjm_mortal = yes has_trait = xj_r1 has_trait = xj_r2 has_trait = xj_r3 has_trait = xj_r4 has_trait = xj_r5 has_trait = xj_r6 } }
+ }
+}
+xjm_water_ready = {
+ xjm_artist = yes has_character_flag = xjm_learned
+ var:xj_rice >= 1 NOT = { has_character_flag = xjm_spent }
+}
+xjm_doctor = { OR = { has_trait = xj_sprout_art_1 has_trait = xj_water_art_2 } }
+xjm_strong_ready = { xjm_artist = yes xjm_doctor = yes xj_can_channel = yes }
+xjm_injured = {
+ is_alive = yes
+ OR = { has_trait = wounded_1 has_trait = wounded_2 AND = { has_trait = wounded_3 $HEALER$ = { has_trait = xj_sprout_art_1 } } }
+}

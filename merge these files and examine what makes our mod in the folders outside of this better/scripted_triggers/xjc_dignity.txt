@@ -1,0 +1,277 @@
+﻿xjc_may_take_native = {
+ NOT = { xjp_enrolled = yes }
+ NOT = { any_held_title = { tier = tier_county is_landless_type_title = no is_noble_family_title = no } }
+}
+xjc_gold_seat = {
+ has_trait = xj_r22
+ OR = {
+  has_title = title:e_xj_guo_branch
+  has_title = title:e_xj_guo_change
+  has_title = title:e_xj_guo_cinnabar
+  has_title = title:e_xj_guo_clear
+  has_title = title:e_xj_guo_cold
+  has_title = title:e_xj_guo_dark
+  has_title = title:e_xj_guo_dawn
+  has_title = title:e_xj_guo_deep
+  has_title = title:e_xj_guo_earth
+  has_title = title:e_xj_guo_embers
+  has_title = title:e_xj_guo_exile
+  has_title = title:e_xj_guo_fire
+  has_title = title:e_xj_guo_flame
+  has_title = title:e_xj_guo_flash
+  has_title = title:e_xj_guo_flower
+  has_title = title:e_xj_guo_freegold
+  has_title = title:e_xj_guo_frost
+  has_title = title:e_xj_guo_gold
+  has_title = title:e_xj_guo_jade
+  has_title = title:e_xj_guo_keep
+  has_title = title:e_xj_guo_lower
+  has_title = title:e_xj_guo_merge
+  has_title = title:e_xj_guo_metal
+  has_title = title:e_xj_guo_moon
+  has_title = title:e_xj_guo_mountain
+  has_title = title:e_xj_guo_mystic
+  has_title = title:e_xj_guo_omen
+  has_title = title:e_xj_guo_paradox
+  has_title = title:e_xj_guo_purple
+  has_title = title:e_xj_guo_rainbow
+  has_title = title:e_xj_guo_real
+  has_title = title:e_xj_guo_reform
+  has_title = title:e_xj_guo_return
+  has_title = title:e_xj_guo_shadow
+  has_title = title:e_xj_guo_sky
+  has_title = title:e_xj_guo_soil
+  has_title = title:e_xj_guo_solar
+  has_title = title:e_xj_guo_sprout
+  has_title = title:e_xj_guo_sun
+  has_title = title:e_xj_guo_thunder
+  has_title = title:e_xj_guo_truefire
+  has_title = title:e_xj_guo_twin
+  has_title = title:e_xj_guo_upper
+  has_title = title:e_xj_guo_verdant
+  has_title = title:e_xj_guo_vitalfire
+  has_title = title:e_xj_guo_warden
+  has_title = title:e_xj_guo_water
+  has_title = title:e_xj_guo_waterkan
+  has_title = title:e_xj_guo_weak
+  has_title = title:e_xj_guo_witch
+  has_title = title:e_xj_guo_wood
+  has_title = title:e_xj_guo_wrath
+  has_title = title:e_xj_guo_wutu
+  has_title = title:e_xj_yu_change
+  has_title = title:e_xj_yu_cinnabar
+  has_title = title:e_xj_yu_clear
+  has_title = title:e_xj_yu_cold
+  has_title = title:e_xj_yu_dark
+  has_title = title:e_xj_yu_dawn
+  has_title = title:e_xj_yu_deep
+  has_title = title:e_xj_yu_earth
+  has_title = title:e_xj_yu_embers
+  has_title = title:e_xj_yu_exile
+  has_title = title:e_xj_yu_fire
+  has_title = title:e_xj_yu_flame
+  has_title = title:e_xj_yu_flash
+  has_title = title:e_xj_yu_flower
+  has_title = title:e_xj_yu_freegold
+  has_title = title:e_xj_yu_frost
+  has_title = title:e_xj_yu_gold
+  has_title = title:e_xj_yu_hidden
+  has_title = title:e_xj_yu_jade
+  has_title = title:e_xj_yu_keep
+  has_title = title:e_xj_yu_lower
+  has_title = title:e_xj_yu_metal
+  has_title = title:e_xj_yu_moon
+  has_title = title:e_xj_yu_mountain
+  has_title = title:e_xj_yu_mystic
+  has_title = title:e_xj_yu_omen
+  has_title = title:e_xj_yu_paradox
+  has_title = title:e_xj_yu_purple
+  has_title = title:e_xj_yu_rainbow
+  has_title = title:e_xj_yu_real
+  has_title = title:e_xj_yu_reform
+  has_title = title:e_xj_yu_shadow
+  has_title = title:e_xj_yu_sky
+  has_title = title:e_xj_yu_soil
+  has_title = title:e_xj_yu_solar
+  has_title = title:e_xj_yu_sprout
+  has_title = title:e_xj_yu_sun
+  has_title = title:e_xj_yu_thunder
+  has_title = title:e_xj_yu_truefire
+  has_title = title:e_xj_yu_upper
+  has_title = title:e_xj_yu_verdant
+  has_title = title:e_xj_yu_vitalfire
+  has_title = title:e_xj_yu_warden
+  has_title = title:e_xj_yu_water
+  has_title = title:e_xj_yu_waterkan
+  has_title = title:e_xj_yu_weak
+  has_title = title:e_xj_yu_witch
+  has_title = title:e_xj_yu_wood
+  has_title = title:e_xj_yu_wrath
+  has_title = title:e_xj_yu_wutu
+  has_title = title:e_xj_run_branch
+  has_title = title:e_xj_run_change
+  has_title = title:e_xj_run_cinnabar
+  has_title = title:e_xj_run_clear
+  has_title = title:e_xj_run_cold
+  has_title = title:e_xj_run_dark
+  has_title = title:e_xj_run_dawn
+  has_title = title:e_xj_run_dawn2
+  has_title = title:e_xj_run_deep
+  has_title = title:e_xj_run_earth
+  has_title = title:e_xj_run_embers
+  has_title = title:e_xj_run_exile
+  has_title = title:e_xj_run_fire
+  has_title = title:e_xj_run_flame
+  has_title = title:e_xj_run_flash
+  has_title = title:e_xj_run_flower
+  has_title = title:e_xj_run_freegold
+  has_title = title:e_xj_run_frost
+  has_title = title:e_xj_run_gold
+  has_title = title:e_xj_run_hidden
+  has_title = title:e_xj_run_jade
+  has_title = title:e_xj_run_keep
+  has_title = title:e_xj_run_lower
+  has_title = title:e_xj_run_merge
+  has_title = title:e_xj_run_metal
+  has_title = title:e_xj_run_moon
+  has_title = title:e_xj_run_mountain
+  has_title = title:e_xj_run_mystic
+  has_title = title:e_xj_run_omen
+  has_title = title:e_xj_run_paradox
+  has_title = title:e_xj_run_purple
+  has_title = title:e_xj_run_rainbow
+  has_title = title:e_xj_run_real
+  has_title = title:e_xj_run_reform
+  has_title = title:e_xj_run_return
+  has_title = title:e_xj_run_shadow
+  has_title = title:e_xj_run_sky
+  has_title = title:e_xj_run_soil
+  has_title = title:e_xj_run_solar
+  has_title = title:e_xj_run_sprout
+  has_title = title:e_xj_run_sun
+  has_title = title:e_xj_run_thunder
+  has_title = title:e_xj_run_truefire
+  has_title = title:e_xj_run_twin
+  has_title = title:e_xj_run_upper
+  has_title = title:e_xj_run_verdant
+  has_title = title:e_xj_run_vitalfire
+  has_title = title:e_xj_run_warden
+  has_title = title:e_xj_run_water
+  has_title = title:e_xj_run_waterkan
+  has_title = title:e_xj_run_weak
+  has_title = title:e_xj_run_witch
+  has_title = title:e_xj_run_wood
+  has_title = title:e_xj_run_wrath
+  has_title = title:e_xj_run_wutu
+  has_title = title:e_xj_yu_branch
+  has_title = title:e_xj_yu_merge
+  has_title = title:e_xj_guo_vault
+  has_title = title:e_xj_yu_vault
+  has_title = title:e_xj_run_vault
+  has_title = title:e_xj_guo_collect
+  has_title = title:e_xj_yu_collect
+  has_title = title:e_xj_run_collect
+  has_title = title:e_xj_guo_hidden
+  has_title = title:e_xj_yu_twin
+  has_title = title:e_xj_yu_return
+ }
+}
+xjc_tai_seat = {
+ has_trait = xj_r23
+ OR = {
+  has_title = title:h_xj_tai_branch
+  has_title = title:h_xj_tai_change
+  has_title = title:h_xj_tai_cinnabar
+  has_title = title:h_xj_tai_clear
+  has_title = title:h_xj_tai_cold
+  has_title = title:h_xj_tai_dark
+  has_title = title:h_xj_tai_dawn
+  has_title = title:h_xj_tai_deep
+  has_title = title:h_xj_tai_earth
+  has_title = title:h_xj_tai_embers
+  has_title = title:h_xj_tai_exile
+  has_title = title:h_xj_tai_fire
+  has_title = title:h_xj_tai_flame
+  has_title = title:h_xj_tai_flash
+  has_title = title:h_xj_tai_flower
+  has_title = title:h_xj_tai_freegold
+  has_title = title:h_xj_tai_frost
+  has_title = title:h_xj_tai_gold
+  has_title = title:h_xj_tai_jade
+  has_title = title:h_xj_tai_keep
+  has_title = title:h_xj_tai_lower
+  has_title = title:h_xj_tai_merge
+  has_title = title:h_xj_tai_metal
+  has_title = title:h_xj_tai_moon
+  has_title = title:h_xj_tai_mountain
+  has_title = title:h_xj_tai_mystic
+  has_title = title:h_xj_tai_omen
+  has_title = title:h_xj_tai_paradox
+  has_title = title:h_xj_tai_purple
+  has_title = title:h_xj_tai_rainbow
+  has_title = title:h_xj_tai_real
+  has_title = title:h_xj_tai_reform
+  has_title = title:h_xj_tai_return
+  has_title = title:h_xj_tai_shadow
+  has_title = title:h_xj_tai_sky
+  has_title = title:h_xj_tai_soil
+  has_title = title:h_xj_tai_solar
+  has_title = title:h_xj_tai_sprout
+  has_title = title:h_xj_tai_sun
+  has_title = title:h_xj_tai_thunder
+  has_title = title:h_xj_tai_truefire
+  has_title = title:h_xj_tai_twin
+  has_title = title:h_xj_tai_upper
+  has_title = title:h_xj_tai_verdant
+  has_title = title:h_xj_tai_vitalfire
+  has_title = title:h_xj_tai_warden
+  has_title = title:h_xj_tai_water
+  has_title = title:h_xj_tai_waterkan
+  has_title = title:h_xj_tai_weak
+  has_title = title:h_xj_tai_witch
+  has_title = title:h_xj_tai_wood
+  has_title = title:h_xj_tai_wrath
+  has_title = title:h_xj_tai_wutu
+ }
+}
+xjc_real_domain = {
+ xjp_landed = yes is_independent_ruler = yes
+ any_held_title = { tier = tier_county is_landless_type_title = no is_noble_family_title = no }
+}
+xjc_can_name_empire = {
+ xjc_real_domain = yes
+ xjc_gold_seat = yes
+ NOT = { any_held_title = { tier >= tier_empire xj_sacred_title = no } }
+}
+xjc_can_name_hegemony = {
+ xjc_real_domain = yes
+ xjc_tai_seat = yes
+ NOT = { any_held_title = { tier = tier_hegemony xj_sacred_title = no } }
+}
+xjc_rank_match = {
+ OR = {
+  AND = { $TARGET$ = { tier = tier_empire } xjc_can_name_empire = yes }
+  AND = { $TARGET$ = { tier = tier_hegemony } xjc_can_name_hegemony = yes }
+ }
+}
+
+# 【推演补写】旧宗的州郡仍完整独立、旧人或执同一道者承事，方可遥授。
+xjq_own_domain = {
+ xjq_in_heaven = yes xj_open_sky = yes
+ var:xjq_home.holder ?= { xjc_real_domain = yes xj_upper_body = no is_at_war = no }
+ OR = {
+  var:xjq_successor ?= var:xjq_home.holder
+  var:xjq_home.holder.faith ?= faith
+  AND = { exists = house var:xjq_home.holder.house ?= house }
+ }
+}
+xjq_proclaim_empire = {
+ xjc_gold_seat = yes xjq_own_domain = yes
+ NOT = { has_character_flag = xjq_issued_empire }
+ var:xjq_home.holder ?= { NOT = { any_held_title = { tier >= tier_empire xj_sacred_title = no } } }
+}
+xjq_proclaim_hegemony = {
+ xjc_tai_seat = yes xjq_own_domain = yes
+ NOT = { has_character_flag = xjq_issued_hegemony }
+ var:xjq_home.holder ?= { NOT = { any_held_title = { tier = tier_hegemony xj_sacred_title = no } } }
+}
