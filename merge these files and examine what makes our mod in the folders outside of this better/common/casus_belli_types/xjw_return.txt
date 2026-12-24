@@ -1,0 +1,51 @@
+﻿xjw_independence_cb = {
+ icon = independence_faction_war
+ group = independence
+ ai = no
+ target_top_liege_if_outside_realm = no
+ allow_hostages = no
+ allowed_for_character = { scope:attacker = { has_character_flag = xjw_banner xjw_rise_open = yes } }
+ allowed_against_character = { xjw_valid_start = yes }
+ valid_to_start = { xjw_valid_start = yes }
+ ai_score_mult = { value = 0 }
+ should_invalidate = {
+  OR = {
+   scope:attacker ?= { NOT = { xjw_rebel_valid = yes } }
+   scope:defender ?= { OR = { xj_upper_body = yes NOT = { has_title = title:k_xj_changhuai } } }
+  }
+ }
+ on_declaration = {
+  scope:attacker = {
+   add_character_flag = xjw_war
+   change_influence = -150
+  }
+ }
+ on_victory_desc = xjw_won_desc
+ on_victory = {
+  if = { limit = { scope:attacker = { xjw_rebel_valid = yes } scope:defender = { has_title = title:k_xj_changhuai xj_upper_body = no } }
+   create_title_and_vassal_change = { type = independency save_scope_as = xjw_break add_claim_on_loss = no }
+   scope:attacker = { becomes_independent = { change = scope:xjw_break } }
+   resolve_title_and_vassal_change = scope:xjw_break
+   scope:attacker = { xjw_restore = yes }
+  }
+  scope:attacker ?= { remove_character_flag = xjw_war }
+ }
+ on_white_peace_desc = xjw_peace_desc
+ on_white_peace = { scope:attacker ?= { xjw_lose = yes } }
+ on_defeat_desc = xjw_lost_desc
+ on_defeat = { scope:attacker ?= { xjw_lose = yes add_prestige = -250 } }
+ on_invalidated_desc = xjw_void_desc
+ on_invalidated = { scope:attacker ?= { remove_character_flag = xjw_war remove_character_flag = xjw_banner } }
+ transfer_behavior = invalidate
+ on_primary_attacker_death = invalidate
+ on_primary_defender_death = invalidate
+ war_name = "xjw_war_name"
+ war_name_base = "xjw_war_name"
+ cb_name = "xjw_independence_cb"
+ interface_priority = 92
+ attacker_wargoal_percentage = 0.8
+ max_attacker_score_from_occupation = 150
+ max_attacker_score_from_battles = 100
+ max_defender_score_from_battles = 50
+ max_defender_score_from_occupation = 150
+}

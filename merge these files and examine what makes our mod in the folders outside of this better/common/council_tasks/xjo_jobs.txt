@@ -1,0 +1,315 @@
+﻿task_xjo_clans = {
+ position = councillor_spymaster
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_assembly_preparation.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_clans_government } }
+ effect_desc = { desc = task_xjo_clans_effect }
+ council_owner_modifier = {
+  name = task_xjo_clans_modifier
+  enemy_scheme_secrecy_add = -3
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { intrigue >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = chronicler_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_clans_cost
+  dynasty_opinion = -3
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { intrigue >= 10 } scope:councillor_liege = { is_in_debt = no any_relation = { type = rival } } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = chronicler_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_three = {
+ position = councillor_steward
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_market_oversight.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_three_government } }
+ effect_desc = { desc = task_xjo_three_effect }
+ council_owner_modifier = {
+  name = task_xjo_three_modifier
+  monthly_income_mult = 0.02
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { stewardship >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = seneschal_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_three_cost
+  direct_vassal_opinion = -4
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { stewardship >= 10 } scope:councillor_liege = { is_in_debt = no gold < 75 } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = seneschal_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_gate = {
+ position = councillor_marshal
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_great_project.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_gate_government } }
+ effect_desc = { desc = task_xjo_gate_effect }
+ council_owner_modifier = {
+  name = task_xjo_gate_modifier
+  garrison_size = 0.04
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { martial >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = xjo_guest_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_gate_cost
+  levy_reinforcement_rate = -0.06
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { martial >= 10 } scope:councillor_liege = { is_in_debt = no is_at_war = yes } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = xjo_guest_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_abbey = {
+ position = councillor_court_chaplain
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_spiritual_guidence.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_abbey_government } }
+ effect_desc = { desc = task_xjo_abbey_effect }
+ council_owner_modifier = {
+  name = task_xjo_abbey_modifier
+  same_faith_opinion = 2 monthly_piety = 0.08
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { learning >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = xjo_robes_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_abbey_cost
+  different_faith_opinion = -3
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { learning >= 10 } scope:councillor_liege = { is_in_debt = no is_at_war = no } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = xjo_robes_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_court = {
+ position = councillor_marshal
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_lead_troops.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_court_government } }
+ effect_desc = { desc = task_xjo_court_effect }
+ council_owner_modifier = {
+  name = task_xjo_court_modifier
+  levy_reinforcement_rate = 0.05
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { martial >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = seneschal_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_court_cost
+  popular_opinion_add = -4
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { martial >= 10 } scope:councillor_liege = { is_in_debt = no is_at_war = yes } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = seneschal_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_valley = {
+ position = councillor_chancellor
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_lead_troops.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_valley_government } }
+ effect_desc = { desc = task_xjo_valley_effect }
+ council_owner_modifier = {
+  name = task_xjo_valley_modifier
+  direct_vassal_opinion = 2 supply_capacity_mult = 0.03
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { diplomacy >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = master_of_hunt_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_valley_cost
+  monthly_income_mult = -0.04
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { diplomacy >= 10 } scope:councillor_liege = { is_in_debt = no is_at_war = no gold >= 50 } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = master_of_hunt_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_sea = {
+ position = councillor_marshal
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_trade_logistics.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_sea_government } }
+ effect_desc = { desc = task_xjo_sea_effect }
+ council_owner_modifier = {
+  name = task_xjo_sea_modifier
+  embarkation_cost_mult = -0.04 character_travel_safety = 2
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { martial >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = travel_leader_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_sea_cost
+  monthly_income_mult = -0.03
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { martial >= 10 } scope:councillor_liege = { is_in_debt = no gold >= 40 } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = travel_leader_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_n_celestial = {
+ position = councillor_spymaster
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_justify_rule.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { xj_n_sovereign = yes } }
+ effect_desc = { desc = task_xjo_n_celestial_effect }
+ council_owner_modifier = {
+  name = task_xjo_n_celestial_modifier
+  monthly_influence = 0.06 enemy_scheme_secrecy_add = -2
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { intrigue >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = xj_n_xianyi_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_n_celestial_cost
+  direct_vassal_opinion = -3
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { intrigue >= 10 } scope:councillor_liege = { is_in_debt = no xj_n_sovereign = yes } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = xj_n_xianyi_court_position } } add = 24 }
+  }
+ }
+}
+
+task_xjo_cave = {
+ position = councillor_chancellor
+ task_type = task_type_general
+ task_progress = task_progress_infinite
+ asset = {
+  icon = "gfx/interface/icons/council_task_types/task_manage_talent.dds"
+  background = "gfx/interface/buttons/button_round_bg.dds"
+  frame = "gfx/interface/buttons/button_round_frame.dds"
+  glow = "gfx/particles/halo.dds"
+ }
+ is_shown = { exists = scope:councillor_liege scope:councillor_liege ?= { has_government = xj_cave_government } }
+ effect_desc = { desc = task_xjo_cave_effect }
+ council_owner_modifier = {
+  name = task_xjo_cave_modifier
+  monthly_prestige = 0.12 courtier_opinion = 1
+  scale = {
+   value = 1
+   if = { limit = { scope:councillor = { diplomacy >= 12 } } add = 1 }
+   if = { limit = { scope:councillor_liege = { employs_court_position = travel_leader_court_position } } add = 1 }
+  }
+ }
+ council_owner_modifier = {
+  name = task_xjo_cave_cost
+  monthly_piety = -0.05
+ }
+ ai_will_do = {
+  value = 0
+  if = {
+   limit = { scope:councillor = { diplomacy >= 10 } scope:councillor_liege = { is_in_debt = no is_at_war = no } }
+   add = 16
+   if = { limit = { scope:councillor_liege = { employs_court_position = travel_leader_court_position } } add = 24 }
+  }
+ }
+}
+

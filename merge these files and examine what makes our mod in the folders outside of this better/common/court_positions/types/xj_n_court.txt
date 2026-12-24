@@ -1,0 +1,143 @@
+﻿xj_n_guoshi_court_position = {
+ sort_order = 1062
+ max_available_positions = 1
+ minimum_rank = empire
+ skill = learning
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds" }
+ opinion = { value = 10 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = learning multiply = 4 desc = court_position_skill_learning }
+  if = { limit = { has_trait = xj_path_dark } add = { value = 15 desc = xj_n_dark_school } }
+ }
+ is_shown = { xj_n_sovereign = yes }
+ valid_position = { xj_n_sovereign = yes }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = { scope:employee = {
+  is_alive = yes is_adult = yes is_imprisoned = no OR = { is_landed = no liege ?= scope:liege }
+  xj_is_monk = no xj_upper_body = no
+  xj_practices = yes xj_rank >= 3 NOT = { has_court_position = xj_n_neishi_court_position } NOT = { has_court_position = xj_n_xianyi_court_position }
+ } }
+ revoke_cost = { prestige = { value = 35 } }
+ salary = { gold = { value = 0.12 } }
+ received_salary = { gold = { value = 0.12 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { direct_vassal_opinion = 0 }
+  poor = { direct_vassal_opinion = 1 }
+  average = { direct_vassal_opinion = 2 }
+  good = { direct_vassal_opinion = 3 }
+  excellent = { direct_vassal_opinion = 4 }
+ }
+ ai_position_score = { value = 230 add = court_position_debt_considerations_value }
+ ai_candidate_score = {
+  value = 50 add = scope:base_value add = court_position_candidate_score_base_value add = court_position_candidate_aptitude_value
+  if = { limit = { scope:employee ?= { has_trait = xj_path_dark } } add = 150 }
+ }
+}
+
+xj_n_neishi_court_position = {
+ sort_order = 1061
+ max_available_positions = 1
+ minimum_rank = empire
+ skill = intrigue
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds" }
+ opinion = { value = 10 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = intrigue multiply = 4 desc = court_position_skill_intrigue }
+  if = { limit = { has_trait = xj_path_dark } add = { value = 15 desc = xj_n_dark_school } }
+ }
+ is_shown = { xj_n_sovereign = yes }
+ valid_position = { xj_n_sovereign = yes }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = { scope:employee = {
+  is_alive = yes is_adult = yes is_imprisoned = no is_landed = no
+  xj_is_monk = no xj_upper_body = no
+  is_married = no OR = { intrigue >= 10 has_trait = xj_path_dark } NOT = { has_court_position = xj_n_guoshi_court_position } NOT = { has_court_position = xj_n_xianyi_court_position }
+ } }
+ revoke_cost = { prestige = { value = 35 } }
+ salary = { gold = { value = 0.08 } }
+ received_salary = { gold = { value = 0.08 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { monthly_influence = 0 }
+  poor = { monthly_influence = 0.03 }
+  average = { monthly_influence = 0.05 }
+  good = { monthly_influence = 0.08 }
+  excellent = { monthly_influence = 0.1 }
+ }
+ on_court_position_received = {
+  scope:employee = {
+   if = { limit = { has_variable = xj_n_pre_hire } remove_variable = xj_n_pre_hire remove_variable = can_not_marry }
+   if = { limit = { NOT = { has_variable = can_not_marry } }
+    set_variable = { name = can_not_marry value = yes }
+    set_variable = { name = xj_n_palace_bond value = yes }
+   }
+  }
+ }
+ on_court_position_revoked = {
+  scope:employee ?= {
+   if = { limit = { is_alive = yes has_variable = xj_n_palace_bond }
+    remove_variable = xj_n_palace_bond remove_variable = can_not_marry
+   }
+  }
+ }
+ on_court_position_invalidated = {
+  scope:employee ?= {
+   if = { limit = { is_alive = yes has_variable = xj_n_palace_bond }
+    remove_variable = xj_n_palace_bond remove_variable = can_not_marry
+   }
+  }
+ }
+ on_court_position_vacated = {
+  scope:employee ?= {
+   if = { limit = { is_alive = yes has_variable = xj_n_palace_bond }
+    remove_variable = xj_n_palace_bond remove_variable = can_not_marry
+   }
+  }
+ }
+ ai_position_score = { value = 230 add = court_position_debt_considerations_value }
+ ai_candidate_score = {
+  value = 50 add = scope:base_value add = court_position_candidate_score_base_value add = court_position_candidate_aptitude_value
+  if = { limit = { scope:employee ?= { has_trait = xj_path_dark } } add = 150 }
+ }
+}
+
+xj_n_xianyi_court_position = {
+ sort_order = 1060
+ max_available_positions = 1
+ minimum_rank = empire
+ skill = stewardship
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds" }
+ opinion = { value = 10 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = stewardship multiply = 4 desc = court_position_skill_stewardship }
+  if = { limit = { has_trait = xj_path_dark } add = { value = 15 desc = xj_n_dark_school } }
+ }
+ is_shown = { xj_n_sovereign = yes title:e_xj_zhao = { has_variable = xj_n_restored } }
+ valid_position = { xj_n_sovereign = yes title:e_xj_zhao = { has_variable = xj_n_restored } }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = { scope:employee = {
+  is_alive = yes is_adult = yes is_imprisoned = no OR = { is_landed = no liege ?= scope:liege }
+  xj_is_monk = no xj_upper_body = no
+  xj_practices = yes xj_rank >= 2 stewardship >= 8 NOT = { has_court_position = xj_n_guoshi_court_position } NOT = { has_court_position = xj_n_neishi_court_position }
+ } }
+ revoke_cost = { prestige = { value = 35 } }
+ salary = { gold = { value = 0.15 } }
+ received_salary = { gold = { value = 0.15 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { governor_efficiency_add = 0 }
+  poor = { governor_efficiency_add = 0.01 }
+  average = { governor_efficiency_add = 0.02 }
+  good = { governor_efficiency_add = 0.03 }
+  excellent = { governor_efficiency_add = 0.04 }
+ }
+ ai_position_score = { value = 230 add = court_position_debt_considerations_value }
+ ai_candidate_score = {
+  value = 50 add = scope:base_value add = court_position_candidate_score_base_value add = court_position_candidate_aptitude_value
+  if = { limit = { scope:employee ?= { has_trait = xj_path_dark } } add = 150 }
+ }
+}

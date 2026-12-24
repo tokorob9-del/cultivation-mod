@@ -1,0 +1,324 @@
+﻿xjo_mu_court_position = {
+ sort_order = 1049
+ max_available_positions = 1
+ minimum_rank = duchy
+ skill = stewardship
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds" }
+ opinion = { value = 5 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = stewardship multiply = 4 max = 95 desc = court_position_skill_stewardship }
+ }
+ is_shown = { xjo_opens_peak = yes }
+ valid_position = {
+  xjo_opens_peak = yes
+  custom_tooltip = { text = xjo_need_peak xjo_funds_peak = yes }
+ }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = {
+  scope:employee = {
+   is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no
+   OR = { is_courtier_of = scope:liege is_vassal_of = scope:liege }
+   custom_tooltip = { text = xjo_select_mu xjo_may_mu = yes }
+   NOT = { has_court_position = xjo_qian_court_position } NOT = { has_court_position = xjo_zheng_court_position } NOT = { has_court_position = xjo_guest_court_position }
+  }
+ }
+ revoke_cost = { prestige = { value = 15 } }
+ salary = { gold = { value = 0.06 } }
+ received_salary = { gold = { value = 0.06 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { build_gold_cost = -0 }
+  poor = { build_gold_cost = -0.008 }
+  average = { build_gold_cost = -0.016 }
+  good = { build_gold_cost = -0.024 }
+  excellent = { build_gold_cost = -0.032 }
+ }
+ ai_position_score = {
+  value = 0
+  if = {
+   limit = { scope:liege = { is_in_debt = no gold >= 45 monthly_character_balance >= 0.4 } }
+   add = 115
+   if = { limit = { scope:liege = { gold >= 90 monthly_character_balance >= 1 } } add = 65 }
+   
+   add = court_position_debt_considerations_value
+  }
+ }
+ ai_candidate_score = {
+  value = 25
+  add = scope:base_value
+  add = court_position_candidate_score_base_value
+  add = court_position_candidate_aptitude_value
+ }
+}
+
+xjo_qian_court_position = {
+ sort_order = 1048
+ max_available_positions = 1
+ minimum_rank = duchy
+ skill = martial
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds" }
+ opinion = { value = 5 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = martial multiply = 4 max = 95 desc = court_position_skill_martial }
+ }
+ is_shown = { xjo_opens_peak = yes }
+ valid_position = {
+  xjo_opens_peak = yes
+  custom_tooltip = { text = xjo_need_peak xjo_funds_peak = yes }
+ }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = {
+  scope:employee = {
+   is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no
+   OR = { is_courtier_of = scope:liege is_vassal_of = scope:liege }
+   custom_tooltip = { text = xjo_select_qian xjo_may_qian = yes }
+   NOT = { has_court_position = xjo_mu_court_position } NOT = { has_court_position = xjo_zheng_court_position } NOT = { has_court_position = xjo_guest_court_position }
+  }
+ }
+ revoke_cost = { prestige = { value = 15 } }
+ salary = { gold = { value = 0.10 } }
+ received_salary = { gold = { value = 0.10 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { defender_advantage = 0 }
+  poor = { defender_advantage = 1 }
+  average = { defender_advantage = 2 }
+  good = { defender_advantage = 3 }
+  excellent = { defender_advantage = 4 }
+ }
+ ai_position_score = {
+  value = 0
+  if = {
+   limit = { scope:liege = { is_in_debt = no gold >= 45 monthly_character_balance >= 0.4 } }
+   add = 115
+   if = { limit = { scope:liege = { gold >= 90 monthly_character_balance >= 1 } } add = 65 }
+   if = { limit = { scope:liege = { is_at_war = yes } } add = 40 }
+   add = court_position_debt_considerations_value
+  }
+ }
+ ai_candidate_score = {
+  value = 25
+  add = scope:base_value
+  add = court_position_candidate_score_base_value
+  add = court_position_candidate_aptitude_value
+ }
+}
+
+xjo_zheng_court_position = {
+ sort_order = 1047
+ max_available_positions = 1
+ minimum_rank = duchy
+ skill = learning
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds" }
+ opinion = { value = 5 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = learning multiply = 4 max = 95 desc = court_position_skill_learning }
+ }
+ is_shown = { xjo_opens_peak = yes }
+ valid_position = {
+  xjo_opens_peak = yes
+  custom_tooltip = { text = xjo_need_peak xjo_funds_peak = yes }
+ }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = {
+  scope:employee = {
+   is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no
+   OR = { is_courtier_of = scope:liege is_vassal_of = scope:liege }
+   custom_tooltip = { text = xjo_select_zheng xjo_may_zheng = yes }
+   NOT = { has_court_position = xjo_mu_court_position } NOT = { has_court_position = xjo_qian_court_position } NOT = { has_court_position = xjo_guest_court_position }
+  }
+ }
+ revoke_cost = { prestige = { value = 15 } }
+ salary = { gold = { value = 0.06 } }
+ received_salary = { gold = { value = 0.06 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { garrison_size = 0 }
+  poor = { garrison_size = 0.015 }
+  average = { garrison_size = 0.03 }
+  good = { garrison_size = 0.045 }
+  excellent = { garrison_size = 0.06 }
+ }
+ ai_position_score = {
+  value = 0
+  if = {
+   limit = { scope:liege = { is_in_debt = no gold >= 45 monthly_character_balance >= 0.4 } }
+   add = 175
+   if = { limit = { scope:liege = { gold >= 90 monthly_character_balance >= 1 } } add = 65 }
+   if = { limit = { scope:liege = { is_at_war = yes } } add = 40 }
+   add = court_position_debt_considerations_value
+  }
+ }
+ ai_candidate_score = {
+  value = 25
+  add = scope:base_value
+  add = court_position_candidate_score_base_value
+  add = court_position_candidate_aptitude_value
+ }
+}
+
+xjo_guest_court_position = {
+ sort_order = 1046
+ max_available_positions = 1
+ minimum_rank = duchy
+ skill = martial
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds" }
+ opinion = { value = 5 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = martial multiply = 4 max = 95 desc = court_position_skill_martial }
+ }
+ is_shown = { xjo_opens_guest = yes }
+ valid_position = {
+  xjo_opens_guest = yes
+  custom_tooltip = { text = xjo_need_guest xjo_funds_guest = yes }
+ }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = {
+  scope:employee = {
+   is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no
+   OR = { is_courtier_of = scope:liege is_vassal_of = scope:liege }
+   custom_tooltip = { text = xjo_select_guest xjo_may_guest = yes }
+   NOT = { has_court_position = xjo_mu_court_position } NOT = { has_court_position = xjo_qian_court_position } NOT = { has_court_position = xjo_zheng_court_position }
+  }
+ }
+ revoke_cost = { prestige = { value = 15 } }
+ salary = { gold = { value = 0.12 } }
+ received_salary = { gold = { value = 0.12 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { levy_reinforcement_rate = 0 }
+  poor = { levy_reinforcement_rate = 0.015 }
+  average = { levy_reinforcement_rate = 0.03 }
+  good = { levy_reinforcement_rate = 0.045 }
+  excellent = { levy_reinforcement_rate = 0.06 }
+ }
+ ai_position_score = {
+  value = 0
+  if = {
+   limit = { scope:liege = { is_in_debt = no gold >= 45 monthly_character_balance >= 0.4 } }
+   add = 175
+   if = { limit = { scope:liege = { gold >= 90 monthly_character_balance >= 1 } } add = 65 }
+   if = { limit = { scope:liege = { is_at_war = yes } } add = 40 }
+   add = court_position_debt_considerations_value
+  }
+ }
+ ai_candidate_score = {
+  value = 25
+  add = scope:base_value
+  add = court_position_candidate_score_base_value
+  add = court_position_candidate_aptitude_value
+ }
+}
+
+xjo_robes_court_position = {
+ sort_order = 1045
+ max_available_positions = 1
+ minimum_rank = duchy
+ skill = learning
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_temple_asia.dds" }
+ opinion = { value = 5 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = learning multiply = 4 max = 95 desc = court_position_skill_learning }
+ }
+ is_shown = { xjo_opens_robes = yes }
+ valid_position = {
+  xjo_opens_robes = yes
+  custom_tooltip = { text = xjo_need_robes xjo_funds_robes = yes }
+ }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = {
+  scope:employee = {
+   is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no
+   OR = { is_courtier_of = scope:liege is_vassal_of = scope:liege }
+   custom_tooltip = { text = xjo_select_robes xjo_may_robes = yes }
+   
+  }
+ }
+ revoke_cost = { prestige = { value = 15 } }
+ salary = { gold = { value = 0.08 } }
+ received_salary = { gold = { value = 0.08 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { same_faith_opinion = 0 }
+  poor = { same_faith_opinion = 1 }
+  average = { same_faith_opinion = 2 }
+  good = { same_faith_opinion = 3 }
+  excellent = { same_faith_opinion = 4 }
+ }
+ ai_position_score = {
+  value = 0
+  if = {
+   limit = { scope:liege = { is_in_debt = no gold >= 45 monthly_character_balance >= 0.4 } }
+   add = 115
+   if = { limit = { scope:liege = { gold >= 90 monthly_character_balance >= 1 } } add = 65 }
+   
+   add = court_position_debt_considerations_value
+  }
+ }
+ ai_candidate_score = {
+  value = 25
+  add = scope:base_value
+  add = court_position_candidate_score_base_value
+  add = court_position_candidate_aptitude_value
+ }
+}
+
+xjo_boat_court_position = {
+ sort_order = 1044
+ max_available_positions = 1
+ minimum_rank = duchy
+ skill = stewardship
+ court_position_asset = { animation = holding_hu background = "gfx/interface/illustrations/event_scenes/tgp_docks_asia.dds" }
+ opinion = { value = 5 }
+ aptitude_level_breakpoints = { 20 40 60 80 }
+ aptitude = {
+  value = 5
+  add = { value = stewardship multiply = 4 max = 95 desc = court_position_skill_stewardship }
+ }
+ is_shown = { xjo_opens_boat = yes }
+ valid_position = {
+  xjo_opens_boat = yes
+  custom_tooltip = { text = xjo_need_boat xjo_funds_boat = yes }
+ }
+ is_shown_character = { scope:employee = { court_position_employee_shown_trigger = yes } }
+ valid_character = {
+  scope:employee = {
+   is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no
+   OR = { is_courtier_of = scope:liege is_vassal_of = scope:liege }
+   custom_tooltip = { text = xjo_select_boat xjo_may_boat = yes }
+   
+  }
+ }
+ revoke_cost = { prestige = { value = 15 } }
+ salary = { gold = { value = 0.10 } }
+ received_salary = { gold = { value = 0.10 } round = no }
+ scaling_employer_modifiers = {
+  terrible = { character_travel_speed = 0 }
+  poor = { character_travel_speed = 2 }
+  average = { character_travel_speed = 4 }
+  good = { character_travel_speed = 6 }
+  excellent = { character_travel_speed = 8 }
+ }
+ ai_position_score = {
+  value = 0
+  if = {
+   limit = { scope:liege = { is_in_debt = no gold >= 45 monthly_character_balance >= 0.4 } }
+   add = 115
+   if = { limit = { scope:liege = { gold >= 90 monthly_character_balance >= 1 } } add = 65 }
+   
+   add = court_position_debt_considerations_value
+  }
+ }
+ ai_candidate_score = {
+  value = 25
+  add = scope:base_value
+  add = court_position_candidate_score_base_value
+  add = court_position_candidate_aptitude_value
+ }
+}
+

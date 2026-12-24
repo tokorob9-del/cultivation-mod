@@ -1,0 +1,63 @@
+﻿xjp_order_cb = {
+ icon = county_conquest_cb
+ group = conquest
+ combine_into_one = yes
+ should_show_war_goal_subview = yes
+ mutually_exclusive_titles = { always = yes }
+ allowed_for_character = { has_variable = xjp_county xjp_unspent = yes }
+ allowed_against_character = { scope:attacker.var:xjp_rival ?= this xjp_mortal = yes }
+ target_titles = all
+ target_title_tier = county
+ valid_to_start = {
+  scope:attacker = { xjp_unspent = yes var:xjp_county ?= scope:target var:xjp_rival ?= scope:defender }
+  scope:target = { tier = tier_county holder ?= scope:defender xj_sacred_title = no }
+ }
+ ai_can_target_all_titles = { always = yes }
+ ai_score_mult = { value = 100 }
+ attacker_score_from_occupation_scale = 150
+ attacker_score_from_battles_scale = 150
+ defender_score_from_battles_scale = 150
+ should_invalidate = {
+  OR = {
+   war_should_invalidate_defender_lost_target_lands_trigger = yes
+   NOT = { scope:attacker = { xjp_binding = yes var:xjp_rival ?= scope:defender } }
+  }
+ }
+ on_declaration = {
+  scope:attacker = { xjp_spend = yes }
+  on_declared_war = yes
+ }
+ on_invalidated_desc = xjp_order_void
+ on_invalidated = { scope:attacker = { xjp_forget = yes } }
+ on_victory_desc = xjp_order_gain
+ on_victory = {
+  if = {
+   limit = { scope:attacker = { has_variable = xjp_used xjp_binding = yes var:xjp_rival ?= scope:defender } }
+   on_victory_aggressive_war_effect = yes
+   create_title_and_vassal_change = { type = conquest save_scope_as = xjp_change add_claim_on_loss = no }
+   every_in_list = {
+    list = target_titles
+    limit = { this = scope:attacker.var:xjp_county tier = tier_county holder ?= scope:defender xj_sacred_title = no }
+    change_title_holder = { holder = scope:attacker change = scope:xjp_change }
+   }
+   resolve_title_and_vassal_change = scope:xjp_change
+  }
+  scope:attacker = { xjp_forget = yes }
+ }
+ on_white_peace_desc = xjp_order_white
+ on_white_peace = { on_white_peace_effect = yes scope:attacker = { xjp_forget = yes } }
+ on_defeat_desc = xjp_order_loss
+ on_defeat = { on_defeat_aggressive_war_effect = yes scope:attacker = { add_prestige = -60 xjp_forget = yes } }
+ transfer_behavior = invalidate
+ on_primary_attacker_death = invalidate
+ on_primary_defender_death = invalidate
+ war_name = "xjp_order_name"
+ war_name_base = "xjp_order_base"
+ cb_name = "xjp_order_cb"
+ interface_priority = 95
+ use_de_jure_wargoal_only = yes
+ attacker_wargoal_percentage = 0.8
+ max_defender_score_from_occupation = 150
+ max_attacker_score_from_occupation = 150
+}
+

@@ -1,0 +1,29 @@
+﻿xj_front_commander = {
+ type = commander
+ is_valid = {
+  exists = root
+  xj_rank < 5
+  NOT = { has_character_flag = xj_seen_front }
+  exists = scope:combat_side.enemy_side.side_commander
+  OR = { xj_field_rank > 0 xj_defense_help = yes xj_covered_arms = yes }
+ }
+ chance = { base = 40000 }
+ effect = {
+  scope:combat_side.enemy_side.side_commander = { save_scope_as = xj_enemy }
+  xj_at_field = yes
+  if = {
+   limit = { OR = { has_character_modifier = xj_cover_line has_character_modifier = xj_canopy } }
+   scope:combat_side = { every_side_knight = {
+    limit = { xj_rank < 5 NOT = { has_character_modifier = xj_bathed } }
+    add_character_modifier = { modifier = xj_bathed days = 90 } 
+   } }
+  }
+  if = {
+   limit = { OR = { has_character_modifier = xj_spur_line has_character_modifier = xj_spear_line } }
+   scope:combat_side.enemy_side = { every_side_knight = {
+    limit = { xj_field_rank < root.xj_field_rank xj_defense_help = no NOT = { has_character_modifier = xj_drowned } }
+    add_character_modifier = { modifier = xj_drowned days = 90 } 
+   } }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+﻿tradition_xjc_south = {
+ category = regional
+ layers = { 0 = learning 1 = asian 4 = svamp.dds }
+ is_shown = { this = culture:xjc_south }
+ can_pick = { this = culture:xjc_south }
+ parameters = { xjc_south_custom = yes }
+ ai_will_do = { value = 0 }
+}
+tradition_xjc_shu = {
+ category = regional
+ layers = { 0 = learning 1 = asian 4 = wall.dds }
+ is_shown = { this = culture:xjc_shu }
+ can_pick = { this = culture:xjc_shu }
+ parameters = { xjc_shu_custom = yes }
+ ai_will_do = { value = 0 }
+}
+tradition_xjc_north = {
+ category = regional
+ layers = { 0 = learning 1 = asian 4 = officials.dds }
+ is_shown = { this = culture:xjc_north }
+ can_pick = { this = culture:xjc_north }
+ parameters = { xjc_north_custom = yes }
+ ai_will_do = { value = 0 }
+}
+tradition_xjc_desert = {
+ category = regional
+ layers = { 0 = learning 1 = asian 4 = wall.dds }
+ is_shown = { this = culture:xjc_desert }
+ can_pick = { this = culture:xjc_desert }
+ parameters = { xjc_desert_custom = yes }
+ ai_will_do = { value = 0 }
+}
+tradition_xjc_ridge = {
+ category = regional
+ layers = { 0 = learning 1 = asian 4 = jungle.dds }
+ is_shown = { this = culture:xjc_ridge }
+ can_pick = { this = culture:xjc_ridge }
+ parameters = { xjc_ridge_custom = yes }
+ ai_will_do = { value = 0 }
+}
+tradition_xjc_valley = {
+ category = regional
+ layers = { 0 = learning 1 = asian 4 = mountain.dds }
+ is_shown = { this = culture:xjc_valley }
+ can_pick = { this = culture:xjc_valley }
+ parameters = { xjc_valley_custom = yes }
+ ai_will_do = { value = 0 }
+}
+tradition_xjc_sea = {
+ category = regional
+ layers = { 0 = learning 1 = asian 4 = boat.dds }
+ is_shown = { this = culture:xjc_sea }
+ can_pick = { this = culture:xjc_sea }
+ parameters = { xjc_sea_custom = yes }
+ ai_will_do = { value = 0 }
+}

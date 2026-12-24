@@ -1,0 +1,210 @@
+﻿innovation_xjc_crop = {
+ group = culture_group_civic
+ culture_era = culture_era_tribal
+ skill = stewardship
+ icon = "gfx/interface/icons/culture_innovations/innovation_civil_construction_01.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { always = yes }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = tribal_era_regular
+ unlock_building = xjc_farm_02 unlock_building = xjc_forest_02
+ 
+}
+innovation_xjc_levy = {
+ group = culture_group_military
+ culture_era = culture_era_tribal
+ skill = martial
+ icon = "gfx/interface/icons/culture_innovations/innovation_leadership_01.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { always = yes }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = tribal_era_regular
+ unlock_building = xjc_drill_01
+ character_modifier = { men_at_arms_cap = 1 }
+}
+innovation_xjc_roll = {
+ group = culture_group_civic
+ culture_era = culture_era_early_medieval
+ skill = stewardship
+ icon = "gfx/interface/icons/culture_innovations/innovation_administration_01.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = early_medieval_era_regular
+ unlock_building = castle_02 unlock_building = city_02 unlock_building = temple_02 unlock_building = temple_citadel_02
+ 
+}
+innovation_xjc_fair = {
+ group = culture_group_civic
+ culture_era = culture_era_early_medieval
+ skill = diplomacy
+ icon = "gfx/interface/icons/culture_innovations/innovation_administration_02.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = early_medieval_era_regular
+ unlock_building = xjc_fair_02
+ 
+}
+innovation_xjc_south = {
+ group = culture_group_regional
+ culture_era = culture_era_early_medieval
+ skill = stewardship
+ icon = "gfx/interface/icons/culture_innovations/innovation_civil_construction_01.dds"
+ potential = { has_cultural_parameter = xjc_south_custom }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 12 }
+ ai_weight_for_spread = { value = 1 }
+ flag = global_regional
+ flag = early_medieval_era_regional
+ unlock_building = xjc_south_01
+ 
+}
+innovation_xjc_shu = {
+ group = culture_group_regional
+ culture_era = culture_era_early_medieval
+ skill = martial
+ icon = "gfx/interface/icons/culture_innovations/innovation_civil_construction_01.dds"
+ potential = { has_cultural_parameter = xjc_shu_custom }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 12 }
+ ai_weight_for_spread = { value = 1 }
+ flag = global_regional
+ flag = early_medieval_era_regional
+ unlock_building = xjc_shu_01
+ 
+}
+innovation_xjc_north = {
+ group = culture_group_regional
+ culture_era = culture_era_early_medieval
+ skill = stewardship
+ icon = "gfx/interface/icons/culture_innovations/innovation_administration_02.dds"
+ potential = { has_cultural_parameter = xjc_north_custom }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 12 }
+ ai_weight_for_spread = { value = 1 }
+ flag = global_regional
+ flag = early_medieval_era_regional
+ unlock_building = xjc_north_01
+ 
+}
+innovation_xjc_desert = {
+ group = culture_group_regional
+ culture_era = culture_era_early_medieval
+ skill = stewardship
+ icon = "gfx/interface/icons/culture_innovations/innovation_administration_01.dds"
+ potential = { has_cultural_parameter = xjc_desert_custom }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 12 }
+ ai_weight_for_spread = { value = 1 }
+ flag = global_regional
+ flag = early_medieval_era_regional
+ unlock_building = xjc_desert_01
+ 
+}
+innovation_xjc_ridge = {
+ group = culture_group_regional
+ culture_era = culture_era_early_medieval
+ skill = martial
+ icon = "gfx/interface/icons/culture_innovations/innovation_advanced_bowmaking.dds"
+ potential = { has_cultural_parameter = xjc_ridge_custom }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 12 }
+ ai_weight_for_spread = { value = 1 }
+ flag = global_regional
+ flag = early_medieval_era_regional
+ unlock_building = xjc_ridge_01
+ 
+}
+innovation_xjc_valley = {
+ group = culture_group_regional
+ culture_era = culture_era_early_medieval
+ skill = martial
+ icon = "gfx/interface/icons/culture_innovations/innovation_leadership_01.dds"
+ potential = { has_cultural_parameter = xjc_valley_custom }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 12 }
+ ai_weight_for_spread = { value = 1 }
+ flag = global_regional
+ flag = early_medieval_era_regional
+ unlock_building = xjc_valley_01
+ 
+}
+innovation_xjc_sea = {
+ group = culture_group_regional
+ culture_era = culture_era_early_medieval
+ skill = learning
+ icon = "gfx/interface/icons/culture_innovations/innovation_bulkheads.dds"
+ potential = { has_cultural_parameter = xjc_sea_custom }
+ can_progress = { has_cultural_era_or_later = culture_era_early_medieval current_year >= 917 }
+ ai_weight_for_fascination = { value = 12 }
+ ai_weight_for_spread = { value = 1 }
+ flag = global_regional
+ flag = early_medieval_era_regional
+ unlock_building = xjc_sea_01
+ 
+}
+innovation_xjc_supply = {
+ group = culture_group_civic
+ culture_era = culture_era_high_medieval
+ skill = stewardship
+ icon = "gfx/interface/icons/culture_innovations/innovation_civil_construction_02.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { has_cultural_era_or_later = culture_era_high_medieval current_year >= 1007 }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = high_medieval_era_regular
+ unlock_building = castle_03 unlock_building = city_03 unlock_building = temple_03 unlock_building = temple_citadel_03
+ 
+}
+innovation_xjc_arm = {
+ group = culture_group_military
+ culture_era = culture_era_high_medieval
+ skill = martial
+ icon = "gfx/interface/icons/culture_innovations/innovation_advanced_bowmaking.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { has_cultural_era_or_later = culture_era_high_medieval current_year >= 1007 }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = high_medieval_era_regular
+ unlock_building = xjc_drill_02
+ character_modifier = { men_at_arms_limit = 1 }
+}
+innovation_xjc_wall = {
+ group = culture_group_military
+ culture_era = culture_era_late_medieval
+ skill = martial
+ icon = "gfx/interface/icons/culture_innovations/innovation_leadership_02.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { has_cultural_era_or_later = culture_era_late_medieval current_year >= 1117 }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = late_medieval_era_regular
+ unlock_building = castle_04 unlock_building = city_04 unlock_building = temple_04 unlock_building = temple_citadel_04
+ 
+}
+innovation_xjc_flag = {
+ group = culture_group_civic
+ culture_era = culture_era_late_medieval
+ skill = learning
+ icon = "gfx/interface/icons/culture_innovations/innovation_administration_03.dds"
+ potential = { OR = { this = culture:xjc_south this = culture:xjc_shu this = culture:xjc_north this = culture:xjc_desert this = culture:xjc_ridge this = culture:xjc_valley this = culture:xjc_sea } }
+ can_progress = { has_cultural_era_or_later = culture_era_late_medieval current_year >= 1117 }
+ ai_weight_for_fascination = { value = 10 }
+ ai_weight_for_spread = { value = 10 }
+ flag = global_regular
+ flag = late_medieval_era_regular
+ unlock_building = xjc_guard_01
+ 
+}
