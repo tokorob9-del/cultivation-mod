@@ -1,0 +1,27 @@
+﻿heavenly_tribulation_descent = {
+	type = elephant_cavalry
+
+	damage = 350
+	toughness = 100
+	pursuit = 60
+	screen = 50
+	siege_value = 10
+	siege_tier = 4
+
+	special_recruit_only = yes
+
+	buy_cost = { gold = 9999 prestige = 100 piety = 100 }
+	low_maintenance_cost = { gold = 0.5 }
+	high_maintenance_cost = { gold = 0.5 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 4
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = war_elephants
+	}
+}

@@ -1,0 +1,453 @@
+﻿# Independent vanilla-style diagnostic definitions.
+
+martial_artist_cultivator = {
+	type = skirmishers
+
+	damage = 18
+	toughness = 22
+	pursuit = 5
+	screen = 8
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+	}
+
+	buy_cost = { prestige = 20 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+martial_artist_army_1 = {
+	type = skirmishers
+
+	damage = 26
+	toughness = 30
+	pursuit = 6
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = weapon_path_sword
+			has_trait = weapon_path_saber
+			has_trait = weapon_path_spear
+			has_trait = weapon_path_fist
+			prowess >= 20
+		}
+	}
+
+	buy_cost = { piety = 80 }
+	low_maintenance_cost = { piety = 0.2 }
+	high_maintenance_cost = { piety = 0.6 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+martial_artist_army_2 = {
+	type = heavy_infantry
+
+	damage = 38
+	toughness = 45
+	pursuit = 10
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = weapon_path_sword
+			has_trait = weapon_path_saber
+			has_trait = weapon_path_spear
+			has_trait = weapon_path_fist
+			prowess >= 20
+		}
+	}
+
+	buy_cost = { piety = 150 }
+	low_maintenance_cost = { piety = 0.4 }
+	high_maintenance_cost = { piety = 1.0 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 90
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+martial_artist_army_3 = {
+	type = heavy_infantry
+
+	damage = 55
+	toughness = 65
+	pursuit = 15
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = weapon_path_sword
+			has_trait = weapon_path_saber
+			has_trait = weapon_path_spear
+			has_trait = weapon_path_fist
+			prowess >= 20
+		}
+	}
+
+	buy_cost = { piety = 250 }
+	low_maintenance_cost = { piety = 0.6 }
+	high_maintenance_cost = { piety = 1.5 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 70
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+zombie_army_1 = {
+	type = peasant_militia
+
+	damage = 12
+	toughness = 30
+	pursuit = 10
+	screen = 20
+	siege_value = 0.01
+	siege_tier = 1
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		faith = { has_doctrine_parameter = demonic_cultivation }
+	}
+
+	buy_cost = { piety = 120 }
+	low_maintenance_cost = { piety = 0 }
+	high_maintenance_cost = { piety = 0.5 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 200
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = peasant_militia
+	}
+}
+
+zombie_army_2 = {
+	type = peasant_militia
+
+	damage = 20
+	toughness = 45
+	pursuit = 12
+	screen = 22
+	siege_value = 0.05
+	siege_tier = 2
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		faith = { has_doctrine_parameter = demonic_cultivation }
+	}
+
+	buy_cost = { piety = 180 }
+	low_maintenance_cost = { piety = 0 }
+	high_maintenance_cost = { piety = 1 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 160
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = peasant_militia
+	}
+}
+
+zombie_army_3 = {
+	type = skirmishers
+
+	damage = 28
+	toughness = 60
+	pursuit = 20
+	screen = 28
+	siege_value = 0.08
+	siege_tier = 3
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		faith = { has_doctrine_parameter = demonic_cultivation }
+	}
+
+	buy_cost = { piety = 250 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 1.5 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+zombie_army_4 = {
+	type = heavy_infantry
+
+	damage = 45
+	toughness = 90
+	pursuit = 15
+	screen = 25
+	siege_value = 0.12
+	siege_tier = 4
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		faith = { has_doctrine_parameter = demonic_cultivation }
+	}
+
+	buy_cost = { piety = 350 }
+	low_maintenance_cost = { piety = 0.2 }
+	high_maintenance_cost = { piety = 2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+zombie_army_5 = {
+	type = heavy_infantry
+
+	damage = 70
+	toughness = 100
+	pursuit = 12
+	screen = 22
+	siege_value = 0.2
+	siege_tier = 4
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		faith = { has_doctrine_parameter = demonic_cultivation }
+	}
+
+	buy_cost = { gold = 50 piety = 500 }
+	low_maintenance_cost = { piety = 0.4 }
+	high_maintenance_cost = { piety = 3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 50
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+immortal_army_1 = {
+	type = heavy_infantry
+
+	damage = 80
+	toughness = 100
+	pursuit = 40
+	screen = 40
+	siege_value = 0.4
+	siege_tier = 1
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_true_immortal
+		}
+	}
+
+	buy_cost = { piety = 800 }
+	low_maintenance_cost = { prestige = 0.5 }
+	high_maintenance_cost = { prestige = 1 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 30
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+immortal_army_2 = {
+	type = heavy_infantry
+
+	damage = 100
+	toughness = 100
+	pursuit = 50
+	screen = 50
+	siege_value = 0.6
+	siege_tier = 2
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_true_immortal
+		}
+	}
+
+	buy_cost = { piety = 1200 }
+	low_maintenance_cost = { prestige = 0.8 }
+	high_maintenance_cost = { prestige = 1.5 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 20
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}

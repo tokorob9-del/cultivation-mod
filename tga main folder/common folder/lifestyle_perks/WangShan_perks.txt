@@ -1,0 +1,454 @@
+﻿# 王灵官——灵官道 技能树 Perks
+
+# ============================================================
+# 灵官入世 — 1-3-3-1-1（9个）
+# ============================================================
+
+WangShan_fenghuolun_1 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 2 0 }
+	icon = node_martial
+
+	auto_selection_weight = {
+		value = 11
+		if = { limit = { has_education_martial_trigger = yes } add = 1000 }
+		
+	}
+
+	can_be_picked = { has_trait = WangShan_lingguan }
+	character_modifier = { 
+		character_travel_speed_mult = 0.1
+		movement_speed = 0.5 
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_2 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 0 1.25 }
+	icon = node_martial
+	parent = WangShan_fenghuolun_1
+	character_modifier = { 
+		character_travel_safety = 10 
+		character_travel_speed_mult = 0.15 
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_3 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 2 1.25 }
+	icon = node_martial
+	parent = WangShan_fenghuolun_1
+	character_modifier = { 
+		enemy_terrain_advantage = -0.25     # 敌方地形优势-25%（削弱敌方地形加成）
+		hostile_county_attrition = -0.15    # 敌军领地损耗-15%
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_4 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 4 1.25 }
+	icon = node_martial
+	parent = WangShan_fenghuolun_1
+	character_modifier = {
+		levy_reinforcement_rate = 0.20 
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_5 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 0 2.5 }
+	icon = node_martial
+	parent = WangShan_fenghuolun_2
+	character_modifier = {
+		advantage = 5                       # 优势+5
+		movement_speed = 0.10               # 行军速度+10%
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_6 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 2 2.5 }
+	icon = node_martial
+	parent = WangShan_fenghuolun_3
+	character_modifier = {
+		raid_speed = 0.25                   # 劫掠速度+25%
+		max_loot_mult = 0.15                # 掠夺所得+15%
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_7 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 4 2.5 }
+	icon = node_martial
+	parent = WangShan_fenghuolun_4
+	character_modifier = {
+		light_cavalry_damage_mult = 0.15    # 轻骑兵伤害+15%
+		heavy_cavalry_damage_mult = 0.15    # 重骑兵伤害+15%
+		archer_cavalry_damage_mult = 0.15   # 弓骑兵伤害+15%
+		army_pursuit_mult = 0.20            # 追击进度+20%
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_8 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 2 3.75 }
+	icon = node_martial
+	parent = WangShan_fenghuolun_5
+	parent = WangShan_fenghuolun_6
+	parent = WangShan_fenghuolun_7
+	character_modifier = {
+		character_travel_speed_mult = 0.25  # 旅行速度+25%
+		movement_speed = 0.20               # 行军速度+20%
+		retreat_losses = -0.30              # 撤退损耗-30%（模拟逃脱能力）
+	
+ stress_gain_mult = 0.015
+}
+}
+
+WangShan_fenghuolun_finisher = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fenghuolun_tree
+	position = { 2 5 }
+	icon = trait_WangShan_fenghuolun
+	name = WangShan_fenghuolun_name
+	parent = WangShan_fenghuolun_8
+	trait = WangShan_fenghuolun
+	effect = {
+		add_trait_force_tooltip = WangShan_fenghuolun
+
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = WangShan_fenghuolun_finisher.t
+			left_icon = root
+			show_as_tooltip = {
+				custom_tooltip = WangShan_fenghuolun_finisher.desc
+			}
+		}
+	}
+}
+
+
+# ============================================================
+# 三角印 — 1-2-4-1-1（9个）
+# ============================================================
+
+WangShan_sanguangyin_1 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 2 0 }
+	icon = node_learning
+
+	auto_selection_weight = {
+		value = 11
+		if = { limit = { has_education_learning_trigger = yes } add = 1000 }
+		
+	}
+
+	can_be_picked = { has_trait = WangShan_lingguan }
+	character_modifier = {
+		intrigue = 1                                    # 谋略+1
+		scheme_discovery_chance_mult = 0.05             # 计谋发现几率+5%
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_2 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 1 1.25 }
+	icon = node_learning
+	parent = WangShan_sanguangyin_1
+	character_modifier = {
+		stress_gain_mult = -0.15                        # 压力获取-15%
+		enemy_hostile_scheme_phase_duration_add = 10    # 敌人敌对计谋阶段延长10天（计谋抵抗效果）
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_3 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 3 1.25 }
+	icon = node_learning
+	parent = WangShan_sanguangyin_1
+	character_modifier = {
+		scheme_discovery_chance_mult = 0.10             # 计谋发现几率+10%
+		intrigue = 1                                    # 谋略+1
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_4 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 0 2.5 }
+	icon = node_learning
+	parent = WangShan_sanguangyin_2
+	character_modifier = {
+		courtier_opinion = 10                           # 廷臣好感+10（更容易听到风声）
+		scheme_discovery_chance_mult = 0.10             # 计谋发现几率+10%
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_5 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 1.3 2.5 }
+	icon = node_learning
+	parent = WangShan_sanguangyin_2
+	character_modifier = {
+		enemy_hostile_scheme_phase_duration_add = 20    # 敌人敌对计谋阶段延长20天（暗杀/绑架更难成功）
+		scheme_discovery_chance_mult = 0.10             # 计谋发现几率+10%
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_6 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 2.7 2.5 }
+	icon = node_learning
+	parent = WangShan_sanguangyin_3
+	character_modifier = {
+		dread_baseline_add = 10                         # 自然恐怖值+10
+		enemy_hostile_scheme_success_chance_add = -10   # 敌方敌对计谋成功率-10%
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_7 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 4 2.5 }
+	icon = node_learning
+	parent = WangShan_sanguangyin_3
+	character_modifier = {
+		scheme_discovery_chance_mult = 0.15             # 计谋发现几率+15%
+		stress_loss_mult = 0.15                         # 压力减少+15%
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_8 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 2 3.75 }
+	icon = node_learning
+	parent = WangShan_sanguangyin_4
+	parent = WangShan_sanguangyin_5
+	parent = WangShan_sanguangyin_6
+	parent = WangShan_sanguangyin_7
+	character_modifier = {
+		scheme_discovery_chance_mult = 0.25             # 计谋发现几率+25%
+		enemy_hostile_scheme_phase_duration_add = 15    # 敌人敌对计谋阶段延长15天
+		enemy_hostile_scheme_success_chance_add = -15   # 敌方敌对计谋成功率-15%
+	
+ general_opinion = -1
+}
+}
+
+WangShan_sanguangyin_finisher = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_sanguangyin_tree
+	position = { 2 5 }
+	icon = trait_WangShan_sanguangyin
+	name = WangShan_sanguangyin_name
+	parent = WangShan_sanguangyin_8
+	trait = WangShan_sanguangyin
+	effect = {
+		add_trait_force_tooltip = WangShan_sanguangyin
+
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = WangShan_sanguangyin_finisher.t
+			left_icon = root
+			show_as_tooltip = {
+				custom_tooltip = WangShan_sanguangyin_finisher.desc
+			}
+		}
+	}
+}
+
+
+# ============================================================
+# 钢鞭 — 2-2-2-2-1（9个）
+# ============================================================
+
+WangShan_fumobian_1 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 0 0 }
+	icon = node_intrigue
+
+	auto_selection_weight = {
+		value = 11
+		if = { limit = { has_education_intrigue_trigger = yes } add = 1000 }
+		
+	}
+
+	can_be_picked = { has_trait = WangShan_lingguan }
+	character_modifier = {
+		prowess = 1                         # 勇武+1
+		dread_baseline_add = 5              # 自然恐怖值+5
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_2 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 3 0 }
+	icon = node_intrigue
+
+	auto_selection_weight = {
+		value = 11
+		if = { limit = { has_education_martial_trigger = yes } add = 800 }
+		
+	}
+
+	character_modifier = {
+		same_faith_opinion = 10             # 同信仰好感+10
+		scheme_discovery_chance_mult = 0.05 # 对邪恶阴谋感知+5%
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_3 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 0 1.25 }
+	icon = node_intrigue
+	parent = WangShan_fumobian_1
+	character_modifier = {
+		prisoner_opinion = -20              # 囚犯好感-20（极其恐惧）
+		dread_gain_mult = 0.20              # 恐怖值获取+20%
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_4 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 3 1.25 }
+	icon = node_intrigue
+	parent = WangShan_fumobian_2
+	character_modifier = {
+		dread_baseline_add = 15             # 自然恐怖值+15
+		dread_decay_mult = -0.25            # 恐怖值衰减速度-25%（恐惧持续更久）
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_5 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 0 2.5 }
+	icon = node_intrigue
+	parent = WangShan_fumobian_3
+	character_modifier = {
+		army_damage_mult = 0.10             # 全军伤害+10%
+		advantage = 5                       # 优势+5
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_6 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 3 2.5 }
+	icon = node_intrigue
+	parent = WangShan_fumobian_4
+	character_modifier = {
+		general_opinion = 10                # 大众好感+10
+		prisoner_opinion = -20              # 囚犯好感-20
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_7 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 0 3.75 }
+	icon = node_intrigue
+	parent = WangShan_fumobian_5
+	character_modifier = {
+		knight_effectiveness_mult = 0.20    # 骑士战斗力+20%
+		heavy_infantry_damage_mult = 0.15   # 重步兵伤害+15%
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_8 = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 3 3.75 }
+	icon = node_intrigue
+	parent = WangShan_fumobian_6
+	character_modifier = {
+		knight_effectiveness_mult = 0.15    # 骑士战斗力+15%
+		same_faith_opinion = 15             # 同信仰好感+15（封臣极度拥护）
+		dread_gain_mult = 0.15              # 恐怖值获取+15%
+	
+ stress_gain_mult = 0.02
+}
+}
+
+WangShan_fumobian_finisher = {
+	lifestyle = cultivation_lifestyle
+	tree = ws_fumobian_tree
+	position = { 1.5 5 }
+	icon = trait_WangShan_fumobian
+	name = WangShan_fumobian_finisher_name
+	parent = WangShan_fumobian_7
+	parent = WangShan_fumobian_8
+	trait = WangShan_fumobian
+	effect = {
+		add_trait_force_tooltip = WangShan_fumobian
+
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = WangShan_fumobian_finisher.t
+			left_icon = root
+			show_as_tooltip = {
+				custom_tooltip = WangShan_fumobian_finisher.desc
+			}
+		}
+	}
+}

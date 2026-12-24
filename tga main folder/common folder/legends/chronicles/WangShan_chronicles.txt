@@ -1,0 +1,25 @@
+﻿wangshan_feisheng = {
+	portrait_animation = wu_shu_bao_quan_li
+	
+	properties = {
+		ancestor = character
+		faith = faith
+		title = landed_title
+	}
+
+	chapters = {
+		opening = legend_chapter_opening_wangshan_feisheng
+		motivation = legend_chapter_motivation_wangshan_feisheng
+		discovery = legend_chapter_discovery_wangshan_feisheng
+		famous_deed = legend_chapter_famous_deed_wangshan_feisheng
+		conclusion = legend_chapter_conclusion_wangshan_feisheng
+	}
+
+	impact = {
+		owner_modifier = {
+			monthly_prestige_gain_mult = 0.05
+			prowess = 2
+			movement_speed = 0.05
+		}
+	}
+}

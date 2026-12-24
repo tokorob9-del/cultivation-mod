@@ -1,0 +1,967 @@
+﻿# Independent vanilla-style diagnostic definitions.
+
+yin_cultivator_1 = {
+	type = skirmishers
+
+	damage = 16
+	toughness = 26
+	pursuit = 5
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = yin_bloodline_1
+			has_trait = yin_bloodline_2
+			has_trait = yin_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { prestige = 25 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+yin_cultivator_2 = {
+	type = skirmishers
+
+	damage = 24
+	toughness = 38
+	pursuit = 6
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = yin_bloodline_2
+			has_trait = yin_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 100 }
+	low_maintenance_cost = { piety = 0.3 }
+	high_maintenance_cost = { piety = 0.8 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+yin_cultivator_3 = {
+	type = heavy_infantry
+
+	damage = 40
+	toughness = 70
+	pursuit = 10
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = yin_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 220 }
+	low_maintenance_cost = { piety = 0.5 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+yang_cultivator_1 = {
+	type = skirmishers
+
+	damage = 22
+	toughness = 20
+	pursuit = 5
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = yang_bloodline_1
+			has_trait = yang_bloodline_2
+			has_trait = yang_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { prestige = 25 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+yang_cultivator_2 = {
+	type = skirmishers
+
+	damage = 34
+	toughness = 28
+	pursuit = 6
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = yang_bloodline_2
+			has_trait = yang_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 100 }
+	low_maintenance_cost = { piety = 0.3 }
+	high_maintenance_cost = { piety = 0.8 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+yang_cultivator_3 = {
+	type = heavy_infantry
+
+	damage = 55
+	toughness = 50
+	pursuit = 10
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = yang_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 220 }
+	low_maintenance_cost = { piety = 0.5 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+dragon_cultivator_1 = {
+	type = skirmishers
+
+	damage = 18
+	toughness = 22
+	pursuit = 8
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = dragon_bloodline_1
+			has_trait = dragon_bloodline_2
+			has_trait = dragon_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { prestige = 25 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+dragon_cultivator_2 = {
+	type = skirmishers
+
+	damage = 28
+	toughness = 30
+	pursuit = 10
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = dragon_bloodline_2
+			has_trait = dragon_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 100 }
+	low_maintenance_cost = { piety = 0.3 }
+	high_maintenance_cost = { piety = 0.8 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+dragon_cultivator_3 = {
+	type = heavy_infantry
+
+	damage = 45
+	toughness = 55
+	pursuit = 15
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = dragon_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 220 }
+	low_maintenance_cost = { piety = 0.5 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+phoenix_cultivator_1 = {
+	type = skirmishers
+
+	damage = 18
+	toughness = 20
+	pursuit = 12
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = phoenix_bloodline_1
+			has_trait = phoenix_bloodline_2
+			has_trait = phoenix_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { prestige = 25 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+phoenix_cultivator_2 = {
+	type = skirmishers
+
+	damage = 28
+	toughness = 26
+	pursuit = 18
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = phoenix_bloodline_2
+			has_trait = phoenix_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 100 }
+	low_maintenance_cost = { piety = 0.3 }
+	high_maintenance_cost = { piety = 0.8 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+phoenix_cultivator_3 = {
+	type = heavy_infantry
+
+	damage = 48
+	toughness = 50
+	pursuit = 25
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = phoenix_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 220 }
+	low_maintenance_cost = { piety = 0.5 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+demon_cultivator_1 = {
+	type = skirmishers
+
+	damage = 24
+	toughness = 18
+	pursuit = 6
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = demon_bloodline_1
+			has_trait = demon_bloodline_2
+			has_trait = demon_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { prestige = 25 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+demon_cultivator_2 = {
+	type = skirmishers
+
+	damage = 36
+	toughness = 24
+	pursuit = 8
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = demon_bloodline_2
+			has_trait = demon_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 100 }
+	low_maintenance_cost = { piety = 0.3 }
+	high_maintenance_cost = { piety = 0.8 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+demon_cultivator_3 = {
+	type = heavy_infantry
+
+	damage = 60
+	toughness = 45
+	pursuit = 12
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = demon_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 220 }
+	low_maintenance_cost = { piety = 0.5 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+poison_cultivator_1 = {
+	type = skirmishers
+
+	damage = 17
+	toughness = 22
+	pursuit = 5
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = poison_bloodline_1
+			has_trait = poison_bloodline_2
+			has_trait = poison_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { prestige = 25 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+poison_cultivator_2 = {
+	type = skirmishers
+
+	damage = 26
+	toughness = 32
+	pursuit = 6
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = poison_bloodline_2
+			has_trait = poison_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 100 }
+	low_maintenance_cost = { piety = 0.3 }
+	high_maintenance_cost = { piety = 0.8 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+poison_cultivator_3 = {
+	type = heavy_infantry
+
+	damage = 45
+	toughness = 55
+	pursuit = 10
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = poison_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 220 }
+	low_maintenance_cost = { piety = 0.5 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+spirit_cultivator_1 = {
+	type = skirmishers
+
+	damage = 18
+	toughness = 22
+	pursuit = 6
+	screen = 10
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = spirit_bloodline_1
+			has_trait = spirit_bloodline_2
+			has_trait = spirit_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { prestige = 25 piety = 40 }
+	low_maintenance_cost = { piety = 0.1 }
+	high_maintenance_cost = { piety = 0.3 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 120
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+spirit_cultivator_2 = {
+	type = skirmishers
+
+	damage = 28
+	toughness = 32
+	pursuit = 8
+	screen = 12
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = spirit_bloodline_2
+			has_trait = spirit_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 100 }
+	low_maintenance_cost = { piety = 0.3 }
+	high_maintenance_cost = { piety = 0.8 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 100
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+spirit_cultivator_3 = {
+	type = heavy_infantry
+
+	damage = 50
+	toughness = 60
+	pursuit = 12
+	screen = 15
+
+	can_recruit = {
+		OR = {
+			has_trait = cultivation_qi_gathering
+			has_trait = cultivation_qi_refining
+			has_trait = cultivation_qi_building
+			has_trait = cultivation_core_formation
+			has_trait = cultivation_nascent_soul
+			has_trait = cultivation_heavenly_being
+			has_trait = cultivation_four_axis
+			has_trait = cultivation_integration
+			has_trait = cultivation_star_shattering
+			has_trait = cultivation_sacred_vessel
+			has_trait = cultivation_entering_nirvana
+			has_trait = cultivation_true_immortal
+		}
+		OR = {
+			has_trait = spirit_bloodline_3
+		}
+		dynasty = { has_dynasty_perk = cultivation_legacy_1 }
+	}
+
+	buy_cost = { piety = 220 }
+	low_maintenance_cost = { piety = 0.5 }
+	high_maintenance_cost = { piety = 1.2 }
+	provision_cost = 0
+
+	allowed_in_hired_troops = no
+	holy_order_fallback = no
+
+	stack = 80
+	ai_quality = { value = 10 }
+
+	illustration = {
+		reference = heavy_infantry
+	}
+}

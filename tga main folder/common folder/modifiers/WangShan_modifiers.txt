@@ -1,0 +1,118 @@
+﻿# 王灵官——灵官道 角色修正（Buff）
+
+# ============================================================
+# 斩业济世 — 战斗目标buff
+# 通过"选择目标>斩业济世"决议获得
+# 提高个人勇武；战斗胜利后触发虔诚+经验奖励
+# ============================================================
+wangshan_zhanye_jishi_modifier = {
+	icon = ws_zhanye_jishi_modifier
+	prowess = 2
+	knight_effectiveness_mult = 0.15    # 骑士战斗力+15%
+}
+
+# ============================================================
+# 血脉之道 — 后代目标buff
+# 通过"选择目标>血脉之道"决议获得
+# 健康优质后代提升虔诚；后代夭折降低虔诚
+# ============================================================
+wangshan_xuemai_zhidao_modifier = {
+	icon = ws_xuemai_zhidao_modifier
+	fertility = 0.20
+	health = 0.2
+	positive_inactive_inheritance_chance = 0.3
+}
+
+# ============================================================
+# 开疆拓土 — 领土目标buff
+# 通过"选择目标>开疆拓土"决议获得
+# 征服/篡夺领地提升虔诚与经验；丢失领地降低虔诚
+# ============================================================
+wangshan_kaijiang_tuotu_modifier = {
+	icon = ws_kaijiang_tuotu_modifier
+	stewardship = 2
+	army_damage_mult = 0.10             # 全军伤害+10%
+}
+
+# ============================================================
+# 和平之道 — 虔诚/和平目标buff
+# 通过"选择目标>和平之道"决议获得
+# 提高月度虔诚获取；主动宣战则大幅扣减虔诚
+# ============================================================
+wangshan_heping_zhidao_modifier = {
+	icon = ws_heping_zhidao_modifier
+	learning = 5
+	controlled_province_advantage = 3
+}
+
+# ============================================================
+# 偷生 —— 暂避雷部召唤（持续10年）
+# 选择偷生后获得，10年后自然消失
+# 配合 timed variable WangShan_tousheng_block 阻止年度扫描
+# ============================================================
+wangshan_tousheng_modifier = {
+	icon = ws_tousheng_modifier
+	stress_gain_mult = 0.3
+}
+
+# ============================================================
+# 风火余烬 —— 飞升赐福·宗族buff (风火轮-行军加速)
+# ============================================================
+wangshan_fenghuo_modifier = {
+	icon = ws_fenghuo_modifier
+	movement_speed = 0.08
+	light_cavalry_damage_mult = 0.1    # 轻骑兵伤害+10%
+}
+
+# ============================================================
+# 三光流影 —— 飞升赐福·宗族buff (三光金印-谍报强化)
+# ============================================================
+wangshan_sanguang_modifier = {
+	icon = ws_sanguang_modifier
+	enemy_hostile_scheme_success_chance_add = -10
+	scheme_discovery_chance_mult = 0.10
+}
+
+# ============================================================
+# 金鞭遗威 —— 飞升赐福·宗族buff (降魔金鞭-勇武传承)
+# ============================================================
+wangshan_jinbian_modifier = {
+	icon = ws_jinbian_modifier
+	prowess = 3
+	knight_effectiveness_mult = 0.08
+}
+
+# ============================================================
+# 天谴 —— 魔主背弃天道·宗族诅咒
+# ============================================================
+wangshan_tianqian_modifier = {
+	icon = ws_tianqian_modifier
+	stress_gain_mult = 0.05
+	monthly_piety = -1
+	same_faith_opinion = -10
+}
+
+# ============================================================
+# 魔威赫赫 —— 击退雷部天将后获得的魔道增益
+# ============================================================
+wangshan_mowei_hehe_modifier = {
+	icon = ws_moweihehe_modifier
+	monthly_prestige = 5
+	monthly_prestige_gain_mult = 0.2
+	dread_gain_mult = 0.5
+	dread_decay_mult = -0.2
+	dread_baseline_add = 20
+}
+
+# ============================================================
+# 雷部天将 —— 天兵下凡（冒险者神将的强力buff）
+# ============================================================
+wangshan_leibu_tianjiang_modifier = {
+	icon = ws_tianjiang_modifier
+	prowess = 20
+	martial = 10
+	advantage = 20
+
+	army_damage_mult = 0.2
+	movement_speed = 1
+}
