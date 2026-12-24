@@ -1,0 +1,8 @@
+﻿holy_warrior = {
+ type = heroic
+ quality = famed
+ is_shown = { has_dlc_feature = legends has_character_flag = xj_shelter }
+ is_valid = { has_character_flag = xj_shelter has_character_modifier = xj_register }
+ chronicle = holy_warrior
+ chronicle_properties = { ancestor = root religion = root.religion }
+}

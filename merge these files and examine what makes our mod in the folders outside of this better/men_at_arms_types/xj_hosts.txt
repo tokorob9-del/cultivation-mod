@@ -1,0 +1,316 @@
+﻿xj_host_reed = {
+ type = archers
+ icon = bowmen
+ can_recruit = { xj_enlist_reed = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 27
+ toughness = 13
+ pursuit = 5
+ screen = 13
+ control_value = 2
+ terrain_bonus = { wetlands = { damage = 6 toughness = 5 } mountains = { damage = -5 toughness = -3 } }
+ counters = { skirmishers = 1 }
+ stack = 80
+ buy_cost = { gold = 73 }
+ low_maintenance_cost = { gold = 0.43 }
+ high_maintenance_cost = { gold = 2.03 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_ferry = {
+ type = pikemen
+ icon = zupin_spearmen
+ can_recruit = { xj_enlist_ferry = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 21
+ toughness = 28
+ pursuit = 2
+ screen = 18
+ control_value = 2
+ terrain_bonus = { wetlands = { damage = 6 toughness = 5 } desert = { damage = -5 toughness = -3 } }
+ counters = { light_cavalry = 1 }
+ stack = 90
+ buy_cost = { gold = 95 }
+ low_maintenance_cost = { gold = 0.56 }
+ high_maintenance_cost = { gold = 2.64 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_pass = {
+ type = heavy_infantry
+ icon = burenjia_infantry
+ can_recruit = { xj_enlist_pass = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 33
+ toughness = 27
+ pursuit = 0
+ screen = 7
+ control_value = 2
+ terrain_bonus = { mountains = { damage = 6 toughness = 5 } wetlands = { damage = -5 toughness = -3 } }
+ counters = { pikemen = 1 }
+ stack = 75
+ buy_cost = { gold = 102 }
+ low_maintenance_cost = { gold = 0.60 }
+ high_maintenance_cost = { gold = 2.83 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_plume = {
+ type = archers
+ icon = shenbigong
+ can_recruit = { xj_enlist_plume = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 38
+ toughness = 10
+ pursuit = 3
+ screen = 4
+ control_value = 2
+ terrain_bonus = { desert = { damage = 6 toughness = 5 } wetlands = { damage = -5 toughness = -3 } }
+ counters = { heavy_infantry = 1 }
+ stack = 75
+ buy_cost = { gold = 100 }
+ low_maintenance_cost = { gold = 0.59 }
+ high_maintenance_cost = { gold = 2.78 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_watch = {
+ type = light_cavalry
+ icon = light_cavalry
+ can_recruit = { xj_enlist_watch = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 26
+ toughness = 14
+ pursuit = 35
+ screen = 16
+ control_value = 2
+ terrain_bonus = { plains = { damage = 6 toughness = 5 } mountains = { damage = -5 toughness = -3 } }
+ counters = { archers = 1 }
+ stack = 80
+ buy_cost = { gold = 104 }
+ low_maintenance_cost = { gold = 0.61 }
+ high_maintenance_cost = { gold = 2.89 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_bamboo = {
+ type = skirmishers
+ icon = skirmishers
+ can_recruit = { xj_enlist_bamboo = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 19
+ toughness = 14
+ pursuit = 16
+ screen = 23
+ control_value = 2
+ terrain_bonus = { forest = { damage = 6 toughness = 5 } plains = { damage = -5 toughness = -3 } }
+ counters = { heavy_infantry = 1 }
+ stack = 90
+ buy_cost = { gold = 68 }
+ low_maintenance_cost = { gold = 0.40 }
+ high_maintenance_cost = { gold = 1.89 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_peak = {
+ type = pikemen
+ icon = pikemen
+ can_recruit = { xj_enlist_peak = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 24
+ toughness = 31
+ pursuit = 0
+ screen = 9
+ control_value = 2
+ terrain_bonus = { hills = { damage = 6 toughness = 5 } wetlands = { damage = -5 toughness = -3 } }
+ counters = { heavy_cavalry = 1 }
+ stack = 75
+ buy_cost = { gold = 88 }
+ low_maintenance_cost = { gold = 0.52 }
+ high_maintenance_cost = { gold = 2.44 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_thread = {
+ type = skirmishers
+ icon = pesilat_warrior
+ can_recruit = { xj_enlist_thread = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 22
+ toughness = 17
+ pursuit = 14
+ screen = 32
+ control_value = 2
+ terrain_bonus = { forest = { damage = 6 toughness = 5 } desert = { damage = -5 toughness = -3 } }
+ counters = { pikemen = 1 }
+ stack = 75
+ buy_cost = { gold = 82 }
+ low_maintenance_cost = { gold = 0.48 }
+ high_maintenance_cost = { gold = 2.28 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_reef = {
+ type = light_cavalry
+ icon = light_cavalry
+ can_recruit = { xj_enlist_reef = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 24
+ toughness = 15
+ pursuit = 24
+ screen = 29
+ control_value = 2
+ terrain_bonus = { wetlands = { damage = 6 toughness = 5 } mountains = { damage = -5 toughness = -3 } }
+ counters = { archers = 1 }
+ stack = 75
+ buy_cost = { gold = 97 }
+ low_maintenance_cost = { gold = 0.57 }
+ high_maintenance_cost = { gold = 2.69 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_blade = {
+ type = heavy_infantry
+ icon = zhanmadao_infantry
+ can_recruit = { xj_enlist_blade = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 43
+ toughness = 21
+ pursuit = 8
+ screen = 4
+ control_value = 2
+ terrain_bonus = { hills = { damage = 6 toughness = 5 } plains = { damage = -5 toughness = -3 } }
+ counters = { pikemen = 1 }
+ stack = 65
+ buy_cost = { gold = 112 }
+ low_maintenance_cost = { gold = 0.66 }
+ high_maintenance_cost = { gold = 3.11 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_tiger = {
+ type = heavy_cavalry
+ icon = black_armor_cavalry
+ can_recruit = { xj_enlist_tiger = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 67
+ toughness = 30
+ pursuit = 19
+ screen = 2
+ control_value = 2
+ terrain_bonus = { plains = { damage = 6 toughness = 5 } forest = { damage = -5 toughness = -3 } }
+ counters = { archers = 1 }
+ stack = 45
+ buy_cost = { gold = 137 }
+ low_maintenance_cost = { gold = 0.81 }
+ high_maintenance_cost = { gold = 3.81 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_lotus = {
+ type = heavy_infantry
+ icon = warrior_monks
+ can_recruit = { xj_enlist_lotus = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 26
+ toughness = 32
+ pursuit = 0
+ screen = 21
+ control_value = 2
+ terrain_bonus = { hills = { damage = 6 toughness = 5 } desert = { damage = -5 toughness = -3 } }
+ counters = { skirmishers = 1 }
+ stack = 80
+ buy_cost = { gold = 106 }
+ low_maintenance_cost = { gold = 0.62 }
+ high_maintenance_cost = { gold = 2.94 }
+ provision_cost = 7
+ ai_quality = { value = 40 }
+}
+
+xj_host_stake = {
+ type = siege_weapon
+ icon = cloud_ladder
+ can_recruit = { xj_enlist_stake = yes culture = { has_innovation = innovation_xjc_arm has_cultural_era_or_later = culture_era_high_medieval current_year >= 1007 } }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 0
+ toughness = 12
+ pursuit = 0
+ screen = 0
+ control_value = 0
+ terrain_bonus = { mountains = { siege_value = 0.08 } }
+ fights_in_main_phase = no
+ siege_tier = 2
+ siege_value = 0.27
+ stack = 10
+ buy_cost = { gold = 92 }
+ low_maintenance_cost = { gold = 0.54 }
+ high_maintenance_cost = { gold = 2.56 }
+ provision_cost = 12
+ ai_quality = { value = 55 }
+}
+
+xj_host_lamp = {
+ type = archers
+ icon = fire_lance
+ can_recruit = { xj_enlist_lamp = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 44
+ toughness = 16
+ pursuit = 8
+ screen = 6
+ control_value = 2
+ terrain_bonus = { farmlands = { damage = 6 toughness = 5 } wetlands = { damage = -5 toughness = -3 } }
+ counters = { heavy_infantry = 1 }
+ stack = 55
+ buy_cost = { gold = 106 }
+ low_maintenance_cost = { gold = 0.62 }
+ high_maintenance_cost = { gold = 2.94 }
+ provision_cost = 12
+ ai_quality = { value = 55 }
+}
+
+xj_host_cloud = {
+ type = archers
+ icon = gakgung_archers
+ can_recruit = { xj_enlist_cloud = yes }
+ access_through_subject = { always = no }
+ allowed_in_hired_troops = no
+ damage = 57
+ toughness = 20
+ pursuit = 12
+ screen = 13
+ control_value = 2
+ terrain_bonus = { hills = { damage = 6 toughness = 5 } forest = { damage = -5 toughness = -3 } }
+ counters = { heavy_cavalry = 1 }
+ stack = 50
+ buy_cost = { gold = 144 }
+ low_maintenance_cost = { gold = 0.85 }
+ high_maintenance_cost = { gold = 4.00 }
+ provision_cost = 12
+ ai_quality = { value = 55 }
+}

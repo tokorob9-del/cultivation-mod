@@ -1,0 +1,54 @@
+﻿xjp_peak_elective_succession_law = {
+ law_group_type = title_succession_laws
+ index = 13
+ can_have = { xjp_peak = yes highest_held_title_tier >= tier_duchy }
+ can_pass = { can_change_title_law_trigger = yes any_vassal = { count >= 2 xjp_peak_fit = yes } }
+ can_title_have = { tier >= tier_duchy tier <= tier_kingdom xj_sacred_title = no is_landless_type_title = no holder ?= { xjp_peak = yes } }
+ should_show_for_title = { holder ?= { xjp_peak = yes } }
+ succession = { order_of_succession = election election_type = xjp_peak_elective }
+ flag = elective_succession_law
+ revoke_cost = { prestige = 100 }
+ pass_cost = { prestige = 100 }
+}
+
+xjp_monk_elective_succession_law = {
+ law_group_type = title_succession_laws
+ index = 14
+ can_have = { xjp_monk = yes highest_held_title_tier >= tier_duchy }
+ can_pass = { can_change_title_law_trigger = yes any_vassal = { count >= 2 xjp_monk_fit = yes } }
+ can_title_have = { tier >= tier_duchy tier <= tier_kingdom xj_sacred_title = no is_landless_type_title = no holder ?= { xjp_monk = yes } }
+ should_show_for_title = { holder ?= { xjp_monk = yes } }
+ succession = { order_of_succession = election election_type = xjp_monk_elective }
+ flag = elective_succession_law
+ revoke_cost = { prestige = 100 }
+ pass_cost = { prestige = 100 }
+}
+
+xjp_tribe_elective_succession_law = {
+ law_group_type = title_succession_laws
+ index = 15
+ can_have = { xjp_tribe = yes highest_held_title_tier >= tier_duchy }
+ can_pass = { can_change_title_law_trigger = yes any_vassal = { count >= 2 xjp_tribe_fit = yes } }
+ can_title_have = { tier >= tier_duchy tier <= tier_kingdom xj_sacred_title = no is_landless_type_title = no holder ?= { xjp_tribe = yes } }
+ should_show_for_title = { holder ?= { xjp_tribe = yes } }
+ succession = { order_of_succession = election election_type = xjp_tribe_elective }
+ flag = elective_succession_law
+ revoke_cost = { prestige = 100 }
+ pass_cost = { prestige = 100 }
+}
+xj_n_emperor_succession_law = {
+ law_group_type = succession_order_laws
+ index = 39
+ can_keep = { has_government = xj_n_celestial_government is_independent_ruler = yes }
+ can_have = { has_government = xj_n_celestial_government is_independent_ruler = yes }
+ should_start_with = { has_government = xj_n_celestial_government is_independent_ruler = yes }
+ can_pass = { always = no }
+ succession = {
+  order_of_succession = inheritance
+  traversal_order = children
+  rank = oldest
+  title_division = single_heir
+ }
+ flag = advanced_succession_law
+ potential = { has_government = xj_n_celestial_government is_independent_ruler = yes }
+}

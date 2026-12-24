@@ -1,0 +1,460 @@
+﻿xj_flow_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath position = { 0 0 } icon = node_stewardship
+ 
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_flow_perk_desc }
+}
+xj_food_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath position = { 0 1 } icon = node_stewardship
+ parent = xj_flow_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_food_perk_desc }
+}
+xj_pills_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath position = { 2 1 } icon = node_stewardship
+ parent = xj_flow_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_pills_perk_desc }
+}
+xj_bark_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath position = { 0 2 } icon = node_stewardship
+ parent = xj_food_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = { health = 0.15 }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_bark_perk_desc }
+}
+xj_nurse_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath position = { 2 2 } icon = node_stewardship
+ parent = xj_pills_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes change_variable = { name = xj_life add = 12 } } custom_tooltip = xj_nurse_perk_desc }
+}
+xj_still_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath position = { 1 3 } icon = node_stewardship
+ parent = xj_bark_perk parent = xj_nurse_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = { stress_gain_mult = -0.04 }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_still_perk_desc }
+}
+xj_sign_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft position = { 1 0 } icon = node_intrigue
+ 
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_sign_perk_desc }
+}
+xj_rain_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft position = { 0 1 } icon = node_intrigue
+ parent = xj_sign_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_rain_perk_desc }
+}
+xj_shade_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft position = { 2 1 } icon = node_intrigue
+ parent = xj_sign_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_shade_perk_desc }
+}
+xj_mirror_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft position = { 0 2 } icon = node_intrigue
+ parent = xj_rain_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_mirror_perk_desc }
+}
+xj_seal_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft position = { 2 2 } icon = node_intrigue
+ parent = xj_shade_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_seal_perk_desc }
+}
+xj_draw_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft position = { 1 3 } icon = node_intrigue
+ parent = xj_mirror_perk parent = xj_seal_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_draw_perk_desc }
+}
+xj_read_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law position = { 2 0 } icon = node_learning
+ 
+ can_be_auto_selected = { xjq_ai_proper_seat = yes }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_read_perk_desc }
+}
+xj_soul_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law position = { 1 1 } icon = node_learning
+ parent = xj_read_perk
+ can_be_auto_selected = { xjq_ai_proper_seat = yes }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_soul_perk_desc }
+}
+xj_mix_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law position = { 3 1 } icon = node_learning
+ parent = xj_read_perk
+ can_be_auto_selected = { xjq_ai_proper_seat = yes }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_mix_perk_desc }
+}
+xj_turn_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law position = { 1 2 } icon = node_learning
+ parent = xj_soul_perk
+ can_be_auto_selected = { xjq_ai_proper_seat = yes }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_turn_perk_desc }
+}
+xj_light_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law position = { 3 2 } icon = node_learning
+ parent = xj_mix_perk
+ can_be_auto_selected = { xjq_ai_proper_seat = yes }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_light_perk_desc }
+}
+xj_echo_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law position = { 2 3 } icon = node_learning
+ parent = xj_turn_perk parent = xj_light_perk
+ can_be_auto_selected = { xjq_ai_proper_seat = yes }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_echo_perk_desc }
+}
+xj_vow_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer position = { 2 0 } icon = node_learning
+ 
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_vow_perk_desc }
+}
+xj_beg_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer position = { 1 1 } icon = node_learning
+ parent = xj_vow_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_beg_perk_desc }
+}
+xj_offer_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer position = { 3 1 } icon = node_learning
+ parent = xj_vow_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_offer_perk_desc }
+}
+xj_chant_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer position = { 1 2 } icon = node_learning
+ parent = xj_beg_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_chant_perk_desc }
+}
+xj_lotus_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer position = { 3 2 } icon = node_learning
+ parent = xj_offer_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_lotus_perk_desc }
+}
+xj_heart_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer position = { 2 3 } icon = node_learning
+ parent = xj_chant_perk parent = xj_lotus_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_heart_perk_desc }
+}
+xj_sit_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel position = { 4 0 } icon = node_learning
+ 
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = { stress_loss_mult = 0.06 }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_sit_perk_desc }
+}
+xj_fast_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel position = { 2 1 } icon = node_learning
+ parent = xj_sit_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_fast_perk_desc }
+}
+xj_teach_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel position = { 4 1 } icon = node_learning
+ parent = xj_sit_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_teach_perk_desc }
+}
+xj_relic_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel position = { 2 2 } icon = node_learning
+ parent = xj_fast_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_relic_perk_desc }
+}
+xj_bowl_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel position = { 4 2 } icon = node_learning
+ parent = xj_teach_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_bowl_perk_desc }
+}
+xj_recall_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel position = { 3 3 } icon = node_learning
+ parent = xj_relic_perk parent = xj_bowl_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 8 }
+ character_modifier = {  }
+ effect = { hidden_effect = { xj_init = yes  } custom_tooltip = xj_recall_perk_desc }
+}
+xjwf_study_0a_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath icon = xjwf_study_32946
+ position = { 4 0 }
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { stewardship = 1 }
+}
+
+xjwf_study_0b_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath icon = xjwf_study_35797
+ position = { 4 1 }
+ parent = xjwf_study_0a_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { learning = 1 }
+}
+
+xjwf_study_0c_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath icon = xjwf_study_23432
+ position = { 4 2 }
+ parent = xjwf_study_0b_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { domain_tax_mult = 0.02 }
+}
+
+xjwf_study_0d_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath icon = xjwf_study_28165
+ position = { 3 3 }
+ parent = xj_nurse_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { stress_gain_mult = -0.04 }
+}
+
+xjwf_study_0e_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_breath icon = xjwf_study_26149
+ position = { 3 4 }
+ parent = xjwf_study_0d_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { health = 0.1 }
+}
+
+xjwf_study_1b_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft icon = xjwf_study_27979
+ position = { 3 0 }
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { martial = 1 }
+}
+
+xjwf_study_1a_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft icon = xjwf_study_26395
+ position = { 4 1 }
+ parent = xjwf_study_1b_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { intrigue = 1 }
+}
+
+xjwf_study_1c_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft icon = xjwf_study_38544
+ position = { 3 3 }
+ parent = xj_seal_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { intrigue = 1 }
+}
+
+xjwf_study_1d_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft icon = xjwf_study_38450
+ position = { 2 4 }
+ parent = xj_draw_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { prowess = 1 }
+}
+
+xjwf_study_1e_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_craft icon = xjwf_study_23450
+ position = { 4 4 }
+ parent = xjwf_study_1c_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { advantage = 1 }
+}
+
+xjwf_study_2a_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law icon = xjwf_study_20256
+ position = { 0 1 }
+ parent = xj_read_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { diplomacy = 1 }
+}
+
+xjwf_study_2b_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law icon = xjwf_study_38382
+ position = { 4 1 }
+ parent = xj_read_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { learning = 1 }
+}
+
+xjwf_study_2c_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law icon = xjwf_study_21442
+ position = { 0 2 }
+ parent = xjwf_study_2a_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { monthly_piety_gain_mult = 0.03 }
+}
+
+xjwf_study_2d_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law icon = xjwf_study_35770
+ position = { 4 2 }
+ parent = xjwf_study_2b_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { monthly_prestige_gain_mult = 0.03 }
+}
+
+xjwf_study_2e_perk = {
+ lifestyle = xj_dao_lifestyle tree = xj_law icon = xjwf_study_36776
+ position = { 2 4 }
+ parent = xj_echo_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { learning = 1 }
+}
+
+xjwf_study_3a_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer icon = xjwf_study_25345
+ position = { 0 0 }
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { learning = 1 }
+}
+
+xjwf_study_3b_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer icon = xjwf_study_24067
+ position = { 4 0 }
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { general_opinion = 2 }
+}
+
+xjwf_study_3c_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer icon = xjwf_study_21270
+ position = { 0 2 }
+ parent = xj_beg_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { diplomacy = 1 }
+}
+
+xjwf_study_3d_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer icon = xjwf_study_24230
+ position = { 4 2 }
+ parent = xj_offer_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { stress_loss_mult = 0.05 }
+}
+
+xjwf_study_3e_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_prayer icon = xjwf_study_22238
+ position = { 3 4 }
+ parent = xj_heart_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { monthly_piety_gain_mult = 0.04 }
+}
+
+xjwf_study_4a_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel icon = xjwf_study_22352
+ position = { 0 0 }
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { stress_gain_mult = -0.04 }
+}
+
+xjwf_study_4b_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel icon = xjwf_study_26045
+ position = { 0 1 }
+ parent = xjwf_study_4a_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { diplomacy = 1 }
+}
+
+xjwf_study_4c_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel icon = xjwf_study_25252
+ position = { 0 2 }
+ parent = xjwf_study_4b_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { prowess = 1 }
+}
+
+xjwf_study_4d_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel icon = xjwf_study_35266
+ position = { 1 3 }
+ parent = xj_relic_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { learning = 1 }
+}
+
+xjwf_study_4e_perk = {
+ lifestyle = xj_sutra_lifestyle tree = xj_wheel icon = xjwf_study_23433
+ position = { 2 4 }
+ parent = xj_recall_perk
+ can_be_auto_selected = { always = no }
+ auto_selection_weight = { value = 5 }
+ character_modifier = { health = 0.1 }
+}
+
