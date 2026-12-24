@@ -1,0 +1,20 @@
+# Character scope, copy from the exact owned egg before destruction.
+jg_breed_hatch_record = {
+ remove_variable = jg_hatching_species
+ if = { limit = { jg_sb_egg_owned = yes var:jg_sb_egg = { has_variable = jg_egg_species } }
+  var:jg_sb_egg = { save_scope_as = jg_hatching_egg }
+  set_variable = { name = jg_hatching_species value = scope:jg_hatching_egg.var:jg_egg_species }
+ }
+}
+
+jg_breed_attempt = {
+ random_list = {
+  65 = { modifier = { factor = 1.5 jg_sb_spirit_beast_affinity = yes }
+   jg_sb_create_egg = yes
+   if = { limit = { jg_sb_egg_owned = yes } var:jg_sb_egg = { set_variable = { name = jg_egg_species value = root.var:jg_breed_species } } trigger_event = jg_breeding.1010 }
+   else = { add_gold = 150 trigger_event = jg_sb_creation.1001 }
+  }
+  35 = { trigger_event = jg_breeding.1020 }
+ }
+ remove_variable = jg_breed_species
+}

@@ -1,0 +1,34 @@
+jgsm_original_branch_death = {
+ if = { limit = { has_trait = sect_leader jg18_member = yes }
+ save_scope_as = jg18_old_leader
+ remove_variable = jg18_death_successor
+ if = { limit = { OR = { faith = { has_doctrine_parameter = jg_identity_leadership_heir } faith = { has_doctrine_parameter = jg_identity_leadership_appointed } } exists = var:jg18_successor var:jg18_successor = { jg18_available = yes is_adult = yes is_cultivator = yes faith = prev.faith exists = var:jg18_patron var:jg18_patron = prev } } set_variable = { name = jg18_death_successor value = var:jg18_successor } }
+ else = { every_living_character = { limit = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = scope:jg18_old_leader faith = scope:jg18_old_leader.faith NOT = { this = scope:jg18_old_leader } }
+ set_variable = { name = jg18_rank value = jg18_realm_rank }
+ set_variable = { name = jg_rules_candidate_score value = jg_rules_succession_score }
+ if = { limit = { scope:jg18_old_leader = { NOT = { exists = var:jg18_death_successor } } } save_scope_as = jg18_successor_candidate scope:jg18_old_leader = { set_variable = { name = jg18_death_successor value = scope:jg18_successor_candidate } } }
+ else = { scope:jg18_old_leader.var:jg18_death_successor = { save_scope_as = jg18_current_best } if = { limit = { OR = { var:jg_rules_candidate_score > scope:jg18_current_best.var:jg_rules_candidate_score AND = { var:jg_rules_candidate_score = scope:jg18_current_best.var:jg_rules_candidate_score prestige > scope:jg18_current_best.prestige } } } save_scope_as = jg18_successor_candidate scope:jg18_old_leader = { set_variable = { name = jg18_death_successor value = scope:jg18_successor_candidate } } } }
+ } }
+ if = { limit = { exists = var:jg18_death_successor } var:jg18_death_successor = { save_scope_as = jg18_new_leader }
+ scope:jg18_new_leader = { jg18_register_branch = yes remove_trait = sect_lineage_heir if = { limit = { scope:jg18_old_leader = { exists = var:jg18_headquarters } } set_variable = { name = jg18_headquarters value = scope:jg18_old_leader.var:jg18_headquarters } } }
+ every_living_character = { limit = { is_alive = yes exists = var:jg18_patron var:jg18_patron = scope:jg18_old_leader faith = scope:jg18_old_leader.faith } set_variable = { name = jg18_patron value = scope:jg18_new_leader } }
+ }
+ faith = { if = { limit = { exists = var:jg18_alliance_head var:jg18_alliance_head = scope:jg18_old_leader } remove_variable = jg18_alliance_head remove_variable = jg18_election_checked } }
+ }
+}
+
+jg18_branch_death = {
+ jgsm_original_branch_death = yes
+ if = { limit = { exists = var:jg18_death_successor exists = var:jg18_headquarters }
+  save_scope_as = jgsm_deceased_head
+  var:jg18_death_successor = { save_scope_as = jgsm_new_head }
+  var:jg18_headquarters = {
+   set_variable = { name = jgsm_charter_head value = scope:jgsm_new_head }
+   # Money and goods remain on this exact headquarters title; nothing is copied.
+   every_in_list = { variable = jgsm_members
+    limit = { is_alive = yes exists = var:jg18_patron var:jg18_patron = scope:jgsm_new_head }
+    set_variable = { name = jgsm_rank_anchor value = scope:jgsm_deceased_head.var:jg18_headquarters }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+﻿# Restore the missing initialization entry point using the existing safe
+# meridian initializer. This never assigns cultivation realms or sect roles.
+cultivation_initialize_character_effect = {
+ if = {
+  limit = { is_alive = yes }
+  jg_batch02_ensure_meridians = yes
+  add_character_flag = cultivation_initialization_checked
+ }
+}

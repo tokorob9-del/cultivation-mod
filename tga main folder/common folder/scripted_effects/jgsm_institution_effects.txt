@@ -1,0 +1,55 @@
+jgsm_initialize_anchor = {
+ if = { limit = { NOT = { has_variable = jgsm_capacity } } set_variable = { name = jgsm_capacity value = 20 } }
+ if = { limit = { NOT = { has_variable = jgsm_supported } } set_variable = { name = jgsm_supported value = 0 } }
+ if = { limit = { NOT = { has_variable = jgsm_unfunded } } set_variable = { name = jgsm_unfunded value = 0 } }
+ if = { limit = { NOT = { has_variable = jgsm_treasury } } set_variable = { name = jgsm_treasury value = 0 } }
+ if = { limit = { NOT = { has_variable = jgsm_materials } } set_variable = { name = jgsm_materials value = 0 } }
+ if = { limit = { NOT = { has_variable = jgsm_herbs } } set_variable = { name = jgsm_herbs value = 0 } }
+ if = { limit = { NOT = { has_variable = jgsm_morale } } set_variable = { name = jgsm_morale value = 50 } }
+ if = { limit = { NOT = { has_variable = jgsm_policy } } set_variable = { name = jgsm_policy value = 1 } }
+ if = { limit = { NOT = { has_variable = jgsm_admission } } set_variable = { name = jgsm_admission value = 1 } }
+ if = { limit = { NOT = { has_variable = jgsm_enrolled } } set_variable = { name = jgsm_enrolled value = 0 } }
+ if = { limit = { NOT = { has_variable = jgsm_reserved } } set_variable = { name = jgsm_reserved value = 0 } }
+ if = { limit = { NOT = { has_variable = jg_shared_medicine } } set_variable = { name = jg_shared_medicine value = 0 } }
+ if = { limit = { NOT = { has_variable = jg_shared_talismans } } set_variable = { name = jg_shared_talismans value = 0 } }
+}
+jgsm_resolve = {
+ clear_saved_scope = jgsm_house
+ if = { limit = { jgsm_valid_head = yes NOT = { jgsm_member = yes } } set_variable = { name = jg18_patron value = this } }
+ if = { limit = { jgsm_member = yes }
+  set_variable = { name = jgsm_anchor value = var:jg18_patron.var:jg18_headquarters }
+  save_scope_as = jgsm_resolving_member
+  var:jgsm_anchor = { save_scope_as = jgsm_house jgsm_initialize_anchor = yes set_variable = { name = jgsm_charter_head value = scope:jgsm_resolving_member.var:jg18_patron } }
+ }
+}
+jgsm_clear_ranks = { remove_trait = jgsm_disciple_servant remove_trait = jgsm_disciple_outer remove_trait = jgsm_disciple_inner remove_trait = jgsm_disciple_true }
+jgsm_sync_member = {
+ jgsm_resolve = yes
+ if = { limit = { jgsm_disciple = yes }
+  if = { limit = { OR = { NOT = { exists = var:jgsm_rank_anchor } NOT = { var:jgsm_rank_anchor = var:jgsm_anchor } } }
+   jgsm_clear_ranks = yes
+   if = { limit = { exists = var:jgsm_rank_anchor } remove_character_flag = jg_sb_inner remove_character_flag = jg_sb_true remove_character_modifier = jg_sb_inner_training_modifier remove_character_modifier = jg_sb_true_training_modifier }
+   set_variable = { name = jgsm_rank_anchor value = var:jgsm_anchor }
+   set_variable = { name = jgsm_contribution value = 0 }
+  }
+  jgsm_clear_ranks = yes
+  # Existing flags migrate on first registration; later branch changes reset recognition.
+  if = { limit = { has_character_flag = jg_sb_true exists = var:jg_sb_rank_faith faith = var:jg_sb_rank_faith } add_trait = jgsm_disciple_true }
+  else_if = { limit = { has_character_flag = jg_sb_inner exists = var:jg_sb_rank_faith faith = var:jg_sb_rank_faith } add_trait = jgsm_disciple_inner }
+  else_if = { limit = { is_cultivator = yes } add_trait = jgsm_disciple_outer }
+  else = { add_trait = jgsm_disciple_servant }
+  remove_character_modifier = jg_sb_inner_training_modifier remove_character_modifier = jg_sb_true_training_modifier
+  if = { limit = { NOT = { has_variable = jgsm_contribution } } set_variable = { name = jgsm_contribution value = 0 } }
+  if = { limit = { NOT = { has_variable = jgsm_lifetime_contribution } } set_variable = { name = jgsm_lifetime_contribution value = 0 } }
+  save_scope_as = jgsm_register_person
+  var:jgsm_anchor = { if = { limit = { NOT = { is_target_in_variable_list = { name = jgsm_members target = scope:jgsm_register_person } } } add_to_variable_list = { name = jgsm_members target = scope:jgsm_register_person } } }
+ }
+ else = { jgsm_clear_ranks = yes }
+}
+jgsm_award_contribution = {
+ if = { limit = { jgsm_disciple = yes }
+  jgsm_sync_member = yes
+  change_variable = { name = jgsm_contribution add = $AMOUNT$ }
+  change_variable = { name = jgsm_lifetime_contribution add = $AMOUNT$ }
+ }
+}

@@ -1,0 +1,99 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ jg_transmission_finish_study_effect = {
+  remove_character_flag = jg_transmission_pending
+  remove_variable = jg_transmission_mentor
+ }
+ jg_transmission_learn_effect = {
+  add_character_flag = jg_transmission_known
+  set_variable = {
+   name = jg_transmission_form
+   value = var:jg_transmission_mentor.var:jg_transmission_form
+  }
+  set_variable = {
+   name = jg_transmission_source
+   value = var:jg_transmission_mentor
+  }
+  set_variable = {
+   name = jg_transmission_school
+   value = var:jg_transmission_mentor.faith
+  }
+  if = {
+   limit = {
+    jg17_can_train = yes
+   }
+   add_cultivation_lifestyle_xp = 100
+  }
+  add_opinion = {
+   target = var:jg_transmission_mentor
+   modifier = jg_transmission_teaching_bond
+   years = 10
+  }
+  var:jg_transmission_mentor = {
+   add_opinion = {
+    target = root
+    modifier = jg_transmission_teaching_bond
+    years = 10
+   }
+   add_stress = 5
+  }
+ }
+ jg_transmission_breach_effect = {
+  add_character_flag = jg_transmission_breached
+  remove_character_flag = jg_transmission_bound
+  add_gold = 40
+  add_stress = 10
+  if = {
+   limit = {
+    exists = var:jg_transmission_source
+    var:jg_transmission_source = {
+     is_alive = yes
+    }
+   }
+   var:jg_transmission_source = {
+    add_opinion = {
+     target = root
+     modifier = jg_transmission_broken_vow
+     years = 20
+    }
+   }
+  }
+  if = {
+   limit = {
+    exists = var:jg_transmission_school
+   }
+   if = {
+    limit = {
+     faith = var:jg_transmission_school
+    }
+    jg18_gain_standing = {
+     AMOUNT = -15
+    }
+   }
+   var:jg_transmission_school = {
+    if = {
+     limit = {
+      exists = var:jg18_alliance_head
+      var:jg18_alliance_head = {
+       jg18_available = yes
+       jg18_leader_candidate = yes
+       faith = prev
+      }
+     }
+     var:jg18_alliance_head = {
+      if = {
+       limit = {
+        NOT = {
+         this = root
+        }
+       }
+       add_opinion = {
+        target = root
+        modifier = jg_transmission_school_breach
+        years = 10
+       }
+      }
+     }
+    }
+   }
+  }
+ }

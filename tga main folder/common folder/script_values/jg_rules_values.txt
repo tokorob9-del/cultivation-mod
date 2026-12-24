@@ -1,0 +1,6 @@
+﻿jg_rules_succession_score = {
+ value = jg18_realm_rank
+ multiply = 20
+ if = { limit = { faith = { has_doctrine_parameter = jg_identity_leadership_council } } add = learning }
+ else_if = { limit = { faith = { has_doctrine_parameter = jg_identity_leadership_challenge } } add = prowess }
+}

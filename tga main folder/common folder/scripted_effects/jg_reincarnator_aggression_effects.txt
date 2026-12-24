@@ -1,0 +1,7 @@
+﻿jg_reincarnator_aggression_effect = {
+ if = { limit = { is_alive = yes has_character_flag = cultivation_reincarnation_holder has_trait = cultivation_true_immortal }
+  if = { limit = { NOT = { has_trait = conqueror } } add_trait = conqueror }
+  if = { limit = { NOT = { has_character_modifier = jg_reincarnator_unbound_ambition } } add_character_modifier = { modifier = jg_reincarnator_unbound_ambition } }
+  set_global_variable = { name = jg_reincarnator_aggression_holder value = this }
+ }
+}

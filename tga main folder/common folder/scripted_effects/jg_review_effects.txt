@@ -1,0 +1,8 @@
+﻿jg_review_clear_member_effect = {
+ remove_character_flag = jg_review_member_pending
+ remove_variable = jg_review_order_head remove_variable = jg_review_supervisor
+}
+jg_review_clear_case_effect = {
+ remove_character_flag = jg_review_pending
+ remove_variable = jg_review_reporter remove_variable = jg_review_member
+}

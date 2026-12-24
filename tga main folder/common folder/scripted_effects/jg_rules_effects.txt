@@ -1,0 +1,50 @@
+﻿# Root = newly admitted disciple; scope:actor = admitting leader.
+jg_rules_admission_standing_effect = {
+ jg18_gain_standing = { AMOUNT = 3 }
+ if = {
+  limit = { faith = { has_doctrine_parameter = jg_identity_admission_clan } exists = dynasty scope:actor = { exists = dynasty } dynasty = scope:actor.dynasty }
+  jg18_gain_standing = { AMOUNT = 5 }
+ }
+ else_if = {
+  limit = { faith = { has_doctrine_parameter = jg_identity_admission_merit } OR = { is_cultivator = yes prowess >= 10 learning >= 15 } }
+  jg18_gain_standing = { AMOUNT = 5 }
+ }
+ else_if = {
+  limit = { faith = { has_doctrine_parameter = jg_identity_admission_patron } jg18_valid_master = yes }
+  jg18_gain_standing = { AMOUNT = 5 }
+ }
+
+ if = { limit = { has_trait = huxian_blood }
+  if = { limit = { has_character_flag = jg_fox_recognized } jg18_gain_standing = { AMOUNT = 5 } }
+  else_if = { limit = { scope:actor = { faith = { has_doctrine_parameter = jg_fox_sect_strict } } }
+   if = { limit = { has_character_flag = jg_fox_possession_origin } jg18_gain_standing = { AMOUNT = -15 } }
+   else = { jg18_gain_standing = { AMOUNT = -8 } }
+  }
+  else_if = { limit = { scope:actor = { faith = { has_doctrine_parameter = jg_fox_sect_cautious } } } jg18_gain_standing = { AMOUNT = -3 } }
+  else_if = { limit = { scope:actor = { faith = { has_doctrine_parameter = jg_fox_sect_welcoming } } } jg18_gain_standing = { AMOUNT = 5 } }
+ }
+}
+# Root = defeated/yielding branch leader; challenger already saved.
+jg_rules_transfer_branch_effect = {
+ save_scope_as = jg_rules_old_leader
+ if = {
+  limit = { exists = scope:jg_challenger scope:jg_challenger = { is_alive = yes is_cultivator = yes faith = root.faith } }
+  scope:jg_challenger = {
+   jg18_register_branch = yes
+   remove_trait = sect_lineage_heir
+   if = { limit = { scope:jg_rules_old_leader = { exists = var:jg18_headquarters } } set_variable = { name = jg18_headquarters value = scope:jg_rules_old_leader.var:jg18_headquarters } }
+  }
+  every_living_character = {
+   limit = { is_alive = yes faith = scope:jg_rules_old_leader.faith exists = var:jg18_patron var:jg18_patron = scope:jg_rules_old_leader }
+   set_variable = { name = jg18_patron value = scope:jg_challenger }
+  }
+  remove_trait = sect_leader
+  add_trait = sect_disciple
+  set_variable = { name = jg18_patron value = scope:jg_challenger }
+  if = { limit = { exists = var:jg18_successor } var:jg18_successor = { remove_trait = sect_lineage_heir } }
+  remove_variable = jg18_successor
+  faith = {
+   if = { limit = { exists = var:jg18_alliance_head var:jg18_alliance_head = scope:jg_rules_old_leader } remove_variable = jg18_alliance_head remove_variable = jg18_election_checked }
+  }
+ }
+}

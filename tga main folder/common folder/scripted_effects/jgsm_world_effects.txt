@@ -1,0 +1,29 @@
+
+jgsm_refresh_world = {
+ # Rebuild each branch list once, then register every existing disciple once.
+ every_living_character = { limit = { jgsm_valid_head = yes } jgsm_resolve = yes var:jg18_headquarters = { clear_variable_list = jgsm_members } }
+ every_living_character = { limit = { OR = { has_trait = sect_disciple has_trait = jgsm_disciple_servant has_trait = jgsm_disciple_outer has_trait = jgsm_disciple_inner has_trait = jgsm_disciple_true } } jgsm_sync_member = yes }
+}
+
+jgsm_sync_deputy = {
+ if = { limit = { has_trait = sect_leader exists = var:jgsm_deputy }
+  if = { limit = { has_character_flag = jg_seclusion_pending var:jgsm_deputy = { jg18_available = yes is_adult = yes is_cultivator = yes exists = var:jg18_patron var:jg18_patron = prev faith = prev.faith } }
+   var:jgsm_deputy = { add_character_modifier = { modifier = jgsm_acting_head days = 100 } }
+  }
+  else = { var:jgsm_deputy = { remove_character_modifier = jgsm_acting_head } }
+ }
+}
+
+jgsm_settle_compact = {
+ if = { limit = { jgsm_valid_head = yes exists = var:jgsm_senior OR = { var:jg18_headquarters = { NOT = { has_variable = jgsm_compact_year } } var:jg18_headquarters.var:jgsm_compact_year < current_year } }
+  if = { limit = { var:jgsm_senior = { jgsm_valid_head = yes faith = prev.faith } }
+   jgsm_resolve = yes
+   var:jg18_headquarters = { set_variable = { name = jgsm_compact_year value = current_year } }
+   var:jg18_headquarters = { save_scope_as = jgsm_junior_account }
+   var:jgsm_senior.var:jg18_headquarters = { save_scope_as = jgsm_senior_account jgsm_initialize_anchor = yes }
+   if = { limit = { scope:jgsm_junior_account.var:jgsm_treasury >= 5 } scope:jgsm_junior_account = { change_variable = { name = jgsm_treasury subtract = 5 } } scope:jgsm_senior_account = { change_variable = { name = jgsm_treasury add = 5 } } }
+   if = { limit = { scope:jgsm_senior_account.var:jgsm_materials >= 10 } scope:jgsm_senior_account = { change_variable = { name = jgsm_materials subtract = 3 } } scope:jgsm_junior_account = { change_variable = { name = jgsm_materials add = 3 } } }
+  }
+  else = { remove_variable = jgsm_senior remove_character_modifier = jgsm_branch_compact }
+ }
+}

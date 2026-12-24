@@ -1,0 +1,137 @@
+﻿
+# Faith identifies the alliance; character references identify its separate institutions.
+jg18_choose_alliance_head = {
+ save_scope_as = jg18_elector
+ if = { limit = { faith = { exists = var:jg18_alliance_head var:jg18_alliance_head = { jg18_leader_candidate = yes faith = scope:jg18_elector.faith } } } }
+ else = {
+ faith = { remove_variable = jg18_election_best }
+ every_living_character = {
+ limit = { jg18_leader_candidate = yes faith = scope:jg18_elector.faith }
+ set_variable = { name = jg18_rank value = jg18_realm_rank }
+ save_scope_as = jg18_candidate
+ if = { limit = { scope:jg18_elector.faith = { NOT = { exists = var:jg18_election_best } } }
+ scope:jg18_elector.faith = { set_variable = { name = jg18_election_best value = scope:jg18_candidate } }
+ }
+ else = {
+ scope:jg18_elector.faith = { var:jg18_election_best = { save_scope_as = jg18_best } }
+ if = { limit = { OR = { var:jg18_rank > scope:jg18_best.var:jg18_rank AND = { var:jg18_rank = scope:jg18_best.var:jg18_rank prestige > scope:jg18_best.prestige } } }
+ scope:jg18_elector.faith = { set_variable = { name = jg18_election_best value = scope:jg18_candidate } }
+ }
+ }
+ }
+ faith = { remove_variable = jg18_alliance_head if = { limit = { exists = var:jg18_election_best } set_variable = { name = jg18_alliance_head value = var:jg18_election_best } } remove_variable = jg18_election_best }
+ }
+}
+jg18_register_branch = {
+ set_variable = { name = jg18_patron value = this }
+ remove_trait = sect_disciple
+ add_trait = sect_leader
+ if = { limit = { is_landed = yes exists = capital_county } set_variable = { name = jg18_headquarters value = capital_county } }
+}
+jg18_gain_standing = {
+ if = { limit = { NOT = { has_variable = jg18_standing } } set_variable = { name = jg18_standing value = 0 } }
+ change_variable = { name = jg18_standing add = $AMOUNT$ }
+ if = { limit = { var:jg18_standing > 100 } set_variable = { name = jg18_standing value = 100 } }
+ if = { limit = { var:jg18_standing < -100 } set_variable = { name = jg18_standing value = -100 } }
+}
+jg18_training_reward = {
+ if = { limit = { is_cultivator = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } } add_cultivation_lifestyle_xp = 75 }
+ if = { limit = { jg18_member = yes } jg18_gain_standing = { AMOUNT = 3 } }
+}
+jg18_local_recruitment = {
+ save_scope_as = jg18_recruit
+ remove_variable = jg18_recruit_patron
+ if = { limit = { exists = mother mother = { jg18_member = yes } } set_character_faith = mother.faith }
+ else_if = { limit = { exists = father father = { jg18_member = yes } } set_character_faith = father.faith }
+ else_if = { limit = { exists = employer employer = { jg18_member = yes } } set_character_faith = employer.faith }
+ else_if = { limit = { exists = liege liege = { jg18_member = yes } } set_character_faith = liege.faith }
+ else_if = { limit = { exists = capital_county } capital_county = { every_neighboring_county = { if = { limit = { exists = holder } holder = { if = { limit = { jg18_member = yes scope:jg18_recruit = { NOT = { exists = var:jg18_recruit_patron } } } save_scope_as = jg18_local_patron scope:jg18_recruit = { set_variable = { name = jg18_recruit_patron value = scope:jg18_local_patron } } } } } } }
+ if = { limit = { exists = var:jg18_recruit_patron } set_character_faith = var:jg18_recruit_patron.faith }
+ }
+ remove_variable = jg18_recruit_patron
+ if = { limit = { jg18_member = yes } cultivation_refresh_sect_signature_effect = yes jg_batch06_sync_sect_path = yes }
+}
+jg18_membership_maintenance = {
+ set_variable = { name = jg18_rank value = jg18_realm_rank }
+ if = { limit = { jg18_member = yes }
+ if = { limit = { NOT = { has_variable = jg18_standing } } set_variable = { name = jg18_standing value = 0 } }
+ set_variable = { name = jg18_rank value = jg18_realm_rank }
+ # Migrate established leaders without founding new independent headquarters for every ruler.
+ if = { limit = { has_trait = sect_leader NOT = { has_variable = jg18_patron } } jg18_register_branch = yes }
+ if = { limit = { NOT = { jg18_valid_master = yes } } remove_variable = jg18_master }
+ if = { limit = { NOT = { jg18_valid_patron = yes } NOT = { has_character_flag = jg18_voluntary_wanderer } } remove_variable = jg18_patron
+ if = { limit = { NOT = { has_character_flag = jg_sect_parent_is_father } exists = mother mother = { jg18_valid_patron = yes faith = prev.faith } } set_variable = { name = jg18_patron value = mother.var:jg18_patron } }
+ else_if = { limit = { exists = father father = { jg18_valid_patron = yes faith = prev.faith } } set_variable = { name = jg18_patron value = father.var:jg18_patron } }
+ else_if = { limit = { exists = employer employer = { jg18_available = yes is_adult = yes is_cultivator = yes has_trait = sect_leader faith = prev.faith } } set_variable = { name = jg18_patron value = employer } }
+ else_if = { limit = { exists = liege liege = { jg18_available = yes is_adult = yes is_cultivator = yes has_trait = sect_leader faith = prev.faith } } set_variable = { name = jg18_patron value = liege } }
+ else_if = { limit = { faith = { exists = var:jg18_alliance_head var:jg18_alliance_head = { jg18_available = yes is_adult = yes is_cultivator = yes has_trait = sect_leader faith = prev } } } faith = { var:jg18_alliance_head = { save_scope_as = jg18_fallback_head } } set_variable = { name = jg18_patron value = scope:jg18_fallback_head } }
+ }
+ if = { limit = { jg18_valid_patron = yes NOT = { has_character_flag = jg18_voluntary_wanderer } NOT = { has_trait = sect_leader } NOR = { has_trait = sect_elder has_trait = sect_inner_hall_elder has_trait = sect_outer_hall_elder has_trait = sect_enforcement_elder } } add_trait = sect_disciple }
+ # AI pupils seek a stronger teacher inside their own branch; players choose through an interaction.
+ if = { limit = { is_ai = yes age >= 6 jg18_valid_patron = yes NOT = { jg18_valid_master = yes } }
+ if = { limit = { var:jg18_patron = { is_cultivator = yes jg18_available = yes jg18_realm_rank > prev.var:jg18_rank } } set_variable = { name = jg18_master value = var:jg18_patron } }
+ }
+ if = { limit = { has_global_variable = jg18_world_ready NOT = { has_character_flag = jg18_annual_checked } }
+ add_character_flag = { flag = jg18_annual_checked days = 365 }
+ if = { limit = { faith = { NOT = { has_variable = jg18_election_checked } } }
+ faith = { set_variable = { name = jg18_election_checked value = 1 days = 365 } }
+ jg18_choose_alliance_head = yes
+ }
+ if = { limit = { jg18_valid_master = yes } jg18_training_reward = yes }
+ if = { limit = { is_ai = yes jg18_available = yes is_adult = yes jg18_valid_patron = yes NOT = { has_character_flag = jg18_voluntary_wanderer } }
+ random = { chance = 20 jd_gain_local_reputation_effect = yes }
+ random = { chance = 30 jg18_duty_success = yes }
+ }
+ if = { limit = { is_ai = no has_character_flag = jg18_aid_requested }
+ trigger_event = jg18.0300
+ }
+ }
+ }
+ else = { remove_variable = jg18_patron remove_variable = jg18_master remove_variable = jg18_standing remove_trait = sect_disciple remove_trait = sect_leader remove_trait = sect_elder remove_trait = sect_inner_hall_elder remove_trait = sect_outer_hall_elder remove_trait = sect_enforcement_elder remove_trait = sect_lineage_heir remove_variable = jg18_successor }
+}
+jg18_duty_success = {
+ jg18_gain_standing = { AMOUNT = 8 }
+ add_prestige = 25
+ if = { limit = { is_cultivator = yes } add_cultivation_lifestyle_xp = 100 }
+ if = { limit = { jg18_valid_patron = yes } var:jg18_patron = { add_opinion = { target = prev modifier = jg18_service_opinion years = 5 } } }
+}
+
+jg18_teach_branch = {
+ save_scope_as = jg18_instructor
+ every_living_character = { limit = { is_alive = yes exists = var:jg18_patron var:jg18_patron = scope:jg18_instructor.var:jg18_patron is_cultivator = yes NOT = { this = scope:jg18_instructor } }
+ if = { limit = { has_active_meridians = yes } add_cultivation_lifestyle_xp = 50 }
+ add_opinion = { target = scope:jg18_instructor modifier = jg18_teaching_opinion years = 3 }
+ }
+}
+jg18_teach_alliance = {
+ save_scope_as = jg18_instructor
+ every_living_character = { limit = { is_alive = yes is_cultivator = yes faith = scope:jg18_instructor.faith }
+ add_character_modifier = { modifier = jg18_resource_grant days = 365 }
+ }
+ jg18_gain_standing = { AMOUNT = 5 }
+}
+jg18_assembly_settle = {
+ save_scope_as = jg18_convener
+ every_living_character = { limit = { is_alive = yes faith = scope:jg18_convener.faith has_trait = sect_leader }
+ add_opinion = { target = scope:jg18_convener modifier = jg18_support_opinion years = 3 }
+ add_character_modifier = { modifier = jg18_assembly_consensus days = 365 }
+ }
+ jg18_gain_standing = { AMOUNT = 5 }
+}
+jg18_call_aid = {
+ save_scope_as = jg18_convener
+ every_living_character = { limit = { jg18_available = yes is_adult = yes has_trait = sect_leader faith = scope:jg18_convener.faith NOT = { this = scope:jg18_convener } }
+ if = { limit = { is_ai = no } add_character_flag = { flag = jg18_aid_requested days = 365 } trigger_event = jg18.0300 }
+ else = { random_list = { 70 = { jg18_gain_standing = { AMOUNT = 5 } scope:jg18_convener = { add_character_modifier = { modifier = jg18_alliance_support days = 730 } } } 30 = { jg18_gain_standing = { AMOUNT = -5 } } } }
+ }
+}
+jg18_challenge_head = {
+ save_scope_as = jg18_challenger
+ set_variable = { name = jg18_rank value = jg18_realm_rank }
+ faith = { var:jg18_alliance_head = { save_scope_as = jg18_incumbent set_variable = { name = jg18_rank value = jg18_realm_rank } } }
+ if = { limit = { OR = { var:jg18_rank > scope:jg18_incumbent.var:jg18_rank AND = { var:jg18_rank = scope:jg18_incumbent.var:jg18_rank prestige > scope:jg18_incumbent.prestige } } }
+ faith = { set_variable = { name = jg18_alliance_head value = scope:jg18_challenger } }
+ add_prestige = 100 scope:jg18_incumbent = { add_opinion = { target = scope:jg18_challenger modifier = jg18_betrayal_opinion years = 5 } }
+ }
+ else = { add_prestige = -50 jg18_gain_standing = { AMOUNT = -5 } }
+}

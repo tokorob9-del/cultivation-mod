@@ -1,0 +1,10 @@
+﻿jg_batch02_ensure_meridians = {
+ if = {
+  limit = {
+   is_alive = yes
+   NOT = { has_active_meridians = yes }
+   NOT = { has_trait = crippled_meridians }
+  }
+  add_trait = poor_meridians
+ }
+}

@@ -1,0 +1,30 @@
+﻿# Bind only after history, when the living emperor belongs to this faith.
+jg20_bind_heavenly_mandate_head = {
+ jg_mandate_ensure_han_emperor_effect = yes
+ if = {
+  limit = {
+   title:h_china = {
+    exists = holder
+    holder = { is_alive = yes faith = faith:heavenly_mandate_bureau }
+   }
+  }
+  faith:heavenly_mandate_bureau = {
+   if = {
+    limit = { NOT = { has_variable = jg20_hegemony_head_bound } }
+    if = {
+     limit = { NOT = { has_doctrine = doctrine_temporal_head } }
+     change_doctrine = doctrine_temporal_head
+    }
+    set_religious_head_title = title:h_china
+    every_faith_rite = {
+     if = {
+      limit = { NOT = { rite_has_doctrine = doctrine_temporal_head } }
+      change_rite_doctrine = doctrine_temporal_head
+     }
+     force_refresh_head_of_rite = yes
+    }
+    set_variable = { name = jg20_hegemony_head_bound value = yes }
+   }
+  }
+ }
+}

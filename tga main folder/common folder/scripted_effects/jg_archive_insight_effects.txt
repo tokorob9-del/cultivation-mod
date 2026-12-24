@@ -1,0 +1,10 @@
+jg_archive_apply_insight = {
+ remove_character_modifier = jg_archive_orthodox_insight
+ remove_character_modifier = jg_archive_demonic_insight
+ remove_character_modifier = jg_archive_unorthodox_insight
+ remove_character_modifier = jg_archive_vagrant_insight
+ if = { limit = { faith = { has_doctrine = tenet_orthodox_cultivation } } add_character_modifier = { modifier = jg_archive_orthodox_insight years = 3 } }
+ else_if = { limit = { faith = { has_doctrine = tenet_demonic_cultivation } } add_character_modifier = { modifier = jg_archive_demonic_insight years = 3 } }
+ else_if = { limit = { faith = { has_doctrine = tenet_unorthodox_cultivation } } add_character_modifier = { modifier = jg_archive_unorthodox_insight years = 3 } }
+ else_if = { limit = { faith = { has_doctrine = tenet_vagrant_cultivation } } add_character_modifier = { modifier = jg_archive_vagrant_insight years = 3 } }
+}

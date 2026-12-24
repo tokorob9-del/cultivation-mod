@@ -1,0 +1,31 @@
+﻿# Root = combat side. Only knights participating on that side are counted.
+jg_formation_refresh_side_effect = {
+ if = {
+  limit = { exists = side_commander }
+  side_commander = {
+   save_scope_as = jg_formation_commander
+   remove_character_modifier = jg_formation_pair
+   remove_character_modifier = jg_formation_circle
+   remove_character_modifier = jg_formation_full
+   set_variable = { name = jg_formation_count value = 0 }
+  }
+  if = {
+   limit = { side_commander = { is_alive = yes is_cultivator = yes jg18_member = yes has_character_flag = jg_formation_trained } }
+   every_side_knight = {
+    limit = {
+     is_alive = yes is_cultivator = yes
+     has_character_flag = jg_formation_trained
+     faith = scope:jg_formation_commander.faith
+     NOT = { this = scope:jg_formation_commander }
+    }
+    scope:jg_formation_commander = { change_variable = { name = jg_formation_count add = 1 } }
+   }
+   side_commander = {
+    if = { limit = { var:jg_formation_count >= 6 } add_character_modifier = { modifier = jg_formation_full days = 30 } }
+    else_if = { limit = { var:jg_formation_count >= 4 } add_character_modifier = { modifier = jg_formation_circle days = 30 } }
+    else_if = { limit = { var:jg_formation_count >= 2 } add_character_modifier = { modifier = jg_formation_pair days = 30 } }
+   }
+  }
+  side_commander = { remove_variable = jg_formation_count }
+ }
+}

@@ -1,0 +1,56 @@
+jd_gain_local_reputation_effect = {
+	if = {
+		limit = { has_character_modifier = jd_local_reputation_negative }
+		remove_character_modifier = jd_local_reputation_negative
+	}
+	add_character_modifier = {
+		modifier = jd_local_reputation_positive
+		years = 5
+	}
+}
+
+jd_gain_martial_reputation_effect = {
+	add_character_modifier = {
+		modifier = jd_martial_reputation_known
+		years = 5
+	}
+}
+
+jd_gain_respected_martial_reputation_effect = {
+	add_character_modifier = {
+		modifier = jd_martial_reputation_respected
+		years = 5
+	}
+}
+
+jd_gain_military_trust_effect = {
+	add_character_modifier = {
+		modifier = jd_military_trust_low
+		years = 5
+	}
+}
+
+jd_gain_respected_military_trust_effect = {
+	add_character_modifier = {
+		modifier = jd_military_trust_respected
+		years = 5
+	}
+}
+
+jd_gain_criminal_suspicion_effect = {
+	add_character_modifier = {
+		modifier = jd_criminal_suspicion
+		years = 3
+	}
+}
+
+jd_repair_bad_reputation_effect = {
+	if = {
+		limit = { has_character_modifier = jd_local_reputation_negative }
+		remove_character_modifier = jd_local_reputation_negative
+	}
+	if = {
+		limit = { has_character_modifier = jd_criminal_suspicion }
+		remove_character_modifier = jd_criminal_suspicion
+	}
+}

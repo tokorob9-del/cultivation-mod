@@ -1,0 +1,593 @@
+﻿# ============================================
+# РАСЧЁТ ДУХОВНОГО ТАЛАНТА РЕБЁНКА ПРИ РОЖДЕНИИ
+# ============================================
+
+jgasc_cultivation_calculate_child_talent_effect = {
+	# Сохраняем временные скоупы родителей
+	if = {
+		limit = { exists = scope:mother }
+		scope:mother = { save_temporary_scope_as = child_mother }
+	}
+	if = {
+		limit = { exists = scope:real_father }
+		scope:real_father = { save_temporary_scope_as = child_father }
+	}
+	else_if = {
+		limit = { exists = scope:father }
+		scope:father = { save_temporary_scope_as = child_father }
+	}
+
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					exists = scope:child_mother
+					scope:child_mother = {
+						OR = {
+							jgasc_is_cultivator = yes
+							jgasc_has_meridians = yes
+						}
+					}
+				}
+				AND = {
+					exists = scope:child_father
+					scope:child_father = {
+						OR = {
+							jgasc_is_cultivator = yes
+							jgasc_has_meridians = yes
+						}
+					}
+				}
+			}
+		}
+
+		# 1. Гарантированно удаляем случайно выданные движком меридианы
+		remove_trait = poor_meridians
+		remove_trait = normal_meridians
+		remove_trait = good_meridians
+		remove_trait = excellent_meridians
+		remove_trait = heavenly_meridians
+
+		# 2. Проверяем взаимный союз Парного Культивирования между Отцом и Матерью
+		set_variable = { name = dual_cultivation_union_active value = 0 }
+		if = {
+			limit = {
+				exists = scope:child_mother
+				exists = scope:child_father
+				scope:child_mother = {
+					has_character_modifier = jgasc_active_dual_cultivation_modifier
+					has_variable = dual_cultivation_partner
+					var:dual_cultivation_partner = scope:child_father
+				}
+				scope:child_father = {
+					has_character_modifier = jgasc_active_dual_cultivation_modifier
+					has_variable = dual_cultivation_partner
+					var:dual_cultivation_partner = scope:child_mother
+				}
+			}
+			set_variable = { name = dual_cultivation_union_active value = 1 }
+		}
+
+		# 3. Пересчитываем веса меридианов ребёнка на основе ГЕНЕТИКИ МЕРИДИАНОВ РОДИТЕЛЕЙ + стадий
+		random_list = {
+			# Скудные меридианы (poor_meridians — "Позор семьи")
+			20 = {
+				# Союз Парного Культивирования даёт 100% защиту от позора семьи
+				modifier = {
+					factor = 0.5
+					var:dual_cultivation_union_active >= 1
+				}
+				# Оба родителя Poor (Скудные)
+				modifier = {
+					add = 45
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = poor_meridians }
+					scope:child_father = { has_trait = poor_meridians }
+				}
+				# Один родитель Poor, второй Normal
+				modifier = {
+					add = 25
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = poor_meridians } scope:child_father = { has_trait = normal_meridians } }
+						AND = { scope:child_father = { has_trait = poor_meridians } scope:child_mother = { has_trait = normal_meridians } }
+					}
+				}
+				# Снижение от высоких меридианов
+				modifier = {
+					add = -10
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { has_trait = good_meridians } }
+						AND = { exists = scope:child_father scope:child_father = { has_trait = good_meridians } }
+					}
+				}
+				modifier = {
+					add = -15
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { has_trait = excellent_meridians } }
+						AND = { exists = scope:child_father scope:child_father = { has_trait = excellent_meridians } }
+					}
+				}
+				modifier = {
+					add = -18
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { has_trait = heavenly_meridians } }
+						AND = { exists = scope:child_father scope:child_father = { has_trait = heavenly_meridians } }
+					}
+				}
+				# Снижение от стадии культивации (очищение крови)
+				modifier = {
+					add = -3
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_foundation_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_foundation_plus = yes } }
+					}
+				}
+				modifier = {
+					add = -5
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_nascent_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_nascent_plus = yes } }
+					}
+				}
+				modifier = {
+					add = -10
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_dao_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_dao_plus = yes } }
+					}
+				}
+				set_variable = { name = spiritual_roots_potential value = 1 }
+			}
+
+			# Обычные меридианы (normal_meridians)
+			60 = {
+				modifier = {
+					add = -25
+					var:dual_cultivation_union_active >= 1
+				}
+				# Оба Poor
+				modifier = {
+					add = -30
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = poor_meridians }
+					scope:child_father = { has_trait = poor_meridians }
+				}
+				# Оба Good
+				modifier = {
+					add = -43
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = good_meridians }
+					scope:child_father = { has_trait = good_meridians }
+				}
+				# Оба Excellent
+				modifier = {
+					add = -56
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = excellent_meridians }
+					scope:child_father = { has_trait = excellent_meridians }
+				}
+				# Оба Heavenly
+				modifier = {
+					add = -59
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = heavenly_meridians }
+					scope:child_father = { has_trait = heavenly_meridians }
+				}
+				# Снижение от стадии
+				modifier = {
+					add = -5
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_nascent_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_nascent_plus = yes } }
+					}
+				}
+				modifier = {
+					add = -10
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_dao_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_dao_plus = yes } }
+					}
+				}
+				set_variable = { name = spiritual_roots_potential value = 2 }
+			}
+
+			# Хорошие меридианы (good_meridians)
+			17 = {
+				modifier = {
+					add = 15
+					var:dual_cultivation_union_active >= 1
+				}
+				# Оба Poor
+				modifier = {
+					add = -12
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = poor_meridians }
+					scope:child_father = { has_trait = poor_meridians }
+				}
+				# Оба Good
+				modifier = {
+					add = 38
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = good_meridians }
+					scope:child_father = { has_trait = good_meridians }
+				}
+				# Один Good, один Excellent
+				modifier = {
+					add = 18
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = good_meridians } scope:child_father = { has_trait = excellent_meridians } }
+						AND = { scope:child_father = { has_trait = good_meridians } scope:child_mother = { has_trait = excellent_meridians } }
+					}
+				}
+				# Один Good, один Heavenly
+				modifier = {
+					add = 8
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = good_meridians } scope:child_father = { has_trait = heavenly_meridians } }
+						AND = { scope:child_father = { has_trait = good_meridians } scope:child_mother = { has_trait = heavenly_meridians } }
+					}
+				}
+				# Прирост от стадий
+				modifier = {
+					add = 3
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_foundation_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_foundation_plus = yes } }
+					}
+				}
+				modifier = {
+					add = 5
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_nascent_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_nascent_plus = yes } }
+					}
+				}
+				set_variable = { name = spiritual_roots_potential value = 3 }
+			}
+
+			# Превосходные меридианы (excellent_meridians)
+			3 = {
+				modifier = {
+					add = 10
+					var:dual_cultivation_union_active >= 1
+				}
+				# Оба Good
+				modifier = {
+					add = 19
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = good_meridians }
+					scope:child_father = { has_trait = good_meridians }
+				}
+				# Один Good, один Excellent
+				modifier = {
+					add = 44
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = good_meridians } scope:child_father = { has_trait = excellent_meridians } }
+						AND = { scope:child_father = { has_trait = good_meridians } scope:child_mother = { has_trait = excellent_meridians } }
+					}
+				}
+				# Оба Excellent
+				modifier = {
+					add = 57
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = excellent_meridians }
+					scope:child_father = { has_trait = excellent_meridians }
+				}
+				# Один Excellent, один Heavenly
+				modifier = {
+					add = 47
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = excellent_meridians } scope:child_father = { has_trait = heavenly_meridians } }
+						AND = { scope:child_father = { has_trait = excellent_meridians } scope:child_mother = { has_trait = heavenly_meridians } }
+					}
+				}
+				# Прирост от стадий
+				modifier = {
+					add = 4
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_nascent_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_nascent_plus = yes } }
+					}
+				}
+				modifier = {
+					add = 7
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_dao_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_dao_plus = yes } }
+					}
+				}
+				set_variable = { name = spiritual_roots_potential value = 4 }
+			}
+
+			# Небесные меридианы (heavenly_meridians)
+			0 = {
+				modifier = {
+					add = 5
+					var:dual_cultivation_union_active >= 1
+				}
+				# Оба Good
+				modifier = {
+					add = 3
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = good_meridians }
+					scope:child_father = { has_trait = good_meridians }
+				}
+				# Один Good, один Excellent
+				modifier = {
+					add = 7
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = good_meridians } scope:child_father = { has_trait = excellent_meridians } }
+						AND = { scope:child_father = { has_trait = good_meridians } scope:child_mother = { has_trait = excellent_meridians } }
+					}
+				}
+				# Оба Excellent
+				modifier = {
+					add = 15
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = excellent_meridians }
+					scope:child_father = { has_trait = excellent_meridians }
+				}
+				# Один Excellent, один Heavenly
+				modifier = {
+					add = 38
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = excellent_meridians } scope:child_father = { has_trait = heavenly_meridians } }
+						AND = { scope:child_father = { has_trait = excellent_meridians } scope:child_mother = { has_trait = heavenly_meridians } }
+					}
+				}
+				# Оба Heavenly
+				modifier = {
+					add = 60
+					exists = scope:child_mother
+					exists = scope:child_father
+					scope:child_mother = { has_trait = heavenly_meridians }
+					scope:child_father = { has_trait = heavenly_meridians }
+				}
+				# Один Good, один Heavenly
+				modifier = {
+					add = 20
+					exists = scope:child_mother
+					exists = scope:child_father
+					OR = {
+						AND = { scope:child_mother = { has_trait = good_meridians } scope:child_father = { has_trait = heavenly_meridians } }
+						AND = { scope:child_father = { has_trait = good_meridians } scope:child_mother = { has_trait = heavenly_meridians } }
+					}
+				}
+				# Прирост от стадий
+				modifier = {
+					add = 1
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_nascent_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_nascent_plus = yes } }
+					}
+				}
+				modifier = {
+					add = 3
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_dao_plus = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_dao_plus = yes } }
+					}
+				}
+				modifier = {
+					add = 5
+					OR = {
+						AND = { exists = scope:child_mother scope:child_mother = { jgasc_is_immortal_ascension_cultivator = yes } }
+						AND = { exists = scope:child_father scope:child_father = { jgasc_is_immortal_ascension_cultivator = yes } }
+					}
+				}
+				set_variable = { name = spiritual_roots_potential value = 5 }
+			}
+		}
+
+        # Shared yin/yang/poison lineages inherit through their canonical genetic traits.
+        # A yin-yang union can still produce the unique lightning constitution.
+        if = {
+            limit = { exists = scope:child_mother exists = scope:child_father
+                NOT = { has_trait = jgasc_lightning_constitution }
+                OR = {
+                    AND = { scope:child_father = { jg_batch11_has_yang_blood = yes } scope:child_mother = { jg_batch11_has_yin_blood = yes } }
+                    AND = { scope:child_father = { jg_batch11_has_yin_blood = yes } scope:child_mother = { jg_batch11_has_yang_blood = yes } }
+                }
+            }
+            random_list = { 80 = { } 20 = { add_trait = jgasc_lightning_constitution } }
+        }
+
+		# 5. Ивент "Рождение Небесного Вундеркинда"
+		if = {
+			limit = {
+				OR = {
+					# Оба родителя Зарождающаяся Душа или выше
+					AND = {
+						exists = scope:child_mother
+						exists = scope:child_father
+						scope:child_mother = { jgasc_is_nascent_plus = yes }
+						scope:child_father = { jgasc_is_nascent_plus = yes }
+					}
+					# Или хотя бы один родитель Отсечение Духа / Дао / Вознесение
+					AND = {
+						exists = scope:child_mother
+						scope:child_mother = { jgasc_is_spirit_plus = yes }
+					}
+					AND = {
+						exists = scope:child_father
+						scope:child_father = { jgasc_is_spirit_plus = yes }
+					}
+				}
+			}
+			random_list = {
+				# Неудача
+				95 = {
+					modifier = {
+						add = -3
+						scope:child_mother = { jgasc_is_dao_plus = yes }
+						scope:child_father = { jgasc_is_dao_plus = yes }
+					}
+					modifier = {
+						add = -4
+						scope:child_mother = { jgasc_is_immortal_ascension_cultivator = yes }
+						scope:child_father = { jgasc_is_immortal_ascension_cultivator = yes }
+					}
+					modifier = {
+						add = -3
+						var:dual_cultivation_union_active >= 1
+					}
+					min = 85
+				}
+				# Успех: Рождение Небесного Гения
+				5 = {
+					modifier = {
+						add = 3
+						scope:child_mother = { jgasc_is_dao_plus = yes }
+						scope:child_father = { jgasc_is_dao_plus = yes }
+					}
+					modifier = {
+						add = 4
+						scope:child_mother = { jgasc_is_immortal_ascension_cultivator = yes }
+						scope:child_father = { jgasc_is_immortal_ascension_cultivator = yes }
+					}
+					modifier = {
+						add = 3
+						var:dual_cultivation_union_active >= 1
+					}
+
+					remove_trait = poor_meridians
+					remove_trait = normal_meridians
+					remove_trait = good_meridians
+					remove_trait = excellent_meridians
+					set_variable = { name = spiritual_roots_potential value = 5 }
+					add_trait = heavenly_meridians
+					add_character_modifier = jgasc_heavenly_prodigy_modifier
+
+					
+
+					save_scope_as = child
+					if = {
+						limit = { exists = scope:child_mother }
+						scope:child_mother = {
+							trigger_event = {
+								id = jgasc_cultivation_birth_event.001
+							}
+						}
+					}
+					if = {
+						limit = { exists = scope:child_father }
+						scope:child_father = {
+							trigger_event = {
+								id = jgasc_cultivation_birth_event.001
+							}
+						}
+					}
+				}
+			}
+		}
+		if = { limit = { NOT = { has_trait = crippled_meridians } has_variable = spiritual_roots_potential }
+ switch = { trigger = var:spiritual_roots_potential
+ 1 = { add_trait = poor_meridians } 2 = { add_trait = normal_meridians }
+ 3 = { add_trait = good_meridians } 4 = { add_trait = excellent_meridians }
+ 5 = { add_trait = heavenly_meridians }
+ }
+ }
+ remove_variable = dual_cultivation_union_active
+	}
+}
+
+# ============================================
+# ИНИЦИАЛИЗАЦИЯ ДУХОВНЫХ КОРНЕЙ ПРИ СТАРТЕ ИГРЫ
+# ============================================
+jgasc_cultivation_init_spiritual_roots_on_game_start_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = spiritual_roots_potential }
+		}
+		if = {
+			limit = { has_trait = heavenly_meridians }
+			set_variable = { name = spiritual_roots_potential value = 5 }
+		}
+		else_if = {
+			limit = { has_trait = excellent_meridians }
+			set_variable = { name = spiritual_roots_potential value = 4 }
+		}
+		else_if = {
+			limit = { has_trait = good_meridians }
+			set_variable = { name = spiritual_roots_potential value = 3 }
+		}
+		else_if = {
+			limit = { has_trait = normal_meridians }
+			set_variable = { name = spiritual_roots_potential value = 2 }
+		}
+		else_if = {
+			limit = { has_trait = poor_meridians }
+			set_variable = { name = spiritual_roots_potential value = 1 }
+		}
+		else = {
+			random_list = {
+				60 = {
+					modifier = {
+						add = -20
+						OR = {
+							has_trait = intellect_good_3
+							has_trait = intellect_good_2
+							has_trait = intellect_good_1
+							has_trait = shrewd
+						}
+					}
+					set_variable = { name = spiritual_roots_potential value = 1 }
+				}
+				30 = {
+					set_variable = { name = spiritual_roots_potential value = 2 }
+				}
+				8 = {
+					modifier = {
+						add = 10
+						OR = {
+							has_trait = intellect_good_3
+							has_trait = intellect_good_2
+							has_trait = intellect_good_1
+							has_trait = shrewd
+						}
+					}
+					set_variable = { name = spiritual_roots_potential value = 3 }
+				}
+				18 = {
+					modifier = {
+						add = 10
+						has_trait = intellect_good_3
+					}
+					set_variable = { name = spiritual_roots_potential value = 4 }
+				}
+				2 = {
+					modifier = {
+						add = 5
+						has_trait = intellect_good_3
+					}
+					set_variable = { name = spiritual_roots_potential value = 5 }
+				}
+			}
+		}
+	}
+}

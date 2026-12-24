@@ -1,0 +1,57 @@
+﻿jg_council_count_effect = {
+ save_scope_as = jg_council_head
+ set_variable = { name = jg_council_old_count value = 0 }
+ set_variable = { name = jg_council_open_count value = 0 }
+ set_variable = { name = jg_council_unaligned_count value = 0 }
+ every_living_character = {
+  limit = { is_alive = yes faith = scope:jg_council_head.faith exists = var:jg18_patron var:jg18_patron = scope:jg_council_head NOT = { this = scope:jg_council_head } }
+  if = { limit = { has_character_flag = jg_lineage_old_hall } scope:jg_council_head = { change_variable = { name = jg_council_old_count add = 1 } } }
+  else_if = { limit = { has_character_flag = jg_lineage_open_gate } scope:jg_council_head = { change_variable = { name = jg_council_open_count add = 1 } } }
+  else = { scope:jg_council_head = { change_variable = { name = jg_council_unaligned_count add = 1 } } }
+ }
+}
+jg_council_clear_policy_effect = {
+ remove_character_flag = jg_council_old_policy
+ remove_character_flag = jg_council_open_policy
+ remove_character_flag = jg_council_compromise_policy
+ remove_character_modifier = jg_council_old_policy
+ remove_character_modifier = jg_council_open_policy
+ remove_character_modifier = jg_council_compromise_policy
+}
+jg_council_apply_old_effect = {
+ save_scope_as = jg_council_head
+ jg_council_clear_policy_effect = yes
+ add_character_flag = { flag = jg_council_old_policy days = 730 }
+ add_character_modifier = { modifier = jg_council_old_policy days = 730 }
+ every_living_character = {
+  limit = { is_alive = yes faith = scope:jg_council_head.faith exists = var:jg18_patron var:jg18_patron = scope:jg_council_head NOT = { this = scope:jg_council_head } }
+  if = { limit = { has_character_flag = jg_lineage_old_hall } add_opinion = { target = scope:jg_council_head modifier = jg_council_favored years = 2 } }
+  else_if = { limit = { has_character_flag = jg_lineage_open_gate } add_opinion = { target = scope:jg_council_head modifier = jg_council_overruled years = 2 } }
+ }
+ if = { limit = { var:jg_council_old_count >= var:jg_council_open_count } add_prestige = 40 }
+ else = { add_stress = 15 }
+}
+jg_council_apply_open_effect = {
+ save_scope_as = jg_council_head
+ jg_council_clear_policy_effect = yes
+ add_character_flag = { flag = jg_council_open_policy days = 730 }
+ add_character_modifier = { modifier = jg_council_open_policy days = 730 }
+ every_living_character = {
+  limit = { is_alive = yes faith = scope:jg_council_head.faith exists = var:jg18_patron var:jg18_patron = scope:jg_council_head NOT = { this = scope:jg_council_head } }
+  if = { limit = { has_character_flag = jg_lineage_open_gate } add_opinion = { target = scope:jg_council_head modifier = jg_council_favored years = 2 } }
+  else_if = { limit = { has_character_flag = jg_lineage_old_hall } add_opinion = { target = scope:jg_council_head modifier = jg_council_overruled years = 2 } }
+ }
+ if = { limit = { var:jg_council_open_count >= var:jg_council_old_count } add_prestige = 40 }
+ else = { add_stress = 15 }
+}
+jg_council_apply_compromise_effect = {
+ save_scope_as = jg_council_head
+ jg_council_clear_policy_effect = yes
+ add_character_flag = { flag = jg_council_compromise_policy days = 730 }
+ add_character_modifier = { modifier = jg_council_compromise_policy days = 730 }
+ add_stress = 10
+ every_living_character = {
+  limit = { is_alive = yes faith = scope:jg_council_head.faith exists = var:jg18_patron var:jg18_patron = scope:jg_council_head NOT = { this = scope:jg_council_head } }
+  add_opinion = { target = scope:jg_council_head modifier = jg_council_heard years = 2 }
+ }
+}

@@ -1,0 +1,6 @@
+jgsm_ui_available = { scope = character is_shown = { is_alive = yes jgsm_member = yes } }
+jgsm_ui_refresh = { scope = character is_valid = { is_ai = no jgsm_member = yes } effect = {
+ jgsm_resolve = yes jgsm_sync_member = yes clear_variable_list = jgsm_ui_members
+ save_scope_as = jgsm_ui_viewer
+ var:jgsm_anchor = { jgsm_refresh_facilities = yes every_in_list = { variable = jgsm_members limit = { jgsm_disciple = yes jgsm_anchor_current = yes var:jgsm_anchor = scope:jgsm_ui_viewer.var:jgsm_anchor } save_scope_as = jgsm_ui_person scope:jgsm_ui_viewer = { add_to_variable_list = { name = jgsm_ui_members target = scope:jgsm_ui_person } } } }
+} }

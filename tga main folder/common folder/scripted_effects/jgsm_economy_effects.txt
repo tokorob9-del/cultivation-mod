@@ -1,0 +1,175 @@
+jgsm_refresh_facilities = {
+ save_scope_as = jgsm_production_house
+ set_variable = { name = jgsm_capacity value = 20 }
+ set_variable = { name = jgsm_garden_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_garden_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_garden_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_garden_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_garden_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_garden_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_garden_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_library_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_library_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_library_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_library_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_library_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_library_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_library_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_grounds_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_grounds_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_grounds_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_grounds_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_grounds_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_grounds_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_grounds_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_array_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_array_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_array_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_array_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_array_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_array_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_array_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_ward_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_ward_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_ward_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_ward_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_ward_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_ward_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_ward_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_market_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_market_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_market_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_market_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_market_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_market_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_market_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_forge_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_forge_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_forge_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_forge_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_forge_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_forge_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_forge_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_talismans_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_talismans_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_talismans_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_talismans_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_talismans_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_talismans_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_talismans_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_quarters_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_quarters_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_quarters_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_quarters_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_quarters_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_quarters_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_quarters_level value = 1 } } }
+ } }
+ set_variable = { name = jgsm_enclosure_level value = 0 }
+ if = { limit = { exists = capital_barony.title_province } capital_barony.title_province = {
+  if = { limit = { has_building = jgsm_enclosure_03 } scope:jgsm_production_house = { set_variable = { name = jgsm_enclosure_level value = 3 } } }
+  else_if = { limit = { has_building = jgsm_enclosure_02 } scope:jgsm_production_house = { set_variable = { name = jgsm_enclosure_level value = 2 } } }
+  else_if = { limit = { has_building = jgsm_enclosure_01 } scope:jgsm_production_house = { set_variable = { name = jgsm_enclosure_level value = 1 } } }
+ } }
+ every_in_list = { variable = jgsm_estates
+  limit = { exists = holder holder = { jgsm_member = yes var:jg18_patron = scope:jgsm_production_house.var:jgsm_charter_head } var:jgsm_estate_anchor = scope:jgsm_production_house }
+  capital_barony.title_province = {
+   if = { limit = { has_building = jgsm_garden_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_garden_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_garden_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_garden_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_garden_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_garden_level add = 1 } } }
+   if = { limit = { has_building = jgsm_library_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_library_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_library_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_library_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_library_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_library_level add = 1 } } }
+   if = { limit = { has_building = jgsm_grounds_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_grounds_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_grounds_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_grounds_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_grounds_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_grounds_level add = 1 } } }
+   if = { limit = { has_building = jgsm_array_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_array_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_array_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_array_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_array_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_array_level add = 1 } } }
+   if = { limit = { has_building = jgsm_ward_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_ward_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_ward_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_ward_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_ward_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_ward_level add = 1 } } }
+   if = { limit = { has_building = jgsm_market_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_market_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_market_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_market_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_market_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_market_level add = 1 } } }
+   if = { limit = { has_building = jgsm_forge_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_forge_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_forge_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_forge_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_forge_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_forge_level add = 1 } } }
+   if = { limit = { has_building = jgsm_talismans_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_talismans_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_talismans_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_talismans_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_talismans_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_talismans_level add = 1 } } }
+   if = { limit = { has_building = jgsm_quarters_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_quarters_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_quarters_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_quarters_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_quarters_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_quarters_level add = 1 } } }
+   if = { limit = { has_building = jgsm_enclosure_03 } scope:jgsm_production_house = { change_variable = { name = jgsm_enclosure_level add = 3 } } }
+   else_if = { limit = { has_building = jgsm_enclosure_02 } scope:jgsm_production_house = { change_variable = { name = jgsm_enclosure_level add = 2 } } }
+   else_if = { limit = { has_building = jgsm_enclosure_01 } scope:jgsm_production_house = { change_variable = { name = jgsm_enclosure_level add = 1 } } }
+  }
+ }
+ change_variable = { name = jgsm_capacity add = { value = var:jgsm_quarters_level multiply = 10 } }
+ if = { limit = { var:jgsm_capacity > 200 } set_variable = { name = jgsm_capacity value = 200 } }
+ set_variable = { name = jgsm_enrolled value = 0 }
+ every_in_list = { variable = jgsm_members limit = { jgsm_disciple = yes jgsm_anchor_current = yes var:jgsm_anchor = scope:jgsm_production_house }
+  scope:jgsm_production_house = { change_variable = { name = jgsm_enrolled add = 1 } }
+ }
+
+}
+jgsm_annual_settlement = {
+ jgsm_initialize_anchor = yes
+ if = { limit = { OR = { NOT = { has_variable = jgsm_last_year } var:jgsm_last_year < current_year } }
+  set_variable = { name = jgsm_last_year value = current_year }
+  jgsm_refresh_facilities = yes save_scope_as = jgsm_budget_house
+  if = { limit = { var:jgsm_array_level >= 1 NOT = { has_county_modifier = jgsm_vein_decline } }
+   if = { limit = { var:jgsm_materials >= 2 } change_variable = { name = jgsm_materials subtract = 2 } }
+   else = { random = { chance = 20 add_county_modifier = { modifier = jgsm_vein_decline years = 10 } } }
+  }
+  # Income is modest and automatic; no personal money is silently deducted.
+  change_variable = { name = jgsm_treasury add = { value = var:jgsm_market_level multiply = 8 } }
+  change_variable = { name = jgsm_materials add = { value = var:jgsm_forge_level multiply = 6 add = var:jgsm_market_level } }
+  change_variable = { name = jgsm_herbs add = { value = var:jgsm_garden_level multiply = 6 } }
+  if = { limit = { holder = { jgsm_valid_alchemy = yes } var:jgsm_herbs >= 2 var:jg_shared_medicine <= 10 }
+   change_variable = { name = jgsm_herbs subtract = 2 } change_variable = { name = jg_shared_medicine add = 2 }
+  }
+  if = { limit = { holder = { jgsm_valid_talismans = yes } var:jgsm_talismans_level >= 1 var:jgsm_materials >= 2 var:jg_shared_talismans <= 4 }
+   change_variable = { name = jgsm_materials subtract = 2 } change_variable = { name = jg_shared_talismans add = 2 }
+  }
+  set_variable = { name = jgsm_supported value = 0 } set_variable = { name = jgsm_unfunded value = 0 } set_variable = { name = jgsm_enrolled value = 0 }
+  # Every recorded living member is checked; roster ordering never omits ordinary support.
+  every_in_list = { variable = jgsm_members
+   if = { limit = { jgsm_disciple = yes jgsm_anchor_current = yes var:jgsm_anchor = scope:jgsm_budget_house }
+    scope:jgsm_budget_house = { change_variable = { name = jgsm_enrolled add = 1 } }
+    if = { limit = { age >= 6 }
+     save_scope_value_as = { name = jgsm_annual_gold value = jgsm_support_gold }
+     save_scope_value_as = { name = jgsm_annual_material value = jgsm_support_material }
+     if = { limit = { scope:jgsm_budget_house = { var:jgsm_treasury >= scope:jgsm_annual_gold var:jgsm_materials >= scope:jgsm_annual_material } }
+      scope:jgsm_budget_house = { change_variable = { name = jgsm_treasury subtract = scope:jgsm_annual_gold } change_variable = { name = jgsm_materials subtract = scope:jgsm_annual_material } change_variable = { name = jgsm_supported add = 1 } }
+      set_variable = { name = jgsm_supported_year value = current_year }
+      remove_character_modifier = jgsm_allowance_arrears add_character_modifier = { modifier = jgsm_branch_supported days = 365 }
+
+     }
+     else = { scope:jgsm_budget_house = { change_variable = { name = jgsm_unfunded add = 1 } } remove_character_modifier = jgsm_branch_supported add_character_modifier = { modifier = jgsm_allowance_arrears days = 365 } jg18_gain_standing = { AMOUNT = -2 } }
+    }
+   }
+  }
+  # Source ordering: every living allowance settles before discretionary lessons.
+  every_in_list = { variable = jgsm_members
+   limit = { jgsm_disciple = yes jgsm_anchor_current = yes var:jgsm_anchor = scope:jgsm_budget_house has_variable = jgsm_supported_year var:jgsm_supported_year = current_year }
+      if = { limit = { jgsm_can_train = yes jgsm_sponsor_available = yes }
+       jgsm_current_realm_lesson = { AMOUNT = 5 }
+       if = { limit = { has_trait = jgsm_disciple_inner } jgsm_current_realm_lesson = { AMOUNT = 3 } }
+       if = { limit = { has_trait = jgsm_disciple_true } jgsm_current_realm_lesson = { AMOUNT = 6 } }
+       if = { limit = { scope:jgsm_budget_house.var:jgsm_library_level >= 1 } jgsm_current_realm_lesson = { AMOUNT = 2 } }
+       if = { limit = { scope:jgsm_budget_house.var:jgsm_array_level >= 1 scope:jgsm_budget_house.var:jgsm_materials >= 1 scope:jgsm_budget_house = { NOT = { has_county_modifier = jgsm_vein_decline } } } scope:jgsm_budget_house = { change_variable = { name = jgsm_materials subtract = 1 } } jgsm_current_realm_lesson = { AMOUNT = 3 } }
+      }
+  }
+  if = { limit = { var:jgsm_unfunded > 0 } change_variable = { name = jgsm_morale subtract = 5 } }
+  else = { change_variable = { name = jgsm_morale add = 3 } }
+  if = { limit = { var:jgsm_morale < 0 } set_variable = { name = jgsm_morale value = 0 } }
+  if = { limit = { var:jgsm_morale > 100 } set_variable = { name = jgsm_morale value = 100 } }
+  if = { limit = { var:jgsm_materials > 500 } set_variable = { name = jgsm_materials value = 500 } }
+  if = { limit = { var:jgsm_herbs > 200 } set_variable = { name = jgsm_herbs value = 200 } }
+ }
+}
+jgsm_current_realm_lesson = { if = { limit = { jgsm_can_train = yes NOT = { has_trait = cultivation_true_immortal } }
+ if = { limit = { has_trait = cultivation_entering_nirvana } add_trait_xp = { trait = cultivation_entering_nirvana value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_sacred_vessel } add_trait_xp = { trait = cultivation_sacred_vessel value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_star_shattering } add_trait_xp = { trait = cultivation_star_shattering value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_integration } add_trait_xp = { trait = cultivation_integration value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_four_axis } add_trait_xp = { trait = cultivation_four_axis value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_heavenly_being } add_trait_xp = { trait = cultivation_heavenly_being value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_nascent_soul } add_trait_xp = { trait = cultivation_nascent_soul value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_core_formation } add_trait_xp = { trait = cultivation_core_formation value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_qi_building } add_trait_xp = { trait = cultivation_qi_building value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_qi_refining } add_trait_xp = { trait = cultivation_qi_refining value = $AMOUNT$ } }
+ else_if = { limit = { has_trait = cultivation_qi_gathering } add_trait_xp = { trait = cultivation_qi_gathering value = $AMOUNT$ } }
+} }

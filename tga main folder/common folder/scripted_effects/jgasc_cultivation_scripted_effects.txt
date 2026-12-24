@@ -1,0 +1,81 @@
+﻿jgasc_start_cultivating_event_effect = { if = { limit = { jgasc_is_cultivator = no } add_trait = cultivation_qi_gathering add_trait_xp = { trait = cultivation_qi_gathering value = 1 } } }
+
+jgasc_convert_to_demonic_cultivation_effect = { add_character_flag = demonic_cultivator if = { limit = { NOT = { has_trait = jianghu_demonic } } add_trait = jianghu_demonic } }
+
+jgasc_cultivation_init_unassigned_tracks_effect = { jg_batch02_ensure_meridians = yes }
+
+jgasc_wound_cultivation_character = {
+    add_trait = wounded_1
+}
+
+jgasc_improve_meridians = {
+    if = {
+        limit = { has_trait = poor_meridians }
+        remove_trait = poor_meridians
+        add_trait = normal_meridians
+    }
+    else_if = {
+        limit = { has_trait = normal_meridians }
+        remove_trait = normal_meridians
+        add_trait = good_meridians
+    }
+    else_if = {
+        limit = { has_trait = good_meridians }
+        remove_trait = good_meridians
+        add_trait = excellent_meridians
+    }
+    else_if = {
+        limit = { has_trait = excellent_meridians }
+        remove_trait = excellent_meridians
+        add_trait = heavenly_meridians
+    }
+    else_if = {
+        limit = {
+            NOT = {
+                OR = {
+                    has_trait = poor_meridians
+                    has_trait = normal_meridians
+                    has_trait = good_meridians
+                    has_trait = excellent_meridians
+                    has_trait = heavenly_meridians
+                }
+            }
+        }
+        add_trait = normal_meridians
+    }
+}
+
+jgasc_earn_cultivation_xp = {
+        jgasc_cultivation_ensure_peak_polishing_variables_effect = yes
+        jgasc_cultivation_set_peak_polishing_realm_values_effect = yes
+        if = { limit = { jgasc_breakthrough_threshold = yes }
+            change_variable = { name = cultivation_peak_polishing_years add = 1 }
+            if = { limit = { var:cultivation_peak_polishing_years > var:cultivation_peak_polishing_max_years }
+                set_variable = { name = cultivation_peak_polishing_years value = var:cultivation_peak_polishing_max_years } }
+        } else = { switch = { trigger = has_trait cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_qi_refining = { add_trait_xp = { trait = cultivation_qi_refining value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_four_axis = { add_trait_xp = { trait = cultivation_four_axis value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_star_shattering = { add_trait_xp = { trait = cultivation_star_shattering value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_sacred_vessel = { add_trait_xp = { trait = cultivation_sacred_vessel value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_entering_nirvana = { add_trait_xp = { trait = cultivation_entering_nirvana value = jgasc_cultivation_xp_for_yearly_progress } } cultivation_true_immortal = { add_trait_xp = { trait = cultivation_true_immortal value = jgasc_cultivation_xp_for_yearly_progress } } } }
+        jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+    }
+
+jgasc_earn_cultivation_xp_doubled = {
+        jgasc_cultivation_ensure_peak_polishing_variables_effect = yes
+        jgasc_cultivation_set_peak_polishing_realm_values_effect = yes
+        if = { limit = { jgasc_breakthrough_threshold = yes }
+            change_variable = { name = cultivation_peak_polishing_years add = 2 }
+            if = { limit = { var:cultivation_peak_polishing_years > var:cultivation_peak_polishing_max_years }
+                set_variable = { name = cultivation_peak_polishing_years value = var:cultivation_peak_polishing_max_years } }
+        } else = { switch = { trigger = has_trait cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_qi_refining = { add_trait_xp = { trait = cultivation_qi_refining value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_four_axis = { add_trait_xp = { trait = cultivation_four_axis value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_star_shattering = { add_trait_xp = { trait = cultivation_star_shattering value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_sacred_vessel = { add_trait_xp = { trait = cultivation_sacred_vessel value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_entering_nirvana = { add_trait_xp = { trait = cultivation_entering_nirvana value = jgasc_cultivation_xp_for_yearly_progress_doubled } } cultivation_true_immortal = { add_trait_xp = { trait = cultivation_true_immortal value = jgasc_cultivation_xp_for_yearly_progress_doubled } } } }
+        jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+    }
+
+jgasc_earn_cultivation_xp_tripled = {
+        jgasc_cultivation_ensure_peak_polishing_variables_effect = yes
+        jgasc_cultivation_set_peak_polishing_realm_values_effect = yes
+        if = { limit = { jgasc_breakthrough_threshold = yes }
+            change_variable = { name = cultivation_peak_polishing_years add = 3 }
+            if = { limit = { var:cultivation_peak_polishing_years > var:cultivation_peak_polishing_max_years }
+                set_variable = { name = cultivation_peak_polishing_years value = var:cultivation_peak_polishing_max_years } }
+        } else = { switch = { trigger = has_trait cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_qi_refining = { add_trait_xp = { trait = cultivation_qi_refining value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_four_axis = { add_trait_xp = { trait = cultivation_four_axis value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_star_shattering = { add_trait_xp = { trait = cultivation_star_shattering value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_sacred_vessel = { add_trait_xp = { trait = cultivation_sacred_vessel value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_entering_nirvana = { add_trait_xp = { trait = cultivation_entering_nirvana value = jgasc_cultivation_xp_for_yearly_progress_tripled } } cultivation_true_immortal = { add_trait_xp = { trait = cultivation_true_immortal value = jgasc_cultivation_xp_for_yearly_progress_tripled } } } }
+        jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+    }
+
+jgasc_breakthrough_effect = { jg_batch13_spend_conduct = yes  if = { limit = { jgasc_is_demonic_cultivator = no NOT = { has_cultivation_sect_faith = yes } NOT = { has_character_modifier = jgasc_mentor_breakthrough_guidance } NOT = { has_trait = heavenly_meridians } NOT = { has_character_modifier = jgasc_heavenly_prodigy_modifier } OR = { AND = { OR = { has_trait = cultivation_qi_gathering has_trait = cultivation_qi_refining } jgasc_has_demonic_technique_tier_1 = yes jgasc_has_righteous_technique_tier_1 = no } AND = { OR = { has_trait = cultivation_qi_building } jgasc_has_demonic_technique_tier_2 = yes jgasc_has_righteous_technique_tier_2 = no } AND = { OR = { has_trait = cultivation_core_formation } jgasc_has_demonic_technique_tier_2 = yes jgasc_has_righteous_technique_tier_2 = no } AND = { OR = { has_trait = cultivation_nascent_soul } jgasc_has_demonic_technique_tier_3 = yes jgasc_has_righteous_technique_tier_3 = no } AND = { OR = { has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis } jgasc_has_demonic_technique_tier_3 = yes jgasc_has_righteous_technique_tier_3 = no } AND = { OR = { has_trait = cultivation_integration has_trait = cultivation_star_shattering has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana } jgasc_has_demonic_technique_tier_4 = yes jgasc_has_righteous_technique_tier_4 = no } } } jgasc_convert_to_demonic_cultivation_effect = yes } if = { limit = { has_trait = cultivation_qi_gathering } remove_trait = cultivation_qi_gathering add_trait = cultivation_qi_refining add_trait_xp = { trait = cultivation_qi_refining value = 1 } remove_character_flag = can_attempt_qi_refining_breakthrough } else_if = { limit = { has_trait = cultivation_qi_refining } remove_trait = cultivation_qi_refining add_trait = cultivation_qi_building add_trait_xp = { trait = cultivation_qi_building value = 1 } remove_character_flag = can_attempt_qi_building_breakthrough } else_if = { limit = { has_trait = cultivation_qi_building } remove_trait = cultivation_qi_building add_trait = cultivation_core_formation add_trait_xp = { trait = cultivation_core_formation value = 1 } remove_character_flag = can_attempt_core_formation_breakthrough } else_if = { limit = { has_trait = cultivation_core_formation } remove_trait = cultivation_core_formation add_trait = cultivation_nascent_soul add_trait_xp = { trait = cultivation_nascent_soul value = 1 } remove_character_flag = can_attempt_nascent_soul_breakthrough } else_if = { limit = { has_trait = cultivation_nascent_soul } remove_trait = cultivation_nascent_soul add_trait = cultivation_heavenly_being add_trait_xp = { trait = cultivation_heavenly_being value = 1 } remove_character_flag = can_attempt_heavenly_being_breakthrough } else_if = { limit = { has_trait = cultivation_heavenly_being } remove_trait = cultivation_heavenly_being add_trait = cultivation_four_axis add_trait_xp = { trait = cultivation_four_axis value = 1 } remove_character_flag = can_attempt_four_axis_breakthrough } else_if = { limit = { has_trait = cultivation_four_axis } remove_trait = cultivation_four_axis add_trait = cultivation_integration add_trait_xp = { trait = cultivation_integration value = 1 } remove_character_flag = can_attempt_integration_breakthrough } else_if = { limit = { has_trait = cultivation_integration } remove_trait = cultivation_integration add_trait = cultivation_star_shattering add_trait_xp = { trait = cultivation_star_shattering value = 1 } remove_character_flag = can_attempt_star_shattering_breakthrough } else_if = { limit = { has_trait = cultivation_star_shattering } remove_trait = cultivation_star_shattering add_trait = cultivation_sacred_vessel add_trait_xp = { trait = cultivation_sacred_vessel value = 1 } remove_character_flag = can_attempt_sacred_vessel_breakthrough } else_if = { limit = { has_trait = cultivation_sacred_vessel } remove_trait = cultivation_sacred_vessel add_trait = cultivation_entering_nirvana add_trait_xp = { trait = cultivation_entering_nirvana value = 1 } remove_character_flag = can_attempt_entering_nirvana_breakthrough } else_if = { limit = { has_trait = cultivation_entering_nirvana } remove_trait = cultivation_entering_nirvana add_trait = cultivation_true_immortal add_trait_xp = { trait = cultivation_true_immortal value = 1 } remove_character_flag = can_attempt_true_immortal_breakthrough } jgasc_cultivation_reset_peak_polishing_variables_effect = yes jgasc_cultivation_set_peak_polishing_realm_values_effect = yes }

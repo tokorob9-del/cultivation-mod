@@ -1,0 +1,22 @@
+﻿# Repair derived rewards without buying perks, advancing realms, or displaying toasts.
+# Players retain the ordinary attainment story, except the explicitly event-endowed immortal.
+jg_batch14_sync_attained_rewards = {
+ if = { limit = { is_alive = yes is_cultivator = yes }
+ if = { limit = { has_perk = WangShan_fenghuolun_finisher NOT = { has_trait = WangShan_fenghuolun } } add_trait = WangShan_fenghuolun }
+ if = { limit = { has_perk = WangShan_sanguangyin_finisher NOT = { has_trait = WangShan_sanguangyin } } add_trait = WangShan_sanguangyin }
+ if = { limit = { has_perk = WangShan_fumobian_finisher NOT = { has_trait = WangShan_fumobian } } add_trait = WangShan_fumobian }
+ if = { limit = {
+ jg_lingguan_attainment_realm = yes
+ has_trait = WangShan_lingguan_jue
+ has_trait = WangShan_fenghuolun has_trait = WangShan_sanguangyin has_trait = WangShan_fumobian
+ NOT = { has_trait = WangShan_lingguandaoguo }
+ NOT = { has_trait = WangShan_hongchenmosha }
+ OR = { is_ai = yes has_character_flag = cultivation_reincarnation_holder }
+ }
+ remove_trait = WangShan_lingguan_jue
+ add_trait = WangShan_lingguandaoguo
+ set_variable = { name = HUNT_LGWDZ_QUALIFIED value = yes }
+ remove_trait = faltering_heart remove_trait = fragile_bones remove_trait = withering_mind remove_trait = clouded_eyes
+ }
+ }
+}

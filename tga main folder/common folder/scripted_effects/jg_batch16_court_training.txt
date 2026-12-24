@@ -1,0 +1,47 @@
+﻿# Court-supported training pays in time rather than a ruler decision's gold fee.
+# Uses the existing shared readiness and original success/failure tables.
+jg_batch16_court_breakthrough = {
+ if = { limit = { jg_batch16_court_trainee = yes jg_batch11_can_advance = yes
+ NOT = { has_character_flag = cultivation_breakthrough_resource_cooldown }
+ NOT = { has_character_flag = jg_batch16_court_attempt_cooldown } }
+ add_character_flag = { flag = jg_batch16_court_attempt_cooldown days = 3650 }
+ if = { limit = { has_trait = cultivation_qi_gathering }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 40 DEATH_WEIGHT = 3 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_qi_refining }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 38 DEATH_WEIGHT = 5 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_qi_building }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 36 DEATH_WEIGHT = 7 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_core_formation }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 34 DEATH_WEIGHT = 9 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_nascent_soul }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 32 DEATH_WEIGHT = 11 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_heavenly_being }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 30 DEATH_WEIGHT = 13 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_four_axis }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 28 DEATH_WEIGHT = 15 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_integration }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 26 DEATH_WEIGHT = 17 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_star_shattering }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 57 SUCCESS_WEIGHT = 24 DEATH_WEIGHT = 19 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_sacred_vessel }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 58 SUCCESS_WEIGHT = 22 DEATH_WEIGHT = 20 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ else_if = { limit = { has_trait = cultivation_entering_nirvana }
+ jgasc_breakthrough_option_effect = { FAILURE_WEIGHT = 60 SUCCESS_WEIGHT = 20 DEATH_WEIGHT = 20 HERB_BONUS = 0 FAILURE_XP_LOSS_MIN = -40 FAILURE_XP_LOSS_MAX = -20 }
+ }
+ }
+}
+
+# Conquest-path courtiers earn conduct through fighting, rather than needing a ruler's war declaration.
+jg_batch16_court_battle_conduct = {
+ if = { limit = { jg_batch16_court_trainee = yes } jg_batch13_add_expansion_merit = { AMOUNT = 100 } }
+}

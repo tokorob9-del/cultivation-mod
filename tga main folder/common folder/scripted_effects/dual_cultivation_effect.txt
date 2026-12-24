@@ -1,0 +1,12 @@
+dual_cultivation_effect = {
+ if = { limit = { is_cultivator = yes }
+  add_cultivation_lifestyle_xp = medium_lifestyle_xp
+  jgasc_earn_cultivation_xp = yes
+ }
+ if = { limit = { exists = scope:carn_sex_partner_scope }
+  scope:carn_sex_partner_scope = { if = { limit = { is_cultivator = yes }
+   add_cultivation_lifestyle_xp = medium_lifestyle_xp
+   jgasc_earn_cultivation_xp = yes
+  } }
+ }
+}

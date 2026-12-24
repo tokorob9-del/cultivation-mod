@@ -1,0 +1,2808 @@
+mcr_add_liege_as_extra_defender_effect = {
+	if = {
+		limit = { exists = war }
+		war = {
+			if = {
+				limit = {
+					exists = scope:defender
+					scope:defender = { is_independent_ruler = no }
+					scope:defender.top_liege = scope:attacker.top_liege
+					NOR = {
+						scope:defender.liege = scope:defender.top_liege
+						scope:defender.liege = scope:attacker.liege
+					}
+				}
+				add_defender = scope:defender.liege
+			}
+			else_if = {
+				limit = {
+					exists = scope:defender
+					scope:defender = { is_independent_ruler = no }
+					NOT = { scope:defender.top_liege = scope:attacker.top_liege }
+				}
+				add_defender = scope:defender.top_liege
+			}
+		}
+	}
+}
+
+mcr_create_rescue_story_and_target_list_effect = {
+	# If Private Rescue War already prepared a selected target list, keep it.
+	if = {
+		limit = {
+			scope:attacker = {
+				any_owned_story = {
+					story_type = mcr_rescue_war_story
+					has_variable_list = mcr_currently_rescuing
+				}
+			}
+		}
+		scope:attacker = {
+			random_owned_story = {
+				limit = {
+					story_type = mcr_rescue_war_story
+					has_variable_list = mcr_currently_rescuing
+				}
+				save_scope_as = mcr_rescue_war_story
+			}
+		}
+	}
+	else = {
+		scope:attacker = {
+			if = {
+				limit = {
+					any_owned_story = {
+						story_type = mcr_rescue_war_story
+					}
+				}
+				random_owned_story = {
+					limit = { story_type = mcr_rescue_war_story }
+					end_story = yes
+				}
+			}
+
+			create_story = {
+				type = mcr_rescue_war_story
+				save_scope_as = mcr_rescue_war_story
+			}
+		}
+
+		if = {
+			limit = { exists = scope:mcr_rescue_war_story }
+			scope:defender = {
+				every_prisoner = {
+					limit = {
+						mcr_is_selected_rescue_target_trigger = {
+							RESCUER = scope:attacker
+							JAILOR = scope:defender
+						}
+					}
+					scope:mcr_rescue_war_story = {
+						add_to_variable_list = {
+							name = mcr_currently_rescuing
+							target = prev
+						}
+					}
+				}
+
+				every_consort = {
+					limit = {
+						mcr_is_selected_rescue_target_trigger = {
+							RESCUER = scope:attacker
+							JAILOR = scope:defender
+						}
+					}
+					scope:mcr_rescue_war_story = {
+						add_to_variable_list = {
+							name = mcr_currently_rescuing
+							target = prev
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+mcr_rescue_target_opinion_effect = {
+	save_scope_as = mcr_rescued_target
+
+	add_opinion = {
+		target = scope:attacker
+		modifier = mcr_rescued_me_opinion
+	}
+
+	every_close_or_extended_family_member = {
+		limit = {
+			NOR = {
+				this = scope:attacker
+				this = scope:defender
+				has_relation_rival = scope:mcr_rescued_target
+				has_relation_nemesis = scope:mcr_rescued_target
+			}
+		}
+		add_opinion = {
+			target = scope:attacker
+			modifier = mcr_rescued_family_opinion
+		}
+	}
+
+	every_relation = {
+		type = friend
+		limit = {
+			NOR = {
+				this = scope:attacker
+				this = scope:defender
+				has_relation_best_friend = scope:mcr_rescued_target
+			}
+		}
+		add_opinion = {
+			target = scope:attacker
+			modifier = mcr_rescued_close_relation_opinion
+		}
+	}
+
+	every_relation = {
+		type = lover
+		limit = {
+			NOR = {
+				this = scope:attacker
+				this = scope:defender
+				has_relation_soulmate = scope:mcr_rescued_target
+			}
+		}
+		add_opinion = {
+			target = scope:attacker
+			modifier = mcr_rescued_close_relation_opinion
+		}
+	}
+
+	every_relation = {
+		type = best_friend
+		limit = {
+			NOR = {
+				this = scope:attacker
+				this = scope:defender
+			}
+		}
+		add_opinion = {
+			target = scope:attacker
+			modifier = mcr_rescued_very_close_opinion
+		}
+	}
+
+	every_relation = {
+		type = soulmate
+		limit = {
+			NOR = {
+				this = scope:attacker
+				this = scope:defender
+			}
+		}
+		add_opinion = {
+			target = scope:attacker
+			modifier = mcr_rescued_very_close_opinion
+		}
+	}
+}
+
+mcr_attempted_rescue_target_opinion_effect = {
+	save_scope_as = mcr_attempted_rescue_target
+
+	add_opinion = {
+		target = scope:attacker
+		modifier = mcr_attempted_rescue_opinion
+	}
+
+	every_close_or_extended_family_member = {
+		limit = {
+			NOR = {
+				this = scope:attacker
+				this = scope:defender
+				has_relation_rival = scope:mcr_attempted_rescue_target
+				has_relation_nemesis = scope:mcr_attempted_rescue_target
+			}
+		}
+		add_opinion = {
+			target = scope:attacker
+			modifier = mcr_attempted_rescue_family_opinion
+		}
+	}
+}
+
+mcr_release_rescue_story_targets_effect = {
+	scope:attacker = {
+		random_owned_story = {
+			limit = {
+				story_type = mcr_rescue_war_story
+				has_variable_list = mcr_currently_rescuing
+			}
+
+			every_in_list = {
+				variable = mcr_currently_rescuing
+				limit = { is_alive = yes }
+				save_scope_as = mcr_rescue_target
+
+				if = {
+					limit = {
+						is_imprisoned = yes
+						is_imprisoned_by = scope:defender
+					}
+					release_from_prison = yes
+					mcr_rescue_target_opinion_effect = yes
+				}
+
+				if = {
+					limit = {
+						is_concubine = yes
+						is_concubine_of = scope:defender
+					}
+					every_consort = {
+						remove_concubine = scope:mcr_rescue_target
+					}
+					scope:attacker = {
+						add_courtier = scope:mcr_rescue_target
+					}
+					mcr_rescue_target_opinion_effect = yes
+				}
+			}
+		}
+	}
+}
+
+mcr_release_all_valid_prisoners_effect = {
+	# Fallback for old saves or unusual war starts without a story.
+	if = {
+		limit = {
+			scope:attacker = {
+				NOT = {
+					any_owned_story = {
+						story_type = mcr_rescue_war_story
+						has_variable_list = mcr_currently_rescuing
+					}
+				}
+			}
+		}
+		scope:defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = scope:attacker
+					JAILOR = scope:defender
+				}
+			}
+			release_from_prison = yes
+			mcr_rescue_target_opinion_effect = yes
+		}
+
+		every_consort = {
+			limit = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = scope:attacker
+					JAILOR = scope:defender
+				}
+			}
+			save_scope_as = mcr_rescue_target
+			every_consort = {
+				remove_concubine = scope:mcr_rescue_target
+			}
+			scope:attacker = {
+				add_courtier = scope:mcr_rescue_target
+			}
+			mcr_rescue_target_opinion_effect = yes
+		}
+	}
+	}
+}
+
+mcr_attempted_rescue_story_targets_effect = {
+	scope:attacker = {
+		random_owned_story = {
+			limit = {
+				story_type = mcr_rescue_war_story
+				has_variable_list = mcr_currently_rescuing
+			}
+
+			every_in_list = {
+				variable = mcr_currently_rescuing
+				limit = { is_alive = yes }
+				mcr_attempted_rescue_target_opinion_effect = yes
+			}
+		}
+	}
+}
+
+mcr_create_failed_rescue_memories_effect = {
+	scope:attacker = {
+		random_owned_story = {
+			limit = {
+				story_type = mcr_rescue_war_story
+				has_variable_list = mcr_currently_rescuing
+			}
+
+			every_in_list = {
+				variable = mcr_currently_rescuing
+				limit = { is_alive = no }
+				save_scope_as = mcr_failed_rescue_target
+
+				scope:attacker = {
+					create_character_memory = {
+						type = mcr_failed_rescue
+						participants = {
+							rescue_target_dead = scope:mcr_failed_rescue_target
+							rescue_target_jailor = scope:defender
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+mcr_end_rescue_story_effect = {
+	scope:attacker = {
+		random_owned_story = {
+			limit = { story_type = mcr_rescue_war_story }
+			end_story = yes
+		}
+	}
+}
+
+mcr_save_revenge_victim_scope_effect = {
+	scope:attacker = {
+		if = {
+			limit = {
+				any_memory = {
+					has_memory_type = spouse_died
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:defender }
+					}
+				}
+			}
+			random_memory = {
+				limit = {
+					has_memory_type = spouse_died
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:defender }
+					}
+				}
+				memory_participant:dead_relation = {
+					save_scope_as = mcr_revenge_victim
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_former_spouse = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+			}
+			random_former_spouse = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+		else_if = {
+			limit = {
+				any_child = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+			}
+			random_child = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+		else_if = {
+			limit = {
+				any_heir = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+			}
+			random_heir = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+		else_if = {
+			limit = {
+				any_memory = {
+					OR = {
+						has_memory_type = soulmate_died
+						has_memory_type = lover_died
+						has_memory_type = best_friend_died
+						has_memory_type = friend_died
+					}
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:defender }
+					}
+				}
+			}
+			random_memory = {
+				limit = {
+					OR = {
+						has_memory_type = soulmate_died
+						has_memory_type = lover_died
+						has_memory_type = best_friend_died
+						has_memory_type = friend_died
+					}
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:defender }
+					}
+				}
+				memory_participant:dead_relation = {
+					save_scope_as = mcr_revenge_victim
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_close_family_member = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+			}
+			random_close_family_member = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+		else_if = {
+			limit = {
+				any_extended_family_member = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+			}
+			random_extended_family_member = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+	}
+}
+
+mcr_mark_revenge_done_effect = {
+	scope:attacker = {
+		add_to_variable_list = {
+			name = mcr_revenged_killers
+			target = scope:defender
+		}
+	}
+
+	mcr_save_revenge_victim_scope_effect = yes
+
+	if = {
+		limit = { exists = scope:mcr_revenge_victim }
+		scope:attacker = {
+			add_to_variable_list = {
+				name = mcr_revenged_victims
+				target = scope:mcr_revenge_victim
+			}
+			create_character_memory = {
+				type = mcr_successful_revenge
+				participants = {
+					target_revenged = scope:mcr_revenge_victim
+					target_killer = scope:defender
+				}
+			}
+		}
+	}
+	else = {
+		scope:attacker = {
+			create_character_memory = {
+				type = mcr_successful_revenge_unknown
+				participants = {
+					target_killer = scope:defender
+				}
+			}
+		}
+	}
+}
+
+
+mcr_clear_rescue_choice_flags_effect = {
+	scope:attacker = {
+		mcr_clear_private_rescue_restore_flags_effect = yes
+		remove_character_flag = mcr_private_rescue_active
+		remove_character_flag = mcr_rescue_choice_all
+		remove_character_flag = mcr_rescue_choice_heir
+		remove_character_flag = mcr_rescue_choice_spouse
+		remove_character_flag = mcr_rescue_choice_child
+		remove_character_flag = mcr_rescue_choice_kin
+		remove_variable = mcr_private_rescue_single_target
+		remove_variable = mcr_private_rescue_jailor_to_restore
+		remove_variable = mcr_restore_after_rescue
+	}
+}
+
+mcr_apply_revenge_shame_rewards_effect = {
+	mcr_mark_revenge_done_effect = yes
+
+	scope:attacker = {
+		add_prestige = major_prestige_value
+		stress_impact = {
+			vengeful = minor_stress_impact_loss
+			wrathful = minor_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+		}
+
+		every_close_or_extended_family_member = {
+			limit = {
+				NOR = {
+					this = scope:attacker
+					this = scope:defender
+					has_relation_rival = scope:attacker
+					has_relation_nemesis = scope:attacker
+				}
+			}
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_avenged_our_blood_opinion
+			}
+		}
+
+		every_relation = {
+			type = friend
+			limit = {
+				NOR = {
+					this = scope:defender
+					this = scope:attacker
+				}
+			}
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_avenged_close_relation_opinion
+			}
+		}
+	}
+
+	scope:defender = {
+		add_character_modifier = {
+			modifier = mcr_shamed_before_the_realm_modifier
+			years = 10
+		}
+		add_dread = -20
+		stress_impact = {
+			arrogant = medium_stress_impact_gain
+			ambitious = minor_stress_impact_gain
+			vengeful = medium_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+			forgiving = minor_stress_impact_loss
+			callous = minor_stress_impact_loss
+		}
+
+		add_prestige = {
+			value = major_prestige_value
+			multiply = -1
+		}
+
+		every_vassal = {
+			add_opinion = {
+				target = scope:defender
+				modifier = mcr_disapproves_revenge_defeat_opinion
+			}
+		}
+
+		every_spouse = {
+			limit = {
+				this != scope:attacker
+				NOT = { is_close_or_extended_family_of = scope:attacker }
+			}
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_spared_our_kin_opinion
+			}
+		}
+		every_close_or_extended_family_member = {
+			limit = {
+				this != scope:attacker
+				NOT = { is_close_or_extended_family_of = scope:attacker }
+			}
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_spared_our_kin_opinion
+			}
+		}
+	}
+}
+
+mcr_apply_revenge_chains_rewards_effect = {
+	mcr_mark_revenge_done_effect = yes
+
+	if = {
+		limit = {
+			scope:defender = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		hard_imprison_character_effect = {
+			TARGET = scope:defender
+			IMPRISONER = scope:attacker
+		}
+	}
+
+	scope:attacker = {
+		add_prestige = medium_prestige_value
+		stress_impact = {
+			vengeful = medium_stress_impact_loss
+			wrathful = minor_stress_impact_loss
+			sadistic = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+	}
+
+	scope:defender = {
+		add_prestige = {
+			value = major_prestige_value
+			multiply = -1
+		}
+		add_opinion = {
+			target = scope:attacker
+			modifier = mcr_humiliated_by_revenge_opinion
+		}
+
+		every_close_or_extended_family_member = {
+			limit = { this != scope:attacker }
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_threw_kin_in_chains_opinion
+			}
+		}
+		every_vassal = {
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_liege_taken_in_revenge_opinion
+			}
+		}
+	}
+}
+
+mcr_apply_revenge_blood_common_rewards_effect = {
+	mcr_mark_revenge_done_effect = yes
+
+	scope:attacker = {
+		add_prestige = major_prestige_value
+		stress_impact = {
+			vengeful = major_stress_impact_loss
+			wrathful = medium_stress_impact_loss
+			sadistic = medium_stress_impact_loss
+			compassionate = major_stress_impact_gain
+			forgiving = major_stress_impact_gain
+			just = medium_stress_impact_gain
+			calm = medium_stress_impact_gain
+		}
+	}
+
+	scope:defender = {
+		add_prestige = {
+			value = major_prestige_value
+			multiply = -1
+		}
+
+		every_close_or_extended_family_member = {
+			limit = { this != scope:attacker }
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_blood_for_blood_opinion
+			}
+		}
+		every_vassal = {
+			add_opinion = {
+				target = scope:attacker
+				modifier = mcr_blood_for_blood_opinion
+			}
+		}
+	}
+}
+
+# Replaced in v0.6: the direct victory reward now opens a judgement event.
+mcr_apply_revenge_victory_rewards_effect = {
+	scope:defender = { save_scope_as = mcr_revenge_defender }
+	scope:attacker = {
+		trigger_event = {
+			id = mcr_revenge.0001
+			days = 1
+		}
+	}
+}
+
+
+# v0.6.1 event-scope revenge judgement effects.
+# These are designed to be called from mcr_revenge events where root is the victor
+# and scope:mcr_revenge_defender is the defeated enemy.
+
+mcr_event_revenge_mark_done_effect = {
+	root = {
+		add_to_variable_list = {
+			name = mcr_revenged_killers
+			target = scope:mcr_revenge_defender
+		}
+
+		create_character_memory = {
+			type = mcr_successful_revenge_unknown
+			participants = {
+				target_killer = scope:mcr_revenge_defender
+			}
+		}
+	}
+}
+
+mcr_event_revenge_family_honors_avenger_effect = {
+	root = {
+		every_close_or_extended_family_member = {
+			limit = {
+				NOR = {
+					this = root
+					this = scope:mcr_revenge_defender
+					has_relation_rival = root
+					has_relation_nemesis = root
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = mcr_avenged_our_blood_opinion
+			}
+		}
+
+		every_relation = {
+			type = friend
+			limit = {
+				NOR = {
+					this = root
+					this = scope:mcr_revenge_defender
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = mcr_avenged_close_relation_opinion
+			}
+		}
+	}
+}
+
+mcr_event_revenge_defender_loses_face_effect = {
+	scope:mcr_revenge_defender = {
+		add_prestige = {
+			value = major_prestige_value
+			multiply = -1
+		}
+
+		every_vassal = {
+			add_opinion = {
+				target = scope:mcr_revenge_defender
+				modifier = mcr_disapproves_revenge_defeat_opinion
+			}
+		}
+	}
+}
+
+mcr_event_revenge_chains_effect = {
+	mcr_event_revenge_mark_done_effect = yes
+
+	if = {
+		limit = {
+			scope:mcr_revenge_defender = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		hard_imprison_character_effect = {
+			TARGET = scope:mcr_revenge_defender
+			IMPRISONER = root
+		}
+	}
+
+	root = {
+		add_prestige = medium_prestige_value
+		stress_impact = {
+			vengeful = medium_stress_impact_loss
+			wrathful = minor_stress_impact_loss
+			sadistic = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+			paranoid = medium_stress_impact_loss
+		}
+	}
+
+	mcr_event_revenge_defender_loses_face_effect = yes
+
+	scope:mcr_revenge_defender = {
+		add_opinion = {
+			target = root
+			modifier = mcr_humiliated_by_revenge_opinion
+		}
+
+		every_close_or_extended_family_member = {
+			limit = { this != root }
+			add_opinion = {
+				target = root
+				modifier = mcr_threw_kin_in_chains_opinion
+			}
+		}
+
+		every_vassal = {
+			add_opinion = {
+				target = root
+				modifier = mcr_liege_taken_in_revenge_opinion
+			}
+		}
+	}
+}
+
+mcr_event_revenge_shame_effect = {
+	mcr_event_revenge_mark_done_effect = yes
+	mcr_event_revenge_family_honors_avenger_effect = yes
+	mcr_event_revenge_defender_loses_face_effect = yes
+	mcr_event_revenge_public_shame_punishment_effect = yes
+
+	# The defeated enemy's family appreciates mercy, but only if they are not also the avenger's blood.
+	# This avoids family feuds giving the same characters both "Avenged our blood" and "Spared my kin".
+	scope:mcr_revenge_defender = {
+		every_spouse = {
+			limit = {
+				this != root
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			add_opinion = {
+				target = root
+				modifier = mcr_spared_our_kin_opinion
+			}
+		}
+		every_close_or_extended_family_member = {
+			limit = {
+				this != root
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			add_opinion = {
+				target = root
+				modifier = mcr_spared_our_kin_opinion
+			}
+		}
+	}
+
+	root = {
+		add_prestige = major_prestige_value
+		stress_impact = {
+			vengeful = minor_stress_impact_loss
+			wrathful = minor_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			arrogant = medium_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+		}
+	}
+}
+
+mcr_event_revenge_law_effect = {
+	mcr_event_revenge_mark_done_effect = yes
+	mcr_event_revenge_family_honors_avenger_effect = yes
+
+	if = {
+		limit = {
+			scope:mcr_revenge_defender = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		hard_imprison_character_effect = {
+			TARGET = scope:mcr_revenge_defender
+			IMPRISONER = root
+		}
+	}
+
+	root = {
+		add_prestige = major_prestige_value
+		stress_impact = {
+			just = medium_stress_impact_loss
+			diligent = minor_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+			forgiving = minor_stress_impact_gain
+		}
+	}
+
+	mcr_event_revenge_defender_loses_face_effect = yes
+}
+
+mcr_event_revenge_god_effect = {
+	mcr_event_revenge_mark_done_effect = yes
+
+	# Catholic-on-Catholic judgement: no forced disappearance for landed rulers.
+	# Represented as ecclesiastical disgrace, high Piety reward, and Head of Faith approval.
+	if = {
+		limit = {
+			root = { faith = faith:catholic }
+			scope:mcr_revenge_defender = { faith = faith:catholic }
+		}
+
+		root = {
+			add_piety = major_piety_value
+			add_prestige = medium_prestige_value
+			stress_impact = {
+				zealous = medium_stress_impact_loss
+				cynical = medium_stress_impact_gain
+				compassionate = minor_stress_impact_loss
+			}
+		}
+
+		scope:mcr_revenge_defender = {
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1
+			}
+			add_piety = {
+				value = major_piety_value
+				multiply = -1
+			}
+		}
+
+		if = {
+			limit = {
+				root.faith = { exists = religious_head }
+			}
+			root.faith.religious_head = {
+				add_opinion = {
+					target = root
+					modifier = mcr_approved_religious_judgement_opinion
+				}
+			}
+		}
+
+		scope:mcr_revenge_defender = {
+			every_close_or_extended_family_member = {
+				limit = { this != root }
+				add_opinion = {
+					target = root
+					modifier = mcr_religious_judgement_opinion
+				}
+			}
+		}
+	}
+
+	# If faiths differ, the defeated enemy is wounded publicly but released.
+	else = {
+		scope:mcr_revenge_defender = {
+			if = {
+				limit = {
+					NOR = {
+						has_trait = wounded_1
+						has_trait = wounded_2
+						has_trait = wounded_3
+					}
+				}
+				add_trait = wounded_1
+			}
+		}
+
+		root = {
+			add_piety = major_piety_value
+			add_prestige = medium_prestige_value
+			stress_impact = {
+				zealous = medium_stress_impact_loss
+				compassionate = minor_stress_impact_gain
+				forgiving = minor_stress_impact_gain
+			}
+		}
+
+		scope:mcr_revenge_defender = {
+			add_prestige = {
+				value = medium_prestige_value
+				multiply = -1
+			}
+
+			every_close_or_extended_family_member = {
+				limit = { this != root }
+				add_opinion = {
+					target = root
+					modifier = mcr_wounded_kin_in_revenge_opinion
+				}
+			}
+		}
+	}
+}
+
+mcr_event_revenge_break_effect = {
+	mcr_event_revenge_mark_done_effect = yes
+
+	scope:mcr_revenge_defender = {
+		if = {
+			limit = {
+				NOR = {
+					has_trait = wounded_1
+					has_trait = wounded_2
+					has_trait = wounded_3
+				}
+			}
+			add_trait = wounded_2
+		}
+		else_if = {
+			limit = { has_trait = wounded_1 }
+			remove_trait = wounded_1
+			add_trait = wounded_2
+		}
+	}
+
+	root = {
+		add_prestige = major_prestige_value
+		add_dread = 15
+		stress_impact = {
+			vengeful = medium_stress_impact_loss
+			wrathful = medium_stress_impact_loss
+			sadistic = medium_stress_impact_loss
+			compassionate = major_stress_impact_gain
+			forgiving = major_stress_impact_gain
+			just = medium_stress_impact_gain
+			calm = medium_stress_impact_gain
+		}
+	}
+
+	mcr_event_revenge_defender_loses_face_effect = yes
+
+	scope:mcr_revenge_defender = {
+		every_close_or_extended_family_member = {
+			limit = { this != root }
+			add_opinion = {
+				target = root
+				modifier = mcr_broke_kin_before_all_opinion
+			}
+		}
+		every_vassal = {
+			add_opinion = {
+				target = root
+				modifier = mcr_broke_liege_before_all_opinion
+			}
+		}
+	}
+}
+
+mcr_event_revenge_mercy_effect = {
+	mcr_event_revenge_mark_done_effect = yes
+
+	root = {
+		add_piety = medium_piety_value
+		add_prestige = medium_prestige_value
+		stress_impact = {
+			compassionate = medium_stress_impact_loss
+			forgiving = medium_stress_impact_loss
+			calm = minor_stress_impact_loss
+			vengeful = major_stress_impact_gain
+			wrathful = medium_stress_impact_gain
+			sadistic = medium_stress_impact_gain
+		}
+
+		every_close_or_extended_family_member = {
+			limit = {
+				OR = {
+					has_trait = vengeful
+					has_trait = wrathful
+					has_trait = sadistic
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = mcr_denied_blood_vengeance_opinion
+			}
+		}
+	}
+
+	scope:mcr_revenge_defender = {
+		add_prestige = {
+			value = medium_prestige_value
+			multiply = -1
+		}
+	}
+}
+
+mcr_event_revenge_blood_common_effect = {
+	mcr_event_revenge_mark_done_effect = yes
+
+	root = {
+		add_prestige = major_prestige_value
+		add_dread = 25
+		stress_impact = {
+			vengeful = major_stress_impact_loss
+			wrathful = medium_stress_impact_loss
+			sadistic = medium_stress_impact_loss
+			compassionate = major_stress_impact_gain
+			forgiving = major_stress_impact_gain
+			just = medium_stress_impact_gain
+			calm = medium_stress_impact_gain
+		}
+	}
+
+	scope:mcr_revenge_defender = {
+		add_prestige = {
+			value = major_prestige_value
+			multiply = -1
+		}
+
+		every_close_or_extended_family_member = {
+			limit = { this != root }
+			add_opinion = {
+				target = root
+				modifier = mcr_blood_for_blood_opinion
+			}
+		}
+
+		every_vassal = {
+			add_opinion = {
+				target = root
+				modifier = mcr_blood_for_blood_opinion
+			}
+		}
+	}
+}
+
+mcr_event_wound_and_imprison_blood_target_effect = {
+	if = {
+		limit = {
+			exists = scope:mcr_blood_target
+			scope:mcr_blood_target = {
+				is_alive = yes
+				NOR = {
+					has_trait = wounded_1
+					has_trait = wounded_2
+					has_trait = wounded_3
+				}
+			}
+		}
+		scope:mcr_blood_target = {
+			add_trait = wounded_2
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:mcr_blood_target
+			scope:mcr_blood_target = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		hard_imprison_character_effect = {
+			TARGET = scope:mcr_blood_target
+			IMPRISONER = root
+		}
+	}
+}
+
+
+
+mcr_event_save_revenge_victim_scope_effect = {
+	root = {
+		if = {
+			limit = {
+				any_memory = {
+					has_memory_type = spouse_died
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:mcr_revenge_defender }
+					}
+				}
+			}
+			random_memory = {
+				limit = {
+					has_memory_type = spouse_died
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:mcr_revenge_defender }
+					}
+				}
+				memory_participant:dead_relation = {
+					save_scope_as = mcr_revenge_victim
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_child = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+			}
+			random_child = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+		else_if = {
+			limit = {
+				any_heir = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+			}
+			random_heir = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+		else_if = {
+			limit = {
+				any_memory = {
+					OR = {
+						has_memory_type = soulmate_died
+						has_memory_type = lover_died
+						has_memory_type = best_friend_died
+						has_memory_type = friend_died
+					}
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:mcr_revenge_defender }
+					}
+				}
+			}
+			random_memory = {
+				limit = {
+					OR = {
+						has_memory_type = soulmate_died
+						has_memory_type = lover_died
+						has_memory_type = best_friend_died
+						has_memory_type = friend_died
+					}
+					exists = memory_participant:dead_relation
+					memory_participant:dead_relation = {
+						exists = killer
+						killer = { this = scope:mcr_revenge_defender }
+					}
+				}
+				memory_participant:dead_relation = {
+					save_scope_as = mcr_revenge_victim
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_close_family_member = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+			}
+			random_close_family_member = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+		else_if = {
+			limit = {
+				any_extended_family_member = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+			}
+			random_extended_family_member = {
+				limit = {
+					even_if_dead = yes
+					is_alive = no
+					exists = killer
+					killer = { this = scope:mcr_revenge_defender }
+				}
+				save_scope_as = mcr_revenge_victim
+			}
+		}
+	}
+}
+
+mcr_invite_revenge_blood_kin_effect = {
+	if = {
+		limit = { exists = scope:mcr_revenge_victim }
+		scope:mcr_revenge_victim = {
+			every_spouse = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_adult = yes
+					NOR = {
+						this = root
+						this = scope:mcr_revenge_defender
+						is_at_war_with = scope:mcr_revenge_defender
+					}
+				}
+				mcr_sre_blood_call_candidate_accept_effect = yes
+			}
+
+			every_close_family_member = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_adult = yes
+					NOR = {
+						this = root
+						this = scope:mcr_revenge_defender
+						is_at_war_with = scope:mcr_revenge_defender
+					}
+				}
+				mcr_sre_blood_call_candidate_accept_effect = yes
+			}
+
+			every_relation = {
+				type = soulmate
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_adult = yes
+					NOR = {
+						this = root
+						this = scope:mcr_revenge_defender
+						is_at_war_with = scope:mcr_revenge_defender
+					}
+				}
+				mcr_sre_blood_call_candidate_accept_high_effect = yes
+			}
+
+			every_relation = {
+				type = best_friend
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_adult = yes
+					NOR = {
+						this = root
+						this = scope:mcr_revenge_defender
+						is_at_war_with = scope:mcr_revenge_defender
+					}
+				}
+				mcr_sre_blood_call_candidate_accept_high_effect = yes
+			}
+
+			every_relation = {
+				type = lover
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_adult = yes
+					NOR = {
+						this = root
+						this = scope:mcr_revenge_defender
+						is_at_war_with = scope:mcr_revenge_defender
+					}
+				}
+				mcr_sre_blood_call_candidate_accept_effect = yes
+			}
+
+			every_relation = {
+				type = friend
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_adult = yes
+					NOR = {
+						this = root
+						this = scope:mcr_revenge_defender
+						is_at_war_with = scope:mcr_revenge_defender
+					}
+				}
+				mcr_sre_blood_call_candidate_accept_effect = yes
+			}
+
+			every_relation = {
+				type = esr_family_friend
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_adult = yes
+					NOR = {
+						this = root
+						this = scope:mcr_revenge_defender
+						is_at_war_with = scope:mcr_revenge_defender
+					}
+				}
+				mcr_sre_blood_call_candidate_accept_effect = yes
+			}
+		}
+	}
+}
+
+mcr_invite_one_revenge_blood_kin_effect = {
+	if = {
+		limit = { exists = scope:mcr_revenge_victim }
+		scope:mcr_revenge_victim = {
+			if = {
+				limit = {
+					any_close_family_member = {
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+				}
+				random_close_family_member = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+					mcr_sre_blood_call_candidate_accept_high_effect = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_relation = {
+						type = soulmate
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+				}
+				random_relation = {
+					type = soulmate
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+					mcr_sre_blood_call_candidate_accept_high_effect = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_relation = {
+						type = best_friend
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+				}
+				random_relation = {
+					type = best_friend
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+					mcr_sre_blood_call_candidate_accept_high_effect = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_relation = {
+						type = esr_family_friend
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+				}
+				random_relation = {
+					type = esr_family_friend
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						is_adult = yes
+						NOR = {
+							this = root
+							this = scope:mcr_revenge_defender
+							is_at_war_with = scope:mcr_revenge_defender
+						}
+					}
+					mcr_sre_blood_call_candidate_accept_effect = yes
+				}
+			}
+		}
+	}
+}
+
+
+
+mcr_prepare_blood_kin_invitee_effect = {
+	save_scope_as = mcr_blood_kin_invitee
+	scope:mcr_blood_kin_invitee = {
+		set_variable = {
+			name = mcr_blood_call_attacker
+			value = root
+		}
+		set_variable = {
+			name = mcr_blood_call_defender
+			value = scope:mcr_revenge_defender
+		}
+		set_variable = {
+			name = mcr_blood_call_war
+			value = scope:mcr_revenge_war
+		}
+	}
+}
+
+mcr_blood_kin_join_war_from_variables_effect = {
+	if = {
+		limit = {
+			exists = var:mcr_blood_call_war
+			exists = var:mcr_blood_call_defender
+			exists = var:mcr_blood_call_attacker
+			NOT = { is_at_war_with = var:mcr_blood_call_defender }
+		}
+		var:mcr_blood_call_war = {
+			add_attacker = root
+		}
+		add_opinion = {
+			target = var:mcr_blood_call_attacker
+			modifier = mcr_called_me_to_avenge_kin_opinion
+		}
+		var:mcr_blood_call_attacker = {
+			add_opinion = {
+				target = root
+				modifier = mcr_answered_blood_call_opinion
+			}
+		}
+	}
+}
+
+mcr_blood_kin_refuse_from_variables_effect = {
+	if = {
+		limit = {
+			exists = var:mcr_blood_call_attacker
+		}
+		var:mcr_blood_call_attacker = {
+			add_opinion = {
+				target = root
+				modifier = mcr_refused_blood_call_opinion
+			}
+		}
+	}
+}
+
+mcr_clear_blood_call_variables_effect = {
+	remove_variable = mcr_blood_call_attacker
+	remove_variable = mcr_blood_call_defender
+	remove_variable = mcr_blood_call_war
+}
+
+
+mcr_prepare_private_rescue_targets_effect = {
+	# Called from the rescue-selection event before start_war.
+	# Creates a clean story. The event option then adds exactly the chosen targets.
+	if = {
+		limit = {
+			any_owned_story = {
+				story_type = mcr_rescue_war_story
+			}
+		}
+		random_owned_story = {
+			limit = { story_type = mcr_rescue_war_story }
+			end_story = yes
+		}
+	}
+
+	create_story = {
+		type = mcr_rescue_war_story
+		save_scope_as = mcr_rescue_war_story
+	}
+}
+
+
+mcr_add_rescue_target_to_story_effect = {
+	if = {
+		limit = {
+			exists = scope:mcr_rescue_war_story
+			is_alive = yes
+			OR = {
+				AND = {
+					is_imprisoned = yes
+					is_imprisoned_by = scope:mcr_rescue_defender
+				}
+				AND = {
+					is_concubine = yes
+					is_concubine_of = scope:mcr_rescue_defender
+				}
+			}
+		}
+		scope:mcr_rescue_war_story = {
+			add_to_variable_list = {
+				name = mcr_currently_rescuing
+				target = prev
+			}
+		}
+	}
+}
+
+mcr_private_rescue_add_heir_targets_effect = {
+	mcr_prepare_private_rescue_targets_effect = yes
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				OR = {
+					is_primary_heir_of = root
+					is_heir_of = root
+				}
+			}
+			mcr_add_rescue_target_to_story_effect = yes
+		}
+		every_consort = {
+			limit = {
+				OR = {
+					is_primary_heir_of = root
+					is_heir_of = root
+				}
+			}
+			mcr_add_rescue_target_to_story_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_add_spouse_targets_effect = {
+	mcr_prepare_private_rescue_targets_effect = yes
+
+	if = {
+		limit = {
+			root = {
+				any_spouse = {
+					is_alive = yes
+					OR = {
+						AND = {
+							is_imprisoned = yes
+							is_imprisoned_by = scope:mcr_rescue_defender
+						}
+						AND = {
+							is_concubine = yes
+							is_concubine_of = scope:mcr_rescue_defender
+						}
+					}
+				}
+			}
+		}
+		root = {
+			random_spouse = {
+				limit = {
+					is_alive = yes
+					OR = {
+						AND = {
+							is_imprisoned = yes
+							is_imprisoned_by = scope:mcr_rescue_defender
+						}
+						AND = {
+							is_concubine = yes
+							is_concubine_of = scope:mcr_rescue_defender
+						}
+					}
+				}
+				mcr_add_rescue_target_to_story_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			root = {
+				any_former_spouse = {
+					is_alive = yes
+					OR = {
+						AND = {
+							is_imprisoned = yes
+							is_imprisoned_by = scope:mcr_rescue_defender
+						}
+						AND = {
+							is_concubine = yes
+							is_concubine_of = scope:mcr_rescue_defender
+						}
+					}
+				}
+			}
+		}
+		root = {
+			random_former_spouse = {
+				limit = {
+					is_alive = yes
+					OR = {
+						AND = {
+							is_imprisoned = yes
+							is_imprisoned_by = scope:mcr_rescue_defender
+						}
+						AND = {
+							is_concubine = yes
+							is_concubine_of = scope:mcr_rescue_defender
+						}
+					}
+				}
+				mcr_add_rescue_target_to_story_effect = yes
+			}
+		}
+	}
+}
+
+mcr_private_rescue_add_child_targets_effect = {
+	mcr_prepare_private_rescue_targets_effect = yes
+
+	root = {
+		every_child = {
+			limit = {
+				is_alive = yes
+				OR = {
+					AND = {
+						is_imprisoned = yes
+						is_imprisoned_by = scope:mcr_rescue_defender
+					}
+					AND = {
+						is_concubine = yes
+						is_concubine_of = scope:mcr_rescue_defender
+					}
+				}
+			}
+			mcr_add_rescue_target_to_story_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_add_kin_targets_effect = {
+	mcr_prepare_private_rescue_targets_effect = yes
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				OR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_add_rescue_target_to_story_effect = yes
+		}
+		every_consort = {
+			limit = {
+				OR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_add_rescue_target_to_story_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_add_all_targets_effect = {
+	mcr_prepare_private_rescue_targets_effect = yes
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+			}
+			mcr_add_rescue_target_to_story_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+			}
+			mcr_add_rescue_target_to_story_effect = yes
+		}
+	}
+}
+
+
+
+mcr_release_current_rescue_target_effect = {
+	save_scope_as = mcr_rescue_target
+
+	if = {
+		limit = {
+			is_imprisoned = yes
+			is_imprisoned_by = scope:defender
+		}
+		release_from_prison = yes
+		mcr_rescue_target_opinion_effect = yes
+	}
+
+	if = {
+		limit = {
+			is_concubine = yes
+			is_concubine_of = scope:defender
+		}
+		scope:defender = {
+			remove_concubine = scope:mcr_rescue_target
+		}
+		scope:attacker = {
+			add_courtier = scope:mcr_rescue_target
+		}
+		mcr_rescue_target_opinion_effect = yes
+	}
+}
+
+mcr_release_selected_rescue_targets_direct_effect = {
+	if = {
+		limit = {
+			scope:attacker = {
+				has_character_flag = mcr_private_rescue_active
+				has_character_flag = mcr_rescue_choice_spouse
+			}
+		}
+		mcr_release_private_rescue_single_target_effect = yes
+	}
+	else_if = {
+		limit = {
+			scope:attacker = {
+				has_character_flag = mcr_private_rescue_active
+				has_character_flag = mcr_rescue_choice_heir
+			}
+		}
+		mcr_release_private_rescue_single_target_effect = yes
+	}
+	else_if = {
+		limit = {
+			scope:attacker = {
+				has_character_flag = mcr_private_rescue_active
+				has_character_flag = mcr_rescue_choice_child
+			}
+		}
+		scope:attacker = {
+			every_child = {
+				limit = {
+					is_alive = yes
+					OR = {
+						AND = { is_imprisoned = yes is_imprisoned_by = scope:defender }
+						AND = { is_concubine = yes is_concubine_of = scope:defender }
+					}
+				}
+				mcr_release_current_rescue_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:attacker = {
+				has_character_flag = mcr_private_rescue_active
+				has_character_flag = mcr_rescue_choice_kin
+			}
+		}
+		scope:defender = {
+			every_prisoner = {
+				limit = {
+					OR = {
+						is_heir_of = scope:attacker
+						is_primary_heir_of = scope:attacker
+						is_child_of = scope:attacker
+						is_spouse_of = scope:attacker
+						any_former_spouse = { this = scope:attacker }
+						is_close_or_extended_family_of = scope:attacker
+						mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = scope:attacker }
+					}
+				}
+				mcr_release_current_rescue_target_effect = yes
+			}
+			every_consort = {
+				limit = {
+					OR = {
+						is_heir_of = scope:attacker
+						is_primary_heir_of = scope:attacker
+						is_child_of = scope:attacker
+						is_spouse_of = scope:attacker
+						any_former_spouse = { this = scope:attacker }
+						is_close_or_extended_family_of = scope:attacker
+						mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = scope:attacker }
+					}
+				}
+				mcr_release_current_rescue_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:attacker = { has_character_flag = mcr_private_rescue_active } }
+		custom_tooltip = mcr_private_rescue_missing_selection_tt
+	}
+	else = {
+		scope:defender = {
+			every_prisoner = {
+				limit = {
+					mcr_is_rescuable_prisoner_trigger = {
+						RESCUER = scope:attacker
+						JAILOR = scope:defender
+					}
+				}
+				mcr_release_current_rescue_target_effect = yes
+			}
+			every_consort = {
+				limit = {
+					mcr_is_rescuable_concubine_trigger = {
+						RESCUER = scope:attacker
+						JAILOR = scope:defender
+					}
+				}
+				mcr_release_current_rescue_target_effect = yes
+			}
+		}
+	}
+}
+
+
+
+mcr_store_private_rescue_spouse_target_effect = {
+	if = {
+		limit = {
+			any_spouse = {
+				is_alive = yes
+				OR = {
+					AND = { is_imprisoned = yes is_imprisoned_by = scope:mcr_rescue_defender }
+					AND = { is_concubine = yes is_concubine_of = scope:mcr_rescue_defender }
+				}
+			}
+		}
+		random_spouse = {
+			limit = {
+				is_alive = yes
+				OR = {
+					AND = { is_imprisoned = yes is_imprisoned_by = scope:mcr_rescue_defender }
+					AND = { is_concubine = yes is_concubine_of = scope:mcr_rescue_defender }
+				}
+			}
+			save_scope_as = mcr_private_rescue_target
+		}
+	}
+	else_if = {
+		limit = {
+			any_former_spouse = {
+				is_alive = yes
+				OR = {
+					AND = { is_imprisoned = yes is_imprisoned_by = scope:mcr_rescue_defender }
+					AND = { is_concubine = yes is_concubine_of = scope:mcr_rescue_defender }
+				}
+			}
+		}
+		random_former_spouse = {
+			limit = {
+				is_alive = yes
+				OR = {
+					AND = { is_imprisoned = yes is_imprisoned_by = scope:mcr_rescue_defender }
+					AND = { is_concubine = yes is_concubine_of = scope:mcr_rescue_defender }
+				}
+			}
+			save_scope_as = mcr_private_rescue_target
+		}
+	}
+
+	if = {
+		limit = { exists = scope:mcr_private_rescue_target }
+		set_variable = {
+			name = mcr_private_rescue_single_target
+			value = scope:mcr_private_rescue_target
+		}
+	}
+}
+
+mcr_store_private_rescue_heir_target_effect = {
+	scope:mcr_rescue_defender = {
+		if = {
+			limit = { any_prisoner = { is_primary_heir_of = root } }
+			random_prisoner = {
+				limit = { is_primary_heir_of = root }
+				save_scope_as = mcr_private_rescue_target
+			}
+		}
+		else_if = {
+			limit = { any_prisoner = { is_heir_of = root } }
+			random_prisoner = {
+				limit = { is_heir_of = root }
+				save_scope_as = mcr_private_rescue_target
+			}
+		}
+		else_if = {
+			limit = { any_consort = { is_primary_heir_of = root } }
+			random_consort = {
+				limit = { is_primary_heir_of = root }
+				save_scope_as = mcr_private_rescue_target
+			}
+		}
+		else_if = {
+			limit = { any_consort = { is_heir_of = root } }
+			random_consort = {
+				limit = { is_heir_of = root }
+				save_scope_as = mcr_private_rescue_target
+			}
+		}
+	}
+
+	if = {
+		limit = { exists = scope:mcr_private_rescue_target }
+		set_variable = {
+			name = mcr_private_rescue_single_target
+			value = scope:mcr_private_rescue_target
+		}
+	}
+}
+
+mcr_release_private_rescue_single_target_effect = {
+	if = {
+		limit = {
+			scope:attacker = { exists = var:mcr_private_rescue_single_target }
+		}
+		scope:attacker = {
+			var:mcr_private_rescue_single_target = {
+				mcr_release_current_rescue_target_effect = yes
+			}
+		}
+	}
+}
+
+
+
+mcr_add_restore_target_to_story_effect = {
+	if = {
+		limit = {
+			exists = scope:mcr_rescue_war_story
+			is_alive = yes
+			OR = {
+				AND = {
+					is_imprisoned = yes
+					is_imprisoned_by = scope:mcr_rescue_defender
+				}
+				AND = {
+					is_concubine = yes
+					is_concubine_of = scope:mcr_rescue_defender
+				}
+			}
+		}
+		scope:mcr_rescue_war_story = {
+			add_to_variable_list = {
+				name = mcr_restore_after_rescue
+				target = prev
+			}
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_spouse_effect = {
+	# For a spouse-only rescue, remember everyone else who must stay in the jailor's hands.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+				}
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+				}
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_heir_effect = {
+	# For an heir-only rescue, remember everyone else who must stay captive.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+				}
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+				}
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_children_effect = {
+	# For a children-only rescue, remember non-children.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOT = { is_child_of = root }
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOT = { is_child_of = root }
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_kin_effect = {
+	# For kin rescue, remember non-family social targets.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_add_restore_target_to_story_effect = yes
+		}
+	}
+}
+
+mcr_schedule_private_rescue_restore_effect = {
+	if = {
+		limit = {
+			scope:attacker = { has_character_flag = mcr_private_rescue_active }
+		}
+		scope:attacker = {
+			set_variable = {
+				name = mcr_private_rescue_jailor_to_restore
+				value = scope:defender
+			}
+			trigger_event = {
+				id = mcr_rescue.0002
+				days = 1
+			}
+		}
+	}
+	else = {
+		mcr_end_rescue_story_effect = yes
+		mcr_clear_rescue_choice_flags_effect = yes
+	}
+}
+
+
+
+mcr_clear_private_rescue_restore_list_effect = {
+	remove_variable = mcr_restore_after_rescue
+}
+
+mcr_add_restore_target_to_attacker_list_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			OR = {
+				AND = {
+					is_imprisoned = yes
+					is_imprisoned_by = scope:mcr_rescue_defender
+				}
+				AND = {
+					is_concubine = yes
+					is_concubine_of = scope:mcr_rescue_defender
+				}
+			}
+		}
+		root = {
+			add_to_variable_list = {
+				name = mcr_restore_after_rescue
+				target = prev
+			}
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_spouse_character_list_effect = {
+	mcr_clear_private_rescue_restore_list_effect = yes
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+				}
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+				}
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_heir_character_list_effect = {
+	mcr_clear_private_rescue_restore_list_effect = yes
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+				}
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+				}
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_children_character_list_effect = {
+	mcr_clear_private_rescue_restore_list_effect = yes
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOT = { is_child_of = root }
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOT = { is_child_of = root }
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_kin_character_list_effect = {
+	mcr_clear_private_rescue_restore_list_effect = yes
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_add_restore_target_to_attacker_list_effect = yes
+		}
+	}
+}
+
+
+
+mcr_clear_private_rescue_restore_flags_effect = {
+	every_child = {
+		limit = { has_character_flag = mcr_private_rescue_restore_target }
+		remove_character_flag = mcr_private_rescue_restore_target
+	}
+	every_close_family_member = {
+		limit = { has_character_flag = mcr_private_rescue_restore_target }
+		remove_character_flag = mcr_private_rescue_restore_target
+	}
+	every_extended_family_member = {
+		limit = { has_character_flag = mcr_private_rescue_restore_target }
+		remove_character_flag = mcr_private_rescue_restore_target
+	}
+	every_spouse = {
+		limit = { has_character_flag = mcr_private_rescue_restore_target }
+		remove_character_flag = mcr_private_rescue_restore_target
+	}
+	every_former_spouse = {
+		limit = { has_character_flag = mcr_private_rescue_restore_target }
+		remove_character_flag = mcr_private_rescue_restore_target
+	}
+}
+
+mcr_mark_current_character_for_restore_effect = {
+	if = {
+		limit = { is_alive = yes }
+		add_character_flag = mcr_private_rescue_restore_target
+	}
+}
+
+mcr_restore_flagged_current_character_effect = {
+	if = {
+		limit = {
+			has_character_flag = mcr_private_rescue_restore_target
+			is_alive = yes
+			NOT = { is_imprisoned_by = scope:mcr_rescue_restore_jailor }
+		}
+		save_scope_as = mcr_rescue_restore_target
+		hard_imprison_character_effect = {
+			TARGET = scope:mcr_rescue_restore_target
+			IMPRISONER = scope:mcr_rescue_restore_jailor
+		}
+	}
+	remove_character_flag = mcr_private_rescue_restore_target
+}
+
+mcr_private_rescue_store_restore_spouse_flag_effect = {
+	# Free spouse means: everyone else who was a valid rescue target must stay captive.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+				}
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+				}
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_heir_flag_effect = {
+	# Free heir means: non-heir children and relatives must stay captive.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+				}
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+				}
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_children_flag_effect = {
+	# Free children means: spouse, parents, siblings and other non-child kin must stay captive.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOT = { is_child_of = root }
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOT = { is_child_of = root }
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+	}
+}
+
+mcr_private_rescue_store_restore_kin_flag_effect = {
+	# Free kin means: social non-family targets, if any, must stay captive.
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_rescuable_prisoner_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+		every_consort = {
+			limit = {
+				mcr_is_rescuable_concubine_trigger = {
+					RESCUER = root
+					JAILOR = scope:mcr_rescue_defender
+				}
+				NOR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			mcr_mark_current_character_for_restore_effect = yes
+		}
+	}
+}
+
+mcr_restore_all_flagged_private_rescue_targets_effect = {
+	if = {
+		limit = { exists = scope:mcr_rescue_restore_jailor }
+		every_child = {
+			limit = { has_character_flag = mcr_private_rescue_restore_target }
+			mcr_restore_flagged_current_character_effect = yes
+		}
+		every_close_family_member = {
+			limit = { has_character_flag = mcr_private_rescue_restore_target }
+			mcr_restore_flagged_current_character_effect = yes
+		}
+		every_extended_family_member = {
+			limit = { has_character_flag = mcr_private_rescue_restore_target }
+			mcr_restore_flagged_current_character_effect = yes
+		}
+		every_spouse = {
+			limit = { has_character_flag = mcr_private_rescue_restore_target }
+			mcr_restore_flagged_current_character_effect = yes
+		}
+		every_former_spouse = {
+			limit = { has_character_flag = mcr_private_rescue_restore_target }
+			mcr_restore_flagged_current_character_effect = yes
+		}
+	}
+}
+
+
+mcr_event_revenge_public_shame_punishment_effect = {
+	scope:mcr_revenge_defender = {
+		add_character_modifier = {
+			modifier = mcr_shamed_before_the_realm_modifier
+			years = 10
+		}
+
+		add_dread = -20
+
+		stress_impact = {
+			arrogant = medium_stress_impact_gain
+			ambitious = minor_stress_impact_gain
+			vengeful = medium_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+			forgiving = minor_stress_impact_loss
+			callous = minor_stress_impact_loss
+		}
+	}
+}
+
+
+
+mcr_sre_blood_call_candidate_accept_effect = {
+	save_scope_as = mcr_blood_kin_candidate
+	random = {
+		chance = 50
+		modifier = {
+			add = 35
+			OR = {
+				has_trait = vengeful
+				has_trait = wrathful
+				has_trait = just
+				has_trait = brave
+			}
+		}
+		modifier = {
+			add = -35
+			OR = {
+				has_trait = forgiving
+				has_trait = compassionate
+				has_trait = craven
+			}
+		}
+		modifier = {
+			add = 25
+			has_opinion = {
+				target = scope:mcr_revenge_defender
+				value <= -25
+			}
+		}
+		modifier = {
+			add = -25
+			has_opinion = {
+				target = scope:mcr_revenge_defender
+				value >= 25
+			}
+		}
+		scope:mcr_revenge_war = {
+			add_attacker = scope:mcr_blood_kin_candidate
+		}
+		add_opinion = {
+			target = root
+			modifier = mcr_called_me_to_avenge_kin_opinion
+		}
+		root = {
+			add_opinion = {
+				target = scope:mcr_blood_kin_candidate
+				modifier = mcr_answered_blood_call_opinion
+			}
+		}
+	}
+}
+
+mcr_sre_blood_call_candidate_accept_high_effect = {
+	save_scope_as = mcr_blood_kin_candidate
+	random = {
+		chance = 65
+		modifier = {
+			add = 35
+			OR = {
+				has_trait = vengeful
+				has_trait = wrathful
+				has_trait = just
+				has_trait = brave
+			}
+		}
+		modifier = {
+			add = -35
+			OR = {
+				has_trait = forgiving
+				has_trait = compassionate
+				has_trait = craven
+			}
+		}
+		modifier = {
+			add = 25
+			has_opinion = {
+				target = scope:mcr_revenge_defender
+				value <= -25
+			}
+		}
+		scope:mcr_revenge_war = {
+			add_attacker = scope:mcr_blood_kin_candidate
+		}
+		add_opinion = {
+			target = root
+			modifier = mcr_called_me_to_avenge_kin_opinion
+		}
+		root = {
+			add_opinion = {
+				target = scope:mcr_blood_kin_candidate
+				modifier = mcr_answered_blood_call_opinion
+			}
+		}
+	}
+}

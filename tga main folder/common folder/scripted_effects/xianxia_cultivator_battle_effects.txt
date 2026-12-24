@@ -1,0 +1,118 @@
+﻿xianxia_clear_cultivator_battle_state_effect = {
+ remove_character_modifier = xianxia_cultivator_champion_protection
+ remove_character_modifier = xianxia_cultivator_champion_collapse
+ remove_character_modifier = xianxia_cultivator_champion_routed
+ remove_character_flag = xianxia_cultivator_champion_active
+ remove_character_flag = xianxia_cultivator_champion_defeated
+ remove_variable = xianxia_duel_target
+}
+xianxia_activate_cultivator_champion_effect = {
+ if = {
+  limit = { is_alive = yes is_cultivator = yes }
+  add_character_flag = { flag = xianxia_cultivator_champion_active days = 30 }
+ }
+}
+xianxia_mark_cultivator_champion_defeated_effect = {
+ remove_character_modifier = xianxia_cultivator_champion_protection
+ remove_character_flag = xianxia_cultivator_champion_active
+ add_character_flag = { flag = xianxia_cultivator_champion_defeated days = 30 }
+ add_character_modifier = { modifier = xianxia_cultivator_champion_collapse days = 30 }
+}
+xianxia_apply_cultivator_champion_rout_effect = {
+ xianxia_mark_cultivator_champion_defeated_effect = yes
+}
+# Called only in combat-side scope.
+# Combat-side scope. Select from actual combat participants, not the ruler's court roster.
+xianxia_try_cultivator_commander_duel_effect = {
+ clear_saved_scope = xianxia_duel_first clear_saved_scope = xianxia_duel_second
+ clear_saved_scope = jg_duel_first_side clear_saved_scope = jg_duel_second_side
+ if = {
+  limit = {
+   NOR = {
+    any_side_commander = { has_character_flag = jg_cultivator_duel_battle_resolved }
+    any_side_knight = { has_character_flag = jg_cultivator_duel_battle_resolved }
+    enemy_side = { any_side_commander = { has_character_flag = jg_cultivator_duel_battle_resolved } }
+    enemy_side = { any_side_knight = { has_character_flag = jg_cultivator_duel_battle_resolved } }
+   }
+  }
+  save_scope_as = jg_duel_first_side enemy_side = { save_scope_as = jg_duel_second_side }
+  every_side_commander = {
+   limit = { is_alive = yes is_adult = yes is_cultivator = yes NOT = { has_trait = incapable } }
+   if = { limit = { NOT = { exists = scope:xianxia_duel_first } } save_scope_as = xianxia_duel_first }
+   else_if = { limit = { xianxia_cultivator_duel_strength > scope:xianxia_duel_first.xianxia_cultivator_duel_strength } save_scope_as = xianxia_duel_first }
+  }
+  every_side_knight = {
+   limit = { is_alive = yes is_adult = yes is_cultivator = yes NOT = { has_trait = incapable } }
+   if = { limit = { NOT = { exists = scope:xianxia_duel_first } } save_scope_as = xianxia_duel_first }
+   else_if = { limit = { xianxia_cultivator_duel_strength > scope:xianxia_duel_first.xianxia_cultivator_duel_strength } save_scope_as = xianxia_duel_first }
+  }
+  enemy_side = {
+   every_side_commander = {
+    limit = { is_alive = yes is_adult = yes is_cultivator = yes NOT = { has_trait = incapable } }
+    if = { limit = { NOT = { exists = scope:xianxia_duel_second } } save_scope_as = xianxia_duel_second }
+    else_if = { limit = { xianxia_cultivator_duel_strength > scope:xianxia_duel_second.xianxia_cultivator_duel_strength } save_scope_as = xianxia_duel_second }
+   }
+   every_side_knight = {
+    limit = { is_alive = yes is_adult = yes is_cultivator = yes NOT = { has_trait = incapable } }
+    if = { limit = { NOT = { exists = scope:xianxia_duel_second } } save_scope_as = xianxia_duel_second }
+    else_if = { limit = { xianxia_cultivator_duel_strength > scope:xianxia_duel_second.xianxia_cultivator_duel_strength } save_scope_as = xianxia_duel_second }
+   }
+  }
+  if = {
+   limit = { exists = scope:xianxia_duel_first exists = scope:xianxia_duel_second NOT = { scope:xianxia_duel_first = scope:xianxia_duel_second } }
+   # Mark the participants before resolution so reinforcements cannot repeat this battle's duel.
+   every_side_commander = { add_character_flag = jg_cultivator_duel_battle_resolved }
+   every_side_knight = { add_character_flag = jg_cultivator_duel_battle_resolved }
+   enemy_side = { every_side_commander = { add_character_flag = jg_cultivator_duel_battle_resolved } every_side_knight = { add_character_flag = jg_cultivator_duel_battle_resolved } }
+   scope:xianxia_duel_first = { xianxia_activate_cultivator_champion_effect = yes }
+   scope:xianxia_duel_second = { xianxia_activate_cultivator_champion_effect = yes }
+   random_list = {
+    40 = {
+     modifier = { factor = 3 scope:xianxia_duel_first = { xianxia_cultivator_duel_strength > scope:xianxia_duel_second.xianxia_cultivator_duel_strength } }
+     scope:xianxia_duel_first = { xianxia_cultivator_duel_victory_effect = yes }
+     scope:xianxia_duel_second = { xianxia_cultivator_duel_defeat_effect = yes }
+     scope:jg_duel_first_side = {
+      side_commander ?= { if = { limit = { NOT = { this = scope:xianxia_duel_first } } add_character_modifier = { modifier = xianxia_cultivator_champion_protection days = 30 } } }
+      battle_event = { key = "jg_cultivator_duel_won" left_portrait = scope:xianxia_duel_first right_portrait = scope:xianxia_duel_second }
+     }
+     scope:jg_duel_second_side = { side_commander ?= { if = { limit = { NOT = { this = scope:xianxia_duel_second } } add_character_modifier = { modifier = xianxia_cultivator_champion_collapse days = 30 } } } }
+    }
+    40 = {
+     modifier = { factor = 3 scope:xianxia_duel_second = { xianxia_cultivator_duel_strength > scope:xianxia_duel_first.xianxia_cultivator_duel_strength } }
+     scope:xianxia_duel_second = { xianxia_cultivator_duel_victory_effect = yes }
+     scope:xianxia_duel_first = { xianxia_cultivator_duel_defeat_effect = yes }
+     scope:jg_duel_second_side = {
+      side_commander ?= { if = { limit = { NOT = { this = scope:xianxia_duel_second } } add_character_modifier = { modifier = xianxia_cultivator_champion_protection days = 30 } } }
+      battle_event = { key = "jg_cultivator_duel_won" left_portrait = scope:xianxia_duel_second right_portrait = scope:xianxia_duel_first }
+     }
+     scope:jg_duel_first_side = { side_commander ?= { if = { limit = { NOT = { this = scope:xianxia_duel_first } } add_character_modifier = { modifier = xianxia_cultivator_champion_collapse days = 30 } } } }
+    }
+    20 = {
+     scope:xianxia_duel_first = { add_stress = 10 } scope:xianxia_duel_second = { add_stress = 10 }
+     battle_event = { key = "jg_cultivator_duel_draw" left_portrait = scope:xianxia_duel_first right_portrait = scope:xianxia_duel_second }
+    }
+   }
+  }
+ }
+}
+
+xianxia_cultivator_duel_victory_effect = {
+ add_prestige = 50
+ add_character_modifier = { modifier = xianxia_cultivator_champion_protection days = 30 }
+}
+xianxia_cultivator_duel_defeat_effect = {
+ add_prestige = -25
+ xianxia_mark_cultivator_champion_defeated_effect = yes
+ random = {
+  chance = 20
+  if = {
+   limit = { NOT = { has_trait = wounded_1 } NOT = { has_trait = wounded_2 } NOT = { has_trait = wounded_3 } }
+   add_trait = wounded_1
+  }
+ }
+}
+
+jg_cultivator_duel_clear_side_effect = {
+ every_side_commander = { remove_character_flag = jg_cultivator_duel_battle_resolved remove_character_flag = xianxia_duel_recent xianxia_clear_cultivator_battle_state_effect = yes }
+ every_side_knight = { remove_character_flag = jg_cultivator_duel_battle_resolved remove_character_flag = xianxia_duel_recent xianxia_clear_cultivator_battle_state_effect = yes }
+}

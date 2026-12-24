@@ -1,0 +1,38 @@
+jg_sb_create_egg = {
+ save_scope_as = jg_sb_egg_recipient
+ clear_saved_scope = jg_sb_created_egg
+ create_artifact = {
+  name = jg_sb_egg_name description = jg_sb_egg_desc
+  template = jg_sb_record_template type = miscellaneous visuals = jg_sb_egg_visual
+  modifier = jg_sb_record_modifier rarity = common decaying = no
+  history = { type = created_before_history } save_scope_as = jg_sb_created_egg
+ }
+ if = { limit = { exists = scope:jg_sb_created_egg }
+  scope:jg_sb_created_egg = {
+   set_owner = scope:jg_sb_egg_recipient
+   set_variable = { name = jg_egg_record value = 1 }
+  }
+  set_variable = { name = jg_sb_egg value = scope:jg_sb_created_egg }
+ }
+}
+jg_sb_create_beast = {
+ if = { limit = { has_variable = jg_hatching_species var:jg_hatching_species = 1 } create_artifact = { name = jg_sb_tortoise_name description = jg_sb_tortoise_desc template = jg_sb_record_template type = miscellaneous visuals = jg_sb_tortoise_visual modifier = jg_sb_record_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_sb_created_beast } set_variable = { name = jg_sb_species value = 1 } }
+ else_if = { limit = { has_variable = jg_hatching_species var:jg_hatching_species = 2 } create_artifact = { name = jg_sb_dragon_name description = jg_sb_dragon_desc template = jg_sb_record_template type = miscellaneous visuals = jg_sb_dragon_visual modifier = jg_sb_record_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_sb_created_beast } set_variable = { name = jg_sb_species value = 2 } }
+ else_if = { limit = { has_variable = jg_hatching_species var:jg_hatching_species = 3 } create_artifact = { name = jg_sb_crane_name description = jg_sb_crane_desc template = jg_sb_record_template type = miscellaneous visuals = jg_sb_crane_visual modifier = jg_sb_record_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_sb_created_beast } set_variable = { name = jg_sb_species value = 3 } }
+ else = {
+ random_list = {
+  50 = { create_artifact = { name = jg_sb_tortoise_name description = jg_sb_tortoise_desc template = jg_sb_record_template type = miscellaneous visuals = jg_sb_tortoise_visual modifier = jg_sb_record_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_sb_created_beast } set_variable = { name = jg_sb_species value = 1 } }
+  30 = { create_artifact = { name = jg_sb_dragon_name description = jg_sb_dragon_desc template = jg_sb_record_template type = miscellaneous visuals = jg_sb_dragon_visual modifier = jg_sb_record_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_sb_created_beast } set_variable = { name = jg_sb_species value = 2 } }
+  20 = { create_artifact = { name = jg_sb_crane_name description = jg_sb_crane_desc template = jg_sb_record_template type = miscellaneous visuals = jg_sb_crane_visual modifier = jg_sb_record_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_sb_created_beast } set_variable = { name = jg_sb_species value = 3 } }
+ }
+ }
+ remove_variable = jg_hatching_species
+ set_variable = { name = jg_sb_companion value = scope:jg_sb_created_beast }
+ set_variable = { name = jg_sb_bond value = 0 }
+ set_variable = { name = jg_sb_hatch_year value = current_year }
+ jg_beast_store_young_record = yes
+}
+
+jg_sb_refresh_disciple_rank = {
+ if = { limit = { OR = { NOT = { exists = var:jg_sb_rank_faith } NOT = { faith = var:jg_sb_rank_faith } } } remove_character_flag = jg_sb_inner remove_character_flag = jg_sb_true remove_character_modifier = jg_sb_inner_training_modifier remove_character_modifier = jg_sb_true_training_modifier set_variable = { name = jg_sb_rank_faith value = faith } }
+}

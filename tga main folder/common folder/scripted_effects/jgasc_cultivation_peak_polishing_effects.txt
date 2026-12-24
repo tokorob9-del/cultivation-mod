@@ -1,0 +1,156 @@
+# ставит max_years и max_failure_reduction / max_death_reduction по текущему царству
+jgasc_cultivation_set_peak_polishing_realm_values_effect = {
+	if = {
+		limit = { is_alive = yes }
+		if = {
+			limit = { jgasc_is_dao_seeking_cultivator = yes }
+			set_variable = { name = cultivation_peak_polishing_max_years value = 80 }
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 28 }
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 60 }
+		}
+		else_if = {
+			limit = { jgasc_is_spirit_severing_cultivator = yes }
+			set_variable = { name = cultivation_peak_polishing_max_years value = 50 }
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 46 }
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 75 }
+		}
+		else_if = {
+			limit = { jgasc_is_nascent_soul_cultivator = yes }
+			set_variable = { name = cultivation_peak_polishing_max_years value = 35 }
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 63 }
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 88 }
+		}
+		else_if = {
+			limit = { jgasc_is_core_formation_cultivator = yes }
+			set_variable = { name = cultivation_peak_polishing_max_years value = 25 }
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 80 }
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 100 }
+		}
+		else_if = {
+			limit = { jgasc_is_foundation_establishment_cultivator = yes }
+			set_variable = { name = cultivation_peak_polishing_max_years value = 15 }
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 87 }
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 100 }
+		}
+		else_if = {
+			limit = { jgasc_is_qi_gathering_cultivator = yes }
+			set_variable = { name = cultivation_peak_polishing_max_years value = 10 }
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 95 }
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 100 }
+		}
+		else = {
+			set_variable = { name = cultivation_peak_polishing_max_years value = 0 }
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 0 }
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 0 }
+		}
+	}
+}
+
+# создать переменные, если их нет
+jgasc_cultivation_ensure_peak_polishing_variables_effect = {
+	if = {
+		limit = { is_alive = yes }
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_polishing_years }
+			}
+			set_variable = { name = cultivation_peak_polishing_years value = 0 }
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_polishing_max_years }
+			}
+			set_variable = { name = cultivation_peak_polishing_max_years value = 0 }
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_death_reduction_percent }
+			}
+			set_variable = { name = cultivation_peak_death_reduction_percent value = 0 }
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_max_death_reduction_percent }
+			}
+			set_variable = { name = cultivation_peak_max_death_reduction_percent value = 0 }
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_failure_reduction_percent }
+			}
+			set_variable = { name = cultivation_peak_failure_reduction_percent value = 0 }
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_max_failure_reduction_percent }
+			}
+			set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 0 }
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_death_to_failure_percent }
+			}
+			set_variable = { name = cultivation_peak_death_to_failure_percent value = 0 }
+		}
+
+		if = {
+			limit = {
+				NOT = { has_variable = cultivation_peak_remaining_death_percent }
+			}
+			set_variable = { name = cultivation_peak_remaining_death_percent value = 100 }
+		}
+	}
+}
+
+# сбросить переменные до значений по умолчанию
+jgasc_cultivation_reset_peak_polishing_variables_effect = {
+	if = {
+		limit = { is_alive = yes }
+		set_variable = { name = cultivation_peak_polishing_years value = 0 }
+		set_variable = { name = cultivation_peak_polishing_max_years value = 0 }
+
+		set_variable = { name = cultivation_peak_death_reduction_percent value = 0 }
+		set_variable = { name = cultivation_peak_max_death_reduction_percent value = 0 }
+		set_variable = { name = cultivation_peak_failure_reduction_percent value = 0 }
+		set_variable = { name = cultivation_peak_max_failure_reduction_percent value = 0 }
+
+		set_variable = { name = cultivation_peak_death_to_failure_percent value = 0 }
+		set_variable = { name = cultivation_peak_remaining_death_percent value = 100 }
+	}
+}
+
+jgasc_cultivation_update_peak_polishing_percentages_effect = {
+	if = {
+		limit = { is_alive = yes }
+		jgasc_cultivation_ensure_peak_polishing_variables_effect = yes
+
+		set_variable = { name = cultivation_peak_death_reduction_percent value = 0 }
+		set_variable = { name = cultivation_peak_failure_reduction_percent value = 0 }
+
+		set_variable = { name = cultivation_peak_death_to_failure_percent value = 0 }
+		set_variable = { name = cultivation_peak_remaining_death_percent value = 100 }
+
+		if = {
+			limit = {
+				has_variable = cultivation_peak_polishing_max_years
+				var:cultivation_peak_polishing_max_years > 0
+			}
+
+			set_variable = {
+				name = cultivation_peak_death_reduction_percent
+				value = jgasc_cultivation_peak_death_reduction_percent_value
+			}
+
+			set_variable = {
+				name = cultivation_peak_failure_reduction_percent
+				value = jgasc_cultivation_peak_failure_reduction_percent_value
+			}
+		}
+	}
+}

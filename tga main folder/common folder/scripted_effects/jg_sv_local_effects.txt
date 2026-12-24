@@ -1,0 +1,2 @@
+# Called in a county scope; removes only the local works created by this add-on.
+jg_sv_clear_local_works = { remove_county_modifier = jg_sv_garden remove_county_modifier = jg_sv_training remove_county_modifier = jg_sv_ward remove_county_modifier = jg_sv_recovery }

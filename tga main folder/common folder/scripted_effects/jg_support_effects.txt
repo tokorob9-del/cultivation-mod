@@ -1,0 +1,4 @@
+jg_support_spend = {
+ var:jg18_headquarters = { change_variable = { name = jg_shared_medicine add = -2 } }
+ remove_character_modifier = jg_support_teaching remove_character_modifier = jg_support_guard remove_character_modifier = jg_support_hospitality
+}

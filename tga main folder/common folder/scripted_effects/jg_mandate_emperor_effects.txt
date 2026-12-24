@@ -1,0 +1,36 @@
+﻿# Character scope. Native founding rewards are given only once to the character.
+jg_mandate_establish_bureau_effect = {
+ if = {
+  limit = {
+   is_alive = yes is_adult = yes is_landed = yes is_independent_ruler = yes
+   has_title = title:h_china realm_size >= 20
+   OR = { is_cultivator = yes has_cultivation_sect_faith = yes }
+   faith = { has_doctrine_parameter = orthodox_cultivation }
+   NOT = { has_character_flag = jg_mandate_bureau_formalized }
+   NOT = { has_character_modifier = imperial_patron_sect }
+  }
+  set_character_faith = faith:heavenly_mandate_bureau
+  add_character_flag = jg_mandate_bureau_formalized
+  add_character_modifier = { modifier = imperial_patron_sect days = -1 }
+  cultivation_refresh_sect_signature_effect = yes jg_batch06_sync_sect_path = yes
+  add_prestige = 700 add_piety = 400
+ }
+}
+# Called only by the existing post-history/head-binding maintenance.
+jg_mandate_ensure_han_emperor_effect = {
+ title:h_china = {
+  if = { limit = { exists = holder }
+   holder = {
+    if = { limit = { is_alive = yes culture = culture:han }
+     if = { limit = { NOT = { faith = faith:heavenly_mandate_bureau } }
+      set_character_faith = faith:heavenly_mandate_bureau
+      cultivation_refresh_sect_signature_effect = yes jg_batch06_sync_sect_path = yes
+     }
+     if = { limit = { is_ai = yes }
+      jg_mandate_establish_bureau_effect = yes
+     }
+    }
+   }
+  }
+ }
+}

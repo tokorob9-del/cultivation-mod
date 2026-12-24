@@ -1,0 +1,2 @@
+# Character scope; guardian is rechecked before the ordeal starts.
+jg_gt_guardian_risk = { if = { limit = { jg_gt_guardian_valid = yes } var:jg_gt_guardian = { random = { chance = 20 if = { limit = { NOT = { has_trait = wounded_1 } NOT = { has_trait = wounded_2 } NOT = { has_trait = wounded_3 } } add_trait = wounded_1 } } } } }

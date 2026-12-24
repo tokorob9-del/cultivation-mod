@@ -1,0 +1,76 @@
+# ACTIVITY scope. Charge the institutional treasury exactly once, after selected options are known.
+jgsm_public_start = {
+ if = { limit = { NOT = { has_variable = jgsm_public_started } }
+  set_variable = { name = jgsm_public_started value = 1 }
+  set_variable = { name = jgsm_public_host value = scope:host }
+  set_variable = { name = jgsm_public_head value = scope:host.var:jg18_patron }
+  set_variable = { name = jgsm_public_house value = scope:host.var:jg18_patron.var:jg18_headquarters }
+  set_variable = { name = jgsm_public_size value = 20 } set_variable = { name = jgsm_public_cost value = 65 } set_variable = { name = jgsm_public_mode value = 0 }
+  if = { limit = { has_activity_option = { category = jgsm_public_size option = jgsm_public_size_30 } } set_variable = { name = jgsm_public_size value = 30 } set_variable = { name = jgsm_public_cost value = 75 } }
+  else_if = { limit = { has_activity_option = { category = jgsm_public_size option = jgsm_public_size_40 } } set_variable = { name = jgsm_public_size value = 40 } set_variable = { name = jgsm_public_cost value = 85 } }
+  if = { limit = { has_activity_option = { category = jgsm_public_mode option = jgsm_public_promote } } set_variable = { name = jgsm_public_mode value = 1 } }
+  save_scope_as = jgsm_starting_activity
+  if = { limit = { scope:host = { jgsm_public_host_ready = yes } var:jgsm_public_house = { var:jgsm_treasury >= scope:jgsm_starting_activity.var:jgsm_public_cost } }
+   var:jgsm_public_house = {
+    change_variable = { name = jgsm_treasury subtract = scope:jgsm_starting_activity.var:jgsm_public_cost }
+    set_variable = { name = jgsm_public_active value = scope:jgsm_starting_activity }
+    set_variable = { name = jgsm_assembly_recent value = 1 days = 1095 }
+   }
+   set_variable = { name = jgsm_public_paid value = 1 }
+   add_activity_log_entry = { key = jgsm_public_opening_log character = var:jgsm_public_host show_in_conclusion = yes }
+   scope:host = { set_variable = { name = jgsm_public_activity value = scope:jgsm_starting_activity } clear_variable_list = jgsm_public_candidates remove_variable = jgsm_public_current }
+  }
+  else = { jgsm_public_close = yes }
+ }
+}
+# Register only physically arrived native attendees. Late arrivals are picked up by resume/arrival callbacks.
+jgsm_public_collect = {
+ if = { limit = { jgsm_public_session_valid = yes }
+  save_scope_as = jgsm_collect_activity
+  var:jgsm_public_host = { save_scope_as = jgsm_collect_host }
+  var:jgsm_public_head = { save_scope_as = jgsm_recruit_head }
+  var:jgsm_public_house = { save_scope_as = jgsm_recruit_house }
+  every_attending_character = {
+   limit = { NOT = { this = scope:jgsm_collect_host } jgsm_public_arrived = { ACTIVITY = scope:jgsm_collect_activity } NOT = { var:jgsm_public_seen ?= scope:jgsm_collect_activity } }
+   if = { limit = { OR = { AND = { scope:jgsm_collect_activity.var:jgsm_public_mode = 0 jgsm_applicant_eligible = yes } AND = { scope:jgsm_collect_activity.var:jgsm_public_mode = 1 jgsm_disciple = yes var:jg18_patron = scope:jgsm_recruit_head NOT = { has_character_flag = jg_sb_true } } } }
+    if = { limit = { NOT = { var:jgsm_public_scored ?= scope:jgsm_collect_activity } }
+     set_variable = { name = jgsm_public_scored value = scope:jgsm_collect_activity }
+     random_list = { 1 = { set_variable = { name = jgsm_exam_answer value = 0 } } 2 = { set_variable = { name = jgsm_exam_answer value = 5 } } 1 = { set_variable = { name = jgsm_exam_answer value = 10 } } }
+     set_variable = { name = jgsm_exam_score value = jgsm_admission_score }
+     save_scope_as = jgsm_arrived_candidate
+     scope:jgsm_collect_host = { if = { limit = { NOT = { is_target_in_variable_list = { name = jgsm_public_candidates target = scope:jgsm_arrived_candidate } } } add_to_variable_list = { name = jgsm_public_candidates target = scope:jgsm_arrived_candidate } } }
+    }
+   }
+  }
+ }
+}
+# HOST scope; each reviewed person's receipt is bound to this actual activity instance.
+jgsm_public_next = {
+ clear_saved_scope = jgsm_public_person
+ if = { limit = { jgsm_public_host_session = yes }
+  ordered_in_list = { variable = jgsm_public_candidates order_by = var:jgsm_exam_score max = 1 check_range_bounds = no
+   limit = { jgsm_public_arrived = { ACTIVITY = prev.var:jgsm_public_activity } NOT = { var:jgsm_public_seen ?= prev.var:jgsm_public_activity } }
+   save_scope_as = jgsm_public_person
+  }
+  if = { limit = { exists = scope:jgsm_public_person }
+   set_variable = { name = jgsm_public_current value = scope:jgsm_public_person }
+   trigger_event = jgsm_public.1000
+  }
+  else = { trigger_event = jgsm_public.1010 }
+ }
+}
+jgsm_public_mark_reviewed = {
+ if = { limit = { exists = var:jgsm_public_current exists = var:jgsm_public_activity }
+  save_scope_as = jgsm_reviewing_host
+  var:jgsm_public_current = { set_variable = { name = jgsm_public_seen value = scope:jgsm_reviewing_host.var:jgsm_public_activity } }
+ }
+}
+# ACTIVITY scope. Closure is idempotent and never revokes already accepted membership or outstanding lawful offers.
+jgsm_public_close = {
+ if = { limit = { NOT = { has_variable = jgsm_public_closed } }
+  set_variable = { name = jgsm_public_closed value = 1 }
+  save_scope_as = jgsm_closing_activity
+  if = { limit = { exists = var:jgsm_public_house } var:jgsm_public_house = { if = { limit = { var:jgsm_public_active ?= scope:jgsm_closing_activity } remove_variable = jgsm_public_active } } }
+  if = { limit = { exists = var:jgsm_public_host } var:jgsm_public_host = { if = { limit = { var:jgsm_public_activity ?= scope:jgsm_closing_activity } remove_variable = jgsm_public_activity remove_variable = jgsm_public_current clear_variable_list = jgsm_public_candidates } } }
+ }
+}

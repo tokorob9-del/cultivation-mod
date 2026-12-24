@@ -1,0 +1,57 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ jg_petition_clear_head_effect = {
+  remove_character_flag = jg_petition_head_pending
+  remove_variable = jg_petition_requester
+  remove_variable = jg_petition_other
+ }
+ jg_petition_clear_mediation_effect = {
+  remove_character_flag = jg_petition_mediation_pending
+  if = {
+   limit = {
+    exists = var:jg_petition_requester
+   }
+   var:jg_petition_requester = {
+    remove_character_flag = jg_petition_mediation_pending
+   }
+  }
+  remove_variable = jg_petition_requester
+  remove_variable = jg_petition_head
+ }
+ jg_petition_teach_branch_effect = {
+  save_scope_as = jg_petition_branch
+  every_living_character = {
+   limit = {
+    jg18_available = yes
+    age >= 6
+    faith = scope:jg_petition_branch.faith
+    exists = var:jg18_patron
+    var:jg18_patron = scope:jg_petition_branch
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    NOT = {
+     this = scope:jg_petition_branch
+    }
+   }
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 50
+   }
+   add_character_modifier = {
+    modifier = jg_petition_received_instruction
+    days = 365
+   }
+  }
+  jg18_gain_standing = {
+   AMOUNT = 5
+  }
+  add_opinion = {
+   target = var:jg_petition_instructor
+   modifier = jg_petition_head_supported
+   years = 3
+  }
+ }

@@ -1,0 +1,40 @@
+# No event popups or realm advancement. Character scope only.
+jg_batch06_sync_sect_path = {
+    if = {
+        limit = {
+            is_alive = yes
+            OR = { is_cultivator = yes has_trait = WangShan_lingguan }
+            NOT = { has_trait = WangShan_hongchenmosha }
+        }
+        if = {
+            limit = { is_ai = yes is_cultivator = yes NOT = { has_trait = WangShan_lingguan } }
+            add_trait = WangShan_lingguan_jue
+        }
+        if = {
+            limit = { has_trait = WangShan_lingguan NOT = { OR = {
+    AND = { has_character_modifier = wangshan_zhanye_jishi_modifier jg_batch06_path_zhanye_allowed = yes }
+    AND = { has_character_modifier = wangshan_xuemai_zhidao_modifier jg_batch06_path_xuemai_allowed = yes }
+    AND = { has_character_modifier = wangshan_kaijiang_tuotu_modifier jg_batch06_path_kaijiang_allowed = yes }
+    AND = { has_character_modifier = wangshan_heping_zhidao_modifier jg_batch06_path_heping_allowed = yes }
+    AND = { jg_batch06_path_qingjing_allowed = yes NOT = { OR = { has_character_modifier = wangshan_zhanye_jishi_modifier has_character_modifier = wangshan_xuemai_zhidao_modifier has_character_modifier = wangshan_kaijiang_tuotu_modifier has_character_modifier = wangshan_heping_zhidao_modifier } } }
+} } }
+    if = { limit = { has_character_modifier = wangshan_zhanye_jishi_modifier } remove_character_modifier = wangshan_zhanye_jishi_modifier }
+    if = { limit = { has_character_modifier = wangshan_xuemai_zhidao_modifier } remove_character_modifier = wangshan_xuemai_zhidao_modifier }
+    if = { limit = { has_character_modifier = wangshan_kaijiang_tuotu_modifier } remove_character_modifier = wangshan_kaijiang_tuotu_modifier }
+    if = { limit = { has_character_modifier = wangshan_heping_zhidao_modifier } remove_character_modifier = wangshan_heping_zhidao_modifier }
+            if = {
+                limit = { faith = { has_doctrine = tenet_orthodox_cultivation } }
+                add_character_modifier = { modifier = wangshan_heping_zhidao_modifier }
+            }
+            else_if = {
+                limit = { faith = { has_doctrine = tenet_unorthodox_cultivation } }
+                add_character_modifier = { modifier = wangshan_xuemai_zhidao_modifier }
+            }
+            else_if = {
+                limit = { faith = { has_doctrine = tenet_demonic_cultivation } }
+                add_character_modifier = { modifier = wangshan_kaijiang_tuotu_modifier }
+            }
+            # Vagrant and sectless cultivators use modifier-free quiet cultivation.
+        }
+    }
+}

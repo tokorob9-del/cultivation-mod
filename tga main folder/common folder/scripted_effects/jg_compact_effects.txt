@@ -1,0 +1,122 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ jg_compact_agree_effect = {
+  scope:jg_compact_first = {
+   set_variable = {
+    name = jg_compact_partner
+    value = scope:jg_compact_second
+   }
+   add_character_flag = {
+    flag = jg_compact_active
+    days = 730
+   }
+   add_character_modifier = {
+    modifier = jg_compact_shared_credit
+    years = 2
+   }
+   add_opinion = {
+    target = scope:jg_compact_second
+    modifier = jg_compact_agreement_opinion
+    years = 3
+   }
+   add_prestige = 25
+   jg18_gain_standing = {
+    AMOUNT = 4
+   }
+   remove_character_flag = jg_compact_pending
+  }
+  scope:jg_compact_second = {
+   set_variable = {
+    name = jg_compact_partner
+    value = scope:jg_compact_first
+   }
+   add_character_flag = {
+    flag = jg_compact_active
+    days = 730
+   }
+   add_character_modifier = {
+    modifier = jg_compact_shared_credit
+    years = 2
+   }
+   add_opinion = {
+    target = scope:jg_compact_first
+    modifier = jg_compact_agreement_opinion
+    years = 3
+   }
+   add_prestige = 25
+   jg18_gain_standing = {
+    AMOUNT = 4
+   }
+   remove_character_flag = jg_compact_pending
+   trigger_event = jg_compact.1020
+  }
+ }
+ jg_compact_teach_effect = {
+  save_scope_as = jg_compact_first
+  var:jg_compact_partner = {
+   save_scope_as = jg_compact_second
+  }
+  add_gold = -15
+  add_stress = 10
+  add_prestige = 25
+  jg18_gain_standing = {
+   AMOUNT = 5
+  }
+  add_character_flag = {
+   flag = jg_compact_teaching_cooldown
+   days = 730
+  }
+  scope:jg_compact_second = {
+   add_gold = -15
+   add_stress = 10
+   add_prestige = 25
+   jg18_gain_standing = {
+    AMOUNT = 5
+   }
+   add_character_flag = {
+    flag = jg_compact_teaching_cooldown
+    days = 730
+   }
+   trigger_event = jg_compact.2000
+  }
+  every_living_character = {
+   limit = {
+    jg18_available = yes
+    age >= 6
+    faith = scope:jg_compact_first.faith
+    is_cultivator = yes
+    has_active_meridians = yes
+    NOT = {
+     has_trait = crippled_meridians
+    }
+    exists = var:jg18_patron
+    OR = {
+     var:jg18_patron = scope:jg_compact_first
+     var:jg18_patron = scope:jg_compact_second
+    }
+    NOT = {
+     this = scope:jg_compact_first
+    }
+    NOT = {
+     this = scope:jg_compact_second
+    }
+   }
+   if = {
+    limit = {
+     jg17_can_train = yes
+    }
+    add_cultivation_lifestyle_xp = 50
+   }
+   jg18_gain_standing = {
+    AMOUNT = 2
+   }
+   add_character_modifier = {
+    modifier = jg_compact_shared_instruction
+    days = 365
+   }
+   add_opinion = {
+    target = var:jg18_patron
+    modifier = jg_compact_instruction_opinion
+    years = 2
+   }
+  }
+ }

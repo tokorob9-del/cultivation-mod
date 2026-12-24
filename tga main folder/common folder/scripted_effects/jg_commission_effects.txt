@@ -1,0 +1,39 @@
+﻿# Root = candidate. Revalidate the holder, predecessor and membership before changing leadership.
+jg_commission_install_effect = {
+ if = {
+  limit = {
+   is_alive = yes is_adult = yes is_cultivator = yes faith = faith:heavenly_mandate_bureau
+   exists = var:jg_commission_authority
+   var:jg_commission_authority = { is_alive = yes has_title = title:h_china faith = faith:heavenly_mandate_bureau }
+   exists = var:jg_commission_old_head
+   var:jg_commission_old_head = { is_alive = yes has_trait = sect_leader faith = root.faith }
+   exists = var:jg18_patron var:jg18_patron = var:jg_commission_old_head
+  }
+  save_scope_as = jg_commission_new_head
+  var:jg_commission_old_head = { save_scope_as = jg_commission_previous }
+  jg18_register_branch = yes
+  remove_trait = sect_lineage_heir
+  if = {
+   limit = { scope:jg_commission_previous = { exists = var:jg18_headquarters } }
+   set_variable = { name = jg18_headquarters value = scope:jg_commission_previous.var:jg18_headquarters }
+  }
+  every_living_character = {
+   limit = { is_alive = yes faith = scope:jg_commission_previous.faith exists = var:jg18_patron var:jg18_patron = scope:jg_commission_previous }
+   set_variable = { name = jg18_patron value = scope:jg_commission_new_head }
+  }
+  scope:jg_commission_previous = {
+   remove_trait = sect_leader
+   add_trait = sect_disciple
+   remove_character_modifier = jg_commission_office
+   set_variable = { name = jg18_patron value = scope:jg_commission_new_head }
+   if = { limit = { exists = var:jg18_successor } var:jg18_successor = { remove_trait = sect_lineage_heir } }
+   remove_variable = jg18_successor
+   faith = {
+    if = { limit = { exists = var:jg18_alliance_head var:jg18_alliance_head = scope:jg_commission_previous } remove_variable = jg18_alliance_head remove_variable = jg18_election_checked }
+   }
+  }
+  add_character_modifier = { modifier = jg_commission_office years = 5 }
+  add_prestige = 75
+  add_character_flag = { flag = jg_commission_installed days = 1 }
+ }
+}

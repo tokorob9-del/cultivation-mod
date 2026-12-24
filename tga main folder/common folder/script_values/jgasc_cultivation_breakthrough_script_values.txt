@@ -1,0 +1,243 @@
+jgasc_cultivation_peak_polishing_progress_percent_value = {
+	if = {
+		limit = {
+			has_variable = cultivation_peak_polishing_years
+			has_variable = cultivation_peak_polishing_max_years
+			var:cultivation_peak_polishing_max_years > 0
+		}
+		value = var:cultivation_peak_polishing_years
+		multiply = 100
+		divide = var:cultivation_peak_polishing_max_years
+		min = 0
+		max = 100
+	}
+	else = {
+		value = 0
+	}
+}
+
+jgasc_cultivation_peak_failure_reduction_percent_value = {
+	if = {
+		limit = {
+			has_variable = cultivation_peak_polishing_years
+			has_variable = cultivation_peak_max_failure_reduction_percent
+			has_variable = cultivation_peak_polishing_max_years
+			var:cultivation_peak_polishing_max_years > 0
+		}
+		value = var:cultivation_peak_polishing_years
+		multiply = var:cultivation_peak_max_failure_reduction_percent
+		divide = var:cultivation_peak_polishing_max_years
+		min = 0
+		max = 100
+	}
+	else = {
+		value = 0
+	}
+}
+
+jgasc_cultivation_peak_death_reduction_percent_value = {
+	if = {
+		limit = {
+			has_variable = cultivation_peak_polishing_years
+			has_variable = cultivation_peak_max_death_reduction_percent
+			has_variable = cultivation_peak_polishing_max_years
+			var:cultivation_peak_polishing_max_years > 0
+		}
+		value = var:cultivation_peak_polishing_years
+		multiply = var:cultivation_peak_max_death_reduction_percent
+		divide = var:cultivation_peak_polishing_max_years
+		min = 0
+		max = 100
+	}
+	else = {
+		value = 0
+	}
+}
+
+jgasc_cultivation_peak_remaining_death_percent_value = {
+	if = {
+		limit = {
+			has_variable = cultivation_peak_death_to_failure_percent
+		}
+		value = 100
+		subtract = var:cultivation_peak_death_to_failure_percent
+		min = 0
+		max = 100
+	}
+	else = {
+		value = 100
+	}
+}
+
+jgasc_cultivation_peak_polishing_years_plus_one_value = {
+	if = {
+		limit = {
+			has_variable = cultivation_peak_polishing_years
+			has_variable = cultivation_peak_polishing_max_years
+		}
+		value = var:cultivation_peak_polishing_years
+		add = 1
+		max = var:cultivation_peak_polishing_max_years
+		min = 0
+	}
+	else = {
+		value = 1
+	}
+}
+
+
+
+# ============================================
+# БАЗОВЫЕ БОНУСЫ МЕРИДИАНОВ
+# ============================================
+
+# Скриптовое значение - вычисляет бонус на основе черт персонажа
+jgasc_meridians_breakthrough_bonus_value = {
+    value = 0
+    
+    if = {
+        limit = { has_trait = poor_meridians }
+        subtract = 15
+    }
+    if = {
+        limit = { has_trait = normal_meridians }
+        add = 0
+    }
+    if = {
+        limit = { has_trait = good_meridians }
+        add = 10
+    }
+    if = {
+        limit = { has_trait = excellent_meridians }
+        add = 20
+    }
+    if = {
+        limit = { has_trait = heavenly_meridians }
+        add = 40
+    }
+}
+
+# ============================================
+# БОНУСЫ ТЕЛОСЛОЖЕНИЙ
+# ============================================
+
+jgasc_constitution_breakthrough_bonus_value = {
+    value = 0
+    
+    if = {
+        limit = { has_trait = jgasc_lightning_constitution }
+        add = 5
+    }
+}
+
+# ============================================
+# ОПЫТ НЕУДАЧ (из переменной персонажа)
+# ============================================
+
+# Каждый провал прорыва даёт +2 к шансу следующего (макс. +12, то есть 6 провалов)
+jgasc_failure_experience_bonus_value = {
+    value = 0
+
+    if = {
+        limit = {
+            has_variable = breakthrough_failure_count
+            var:breakthrough_failure_count >= 1
+        }
+        add = {
+            value = var:breakthrough_failure_count
+            multiply = 2
+            max = 12
+        }
+    }
+}
+
+# ============================================
+# ШТРАФ ЗАБИТЫХ МЕРИДИАНОВ НА ВЫСОКИХ СТАДИЯХ
+# ============================================
+
+#poor_meridians_high_realm_penalty_value = {
+#    value = 0
+#    
+#    if = {
+#        limit = {
+#            has_trait = poor_meridians
+#            has_variable = { name = current_realm_level }
+#        }
+#        value = {
+#            value = check_variable = { name = current_realm_level }
+#            multiply = -5
+#            min = -25
+#        }
+#    }
+#}
+
+jgasc_building_breakthrough_bonus_value = {
+    value = 0
+
+    # Stack level 1 arrays (+5 per array)
+    add = {
+        value = 0
+        every_held_title = {
+            limit = {
+                tier = tier_barony
+                title_province = { has_building = jgasc_qi_gathering_array_01 }
+            }
+            add = 5
+        }
+    }
+    # Stack level 2 arrays (+10 per array)
+    add = {
+        value = 0
+        every_held_title = {
+            limit = {
+                tier = tier_barony
+                title_province = { has_building = jgasc_qi_gathering_array_02 }
+            }
+            add = 10
+        }
+    }
+    # Stack level 3 arrays (+15 per array)
+    add = {
+        value = 0
+        every_held_title = {
+            limit = {
+                tier = tier_barony
+                title_province = { has_building = jgasc_qi_gathering_array_03 }
+            }
+            add = 15
+        }
+    }
+
+    # Scale efficiency by Meridian Talent
+    if = {
+        limit = { has_trait = poor_meridians }
+        multiply = 0.5
+    }
+    if = {
+        limit = { has_trait = good_meridians }
+        multiply = 1.3
+    }
+    if = {
+        limit = { has_trait = excellent_meridians }
+        multiply = 1.8
+    }
+    if = {
+        limit = { has_trait = heavenly_meridians }
+        multiply = 2.5
+    }
+}
+
+# ============================================
+# ИТОГОВЫЙ БОНУС ПРОРЫВА (суммирует все вышеперечисленное)
+# ============================================
+
+jgasc_total_breakthrough_bonus_value = {
+    value = 0
+    add = jgasc_meridians_breakthrough_bonus_value
+    add = jgasc_constitution_breakthrough_bonus_value
+    add = jgasc_failure_experience_bonus_value
+    add = jgasc_building_breakthrough_bonus_value
+
+ add = { value = learning subtract = 10 min = 0 max = 30 }
+ if = { limit = { has_character_modifier = jgasc_mentor_breakthrough_guidance } add = 10 }
+}

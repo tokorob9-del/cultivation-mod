@@ -1,0 +1,39 @@
+﻿wangshan_leibu_tianjiang_template = {
+	age = 35
+	gender_female_chance = 0
+
+	# 教育与武勇
+	random_traits_list = {
+		count = 1
+		education_martial_4 = {
+			weight = { base = 50 }
+		}
+		education_martial_5 = {
+			weight = { base = 50 }
+		}
+	}
+
+	trait = WangShan_lingguan_jue
+
+	# 战斗品格
+	random_traits_list = {
+		count = 3
+		brave = {}
+		ambitious = {}
+		just = {}
+		compassionate = {}
+		calm = {}
+	}
+
+	# 神将能力由 modifier 提供（wangshan_leibu_tianjiang_modifier）
+	random_traits = no
+
+	martial = 20
+	prowess = 30
+	diplomacy = 20
+	learning = 20
+
+	after_creation = {
+		give_nickname = nick_wangshan_leibu_shenjiang
+	}
+}

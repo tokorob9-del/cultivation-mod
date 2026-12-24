@@ -1,0 +1,152 @@
+﻿jg_fox_classify_origin_effect = {
+ if = { limit = { is_alive = yes has_trait = huxian_blood }
+  add_character_flag = fox_spirit_awakening_complete
+  if = { limit = { has_character_flag = jg_fox_possession_origin }
+   jg_fox_initialize_possession_effect = yes
+  }
+  else_if = { limit = { NOT = { has_character_flag = jg_fox_lineage_origin } NOT = { has_character_flag = jg_fox_spirit_origin } }
+   if = { limit = { jg_fox_has_fox_parent = yes }
+    add_character_flag = jg_fox_lineage_origin
+   }
+   else_if = { limit = { jg_fox_has_known_human_parents = yes }
+    add_character_flag = jg_fox_possession_origin jg_fox_initialize_possession_effect = yes
+   }
+   else = { add_character_flag = jg_fox_spirit_origin }
+  }
+ }
+}
+jg_fox_initialize_possession_effect = {
+ if = { limit = { has_trait = huxian_blood has_character_flag = jg_fox_possession_origin }
+  if = { limit = { NOR = { has_trait = possessed_1 has_trait = possessed_genetic } } add_trait = possessed_1 }
+  remove_character_flag = jg_sect_parent_is_mother remove_character_flag = jg_sect_parent_is_father
+  if = { limit = { NOT = { has_character_flag = jg_fox_initial_sect_assigned } }
+   if = { limit = { NOT = { faith = { has_doctrine_parameter = demonic_cultivation } } }
+    random_list = {
+     55 = { set_character_faith = faith:blood_moon_demonic_sect }
+     30 = { set_character_faith = faith:yin_yang_harmony_sect }
+     15 = { set_character_faith = faith:succubus_palace }
+    }
+    cultivation_refresh_sect_signature_effect = yes jg_batch06_sync_sect_path = yes
+   }
+   add_character_flag = jg_fox_initial_sect_assigned
+  }
+ }
+}
+jg_fox_birth_effect = {
+ if = { limit = { is_alive = yes is_adult = no NOT = { has_character_flag = jg_fox_birth_checked } }
+  add_character_flag = jg_fox_birth_checked
+  if = { limit = { NOT = { has_trait = huxian_blood } }
+   if = { limit = { jg_fox_has_fox_parent = yes }
+    random = { chance = 50 add_trait = huxian_blood add_character_flag = jg_fox_lineage_origin }
+   }
+   else_if = { limit = { jg_fox_has_known_human_parents = yes }
+    random = {
+     chance = {
+      value = 1
+      if = { limit = { OR = { mother = { is_cultivator = yes } AND = { exists = real_father real_father = { is_cultivator = yes } } AND = { NOT = { exists = real_father } exists = father father = { is_cultivator = yes } } } } add = 4 }
+      else_if = { limit = { OR = { mother = { is_ruler = yes } AND = { exists = father father = { is_ruler = yes } } } } add = 2 }
+     }
+     add_trait = huxian_blood add_character_flag = jg_fox_possession_origin
+    }
+   }
+  }
+  jg_fox_classify_origin_effect = yes
+  if = { limit = { has_trait = huxian_blood } cultivation_fox_spirit_child_parent_resolution_effect = yes }
+ }
+}
+jg_fox_sync_mastery_effect = {
+ if = { limit = { is_alive = yes has_trait = huxian_blood is_adult = yes is_cultivator = yes NOT = { has_trait = crippled_meridians } }
+  set_variable = { name = jg_fox_mastery_target value = 0 }
+  if = { limit = { OR = { has_trait = cultivation_sacred_vessel has_trait = cultivation_entering_nirvana has_trait = cultivation_true_immortal } } set_variable = { name = jg_fox_mastery_target value = 100 } }
+  else_if = { limit = { OR = { has_trait = cultivation_integration has_trait = cultivation_star_shattering } } set_variable = { name = jg_fox_mastery_target value = 80 } }
+  else_if = { limit = { OR = { has_trait = cultivation_heavenly_being has_trait = cultivation_four_axis } } set_variable = { name = jg_fox_mastery_target value = 60 } }
+  else_if = { limit = { has_trait = cultivation_nascent_soul } set_variable = { name = jg_fox_mastery_target value = 40 } }
+  else_if = { limit = { has_trait = cultivation_core_formation } set_variable = { name = jg_fox_mastery_target value = 20 } }
+  if = { limit = { OR = { NOT = { has_trait = huxian_cultivation } NOT = { has_trait_xp = { trait = huxian_cultivation value >= var:jg_fox_mastery_target } } has_trait_xp = { trait = huxian_cultivation value > var:jg_fox_mastery_target } } }
+   remove_trait = huxian_cultivation add_trait = huxian_cultivation
+   add_trait_xp = { trait = huxian_cultivation value = var:jg_fox_mastery_target }
+  }
+  remove_variable = jg_fox_mastery_target
+ }
+ else = { if = { limit = { has_trait = huxian_cultivation } remove_trait = huxian_cultivation } }
+}
+jg_fox_legacy_training_reward_effect = {
+ if = { limit = { is_alive = yes is_adult = yes is_cultivator = yes NOT = { has_trait = crippled_meridians } NOT = { has_character_flag = jg_fox_legacy_training_cooldown } }
+  add_cultivation_lifestyle_xp = 50 jgasc_earn_cultivation_xp = yes
+  add_character_flag = { flag = jg_fox_legacy_training_cooldown days = 90 }
+ }
+ jg_fox_sync_mastery_effect = yes
+}
+jg_fox_gain_control_effect = {
+ if = { limit = { NOT = { has_variable = jg_fox_control_deeds } } set_variable = { name = jg_fox_control_deeds value = 0 } }
+ change_variable = { name = jg_fox_control_deeds add = 1 }
+ if = { limit = { var:jg_fox_control_deeds > 3 } set_variable = { name = jg_fox_control_deeds value = 3 } }
+ if = { limit = { var:jg_fox_control_deeds >= 3 has_character_flag = jg_fox_predatory }
+  remove_character_flag = jg_fox_predatory jg_fox_refresh_reactions_effect = yes
+ }
+}
+jg_fox_viewer_reaction_effect = {
+ if = { limit = { is_alive = yes NOT = { this = scope:jg_fox_subject } }
+  remove_opinion = { target = scope:jg_fox_subject modifier = jg_fox_possession_suspected_opinion }
+  remove_opinion = { target = scope:jg_fox_subject modifier = jg_fox_control_recognized_opinion }
+  remove_opinion = { target = scope:jg_fox_subject modifier = jg_fox_predation_exposed_opinion }
+  if = { limit = { scope:jg_fox_subject = { has_character_flag = jg_fox_recognized faith = prev.faith NOT = { has_character_flag = jg_fox_predatory } } }
+   add_opinion = { target = scope:jg_fox_subject modifier = jg_fox_control_recognized_opinion years = 2 }
+  }
+  else_if = { limit = { scope:jg_fox_subject = { has_character_flag = jg_fox_possession_origin } faith = { OR = { has_doctrine_parameter = jg_fox_sect_strict has_doctrine_parameter = jg_fox_sect_cautious } } }
+   add_opinion = { target = scope:jg_fox_subject modifier = jg_fox_possession_suspected_opinion years = 2 }
+  }
+  if = { limit = { scope:jg_fox_subject = { has_character_flag = jg_fox_predatory } NOT = { faith = { has_doctrine_parameter = jg_fox_sect_predatory } } }
+   add_opinion = { target = scope:jg_fox_subject modifier = jg_fox_predation_exposed_opinion years = 2 }
+  }
+ }
+}
+jg_fox_refresh_reactions_effect = {
+ if = { limit = { has_trait = huxian_blood }
+  save_scope_as = jg_fox_subject
+  if = { limit = { exists = mother } mother = { jg_fox_viewer_reaction_effect = yes } }
+  if = { limit = { exists = father } father = { jg_fox_viewer_reaction_effect = yes } }
+  if = { limit = { exists = var:jg18_patron } var:jg18_patron = { jg_fox_viewer_reaction_effect = yes } }
+  if = { limit = { exists = liege }
+   liege = { jg_fox_viewer_reaction_effect = yes every_courtier = { limit = { is_adult = yes } jg_fox_viewer_reaction_effect = yes } }
+  }
+  else = { every_courtier = { limit = { is_adult = yes } jg_fox_viewer_reaction_effect = yes } }
+ }
+}
+jg_fox_maintenance_effect = {
+ if = { limit = { has_trait = huxian_blood }
+  save_scope_as = jg_fox_current_subject
+  jg_fox_classify_origin_effect = yes
+  remove_character_modifier = fox_spirit_awakened
+  # Retain the established heritable bloodline seed pool, independently of realms.
+  if = { limit = { NOT = { has_trait = yin_bloodline_3 } } remove_trait = yin_bloodline_1 remove_trait = yin_bloodline_2 add_trait = yin_bloodline_3 }
+  if = { limit = { has_character_flag = fox_spirit_awakening_complete NOT = { has_trait = spirit_bloodline_3 } } remove_trait = spirit_bloodline_1 remove_trait = spirit_bloodline_2 add_trait = spirit_bloodline_3 }
+  cultivation_fox_spirit_child_parent_resolution_effect = yes
+  if = { limit = { has_character_flag = jg_fox_recognized OR = { NOT = { exists = var:jg_fox_recognized_faith } NOT = { faith = var:jg_fox_recognized_faith } } }
+   remove_character_flag = jg_fox_recognized remove_variable = jg_fox_recognized_faith
+  }
+  if = { limit = { NOT = { has_character_flag = jg_fox_old_social_cleaned } }
+   save_scope_as = jg_fox_subject
+   every_ruler = { remove_opinion = { target = scope:jg_fox_subject modifier = opinion_fox_spirit_orthodox_hate } remove_opinion = { target = scope:jg_fox_subject modifier = opinion_fox_spirit_order_hate } remove_opinion = { target = scope:jg_fox_subject modifier = opinion_fox_spirit_demonic_ally } remove_opinion = { target = scope:jg_fox_subject modifier = opinion_fox_spirit_yin_affinity } remove_opinion = { target = scope:jg_fox_subject modifier = opinion_fox_spirit_unorthodox_wary } remove_opinion = { target = scope:jg_fox_subject modifier = opinion_fox_spirit_vagrant_swing } }
+   add_character_flag = jg_fox_old_social_cleaned
+  }
+  if = { limit = { NOT = { has_character_flag = jg_fox_reaction_cooldown } }
+   jg_fox_refresh_reactions_effect = yes add_character_flag = { flag = jg_fox_reaction_cooldown days = 365 }
+  }
+  if = { limit = { is_ai = yes jg_fox_can_train = yes NOT = { has_character_flag = jg_fox_recognized } NOT = { has_character_flag = jg_fox_petition_cooldown } exists = var:jg18_patron var:jg18_patron = { is_alive = yes is_adult = yes has_trait = sect_leader faith = scope:jg_fox_current_subject.faith } }
+   jg_fox_request_recognition_effect = yes
+  }
+  if = { limit = { is_ai = yes jg_fox_can_train = yes NOT = { has_character_flag = jg_fox_training_cooldown } }
+   add_character_flag = { flag = jg_fox_training_cooldown days = 730 }
+   random = { chance = 60 trigger_event = jg_fox.1000 }
+  }
+ }
+ jg_fox_sync_mastery_effect = yes
+}
+
+jg_fox_request_recognition_effect = {
+ add_character_flag = { flag = jg_fox_petition_cooldown days = 1095 }
+ add_character_flag = { flag = jg_fox_petition_pending days = 365 }
+ save_scope_as = jg_fox_petitioner
+ var:jg18_patron = { trigger_event = jg_fox.2000 }
+}

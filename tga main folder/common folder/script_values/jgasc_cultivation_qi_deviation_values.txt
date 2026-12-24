@@ -1,0 +1,97 @@
+# ============================================
+# СКРИПТОВЫЕ ЗНАЧЕНИЯ ОТКАТА ЦИ И ПОЛИРОВКИ ПИКА
+# ============================================
+
+# Безопасный период шлифовки пика без риска спонтанного отката Ци
+jgasc_qi_deviation_safe_years_value = {
+	value = 0
+	if = {
+		limit = { jgasc_is_dao_seeking_cultivator = yes }
+		value = 25
+	}
+	else_if = {
+		limit = { jgasc_is_spirit_severing_cultivator = yes }
+		value = 18
+	}
+	else_if = {
+		limit = { jgasc_is_nascent_soul_cultivator = yes }
+		value = 12
+	}
+	else_if = {
+		limit = { jgasc_is_core_formation_cultivator = yes }
+		value = 8
+	}
+	else_if = {
+		limit = { jgasc_is_foundation_establishment_cultivator = yes }
+		value = 5
+	}
+	else_if = {
+		limit = { jgasc_is_qi_gathering_cultivator = yes }
+		value = 3
+	}
+
+	# Демонические культиваторы быстрее копят ментальную нестабильность (-35% безопасного времени)
+	if = {
+		limit = { jgasc_is_demonic_cultivator = yes }
+		multiply = 0.65
+	}
+}
+
+# Сколько безопасных лет осталось до риска отката Ци
+jgasc_qi_deviation_years_remaining_value = {
+	value = jgasc_qi_deviation_safe_years_value
+	if = {
+		limit = { has_variable = cultivation_peak_polishing_years }
+		subtract = var:cultivation_peak_polishing_years
+	}
+	min = 0
+}
+
+# Длительность дебаффа отката Ци в месяцах по царствам
+jgasc_qi_deviation_debuff_months_value = {
+	value = 6
+	if = {
+		limit = { jgasc_is_dao_seeking_cultivator = yes }
+		value = 96
+	}
+	else_if = {
+		limit = { jgasc_is_spirit_severing_cultivator = yes }
+		value = 60
+	}
+	else_if = {
+		limit = { jgasc_is_nascent_soul_cultivator = yes }
+		value = 36
+	}
+	else_if = {
+		limit = { jgasc_is_core_formation_cultivator = yes }
+		value = 24
+	}
+	else_if = {
+		limit = { jgasc_is_foundation_establishment_cultivator = yes }
+		value = 12
+	}
+	else_if = {
+		limit = { jgasc_is_qi_gathering_cultivator = yes }
+		value = 6
+	}
+
+	# Демонические культиваторы страдают дольше из-за тяжелых повреждений каналов (+50%)
+	if = {
+		limit = { jgasc_is_demonic_cultivator = yes }
+		multiply = 1.5
+	}
+}
+
+# Прогнозируемое количество лет до 100% шлифовки пика
+jgasc_cultivation_years_until_full_polishing_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = cultivation_peak_polishing_max_years
+			has_variable = cultivation_peak_polishing_years
+		}
+		value = var:cultivation_peak_polishing_max_years
+		subtract = var:cultivation_peak_polishing_years
+		min = 0
+	}
+}

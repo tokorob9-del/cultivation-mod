@@ -1,0 +1,31 @@
+
+jgsm_support_gold = { value = 0 if = { limit = { is_landed = no } value = 2 if = { limit = { has_trait = jgsm_disciple_true } value = 6 } else_if = { limit = { has_trait = jgsm_disciple_inner } value = 4 } } }
+jgsm_support_material = { value = jgsm_support_gold divide = 2 }
+jgsm_rank_order = { value = 1 if = { limit = { has_trait = jgsm_disciple_true } value = 4 } else_if = { limit = { has_trait = jgsm_disciple_inner } value = 3 } else_if = { limit = { has_trait = jgsm_disciple_outer } value = 2 } }
+jgsm_admission_score = { value = learning multiply = 50 divide = 30 max = 50 add = jgsm_education_value add = jgsm_cognition_value if = { limit = { has_variable = jgsm_exam_answer } add = var:jgsm_exam_answer } min = 0 max = 100 floor = yes }
+jgsm_capacity = { value = 20
+ if = { limit = { has_building = jgsm_quarters_03 } add = 30 } else_if = { limit = { has_building = jgsm_quarters_02 } add = 20 } else_if = { limit = { has_building = jgsm_quarters_01 } add = 10 }
+}
+jgsm_capacity_remaining = { value = var:jgsm_capacity subtract = var:jgsm_enrolled subtract = var:jgsm_reserved }
+
+jgsm_cognition_value = { value = 8
+ if = { limit = { has_trait = intellect_good_3 } value = 20 }
+ else_if = { limit = { has_trait = intellect_good_2 } value = 16 }
+ else_if = { limit = { has_trait = intellect_good_1 } value = 12 }
+ else_if = { limit = { has_trait = intellect_bad_3 } value = 0 }
+ else_if = { limit = { has_trait = intellect_bad_2 } value = 3 }
+ else_if = { limit = { has_trait = intellect_bad_1 } value = 6 }
+}
+jgsm_education_value = { value = 0
+ if = { limit = { has_trait = education_learning_5 } value = 20 }
+else_if = { limit = { has_trait = education_learning_4 } value = 20 }
+else_if = { limit = { has_trait = education_learning_3 } value = 15 }
+else_if = { limit = { has_trait = education_learning_2 } value = 10 }
+else_if = { limit = { has_trait = education_learning_1 } value = 5 }
+else_if = { limit = { OR = { has_trait = education_diplomacy_5 has_trait = education_martial_5 has_trait = education_stewardship_5 has_trait = education_intrigue_5 } } value = 12.5 }
+else_if = { limit = { OR = { has_trait = education_diplomacy_4 has_trait = education_martial_4 has_trait = education_stewardship_4 has_trait = education_intrigue_4 } } value = 10 }
+else_if = { limit = { OR = { has_trait = education_diplomacy_3 has_trait = education_martial_3 has_trait = education_stewardship_3 has_trait = education_intrigue_3 } } value = 7.5 }
+else_if = { limit = { OR = { has_trait = education_diplomacy_2 has_trait = education_martial_2 has_trait = education_stewardship_2 has_trait = education_intrigue_2 } } value = 5 }
+else_if = { limit = { OR = { has_trait = education_diplomacy_1 has_trait = education_martial_1 has_trait = education_stewardship_1 has_trait = education_intrigue_1 } } value = 2.5 }
+ max = 20
+}

@@ -1,0 +1,110 @@
+﻿jg_batch11_grant_dragon_blood = { if = { limit = { NOT = { jg_batch11_has_dragon_blood = yes } } add_trait = dragon_bloodline_1 } }
+
+jg_batch11_grant_phoenix_blood = { if = { limit = { NOT = { jg_batch11_has_phoenix_blood = yes } } add_trait = phoenix_bloodline_1 } }
+
+jg_batch11_grant_poison_blood = { if = { limit = { NOT = { jg_batch11_has_poison_blood = yes } } add_trait = poison_bloodline_1 } }
+
+jg_batch11_grant_yang_blood = { if = { limit = { NOT = { jg_batch11_has_yang_blood = yes } } add_trait = yang_bloodline_1 } }
+
+jg_batch11_grant_yin_blood = { if = { limit = { NOT = { jg_batch11_has_yin_blood = yes } } add_trait = yin_bloodline_1 } }
+
+jg_batch11_awaken_dragon_blood = {
+ if = { limit = { has_trait = dragon_bloodline_2 } remove_trait = dragon_bloodline_2 add_trait = dragon_bloodline_3 }
+ else_if = { limit = { has_trait = dragon_bloodline_1 } remove_trait = dragon_bloodline_1 add_trait = dragon_bloodline_2 }
+}
+
+
+jg_batch11_normalize_cultivation = {
+ if = { limit = { has_trait = jgasc_yang_constitution } jg_batch11_grant_yang_blood = yes remove_trait = jgasc_yang_constitution }
+ if = { limit = { has_trait = jgasc_yin_constitution } jg_batch11_grant_yin_blood = yes remove_trait = jgasc_yin_constitution }
+ if = { limit = { has_trait = jgasc_poison_constitution } jg_batch11_grant_poison_blood = yes remove_trait = jgasc_poison_constitution }
+ if = { limit = { has_trait = jgasc_dragon_bloodline } if = { limit = { has_trait_xp = { trait = jgasc_dragon_bloodline track = dragon_bloodline_purity value >= 65 } }
+ remove_trait = dragon_bloodline_1 remove_trait = dragon_bloodline_2 if = { limit = { NOT = { has_trait = dragon_bloodline_3 } } add_trait = dragon_bloodline_3 } }
+ else_if = { limit = { has_trait_xp = { trait = jgasc_dragon_bloodline track = dragon_bloodline_purity value >= 35 } NOT = { has_trait = dragon_bloodline_3 } }
+ remove_trait = dragon_bloodline_1 if = { limit = { NOT = { has_trait = dragon_bloodline_2 } } add_trait = dragon_bloodline_2 } }
+ else = { jg_batch11_grant_dragon_blood = yes } remove_trait = jgasc_dragon_bloodline }
+ if = { limit = { has_trait = jgasc_dragon_body_constitution } remove_trait = dragon_bloodline_1 remove_trait = dragon_bloodline_2 if = { limit = { NOT = { has_trait = dragon_bloodline_3 } } add_trait = dragon_bloodline_3 } remove_trait = jgasc_dragon_body_constitution }
+ if = { limit = { has_trait = jgasc_phoenix_blood_constitution } jg_batch11_grant_phoenix_blood = yes remove_trait = jgasc_phoenix_blood_constitution }
+ if = { limit = { has_trait = yin_bloodline_3 } remove_trait = yin_bloodline_1 remove_trait = yin_bloodline_2 } else_if = { limit = { has_trait = yin_bloodline_2 } remove_trait = yin_bloodline_1 }
+ if = { limit = { has_trait = yang_bloodline_3 } remove_trait = yang_bloodline_1 remove_trait = yang_bloodline_2 } else_if = { limit = { has_trait = yang_bloodline_2 } remove_trait = yang_bloodline_1 }
+ if = { limit = { has_trait = dragon_bloodline_3 } remove_trait = dragon_bloodline_1 remove_trait = dragon_bloodline_2 } else_if = { limit = { has_trait = dragon_bloodline_2 } remove_trait = dragon_bloodline_1 }
+ if = { limit = { has_trait = phoenix_bloodline_3 } remove_trait = phoenix_bloodline_1 remove_trait = phoenix_bloodline_2 } else_if = { limit = { has_trait = phoenix_bloodline_2 } remove_trait = phoenix_bloodline_1 }
+ if = { limit = { has_trait = anchestor_bloodline_3 } remove_trait = anchestor_bloodline_1 remove_trait = anchestor_bloodline_2 } else_if = { limit = { has_trait = anchestor_bloodline_2 } remove_trait = anchestor_bloodline_1 }
+ if = { limit = { has_trait = poison_bloodline_3 } remove_trait = poison_bloodline_1 remove_trait = poison_bloodline_2 } else_if = { limit = { has_trait = poison_bloodline_2 } remove_trait = poison_bloodline_1 }
+ if = { limit = { has_trait = cursed_bloodline_3 } remove_trait = cursed_bloodline_1 remove_trait = cursed_bloodline_2 } else_if = { limit = { has_trait = cursed_bloodline_2 } remove_trait = cursed_bloodline_1 }
+ if = { limit = { has_trait = demon_bloodline_3 } remove_trait = demon_bloodline_1 remove_trait = demon_bloodline_2 } else_if = { limit = { has_trait = demon_bloodline_2 } remove_trait = demon_bloodline_1 }
+ if = { limit = { has_trait = primal_bloodline_3 } remove_trait = primal_bloodline_1 remove_trait = primal_bloodline_2 } else_if = { limit = { has_trait = primal_bloodline_2 } remove_trait = primal_bloodline_1 }
+ if = { limit = { has_trait = spirit_bloodline_3 } remove_trait = spirit_bloodline_1 remove_trait = spirit_bloodline_2 } else_if = { limit = { has_trait = spirit_bloodline_2 } remove_trait = spirit_bloodline_1 }
+ if = { limit = { has_trait = sun_bloodline_3 } remove_trait = sun_bloodline_1 remove_trait = sun_bloodline_2 } else_if = { limit = { has_trait = sun_bloodline_2 } remove_trait = sun_bloodline_1 }
+ if = { limit = { has_trait = cultivation_true_immortal } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation remove_trait = cultivation_nascent_soul remove_trait = cultivation_heavenly_being remove_trait = cultivation_four_axis remove_trait = cultivation_integration remove_trait = cultivation_star_shattering remove_trait = cultivation_sacred_vessel remove_trait = cultivation_entering_nirvana }
+ else_if = { limit = { has_trait = cultivation_entering_nirvana } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation remove_trait = cultivation_nascent_soul remove_trait = cultivation_heavenly_being remove_trait = cultivation_four_axis remove_trait = cultivation_integration remove_trait = cultivation_star_shattering remove_trait = cultivation_sacred_vessel }
+ else_if = { limit = { has_trait = cultivation_sacred_vessel } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation remove_trait = cultivation_nascent_soul remove_trait = cultivation_heavenly_being remove_trait = cultivation_four_axis remove_trait = cultivation_integration remove_trait = cultivation_star_shattering }
+ else_if = { limit = { has_trait = cultivation_star_shattering } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation remove_trait = cultivation_nascent_soul remove_trait = cultivation_heavenly_being remove_trait = cultivation_four_axis remove_trait = cultivation_integration }
+ else_if = { limit = { has_trait = cultivation_integration } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation remove_trait = cultivation_nascent_soul remove_trait = cultivation_heavenly_being remove_trait = cultivation_four_axis }
+ else_if = { limit = { has_trait = cultivation_four_axis } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation remove_trait = cultivation_nascent_soul remove_trait = cultivation_heavenly_being }
+ else_if = { limit = { has_trait = cultivation_heavenly_being } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation remove_trait = cultivation_nascent_soul }
+ else_if = { limit = { has_trait = cultivation_nascent_soul } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building remove_trait = cultivation_core_formation }
+ else_if = { limit = { has_trait = cultivation_core_formation } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining remove_trait = cultivation_qi_building }
+ else_if = { limit = { has_trait = cultivation_qi_building } remove_trait = cultivation_qi_gathering remove_trait = cultivation_qi_refining }
+ else_if = { limit = { has_trait = cultivation_qi_refining } remove_trait = cultivation_qi_gathering }
+ if = { limit = { has_trait = crippled_meridians } remove_trait = poor_meridians remove_trait = normal_meridians remove_trait = good_meridians remove_trait = excellent_meridians remove_trait = heavenly_meridians }
+ else_if = { limit = { has_trait = heavenly_meridians } remove_trait = poor_meridians remove_trait = normal_meridians remove_trait = good_meridians remove_trait = excellent_meridians }
+ else_if = { limit = { has_trait = excellent_meridians } remove_trait = poor_meridians remove_trait = normal_meridians remove_trait = good_meridians }
+ else_if = { limit = { has_trait = good_meridians } remove_trait = poor_meridians remove_trait = normal_meridians }
+ else_if = { limit = { has_trait = normal_meridians } remove_trait = poor_meridians }
+ jg_batch02_ensure_meridians = yes
+}
+
+jg_batch11_inherit_parent_sect = {
+ jg_batch12_apply_fox_possession = yes
+
+ if = { limit = { jg_batch11_child_has_sect_parent = yes NOT = { has_character_flag = jg_fox_possession_origin } }
+
+ # A sole ruler parent takes precedence; the two-ruler lottery is stable thereafter.
+ if = { limit = { exists = mother exists = father
+ mother = { has_cultivation_sect_faith = yes is_ruler = yes }
+ father = { has_cultivation_sect_faith = yes is_ruler = no } }
+ remove_character_flag = jg_sect_parent_is_father add_character_flag = jg_sect_parent_is_mother }
+ else_if = { limit = { exists = mother exists = father
+ father = { has_cultivation_sect_faith = yes is_ruler = yes }
+ mother = { has_cultivation_sect_faith = yes is_ruler = no } }
+ remove_character_flag = jg_sect_parent_is_mother add_character_flag = jg_sect_parent_is_father }
+ # Reuse the chosen parent, so monthly checks cannot reroll two ruler parents.
+ if = { limit = { has_character_flag = jg_sect_parent_is_mother OR = { NOT = { exists = mother } mother = { NOT = { has_cultivation_sect_faith = yes } } } } remove_character_flag = jg_sect_parent_is_mother }
+ if = { limit = { has_character_flag = jg_sect_parent_is_father OR = { NOT = { exists = father } father = { NOT = { has_cultivation_sect_faith = yes } } } } remove_character_flag = jg_sect_parent_is_father }
+ if = { limit = { NOR = { has_character_flag = jg_sect_parent_is_mother has_character_flag = jg_sect_parent_is_father } }
+ if = { limit = { exists = mother exists = father mother = { has_cultivation_sect_faith = yes } father = { has_cultivation_sect_faith = yes } }
+ if = { limit = { mother = { is_ruler = yes } father = { is_ruler = no } } add_character_flag = jg_sect_parent_is_mother }
+ else_if = { limit = { father = { is_ruler = yes } mother = { is_ruler = no } } add_character_flag = jg_sect_parent_is_father }
+ else = { random_list = { 50 = { add_character_flag = jg_sect_parent_is_mother } 50 = { add_character_flag = jg_sect_parent_is_father } } }
+ }
+ else_if = { limit = { exists = mother mother = { has_cultivation_sect_faith = yes } } add_character_flag = jg_sect_parent_is_mother }
+ else_if = { limit = { exists = father father = { has_cultivation_sect_faith = yes } } add_character_flag = jg_sect_parent_is_father }
+ }
+ if = { limit = { has_character_flag = jg_sect_parent_is_mother exists = mother NOT = { faith = mother.faith } } set_character_faith = mother.faith cultivation_refresh_sect_signature_effect = yes }
+ else_if = { limit = { has_character_flag = jg_sect_parent_is_father exists = father NOT = { faith = father.faith } } set_character_faith = father.faith cultivation_refresh_sect_signature_effect = yes }
+ }
+}
+
+# Once per character migration; ongoing child/meridian/path maintenance shares one world scan.
+jg_batch11_maintenance_effect = { if = { limit = { is_cultivator = yes } jg_batch13_initialize_merit = yes } 
+ if = { limit = { NOT = { has_character_flag = jg_batch11_migrated } }
+ jg_batch11_normalize_cultivation = yes add_character_flag = jg_batch11_migrated }
+ jg_batch02_ensure_meridians = yes
+ jg_batch11_inherit_parent_sect = yes
+ jg_batch06_sync_sect_path = yes
+ jg_batch14_sync_attained_rewards = yes
+
+ jg18_membership_maintenance = yes
+}
+
+# AI awakening keeps the established world-population behavior while granting the shared foundation.
+jg_batch11_awaken_ai_entry_effect = {
+ if = { limit = { is_ai = yes is_mortal = yes has_active_meridians = yes NOT = { has_trait = crippled_meridians } }
+ cultivation_ai_grant_mortal_foundation_perks_effect = yes
+ if = { limit = { jg_batch11_can_advance = yes }
+ jgasc_start_cultivating_event_effect = yes remove_character_flag = can_attempt_qi_gathering_breakthrough
+ jg_integrated_init = yes jg_batch06_sync_sect_path = yes
+ }
+ }
+}

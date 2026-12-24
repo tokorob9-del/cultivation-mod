@@ -1,0 +1,4 @@
+jg_egg_adopt_owned_effect = {
+ random_character_artifact = { limit = { has_variable = jg_egg_record artifact_owner = root } save_scope_as = jg_egg_acquired }
+ if = { limit = { exists = scope:jg_egg_acquired } set_variable = { name = jg_sb_egg value = scope:jg_egg_acquired } }
+}

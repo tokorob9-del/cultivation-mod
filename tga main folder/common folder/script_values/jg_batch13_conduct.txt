@@ -1,0 +1,26 @@
+﻿jg_batch13_conduct_cost = { value = 0
+ if = { limit = { has_trait = cultivation_entering_nirvana } value = 2000 }
+ else_if = { limit = { has_trait = cultivation_sacred_vessel } value = 1800 }
+ else_if = { limit = { has_trait = cultivation_star_shattering } value = 1600 }
+ else_if = { limit = { has_trait = cultivation_integration } value = 1400 }
+ else_if = { limit = { has_trait = cultivation_four_axis } value = 1200 }
+ else_if = { limit = { has_trait = cultivation_heavenly_being } value = 1000 }
+ else_if = { limit = { has_trait = cultivation_nascent_soul } value = 800 }
+ else_if = { limit = { has_trait = cultivation_core_formation } value = 500 }
+}
+jg_batch13_child_birth_merit = { value = 1000
+ if = { limit = { scope:jg_conduct_child = { OR = { has_trait = physique_good_3 has_trait = yin_bloodline_3 has_trait = yang_bloodline_3 has_trait = dragon_bloodline_3 has_trait = phoenix_bloodline_3 has_trait = anchestor_bloodline_3 has_trait = poison_bloodline_3 has_trait = cursed_bloodline_3 has_trait = demon_bloodline_3 has_trait = primal_bloodline_3 has_trait = spirit_bloodline_3 has_trait = sun_bloodline_3 } } } value = 2000 }
+ else_if = { limit = { scope:jg_conduct_child = { OR = { has_trait = physique_good_2 has_trait = heavenly_meridians has_trait = huxian_blood has_trait = yin_bloodline_2 has_trait = yang_bloodline_2 has_trait = dragon_bloodline_2 has_trait = phoenix_bloodline_2 has_trait = anchestor_bloodline_2 has_trait = poison_bloodline_2 has_trait = cursed_bloodline_2 has_trait = demon_bloodline_2 has_trait = primal_bloodline_2 has_trait = spirit_bloodline_2 has_trait = sun_bloodline_2 } } } value = 1500 }
+ else_if = { limit = { scope:jg_conduct_child = { OR = { has_trait = physique_good_1 has_trait = excellent_meridians has_any_cultivation_bloodline_trait = yes } } } value = 1200 }
+ else_if = { limit = { scope:jg_conduct_child = { OR = { has_trait = physique_bad_1 } } } value = 800 }
+}
+
+jg_batch13_merit_peace = { value = 0 if = { limit = { has_variable = jg_conduct_peace } value = var:jg_conduct_peace } }
+
+jg_batch13_merit_severance = { value = 0 if = { limit = { has_variable = jg_conduct_severance } value = var:jg_conduct_severance } }
+
+jg_batch13_merit_bloodline = { value = 0 if = { limit = { has_variable = jg_conduct_bloodline } value = var:jg_conduct_bloodline } }
+
+jg_batch13_merit_expansion = { value = 0 if = { limit = { has_variable = jg_conduct_expansion } value = var:jg_conduct_expansion } }
+
+jg_batch13_merit_quiet = { value = 0 if = { limit = { has_variable = jg_conduct_quiet } value = var:jg_conduct_quiet } }

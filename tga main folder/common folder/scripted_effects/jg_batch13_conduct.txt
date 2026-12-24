@@ -1,0 +1,71 @@
+﻿jg_batch13_add_peace_merit = {
+ if = { limit = { is_alive = yes is_cultivator = yes jg_batch13_on_peace_path = yes }
+ if = { limit = { NOT = { has_variable = jg_conduct_peace } } set_variable = { name = jg_conduct_peace value = 0 } }
+ change_variable = { name = jg_conduct_peace add = $AMOUNT$ }
+ if = { limit = { var:jg_conduct_peace < 0 } set_variable = { name = jg_conduct_peace value = 0 } }
+ } }
+
+jg_batch13_add_severance_merit = {
+ if = { limit = { is_alive = yes is_cultivator = yes jg_batch13_on_severance_path = yes }
+ if = { limit = { NOT = { has_variable = jg_conduct_severance } } set_variable = { name = jg_conduct_severance value = 0 } }
+ change_variable = { name = jg_conduct_severance add = $AMOUNT$ }
+ if = { limit = { var:jg_conduct_severance < 0 } set_variable = { name = jg_conduct_severance value = 0 } }
+ } }
+
+jg_batch13_add_bloodline_merit = {
+ if = { limit = { is_alive = yes is_cultivator = yes jg_batch13_on_bloodline_path = yes }
+ if = { limit = { NOT = { has_variable = jg_conduct_bloodline } } set_variable = { name = jg_conduct_bloodline value = 0 } }
+ change_variable = { name = jg_conduct_bloodline add = $AMOUNT$ }
+ if = { limit = { var:jg_conduct_bloodline < 0 } set_variable = { name = jg_conduct_bloodline value = 0 } }
+ } }
+
+jg_batch13_add_expansion_merit = {
+ if = { limit = { is_alive = yes is_cultivator = yes jg_batch13_on_expansion_path = yes }
+ if = { limit = { NOT = { has_variable = jg_conduct_expansion } } set_variable = { name = jg_conduct_expansion value = 0 } }
+ change_variable = { name = jg_conduct_expansion add = $AMOUNT$ }
+ if = { limit = { var:jg_conduct_expansion < 0 } set_variable = { name = jg_conduct_expansion value = 0 } }
+ } }
+
+jg_batch13_add_quiet_merit = {
+ if = { limit = { is_alive = yes is_cultivator = yes jg_batch13_on_quiet_path = yes }
+ if = { limit = { NOT = { has_variable = jg_conduct_quiet } } set_variable = { name = jg_conduct_quiet value = 0 } }
+ change_variable = { name = jg_conduct_quiet add = $AMOUNT$ }
+ if = { limit = { var:jg_conduct_quiet < 0 } set_variable = { name = jg_conduct_quiet value = 0 } }
+ } }
+
+jg_batch13_spend_conduct = { if = { limit = { jg_batch13_needs_conduct = yes jg_batch13_conduct_ready = yes } if = { limit = { jg_batch13_on_peace_path = yes } change_variable = { name = jg_conduct_peace add = { value = jg_batch13_conduct_cost multiply = -1 } } } else_if = { limit = { jg_batch13_on_severance_path = yes } change_variable = { name = jg_conduct_severance add = { value = jg_batch13_conduct_cost multiply = -1 } } } else_if = { limit = { jg_batch13_on_bloodline_path = yes } change_variable = { name = jg_conduct_bloodline add = { value = jg_batch13_conduct_cost multiply = -1 } } } else_if = { limit = { jg_batch13_on_expansion_path = yes } change_variable = { name = jg_conduct_expansion add = { value = jg_batch13_conduct_cost multiply = -1 } } } else_if = { limit = { jg_batch13_on_quiet_path = yes } change_variable = { name = jg_conduct_quiet add = { value = jg_batch13_conduct_cost multiply = -1 } } } } }
+
+jg_batch13_annual_conduct = {
+ if = { limit = { is_alive = yes is_cultivator = yes }
+  save_scope_as = jg_conduct_actor
+  if = { limit = { jg_batch13_on_peace_path = yes
+    NOT = { has_character_flag = jg_conduct_recent_aggression }
+    NOT = { any_character_war = { casus_belli = { primary_attacker = scope:jg_conduct_actor } } }
+  }
+   jg_batch13_add_peace_merit = { AMOUNT = 500 } add_cultivation_lifestyle_xp = 500 add_piety = 100 }
+  else_if = { limit = { jg_batch13_on_quiet_path = yes is_at_war = no }
+   jg_batch13_add_quiet_merit = { AMOUNT = 300 } add_cultivation_lifestyle_xp = 300 add_piety = 60 }
+  if = { limit = { jg_batch13_on_bloodline_path = yes any_child = { is_alive = yes } }
+   jg_batch13_add_bloodline_merit = { AMOUNT = 100 } add_cultivation_lifestyle_xp = 100 }
+ }
+}
+jg_batch13_birth_conduct = {
+ if = { limit = { NOT = { has_character_flag = jg_conduct_birth_recorded } }
+  add_character_flag = jg_conduct_birth_recorded save_scope_as = jg_conduct_child
+  if = { limit = { exists = mother } mother = { jg_batch13_add_bloodline_merit = { AMOUNT = jg_batch13_child_birth_merit } } }
+  if = { limit = { exists = real_father } real_father = { jg_batch13_add_bloodline_merit = { AMOUNT = jg_batch13_child_birth_merit } } }
+  else_if = { limit = { exists = father } father = { jg_batch13_add_bloodline_merit = { AMOUNT = jg_batch13_child_birth_merit } } }
+ }
+}
+
+
+jg_batch13_initialize_merit = { if = { limit = { NOT = { has_variable = jg_conduct_peace } } set_variable = { name = jg_conduct_peace value = 0 } } if = { limit = { NOT = { has_variable = jg_conduct_severance } } set_variable = { name = jg_conduct_severance value = 0 } } if = { limit = { NOT = { has_variable = jg_conduct_bloodline } } set_variable = { name = jg_conduct_bloodline value = 0 } } if = { limit = { NOT = { has_variable = jg_conduct_expansion } } set_variable = { name = jg_conduct_expansion value = 0 } } if = { limit = { NOT = { has_variable = jg_conduct_quiet } } set_variable = { name = jg_conduct_quiet value = 0 } } }
+
+jg_batch13_peace_declaration = {
+ if = { limit = { is_alive = yes is_cultivator = yes }
+  add_character_flag = { flag = jg_conduct_recent_aggression days = 365 }
+  if = { limit = { jg_batch13_on_peace_path = yes }
+   jg_batch13_add_peace_merit = { AMOUNT = -500 } add_piety = -500
+  }
+ }
+}

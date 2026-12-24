@@ -1,0 +1,12 @@
+﻿jg_technique_clear_specialization_effect = {
+ remove_character_modifier = jg_technique_direct
+ remove_character_modifier = jg_technique_hidden
+ remove_character_modifier = jg_technique_restorative
+ remove_character_modifier = jg_technique_direct_refined
+ remove_character_modifier = jg_technique_hidden_refined
+ remove_character_modifier = jg_technique_restorative_refined
+}
+jg_technique_finish_effect = {
+ remove_character_flag = jg_technique_pending
+ remove_variable = jg_technique_choice
+}

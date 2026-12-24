@@ -1,0 +1,430 @@
+﻿jgasc_cultivation_progress_multiplier = {
+	#Meridian checks
+	switch = {
+		trigger = has_trait 
+		poor_meridians = {
+			value = 0.5
+		}
+		normal_meridians = {
+			value = 1
+		}
+		good_meridians = {
+			value = 1.5
+		}
+		excellent_meridians = {
+			value = 3
+		}
+		heavenly_meridians = {
+			value = 5
+		}
+	}
+
+	#personality checks
+	if = {
+		limit = {
+			has_character_modifier = jgasc_heavenly_prodigy_modifier
+		}
+		add = 0.5
+	}
+	if = {
+		limit = {
+			has_character_modifier = jgasc_perfect_qi_gathering_modifier
+		}
+		add = 0.03
+	}
+	if = {
+		limit = {
+			has_character_modifier = jgasc_perfect_foundation_modifier
+		}
+		add = 0.05
+	}
+	if = {
+		limit = {
+			has_character_modifier = jgasc_perfect_core_formation_modifier
+		}
+		add = 0.15
+	}
+	if = {
+		limit = {
+			has_character_modifier = jgasc_perfect_nascent_soul_modifier
+		}
+		add = 0.20
+	}
+	if = {
+		limit = {
+			has_character_modifier = jgasc_perfect_spirit_severing_modifier
+		}
+		add = 0.25
+	}
+	if = {
+		limit = {
+			has_character_modifier = jgasc_perfect_dao_seeking_modifier
+		}
+		add = 0.30
+	}
+	if = {
+		limit = {
+			has_trait = diligent
+		}
+		add = 1
+	} else_if = {
+		limit = {
+			has_trait = lazy
+		}
+		add = -0.5
+	}
+
+	#constitutions checks
+	if = {
+		limit = {
+			jg_batch11_has_yang_blood = yes
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			jg_batch11_has_yin_blood = yes
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			jg_batch11_has_poison_blood = yes
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			has_trait = jgasc_lightning_constitution
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			jg_batch11_has_dragon_blood = yes
+		}
+		add = 0.3
+	}
+	if = {
+		limit = {
+			has_trait = dragon_bloodline_3
+		}
+		add = 2
+	}
+	if = {
+		limit = {
+			jg_batch11_has_phoenix_blood = yes
+		}
+		add = 1.5
+	}
+
+	# cultivation buildings checks (stacked & scaled by Meridian talent)
+	if = {
+		limit = {
+			any_held_title = {
+				tier = tier_barony
+				title_province = {
+					OR = {
+						has_building = jgasc_qi_gathering_array_01
+						has_building = jgasc_qi_gathering_array_02
+						has_building = jgasc_qi_gathering_array_03
+					}
+				}
+			}
+		}
+		add = {
+			value = 0
+			every_held_title = {
+				limit = {
+					tier = tier_barony
+					title_province = { has_building = jgasc_qi_gathering_array_01 }
+				}
+				add = 0.1
+			}
+			every_held_title = {
+				limit = {
+					tier = tier_barony
+					title_province = { has_building = jgasc_qi_gathering_array_02 }
+				}
+				add = 0.2
+			}
+			every_held_title = {
+				limit = {
+					tier = tier_barony
+					title_province = { has_building = jgasc_qi_gathering_array_03 }
+				}
+				add = 0.3
+			}
+			if = {
+				limit = { has_trait = poor_meridians }
+				multiply = 0.5
+			}
+			if = {
+				limit = { has_trait = good_meridians }
+				multiply = 1.3
+			}
+			if = {
+				limit = { has_trait = excellent_meridians }
+				multiply = 1.8
+			}
+			if = {
+				limit = { has_trait = heavenly_meridians }
+				multiply = 2.5
+			}
+		}
+	}
+}
+
+
+jgasc_breakthrough_difficulty_modifier = {
+	# Base value 1
+	value = 1.0
+	# Дополнительные черты
+	if = {
+		limit = { has_trait = jgasc_lightning_constitution }
+		add = 0.25          # Lightning constitutuion makes breakthroughs simpler
+	}
+	# Meridians
+	if = {
+		limit = { has_trait = poor_meridians }
+		multiply = 0.1      # Almost impossible
+	}
+	if = {
+		limit = { has_trait = normal_meridians }
+		multiply = 1.0      # Base chance
+	}
+	if = {
+		limit = { has_trait = good_meridians }
+		multiply = 1.5      # Little advantage
+	}
+	if = {
+		limit = { has_trait = excellent_meridians }
+		multiply = 2.5      # Big advantage
+	}
+	if = {
+		limit = { has_trait = heavenly_meridians }
+		multiply = 5.0      # Heavenly luck
+	}
+}
+
+
+jgasc_cultivation_xp_for_yearly_progress = { value = 2 if = { limit = { OR = { has_trait = cultivation_qi_gathering has_trait = cultivation_qi_refining has_trait = cultivation_qi_building } } value = 3 } multiply = jgasc_cultivation_progress_multiplier min = 0.5 max = 15 }
+
+jgasc_cultivation_xp_for_yearly_progress_doubled = {
+	value = jgasc_cultivation_xp_for_yearly_progress
+	multiply = 2
+}
+
+jgasc_cultivation_xp_for_yearly_progress_tripled = {
+	value = jgasc_cultivation_xp_for_yearly_progress
+	multiply = 3
+}
+
+#AI Calculations
+jgasc_chance_to_cultivate = {
+	value = 40
+
+
+	if = {
+		limit = {
+			is_independent_ruler = no
+		}
+		add = 30
+	}
+
+	if = {
+		limit = {
+			is_landed = no
+		}
+		add = 30
+	}
+
+	if = {
+		limit = {
+			is_at_war = yes
+		}
+		add = -100
+	}
+
+	add = jgasc_cultivation_attitude
+
+	#meditation_exclusive_Attitudes
+	if = {
+
+		limit = {
+			has_trait = impatient
+		}
+		add = -15
+	}
+
+	#meridians checks
+	if = {
+
+		limit = {
+			has_trait = poor_meridians
+		}
+		add = -15
+	}
+	if = {
+
+		limit = {
+			has_trait = good_meridians
+		}
+		add = 20
+	}
+	if = {
+
+		limit = {
+			has_trait = excellent_meridians
+		}
+		add = 35
+	}
+	if = {
+
+		limit = {
+			has_trait = heavenly_meridians
+		}
+		add = 70
+	}
+
+}
+
+jgasc_cultivation_attitude = {
+	value = 0
+	if = {
+
+		limit = {
+			has_trait = ambitious
+		}
+		
+		add = 20
+	}
+	if = {
+
+		limit = {
+			has_trait = diligent
+		}
+		add = 20
+	}
+	if = {
+
+		limit = {
+			has_trait = stubborn
+		}
+		add = 20
+	}
+	if = {
+
+		limit = {
+			has_trait = arrogant
+		}
+		add = 20
+	}
+	if = {
+
+		limit = {
+			has_trait = craven
+		}
+		add = -15
+	}
+	if = {
+
+		limit = {
+			has_trait = shy
+		}
+		add = -15
+	}
+	if = {
+
+		limit = {
+			has_trait = fickle
+		}
+		add = -15
+	}
+	if = {
+
+		limit = {
+			has_trait = lazy
+		}
+		add = -15
+	}
+	if = {
+
+		limit = {
+			has_trait = content
+		}
+		add = -15
+	}
+}
+
+# Текущий прогресс опыта царства от 0 до 100 для шкалы решений
+jgasc_cultivation_current_realm_xp_progress_value = { value = 0 if = { limit = { has_trait = cultivation_qi_gathering } value = "has_trait_xp(cultivation_qi_gathering)" } else_if = { limit = { has_trait = cultivation_qi_refining } value = "has_trait_xp(cultivation_qi_refining)" } else_if = { limit = { has_trait = cultivation_qi_building } value = "has_trait_xp(cultivation_qi_building)" } else_if = { limit = { has_trait = cultivation_core_formation } value = "has_trait_xp(cultivation_core_formation)" } else_if = { limit = { has_trait = cultivation_nascent_soul } value = "has_trait_xp(cultivation_nascent_soul)" } else_if = { limit = { has_trait = cultivation_heavenly_being } value = "has_trait_xp(cultivation_heavenly_being)" } else_if = { limit = { has_trait = cultivation_four_axis } value = "has_trait_xp(cultivation_four_axis)" } else_if = { limit = { has_trait = cultivation_integration } value = "has_trait_xp(cultivation_integration)" } else_if = { limit = { has_trait = cultivation_star_shattering } value = "has_trait_xp(cultivation_star_shattering)" } else_if = { limit = { has_trait = cultivation_sacred_vessel } value = "has_trait_xp(cultivation_sacred_vessel)" } else_if = { limit = { has_trait = cultivation_entering_nirvana } value = "has_trait_xp(cultivation_entering_nirvana)" } else_if = { limit = { has_trait = cultivation_true_immortal } value = "has_trait_xp(cultivation_true_immortal)" } min = 0 max = 100 }
+
+# Годовой базовый прирост полировки пика с учетом построек и множителей
+jgasc_cultivation_peak_polishing_yearly_gain_value = {
+	value = 1
+	every_held_title = {
+		limit = {
+			tier = tier_barony
+			title_province = { has_building = jgasc_qi_gathering_array_01 }
+		}
+		add = 0.5
+	}
+	every_held_title = {
+		limit = {
+			tier = tier_barony
+			title_province = { has_building = jgasc_qi_gathering_array_02 }
+		}
+		add = 1.0
+	}
+	every_held_title = {
+		limit = {
+			tier = tier_barony
+			title_province = { has_building = jgasc_qi_gathering_array_03 }
+		}
+		add = 1.5
+	}
+	
+	
+	
+	
+	
+	multiply = jgasc_cultivation_progress_multiplier
+}
+
+# Годовой прирост полировки пика в процентах для UI
+jgasc_cultivation_peak_polishing_yearly_gain_percent_value = {
+	value = jgasc_cultivation_peak_polishing_yearly_gain_value
+	if = {
+		limit = {
+			has_variable = cultivation_peak_polishing_max_years
+			var:cultivation_peak_polishing_max_years > 0
+		}
+		divide = var:cultivation_peak_polishing_max_years
+	}
+	else_if = {
+		limit = { jgasc_is_dao_seeking_cultivator = yes }
+		divide = 80
+	}
+	else_if = {
+		limit = { jgasc_is_spirit_severing_cultivator = yes }
+		divide = 50
+	}
+	else_if = {
+		limit = { jgasc_is_nascent_soul_cultivator = yes }
+		divide = 35
+	}
+	else_if = {
+		limit = { jgasc_is_core_formation_cultivator = yes }
+		divide = 25
+	}
+	else_if = {
+		limit = { jgasc_is_foundation_establishment_cultivator = yes }
+		divide = 15
+	}
+	else_if = {
+		limit = { jgasc_is_qi_gathering_cultivator = yes }
+		divide = 10
+	}
+	multiply = 100
+}

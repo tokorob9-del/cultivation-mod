@@ -1,0 +1,24 @@
+# Root is the character undergoing the ordeal.
+jg_gt_begin_ordeal = {
+ remove_variable = jg_gt_intruder
+ if = { limit = { any_relation = { type = rival jg18_available = yes is_adult = yes is_cultivator = yes in_diplomatic_range = root NOT = { this = root.var:jg_gt_guardian } } }
+  random = { chance = 25
+   random_relation = { type = rival limit = { jg18_available = yes is_adult = yes is_cultivator = yes in_diplomatic_range = root NOT = { this = root.var:jg_gt_guardian } } save_scope_as = jg_gt_candidate_intruder }
+   if = { limit = { exists = scope:jg_gt_candidate_intruder } set_variable = { name = jg_gt_intruder value = scope:jg_gt_candidate_intruder } }
+  }
+ }
+ if = { limit = { exists = var:jg_gt_intruder } trigger_event = jg_gt_interference.1000 }
+ else = { jg_gt_resolve_ordeal = yes }
+}
+jg_gt_resolve_ordeal = {
+ if = { limit = { jg_gt_tribulation_ready = yes }
+  add_character_flag = { flag = heavenly_tribulation_cooldown days = 1825 }
+  jg_gt_guardian_risk = yes
+  remove_character_flag = jg_gt_guardian_offered remove_variable = jg_gt_guardian remove_variable = jg_gt_intruder
+  random_list = {
+   60 = { modifier = { factor = 1.25 jg_sect_ward_access = yes } modifier = { factor = 1.15 has_character_modifier = jg_protective_talisman } add_character_modifier = { modifier = tribulation_survivor days = 3650 } add_prestige = 500 }
+   30 = { add_character_modifier = { modifier = cultivation_deviation days = 1095 } add_stress = 120 }
+   10 = { death = { death_reason = death_cultivation_failure } }
+  }
+ }
+}

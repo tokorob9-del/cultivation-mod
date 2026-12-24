@@ -1,0 +1,12 @@
+﻿jg_seclusion_clear_effect = {
+ remove_character_flag = jg_seclusion_pending
+ remove_character_flag = jg_seclusion_reckless
+ remove_character_flag = jg_seclusion_guided
+ remove_character_modifier = jg_seclusion_withdrawn
+ remove_variable = jg_seclusion_teacher
+}
+jg_seclusion_begin_effect = {
+ add_character_flag = { flag = jg_seclusion_pending days = 150 }
+ add_character_modifier = { modifier = jg_seclusion_withdrawn days = 100 }
+ trigger_event = { id = jg_seclusion.1010 days = 45 }
+}

@@ -1,0 +1,24 @@
+# Character scope; decision checks ownership, species, bond and recorded age.
+jg_beast_convert_to_mature = {
+ if = { limit = { jg_beast_mature_ready = yes }
+  destroy_artifact = var:jg_sb_companion
+  remove_variable = jg_sb_companion
+  remove_character_modifier = jg_sb_tortoise_companion
+  remove_character_modifier = jg_sb_dragon_companion
+  remove_character_modifier = jg_sb_crane_companion
+  remove_character_modifier = jg_beast_tortoise_practice
+  remove_character_modifier = jg_beast_dragon_practice
+  remove_character_modifier = jg_beast_crane_practice
+  if = { limit = { var:jg_sb_species = 1 }
+   create_artifact = { name = jg_beast_guardian_name description = jg_beast_guardian_desc template = jg_beast_mature_template type = miscellaneous visuals = jg_sb_tortoise_visual modifier = jg_beast_tortoise_guardian_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_beast_created_mature }
+  }
+  else_if = { limit = { var:jg_sb_species = 2 }
+   create_artifact = { name = jg_beast_mount_name description = jg_beast_mount_desc template = jg_beast_mature_template type = miscellaneous visuals = jg_sb_dragon_visual modifier = jg_beast_dragon_mount_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_beast_created_mature }
+  }
+  else_if = { limit = { var:jg_sb_species = 3 }
+   create_artifact = { name = jg_beast_crane_name description = jg_beast_crane_desc template = jg_beast_mature_template type = miscellaneous visuals = jg_sb_crane_visual modifier = jg_beast_crane_mount_modifier rarity = masterwork decaying = no history = { type = created_before_history } save_scope_as = jg_beast_created_mature }
+  }
+  if = { limit = { exists = scope:jg_beast_created_mature } scope:jg_beast_created_mature = { set_variable = { name = jg_beast_mature_record value = 1 } } }
+  remove_variable = jg_sb_species remove_variable = jg_sb_bond remove_variable = jg_sb_hatch_year
+ }
+}

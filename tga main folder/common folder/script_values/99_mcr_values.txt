@@ -1,0 +1,141 @@
+mcr_rescue_cb_scaled_cost_value = {
+	value = 75
+
+	scope:defender = {
+		every_prisoner = {
+			limit = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = scope:attacker
+					JAILOR = scope:defender
+				}
+			}
+			add = 30
+			if = {
+				limit = {
+					scope:defender = { has_imprisonment_reason = prev }
+				}
+				add = 50
+			}
+		}
+
+		every_consort = {
+			limit = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = scope:attacker
+					JAILOR = scope:defender
+				}
+			}
+			add = 40
+		}
+	}
+}
+
+mcr_rescue_interaction_scaled_cost_value = {
+	value = 75
+
+	scope:recipient = {
+		every_prisoner = {
+			limit = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = scope:actor
+					JAILOR = scope:recipient
+				}
+			}
+			add = 30
+			if = {
+				limit = {
+					scope:recipient = { has_imprisonment_reason = prev }
+				}
+				add = 50
+			}
+		}
+
+		every_consort = {
+			limit = {
+				mcr_is_selected_rescue_target_trigger = {
+					RESCUER = scope:actor
+					JAILOR = scope:recipient
+				}
+			}
+			add = 40
+		}
+	}
+}
+
+
+
+mcr_private_rescue_spouse_cost_value = {
+	value = 100
+}
+
+mcr_private_rescue_heir_cost_value = {
+	value = 150
+}
+
+mcr_private_rescue_children_cost_value = {
+	value = 50
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				is_child_of = root
+			}
+			add = 60
+			if = {
+				limit = {
+					scope:mcr_rescue_defender = { has_imprisonment_reason = prev }
+				}
+				add = 25
+			}
+		}
+
+		every_consort = {
+			limit = {
+				is_child_of = root
+			}
+			add = 60
+		}
+	}
+}
+
+mcr_private_rescue_kin_cost_value = {
+	value = 75
+
+	scope:mcr_rescue_defender = {
+		every_prisoner = {
+			limit = {
+				OR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			add = 50
+			if = {
+				limit = {
+					scope:mcr_rescue_defender = { has_imprisonment_reason = prev }
+				}
+				add = 25
+			}
+		}
+
+		every_consort = {
+			limit = {
+				OR = {
+					is_heir_of = root
+					is_primary_heir_of = root
+					is_child_of = root
+					is_spouse_of = root
+					any_former_spouse = { this = root }
+					is_close_or_extended_family_of = root
+					mcr_is_sre_family_friend_of_rescuer_trigger = { RESCUER = root }
+				}
+			}
+			add = 50
+		}
+	}
+}

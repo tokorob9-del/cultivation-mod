@@ -1,0 +1,20 @@
+jgasc_cultivation_artifact_strength_value = {
+    value = 0
+    if = {
+        limit = { has_variable = breakthrough_strength }
+        add = this.var:breakthrough_strength
+    }
+}
+
+jgasc_breakthrough_item_strength_value = {
+    value = 0
+    if = {
+        limit = {
+            exists = scope:breakthrough_item
+            scope:breakthrough_item = {
+                has_variable = breakthrough_strength
+            }
+        }
+        add = scope:breakthrough_item.var:breakthrough_strength
+    }
+}

@@ -1,0 +1,15 @@
+﻿xianxia_cultivator_duel_strength = {
+ value = prowess
+ if = { limit = { has_trait = cultivation_qi_gathering } add = 20 }
+ if = { limit = { has_trait = cultivation_qi_refining } add = 40 }
+ if = { limit = { has_trait = cultivation_qi_building } add = 60 }
+ if = { limit = { has_trait = cultivation_core_formation } add = 80 }
+ if = { limit = { has_trait = cultivation_nascent_soul } add = 100 }
+ if = { limit = { has_trait = cultivation_heavenly_being } add = 120 }
+ if = { limit = { has_trait = cultivation_four_axis } add = 140 }
+ if = { limit = { has_trait = cultivation_integration } add = 160 }
+ if = { limit = { has_trait = cultivation_star_shattering } add = 180 }
+ if = { limit = { has_trait = cultivation_sacred_vessel } add = 200 }
+ if = { limit = { has_trait = cultivation_entering_nirvana } add = 220 }
+ if = { limit = { has_trait = cultivation_true_immortal } add = 240 }
+}

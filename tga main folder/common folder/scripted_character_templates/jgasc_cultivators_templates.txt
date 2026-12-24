@@ -1,0 +1,811 @@
+﻿# Qi gatheing
+jgasc_qi_gathering_cultivator = {
+	age = { 17 32 }
+	gender_female_chance = 50
+	trait = cultivation_qi_gathering 
+
+	random_traits_list = { # Random Good Genetic
+		count = 1
+		pure_blooded = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_2 = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_1 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_1 = {
+			weight = {
+				base = 25
+			}
+		}
+		intellect_good_2 = {
+			weight = {
+				base = 10
+			}
+		}
+		intellect_good_1 = {
+			weight = {
+				base = 20
+			}
+		}
+	}
+
+	random_traits_list = { # Random meridians
+		count = 1
+		poor_meridians = {
+			weight = {
+				base = 25
+			}
+		}
+		normal_meridians = {
+			weight = {
+				base = 45
+			}
+		}
+		good_meridians = {
+			weight = {
+				base = 15
+			}
+		}
+		excellent_meridians = {
+			weight = {
+				base = 5
+			}
+		}
+		heavenly_meridians = {
+			weight = {
+				base = 1
+			}
+		}
+	}
+
+	after_creation = {
+		random_list = {
+			89 = {}
+			3 = {
+				jg_batch11_grant_yang_blood = yes
+			}
+			3 = {
+				jg_batch11_grant_poison_blood = yes
+			}
+			3 = {
+				add_trait = jgasc_lightning_constitution
+			}
+		}
+	}
+}
+
+# cultivation_qi_building
+jgasc_foundation_establishment_cultivator = {
+	age = { 20 38 }
+	gender_female_chance = 50
+	trait = cultivation_qi_building 
+
+	random_traits_list = { # Random Good Genetic
+		count = 1
+		pure_blooded = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		intellect_good_2 = {
+			weight = {
+				base = 10
+			}
+		}
+	}
+
+	random_traits_list = { # Random meridians
+		count = 1
+		poor_meridians = {
+			weight = {
+				base = 10
+			}
+		}
+		normal_meridians = {
+			weight = {
+				base = 55
+			}
+		}
+		good_meridians = {
+			weight = {
+				base = 20
+			}
+		}
+		excellent_meridians = {
+			weight = {
+				base = 9
+			}
+		}
+		heavenly_meridians = {
+			weight = {
+				base = 1
+			}
+		}
+	}
+
+	after_creation = {
+		random_list = {
+			85 = {}
+			5 = {
+				jg_batch11_grant_yang_blood = yes
+			}
+			5 = {
+				jg_batch11_grant_poison_blood = yes
+			}
+			5 = {
+				add_trait = jgasc_lightning_constitution
+			}
+		}
+	}
+}
+
+# cultivation_core_formation
+jgasc_core_formation_cultivator = {
+	age = { 33 48 }
+	gender_female_chance = 50
+	trait = cultivation_core_formation 
+
+	random_traits_list = { # Random Good Genetic
+		count = 2
+		pure_blooded = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		beauty_good_3 = {
+			weight = {
+				base = 3
+			}
+		}
+		physique_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_3 = {
+			weight = {
+				base = 3
+			}
+		}
+		intellect_good_2 = {
+			weight = {
+				base = 10
+			}
+		}
+		intellect_good_3 = {
+			weight = {
+				base = 3
+			}
+		}
+	}
+
+	random_traits_list = { # Random meridians
+		count = 1
+		poor_meridians = {
+			weight = {
+				base = 3
+			}
+		}
+		normal_meridians = {
+			weight = {
+				base = 40
+			}
+		}
+		good_meridians = {
+			weight = {
+				base = 25
+			}
+		}
+		excellent_meridians = {
+			weight = {
+				base = 8
+			}
+		}
+		heavenly_meridians = {
+			weight = {
+				base = 1
+			}
+		}
+	}
+
+	after_creation = {
+		random_list = {
+			82 = {}
+			6 = {
+				jg_batch11_grant_yang_blood = yes
+			}
+			6 = {
+				jg_batch11_grant_poison_blood = yes
+			}
+			6 = {
+				add_trait = jgasc_lightning_constitution
+			}
+		}
+	}
+}
+
+# cultivation_nascent_soul
+jgasc_nascent_soul_cultivator = {
+	age = { 42 74 }
+	gender_female_chance = 50
+	trait = cultivation_nascent_soul 
+
+	random_traits_list = { # Random Good Genetic
+		count = 3
+		pure_blooded = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_1 = {
+			weight = {
+				base = 10
+			}
+		}
+		beauty_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		beauty_good_3 = {
+			weight = {
+				base = 5
+			}
+		}
+		physique_good_1 = {
+			weight = {
+				base = 10
+			}
+		}
+		physique_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_3 = {
+			weight = {
+				base = 5
+			}
+		}
+		intellect_good_1 = {
+			weight = {
+				base = 4
+			}
+		}
+		intellect_good_2 = {
+			weight = {
+				base = 7
+			}
+		}
+		intellect_good_3 = {
+			weight = {
+				base = 2
+			}
+		}
+	}
+
+	random_traits_list = { # Random meridians
+		count = 1
+		poor_meridians = {
+			weight = {
+				base = 1
+			}
+		}
+		normal_meridians = {
+			weight = {
+				base = 35
+			}
+		}
+		good_meridians = {
+			weight = {
+				base = 25
+			}
+		}
+		excellent_meridians = {
+			weight = {
+				base = 10
+			}
+		}
+		heavenly_meridians = {
+			weight = {
+				base = 1
+			}
+		}
+	}
+
+	after_creation = {
+		random_list = {
+			79 = {}
+			7 = {
+				jg_batch11_grant_yang_blood = yes
+			}
+			7 = {
+				jg_batch11_grant_poison_blood = yes
+			}
+			7 = {
+				add_trait = jgasc_lightning_constitution
+			}
+		}
+	}
+}
+
+# cultivation_heavenly_being
+jgasc_spirit_severing_cultivator = {
+	age = { 57 93 }
+	gender_female_chance = 50
+	trait = cultivation_heavenly_being 
+
+	random_traits_list = { # Random Good Genetic
+		count = 2
+		pure_blooded = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		beauty_good_3 = {
+			weight = {
+				base = 5
+			}
+		}
+		physique_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_3 = {
+			weight = {
+				base = 5
+			}
+		}
+		intellect_good_2 = {
+			weight = {
+				base = 7
+			}
+		}
+		intellect_good_3 = {
+			weight = {
+				base = 2
+			}
+		}
+	}
+
+	random_traits_list = { # Random meridians
+		count = 1
+		good_meridians = {
+			weight = {
+				base = 3
+			}
+		}
+		excellent_meridians = {
+			weight = {
+				base = 2
+			}
+		}
+		heavenly_meridians = {
+			weight = {
+				base = 1
+			}
+		}
+	}
+
+	after_creation = {
+		random_list = {
+			73 = {}
+			9 = {
+				jg_batch11_grant_yang_blood = yes
+			}
+			9 = {
+				jg_batch11_grant_poison_blood = yes
+			}
+			9 = {
+				add_trait = jgasc_lightning_constitution
+			}
+		}
+	}
+}
+
+# cultivation_integration
+jgasc_dao_seeking_cultivator = {
+	age = { 83 105 }
+	gender_female_chance = 50
+	trait = cultivation_integration 
+
+	random_traits_list = { # Random Good Genetic
+		count = 2
+		pure_blooded = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_2 = {
+			weight = {
+				base = 11
+			}
+		}
+		beauty_good_3 = {
+			weight = {
+				base = 10
+			}
+		}
+		physique_good_2 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_3 = {
+			weight = {
+				base = 10
+			}
+		}
+		intellect_good_2 = {
+			weight = {
+				base = 3
+			}
+		}
+		intellect_good_3 = {
+			weight = {
+				base = 5
+			}
+		}
+	}
+
+	random_traits_list = { # Random meridians
+		count = 1
+		good_meridians = {
+			weight = {
+				base = 15
+			}
+		}
+		excellent_meridians = {
+			weight = {
+				base = 25
+			}
+		}
+		heavenly_meridians = {
+			weight = {
+				base = 10
+			}
+		}
+	}
+
+	after_creation = {
+		random_list = {
+			67 = {}
+			11 = {
+				jg_batch11_grant_yang_blood = yes
+			}
+			11 = {
+				jg_batch11_grant_poison_blood = yes
+			}
+			11 = {
+				add_trait = jgasc_lightning_constitution
+			}
+		}
+	}
+}
+
+# cultivation_true_immortal
+jgasc_immortal_ascension_cultivator = {
+	age = { 97 223 }
+	gender_female_chance = 50
+	trait = cultivation_true_immortal 
+
+	random_traits_list = { # Random Good Genetic
+		count = 2
+		pure_blooded = {
+			weight = {
+				base = 5
+			}
+		}
+		beauty_good_2 = {
+			weight = {
+				base = 7
+			}
+		}
+		beauty_good_3 = {
+			weight = {
+				base = 15
+			}
+		}
+		physique_good_2 = {
+			weight = {
+				base = 5
+			}
+		}
+		physique_good_3 = {
+			weight = {
+				base = 10
+			}
+		}
+		intellect_good_2 = {
+			weight = {
+				base = 3
+			}
+		}
+		intellect_good_3 = {
+			weight = {
+				base = 8
+			}
+		}
+	}
+
+	random_traits_list = { # Random meridians
+		count = 1
+		excellent_meridians = {
+			weight = {
+				base = 3
+			}
+		}
+		heavenly_meridians = {
+			weight = {
+				base = 2
+			}
+		}
+	}
+
+	after_creation = {
+		random_list = {
+			1 = {}
+			33 = {
+				jg_batch11_grant_yang_blood = yes
+			}
+			33 = {
+				jg_batch11_grant_poison_blood = yes
+			}
+			33 = {
+				add_trait = jgasc_lightning_constitution
+			}
+		}
+	}
+}
+
+# DEMONIC CULTIVATOR TEMPLATES
+
+jgasc_demonic_qi_gathering_cultivator = {
+	age = { 17 32 }
+	gender_female_chance = 50
+	trait = cultivation_qi_gathering 
+
+	random_traits_list = {
+		count = 1
+		pure_blooded = { weight = { base = 5 } }
+		beauty_good_1 = { weight = { base = 15 } }
+		physique_good_1 = { weight = { base = 25 } }
+		intellect_good_1 = { weight = { base = 20 } }
+	}
+
+	random_traits_list = {
+		count = 1
+		poor_meridians = { weight = { base = 25 } }
+		normal_meridians = { weight = { base = 45 } }
+		good_meridians = { weight = { base = 15 } }
+		excellent_meridians = { weight = { base = 5 } }
+		heavenly_meridians = { weight = { base = 1 } }
+	}
+
+	after_creation = {
+		add_character_flag = demonic_cultivator
+		random_list = {
+			25 = { add_trait = sadistic }
+			25 = { add_trait = callous }
+			25 = { add_trait = cynical }
+			25 = { add_trait = greedy }
+		}
+		random_list = {
+			89 = {}
+			5 = { jg_batch11_grant_poison_blood = yes }
+			3 = { jg_batch11_grant_yang_blood = yes }
+			3 = { add_trait = jgasc_lightning_constitution }
+		}
+	}
+}
+
+jgasc_demonic_foundation_establishment_cultivator = {
+	age = { 20 38 }
+	gender_female_chance = 50
+	trait = cultivation_qi_building
+
+	random_traits_list = {
+		count = 1
+		beauty_good_1 = { weight = { base = 15 } }
+		physique_good_1 = { weight = { base = 25 } }
+		intellect_good_1 = { weight = { base = 20 } }
+	}
+
+	random_traits_list = {
+		count = 1
+		poor_meridians = { weight = { base = 15 } }
+		normal_meridians = { weight = { base = 45 } }
+		good_meridians = { weight = { base = 25 } }
+		excellent_meridians = { weight = { base = 10 } }
+		heavenly_meridians = { weight = { base = 2 } }
+	}
+
+	after_creation = {
+		add_character_flag = demonic_cultivator
+		random_list = {
+			25 = { add_trait = sadistic }
+			25 = { add_trait = callous }
+			25 = { add_trait = cynical }
+			25 = { add_trait = greedy }
+		}
+		random_list = {
+			85 = {}
+			7 = { jg_batch11_grant_poison_blood = yes }
+			4 = { jg_batch11_grant_yang_blood = yes }
+			4 = { add_trait = jgasc_lightning_constitution }
+		}
+	}
+}
+
+jgasc_demonic_core_formation_cultivator = {
+	age = { 28 55 }
+	gender_female_chance = 50
+	trait = cultivation_core_formation
+
+	random_traits_list = {
+		count = 1
+		beauty_good_2 = { weight = { base = 10 } }
+		physique_good_2 = { weight = { base = 25 } }
+		intellect_good_2 = { weight = { base = 20 } }
+	}
+
+	random_traits_list = {
+		count = 1
+		normal_meridians = { weight = { base = 30 } }
+		good_meridians = { weight = { base = 40 } }
+		excellent_meridians = { weight = { base = 20 } }
+		heavenly_meridians = { weight = { base = 5 } }
+	}
+
+	after_creation = {
+		add_character_flag = demonic_cultivator
+		random_list = {
+			30 = { add_trait = sadistic }
+			30 = { add_trait = callous }
+			20 = { add_trait = ambitious }
+			20 = { add_trait = vengeful }
+		}
+		random_list = {
+			80 = {}
+			10 = { jg_batch11_grant_poison_blood = yes }
+			5 = { jg_batch11_grant_yang_blood = yes }
+			5 = { add_trait = jgasc_lightning_constitution }
+		}
+	}
+}
+
+jgasc_demonic_nascent_soul_cultivator = {
+	age = { 45 90 }
+	gender_female_chance = 50
+	trait = cultivation_nascent_soul
+
+	random_traits_list = {
+		count = 1
+		beauty_good_2 = { weight = { base = 15 } }
+		physique_good_2 = { weight = { base = 30 } }
+		intellect_good_2 = { weight = { base = 25 } }
+	}
+
+	random_traits_list = {
+		count = 1
+		good_meridians = { weight = { base = 30 } }
+		excellent_meridians = { weight = { base = 50 } }
+		heavenly_meridians = { weight = { base = 15 } }
+	}
+
+	after_creation = {
+		add_character_flag = demonic_cultivator
+		random_list = {
+			35 = { add_trait = sadistic }
+			35 = { add_trait = callous }
+			15 = { add_trait = ambitious }
+			15 = { add_trait = deceitful }
+		}
+		random_list = {
+			70 = {}
+			15 = { jg_batch11_grant_poison_blood = yes }
+			8 = { jg_batch11_grant_yang_blood = yes }
+			7 = { add_trait = jgasc_lightning_constitution }
+		}
+	}
+}
+
+jgasc_demonic_spirit_severing_cultivator = {
+	age = { 65 140 }
+	gender_female_chance = 50
+	trait = cultivation_heavenly_being
+
+	random_traits_list = {
+		count = 1
+		physique_good_3 = { weight = { base = 30 } }
+		intellect_good_3 = { weight = { base = 30 } }
+	}
+
+	random_traits_list = {
+		count = 1
+		excellent_meridians = { weight = { base = 60 } }
+		heavenly_meridians = { weight = { base = 35 } }
+	}
+
+	after_creation = {
+		add_character_flag = demonic_cultivator
+		random_list = {
+			40 = { add_trait = sadistic }
+			40 = { add_trait = callous }
+			20 = { add_trait = ambitious }
+		}
+		random_list = {
+			60 = {}
+			20 = { jg_batch11_grant_poison_blood = yes }
+			10 = { jg_batch11_grant_yang_blood = yes }
+			10 = { add_trait = jgasc_lightning_constitution }
+		}
+	}
+}
+
+jgasc_demonic_dao_seeking_cultivator = {
+	age = { 80 180 }
+	gender_female_chance = 50
+	trait = cultivation_integration
+
+	random_traits_list = {
+		count = 1
+		physique_good_3 = { weight = { base = 40 } }
+		intellect_good_3 = { weight = { base = 40 } }
+	}
+
+	random_traits_list = {
+		count = 1
+		excellent_meridians = { weight = { base = 40 } }
+		heavenly_meridians = { weight = { base = 55 } }
+	}
+
+	after_creation = {
+		add_character_flag = demonic_cultivator
+		random_list = {
+			50 = { add_trait = sadistic }
+			50 = { add_trait = callous }
+		}
+		random_list = {
+			50 = {}
+			25 = { jg_batch11_grant_poison_blood = yes }
+			15 = { jg_batch11_grant_yang_blood = yes }
+			10 = { add_trait = jgasc_lightning_constitution }
+		}
+	}
+}

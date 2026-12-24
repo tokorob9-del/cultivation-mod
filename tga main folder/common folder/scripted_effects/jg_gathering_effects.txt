@@ -1,0 +1,276 @@
+﻿# Sect Depth Batch 17: consolidated safeguards.
+ jg_gathering_invite_effect = {
+  save_scope_as = jg_gathering_host
+  add_character_flag = {
+   flag = jg_gathering_pending
+   days = 150
+  }
+  set_variable = {
+   name = jg_gathering_invited
+   value = 0
+  }
+  every_living_character = {
+   limit = {
+    jg18_available = yes
+    is_adult = yes
+    is_cultivator = yes
+    has_trait = sect_leader
+    faith = scope:jg_gathering_host.faith
+    NOT = {
+     this = scope:jg_gathering_host
+    }
+    NOT = {
+     has_character_flag = jg_gathering_pending
+    }
+    NOT = {
+     has_character_flag = jg_gathering_reserved
+    }
+    scope:jg_gathering_host = {
+     var:jg_gathering_invited < 3
+    }
+   }
+   save_scope_as = jg_gathering_guest
+   scope:jg_gathering_host = {
+    change_variable = {
+     name = jg_gathering_invited
+     add = 1
+    }
+    if = {
+     limit = {
+      var:jg_gathering_invited = 1
+     }
+     set_variable = {
+      name = jg_gathering_first
+      value = scope:jg_gathering_guest
+     }
+    }
+    else_if = {
+     limit = {
+      var:jg_gathering_invited = 2
+     }
+     set_variable = {
+      name = jg_gathering_second
+      value = scope:jg_gathering_guest
+     }
+    }
+    else = {
+     set_variable = {
+      name = jg_gathering_third
+      value = scope:jg_gathering_guest
+     }
+    }
+   }
+   set_variable = {
+    name = jg_gathering_host
+    value = scope:jg_gathering_host
+   }
+   add_character_flag = {
+    flag = jg_gathering_reserved
+    days = 120
+   }
+   trigger_event = jg_gathering.1000
+  }
+  trigger_event = {
+   id = jg_gathering.2000
+   days = 30
+  }
+ }
+ jg_gathering_count_guest_effect = {
+  if = {
+   limit = {
+    exists = $GUEST$
+    $GUEST$ = {
+     jg_gathering_valid_attendee = yes
+    }
+   }
+   $GUEST$ = {
+    add_character_flag = {
+     flag = jg_gathering_confirmed
+     days = 120
+    }
+   }
+   change_variable = {
+    name = jg_gathering_attendance
+    add = 1
+   }
+   if = {
+    limit = {
+     $GUEST$ = {
+      has_character_flag = jg_lineage_old_hall
+     }
+    }
+    change_variable = {
+     name = jg_gathering_old_count
+     add = 1
+    }
+   }
+   if = {
+    limit = {
+     $GUEST$ = {
+      has_character_flag = jg_lineage_open_gate
+     }
+    }
+    change_variable = {
+     name = jg_gathering_open_count
+     add = 1
+    }
+   }
+  }
+ }
+ jg_gathering_consider_guest_effect = {
+  if = {
+   limit = {
+    exists = $GUEST$
+    $GUEST$ = {
+     jg_gathering_valid_attendee = yes
+     has_character_flag = jg_gathering_confirmed
+    }
+   }
+   $GUEST$ = {
+    save_scope_as = jg_gathering_contender
+    set_variable = {
+     name = jg_gathering_score
+     value = jg_gathering_demonstration_score
+    }
+   }
+   var:jg_gathering_winner = {
+    save_scope_as = jg_gathering_current_best
+   }
+   if = {
+    limit = {
+     scope:jg_gathering_contender = {
+      OR = {
+       var:jg_gathering_score > scope:jg_gathering_current_best.var:jg_gathering_score
+       AND = {
+        var:jg_gathering_score = scope:jg_gathering_current_best.var:jg_gathering_score
+        prestige > scope:jg_gathering_current_best.prestige
+       }
+      }
+     }
+    }
+    set_variable = {
+     name = jg_gathering_winner
+     value = scope:jg_gathering_contender
+    }
+   }
+  }
+ }
+ jg_gathering_reward_guest_effect = {
+  if = {
+   limit = {
+    exists = $GUEST$
+    $GUEST$ = {
+     jg_gathering_valid_attendee = yes
+     has_character_flag = jg_gathering_confirmed
+    }
+   }
+   $GUEST$ = {
+    add_opinion = {
+     target = scope:jg_gathering_host
+     modifier = jg_gathering_hospitality
+     years = 3
+    }
+    if = {
+     limit = {
+      scope:jg_gathering_host = {
+       var:jg_gathering_program = 1
+      }
+     }
+     if = {
+      limit = {
+       has_active_meridians = yes
+       NOT = {
+        has_trait = crippled_meridians
+       }
+      }
+      if = {
+       limit = {
+        jg17_can_train = yes
+       }
+       add_cultivation_lifestyle_xp = 75
+      }
+     }
+     add_character_modifier = {
+      modifier = jg_gathering_compared_foundations
+      days = 365
+     }
+     trigger_event = jg_gathering.4100
+    }
+    else_if = {
+     limit = {
+      scope:jg_gathering_host = {
+       var:jg_gathering_program = 2
+      }
+     }
+     add_stress = 5
+     jg18_gain_standing = {
+      AMOUNT = 5
+     }
+     add_character_modifier = {
+      modifier = jg_gathering_reconciled_hall
+      days = 365
+     }
+     trigger_event = jg_gathering.4200
+    }
+    else = {
+     if = {
+      limit = {
+       has_active_meridians = yes
+       NOT = {
+        has_trait = crippled_meridians
+       }
+      }
+      if = {
+       limit = {
+        jg17_can_train = yes
+       }
+       add_cultivation_lifestyle_xp = 50
+      }
+     }
+     add_prestige = 15
+     trigger_event = jg_gathering.4300
+    }
+   }
+  }
+ }
+ jg_gathering_clear_guest_effect = {
+  if = {
+   limit = {
+    exists = $GUEST$
+    $GUEST$ = {
+     exists = var:jg_gathering_host
+     var:jg_gathering_host = scope:jg_gathering_host
+    }
+   }
+   $GUEST$ = {
+    remove_character_flag = jg_gathering_reserved
+    remove_character_flag = jg_gathering_attending
+    remove_character_flag = jg_gathering_confirmed
+    remove_variable = jg_gathering_host
+    remove_variable = jg_gathering_score
+   }
+  }
+ }
+ jg_gathering_clear_effect = {
+  save_scope_as = jg_gathering_host
+  jg_gathering_clear_guest_effect = {
+   GUEST = var:jg_gathering_first
+  }
+  jg_gathering_clear_guest_effect = {
+   GUEST = var:jg_gathering_second
+  }
+  jg_gathering_clear_guest_effect = {
+   GUEST = var:jg_gathering_third
+  }
+  remove_character_flag = jg_gathering_pending
+  remove_variable = jg_gathering_first
+  remove_variable = jg_gathering_second
+  remove_variable = jg_gathering_third
+  remove_variable = jg_gathering_invited
+  remove_variable = jg_gathering_attendance
+  remove_variable = jg_gathering_old_count
+  remove_variable = jg_gathering_open_count
+  remove_variable = jg_gathering_program
+  remove_variable = jg_gathering_winner
+  remove_variable = jg_gathering_score
+ }

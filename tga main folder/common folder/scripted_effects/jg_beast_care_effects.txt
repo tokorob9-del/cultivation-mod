@@ -1,0 +1,16 @@
+# Character scope. Preserves the 0.25 care, bonding, age and ownership behavior.
+jg_beast_advance_care = {
+ if = { limit = { jg_sb_companion_owned = yes }
+  if = { limit = { NOT = { has_variable = jg_sb_hatch_year } } set_variable = { name = jg_sb_hatch_year value = current_year } }
+  change_variable = { name = jg_sb_bond add = 1 }
+  if = { limit = { jg_sb_tamer = yes } change_variable = { name = jg_sb_bond add = 1 } }
+  if = { limit = { jg_sb_spirit_beast_affinity = yes } change_variable = { name = jg_sb_bond add = 1 } }
+  jg_beast_store_young_record = yes
+  if = { limit = { var:jg_sb_bond >= 4 }
+   if = { limit = { has_variable = jg_sb_species var:jg_sb_species = 1 } add_character_modifier = { modifier = jg_sb_tortoise_companion days = 365 } }
+   else_if = { limit = { has_variable = jg_sb_species var:jg_sb_species = 2 } add_character_modifier = { modifier = jg_sb_dragon_companion days = 365 } }
+   else_if = { limit = { has_variable = jg_sb_species var:jg_sb_species = 3 } add_character_modifier = { modifier = jg_sb_crane_companion days = 365 } }
+   else = { add_character_modifier = { modifier = jg_sb_beast_companion_modifier days = 365 } }
+  }
+ }
+}

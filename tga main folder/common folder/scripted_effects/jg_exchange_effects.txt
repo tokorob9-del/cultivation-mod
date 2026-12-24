@@ -1,0 +1,8 @@
+﻿jg_exchange_clear_effect = {
+ remove_character_flag = jg_exchange_pending
+ remove_variable = jg_exchange_partner
+}
+jg_exchange_clear_pair_effect = {
+ if = { limit = { exists = var:jg_exchange_partner } var:jg_exchange_partner = { jg_exchange_clear_effect = yes } }
+ jg_exchange_clear_effect = yes
+}

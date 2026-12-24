@@ -1,0 +1,14 @@
+﻿jg18_realm_rank = { value = 0
+if = { limit = { has_trait = cultivation_true_immortal } value = 12 }
+else_if = { limit = { has_trait = cultivation_entering_nirvana } value = 11 }
+else_if = { limit = { has_trait = cultivation_sacred_vessel } value = 10 }
+else_if = { limit = { has_trait = cultivation_star_shattering } value = 9 }
+else_if = { limit = { has_trait = cultivation_integration } value = 8 }
+else_if = { limit = { has_trait = cultivation_four_axis } value = 7 }
+else_if = { limit = { has_trait = cultivation_heavenly_being } value = 6 }
+else_if = { limit = { has_trait = cultivation_nascent_soul } value = 5 }
+else_if = { limit = { has_trait = cultivation_core_formation } value = 4 }
+else_if = { limit = { has_trait = cultivation_qi_building } value = 3 }
+else_if = { limit = { has_trait = cultivation_qi_refining } value = 2 }
+else_if = { limit = { has_trait = cultivation_qi_gathering } value = 1 }
+}

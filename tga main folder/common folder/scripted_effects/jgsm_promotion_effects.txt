@@ -1,0 +1,2 @@
+jgsm_promote_inner = { if = { limit = { jgsm_can_promote_inner = yes } add_character_flag = jg_sb_inner add_character_flag = { flag = jg_exam_recent days = 365 } jg18_gain_standing = { AMOUNT = 5 } jgsm_sync_member = yes } }
+jgsm_promote_true = { if = { limit = { jgsm_can_promote_true = yes } add_character_flag = jg_sb_true add_character_flag = { flag = jg_exam_recent days = 365 } jg18_gain_standing = { AMOUNT = 10 } remove_character_modifier = jg_sb_inner_training_modifier jgsm_sync_member = yes } }

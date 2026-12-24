@@ -1,0 +1,36 @@
+
+jgsm_open_assembly = {
+ jgsm_resolve = yes
+ if = { limit = { jgsm_manager = yes }
+  save_scope_as = jgsm_recruit_operator
+  var:jg18_patron = { save_scope_as = jgsm_recruit_head }
+  var:jgsm_anchor = { jgsm_refresh_facilities = yes save_scope_as = jgsm_recruit_house }
+  clear_variable_list = jgsm_applicants
+  every_courtier = {
+   limit = { jgsm_applicant_eligible = yes }
+   random_list = { 1 = { set_variable = { name = jgsm_exam_answer value = 0 } } 2 = { set_variable = { name = jgsm_exam_answer value = 5 } } 1 = { set_variable = { name = jgsm_exam_answer value = 10 } } }
+   set_variable = { name = jgsm_exam_score value = jgsm_admission_score }
+   save_scope_as = jgsm_found_applicant
+   scope:jgsm_recruit_operator = { add_to_variable_list = { name = jgsm_applicants target = scope:jgsm_found_applicant } }
+  }
+  set_variable = { name = jgsm_review_count value = 0 }
+  jgsm_next_applicant = yes
+ }
+}
+jgsm_next_applicant = {
+ clear_saved_scope = jgsm_review_person
+ ordered_in_list = { variable = jgsm_applicants order_by = var:jgsm_exam_score max = 1 check_range_bounds = no
+  limit = { is_alive = yes NOT = { has_character_flag = jgsm_admission_recent } NOT = { has_character_flag = jgsm_offer_pending } NOT = { jg18_valid_patron = yes } }
+  save_scope_as = jgsm_review_person
+ }
+ if = { limit = { exists = scope:jgsm_review_person var:jgsm_review_count < 12 }
+  set_variable = { name = jgsm_current_applicant value = scope:jgsm_review_person }
+  change_variable = { name = jgsm_review_count add = 1 }
+  trigger_event = jgsm_admission.1000
+ }
+ else = { remove_variable = jgsm_current_applicant clear_variable_list = jgsm_applicants trigger_event = jgsm_admission.1020 }
+}
+jgsm_release_offer = {
+ if = { limit = { exists = var:jgsm_offer_house } var:jgsm_offer_house = { if = { limit = { var:jgsm_reserved > 0 } change_variable = { name = jgsm_reserved subtract = 1 } } } }
+ remove_variable = jgsm_offer_head remove_variable = jgsm_offer_house remove_character_flag = jgsm_offer_pending
+}

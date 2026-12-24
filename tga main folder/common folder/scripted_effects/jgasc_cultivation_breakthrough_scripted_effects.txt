@@ -1,0 +1,169 @@
+# ============================================
+# ОПЦИЯ ПРОРЫВА (полный макрос для события)
+# ============================================
+# Параметры:
+# - FAILURE_WEIGHT: базовый вес потери опыта
+# - HERB_BONUS: бонус от травы (0 или 15)
+# - FAILURE_XP_LOSS_MIN: минимальная потеря опыта
+# - FAILURE_XP_LOSS_MAX: максимальная потеря опыта
+
+jgasc_breakthrough_option_effect = {
+    # Опция потери опыта
+    random_list = {
+        # Потеря опыта
+        $FAILURE_WEIGHT$ = {
+            jgasc_breakthrough_failure_peak_polishing_modifier = {
+				HERB_BONUS = $HERB_BONUS$
+			}
+            switch = { trigger = has_trait cultivation_qi_gathering = { add_trait_xp = { trait = cultivation_qi_gathering value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_qi_refining = { add_trait_xp = { trait = cultivation_qi_refining value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_qi_building = { add_trait_xp = { trait = cultivation_qi_building value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_core_formation = { add_trait_xp = { trait = cultivation_core_formation value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_nascent_soul = { add_trait_xp = { trait = cultivation_nascent_soul value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_heavenly_being = { add_trait_xp = { trait = cultivation_heavenly_being value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_four_axis = { add_trait_xp = { trait = cultivation_four_axis value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_integration = { add_trait_xp = { trait = cultivation_integration value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_star_shattering = { add_trait_xp = { trait = cultivation_star_shattering value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_sacred_vessel = { add_trait_xp = { trait = cultivation_sacred_vessel value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } cultivation_entering_nirvana = { add_trait_xp = { trait = cultivation_entering_nirvana value = { $FAILURE_XP_LOSS_MIN$ $FAILURE_XP_LOSS_MAX$ } } } }
+            # При неудаче срезаем 25% полировки вместо полного обнуления
+            change_variable = {
+                name = cultivation_peak_polishing_years
+                add = {
+                    value = var:cultivation_peak_polishing_years
+                    multiply = -0.25
+                }
+            }
+            if = {
+                limit = { var:cultivation_peak_polishing_years < 0 }
+                set_variable = { name = cultivation_peak_polishing_years value = 0 }
+            }
+            jgasc_cultivation_update_peak_polishing_percentages_effect = yes
+            if = {
+                limit = { NOT = { has_variable = breakthrough_failure_count } }
+                set_variable = { name = breakthrough_failure_count value = 0 }
+            }
+            change_variable = {
+                name = breakthrough_failure_count
+                add = 1
+            }
+        }
+        $SUCCESS_WEIGHT$ = {
+ modifier = { add = 5 jgsm_live_guardian = yes }
+ modifier = { add = 3 jg_sect_ward_access = yes }
+ modifier = { add = 3 has_character_modifier = jgsm_branch_supported }
+            jgasc_breakthrough_success_peak_polishing_modifier = {
+				FAILURE_WEIGHT = $FAILURE_WEIGHT$
+				DEATH_WEIGHT = $DEATH_WEIGHT$
+			}
+            jgasc_breakthrough_success_modifier = {
+                HERB_BONUS = $HERB_BONUS$
+            }
+            # 100% Peak Polishing Perfect Foundation Modifier Award
+            if = {
+                limit = {
+                    has_variable = cultivation_peak_polishing_years
+                    has_variable = cultivation_peak_polishing_max_years
+                    var:cultivation_peak_polishing_max_years > 0
+                    var:cultivation_peak_polishing_years >= var:cultivation_peak_polishing_max_years
+                }
+                if = {
+                    limit = { jgasc_is_qi_gathering_cultivator = yes }
+                    add_character_modifier = jgasc_perfect_qi_gathering_modifier
+                }
+                else_if = {
+                    limit = { jgasc_is_foundation_establishment_cultivator = yes }
+                    add_character_modifier = jgasc_perfect_foundation_modifier
+                }
+                else_if = {
+                    limit = { jgasc_is_core_formation_cultivator = yes }
+                    add_character_modifier = jgasc_perfect_core_formation_modifier
+                }
+                else_if = {
+                    limit = { jgasc_is_nascent_soul_cultivator = yes }
+                    add_character_modifier = jgasc_perfect_nascent_soul_modifier
+                }
+                else_if = {
+                    limit = { jgasc_is_spirit_severing_cultivator = yes }
+                    add_character_modifier = jgasc_perfect_spirit_severing_modifier
+                }
+                else_if = {
+                    limit = { jgasc_is_dao_seeking_cultivator = yes }
+                    add_character_modifier = jgasc_perfect_dao_seeking_modifier
+                }
+            }
+
+
+            # 100% Peak Polishing Completion Epiphany Reward Check
+            if = {
+                limit = {
+                    NOT = { has_character_modifier = jgasc_heavenly_prodigy_modifier }
+                    has_variable = cultivation_peak_polishing_years
+                    has_variable = cultivation_peak_polishing_max_years
+                    var:cultivation_peak_polishing_max_years > 0
+                    var:cultivation_peak_polishing_years >= var:cultivation_peak_polishing_max_years
+                }
+                random_list = {
+                    90 = {
+                        modifier = {
+                            add = -10
+                            jgasc_is_foundation_establishment_cultivator = yes
+                        }
+                        modifier = {
+                            add = -25
+                            jgasc_is_core_formation_cultivator = yes
+                        }
+                        modifier = {
+                            add = -40
+                            jgasc_is_nascent_soul_cultivator = yes
+                        }
+                        modifier = {
+                            add = -65
+                            jgasc_is_spirit_severing_cultivator = yes
+                        }
+                        modifier = {
+                            factor = 0
+                            jgasc_is_dao_seeking_cultivator = yes
+                        }
+                    }
+                    10 = {
+                        modifier = {
+                            add = 10
+                            jgasc_is_foundation_establishment_cultivator = yes
+                        }
+                        modifier = {
+                            add = 25
+                            jgasc_is_core_formation_cultivator = yes
+                        }
+                        modifier = {
+                            add = 40
+                            jgasc_is_nascent_soul_cultivator = yes
+                        }
+                        modifier = {
+                            add = 65
+                            jgasc_is_spirit_severing_cultivator = yes
+                        }
+                        modifier = {
+                            add = 90
+                            jgasc_is_dao_seeking_cultivator = yes
+                        }
+
+                        add_character_modifier = jgasc_heavenly_prodigy_modifier
+                        if = {
+                            limit = { is_ai = no }
+                            send_interface_toast = {
+                                title = jgasc_cultivation_epiphany_toast_title
+                                desc = jgasc_cultivation_epiphany_toast_desc
+                                left_icon = root
+                            }
+                        }
+                    }
+                }
+            }
+
+            jgasc_breakthrough_effect = yes
+            jgasc_cultivation_reset_peak_polishing_variables_effect = yes
+            jgasc_cultivation_set_peak_polishing_realm_values_effect = yes
+            if = {
+                limit = { has_variable = breakthrough_failure_count }
+                set_variable = { name = breakthrough_failure_count value = 0 }
+            }
+        }
+        $DEATH_WEIGHT$ = {
+            jgasc_breakthrough_death_peak_polishing_modifier = yes
+            death = {
+                death_reason = jgasc_death_breakthrough
+            }
+        }
+    }
+}

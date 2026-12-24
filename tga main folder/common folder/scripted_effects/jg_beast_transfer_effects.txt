@@ -1,0 +1,31 @@
+# Keeper character scope. Existing 0.6+ beasts acquire a transferable record on care.
+jg_beast_store_young_record = {
+ if = { limit = { jg_sb_companion_owned = yes has_variable = jg_sb_species has_variable = jg_sb_hatch_year }
+  var:jg_sb_companion = {
+   set_variable = { name = jg_beast_young_record value = 1 }
+   set_variable = { name = jg_beast_species value = root.var:jg_sb_species }
+   set_variable = { name = jg_beast_hatch_year value = root.var:jg_sb_hatch_year }
+   set_variable = { name = jg_beast_keeper value = root }
+  }
+ }
+}
+jg_beast_accept_young_record = {
+ random_character_artifact = {
+  limit = { has_variable = jg_beast_young_record has_variable = jg_beast_species has_variable = jg_beast_hatch_year artifact_owner = root }
+  save_scope_as = jg_beast_acquired
+ }
+ if = { limit = { exists = scope:jg_beast_acquired }
+  remove_character_modifier = jg_sb_beast_companion_modifier
+  remove_character_modifier = jg_sb_tortoise_companion
+  remove_character_modifier = jg_sb_dragon_companion
+  remove_character_modifier = jg_sb_crane_companion
+  remove_character_modifier = jg_beast_tortoise_practice
+  remove_character_modifier = jg_beast_dragon_practice
+  remove_character_modifier = jg_beast_crane_practice
+  set_variable = { name = jg_sb_companion value = scope:jg_beast_acquired }
+  set_variable = { name = jg_sb_species value = scope:jg_beast_acquired.var:jg_beast_species }
+  set_variable = { name = jg_sb_hatch_year value = scope:jg_beast_acquired.var:jg_beast_hatch_year }
+  set_variable = { name = jg_sb_bond value = 0 }
+  scope:jg_beast_acquired = { set_variable = { name = jg_beast_keeper value = root } }
+ }
+}

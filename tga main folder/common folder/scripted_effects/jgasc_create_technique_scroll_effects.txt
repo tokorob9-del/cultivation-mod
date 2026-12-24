@@ -1,0 +1,203 @@
+# ========================================================
+# CULTIVATION TECHNIQUE SCROLL ARTIFACT CREATION EFFECTS
+# ========================================================
+
+jgasc_create_technique_scroll_righteous_1_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_righteous_1_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_righteous_1_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_righteous_1_visual
+			modifier = jgasc_technique_scroll_righteous_1_modifier
+			rarity = common
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 1 }
+				set_variable = { name = righteous_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_righteous_1_name
+				set_artifact_description = jgasc_technique_scroll_righteous_1_desc
+			}
+		}
+	}
+}
+
+jgasc_create_technique_scroll_righteous_2_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_righteous_2_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_righteous_2_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_righteous_2_visual
+			modifier = jgasc_technique_scroll_righteous_2_modifier
+			rarity = masterwork
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 2 }
+				set_variable = { name = righteous_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_righteous_2_name
+				set_artifact_description = jgasc_technique_scroll_righteous_2_desc
+			}
+		}
+	}
+}
+
+jgasc_create_technique_scroll_righteous_3_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_righteous_3_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_righteous_3_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_righteous_3_visual
+			modifier = jgasc_technique_scroll_righteous_3_modifier
+			rarity = famed
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 3 }
+				set_variable = { name = righteous_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_righteous_3_name
+				set_artifact_description = jgasc_technique_scroll_righteous_3_desc
+			}
+		}
+	}
+}
+
+jgasc_create_technique_scroll_righteous_4_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_righteous_4_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_righteous_4_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_righteous_4_visual
+			modifier = jgasc_technique_scroll_righteous_4_modifier
+			rarity = illustrious
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 4 }
+				set_variable = { name = righteous_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_righteous_4_name
+				set_artifact_description = jgasc_technique_scroll_righteous_4_desc
+			}
+		}
+	}
+}
+
+jgasc_create_technique_scroll_demonic_1_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_demonic_1_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_demonic_1_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_demonic_1_visual
+			modifier = jgasc_technique_scroll_demonic_1_modifier
+			rarity = common
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 1 }
+				set_variable = { name = demonic_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_demonic_1_name
+				set_artifact_description = jgasc_technique_scroll_demonic_1_desc
+			}
+		}
+	}
+}
+
+jgasc_create_technique_scroll_demonic_2_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_demonic_2_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_demonic_2_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_demonic_2_visual
+			modifier = jgasc_technique_scroll_demonic_2_modifier
+			rarity = masterwork
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 2 }
+				set_variable = { name = demonic_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_demonic_2_name
+				set_artifact_description = jgasc_technique_scroll_demonic_2_desc
+			}
+		}
+	}
+}
+
+jgasc_create_technique_scroll_demonic_3_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_demonic_3_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_demonic_3_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_demonic_3_visual
+			modifier = jgasc_technique_scroll_demonic_3_modifier
+			rarity = famed
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 3 }
+				set_variable = { name = demonic_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_demonic_3_name
+				set_artifact_description = jgasc_technique_scroll_demonic_3_desc
+			}
+		}
+	}
+}
+
+jgasc_create_technique_scroll_demonic_4_effect = {
+	$OWNER$ = {
+		create_artifact = {
+			name = jgasc_technique_scroll_demonic_4_name
+			template = jgasc_technique_scroll_template
+			description = jgasc_technique_scroll_demonic_4_desc
+			type = miscellaneous
+			visuals = jgasc_technique_scroll_demonic_4_visual
+			modifier = jgasc_technique_scroll_demonic_4_modifier
+			rarity = illustrious
+			decaying = no
+			history = { type = created_before_history }
+			save_scope_as = newly_created_scroll
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_scroll = {
+				set_variable = { name = technique_tier value = 4 }
+				set_variable = { name = demonic_technique value = 1 }
+				set_artifact_name = jgasc_technique_scroll_demonic_4_name
+				set_artifact_description = jgasc_technique_scroll_demonic_4_desc
+			}
+		}
+	}
+}

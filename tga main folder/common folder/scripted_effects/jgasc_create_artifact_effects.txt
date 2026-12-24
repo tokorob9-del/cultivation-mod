@@ -1,0 +1,423 @@
+# ============================================
+# WEAK
+# ============================================
+
+jgasc_create_weak_breakthrough_artifact = {
+	$OWNER$ = { save_scope_as = owner }
+
+	random_list = {
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_weak_1_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_weak_1_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_weak_1
+				modifier = jgasc_breakthrough_weak_item_modifier
+				rarity = common
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 1 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 3 } }
+						20 = { set_variable = { name = breakthrough_strength value = 4 } }
+						40 = { set_variable = { name = breakthrough_strength value = 5 } }
+						20 = { set_variable = { name = breakthrough_strength value = 6 } }
+						10 = { set_variable = { name = breakthrough_strength value = 7 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_weak_1_name
+					set_artifact_description = jgasc_breakthrough_herb_weak_1_desc
+				}
+			}
+		}
+
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_weak_2_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_weak_2_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_weak_2
+				modifier = jgasc_breakthrough_weak_item_modifier
+				rarity = common
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 2 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 3 } }
+						20 = { set_variable = { name = breakthrough_strength value = 4 } }
+						40 = { set_variable = { name = breakthrough_strength value = 5 } }
+						20 = { set_variable = { name = breakthrough_strength value = 6 } }
+						10 = { set_variable = { name = breakthrough_strength value = 7 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_weak_2_name
+					set_artifact_description = jgasc_breakthrough_herb_weak_2_desc
+				}
+			}
+		}
+
+		34 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_weak_3_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_weak_3_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_weak_3
+				modifier = jgasc_breakthrough_weak_item_modifier
+				rarity = common
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 3 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 3 } }
+						20 = { set_variable = { name = breakthrough_strength value = 4 } }
+						40 = { set_variable = { name = breakthrough_strength value = 5 } }
+						20 = { set_variable = { name = breakthrough_strength value = 6 } }
+						10 = { set_variable = { name = breakthrough_strength value = 7 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_weak_3_name
+					set_artifact_description = jgasc_breakthrough_herb_weak_3_desc
+				}
+			}
+		}
+	}
+}
+
+# ============================================
+# MIDDLE
+# ============================================
+
+jgasc_create_medium_breakthrough_artifact = {
+	$OWNER$ = { save_scope_as = owner }
+
+	random_list = {
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_medium_1_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_medium_1_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_middle_1
+				modifier = jgasc_breakthrough_medium_item_modifier
+				rarity = masterwork
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 1 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 8 } }
+						20 = { set_variable = { name = breakthrough_strength value = 9 } }
+						40 = { set_variable = { name = breakthrough_strength value = 10 } }
+						20 = { set_variable = { name = breakthrough_strength value = 11 } }
+						10 = { set_variable = { name = breakthrough_strength value = 12 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_medium_1_name
+					set_artifact_description = jgasc_breakthrough_herb_medium_1_desc
+				}
+			}
+		}
+
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_medium_2_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_medium_2_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_middle_2
+				modifier = jgasc_breakthrough_medium_item_modifier
+				rarity = masterwork
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 2 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 8 } }
+						20 = { set_variable = { name = breakthrough_strength value = 9 } }
+						40 = { set_variable = { name = breakthrough_strength value = 10 } }
+						20 = { set_variable = { name = breakthrough_strength value = 11 } }
+						10 = { set_variable = { name = breakthrough_strength value = 12 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_medium_2_name
+					set_artifact_description = jgasc_breakthrough_herb_medium_2_desc
+				}
+			}
+		}
+
+		34 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_medium_3_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_medium_3_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_middle_3
+				modifier = jgasc_breakthrough_medium_item_modifier
+				rarity = masterwork
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 3 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 8 } }
+						20 = { set_variable = { name = breakthrough_strength value = 9 } }
+						40 = { set_variable = { name = breakthrough_strength value = 10 } }
+						20 = { set_variable = { name = breakthrough_strength value = 11 } }
+						10 = { set_variable = { name = breakthrough_strength value = 12 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_medium_3_name
+					set_artifact_description = jgasc_breakthrough_herb_medium_3_desc
+				}
+			}
+		}
+	}
+}
+
+# ============================================
+# STRONG
+# ============================================
+
+jgasc_create_strong_breakthrough_artifact = {
+	$OWNER$ = { save_scope_as = owner }
+
+	random_list = {
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_strong_1_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_strong_1_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_strong_1
+				modifier = jgasc_breakthrough_strong_item_modifier
+				rarity = famed
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 1 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 15 } }
+						20 = { set_variable = { name = breakthrough_strength value = 17 } }
+						40 = { set_variable = { name = breakthrough_strength value = 20 } }
+						20 = { set_variable = { name = breakthrough_strength value = 22 } }
+						10 = { set_variable = { name = breakthrough_strength value = 25 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_strong_1_name
+					set_artifact_description = jgasc_breakthrough_herb_strong_1_desc
+				}
+			}
+		}
+
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_strong_2_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_strong_2_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_strong_2
+				modifier = jgasc_breakthrough_strong_item_modifier
+				rarity = famed
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 2 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 15 } }
+						20 = { set_variable = { name = breakthrough_strength value = 17 } }
+						40 = { set_variable = { name = breakthrough_strength value = 20 } }
+						20 = { set_variable = { name = breakthrough_strength value = 22 } }
+						10 = { set_variable = { name = breakthrough_strength value = 25 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_strong_2_name
+					set_artifact_description = jgasc_breakthrough_herb_strong_2_desc
+				}
+			}
+		}
+
+		34 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_strong_3_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_strong_3_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_strong_3
+				modifier = jgasc_breakthrough_strong_item_modifier
+				rarity = famed
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 3 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 15 } }
+						20 = { set_variable = { name = breakthrough_strength value = 17 } }
+						40 = { set_variable = { name = breakthrough_strength value = 20 } }
+						20 = { set_variable = { name = breakthrough_strength value = 22 } }
+						10 = { set_variable = { name = breakthrough_strength value = 25 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_strong_3_name
+					set_artifact_description = jgasc_breakthrough_herb_strong_3_desc
+				}
+			}
+		}
+	}
+}
+
+# ============================================
+# HEAVENLY
+# ============================================
+
+jgasc_create_heavenly_breakthrough_artifact = {
+	$OWNER$ = { save_scope_as = owner }
+
+	random_list = {
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_heavenly_1_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_heavenly_1_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_heaven_1
+				modifier = jgasc_breakthrough_heavenly_item_modifier
+				rarity = illustrious
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 1 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 30 } }
+						20 = { set_variable = { name = breakthrough_strength value = 33 } }
+						40 = { set_variable = { name = breakthrough_strength value = 38 } }
+						20 = { set_variable = { name = breakthrough_strength value = 42 } }
+						10 = { set_variable = { name = breakthrough_strength value = 45 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_heavenly_1_name
+					set_artifact_description = jgasc_breakthrough_herb_heavenly_1_desc
+				}
+			}
+		}
+
+		33 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_heavenly_2_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_heavenly_2_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_heaven_2
+				modifier = jgasc_breakthrough_heavenly_item_modifier
+				rarity = illustrious
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 2 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 30 } }
+						20 = { set_variable = { name = breakthrough_strength value = 33 } }
+						40 = { set_variable = { name = breakthrough_strength value = 38 } }
+						20 = { set_variable = { name = breakthrough_strength value = 42 } }
+						10 = { set_variable = { name = breakthrough_strength value = 45 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_heavenly_2_name
+					set_artifact_description = jgasc_breakthrough_herb_heavenly_2_desc
+				}
+			}
+		}
+
+		34 = {
+			create_artifact = {
+				name = jgasc_breakthrough_herb_heavenly_3_name
+				template = jgasc_breakthrough_item_template
+				description = jgasc_breakthrough_herb_heavenly_3_desc
+				type = miscellaneous
+				visuals = jgasc_breakthrough_herb_heaven_3
+				modifier = jgasc_breakthrough_heavenly_item_modifier
+				rarity = illustrious
+				decaying = no
+				history = { type = created_before_history }
+				save_scope_as = newly_created_artifact
+			}
+
+			hidden_effect_new_object = {
+				scope:newly_created_artifact = {
+					set_variable = is_breakthrough_item
+					set_variable = { name = herb_flavor_variant value = 3 }
+
+					random_list = {
+						10 = { set_variable = { name = breakthrough_strength value = 30 } }
+						20 = { set_variable = { name = breakthrough_strength value = 33 } }
+						40 = { set_variable = { name = breakthrough_strength value = 38 } }
+						20 = { set_variable = { name = breakthrough_strength value = 42 } }
+						10 = { set_variable = { name = breakthrough_strength value = 45 } }
+					}
+					set_artifact_name = jgasc_breakthrough_herb_heavenly_3_name
+					set_artifact_description = jgasc_breakthrough_herb_heavenly_3_desc
+				}
+			}
+		}
+	}
+}

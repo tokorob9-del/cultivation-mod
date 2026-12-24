@@ -1,0 +1,55 @@
+# 王灵官——灵官道 Scripted Effects
+
+# ============================================================
+WangShan_self_examine_effect = { random_list = { 1 = { trigger = { has_trait = depressed_1 } remove_trait = depressed_1 add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = lunatic_1 } remove_trait = lunatic_1 add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = possessed_1 } remove_trait = possessed_1 add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = drunkard } remove_trait = drunkard add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = flagellant } remove_trait = flagellant add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = comfort_eater } remove_trait = comfort_eater add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = improvident } remove_trait = improvident add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = inappetetic } remove_trait = inappetetic add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = reclusive } remove_trait = reclusive add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = irritable } remove_trait = irritable add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = rakish } remove_trait = rakish add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = hashishiyah } remove_trait = hashishiyah add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = profligate } remove_trait = profligate add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } 1 = { trigger = { has_trait = burdened } remove_trait = burdened add_stress = 10 send_interface_toast = { title = WangShan_self_examine_toast } } } }
+
+# ============================================================
+# 灵官飞升传奇——绑定主头衔，延迟传承给继承人
+# 在飞升事件中把先祖记录在 primary_title 上；
+# 当该头衔被继承时，由 on_title_gain_inheritance 创建传奇种子。
+# ============================================================
+WangShan_prepare_legend_inheritance_effect = {
+	if = {
+		limit = {
+			has_dlc_feature = legends
+			exists = primary_title
+		}
+		primary_title = {
+			set_variable = {
+				name = wangshan_legend_ancestor
+				value = scope:wangshan_ancestor
+			}
+		}
+	}
+}
+
+# ============================================================
+# 血肉重生 —— 在世魔主可用，随机清除一个肉体缺陷
+# ============================================================
+WangShan_flesh_rebirth_effect = {
+	random_list = {
+		1 = { trigger = { has_trait = scaly } remove_trait = scaly }
+		1 = { trigger = { has_trait = clubfooted } remove_trait = clubfooted }
+		1 = { trigger = { has_trait = dwarf } remove_trait = dwarf }
+		1 = { trigger = { has_trait = hunchbacked } remove_trait = hunchbacked }
+		1 = { trigger = { has_trait = infertile } remove_trait = infertile }
+		1 = { trigger = { has_trait = wheezing } remove_trait = wheezing }
+		1 = { trigger = { has_trait = spindly } remove_trait = spindly }
+		1 = { trigger = { has_trait = bleeder } remove_trait = bleeder }
+		1 = { trigger = { has_trait = inbred } remove_trait = inbred }
+		1 = { trigger = { has_trait = one_eyed } remove_trait = one_eyed }
+		1 = { trigger = { has_trait = one_legged } remove_trait = one_legged }
+		1 = { trigger = { has_trait = weak } remove_trait = weak }
+		1 = { trigger = { has_trait = eunuch_1 } remove_trait = eunuch_1 }
+		1 = { trigger = { has_trait = beardless_eunuch } remove_trait = beardless_eunuch }
+		1 = { trigger = { has_trait = sickly } remove_trait = sickly }
+		1 = { trigger = { has_trait = impotent } remove_trait = impotent }
+		1 = { trigger = { has_trait = maimed } remove_trait = maimed }
+		1 = { trigger = { has_trait = blind } remove_trait = blind }
+		1 = { trigger = { has_trait = disfigured } remove_trait = disfigured }
+		1 = { trigger = { has_trait = wounded_1 } remove_trait = wounded_1 }
+		1 = { trigger = { has_trait = wounded_2 } remove_trait = wounded_2 }
+		1 = { trigger = { has_trait = wounded_3 } remove_trait = wounded_3 }
+		1 = { trigger = { has_trait = infirm } remove_trait = infirm }
+	}
+}

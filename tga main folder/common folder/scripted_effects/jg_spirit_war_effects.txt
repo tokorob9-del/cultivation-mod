@@ -1,0 +1,58 @@
+﻿# Root is a county-owning character. County owner markers protect later unrelated settlements.
+jg_spirit_clear_reward_effect = {
+ save_scope_as = jg_spirit_owner
+ if = { limit = { exists = var:jg_spirit_reward_county }
+  var:jg_spirit_reward_county = {
+   if = { limit = { exists = var:jg_spirit_reward_owner var:jg_spirit_reward_owner = scope:jg_spirit_owner }
+    remove_county_modifier = jg_spirit_vein_captured remove_variable = jg_spirit_reward_owner
+   }
+  }
+ }
+ remove_variable = jg_spirit_reward_county
+}
+jg_spirit_clear_repayment_effect = {
+ save_scope_as = jg_spirit_owner
+ remove_character_modifier = jg_spirit_vein_repayment
+ if = { limit = { exists = var:jg_spirit_debt_county }
+  var:jg_spirit_debt_county = {
+   if = { limit = { exists = var:jg_spirit_debt_owner var:jg_spirit_debt_owner = scope:jg_spirit_owner }
+    remove_county_modifier = jg_spirit_vein_depleted remove_variable = jg_spirit_debt_owner
+   }
+  }
+ }
+ remove_variable = jg_spirit_debt_county
+}
+jg_spirit_gain_reward_effect = {
+ jg_spirit_clear_reward_effect = yes
+ save_scope_as = jg_spirit_owner
+ random_held_title = {
+  limit = { tier = tier_county }
+  county = {
+   save_scope_as = jg_spirit_reward_land
+   set_variable = { name = jg_spirit_reward_owner value = scope:jg_spirit_owner }
+   remove_county_modifier = jg_spirit_vein_captured
+   add_county_modifier = { modifier = jg_spirit_vein_captured years = 10 }
+  }
+ }
+ set_variable = { name = jg_spirit_reward_county value = scope:jg_spirit_reward_land }
+}
+jg_spirit_lose_effect = {
+ jg_spirit_clear_reward_effect = yes
+ jg_spirit_clear_repayment_effect = yes
+ save_scope_as = jg_spirit_owner
+ add_character_modifier = { modifier = jg_spirit_vein_repayment years = 10 }
+ random_held_title = {
+  limit = { tier = tier_county }
+  county = {
+   save_scope_as = jg_spirit_debt_land
+   set_variable = { name = jg_spirit_debt_owner value = scope:jg_spirit_owner }
+   remove_county_modifier = jg_spirit_vein_depleted
+   add_county_modifier = { modifier = jg_spirit_vein_depleted years = 10 }
+  }
+ }
+ set_variable = { name = jg_spirit_debt_county value = scope:jg_spirit_debt_land }
+}
+jg_war_record_victim_effect = {
+ set_variable = { name = jg_war_responsible_ruler value = $ENEMY$ }
+ add_character_flag = { flag = jg_war_named_grievance days = 3650 }
+}

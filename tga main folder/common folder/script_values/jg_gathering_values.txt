@@ -1,0 +1,4 @@
+﻿jg_gathering_demonstration_score = {
+ value = jg18_realm_rank multiply = 20 add = prowess
+ if = { limit = { has_trait = crippled_meridians } multiply = 0.25 }
+}
